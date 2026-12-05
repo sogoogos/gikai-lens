@@ -125,6 +125,8 @@ const breadcrumbs = [
   description={description}
   breadcrumbs={breadcrumbs}
   ogType="profile"
+  searchable
+  searchTitle={`${name}（${kana}）${chamber.name}議員`}
   ogImage={`/og/members/${person.id}.png`}
   updatedAt={lastmodOf(`member:${person.id}`)}
 >
@@ -133,8 +135,8 @@ const breadcrumbs = [
       <div class="avatar" aria-hidden="true">
         <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8"></circle><path d="M9 41a15 15 0 0 1 30 0"></path></svg>
       </div>
-      <p class="kana sub">{kana}</p>
-      <h1 class="name">{name}<Cite c={c} sourceId={person.name.sourceId} /></h1>
+      <p class="kana sub" data-pagefind-weight="8">{kana}</p>
+      <h1 class="name" data-pagefind-weight="10">{name}<Cite c={c} sourceId={person.name.sourceId} /></h1>
       <p class="badges">
         {
           faction && (
@@ -181,14 +183,14 @@ const breadcrumbs = [
             <p class="small sub">申告はありません</p>
           )
         }
-        <p class="small sub help">
+        <p class="small sub help" data-pagefind-ignore>
           議員事務所から申告された内容をそのまま掲載しています（運営者は付けていません）。<a
             href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a
           >
         </p>
       </div>
 
-      <div class="actions">
+      <div class="actions" data-pagefind-ignore>
         {
           current && (
             <a class="btn btn-primary" href={`${urls.chamber(chamber)}#seat-${person.id}`}>
@@ -375,7 +377,7 @@ const breadcrumbs = [
 
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
-        <p class="small sub">
+        <p class="small sub" data-pagefind-ignore>
           本人の3親等以内の血族・姻族のうち、国会議員・首長・閣僚の経験者だけを掲載します。私人である親族の情報は扱いません。
         </p>
         {
@@ -399,7 +401,7 @@ const breadcrumbs = [
         }
       </section>
 
-      <section class="card" aria-labelledby="h-lens">
+      <section class="card" aria-labelledby="h-lens" data-pagefind-ignore>
         <h2 id="h-lens" class="card-title">議場レンズの条件</h2>
         {
           current ? (

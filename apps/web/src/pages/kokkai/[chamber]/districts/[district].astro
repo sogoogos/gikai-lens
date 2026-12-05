@@ -68,6 +68,7 @@ const thin = members.length === 0 && munis.length === 0;
   heading={district.name}
   lead={`${chamber.name}・${kindLabel[district.kind]}`}
   noindex={thin}
+  searchable={!thin}
   updatedAt={lastmodOf(`district:${district.id}`)}
 >
   <section class="card">

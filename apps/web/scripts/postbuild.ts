@@ -1,0 +1,400 @@
+/**
+ * astro build のあとに実行する：
+ *   1. OGP 画像（既定・議員ごと・レンズごと）を dist/og/ に生成
+ *   2. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
+ *
+ * node scripts/postbuild.ts
+ */
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { Resvg } from "@resvg/resvg-js";
+import satori, { type Font } from "satori";
+import { siteConfig } from "../../../gikai-lens.config.ts";
+
+const webRoot = resolve(import.meta.dirname, "..");
+const repoRoot = resolve(webRoot, "../..");
+const dist = join(webRoot, "dist");
+process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "data/sample");
+
+// サイトと同じ計算を使う（数字がページと一致するように）
+const data = await import("../src/lib/data.ts");
+const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
+const { ratio } = await import("@gikai-lens/core");
+
+// ---------------------------------------------------------------- OGP
+
+type Child = El | string | number | null | false | undefined;
+type El = { type: string; props: Record<string, unknown> & { children?: Child | Child[] } };
+
+function h(type: string, style: Record<string, unknown>, ...children: Child[]): El {
+  const kids = children.filter((c) => c !== null && c !== false && c !== undefined);
+  return { type, props: { style, children: kids.length === 1 ? kids[0] : kids } };
+}
+
+const C = {
+  bg: "#F7F8FA",
+  card: "#FFFFFF",
+  border: "#E8ECF1",
+  text: "#1E293B",
+  sub: "#64748B",
+  accent: "#6FAE97",
+  link: "#3F7F68",
+};
+const PALETTE: Record<string, string> = {
+  c1: "#8fa7cf",
+  c2: "#e3c29f",
+  c3: "#7fb7a2",
+  c4: "#c3b5dc",
+  c5: "#e8d8a8",
+  c6: "#a3c9d9",
+  c7: "#d9a9a0",
+  c8: "#b5c99a",
+  c9: "#a9a3c9",
+  c10: "#cdb7a0",
+  neutral: "#c5ccd6",
+};
+
+function frame(...children: Child[]): El {
+  return h(
+    "div",
+    {
+      width: 1200,
+      height: 630,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: C.bg,
+      fontFamily: "@body",
+      color: C.text,
+    },
+    h(
+      "div",
+      {
+        // padding と枠線を足して 1104×534 になる寸法（外側に 48px の余白）
+        width: 988,
+        height: 442,
+        display: "flex",
+        flexDirection: "column",
+        background: C.card,
+        border: `2px solid ${C.border}`,
+        borderRadius: 32,
+        padding: "44px 56px",
+      },
+      h(
+        "div",
+        { display: "flex", alignItems: "center", justifyContent: "space-between" },
+        h(
+          "div",
+          { display: "flex", alignItems: "center", gap: 16 },
+          h("div", { fontFamily: "@logo", fontSize: 36, fontWeight: 700 }, siteConfig.logoText),
+          h("div", { fontSize: 22, color: C.sub }, siteConfig.name),
+        ),
+        data.isSample &&
+          h(
+            "div",
+            {
+              display: "flex",
+              fontSize: 22,
+              fontWeight: 700,
+              color: "#5c4a14",
+              background: "#fff6df",
+              border: "2px solid #f0dfb0",
+              borderRadius: 999,
+              padding: "6px 20px",
+            },
+            "サンプルデータ（架空）",
+          ),
+      ),
+      ...children,
+    ),
+  );
+}
+
+function pill(text: string, color?: string): El {
+  return h(
+    "div",
+    {
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      fontSize: 28,
+      padding: "8px 22px",
+      borderRadius: 999,
+      background: C.bg,
+      border: `2px solid ${C.border}`,
+    },
+    color && h("div", { width: 18, height: 18, borderRadius: 5, background: color }),
+    text,
+  );
+}
+
+/** 議席図（色のついた円）を SVG データ URI にする */
+function seatChartImage(view: ReturnType<typeof buildChamberView>, width: number): El {
+  const isAll = view.lens.predicate === "all";
+  const circles = view.seats
+    .map((s) => {
+      const fill = !s.member
+        ? "#ffffff"
+        : isAll || s.result === true
+          ? (PALETTE[s.colorToken] ?? "#ccc")
+          : s.result === null
+            ? "#ffffff"
+            : "#eef1f5";
+      const stroke = !s.member || s.result === null ? ' stroke="#94a3b8" stroke-width="1.5"' : "";
+      return `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" fill="${fill}"${stroke}/>`;
+    })
+    .join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520">${circles}</svg>`;
+  return {
+    type: "img",
+    props: {
+      src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
+      width,
+      height: Math.round((width * 520) / 1000),
+      style: {},
+    },
+  };
+}
+
+/** 実際のフォント名の一覧はフォント読み込み後に決まるので、描画直前に差し込む */
+const FAMILY = { body: "", logo: "" };
+
+type Job = { file: string; element: El };
+const jobs: Job[] = [];
+
+// 既定
+{
+  const all = lensesFor(data.shugiin).find((l) => l.predicate === "all");
+  if (!all) throw new Error("「すべて」レンズがない");
+  jobs.push({
+    file: "og/default.png",
+    element: frame(
+      h(
+        "div",
+        { display: "flex", flex: 1, alignItems: "center", gap: 40 },
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", gap: 16, flex: 1 },
+          h("div", { fontSize: 50, fontWeight: 700, lineHeight: 1.3 }, siteConfig.tagline),
+          h(
+            "div",
+            { fontSize: 26, color: C.sub },
+            "すべての値に出典。点数やランキングはつけません。",
+          ),
+        ),
+        seatChartImage(buildChamberView(data.shugiin, all), 460),
+      ),
+    ),
+  });
+}
+
+// レンズごと（院のトップ＝「すべて」を含む）
+for (const chamber of data.chambers) {
+  for (const lens of lensesFor(chamber)) {
+    const view = buildChamberView(chamber, lens);
+    const isAll = lens.predicate === "all";
+    const pct = ratio(view.tally);
+    jobs.push({
+      file: `og/lens/${chamber.slug}-${lens.slug ?? "all"}.png`,
+      element: frame(
+        h(
+          "div",
+          { display: "flex", flex: 1, alignItems: "center", gap: 32 },
+          h(
+            "div",
+            { display: "flex", flexDirection: "column", gap: 14, width: 420 },
+            h(
+              "div",
+              { fontSize: 32, color: C.sub },
+              isAll ? chamber.name : `${chamber.name}のレンズ`,
+            ),
+            h("div", { fontSize: 56, fontWeight: 700 }, isAll ? "議席と会派" : `「${lens.label}」`),
+            h(
+              "div",
+              { display: "flex", alignItems: "baseline", gap: 8 },
+              h(
+                "div",
+                { fontSize: 88, fontWeight: 700 },
+                String(isAll ? view.memberCount : view.tally.matched),
+              ),
+              h("div", { fontSize: 32, color: C.sub }, "人"),
+            ),
+            h(
+              "div",
+              { fontSize: 24, color: C.sub },
+              isAll
+                ? `定数${view.seatTotal}・現員${view.memberCount}人`
+                : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
+            ),
+          ),
+          seatChartImage(view, 560),
+        ),
+      ),
+    });
+  }
+}
+
+// 議員ごと（事実だけを載せる）
+for (const person of data.ds.people) {
+  const m = data.primaryMembership(person.id);
+  const chamber = data.get(data.chamberById, m.chamberId);
+  const faction = data.factionOf(m);
+  const district = data.districtOf(m);
+  const times = m.timesElected.value;
+  jobs.push({
+    file: `og/members/${person.id}.png`,
+    element: frame(
+      h(
+        "div",
+        { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 14 },
+        h("div", { fontSize: 30, color: C.sub }, person.nameKana.value ?? ""),
+        h(
+          "div",
+          { fontSize: 96, fontWeight: 700, letterSpacing: 4 },
+          person.name.value ?? "データなし",
+        ),
+        h(
+          "div",
+          { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 18 },
+          pill(`${chamber.name}議員${data.isCurrent(m) ? "" : "（前職）"}`),
+          faction && pill(faction.shortName, PALETTE[faction.colorToken]),
+          district && pill(district.name),
+          times !== null && pill(`当選${times}回`),
+        ),
+      ),
+      h("div", { fontSize: 22, color: C.sub }, "経歴・委員会・役職を出典つきで掲載"),
+    ),
+  });
+}
+
+// 使う文字を含むフォントの分割ファイルだけを読む（Fontsource の unicode-range を利用）
+function collectText(node: Child | Child[], out: Set<number>): void {
+  if (Array.isArray(node)) for (const n of node) collectText(n, out);
+  else if (typeof node === "string" || typeof node === "number") {
+    for (const ch of String(node)) out.add(ch.codePointAt(0) ?? 0);
+  } else if (node && typeof node === "object") collectText(node.props.children, out);
+}
+
+async function loadFontChunks(
+  pkg: string,
+  family: string,
+  prefix: string,
+  weight: 400 | 700,
+  chars: Set<number>,
+): Promise<Font[]> {
+  const dir = join(webRoot, "node_modules", pkg);
+  const css = await readFile(join(dir, `${weight}.css`), "utf8");
+  const fonts: Font[] = [];
+  for (const block of css.split("@font-face").slice(1)) {
+    const file = /url\(\.\/files\/([^)]+\.woff)\)/.exec(block)?.[1];
+    const range = /unicode-range:\s*([^;]+);/.exec(block)?.[1];
+    if (!file || !range || !file.startsWith(prefix)) continue;
+    const covers = range.split(",").some((r) => {
+      const [a, b] = r.trim().replace("U+", "").split("-");
+      const lo = Number.parseInt(a ?? "0", 16);
+      const hi = b ? Number.parseInt(b, 16) : lo;
+      for (const c of chars) if (c >= lo && c <= hi) return true;
+      return false;
+    });
+    if (covers) {
+      // satori は同名のフォントを1つしか使わないため、分割ファイルごとに別名にする
+      fonts.push({
+        name: `${family} ${file}`,
+        data: await readFile(join(dir, "files", file)),
+        weight,
+        style: "normal",
+      });
+    }
+  }
+  return fonts;
+}
+
+const chars = new Set<number>();
+for (const j of jobs) collectText(j.element, chars);
+const logoChars = new Set([...siteConfig.logoText].map((c) => c.codePointAt(0) ?? 0));
+const fonts: Font[] = [
+  ...(await loadFontChunks("@fontsource/noto-sans-jp", "Noto Sans JP", "noto-sans-jp", 400, chars)),
+  ...(await loadFontChunks("@fontsource/noto-sans-jp", "Noto Sans JP", "noto-sans-jp", 700, chars)),
+  ...(await loadFontChunks(
+    "@fontsource/zen-maru-gothic",
+    "Zen Maru Gothic",
+    "zen-maru-gothic",
+    700,
+    logoChars,
+  )),
+];
+
+function withFamilies(node: Child | Child[]): Child | Child[] {
+  if (Array.isArray(node)) return node.map((n) => withFamilies(n) as Child);
+  if (!node || typeof node !== "object") return node;
+  const style = node.props.style as Record<string, unknown> | undefined;
+  const ff = style?.fontFamily;
+  return {
+    ...node,
+    props: {
+      ...node.props,
+      style:
+        ff === "@body" || ff === "@logo"
+          ? { ...style, fontFamily: ff === "@body" ? FAMILY.body : FAMILY.logo }
+          : style,
+      children: withFamilies(node.props.children as Child | Child[]),
+    },
+  };
+}
+
+const familyList = (prefix: string) =>
+  [...new Set(fonts.filter((f) => f.name.startsWith(prefix)).map((f) => `"${f.name}"`))].join(", ");
+FAMILY.body = familyList("Noto Sans JP");
+FAMILY.logo = `${familyList("Zen Maru Gothic")}, ${FAMILY.body}`;
+
+const started = Date.now();
+for (const job of jobs) {
+  const svg = await satori(withFamilies(job.element) as never, { width: 1200, height: 630, fonts });
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
+  const out = join(dist, job.file);
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, png);
+}
+console.log(
+  `OGP 画像 ${jobs.length}枚を生成（フォント ${fonts.length}ファイル、${((Date.now() - started) / 1000).toFixed(1)}秒）`,
+);
+
+// ---------------------------------------------------------------- sitemap.xml
+
+async function* htmlFiles(dir: string): AsyncGenerator<string> {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) yield* htmlFiles(p);
+    else if (entry.name === "index.html") yield p;
+  }
+}
+
+const urlEntries: { loc: string; lastmod: string | null }[] = [];
+for await (const file of htmlFiles(dist)) {
+  const html = await readFile(file, "utf8");
+  const head = html.slice(0, html.indexOf("</head>"));
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(head)?.[1];
+  const robotsTag = /<meta name="robots"[^>]*>/.exec(head)?.[0] ?? "";
+  const pageNoindex = robotsTag.includes("data-page-noindex");
+  const indexable = /content="index/.test(robotsTag);
+  // サンプルのビルドは全ページ noindex だが、sitemap の中身を確認できるよう、ページ固有の noindex だけを除外する
+  if (!canonical || pageNoindex || (!indexable && !data.isSample)) continue;
+  const lastmod = /<meta name="dcterms.modified" content="([^"]+)"/.exec(head)?.[1] ?? null;
+  urlEntries.push({ loc: canonical, lastmod });
+}
+urlEntries.sort((a, b) => (a.loc < b.loc ? -1 : 1));
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlEntries
+  .map(
+    (u) =>
+      `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+await writeFile(join(dist, "sitemap.xml"), sitemap);
+console.log(
+  `sitemap.xml：${urlEntries.length} URL（lastmod あり ${urlEntries.filter((u) => u.lastmod).length}）`,
+);

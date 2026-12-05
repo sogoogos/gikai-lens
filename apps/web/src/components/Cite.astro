@@ -10,7 +10,7 @@ const { c, sourceId } = Astro.props;
 const n = c.number(sourceId);
 ---
 
-<sup class="cite"><a href={`#source-${n}`} aria-label={`出典${n}`}>[{n}]</a></sup>
+<sup class="cite" data-pagefind-ignore><a href={`#source-${n}`} aria-label={`出典${n}`}>[{n}]</a></sup>
 
 <style>
   .cite {

@@ -42,7 +42,8 @@ function extraCell(m: Membership): string {
 }
 ---
 
-<div class="table-wrap">
+<!-- 他のページの一覧なので、サイト内検索の対象から外す -->
+<div class="table-wrap" data-pagefind-ignore>
   <table class="data">
     <caption class={captionHidden ? "visually-hidden" : "caption"}>{caption}</caption>
     <thead>

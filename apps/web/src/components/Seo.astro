@@ -15,6 +15,8 @@ interface Props {
   ogType?: "website" | "article" | "profile";
   breadcrumbs?: Crumb[];
   jsonLd?: Record<string, unknown>[];
+  /** このページのデータ更新日（sitemap の lastmod に使う） */
+  updatedAt?: string | null;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   ogType = "website",
   breadcrumbs = [],
   jsonLd = [],
+  updatedAt = null,
 } = Astro.props;
 
 const canonical = new URL(path, siteConfig.siteUrl).href;
@@ -62,7 +65,8 @@ if (breadcrumbs.length > 0) {
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="robots" content={robots} />
+<meta name="robots" content={robots} data-page-noindex={noindex ? "" : undefined} />
+{updatedAt && <meta name="dcterms.modified" content={updatedAt} />}
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

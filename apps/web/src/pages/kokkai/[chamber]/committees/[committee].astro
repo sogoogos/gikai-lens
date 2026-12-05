@@ -55,6 +55,7 @@ const c = new Citations().add(...roles.map((r) => r.sourceId));
   heading={committee.name}
   lead={`${chamber.name}・委員 ${roles.length}人`}
   noindex={roles.length === 0}
+  searchable={roles.length > 0}
   updatedAt={lastmodOf(`committee:${committee.id}`)}
 >
   <section class="card">

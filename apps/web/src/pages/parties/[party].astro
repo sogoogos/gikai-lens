@@ -49,6 +49,7 @@ const c = new Citations()
   heading={party.name}
   lead={`国会議員 ${total}人`}
   updatedAt={lastmodOf(`party:${party.id}`)}
+  searchable
 >
   {
     party.officialUrl.value && (

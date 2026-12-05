@@ -1,0 +1,165 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import { shugiin } from "../../lib/data.ts";
+import { urls } from "../../lib/urls.ts";
+---
+
+<EntityPage
+  title="サイト内を検索｜議会レンズ"
+  description="議員の名前・選挙区・会派・委員会などをサイト内で検索します。検索語はブラウザの中だけで処理します。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "検索", href: urls.search() },
+  ]}
+  heading="サイト内を検索"
+  lead="議員の名前（ふりがなでも可）・選挙区・会派・委員会などで探せます。"
+>
+  <section class="card">
+    <form class="form" data-search-form>
+      <label for="q" class="visually-hidden">検索語</label>
+      <div class="row">
+        <input id="q" type="search" autocomplete="off" placeholder="例：架空、A県第3区、第2常任委員会" />
+        <button type="submit" class="btn btn-primary">検索</button>
+      </div>
+      <p class="small sub">
+        検索語はこのブラウザの中だけで処理し、どこにも送信しません（URL にも入れません）。
+      </p>
+    </form>
+    <p class="status small sub" aria-live="polite" data-search-status></p>
+    <p class="postal-hint" hidden data-postal-hint>
+      郵便番号のようです。<button type="button" class="linkish" data-postal-go>地元の代表を調べる</button>
+    </p>
+    <ol class="results" data-search-results></ol>
+    <noscript><p class="small">検索には JavaScript が必要です。<a href={urls.members(shugiin)}>議員の一覧</a>からも探せます。</p></noscript>
+  </section>
+</EntityPage>
+
+<script>
+  import { handOffQuery, takeHandoff } from "../../lib/client/handoff.ts";
+  import { normalizePostal } from "../../lib/postal-lookup.ts";
+
+  type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
+  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }>; options: (o: object) => Promise<void> };
+
+  const form = document.querySelector<HTMLFormElement>("[data-search-form]");
+  const input = document.querySelector<HTMLInputElement>("#q");
+  const status = document.querySelector<HTMLElement>("[data-search-status]");
+  const list = document.querySelector<HTMLOListElement>("[data-search-results]");
+  const hint = document.querySelector<HTMLElement>("[data-postal-hint]");
+  const postalGo = document.querySelector<HTMLButtonElement>("[data-postal-go]");
+
+  let pagefind: Promise<Pagefind> | null = null;
+  const load = () => {
+    // ビルド後に Pagefind が生成するファイル（開発サーバーでは存在しない）
+    const url = "/pagefind/pagefind.js";
+    pagefind ??= import(/* @vite-ignore */ url).then(async (pf: Pagefind) => {
+      // termSimilarity を上げて、「第3区」で「第32区」より「第3区」が上に来るようにする
+      await pf.options({ excerptLength: 24, ranking: { termSimilarity: 8 } });
+      return pf;
+    });
+    return pagefind;
+  };
+
+  const MAX = 30;
+
+  async function run(q: string) {
+    if (!list || !status) return;
+    list.replaceChildren();
+    if (hint) hint.hidden = normalizePostal(q) === null;
+    if (!q.trim()) {
+      status.textContent = "";
+      return;
+    }
+    status.textContent = "検索中…";
+    try {
+      const pf = await load();
+      const { results } = await pf.search(q);
+      const items = await Promise.all(results.slice(0, MAX).map((r) => r.data()));
+      for (const item of items) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.textContent = item.meta.title ?? item.url;
+        const p = document.createElement("p");
+        p.className = "small sub";
+        // Pagefind の抜粋は本文をエスケープ済みで、一致箇所だけ <mark> で囲んだもの
+        p.innerHTML = item.excerpt;
+        li.append(a, p);
+        list.append(li);
+      }
+      status.textContent =
+        results.length === 0
+          ? "見つかりませんでした。"
+          : `${results.length}件${results.length > MAX ? `（上位${MAX}件を表示）` : ""}`;
+    } catch {
+      status.textContent = "検索の準備ができませんでした（サイトをビルドしたあとで使えます）。";
+    }
+  }
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void run(input?.value ?? "");
+  });
+  input?.addEventListener("focus", () => void load().catch(() => {}), { once: true });
+  postalGo?.addEventListener("click", () => {
+    if (input?.value) handOffQuery(input.value);
+  });
+
+  const handed = takeHandoff("search");
+  if (handed && input) {
+    input.value = handed;
+    void run(handed);
+  }
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    max-width: 560px;
+  }
+  .row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font: inherit;
+  }
+  .results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .results :global(li) {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 2px;
+  }
+  .results :global(a) {
+    font-weight: 700;
+  }
+  .results :global(mark) {
+    background: var(--accent-soft);
+    color: inherit;
+    padding: 0 1px;
+  }
+  .linkish {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    color: var(--link);
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 44px;
+  }
+</style>

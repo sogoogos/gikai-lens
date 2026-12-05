@@ -49,6 +49,7 @@ const c = new Citations().addFrom(members.map((m) => m.affiliations));
   heading={faction.name}
   lead={`${chamber.name}の会派・所属議員 ${members.length}人`}
   updatedAt={lastmodOf(`faction:${faction.id}`)}
+  searchable
 >
   {
     parties.length > 0 && (

@@ -15,6 +15,7 @@ const { title, description, path, draft = false } = Astro.props;
 <Base
   title={`${title}｜議会レンズ`}
   description={description}
+  searchable
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "このサイトについて", href: "/about/" },
