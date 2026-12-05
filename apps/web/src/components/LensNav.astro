@@ -1,0 +1,63 @@
+---
+/** レンズの切り替え。各レンズは固定URLのページなので、ボタンは普通のリンク */
+import type { Chamber, Lens } from "@gikai-lens/schema";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  chamber: Chamber;
+  lenses: Lens[];
+  current: Lens;
+}
+const { chamber, lenses, current } = Astro.props;
+---
+
+<nav class="lens-nav" aria-label="レンズを選ぶ">
+  <ul>
+    {
+      lenses.map((l) => (
+        <li>
+          <a
+            href={`${urls.lens(chamber, l)}#chart`}
+            aria-current={l.id === current.id ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .lens-nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .lens-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lens-nav a:hover {
+    border-color: var(--text-sub);
+  }
+  .lens-nav a[aria-current="page"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+/** 議員の一覧表（議席図の代替・レンズの該当者一覧・議員一覧で共用） */
+import type { LensPredicate, Membership } from "@gikai-lens/schema";
+import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
+import { NO_DATA } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  members: Membership[];
+  /** レンズに応じて追加する列 */
+  extra?: LensPredicate | null;
+  caption: string;
+  captionHidden?: boolean;
+}
+const { members, extra = null, caption, captionHidden = false } = Astro.props;
+
+const extraHeader: Partial<Record<LensPredicate, string>> = {
+  hereditary: "親族の公職経験",
+  "ex-bureaucrat": "勤務した府省庁",
+  "age-70-plus": "年齢",
+};
+const header = extra ? extraHeader[extra] : undefined;
+
+function extraCell(m: Membership): string {
+  const p = get(personById, m.personId);
+  switch (extra) {
+    case "hereditary":
+      return (
+        p.hereditary.value?.relatives
+          .map((r) => `${r.relation}：${r.name}（${r.offices.join("・")}）`)
+          .join("、") || NO_DATA
+      );
+    case "ex-bureaucrat":
+      return p.exBureaucrat.value?.organizations.join("、") || NO_DATA;
+    case "age-70-plus": {
+      const a = ageOf(p);
+      return a === null ? NO_DATA : `${a}歳`;
+    }
+    default:
+      return "";
+  }
+}
+---
+
+<div class="table-wrap">
+  <table class="data">
+    <caption class={captionHidden ? "visually-hidden" : "caption"}>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">氏名</th>
+        <th scope="col">会派</th>
+        <th scope="col">選挙区</th>
+        <th scope="col">当選回数</th>
+        {header && <th scope="col">{header}</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        members.map((m) => {
+          const p = get(personById, m.personId);
+          const f = factionOf(m);
+          const d = districtOf(m);
+          return (
+            <tr>
+              <th scope="row" class="name">
+                <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
+                <span class="kana sub">{p.nameKana.value ?? ""}</span>
+              </th>
+              <td>
+                {f ? (
+                  <span class="faction">
+                    <span class={`swatch bg-${f.colorToken}`} aria-hidden="true" />
+                    {f.shortName}
+                  </span>
+                ) : (
+                  NO_DATA
+                )}
+              </td>
+              <td>{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
+              <td class="num">{m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}</td>
+              {header && <td>{extraCell(m)}</td>}
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 8px;
+  }
+  .name {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .name a {
+    color: var(--text);
+  }
+  .kana {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+  }
+  .faction {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+</style>

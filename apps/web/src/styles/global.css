@@ -336,3 +336,8 @@ table.data th {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ページ間の切り替えをなめらかにする（対応ブラウザのみ） */
+@view-transition {
+  navigation: auto;
+}

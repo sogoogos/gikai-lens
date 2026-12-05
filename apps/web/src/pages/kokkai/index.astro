@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import { currentMembers, ds, seatTotal } from "../../lib/data.ts";
+import { urls } from "../../lib/urls.ts";
+
+const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
+---
+
+<Base
+  title="国会（衆議院・参議院）の議員と議席｜議会レンズ"
+  description="衆議院・参議院の議席図、会派別の人数、議員の一覧。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+  ]}
+>
+  <div class="container page">
+    <h1>国会</h1>
+    <ul class="chambers">
+      {
+        chambers.map((c) => (
+          <li class="card">
+            <h2>
+              <a href={urls.chamber(c)}>{c.name}</a>
+            </h2>
+            <p class="sub num">
+              定数 {seatTotal(c)} ／ 現員 {currentMembers(c).length}人
+            </p>
+            <p>
+              <a href={urls.members(c)}>議員の一覧</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: 20px;
+    padding-top: 16px;
+  }
+  .chambers {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  @media (min-width: 768px) {
+    .chambers {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .chambers li {
+    display: grid;
+    gap: 8px;
+  }
+</style>

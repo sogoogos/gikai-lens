@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from "astro";
+import ChamberPage from "../../../../components/ChamberPage.astro";
+import { lensesFor } from "../../../../lib/chamber-view.ts";
+import { ds } from "../../../../lib/data.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug)
+    .flatMap((chamber) =>
+      lensesFor(chamber)
+        .filter((l) => l.slug !== null)
+        .map((lens) => ({
+          params: { chamber: chamber.slug as string, lens: lens.slug as string },
+          props: { chamber, lens },
+        })),
+    )) satisfies GetStaticPaths;
+
+const { chamber, lens } = Astro.props;
+---
+
+<ChamberPage chamber={chamber} lens={lens} />

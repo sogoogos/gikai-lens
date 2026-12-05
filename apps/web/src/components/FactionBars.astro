@@ -1,0 +1,114 @@
+---
+/**
+ * 会派別の該当数バー。薄い帯が会派の人数、濃い帯が該当数（すべての会派で同じ尺度）。
+ * 増減や良し悪しを表す色は使わない。
+ */
+import type { ChamberView } from "../lib/chamber-view.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  view: ChamberView;
+}
+const { view } = Astro.props;
+const isAll = view.lens.predicate === "all";
+const max = Math.max(1, ...view.factions.map((f) => f.count));
+const w = (n: number) => ((n / max) * 100).toFixed(2);
+---
+
+<div>
+  <h2 class="card-title">{isAll ? "会派別の人数" : `会派別の該当数（${view.lens.label}）`}</h2>
+  <ul class="rows">
+    {
+      view.factions.map(({ faction, count, tally }) => (
+        <li>
+          <div class="line">
+            <span class={`swatch bg-${faction.colorToken}`} aria-hidden="true" />
+            <a href={urls.faction(faction)} class="name">
+              {faction.shortName}
+            </a>
+            <span class="value num">
+              {isAll ? (
+                <>
+                  {count}
+                  <span class="sub unit">人</span>
+                </>
+              ) : (
+                <>
+                  {tally.matched}
+                  <span class="sub unit">
+                    人 / {count}人{tally.unknown > 0 && `（データなし${tally.unknown}）`}
+                  </span>
+                </>
+              )}
+            </span>
+          </div>
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="0" y="0" width={w(count)} height="8" rx="2" class="track" />
+            <rect
+              x="0"
+              y="0"
+              width={w(isAll ? count : tally.matched)}
+              height="8"
+              rx="2"
+              class={`fill-${faction.colorToken}`}
+            />
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    !isAll && (
+      <p class="small sub note">
+        全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人。割合は「データなし」を除いた人数を分母にしています。
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .rows {
+    display: grid;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .name {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .name:hover {
+    text-decoration: underline;
+  }
+  .value {
+    margin-left: auto;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .unit {
+    font-weight: 400;
+    font-size: 12px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 8px;
+  }
+  .track {
+    fill: var(--bg-subtle);
+    stroke: var(--border);
+    stroke-width: 0.3;
+  }
+  .note {
+    margin-top: 16px;
+  }
+</style>

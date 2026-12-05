@@ -1,0 +1,157 @@
+---
+/** 議場ビュー（院のトップ＝レンズ「すべて」と、各レンズのページで共用） */
+import { ratio } from "@gikai-lens/core";
+import type { Chamber, Lens } from "@gikai-lens/schema";
+import Base from "../layouts/Base.astro";
+import { buildChamberView } from "../lib/chamber-view.ts";
+import { assemblyById, get, lastmodOf } from "../lib/data.ts";
+import { formatPercent } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+import FactionBars from "./FactionBars.astro";
+import LensNav from "./LensNav.astro";
+import MemberTable from "./MemberTable.astro";
+import SeatChart from "./SeatChart.astro";
+
+interface Props {
+  chamber: Chamber;
+  lens: Lens;
+}
+const { chamber, lens } = Astro.props;
+const view = buildChamberView(chamber, lens);
+const assembly = get(assemblyById, chamber.assemblyId);
+const isAll = lens.predicate === "all";
+const pct = formatPercent(ratio(view.tally));
+
+const title = isAll
+  ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
+  : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
+const description = isAll
+  ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
+  : `${lens.definition} ${chamber.name}で該当するのは${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）。`;
+
+const breadcrumbs = [
+  { name: "トップ", href: "/" },
+  { name: assembly.name, href: `${assembly.urlBase}/` },
+  { name: chamber.name, href: urls.chamber(chamber) },
+  ...(isAll ? [] : [{ name: `レンズ：${lens.label}`, href: urls.lens(chamber, lens) }]),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  updatedAt={lastmodOf(`chamber:${chamber.id}`)}
+>
+  <div class="container page">
+    <header class="head">
+      <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
+      <p class="sub">
+        {
+          isAll
+            ? `定数${view.seatTotal}・現員${view.memberCount}人${view.vacancies > 0 ? `（欠員${view.vacancies}）` : ""}。レンズを選ぶと、条件に当てはまる議員の席が強調されます。`
+            : `該当 ${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`
+        }
+      </p>
+    </header>
+
+    <LensNav chamber={chamber} lenses={view.lenses} current={lens} />
+
+    <div class="grid">
+      <section class="card chart-card" id="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h" class="visually-hidden">議席図</h2>
+        <p class="definition small">
+          <strong>{isAll ? "すべての議員" : `「${lens.label}」の定義`}</strong>
+          {!isAll && <span>{lens.definition}</span>}
+        </p>
+        <SeatChart view={view} />
+        <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>
+      </section>
+
+      <section class="card">
+        <FactionBars view={view} />
+      </section>
+    </div>
+
+    <section class="card" id="members" aria-labelledby="members-h">
+      <h2 id="members-h" class="card-title">
+        {isAll ? `${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する議員（${view.tally.matched}人）`}
+      </h2>
+      {
+        isAll ? (
+          <p>
+            <a class="btn" href={urls.members(chamber)}>
+              議員の一覧を見る（{view.memberCount}人）
+            </a>
+          </p>
+        ) : (
+          <>
+            <MemberTable
+              members={view.matched}
+              extra={lens.predicate}
+              caption={`「${lens.label}」に該当する${chamber.name}議員`}
+              captionHidden
+            />
+            {view.unknown.length > 0 && (
+              <details class="unknown">
+                <summary>データなし（{view.unknown.length}人）</summary>
+                <p class="small sub">出典で確認できず、該当・非該当を判定していない議員です。</p>
+                <MemberTable
+                  members={view.unknown}
+                  caption={`「${lens.label}」の判定に必要なデータがない${chamber.name}議員`}
+                  captionHidden
+                />
+              </details>
+            )}
+          </>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 16px;
+  }
+  .head {
+    display: grid;
+    gap: 6px;
+  }
+  .head h1 {
+    font-size: 26px;
+  }
+  /* minmax(0, 1fr)：横に広い表やレンズの列があってもページ幅を超えない（中で横スクロール） */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+  .definition {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+  .skip {
+    margin-top: 8px;
+  }
+  .unknown {
+    margin-top: 20px;
+  }
+  .unknown summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+  }
+</style>
