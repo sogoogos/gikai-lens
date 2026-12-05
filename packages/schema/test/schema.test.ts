@@ -1,0 +1,203 @@
+import { describe, expect, it } from "vitest";
+import {
+  Chamber,
+  Counterparty,
+  FinanceItem,
+  Hereditary,
+  Lens,
+  Person,
+  SelfReportedTag,
+  Source,
+} from "../src/index.ts";
+
+const ref = { sourceId: "src-sample-profile" };
+
+const person = {
+  id: "m1",
+  slug: "m1-kakuu-no1",
+  name: { value: "架空の議員 No.1", ...ref },
+  nameKana: { value: "かくうのぎいん", ...ref },
+  birthDate: { value: "1970-04-01", ...ref },
+  gender: { value: null, ...ref },
+  career: [
+    {
+      value: { start: "1993", end: null, text: "〇〇大学 卒業", category: "education" },
+      ...ref,
+    },
+  ],
+  hereditary: { value: { hasRelative: false, relatives: [] }, ...ref },
+  exBureaucrat: { value: { isExBureaucrat: false, organizations: [] }, ...ref },
+  photo: null,
+  selfReportedTags: [],
+};
+
+describe("Source", () => {
+  it("正しい出典を受け付ける", () => {
+    const r = Source.safeParse({
+      id: "src-sample-profile",
+      url: "https://example.com/sample/profile",
+      title: "サンプルデータ（架空）",
+      publisher: "議会レンズ",
+      retrievedAt: "2026-12-01",
+      licenseId: "sample",
+    });
+    expect(r.success).toBe(true);
+  });
+
+  it("取得日が日付でなければ落とす", () => {
+    const r = Source.safeParse({
+      id: "src-x",
+      url: "https://example.com/",
+      title: "x",
+      publisher: "x",
+      retrievedAt: "2026/12/01",
+      licenseId: "other",
+    });
+    expect(r.success).toBe(false);
+  });
+});
+
+describe("Person", () => {
+  it("正しい人物を受け付ける（欠損は value=null で表す）", () => {
+    expect(Person.safeParse(person).success).toBe(true);
+  });
+
+  it("slug が id で始まらなければ落とす", () => {
+    expect(Person.safeParse({ ...person, slug: "m2-kakuu" }).success).toBe(false);
+  });
+
+  it("ID に先頭ゼロを付けない", () => {
+    expect(Person.safeParse({ ...person, id: "m01", slug: "m01-kakuu" }).success).toBe(false);
+  });
+
+  it("未知のフィールド（タイプミス）を落とす", () => {
+    expect(Person.safeParse({ ...person, nickname: "x" }).success).toBe(false);
+  });
+
+  it("出典のない値を落とす", () => {
+    expect(Person.safeParse({ ...person, name: { value: "x" } }).success).toBe(false);
+  });
+
+  it("ふりがなに漢字を含めると落とす", () => {
+    const bad = { ...person, nameKana: { value: "架空", ...ref } };
+    expect(Person.safeParse(bad).success).toBe(false);
+  });
+});
+
+describe("Hereditary", () => {
+  it("親等は3親等まで", () => {
+    const r = Hereditary.safeParse({
+      hasRelative: true,
+      relatives: [{ relation: "曾祖父", degree: 3, name: "x", offices: ["衆議院議員"] }],
+    });
+    expect(r.success).toBe(true);
+    const r4 = Hereditary.safeParse({
+      hasRelative: true,
+      relatives: [{ relation: "x", degree: 4, name: "x", offices: ["衆議院議員"] }],
+    });
+    expect(r4.success).toBe(false);
+  });
+
+  it("hasRelative と relatives の矛盾を落とす", () => {
+    expect(Hereditary.safeParse({ hasRelative: true, relatives: [] }).success).toBe(false);
+  });
+});
+
+describe("SelfReportedTag", () => {
+  it("# 付きで保存しない", () => {
+    const tag = {
+      text: "#地元出身",
+      reportedAt: "2026-11-01",
+      reporter: { office: "架空の議員 No.1 事務所" },
+      verification: { method: "email", verifiedAt: "2026-11-02" },
+    };
+    expect(SelfReportedTag.safeParse(tag).success).toBe(false);
+    expect(SelfReportedTag.safeParse({ ...tag, text: "地元出身" }).success).toBe(true);
+  });
+});
+
+describe("Chamber", () => {
+  const base = {
+    id: "kokkai-shugiin",
+    assemblyId: "kokkai",
+    slug: "shugiin",
+    name: "衆議院",
+    shortName: "衆院",
+    termYears: 4,
+  };
+
+  it("定数の内訳の合計が total と一致する", () => {
+    const ok = Chamber.safeParse({
+      ...base,
+      seatCounts: [
+        {
+          value: {
+            from: "2017-07-16",
+            to: null,
+            total: 465,
+            breakdown: [
+              { kind: "single-member", count: 289 },
+              { kind: "pr-block", count: 176 },
+            ],
+          },
+          ...ref,
+        },
+      ],
+    });
+    expect(ok.success).toBe(true);
+  });
+
+  it("内訳の合計が合わなければ落とす", () => {
+    const bad = Chamber.safeParse({
+      ...base,
+      seatCounts: [
+        {
+          value: {
+            from: "2017-07-16",
+            to: null,
+            total: 465,
+            breakdown: [{ kind: "single-member", count: 289 }],
+          },
+          ...ref,
+        },
+      ],
+    });
+    expect(bad.success).toBe(false);
+  });
+});
+
+describe("Lens", () => {
+  it("未知の判定方法を落とす", () => {
+    const lens = {
+      id: "lens-x",
+      slug: "x",
+      chamberIds: ["kokkai-shugiin"],
+      predicate: "good-politician",
+      label: "x",
+      definition: "x",
+      order: 1,
+    };
+    expect(Lens.safeParse(lens).success).toBe(false);
+  });
+});
+
+describe("政治資金：個人寄附者名を保存できない", () => {
+  it("個人の相手方に name を付けると落とす", () => {
+    expect(Counterparty.safeParse({ kind: "individual", name: "山田太郎" }).success).toBe(false);
+    expect(Counterparty.safeParse({ kind: "individual" }).success).toBe(true);
+  });
+
+  it("明細でも同じ", () => {
+    const item = {
+      orgId: "org-1",
+      category: "個人からの寄附",
+      amount: { value: 100000, sourceId: "src-sample-finance", locator: "p.3" },
+      counterparty: { kind: "individual", name: "山田太郎" },
+    };
+    expect(FinanceItem.safeParse(item).success).toBe(false);
+  });
+
+  it("企業・団体名は保存できる", () => {
+    expect(Counterparty.safeParse({ kind: "organization", name: "A株式会社" }).success).toBe(true);
+  });
+});

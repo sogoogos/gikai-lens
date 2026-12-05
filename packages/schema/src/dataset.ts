@@ -1,0 +1,69 @@
+import { z } from "zod";
+import { Assembly, Chamber } from "./assembly.ts";
+import { Lens } from "./lens.ts";
+import { Membership } from "./membership.ts";
+import { Committee, District, Election, Faction, Party, Role } from "./organization.ts";
+import { Person } from "./person.ts";
+import { PostalTable } from "./postal.ts";
+import { IsoDate, Sha256 } from "./primitives.ts";
+import { Source } from "./source.ts";
+
+export const SCHEMA_VERSION = 1;
+
+/** データセットの種別。sample と real を混ぜないための目印 */
+export const Manifest = z.strictObject({
+  mode: z.enum(["real", "sample"]),
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  generatedAt: IsoDate,
+  description: z.string().min(1),
+});
+export type Manifest = z.infer<typeof Manifest>;
+
+/**
+ * ページごとのデータ更新日（sitemap の lastmod と「データ更新日」に使う）。
+ * hash はそのページが表示するデータの内容ハッシュで、変わったときだけ updatedAt を更新する。
+ */
+export const PageLastmod = z.record(
+  z.string().min(1),
+  z.strictObject({ hash: Sha256, updatedAt: IsoDate }),
+);
+export type PageLastmod = z.infer<typeof PageLastmod>;
+
+/** data/{normalized|sample}/ 全体を読み込んだもの */
+export type Dataset = {
+  manifest: Manifest;
+  sources: Source[];
+  assemblies: Assembly[];
+  chambers: Chamber[];
+  parties: Party[];
+  elections: Election[];
+  lenses: Lens[];
+  factions: Faction[];
+  districts: District[];
+  committees: Committee[];
+  memberships: Membership[];
+  people: Person[];
+  roles: Role[];
+  postal: PostalTable;
+  pageLastmod: PageLastmod;
+};
+
+/** ファイル名とスキーマの対応（ローダーと JSON Schema 出力で共有） */
+export const FILE_SCHEMAS = {
+  "manifest.json": Manifest,
+  "sources.json": z.array(Source),
+  "assemblies.json": z.array(Assembly),
+  "chambers.json": z.array(Chamber),
+  "parties.json": z.array(Party),
+  "elections.json": z.array(Election),
+  "lenses.json": z.array(Lens),
+  "roles.json": z.array(Role),
+  "page-lastmod.json": PageLastmod,
+  "postal/areas.json": PostalTable,
+  // 院ごとのディレクトリ（kokkai/shugiin/ など。一院制の地方議会は pref/13/ など）
+  "{chamber}/factions.json": z.array(Faction),
+  "{chamber}/districts.json": z.array(District),
+  "{chamber}/committees.json": z.array(Committee),
+  "{chamber}/memberships.json": z.array(Membership),
+  "people/{id}.json": Person,
+} as const;
