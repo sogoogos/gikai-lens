@@ -1,0 +1,68 @@
+import type {
+  Affiliation,
+  Chamber,
+  Dataset,
+  Faction,
+  Membership,
+  Person,
+  SeatCountPeriod,
+} from "@gikai-lens/schema";
+
+/** 日付 d が [from, to] に入るか（to=null は現在も継続） */
+export function within(d: string, from: string, to: string | null): boolean {
+  return from <= d && (to === null || d <= to);
+}
+
+/** 基準日時点の定数 */
+export function seatCountAt(chamber: Chamber, refDate: string): SeatCountPeriod | null {
+  for (const s of chamber.seatCounts) {
+    if (s.value && within(refDate, s.value.from, s.value.to)) return s.value;
+  }
+  return null;
+}
+
+/** 基準日時点で在職中の在職記録 */
+export function currentMemberships(
+  ds: Pick<Dataset, "memberships">,
+  chamberId: string,
+  refDate: string,
+): Membership[] {
+  return ds.memberships.filter((m) => m.chamberId === chamberId && within(refDate, m.from, m.to));
+}
+
+/** 基準日時点の所属（会派・政党） */
+export function affiliationAt(m: Membership, refDate: string): Affiliation | null {
+  for (const a of m.affiliations) {
+    if (a.value && within(refDate, a.value.from, a.value.to)) return a.value;
+  }
+  return null;
+}
+
+/** id → エンティティ の索引 */
+export function indexBy<T, K extends keyof T>(items: T[], key: K): Map<T[K], T> {
+  const map = new Map<T[K], T>();
+  for (const item of items) map.set(item[key], item);
+  return map;
+}
+
+/** 日本語の五十音順で並べる比較関数 */
+const collator = new Intl.Collator("ja");
+export function compareKana(a: string, b: string): number {
+  return collator.compare(a, b);
+}
+
+/** 人のふりがな（データなしは空文字） */
+export function kanaOf(p: Person): string {
+  return p.nameKana.value ?? "";
+}
+
+/**
+ * 議席図での会派の並び順：議席数の多い順（同数なら名前の五十音順）。
+ * 左右の位置に政治的な意味は持たせない。
+ */
+export function orderFactionsBySize(factions: Faction[], counts: Map<string, number>): Faction[] {
+  return [...factions].sort(
+    (a, b) =>
+      (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || compareKana(a.shortName, b.shortName),
+  );
+}

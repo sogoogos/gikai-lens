@@ -1,0 +1,126 @@
+/**
+ * 半円の議席図（模式図）の配置。実際の議場の座席とは異なる。
+ *
+ * 1. 同心円の行を作る（既定11行）
+ * 2. 各行の席数を半径に比例配分する（最大剰余法で合計＝定数を保証）
+ * 3. 全席を角度順（左→右）に並べる
+ * 4. 左から順にグループ（会派）へ割り当てる
+ *
+ * 座標は外周半径1の単位系。中心 (0,0)、x は左が負、y は上が正（0〜1）。
+ */
+
+export type SeatPosition = {
+  /** 左から数えた通し番号（0始まり） */
+  index: number;
+  row: number;
+  x: number;
+  y: number;
+  /** ラジアン。π が左端、0 が右端 */
+  angle: number;
+};
+
+export type HemicycleLayout = {
+  seats: SeatPosition[];
+  /** 席（円）の半径 */
+  seatRadius: number;
+  rows: number;
+  innerRadius: number;
+};
+
+export type LayoutOptions = {
+  rows?: number;
+  /** 内周の半径（外周＝1に対する比） */
+  innerRadius?: number;
+};
+
+/** 最大剰余法で total を weights の比に配分する */
+export function apportion(total: number, weights: number[]): number[] {
+  const sum = weights.reduce((s, w) => s + w, 0);
+  if (sum <= 0) throw new Error("weights の合計が0");
+  const ideal = weights.map((w) => (total * w) / sum);
+  const counts = ideal.map(Math.floor);
+  let rest = total - counts.reduce((s, c) => s + c, 0);
+  const order = ideal
+    .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+    // 剰余が同じなら外側（i が大きい）を優先し、毎回同じ結果にする
+    .sort((a, b) => b.frac - a.frac || b.i - a.i);
+  for (const { i } of order) {
+    if (rest <= 0) break;
+    counts[i] = (counts[i] ?? 0) + 1;
+    rest--;
+  }
+  return counts;
+}
+
+/** 席数に応じた行数（少ない議会でも潰れないように） */
+export function defaultRows(total: number): number {
+  if (total <= 0) return 0;
+  return Math.max(1, Math.min(11, Math.round(Math.sqrt(total / 3.8))));
+}
+
+export function layoutHemicycle(total: number, options: LayoutOptions = {}): HemicycleLayout {
+  if (!Number.isInteger(total) || total < 0) throw new Error(`席数が不正: ${total}`);
+  const rows = Math.min(options.rows ?? defaultRows(total), Math.max(total, 1));
+  const innerRadius = options.innerRadius ?? 0.38;
+  if (total === 0) return { seats: [], seatRadius: 0, rows: 0, innerRadius };
+
+  const radii = Array.from({ length: rows }, (_, i) =>
+    rows === 1 ? (innerRadius + 1) / 2 : innerRadius + ((1 - innerRadius) * i) / (rows - 1),
+  );
+  const perRow = apportion(total, radii);
+
+  const raw: Omit<SeatPosition, "index">[] = [];
+  perRow.forEach((n, row) => {
+    const r = radii[row] ?? 1;
+    for (let k = 0; k < n; k++) {
+      const angle = n === 1 ? Math.PI / 2 : Math.PI * (1 - k / (n - 1));
+      raw.push({ row, angle, x: r * Math.cos(angle), y: r * Math.sin(angle) });
+    }
+  });
+
+  // 角度の大きい順（左→右）。同じ角度なら内側から
+  raw.sort((a, b) => b.angle - a.angle || a.row - b.row);
+  const seats = raw.map((s, index) => ({ index, ...s }));
+
+  // 隣の席と重ならない半径
+  const radialGap = rows === 1 ? 1 - innerRadius : (1 - innerRadius) / (rows - 1);
+  let arcGap = Number.POSITIVE_INFINITY;
+  perRow.forEach((n, row) => {
+    if (n > 1) arcGap = Math.min(arcGap, chord(radii[row] ?? 1, Math.PI / (n - 1)));
+  });
+  const seatRadius = 0.42 * Math.min(radialGap, arcGap);
+
+  return { seats, seatRadius, rows, innerRadius };
+}
+
+function chord(r: number, theta: number): number {
+  return 2 * r * Math.sin(theta / 2);
+}
+
+export type SeatGroup<K> = { key: K; count: number };
+
+/**
+ * 左から順にグループへ席を割り当てる。席が余った分は「欠員」（key=null）として右端に置く。
+ */
+export function assignSeats<K>(
+  layout: HemicycleLayout,
+  groups: SeatGroup<K>[],
+): { seat: SeatPosition; key: K | null }[] {
+  const needed = groups.reduce((s, g) => s + g.count, 0);
+  if (needed > layout.seats.length) {
+    throw new Error(`議席数 ${layout.seats.length} に対して ${needed} 人を割り当てようとした`);
+  }
+  const out: { seat: SeatPosition; key: K | null }[] = [];
+  let i = 0;
+  for (const g of groups) {
+    for (let c = 0; c < g.count; c++) {
+      const seat = layout.seats[i++];
+      if (seat) out.push({ seat, key: g.key });
+    }
+  }
+  for (; i < layout.seats.length; i++) {
+    const seat = layout.seats[i];
+    if (seat) out.push({ seat, key: null });
+  }
+  return out;
+}

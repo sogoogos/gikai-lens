@@ -1,0 +1,175 @@
+import type { Dataset } from "@gikai-lens/schema";
+import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
+
+/** オブジェクトの中の sourceId をすべて集める */
+function collectSourceIds(value: unknown, out: Set<string>): void {
+  if (Array.isArray(value)) {
+    for (const v of value) collectSourceIds(v, out);
+  } else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === "sourceId" && typeof v === "string") out.add(v);
+      else collectSourceIds(v, out);
+    }
+  }
+}
+
+function duplicates(values: string[]): string[] {
+  const seen = new Set<string>();
+  const dup = new Set<string>();
+  for (const v of values) {
+    if (seen.has(v)) dup.add(v);
+    seen.add(v);
+  }
+  return [...dup];
+}
+
+/**
+ * スキーマ検証（zod）の後に行う、ファイルをまたいだ整合性チェック。
+ * 問題があればメッセージの配列を返す（空なら合格）。
+ */
+export function checkIntegrity(ds: Dataset, refDate: string): string[] {
+  const errors: string[] = [];
+  const err = (m: string) => errors.push(m);
+
+  // --- ID の重複 ---
+  const idSets: [string, string[]][] = [
+    ["sources", ds.sources.map((x) => x.id)],
+    ["assemblies", ds.assemblies.map((x) => x.id)],
+    ["chambers", ds.chambers.map((x) => x.id)],
+    ["parties", ds.parties.map((x) => x.id)],
+    ["elections", ds.elections.map((x) => x.id)],
+    ["lenses", ds.lenses.map((x) => x.id)],
+    ["factions", ds.factions.map((x) => x.id)],
+    ["districts", ds.districts.map((x) => x.id)],
+    ["committees", ds.committees.map((x) => x.id)],
+    ["memberships", ds.memberships.map((x) => x.id)],
+    ["people", ds.people.map((x) => x.id)],
+    ["people.slug", ds.people.map((x) => x.slug)],
+    ["roles", ds.roles.map((x) => x.id)],
+  ];
+  for (const [name, ids] of idSets) {
+    for (const d of duplicates(ids)) err(`${name}: ID が重複 ${d}`);
+  }
+
+  // --- サンプルと実データの混在防止 ---
+  for (const s of ds.sources) {
+    const isSample = s.id.startsWith("src-sample-") || s.licenseId === "sample";
+    if (
+      ds.manifest.mode === "sample" &&
+      !(s.id.startsWith("src-sample-") && s.licenseId === "sample")
+    ) {
+      err(`sample モードに実データの出典が混在: ${s.id}`);
+    }
+    if (ds.manifest.mode === "real" && isSample) {
+      err(`real モードにサンプルの出典が混在: ${s.id}`);
+    }
+  }
+
+  // --- 出典の参照 ---
+  const sourceIds = new Set(ds.sources.map((s) => s.id));
+  const used = new Set<string>();
+  collectSourceIds(
+    [
+      ds.chambers,
+      ds.parties,
+      ds.elections,
+      ds.districts,
+      ds.memberships,
+      ds.people,
+      ds.roles,
+      ds.postal,
+    ],
+    used,
+  );
+  for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
+  for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
+
+  // --- エンティティ間の参照 ---
+  const assemblyIds = new Set(ds.assemblies.map((x) => x.id));
+  const chamberIds = new Set(ds.chambers.map((x) => x.id));
+  const partyIds = new Set(ds.parties.map((x) => x.id));
+  const personIds = new Set(ds.people.map((x) => x.id));
+  const factionById = new Map(ds.factions.map((x) => [x.id, x]));
+  const districtById = new Map(ds.districts.map((x) => [x.id, x]));
+  const committeeIds = new Set(ds.committees.map((x) => x.id));
+  const electionIds = new Set(ds.elections.map((x) => x.id));
+
+  for (const c of ds.chambers) {
+    if (!assemblyIds.has(c.assemblyId)) err(`chamber ${c.id}: 議会 ${c.assemblyId} がない`);
+  }
+  for (const f of ds.factions) {
+    if (!chamberIds.has(f.chamberId)) err(`faction ${f.id}: 院 ${f.chamberId} がない`);
+    for (const p of f.partyIds) if (!partyIds.has(p)) err(`faction ${f.id}: 政党 ${p} がない`);
+  }
+  for (const d of ds.districts) {
+    if (!chamberIds.has(d.chamberId)) err(`district ${d.id}: 院 ${d.chamberId} がない`);
+    if (d.parentId !== null && !districtById.has(d.parentId)) {
+      err(`district ${d.id}: 親 ${d.parentId} がない`);
+    }
+  }
+  for (const c of ds.committees) {
+    if (!chamberIds.has(c.chamberId)) err(`committee ${c.id}: 院 ${c.chamberId} がない`);
+  }
+  for (const e of ds.elections) {
+    if (!chamberIds.has(e.chamberId)) err(`election ${e.id}: 院 ${e.chamberId} がない`);
+  }
+  for (const m of ds.memberships) {
+    const where = `membership ${m.id}`;
+    if (!personIds.has(m.personId)) err(`${where}: 人 ${m.personId} がない`);
+    if (!chamberIds.has(m.chamberId)) err(`${where}: 院 ${m.chamberId} がない`);
+    if (m.electionId !== null && !electionIds.has(m.electionId)) {
+      err(`${where}: 選挙 ${m.electionId} がない`);
+    }
+    const d = m.districtId.value ? districtById.get(m.districtId.value) : undefined;
+    if (m.districtId.value && !d) err(`${where}: 選挙区 ${m.districtId.value} がない`);
+    if (d && d.chamberId !== m.chamberId) err(`${where}: 選挙区 ${d.id} が別の院`);
+    for (const a of m.affiliations) {
+      if (!a.value) continue;
+      const f = factionById.get(a.value.factionId);
+      if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
+      else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
+      if (a.value.partyId !== null && !partyIds.has(a.value.partyId)) {
+        err(`${where}: 政党 ${a.value.partyId} がない`);
+      }
+    }
+  }
+  for (const r of ds.roles) {
+    if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);
+    if (r.kind === "committee" && (r.orgId === null || !committeeIds.has(r.orgId))) {
+      err(`role ${r.id}: 委員会 ${r.orgId} がない`);
+    }
+    if (r.kind === "party" && (r.orgId === null || !partyIds.has(r.orgId))) {
+      err(`role ${r.id}: 政党 ${r.orgId} がない`);
+    }
+  }
+  for (const l of ds.lenses) {
+    for (const c of l.chamberIds) if (!chamberIds.has(c)) err(`lens ${l.id}: 院 ${c} がない`);
+  }
+  for (const c of ds.chambers) {
+    const all = ds.lenses.filter((l) => l.predicate === "all" && l.chamberIds.includes(c.id));
+    const hasAnyLens = ds.lenses.some((l) => l.chamberIds.includes(c.id));
+    if (hasAnyLens && all.length !== 1) err(`chamber ${c.id}: 「すべて」レンズがちょうど1つ必要`);
+  }
+  for (const a of ds.postal.areas) {
+    for (const d of a.districtIds) {
+      if (!districtById.has(d)) err(`postal ${a.postalCode}: 選挙区 ${d} がない`);
+    }
+  }
+
+  // --- 定数との整合 ---
+  for (const c of ds.chambers) {
+    const seats = seatCountAt(c, refDate);
+    const current = currentMemberships(ds, c.id, refDate);
+    if (!seats) {
+      if (current.length > 0) err(`chamber ${c.id}: 基準日 ${refDate} の定数がない`);
+      continue;
+    }
+    if (current.length > seats.total) {
+      err(`chamber ${c.id}: 現員 ${current.length} が定数 ${seats.total} を超える`);
+    }
+    const perPerson = duplicates(current.map((m) => m.personId));
+    for (const p of perPerson) err(`chamber ${c.id}: ${p} が同時に複数の在職記録を持つ`);
+  }
+
+  return errors;
+}
