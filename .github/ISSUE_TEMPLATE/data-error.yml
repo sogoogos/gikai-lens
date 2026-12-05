@@ -1,0 +1,60 @@
+name: データの誤り報告
+description: サイトに表示されているデータの誤りを報告する
+title: "[データの誤り] "
+labels: ["data-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。根拠を確認できたものから訂正します。
+        **ご自身や第三者の個人的な連絡先・住所などは書かないでください**（この Issue は公開されます）。
+  - type: input
+    id: page
+    attributes:
+      label: 該当ページの URL
+      placeholder: https://…/kokkai/shugiin/members/m123-…/
+    validations:
+      required: true
+  - type: input
+    id: member
+    attributes:
+      label: 該当する議員（または選挙区・会派など）
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: 誤っている項目
+      placeholder: 例：当選回数、所属委員会、生年月日
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: いま表示されている値
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: 正しい値
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠の URL
+      description: 公式サイト・公的資料など、誰でも確認できる資料の URL を書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 補足
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 編集方針（docs/editorial-policy.md）を読みました
+          required: true

@@ -1,0 +1,39 @@
+---
+import * as doc from "../../../../../docs/data-sources.md";
+import DocPage from "../../components/DocPage.astro";
+import { ds, isSample } from "../../lib/data.ts";
+import { formatDate } from "../../lib/format.ts";
+
+const { title, description, draft } = doc.frontmatter as {
+  title: string;
+  description: string;
+  draft?: boolean;
+};
+---
+
+<DocPage title={title} description={description} path="/about/data-sources/" draft={draft}>
+  <doc.Content />
+  <section class="card" slot="after" aria-labelledby="current-sources">
+    <h2 id="current-sources" class="card-title">
+      いま表示しているデータの出典（{ds.sources.length}件）{isSample && "：サンプル"}
+    </h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">資料名</th><th scope="col">発行者</th><th scope="col">取得日</th></tr>
+        </thead>
+        <tbody>
+          {
+            ds.sources.map((s) => (
+              <tr>
+                <td><a href={s.url} rel="noopener">{s.title}</a></td>
+                <td>{s.publisher}</td>
+                <td class="num">{formatDate(s.retrievedAt)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</DocPage>

@@ -1,10 +1,217 @@
 ---
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
+import { buildChamberView, lensesFor } from "../lib/chamber-view.ts";
+import { currentMembers, ds, seatTotal, shugiin } from "../lib/data.ts";
+import { urls } from "../lib/urls.ts";
+
+const all = lensesFor(shugiin).find((l) => l.predicate === "all");
+if (!all) throw new Error("「すべて」レンズがない");
+const view = buildChamberView(shugiin, all);
+const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
+
+const entrances = [
+  {
+    href: urls.chamber(shugiin),
+    title: "議場から",
+    text: `${shugiin.name}の${seatTotal(shugiin)}議席を議席図で。条件を選ぶと当てはまる議員の席が浮かび上がります。`,
+  },
+  {
+    href: urls.members(shugiin),
+    title: "議員から",
+    text: "五十音順の一覧から、議員の経歴・委員会・役職へ。",
+  },
+  {
+    href: urls.area(),
+    title: "地元から",
+    text: "郵便番号を入れると、あなたの地域の選挙区と議員がわかります。",
+  },
+  {
+    href: urls.search(),
+    title: "探す",
+    text: "議員の名前・選挙区・委員会などをサイト内で検索します。",
+  },
+];
 ---
 
-<Base title={`${siteConfig.name}｜${siteConfig.tagline}`} description={siteConfig.tagline}>
-  <div class="container">
-    <h1>{siteConfig.name}</h1>
+<Base
+  title={`${siteConfig.name}｜${siteConfig.tagline}`}
+  description={`${siteConfig.name}は、日本の議員を議席図・選挙区・人物の各方向から眺められるサイトです。すべての値に出典があり、点数やランキングはつけません。`}
+>
+  <div class="container page">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>
+          <span class="logo-text">{siteConfig.logoText}</span>
+          <span class="tagline">{siteConfig.name} — {siteConfig.tagline}</span>
+        </h1>
+        <p class="sub lead">
+          議員を、議場・選挙区・人物の各方向から眺めるためのサイトです。すべての値に出典があり、点数やランキングはつけません。自分で見て、自分で決めるための道具です。
+        </p>
+      </div>
+      <a class="card preview" href={urls.chamber(shugiin)} aria-label={`${shugiin.name}の議席図を見る`}>
+        <svg viewBox="0 0 1000 520" aria-hidden="true">
+          {
+            view.seats.map((s) => (
+              <circle
+                cx={s.x.toFixed(1)}
+                cy={s.y.toFixed(1)}
+                r={s.r.toFixed(1)}
+                class={s.member ? `fill-${s.colorToken}` : "vacant"}
+              />
+            ))
+          }
+        </svg>
+        <span class="preview-label small">
+          {shugiin.name}・現員 <span class="num">{currentMembers(shugiin).length}</span>人 →
+        </span>
+      </a>
+    </section>
+
+    <section aria-labelledby="h-entrances">
+      <h2 id="h-entrances" class="visually-hidden">入口</h2>
+      <ul class="entrances">
+        {
+          entrances.map((e) => (
+            <li>
+              <a class="card entrance" href={e.href}>
+                <span class="e-title">{e.title}</span>
+                <span class="small sub">{e.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-lens">
+      <h2 id="h-lens" class="card-title">議場レンズ</h2>
+      <p class="small sub">条件ごとに、当てはまる議員と議席図を見られます。</p>
+      <ul class="pills">
+        {
+          chambers.map((c) =>
+            lensesFor(c)
+              .filter((l) => l.slug)
+              .map((l) => (
+                <li>
+                  <a class="pill" href={urls.lens(c, l)}>
+                    {c.shortName}：{l.label}
+                  </a>
+                </li>
+              )),
+          )
+        }
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-principles">
+      <h2 id="h-principles" class="card-title">このサイトの約束</h2>
+      <ul class="principles">
+        <li><strong>中立</strong>：すべての議員に同じ項目を同じ深さで表示します。</li>
+        <li><strong>評価しない</strong>：点数・ランキング・良し悪しの色分けはしません。</li>
+        <li><strong>出典つき</strong>：すべての値から元の資料にたどれます。</li>
+        <li><strong>追跡しない</strong>：Cookie や広告の解析ツールを使いません。</li>
+      </ul>
+      <p class="small"><a href={urls.about("editorial-policy")}>編集方針を読む</a></p>
+    </section>
   </div>
 </Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+  }
+  .hero {
+    display: grid;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+  .hero h1 {
+    display: grid;
+    gap: 6px;
+  }
+  .logo-text {
+    font-family: var(--font-logo);
+    font-size: 40px;
+    letter-spacing: 0.04em;
+  }
+  .tagline {
+    font-size: 18px;
+    color: var(--text-sub);
+  }
+  .lead {
+    margin-top: 12px;
+    max-width: 36em;
+  }
+  .preview {
+    display: grid;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .preview svg {
+    width: 100%;
+    height: auto;
+  }
+  .preview .vacant {
+    fill: #fff;
+    stroke: var(--border-strong);
+    stroke-width: 1.4;
+  }
+  .preview-label {
+    justify-self: end;
+    color: var(--link);
+    font-weight: 700;
+  }
+  .entrances {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .entrance {
+    display: grid;
+    gap: 6px;
+    height: 100%;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .entrance:hover {
+    border-color: var(--text-sub);
+  }
+  .e-title {
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  .pills a.pill {
+    min-height: 36px;
+    text-decoration: none;
+    color: var(--link);
+    font-size: 13px;
+  }
+  .principles {
+    margin: 0 0 12px;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 6px;
+  }
+</style>

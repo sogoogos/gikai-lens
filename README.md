@@ -1,0 +1,57 @@
+# 議会レンズ（ぎかいレンズ）
+
+**議員と政治資金を、いろいろな角度から。**
+
+日本の議員（まずは国会議員）を、「議場（議席図）」「選挙区」「組織」「時間」など複数の入口から眺められる、オープンソースの静的サイトです。どこから入っても同じ議員のページにたどり着き、すべての値に出典がついています。
+
+愛称は **ギカレン**（`#ギカレン`）。
+
+> [!IMPORTANT]
+> 現在は開発中で、表示しているのは**架空のサンプルデータ**です。実在の議員・政党・地名・金額は含みません。
+
+## 方針
+
+- 中立：特定の政党・候補・政策を推したり貶めたりしない。全議員に同じ項目を同じ深さで表示する
+- 点数・ランキング・評価をしない
+- すべての値に出典（URL・取得日）をつける
+- 閲覧者の情報を第三者の広告事業者に送らない（Cookie なし、外部埋め込みなし）
+
+詳しくは [編集方針](docs/editorial-policy.md) を見てください。
+
+## 構成
+
+```
+apps/web/            Astro による静的サイト（Preact のアイランドは郵便番号検索のみ）
+packages/schema/     zod によるデータスキーマ（web と pipeline で共有）
+packages/core/       議席配置・レンズ判定・年齢・slug などの純粋関数
+packages/pipeline/   データの取得・検証・サンプル生成
+data/sample/         架空のサンプルデータ
+data/normalized/     検証済みの実データ（準備中）
+data/schema/         データの JSON Schema
+docs/                編集方針・データの出典・計画
+```
+
+## 開発
+
+Node.js 26 以上と pnpm 12 が必要です。
+
+```sh
+pnpm install
+pnpm dev                       # 開発サーバー（http://localhost:4321）
+pnpm build                     # 静的サイトを apps/web/dist に出力
+pnpm test                      # テスト
+pnpm data:validate data/sample # データの検証
+pnpm ci                        # lint・型チェック・テスト・データ検証・ビルドをまとめて実行
+```
+
+サイトが読むデータは環境変数 `DATA_DIR`（既定は `data/sample`）で切り替えます。サンプルデータでビルドしたサイトには「サンプルデータ（架空）」のバナーが出て、検索エンジンにも載りません。
+
+## 貢献
+
+データの誤りの報告や改善の提案を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。
+
+## ライセンス
+
+- コード：[MIT](LICENSE)
+- データ：出典ごとの利用条件に従います（[DATA_LICENSE.md](DATA_LICENSE.md)）
+- サイト独自の文章：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)

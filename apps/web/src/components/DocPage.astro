@@ -1,0 +1,87 @@
+---
+/** docs/*.md を本文にするページ */
+import Base from "../layouts/Base.astro";
+import DraftNotice from "./DraftNotice.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  draft?: boolean;
+}
+const { title, description, path, draft = false } = Astro.props;
+---
+
+<Base
+  title={`${title}｜議会レンズ`}
+  description={description}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+    { name: title, href: path },
+  ]}
+>
+  <div class="container page">
+    {draft && <DraftNotice />}
+    <article class="card prose">
+      <slot />
+    </article>
+    <slot name="after" />
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+    max-width: 880px;
+  }
+  .prose :global(h1) {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  .prose :global(h2) {
+    font-size: 18px;
+    margin: 32px 0 10px;
+  }
+  .prose :global(h3) {
+    font-size: 16px;
+    margin: 24px 0 8px;
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 12px;
+  }
+  .prose :global(li) {
+    margin-bottom: 4px;
+  }
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 8px 0 16px;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    border-bottom: 1px solid var(--border);
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    color: var(--text-sub);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+    background: var(--bg-subtle);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>

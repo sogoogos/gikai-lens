@@ -1,0 +1,63 @@
+---
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import EntityPage from "../../components/EntityPage.astro";
+---
+
+<EntityPage
+  title="データの誤りを報告する｜議会レンズ"
+  description="議会レンズのデータに誤りを見つけたときの報告方法。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+    { name: "誤りを報告する", href: "/about/report/" },
+  ]}
+  heading="データの誤りを報告する"
+  lead="誤りの報告は、訂正のためにとても助かります。"
+>
+  <section class="card steps">
+    <h2 class="card-title">報告に書いてほしいこと</h2>
+    <ol>
+      <li>誤りがあるページの URL（または議員の名前）</li>
+      <li>誤っている項目と、いま表示されている値</li>
+      <li>正しい値</li>
+      <li>根拠となる資料の URL（公式サイト・公的資料など、誰でも確認できるもの）</li>
+    </ol>
+    <p class="small sub">根拠を確認できたものから訂正します。ご自身や第三者の個人的な連絡先などは書かないでください。</p>
+  </section>
+
+  <section class="card ways">
+    <h2 class="card-title">報告の方法</h2>
+    <div class="way">
+      <h3>GitHub の Issue</h3>
+      <p>
+        <a class="btn btn-primary" href={siteConfig.repository.newIssueUrl}>「データの誤り報告」を書く</a>
+      </p>
+      <p class="small sub">GitHub のアカウントが必要です。報告の内容は公開されます。</p>
+    </div>
+    <div class="way">
+      <h3>メール</h3>
+      <p><a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a></p>
+      <p class="small sub">GitHub を使わない方はこちら。返信までに時間がかかることがあります。</p>
+    </div>
+  </section>
+</EntityPage>
+
+<style>
+  .steps ol {
+    margin: 0 0 12px;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 6px;
+  }
+  .ways {
+    display: grid;
+    gap: 20px;
+  }
+  .way {
+    display: grid;
+    gap: 6px;
+  }
+  .way h3 {
+    font-size: 15px;
+  }
+</style>

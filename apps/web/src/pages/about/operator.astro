@@ -1,0 +1,50 @@
+---
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import EntityPage from "../../components/EntityPage.astro";
+---
+
+<EntityPage
+  title="運営者情報｜議会レンズ"
+  description="議会レンズの運営者と連絡先。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+    { name: "運営者情報", href: "/about/operator/" },
+  ]}
+  heading="運営者情報"
+>
+  <section class="card">
+    <dl class="kv">
+      <dt>サイト名</dt>
+      <dd>{siteConfig.name}（{siteConfig.logoText}）</dd>
+      <dt>運営者</dt>
+      <dd>{siteConfig.operator.tradeName}</dd>
+      <dt>連絡先</dt>
+      <dd><a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a></dd>
+      <dt>ソースコード</dt>
+      <dd><a href={siteConfig.repository.url}>{siteConfig.repository.url}</a></dd>
+    </dl>
+    <p class="small sub note">
+      個人で運営しています。特定の政党・候補者・団体からの資金提供や依頼は受けていません。
+    </p>
+  </section>
+</EntityPage>
+
+<style>
+  .kv {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr);
+    gap: 10px 12px;
+    margin: 0;
+  }
+  .kv dt {
+    color: var(--text-sub);
+  }
+  .kv dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .note {
+    margin-top: 16px;
+  }
+</style>

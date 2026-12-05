@@ -1,0 +1,14 @@
+---
+import * as doc from "../../../../../docs/editorial-policy.md";
+import DocPage from "../../components/DocPage.astro";
+
+const { title, description, draft } = doc.frontmatter as {
+  title: string;
+  description: string;
+  draft?: boolean;
+};
+---
+
+<DocPage title={title} description={description} path="/about/editorial-policy/" draft={draft}>
+  <doc.Content />
+</DocPage>

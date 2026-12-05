@@ -1,0 +1,66 @@
+---
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import EntityPage from "../../components/EntityPage.astro";
+import { urls } from "../../lib/urls.ts";
+
+const pages = [
+  {
+    href: urls.about("editorial-policy"),
+    title: "編集方針",
+    text: "中立性・出典・評価をしないこと・プライバシーの原則",
+  },
+  {
+    href: urls.about("data-sources"),
+    title: "データの出典",
+    text: "どこからデータを取り、どう確認しているか",
+  },
+  {
+    href: urls.about("external-transmission"),
+    title: "外部送信について",
+    text: "閲覧者の情報がどこに送られるか",
+  },
+  { href: urls.about("report"), title: "誤りを報告する", text: "データの誤りの報告方法" },
+  { href: urls.about("operator"), title: "運営者情報", text: "運営者と連絡先" },
+];
+---
+
+<EntityPage
+  title="このサイトについて｜議会レンズ"
+  description={`${siteConfig.name}の編集方針・データの出典・外部送信・運営者情報。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+  ]}
+  heading="このサイトについて"
+  lead={siteConfig.tagline}
+>
+  <ul class="list">
+    {
+      pages.map((p) => (
+        <li class="card">
+          <a href={p.href}>{p.title}</a>
+          <p class="small sub">{p.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</EntityPage>
+
+<style>
+  .list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 768px) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .list a {
+    font-weight: 700;
+    font-size: 16px;
+  }
+</style>

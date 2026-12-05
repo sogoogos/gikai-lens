@@ -1,0 +1,25 @@
+---
+/** 運営者の確認前の文章に付ける表示（docs/*.md の frontmatter の draft: true） */
+---
+
+<p class="draft" role="note">
+  <strong>下書き</strong>この文章は運営者の確認前の下書きです。内容は変わる可能性があります。
+</p>
+
+<style>
+  .draft {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 10px 14px;
+    border: 1px dashed var(--text-sub);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-sub);
+    background: var(--bg);
+  }
+  .draft strong {
+    color: var(--text);
+    white-space: nowrap;
+  }
+</style>
