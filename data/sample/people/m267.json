@@ -1,0 +1,99 @@
+{
+  "id": "m267",
+  "slug": "m267-karioki-shizuka",
+  "name": {
+    "value": "仮置 静香",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき しずか",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-05-13",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "見本大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001-04",
+        "end": "2014",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-10-12",
+      "reporter": {
+        "office": "仮置 静香 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    },
+    {
+      "text": "環境",
+      "reportedAt": "2026-10-12",
+      "reporter": {
+        "office": "仮置 静香 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    },
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-10-12",
+      "reporter": {
+        "office": "仮置 静香 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    }
+  ]
+}

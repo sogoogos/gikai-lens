@@ -1,0 +1,99 @@
+{
+  "id": "m213",
+  "slug": "m213-reidai-yoshiyuki",
+  "name": {
+    "value": "例題 義之",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい よしゆき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1973-08-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1995-03",
+        "end": null,
+        "text": "模擬大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1995-04",
+        "end": "2008",
+        "text": "架空商事 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "デジタル",
+      "reportedAt": "2026-09-03",
+      "reporter": {
+        "office": "例題 義之 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-06"
+      }
+    },
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-09-03",
+      "reporter": {
+        "office": "例題 義之 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-06"
+      }
+    },
+    {
+      "text": "地域交通",
+      "reportedAt": "2026-09-03",
+      "reporter": {
+        "office": "例題 義之 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-06"
+      }
+    }
+  ]
+}

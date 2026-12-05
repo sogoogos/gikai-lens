@@ -1,0 +1,74 @@
+{
+  "id": "m544",
+  "slug": "m544-mihon-nanako",
+  "name": {
+    "value": "見本 菜々子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん ななこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1977-09-06",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1999-03",
+        "end": null,
+        "text": "見本大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": "2010",
+        "text": "F県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "試作 三郎",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

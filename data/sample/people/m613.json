@@ -1,0 +1,74 @@
+{
+  "id": "m613",
+  "slug": "m613-reidai-sakura",
+  "name": {
+    "value": "例題 さくら",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい さくら",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1978-07-21",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2000-03",
+        "end": null,
+        "text": "模擬大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2015",
+        "end": "2022",
+        "text": "G県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "例題 さくら",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

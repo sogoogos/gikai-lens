@@ -1,0 +1,67 @@
+{
+  "id": "m564",
+  "slug": "m564-karioki-emi",
+  "name": {
+    "value": "仮置 恵美",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき えみ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-09-10",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1985-04",
+        "end": "1997",
+        "text": "模擬省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1998",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "模擬省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

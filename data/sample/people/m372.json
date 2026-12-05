@@ -1,0 +1,74 @@
+{
+  "id": "m372",
+  "slug": "m372-mogi-naoki",
+  "name": {
+    "value": "模擬 直樹",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ なおき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1986-12-18",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2008-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2013",
+        "end": "2020",
+        "text": "G県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2021",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "模擬 理恵",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

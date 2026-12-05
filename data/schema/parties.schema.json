@@ -1,0 +1,84 @@
+{
+  "title": "parties.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "shortName": {
+        "type": "string",
+        "minLength": 1
+      },
+      "colorToken": {
+        "type": "string",
+        "enum": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8",
+          "c9",
+          "c10",
+          "neutral"
+        ]
+      },
+      "officialUrl": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "sourceId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "id",
+      "slug",
+      "name",
+      "shortName",
+      "colorToken",
+      "officialUrl"
+    ],
+    "additionalProperties": false
+  }
+}

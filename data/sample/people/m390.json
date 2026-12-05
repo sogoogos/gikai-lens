@@ -1,0 +1,67 @@
+{
+  "id": "m390",
+  "slug": "m390-kaku-takuya",
+  "name": {
+    "value": "架空 拓也",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう たくや",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1946-03-17",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1968-03",
+        "end": null,
+        "text": "試作大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1968-04",
+        "end": "1978",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

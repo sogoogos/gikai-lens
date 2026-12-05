@@ -1,0 +1,65 @@
+{
+  "id": "m302",
+  "slug": "m302-mogi-hiroyuki",
+  "name": {
+    "value": "模擬 博之",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ ひろゆき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1954-12-02",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1976-03",
+        "end": null,
+        "text": "見本大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1976-04",
+        "end": "1987",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

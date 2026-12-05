@@ -1,0 +1,64 @@
+{
+  "id": "m231",
+  "slug": "m231-mogi-susumu",
+  "name": {
+    "value": "模擬 進",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ すすむ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1984-12-10",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2006-03",
+        "end": null,
+        "text": "見本大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006-04",
+        "end": "2019",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

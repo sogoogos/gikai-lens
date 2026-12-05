@@ -1,0 +1,104 @@
+[
+  {
+    "id": "shugiin-a",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a",
+    "name": "A党",
+    "shortName": "A党",
+    "partyIds": [
+      "party-a"
+    ],
+    "colorToken": "c1",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-b",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b",
+    "name": "B党・無所属クラブ",
+    "shortName": "B党・無ク",
+    "partyIds": [
+      "party-b"
+    ],
+    "colorToken": "c2",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-c",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c",
+    "name": "C党",
+    "shortName": "C党",
+    "partyIds": [
+      "party-c"
+    ],
+    "colorToken": "c3",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-d",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d",
+    "name": "D党",
+    "shortName": "D党",
+    "partyIds": [
+      "party-d"
+    ],
+    "colorToken": "c4",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-e",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e",
+    "name": "E党",
+    "shortName": "E党",
+    "partyIds": [
+      "party-e"
+    ],
+    "colorToken": "c5",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-f",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f",
+    "name": "F党",
+    "shortName": "F党",
+    "partyIds": [
+      "party-f"
+    ],
+    "colorToken": "c6",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-g",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g",
+    "name": "G党",
+    "shortName": "G党",
+    "partyIds": [
+      "party-g"
+    ],
+    "colorToken": "c7",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-independent",
+    "chamberId": "kokkai-shugiin",
+    "slug": "independent",
+    "name": "無所属",
+    "shortName": "無所属",
+    "partyIds": [],
+    "colorToken": "neutral",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  }
+]

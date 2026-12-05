@@ -1,0 +1,108 @@
+{
+  "id": "m61",
+  "slug": "m61-mihon-kazunari",
+  "name": {
+    "value": "見本 一成",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん かずなり",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1975-06-16",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1997-03",
+        "end": null,
+        "text": "架空大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2017",
+        "end": "2024",
+        "text": "E県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "例題 太郎",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "デジタル",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "見本 一成 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-26"
+      }
+    },
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "見本 一成 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-26"
+      }
+    },
+    {
+      "text": "観光",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "見本 一成 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-26"
+      }
+    }
+  ]
+}

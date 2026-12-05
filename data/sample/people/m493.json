@@ -1,0 +1,62 @@
+{
+  "id": "m493",
+  "slug": "m493-karioki-kazuko",
+  "name": {
+    "value": "仮置 和子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき かずこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1965-08-06",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1987-03",
+        "end": null,
+        "text": "見本大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1987-04",
+        "end": "2006",
+        "text": "模擬省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2007",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

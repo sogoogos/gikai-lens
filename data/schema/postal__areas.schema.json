@@ -1,0 +1,68 @@
+{
+  "title": "postal/areas.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sourceId": {
+      "type": "string",
+      "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "postalCode": {
+            "type": "string",
+            "pattern": "^\\d{7}$"
+          },
+          "prefCode": {
+            "type": "string",
+            "pattern": "^(0[1-9]|[1-3]\\d|4[0-7])$"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          },
+          "municipalityName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "townName": {
+            "type": "string"
+          },
+          "districtIds": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "postalCode",
+          "prefCode",
+          "municipalityCode",
+          "municipalityName",
+          "townName",
+          "districtIds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sourceId",
+    "areas"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,67 @@
+{
+  "id": "m550",
+  "slug": "m550-mihon-osamu",
+  "name": {
+    "value": "見本 修",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん おさむ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1968-08-21",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1990-03",
+        "end": null,
+        "text": "試作大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1990-04",
+        "end": "2010",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2016",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

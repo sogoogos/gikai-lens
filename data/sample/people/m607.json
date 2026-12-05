@@ -1,0 +1,64 @@
+{
+  "id": "m607",
+  "slug": "m607-karioki-tatsuya",
+  "name": {
+    "value": "仮置 達也",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき たつや",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1975-12-10",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1997-03",
+        "end": null,
+        "text": "例題大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1997-04",
+        "end": "2007",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

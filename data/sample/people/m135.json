@@ -1,0 +1,62 @@
+{
+  "id": "m135",
+  "slug": "m135-mihon-mari",
+  "name": {
+    "value": "見本 真理",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん まり",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1983-10-15",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2005-03",
+        "end": null,
+        "text": "見本大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2005-04",
+        "end": "2017",
+        "text": "L県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2018",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

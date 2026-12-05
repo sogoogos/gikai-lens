@@ -1,0 +1,75 @@
+{
+  "id": "m20",
+  "slug": "m20-mihon-fumio",
+  "name": {
+    "value": "見本 文雄",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん ふみお",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1959-05-13",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1981-03",
+        "end": null,
+        "text": "見本大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1981-04",
+        "end": "1992",
+        "text": "B県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2000",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "見本 信也",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "m574",
+  "slug": "m574-kaku-kyoko",
+  "name": {
+    "value": "架空 京子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう きょうこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1975-03-26",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1997-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1997-04",
+        "end": "2004",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

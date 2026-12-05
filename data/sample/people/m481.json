@@ -1,0 +1,76 @@
+{
+  "id": "m481",
+  "slug": "m481-mogi-yui",
+  "name": {
+    "value": "模擬 結衣",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ ゆい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1981-02-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2003-03",
+        "end": null,
+        "text": "架空大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2003-04",
+        "end": "2016",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "模擬 悟",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

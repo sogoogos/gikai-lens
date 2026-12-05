@@ -1,0 +1,65 @@
+{
+  "id": "m175",
+  "slug": "m175-karioki-taro",
+  "name": {
+    "value": "仮置 太郎",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき たろう",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1967-11-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1989-03",
+        "end": null,
+        "text": "例題大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1989-04",
+        "end": "2002",
+        "text": "A県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

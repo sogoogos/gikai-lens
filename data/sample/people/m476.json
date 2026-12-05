@@ -1,0 +1,97 @@
+{
+  "id": "m476",
+  "slug": "m476-shisaku-tsuyoshi",
+  "name": {
+    "value": "試作 毅",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく つよし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1984-12-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2006-03",
+        "end": null,
+        "text": "例題大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006-04",
+        "end": "2021",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "試作 毅",
+          "offices": [
+            "A県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "農業",
+      "reportedAt": "2026-10-24",
+      "reporter": {
+        "office": "試作 毅 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-27"
+      }
+    },
+    {
+      "text": "防災",
+      "reportedAt": "2026-10-24",
+      "reporter": {
+        "office": "試作 毅 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-27"
+      }
+    }
+  ]
+}

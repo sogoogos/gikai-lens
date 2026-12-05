@@ -1,0 +1,277 @@
+[
+  {
+    "id": "sangiin-01",
+    "chamberId": "kokkai-sangiin",
+    "slug": "a",
+    "kind": "councillor-prefectural",
+    "name": "A県選挙区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 20,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "A県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-02",
+    "chamberId": "kokkai-sangiin",
+    "slug": "b",
+    "kind": "councillor-prefectural",
+    "name": "B県選挙区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 18,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "B県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-03",
+    "chamberId": "kokkai-sangiin",
+    "slug": "c",
+    "kind": "councillor-prefectural",
+    "name": "C県選挙区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 16,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "C県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-04",
+    "chamberId": "kokkai-sangiin",
+    "slug": "d",
+    "kind": "councillor-prefectural",
+    "name": "D県選挙区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 14,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "D県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-05",
+    "chamberId": "kokkai-sangiin",
+    "slug": "e",
+    "kind": "councillor-prefectural",
+    "name": "E県選挙区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 14,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "E県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-06",
+    "chamberId": "kokkai-sangiin",
+    "slug": "f",
+    "kind": "councillor-prefectural",
+    "name": "F県選挙区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 12,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "F県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-07",
+    "chamberId": "kokkai-sangiin",
+    "slug": "g",
+    "kind": "councillor-prefectural",
+    "name": "G県選挙区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 12,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "G県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-08",
+    "chamberId": "kokkai-sangiin",
+    "slug": "h",
+    "kind": "councillor-prefectural",
+    "name": "H県選挙区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 10,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "H県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-09",
+    "chamberId": "kokkai-sangiin",
+    "slug": "i",
+    "kind": "councillor-prefectural",
+    "name": "I県選挙区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 10,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "I県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-10",
+    "chamberId": "kokkai-sangiin",
+    "slug": "j",
+    "kind": "councillor-prefectural",
+    "name": "J県選挙区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 8,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "J県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-11-12",
+    "chamberId": "kokkai-sangiin",
+    "slug": "k-l",
+    "kind": "councillor-prefectural",
+    "name": "K県・L県選挙区",
+    "prefCodes": [
+      "11",
+      "12"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 14,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "K県・L県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-national",
+    "chamberId": "kokkai-sangiin",
+    "slug": "national",
+    "kind": "councillor-national-pr",
+    "name": "比例代表（全国）",
+    "prefCodes": [],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 100,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "全国が1つの選挙区"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  }
+]

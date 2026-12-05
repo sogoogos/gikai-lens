@@ -35,6 +35,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   const idSets: [string, string[]][] = [
     ["sources", ds.sources.map((x) => x.id)],
     ["assemblies", ds.assemblies.map((x) => x.id)],
+    ["prefectures", ds.prefectures.map((x) => x.code)],
     ["chambers", ds.chambers.map((x) => x.id)],
     ["parties", ds.parties.map((x) => x.id)],
     ["elections", ds.elections.map((x) => x.id)],
@@ -70,6 +71,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   const used = new Set<string>();
   collectSourceIds(
     [
+      ds.prefectures,
       ds.chambers,
       ds.parties,
       ds.elections,
@@ -101,8 +103,11 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (!chamberIds.has(f.chamberId)) err(`faction ${f.id}: 院 ${f.chamberId} がない`);
     for (const p of f.partyIds) if (!partyIds.has(p)) err(`faction ${f.id}: 政党 ${p} がない`);
   }
+  const prefCodes = new Set(ds.prefectures.map((x) => x.code));
   for (const d of ds.districts) {
     if (!chamberIds.has(d.chamberId)) err(`district ${d.id}: 院 ${d.chamberId} がない`);
+    for (const p of d.prefCodes)
+      if (!prefCodes.has(p)) err(`district ${d.id}: 都道府県 ${p} がない`);
     if (d.parentId !== null && !districtById.has(d.parentId)) {
       err(`district ${d.id}: 親 ${d.parentId} がない`);
     }
@@ -151,6 +156,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (hasAnyLens && all.length !== 1) err(`chamber ${c.id}: 「すべて」レンズがちょうど1つ必要`);
   }
   for (const a of ds.postal.areas) {
+    if (!prefCodes.has(a.prefCode)) err(`postal ${a.postalCode}: 都道府県 ${a.prefCode} がない`);
     for (const d of a.districtIds) {
       if (!districtById.has(d)) err(`postal ${a.postalCode}: 選挙区 ${d} がない`);
     }

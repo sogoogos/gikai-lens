@@ -1,0 +1,74 @@
+{
+  "id": "m529",
+  "slug": "m529-reidai-susumu",
+  "name": {
+    "value": "例題 進",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい すすむ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1969-07-21",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1991-03",
+        "end": null,
+        "text": "見本大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2000",
+        "end": "2007",
+        "text": "D県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2008",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "例題 亮",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

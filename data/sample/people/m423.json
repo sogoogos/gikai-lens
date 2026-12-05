@@ -1,0 +1,88 @@
+{
+  "id": "m423",
+  "slug": "m423-mogi-shinji",
+  "name": {
+    "value": "模擬 慎二",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ しんじ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1971-05-05",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1993-03",
+        "end": null,
+        "text": "試作大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1993-04",
+        "end": "2009",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2019",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-09-01",
+      "reporter": {
+        "office": "模擬 慎二 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-04"
+      }
+    },
+    {
+      "text": "農業",
+      "reportedAt": "2026-09-01",
+      "reporter": {
+        "office": "模擬 慎二 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-04"
+      }
+    }
+  ]
+}

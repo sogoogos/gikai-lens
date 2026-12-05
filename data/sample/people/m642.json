@@ -1,0 +1,65 @@
+{
+  "id": "m642",
+  "slug": "m642-shisaku-akira",
+  "name": {
+    "value": "試作 晃",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく あきら",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1956-04-19",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1978-03",
+        "end": null,
+        "text": "架空大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1978-04",
+        "end": "1985",
+        "text": "試作電機 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2007",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,99 @@
+{
+  "id": "m531",
+  "slug": "m531-kaku-kaito",
+  "name": {
+    "value": "架空 海斗",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう かいと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-12-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001-04",
+        "end": "2020",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2026",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-09-22",
+      "reporter": {
+        "office": "架空 海斗 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-24"
+      }
+    },
+    {
+      "text": "デジタル",
+      "reportedAt": "2026-09-22",
+      "reporter": {
+        "office": "架空 海斗 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-24"
+      }
+    },
+    {
+      "text": "子育て政策",
+      "reportedAt": "2026-09-22",
+      "reporter": {
+        "office": "架空 海斗 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-24"
+      }
+    }
+  ]
+}

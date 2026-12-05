@@ -1,0 +1,65 @@
+{
+  "id": "m141",
+  "slug": "m141-mogi-rie",
+  "name": {
+    "value": "模擬 理恵",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ りえ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1947-03-11",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1969-03",
+        "end": null,
+        "text": "見本大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1969-04",
+        "end": "1983",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1998",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

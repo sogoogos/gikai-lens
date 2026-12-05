@@ -1,0 +1,77 @@
+{
+  "id": "m675",
+  "slug": "m675-mihon-kaito",
+  "name": {
+    "value": "見本 海斗",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん かいと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1965-09-11",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1987-03",
+        "end": null,
+        "text": "見本大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1987-04",
+        "end": "2000",
+        "text": "架空省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2014",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "見本 洋平",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "架空省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

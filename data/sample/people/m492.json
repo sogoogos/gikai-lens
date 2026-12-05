@@ -1,0 +1,65 @@
+{
+  "id": "m492",
+  "slug": "m492-shisaku-junko",
+  "name": {
+    "value": "試作 順子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく じゅんこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1969-08-08",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1991-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1991-04",
+        "end": "2006",
+        "text": "模擬物産 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

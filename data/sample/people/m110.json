@@ -1,0 +1,65 @@
+{
+  "id": "m110",
+  "slug": "m110-mihon-takeshi",
+  "name": {
+    "value": "見本 武",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん たけし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1972-02-02",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1994-03",
+        "end": null,
+        "text": "試作大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1994-04",
+        "end": "2007",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

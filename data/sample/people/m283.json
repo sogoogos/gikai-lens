@@ -1,0 +1,77 @@
+{
+  "id": "m283",
+  "slug": "m283-mogi-yutaka",
+  "name": {
+    "value": "模擬 豊",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ ゆたか",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1983-06-02",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2005-03",
+        "end": null,
+        "text": "架空大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006",
+        "end": "2017",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2019",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "環境",
+      "reportedAt": "2026-09-20",
+      "reporter": {
+        "office": "模擬 豊 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-21"
+      }
+    }
+  ]
+}

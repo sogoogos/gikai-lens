@@ -1,0 +1,77 @@
+{
+  "id": "m614",
+  "slug": "m614-mihon-masayuki",
+  "name": {
+    "value": "見本 雅之",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん まさゆき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1952-08-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1974-03",
+        "end": null,
+        "text": "模擬大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1974-04",
+        "end": "1981",
+        "text": "試作庁 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1995",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "見本 航",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "試作庁"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

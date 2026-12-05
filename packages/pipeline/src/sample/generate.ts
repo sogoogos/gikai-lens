@@ -1,0 +1,959 @@
+/**
+ * 架空のサンプルデータを生成する。実在の議員・政党・地名・金額は一切含めない。
+ * - 姓は「架空」「見本」など実在しない語、県は「A県」〜「L県」、市町村は「A1市」など
+ * - 郵便番号は実在しない「000」で始まる番号だけを使う
+ * - 出典は example.com（例示用の予約ドメイン）を指す
+ */
+import { apportion, personSlug } from "@gikai-lens/core";
+import {
+  type Assembly,
+  type CareerEntry,
+  type Chamber,
+  type Committee,
+  type Dataset,
+  type District,
+  type Election,
+  type Faction,
+  type Lens,
+  type Membership,
+  type Party,
+  type Person,
+  type PostalArea,
+  type Prefecture,
+  type Role,
+  SCHEMA_VERSION,
+  type SelfReportedTag,
+  type Source,
+} from "@gikai-lens/schema";
+import {
+  COMPANIES,
+  FACULTIES,
+  GIVEN_FEMALE,
+  GIVEN_MALE,
+  MINISTRIES,
+  SURNAMES,
+  TAG_POOL,
+  TOWN_NAMES,
+  UNIVERSITIES,
+} from "./names.ts";
+import { Rng } from "./rng.ts";
+
+/** サンプルデータの基準日（＝取得日・年齢の基準日） */
+export const SAMPLE_DATE = "2026-12-01";
+const SEED = 20261205;
+
+const SRC = {
+  structure: "src-sample-structure",
+  prefectures: "src-sample-prefectures",
+  parties: "src-sample-parties",
+  elections: "src-sample-elections",
+  districts: "src-sample-districts",
+  members: "src-sample-members",
+  profiles: "src-sample-profiles",
+  relatives: "src-sample-relatives",
+  roles: "src-sample-roles",
+  postal: "src-sample-postal",
+} as const;
+
+const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
+  structure: "議会の構成・定数",
+  prefectures: "都道府県",
+  parties: "政党",
+  elections: "選挙",
+  districts: "選挙区・区割り",
+  members: "議員一覧（会派・選挙区・当選回数）",
+  profiles: "議員の経歴・生年月日・性別",
+  relatives: "親族の公職経験",
+  roles: "役職・委員会",
+  postal: "郵便番号と選挙区の対応",
+};
+
+const s = <T>(value: T | null, key: keyof typeof SRC) => ({ value, sourceId: SRC[key] });
+
+const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"] as const;
+/** 県ごとの小選挙区の数（合計289） */
+const SMD_PER_PREF = [40, 34, 30, 28, 26, 24, 22, 20, 19, 17, 15, 14] as const;
+/** 比例ブロック：2県ずつ */
+const BLOCKS = [
+  [0, 1],
+  [2, 3],
+  [4, 5],
+  [6, 7],
+  [8, 9],
+  [10, 11],
+] as const;
+
+const SHUGIIN_ELECTION = "2025-03-16";
+const SANGIIN_ELECTIONS = ["2023-07-09", "2026-07-12"] as const;
+const DISTRICTS_VALID_FROM = "2025-01-01";
+
+type FactionPlan = { key: string; size: number };
+const SHUGIIN_FACTIONS: FactionPlan[] = [
+  { key: "a", size: 180 },
+  { key: "b", size: 120 },
+  { key: "c", size: 52 },
+  { key: "d", size: 40 },
+  { key: "e", size: 30 },
+  { key: "f", size: 18 },
+  { key: "g", size: 10 },
+  { key: "independent", size: 12 },
+];
+const SANGIIN_FACTIONS: FactionPlan[] = [
+  { key: "a", size: 100 },
+  { key: "b", size: 60 },
+  { key: "c", size: 30 },
+  { key: "d", size: 22 },
+  { key: "e", size: 15 },
+  { key: "f", size: 8 },
+  { key: "independent", size: 10 },
+];
+
+/** 全国地方公共団体コードの検査数字 */
+function withCheckDigit(code5: string): string {
+  const weights = [6, 5, 4, 3, 2];
+  const sum = [...code5].reduce((acc, d, i) => acc + Number(d) * (weights[i] ?? 0), 0);
+  return `${code5}${(11 - (sum % 11)) % 10}`;
+}
+
+type Muni = { code: string; name: string; prefCode: string; smdIds: string[] };
+
+type Seat = {
+  districtId: string;
+  pr: boolean;
+  electionId: string;
+  electionDate: string;
+  prefIndex: number | null;
+};
+
+export function generateSampleDataset(): Dataset {
+  const rng = new Rng(SEED);
+
+  // ---- 出典 ----
+  const sources: Source[] = (Object.keys(SRC) as (keyof typeof SRC)[]).map((k) => ({
+    id: SRC[k],
+    url: `https://example.com/gikai-lens-sample/${k}`,
+    title: `サンプルデータ（架空）：${SOURCE_TITLES[k]}`,
+    publisher: "議会レンズ（サンプル）",
+    retrievedAt: SAMPLE_DATE,
+    licenseId: "sample",
+  }));
+
+  // ---- 議会・院 ----
+  const assemblies: Assembly[] = [
+    { id: "kokkai", kind: "national", name: "国会", localGovCode: null, urlBase: "/kokkai" },
+  ];
+  const chambers: Chamber[] = [
+    {
+      id: "kokkai-shugiin",
+      assemblyId: "kokkai",
+      slug: "shugiin",
+      name: "衆議院",
+      shortName: "衆院",
+      termYears: 4,
+      seatCounts: [
+        s(
+          {
+            from: DISTRICTS_VALID_FROM,
+            to: null,
+            total: 465,
+            breakdown: [
+              { kind: "single-member" as const, count: 289 },
+              { kind: "pr-block" as const, count: 176 },
+            ],
+          },
+          "structure",
+        ),
+      ],
+    },
+    {
+      id: "kokkai-sangiin",
+      assemblyId: "kokkai",
+      slug: "sangiin",
+      name: "参議院",
+      shortName: "参院",
+      termYears: 6,
+      seatCounts: [
+        s(
+          {
+            from: DISTRICTS_VALID_FROM,
+            to: null,
+            total: 248,
+            breakdown: [
+              { kind: "councillor-prefectural" as const, count: 148 },
+              { kind: "councillor-national-pr" as const, count: 100 },
+            ],
+          },
+          "structure",
+        ),
+      ],
+    },
+  ];
+
+  // ---- 都道府県（架空） ----
+  const prefectures: Prefecture[] = LETTERS.map((l, i) => ({
+    code: String(i + 1).padStart(2, "0"),
+    name: `${l}県`,
+    sourceId: SRC.prefectures,
+  }));
+  const prefCode = (i: number) => String(i + 1).padStart(2, "0");
+  const prefName = (i: number) => `${LETTERS[i]}県`;
+
+  // ---- 政党・会派 ----
+  const partyKeys = ["a", "b", "c", "d", "e", "f", "g"] as const;
+  const parties: Party[] = partyKeys.map((k, i) => ({
+    id: `party-${k}`,
+    slug: `party-${k}`,
+    name: `${k.toUpperCase()}党`,
+    shortName: `${k.toUpperCase()}党`,
+    colorToken: `c${i + 1}` as Party["colorToken"],
+    officialUrl: s(`https://example.com/gikai-lens-sample/party-${k}`, "parties"),
+  }));
+
+  const makeFactions = (chamberId: string, short: string, plan: FactionPlan[]): Faction[] =>
+    plan.map(({ key }, i) => {
+      const ind = key === "independent";
+      const L = key.toUpperCase();
+      const isB = key === "b" && short === "shugiin";
+      return {
+        id: `${short}-${key}`,
+        chamberId,
+        slug: key,
+        name: ind ? "無所属" : isB ? "B党・無所属クラブ" : `${L}党`,
+        shortName: ind ? "無所属" : isB ? "B党・無ク" : `${L}党`,
+        partyIds: ind ? [] : [`party-${key}`],
+        colorToken: ind ? "neutral" : (`c${i + 1}` as Faction["colorToken"]),
+        validFrom: DISTRICTS_VALID_FROM,
+        validTo: null,
+      };
+    });
+  const factions = [
+    ...makeFactions("kokkai-shugiin", "shugiin", SHUGIIN_FACTIONS),
+    ...makeFactions("kokkai-sangiin", "sangiin", SANGIIN_FACTIONS),
+  ];
+
+  // ---- 選挙 ----
+  const elections: Election[] = [
+    {
+      id: "shugiin-sample-general",
+      chamberId: "kokkai-shugiin",
+      name: "サンプル総選挙（架空）",
+      date: SHUGIIN_ELECTION,
+      kind: "general",
+      sourceId: SRC.elections,
+    },
+    ...SANGIIN_ELECTIONS.map((date, i) => ({
+      id: `sangiin-sample-regular-${i + 1}`,
+      chamberId: "kokkai-sangiin",
+      name: `サンプル通常選挙（架空・第${i + 1}回）`,
+      date,
+      kind: "regular" as const,
+      sourceId: SRC.elections,
+    })),
+  ];
+
+  // ---- 市区町村と衆院の選挙区 ----
+  const munis: Muni[] = [];
+  const districts: District[] = [];
+  const blockOfPref = new Map<number, string>();
+  const prSeats = apportion(
+    176,
+    BLOCKS.map(([a, b]) => (SMD_PER_PREF[a] ?? 0) + (SMD_PER_PREF[b] ?? 0)),
+  );
+  BLOCKS.forEach(([a, b], i) => {
+    const id = `shugiin-block-${i + 1}`;
+    blockOfPref.set(a, id);
+    blockOfPref.set(b, id);
+    districts.push({
+      id,
+      chamberId: "kokkai-shugiin",
+      slug: `block-${i + 1}`,
+      kind: "pr-block",
+      name: `第${i + 1}ブロック`,
+      prefCodes: [prefCode(a), prefCode(b)],
+      number: null,
+      parentId: null,
+      seats: s(prSeats[i] ?? 0, "districts"),
+      municipalities: {
+        ...s([], "districts"),
+        note: `${prefName(a)}・${prefName(b)}の全域`,
+      },
+      validFrom: DISTRICTS_VALID_FROM,
+      validTo: null,
+    });
+  });
+
+  SMD_PER_PREF.forEach((count, pi) => {
+    const L = LETTERS[pi] ?? "?";
+    let k = 0;
+    const newMuni = (smdIds: string[]): Muni => {
+      k++;
+      const suffix = k % 3 === 0 ? "町" : "市";
+      const m = {
+        code: withCheckDigit(`${prefCode(pi)}9${String(k).padStart(2, "0")}`),
+        name: `${L}${k}${suffix}`,
+        prefCode: prefCode(pi),
+        smdIds,
+      };
+      munis.push(m);
+      return m;
+    };
+    let shared: Muni | null = null;
+    for (let n = 1; n <= count; n++) {
+      const id = `shugiin-${prefCode(pi)}-${n}`;
+      const own: Muni[] = [];
+      const ownCount = rng.chance(0.4) ? 2 : 1;
+      for (let j = 0; j < ownCount; j++) own.push(newMuni([id]));
+      const list = own.map((m) => ({ code: m.code, name: m.name, partial: false }));
+      if (shared) {
+        shared.smdIds.push(id);
+        list.push({ code: shared.code, name: shared.name, partial: true });
+        shared = null;
+      }
+      // 6区ごとに、次の区と分け合う市町村を作る（郵便番号で「候補が複数」になる例）
+      if (n % 6 === 0 && n < count) {
+        shared = newMuni([id]);
+        list.push({ code: shared.code, name: shared.name, partial: true });
+      }
+      districts.push({
+        id,
+        chamberId: "kokkai-shugiin",
+        slug: `${L.toLowerCase()}-${n}`,
+        kind: "single-member",
+        name: `${L}県第${n}区`,
+        prefCodes: [prefCode(pi)],
+        number: n,
+        parentId: blockOfPref.get(pi) ?? null,
+        seats: s(1, "districts"),
+        municipalities: s(list, "districts"),
+        validFrom: DISTRICTS_VALID_FROM,
+        validTo: null,
+      });
+    }
+  });
+
+  // ---- 参院の選挙区（K県・L県は合区） ----
+  const sangiinGroups: number[][] = [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10, 11]];
+  const halfSeats = apportion(
+    74,
+    sangiinGroups.map((g) => g.reduce((acc, i) => acc + (SMD_PER_PREF[i] ?? 0), 0)),
+  );
+  const sangiinDistrictOfPref = new Map<number, string>();
+  sangiinGroups.forEach((g, i) => {
+    const merged = g.length > 1;
+    const id = merged ? `sangiin-${g.map(prefCode).join("-")}` : `sangiin-${prefCode(g[0] ?? 0)}`;
+    for (const pi of g) sangiinDistrictOfPref.set(pi, id);
+    const names = g.map(prefName).join("・");
+    districts.push({
+      id,
+      chamberId: "kokkai-sangiin",
+      slug: g.map((pi) => (LETTERS[pi] ?? "").toLowerCase()).join("-"),
+      kind: "councillor-prefectural",
+      name: `${names}選挙区`,
+      prefCodes: g.map(prefCode),
+      number: null,
+      parentId: null,
+      seats: s((halfSeats[i] ?? 1) * 2, "districts"),
+      municipalities: { ...s([], "districts"), note: `${names}の全域` },
+      validFrom: DISTRICTS_VALID_FROM,
+      validTo: null,
+    });
+  });
+  districts.push({
+    id: "sangiin-national",
+    chamberId: "kokkai-sangiin",
+    slug: "national",
+    kind: "councillor-national-pr",
+    name: "比例代表（全国）",
+    prefCodes: [],
+    number: null,
+    parentId: null,
+    seats: s(100, "districts"),
+    municipalities: { ...s([], "districts"), note: "全国が1つの選挙区" },
+    validFrom: DISTRICTS_VALID_FROM,
+    validTo: null,
+  });
+
+  // ---- 郵便番号（000 で始まる架空の番号のみ） ----
+  const areas: PostalArea[] = [];
+  let postalSeq = 0;
+  const nextPostal = () => `000${String(++postalSeq).padStart(4, "0")}`;
+  for (const m of munis) {
+    const pi = Number(m.prefCode) - 1;
+    const common = [blockOfPref.get(pi), sangiinDistrictOfPref.get(pi)].filter(
+      (x): x is string => typeof x === "string",
+    );
+    const base = { prefCode: m.prefCode, municipalityCode: m.code, municipalityName: m.name };
+    if (m.smdIds.length === 1) {
+      areas.push({
+        postalCode: nextPostal(),
+        ...base,
+        townName: "",
+        districtIds: [...m.smdIds, ...common],
+      });
+      if (rng.chance(0.5)) {
+        const town = rng.pick(TOWN_NAMES);
+        areas.push({
+          postalCode: nextPostal(),
+          ...base,
+          townName: town,
+          districtIds: [...m.smdIds, ...common],
+        });
+      }
+    } else {
+      // 町域で区が決まる住所と、決まらない住所（候補が複数）
+      m.smdIds.forEach((d, i) => {
+        areas.push({
+          postalCode: nextPostal(),
+          ...base,
+          townName: TOWN_NAMES[i + 1] ?? `${i + 1}丁目`,
+          districtIds: [d, ...common],
+        });
+      });
+      areas.push({
+        postalCode: nextPostal(),
+        ...base,
+        townName: "",
+        districtIds: [...m.smdIds, ...common],
+      });
+    }
+  }
+
+  // ---- 人と在職 ----
+  const maleCombos = rng.shuffle(SURNAMES.flatMap((sn) => GIVEN_MALE.map((g) => [sn, g] as const)));
+  const femaleCombos = rng.shuffle(
+    SURNAMES.flatMap((sn) => GIVEN_FEMALE.map((g) => [sn, g] as const)),
+  );
+  const people: Person[] = [];
+  const memberships: Membership[] = [];
+  let personSeq = 0;
+
+  const makeMember = (opts: {
+    chamber: Chamber;
+    seat: Seat;
+    factionKey: string;
+    chamberShort: string;
+  }) => {
+    const { chamber, seat, factionKey, chamberShort } = opts;
+    const id = `m${++personSeq}`;
+    const female = rng.chance(0.18);
+    const combo = (female ? femaleCombos : maleCombos).pop();
+    if (!combo) throw new Error("名前が足りない");
+    const [[sn, snKana], [gn, gnKana]] = combo;
+    const name = `${sn} ${gn}`;
+    const kana = `${snKana} ${gnKana}`;
+
+    const termWeights =
+      chamberShort === "sh"
+        ? [22, 18, 15, 12, 9, 7, 5, 4, 3, 2, 2, 1]
+        : [25, 20, 16, 12, 9, 7, 5, 3, 2, 1];
+    const times = rng.weighted(termWeights) + 1;
+    const minAge = chamberShort === "sh" ? 25 : 30;
+    const electionYear = Number(seat.electionDate.slice(0, 4));
+    const ageAtElection = Math.max(
+      minAge + 1,
+      32 + times * (chamberShort === "sh" ? 3 : 4) + rng.int(0, 22),
+    );
+    const by = electionYear - ageAtElection;
+    const month = rng.int(1, 12);
+    const day = rng.int(1, 28);
+    const birthRoll = rng.next();
+    const birthDate =
+      birthRoll < 0.02
+        ? null
+        : birthRoll < 0.06
+          ? String(by)
+          : `${by}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+    // 経歴
+    const career: CareerEntry[] = [];
+    career.push({
+      start: `${by + 22}-03`,
+      end: null,
+      text: `${rng.pick(UNIVERSITIES)} ${rng.pick(FACULTIES)} 卒業`,
+      category: "education",
+    });
+    const pathRoll = rng.weighted([15, 35, 6, 5, 14, 6, 19]);
+    const firstElected =
+      electionYear - (times - 1) * (chamberShort === "sh" ? 3 : 6) - rng.int(0, 1);
+    const jobEnd = Math.max(by + 26, Math.min(firstElected - 1, by + 22 + rng.int(6, 20)));
+    const ministries: string[] = [];
+    let legal = false;
+    const pref = prefName(seat.prefIndex ?? rng.int(0, 11));
+    switch (pathRoll) {
+      case 0: {
+        const ministry = rng.pick(MINISTRIES);
+        ministries.push(ministry);
+        career.push({
+          start: `${by + 22}-04`,
+          end: `${jobEnd}`,
+          text: `${ministry} 入省`,
+          category: "central-government",
+        });
+        break;
+      }
+      case 1:
+        career.push({
+          start: `${by + 22}-04`,
+          end: `${jobEnd}`,
+          text: `${rng.pick(COMPANIES)} 入社`,
+          category: "private-sector",
+        });
+        break;
+      case 2:
+        legal = true;
+        career.push({
+          start: `${by + 25}`,
+          end: null,
+          text: "弁護士登録（架空法律事務所）",
+          category: "legal",
+        });
+        break;
+      case 3:
+        career.push({
+          start: `${by + 22}-04`,
+          end: `${jobEnd}`,
+          text: "架空新聞社 記者",
+          category: "media",
+        });
+        break;
+      case 4:
+        career.push({
+          start: `${by + 23}`,
+          end: `${jobEnd}`,
+          text: "議員秘書",
+          category: "political-staff",
+        });
+        break;
+      case 5:
+        career.push({
+          start: `${by + 22}-04`,
+          end: `${jobEnd}`,
+          text: `${pref}庁 入庁`,
+          category: "local-government",
+        });
+        break;
+      default:
+        career.push({
+          start: `${Math.max(by + 27, firstElected - 8)}`,
+          end: `${firstElected - 1}`,
+          text: `${pref}議会議員（${rng.int(1, 3)}期）`,
+          category: "local-assembly",
+        });
+    }
+    career.push({
+      start: `${firstElected}`,
+      end: null,
+      text: `${chamber.name}議員 初当選`,
+      category: "national-assembly",
+    });
+
+    // 世襲の判定材料（架空の親族）
+    const hereditaryRoll = rng.next();
+    const hereditary =
+      hereditaryRoll < 0.03
+        ? null
+        : hereditaryRoll < 0.23
+          ? {
+              hasRelative: true,
+              relatives: [
+                rng.pick([
+                  {
+                    relation: "父",
+                    degree: 1,
+                    name: `${sn} ${rng.pick(GIVEN_MALE)[0]}`,
+                    offices: ["衆議院議員"],
+                  },
+                  {
+                    relation: "祖父",
+                    degree: 2,
+                    name: `${sn} ${rng.pick(GIVEN_MALE)[0]}`,
+                    offices: ["衆議院議員", "国務大臣"],
+                  },
+                  {
+                    relation: "母",
+                    degree: 1,
+                    name: `${sn} ${rng.pick(GIVEN_FEMALE)[0]}`,
+                    offices: ["参議院議員"],
+                  },
+                  {
+                    relation: "伯父",
+                    degree: 3,
+                    name: `${sn} ${rng.pick(GIVEN_MALE)[0]}`,
+                    offices: [`${pref}知事`],
+                  },
+                  {
+                    relation: "義父",
+                    degree: 1,
+                    name: `${rng.pick(SURNAMES)[0]} ${rng.pick(GIVEN_MALE)[0]}`,
+                    offices: ["参議院議員"],
+                  },
+                ]),
+              ],
+            }
+          : { hasRelative: false, relatives: [] };
+
+    const exBureaucrat = rng.chance(0.02)
+      ? null
+      : { isExBureaucrat: ministries.length > 0, organizations: ministries };
+
+    // 本人申告タグ
+    const selfReportedTags: SelfReportedTag[] = [];
+    if (rng.chance(0.12)) {
+      const pool = legal ? ["元弁護士", ...TAG_POOL] : [...TAG_POOL];
+      const tags = rng.shuffle(pool).slice(0, rng.int(1, 3));
+      const reported = `2026-${String(rng.int(9, 11)).padStart(2, "0")}-${String(rng.int(1, 25)).padStart(2, "0")}`;
+      const verified = `${reported.slice(0, 8)}${String(Number(reported.slice(8)) + rng.int(1, 3)).padStart(2, "0")}`;
+      for (const text of tags) {
+        selfReportedTags.push({
+          text,
+          reportedAt: reported,
+          reporter: { office: `${name} 事務所` },
+          verification: { method: "email", verifiedAt: verified },
+        });
+      }
+    }
+
+    const genderValue = rng.chance(0.01) ? null : female ? ("female" as const) : ("male" as const);
+    people.push({
+      id,
+      slug: personSlug(id, kana),
+      name: s(name, "members"),
+      nameKana: s(kana, "members"),
+      birthDate: s(birthDate, "profiles"),
+      gender: s(genderValue, "profiles"),
+      career: career.map((c) => s(c, "profiles")),
+      hereditary: s(hereditary, "relatives"),
+      exBureaucrat: s(exBureaucrat, "profiles"),
+      photo: null,
+      selfReportedTags,
+    });
+
+    // 在職
+    const ind = factionKey === "independent";
+    const factionId = `${chamberShort === "sh" ? "shugiin" : "sangiin"}-${factionKey}`;
+    const partyId = ind
+      ? null
+      : factionKey === "b" && rng.chance(0.15)
+        ? null
+        : `party-${factionKey}`;
+    const affiliations: Membership["affiliations"] = [];
+    if (rng.chance(0.03) && seat.electionDate < "2026-03-31") {
+      // 会派を移った例
+      const plan = chamberShort === "sh" ? SHUGIIN_FACTIONS : SANGIIN_FACTIONS;
+      const other = rng.pick(plan.filter((p) => p.key !== factionKey && p.key !== "independent"));
+      affiliations.push(
+        s(
+          {
+            factionId: `${chamberShort === "sh" ? "shugiin" : "sangiin"}-${other.key}`,
+            partyId: `party-${other.key}`,
+            from: seat.electionDate,
+            to: "2026-03-31",
+          },
+          "members",
+        ),
+      );
+      affiliations.push(s({ factionId, partyId, from: "2026-04-01", to: null }, "members"));
+    } else {
+      affiliations.push(s({ factionId, partyId, from: seat.electionDate, to: null }, "members"));
+    }
+    const electedVia = seat.pr
+      ? chamberShort === "sh" && rng.chance(0.3)
+        ? ("pr-revival" as const)
+        : ("pr" as const)
+      : ("district" as const);
+    memberships.push({
+      id: `ms-${id}-${chamberShort === "sh" ? "shugiin" : "sangiin"}`,
+      personId: id,
+      chamberId: chamber.id,
+      electionId: seat.electionId,
+      from: seat.electionDate,
+      to: null,
+      districtId: s(seat.districtId, "members"),
+      electedVia: s(electedVia, "members"),
+      timesElected: s(times, "members"),
+      affiliations,
+    });
+  };
+
+  const fillChamber = (
+    chamber: Chamber,
+    chamberShort: "sh" | "sa",
+    seats: Seat[],
+    vacancies: { district: number; pr: number },
+    plan: FactionPlan[],
+  ) => {
+    // 欠員を抜く
+    let open = [...seats];
+    for (const pr of [false, true]) {
+      const n = pr ? vacancies.pr : vacancies.district;
+      for (let i = 0; i < n; i++) {
+        const candidates = open.filter((x) => x.pr === pr);
+        const drop = rng.pick(candidates);
+        open = open.filter((x) => x !== drop);
+      }
+    }
+    const total = plan.reduce((acc, p) => acc + p.size, 0);
+    if (total !== open.length)
+      throw new Error(`会派の人数 ${total} と在職者数 ${open.length} が合わない`);
+    // 無所属は選挙区の議席だけに置く
+    const indSize = plan.find((p) => p.key === "independent")?.size ?? 0;
+    const shuffled = rng.shuffle(open);
+    const indSeats = shuffled.filter((x) => !x.pr).slice(0, indSize);
+    const rest = shuffled.filter((x) => !indSeats.includes(x));
+    const labels = rng.shuffle(
+      plan
+        .filter((p) => p.key !== "independent")
+        .flatMap((p) => Array(p.size).fill(p.key) as string[]),
+    );
+    const assignments = [
+      ...indSeats.map((seat) => ({ seat, key: "independent" })),
+      ...rest.map((seat, i) => ({ seat, key: labels[i] ?? "a" })),
+    ];
+    // 選挙区の順に並べて ID を振る
+    const order = new Map(seats.map((x, i) => [x, i]));
+    assignments.sort((a, b) => (order.get(a.seat) ?? 0) - (order.get(b.seat) ?? 0));
+    for (const { seat, key } of assignments) {
+      makeMember({ chamber, seat, factionKey: key, chamberShort });
+    }
+  };
+
+  const shugiin = chambers[0] as Chamber;
+  const sangiin = chambers[1] as Chamber;
+  const shSeats: Seat[] = [];
+  for (const d of districts.filter((x) => x.chamberId === shugiin.id)) {
+    const n = d.seats.value ?? 0;
+    for (let i = 0; i < n; i++) {
+      shSeats.push({
+        districtId: d.id,
+        pr: d.kind === "pr-block",
+        electionId: "shugiin-sample-general",
+        electionDate: SHUGIIN_ELECTION,
+        prefIndex: d.kind === "single-member" ? Number(d.prefCodes[0]) - 1 : null,
+      });
+    }
+  }
+  fillChamber(shugiin, "sh", shSeats, { district: 1, pr: 2 }, SHUGIIN_FACTIONS);
+
+  const saSeats: Seat[] = [];
+  for (const d of districts.filter((x) => x.chamberId === sangiin.id)) {
+    const n = d.seats.value ?? 0;
+    for (let i = 0; i < n; i++) {
+      const half = i % 2;
+      saSeats.push({
+        districtId: d.id,
+        pr: d.kind === "councillor-national-pr",
+        electionId: `sangiin-sample-regular-${half + 1}`,
+        electionDate: SANGIIN_ELECTIONS[half] ?? SANGIIN_ELECTIONS[0],
+        prefIndex: d.prefCodes.length === 1 ? Number(d.prefCodes[0]) - 1 : null,
+      });
+    }
+  }
+  fillChamber(sangiin, "sa", saSeats, { district: 2, pr: 1 }, SANGIIN_FACTIONS);
+
+  // ---- 委員会と役職 ----
+  const committees: Committee[] = [];
+  const roles: Role[] = [];
+  let roleSeq = 0;
+  const addRole = (r: Omit<Role, "id" | "sourceId">) =>
+    roles.push({ id: `role-${++roleSeq}`, ...r, sourceId: SRC.roles });
+
+  const committeePlan = [
+    { chamber: shugiin, short: "shugiin", standing: 12, special: 4 },
+    { chamber: sangiin, short: "sangiin", standing: 10, special: 3 },
+  ];
+  for (const { chamber, short, standing, special } of committeePlan) {
+    const mine: Committee[] = [];
+    for (let i = 1; i <= standing; i++) {
+      mine.push({
+        id: `${short}-standing-${i}`,
+        chamberId: chamber.id,
+        slug: `standing-${i}`,
+        name: `第${i}常任委員会`,
+        kind: "standing",
+      });
+    }
+    for (let i = 1; i <= special; i++) {
+      mine.push({
+        id: `${short}-special-${i}`,
+        chamberId: chamber.id,
+        slug: `special-${i}`,
+        name: `第${i}特別委員会`,
+        kind: "special",
+      });
+    }
+    mine.push({
+      id: `${short}-council-1`,
+      chamberId: chamber.id,
+      slug: "council-1",
+      name: "サンプル審査会",
+      kind: "council",
+    });
+    committees.push(...mine);
+
+    const members = memberships.filter((m) => m.chamberId === chamber.id);
+    const senior = [...members].sort(
+      (a, b) =>
+        (b.timesElected.value ?? 0) - (a.timesElected.value ?? 0) ||
+        (a.personId < b.personId ? -1 : 1),
+    );
+    const presiding = senior.slice(0, 2);
+    const electionDate = members[0]?.from ?? SAMPLE_DATE;
+    addRole({
+      personId: presiding[0]?.personId ?? "m1",
+      kind: "chamber",
+      title: "議長",
+      orgId: chamber.id,
+      from: electionDate,
+      to: null,
+    });
+    addRole({
+      personId: presiding[1]?.personId ?? "m1",
+      kind: "chamber",
+      title: "副議長",
+      orgId: chamber.id,
+      from: electionDate,
+      to: null,
+    });
+
+    const seats = new Map<string, string[]>();
+    for (const m of members) {
+      if (presiding.includes(m)) continue;
+      const standingC = mine.filter((c) => c.kind === "standing");
+      const list = [rng.pick(standingC)];
+      if (rng.chance(0.3)) list.push(rng.pick(mine.filter((c) => c.kind !== "standing")));
+      for (const c of list) seats.set(c.id, [...(seats.get(c.id) ?? []), m.personId]);
+    }
+    for (const c of mine) {
+      const ids = rng.shuffle(seats.get(c.id) ?? []);
+      ids.forEach((personId, i) => {
+        const title = i === 0 ? "委員長" : i <= 4 ? "理事" : "委員";
+        const from = members.find((m) => m.personId === personId)?.from ?? SAMPLE_DATE;
+        addRole({ personId, kind: "committee", title, orgId: c.id, from, to: null });
+      });
+    }
+  }
+
+  // 党役職と国務大臣（架空）
+  for (const p of parties) {
+    const members = memberships.filter(
+      (m) =>
+        m.affiliations.at(-1)?.value?.partyId === p.id &&
+        !roles.some((r) => r.personId === m.personId && r.kind === "chamber"),
+    );
+    const picked = rng.shuffle(members).slice(0, 3);
+    ["代表", "幹事長", "政務調査会長"].forEach((title, i) => {
+      const m = picked[i];
+      if (m)
+        addRole({
+          personId: m.personId,
+          kind: "party",
+          title,
+          orgId: p.id,
+          from: "2025-09-01",
+          to: null,
+        });
+    });
+  }
+  const ministers = rng
+    .shuffle(
+      memberships.filter(
+        (m) => m.chamberId === shugiin.id && m.affiliations.at(-1)?.value?.partyId === "party-a",
+      ),
+    )
+    .slice(0, 4);
+  for (const m of ministers) {
+    addRole({
+      personId: m.personId,
+      kind: "cabinet",
+      title: "国務大臣",
+      orgId: null,
+      from: "2025-10-01",
+      to: null,
+    });
+  }
+
+  // ---- レンズ ----
+  const both = [shugiin.id, sangiin.id];
+  const lenses: Lens[] = [
+    {
+      id: "lens-all",
+      slug: null,
+      chamberIds: both,
+      predicate: "all",
+      label: "すべて",
+      definition: "すべての議員。",
+      order: 0,
+    },
+    {
+      id: "lens-hereditary",
+      slug: "hereditary",
+      chamberIds: both,
+      predicate: "hereditary",
+      label: "世襲",
+      definition:
+        "本人の3親等以内の血族・姻族に、国会議員・首長（知事・市区町村長）・閣僚の経験者がいる議員。出典で確認できたものに限ります。",
+      order: 1,
+    },
+    {
+      id: "lens-first-term",
+      slug: "first-term",
+      chamberIds: both,
+      predicate: "first-term",
+      label: "当選1回",
+      definition: "その院での当選回数が1回の議員。",
+      order: 2,
+    },
+    {
+      id: "lens-women",
+      slug: "women",
+      chamberIds: both,
+      predicate: "female",
+      label: "女性",
+      definition: "公的資料で性別が女性と記載されている議員。",
+      order: 3,
+    },
+    {
+      id: "lens-ex-bureaucrat",
+      slug: "ex-bureaucrat",
+      chamberIds: both,
+      predicate: "ex-bureaucrat",
+      label: "元官僚",
+      definition:
+        "中央省庁（府省庁）で職員として勤務した経歴が出典で確認できる議員。自治体職員・独立行政法人・議員秘書の経歴は含みません。",
+      order: 4,
+    },
+    {
+      id: "lens-age-70-plus",
+      slug: "age-70-plus",
+      chamberIds: both,
+      predicate: "age-70-plus",
+      label: "70歳以上",
+      definition: "基準日時点で満70歳以上の議員。",
+      order: 5,
+    },
+  ];
+
+  return {
+    manifest: {
+      mode: "sample",
+      schemaVersion: SCHEMA_VERSION,
+      generatedAt: SAMPLE_DATE,
+      description: "開発用の架空のサンプルデータ。実在の議員・政党・地名・金額とは関係ありません。",
+    },
+    sources,
+    assemblies,
+    prefectures,
+    chambers,
+    parties,
+    elections,
+    lenses,
+    factions,
+    districts,
+    committees,
+    memberships,
+    people,
+    roles,
+    postal: { sourceId: SRC.postal, areas },
+    pageLastmod: {},
+  };
+}

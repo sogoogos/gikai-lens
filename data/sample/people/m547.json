@@ -1,0 +1,74 @@
+{
+  "id": "m547",
+  "slug": "m547-mogi-misaki",
+  "name": {
+    "value": "模擬 美咲",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ みさき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1961-05-27",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1983-03",
+        "end": null,
+        "text": "架空大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1983-04",
+        "end": "1995",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1996",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "模擬 陽子",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

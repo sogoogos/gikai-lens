@@ -1,0 +1,65 @@
+{
+  "id": "m673",
+  "slug": "m673-mihon-soichi",
+  "name": {
+    "value": "見本 宗一",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん そういち",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1980-07-06",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2002-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2017",
+        "end": "2024",
+        "text": "F県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

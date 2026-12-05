@@ -1,0 +1,67 @@
+{
+  "id": "m113",
+  "slug": "m113-kaku-hayato",
+  "name": {
+    "value": "架空 隼人",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう はやと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1965-12-24",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1987-03",
+        "end": null,
+        "text": "模擬大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1987-04",
+        "end": "1998",
+        "text": "例題省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2013",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "例題省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

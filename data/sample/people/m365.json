@@ -1,0 +1,65 @@
+{
+  "id": "m365",
+  "slug": "m365-reidai-yumi",
+  "name": {
+    "value": "例題 由美",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい ゆみ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1988-02-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2010-03",
+        "end": null,
+        "text": "模擬大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2010-04",
+        "end": "2017",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

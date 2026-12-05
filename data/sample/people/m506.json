@@ -1,0 +1,65 @@
+{
+  "id": "m506",
+  "slug": "m506-mihon-yamato",
+  "name": {
+    "value": "見本 大和",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん やまと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1975-03-09",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1997-03",
+        "end": null,
+        "text": "架空大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1997-04",
+        "end": "2012",
+        "text": "C県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

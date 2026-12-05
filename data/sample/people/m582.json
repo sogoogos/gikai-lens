@@ -1,0 +1,77 @@
+{
+  "id": "m582",
+  "slug": "m582-mogi-hikaru",
+  "name": {
+    "value": "模擬 輝",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ ひかる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-04-27",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "模擬大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2002",
+        "end": "2007",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-09-17",
+      "reporter": {
+        "office": "模擬 輝 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-19"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "m686",
+  "slug": "m686-mihon-yosuke",
+  "name": {
+    "value": "見本 陽介",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん ようすけ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1966-09-17",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1988-03",
+        "end": null,
+        "text": "見本大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1988-04",
+        "end": "1999",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

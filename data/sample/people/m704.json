@@ -1,0 +1,65 @@
+{
+  "id": "m704",
+  "slug": "m704-kaku-rie",
+  "name": {
+    "value": "架空 理恵",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう りえ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1974-03-28",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1996-03",
+        "end": null,
+        "text": "例題大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2008",
+        "end": "2015",
+        "text": "E県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2016",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

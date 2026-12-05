@@ -1,0 +1,49 @@
+{
+  "title": "assemblies.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "national",
+          "prefectural",
+          "municipal"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "localGovCode": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "urlBase": {
+        "type": "string",
+        "pattern": "^\\/[a-z0-9]+(\\/[a-z0-9]+)*$"
+      }
+    },
+    "required": [
+      "id",
+      "kind",
+      "name",
+      "localGovCode",
+      "urlBase"
+    ],
+    "additionalProperties": false
+  }
+}

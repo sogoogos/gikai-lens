@@ -1,0 +1,67 @@
+{
+  "id": "m440",
+  "slug": "m440-mogi-eiichi",
+  "name": {
+    "value": "模擬 栄一",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ えいいち",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1977-12-17",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1999-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1999-04",
+        "end": "2017",
+        "text": "例題省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2018",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "例題省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

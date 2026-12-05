@@ -1,0 +1,74 @@
+{
+  "id": "m689",
+  "slug": "m689-karioki-yumi",
+  "name": {
+    "value": "仮置 由美",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき ゆみ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1972-06-28",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1994-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1995",
+        "end": "2006",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2007",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "試作 五郎",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

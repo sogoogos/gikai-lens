@@ -1,0 +1,74 @@
+{
+  "id": "m132",
+  "slug": "m132-reidai-naoko",
+  "name": {
+    "value": "例題 直子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい なおこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1982-06-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2004-03",
+        "end": null,
+        "text": "架空大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004-04",
+        "end": "2020",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "仮置 正人",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

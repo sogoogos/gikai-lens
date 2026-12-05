@@ -1,0 +1,62 @@
+{
+  "id": "m541",
+  "slug": "m541-karioki-makoto",
+  "name": {
+    "value": "仮置 誠",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき まこと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1983-11-10",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2005-03",
+        "end": null,
+        "text": "見本大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2005-04",
+        "end": "2017",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2020",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

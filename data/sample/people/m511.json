@@ -1,0 +1,74 @@
+{
+  "id": "m511",
+  "slug": "m511-kaku-misaki",
+  "name": {
+    "value": "架空 美咲",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう みさき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1954-02-16",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1976-03",
+        "end": null,
+        "text": "模擬大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1976-04",
+        "end": "1980",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1971",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "架空 太郎",
+          "offices": [
+            "C県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

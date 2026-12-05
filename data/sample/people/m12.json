@@ -1,0 +1,65 @@
+{
+  "id": "m12",
+  "slug": "m12-reidai-satoru",
+  "name": {
+    "value": "例題 悟",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい さとる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1989-08-11",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2011-03",
+        "end": null,
+        "text": "架空大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011-04",
+        "end": "2019",
+        "text": "架空商事 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,88 @@
+{
+  "id": "m45",
+  "slug": "m45-reidai-masato",
+  "name": {
+    "value": "例題 正人",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい まさと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1986",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2008-03",
+        "end": null,
+        "text": "模擬大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2008-04",
+        "end": "2015",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "防災",
+      "reportedAt": "2026-10-12",
+      "reporter": {
+        "office": "例題 正人 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-14"
+      }
+    },
+    {
+      "text": "教育",
+      "reportedAt": "2026-10-12",
+      "reporter": {
+        "office": "例題 正人 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-14"
+      }
+    }
+  ]
+}

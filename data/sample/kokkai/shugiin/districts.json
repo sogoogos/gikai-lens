@@ -1,0 +1,9228 @@
+[
+  {
+    "id": "shugiin-block-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-1",
+    "kind": "pr-block",
+    "name": "第1ブロック",
+    "prefCodes": [
+      "01",
+      "02"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 45,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "A県・B県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-block-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-2",
+    "kind": "pr-block",
+    "name": "第2ブロック",
+    "prefCodes": [
+      "03",
+      "04"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 35,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "C県・D県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-block-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-3",
+    "kind": "pr-block",
+    "name": "第3ブロック",
+    "prefCodes": [
+      "05",
+      "06"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 30,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "E県・F県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-block-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-4",
+    "kind": "pr-block",
+    "name": "第4ブロック",
+    "prefCodes": [
+      "07",
+      "08"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 26,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "G県・H県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-block-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-5",
+    "kind": "pr-block",
+    "name": "第5ブロック",
+    "prefCodes": [
+      "09",
+      "10"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 22,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "I県・J県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-block-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "block-6",
+    "kind": "pr-block",
+    "name": "第6ブロック",
+    "prefCodes": [
+      "11",
+      "12"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 18,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-sample-districts",
+      "note": "K県・L県の全域"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-1",
+    "kind": "single-member",
+    "name": "A県第1区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019011",
+          "name": "A1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-2",
+    "kind": "single-member",
+    "name": "A県第2区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019020",
+          "name": "A2市",
+          "partial": false
+        },
+        {
+          "code": "019038",
+          "name": "A3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-3",
+    "kind": "single-member",
+    "name": "A県第3区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019046",
+          "name": "A4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-4",
+    "kind": "single-member",
+    "name": "A県第4区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019054",
+          "name": "A5市",
+          "partial": false
+        },
+        {
+          "code": "019062",
+          "name": "A6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-5",
+    "kind": "single-member",
+    "name": "A県第5区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019071",
+          "name": "A7市",
+          "partial": false
+        },
+        {
+          "code": "019089",
+          "name": "A8市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-6",
+    "kind": "single-member",
+    "name": "A県第6区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019097",
+          "name": "A9町",
+          "partial": false
+        },
+        {
+          "code": "019101",
+          "name": "A10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-7",
+    "kind": "single-member",
+    "name": "A県第7区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019119",
+          "name": "A11市",
+          "partial": false
+        },
+        {
+          "code": "019101",
+          "name": "A10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-8",
+    "kind": "single-member",
+    "name": "A県第8区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019127",
+          "name": "A12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-9",
+    "kind": "single-member",
+    "name": "A県第9区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019135",
+          "name": "A13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-10",
+    "kind": "single-member",
+    "name": "A県第10区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019143",
+          "name": "A14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-11",
+    "kind": "single-member",
+    "name": "A県第11区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019151",
+          "name": "A15町",
+          "partial": false
+        },
+        {
+          "code": "019160",
+          "name": "A16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-12",
+    "kind": "single-member",
+    "name": "A県第12区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019178",
+          "name": "A17市",
+          "partial": false
+        },
+        {
+          "code": "019186",
+          "name": "A18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-13",
+    "kind": "single-member",
+    "name": "A県第13区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019194",
+          "name": "A19市",
+          "partial": false
+        },
+        {
+          "code": "019186",
+          "name": "A18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-14",
+    "kind": "single-member",
+    "name": "A県第14区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019208",
+          "name": "A20市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-15",
+    "kind": "single-member",
+    "name": "A県第15区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019216",
+          "name": "A21町",
+          "partial": false
+        },
+        {
+          "code": "019224",
+          "name": "A22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-16",
+    "kind": "single-member",
+    "name": "A県第16区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019232",
+          "name": "A23市",
+          "partial": false
+        },
+        {
+          "code": "019241",
+          "name": "A24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-17",
+    "kind": "single-member",
+    "name": "A県第17区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019259",
+          "name": "A25市",
+          "partial": false
+        },
+        {
+          "code": "019267",
+          "name": "A26市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-18",
+    "kind": "single-member",
+    "name": "A県第18区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019275",
+          "name": "A27町",
+          "partial": false
+        },
+        {
+          "code": "019283",
+          "name": "A28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-19",
+    "kind": "single-member",
+    "name": "A県第19区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019291",
+          "name": "A29市",
+          "partial": false
+        },
+        {
+          "code": "019305",
+          "name": "A30町",
+          "partial": false
+        },
+        {
+          "code": "019283",
+          "name": "A28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-20",
+    "kind": "single-member",
+    "name": "A県第20区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019313",
+          "name": "A31市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-21",
+    "kind": "single-member",
+    "name": "A県第21区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019321",
+          "name": "A32市",
+          "partial": false
+        },
+        {
+          "code": "019330",
+          "name": "A33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-22",
+    "kind": "single-member",
+    "name": "A県第22区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019348",
+          "name": "A34市",
+          "partial": false
+        },
+        {
+          "code": "019356",
+          "name": "A35市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-23",
+    "kind": "single-member",
+    "name": "A県第23区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019364",
+          "name": "A36町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-24",
+    "kind": "single-member",
+    "name": "A県第24区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019372",
+          "name": "A37市",
+          "partial": false
+        },
+        {
+          "code": "019381",
+          "name": "A38市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-25",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-25",
+    "kind": "single-member",
+    "name": "A県第25区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 25,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019399",
+          "name": "A39町",
+          "partial": false
+        },
+        {
+          "code": "019402",
+          "name": "A40市",
+          "partial": false
+        },
+        {
+          "code": "019381",
+          "name": "A38市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-26",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-26",
+    "kind": "single-member",
+    "name": "A県第26区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 26,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019411",
+          "name": "A41市",
+          "partial": false
+        },
+        {
+          "code": "019429",
+          "name": "A42町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-27",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-27",
+    "kind": "single-member",
+    "name": "A県第27区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 27,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019437",
+          "name": "A43市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-28",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-28",
+    "kind": "single-member",
+    "name": "A県第28区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 28,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019445",
+          "name": "A44市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-29",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-29",
+    "kind": "single-member",
+    "name": "A県第29区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 29,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019453",
+          "name": "A45町",
+          "partial": false
+        },
+        {
+          "code": "019461",
+          "name": "A46市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-30",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-30",
+    "kind": "single-member",
+    "name": "A県第30区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 30,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019470",
+          "name": "A47市",
+          "partial": false
+        },
+        {
+          "code": "019488",
+          "name": "A48町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-31",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-31",
+    "kind": "single-member",
+    "name": "A県第31区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 31,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019496",
+          "name": "A49市",
+          "partial": false
+        },
+        {
+          "code": "019488",
+          "name": "A48町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-32",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-32",
+    "kind": "single-member",
+    "name": "A県第32区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 32,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019500",
+          "name": "A50市",
+          "partial": false
+        },
+        {
+          "code": "019518",
+          "name": "A51町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-33",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-33",
+    "kind": "single-member",
+    "name": "A県第33区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 33,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019526",
+          "name": "A52市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-34",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-34",
+    "kind": "single-member",
+    "name": "A県第34区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 34,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019534",
+          "name": "A53市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-35",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-35",
+    "kind": "single-member",
+    "name": "A県第35区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 35,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019542",
+          "name": "A54町",
+          "partial": false
+        },
+        {
+          "code": "019551",
+          "name": "A55市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-36",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-36",
+    "kind": "single-member",
+    "name": "A県第36区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 36,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019569",
+          "name": "A56市",
+          "partial": false
+        },
+        {
+          "code": "019577",
+          "name": "A57町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-37",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-37",
+    "kind": "single-member",
+    "name": "A県第37区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 37,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019585",
+          "name": "A58市",
+          "partial": false
+        },
+        {
+          "code": "019577",
+          "name": "A57町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-38",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-38",
+    "kind": "single-member",
+    "name": "A県第38区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 38,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019593",
+          "name": "A59市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-39",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-39",
+    "kind": "single-member",
+    "name": "A県第39区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 39,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019607",
+          "name": "A60町",
+          "partial": false
+        },
+        {
+          "code": "019615",
+          "name": "A61市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-01-40",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-40",
+    "kind": "single-member",
+    "name": "A県第40区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 40,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "019623",
+          "name": "A62市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-1",
+    "kind": "single-member",
+    "name": "B県第1区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029017",
+          "name": "B1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-2",
+    "kind": "single-member",
+    "name": "B県第2区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029025",
+          "name": "B2市",
+          "partial": false
+        },
+        {
+          "code": "029033",
+          "name": "B3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-3",
+    "kind": "single-member",
+    "name": "B県第3区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029041",
+          "name": "B4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-4",
+    "kind": "single-member",
+    "name": "B県第4区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029050",
+          "name": "B5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-5",
+    "kind": "single-member",
+    "name": "B県第5区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029068",
+          "name": "B6町",
+          "partial": false
+        },
+        {
+          "code": "029076",
+          "name": "B7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-6",
+    "kind": "single-member",
+    "name": "B県第6区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029084",
+          "name": "B8市",
+          "partial": false
+        },
+        {
+          "code": "029092",
+          "name": "B9町",
+          "partial": false
+        },
+        {
+          "code": "029106",
+          "name": "B10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-7",
+    "kind": "single-member",
+    "name": "B県第7区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029114",
+          "name": "B11市",
+          "partial": false
+        },
+        {
+          "code": "029106",
+          "name": "B10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-8",
+    "kind": "single-member",
+    "name": "B県第8区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029122",
+          "name": "B12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-9",
+    "kind": "single-member",
+    "name": "B県第9区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029131",
+          "name": "B13市",
+          "partial": false
+        },
+        {
+          "code": "029149",
+          "name": "B14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-10",
+    "kind": "single-member",
+    "name": "B県第10区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029157",
+          "name": "B15町",
+          "partial": false
+        },
+        {
+          "code": "029165",
+          "name": "B16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-11",
+    "kind": "single-member",
+    "name": "B県第11区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029173",
+          "name": "B17市",
+          "partial": false
+        },
+        {
+          "code": "029181",
+          "name": "B18町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-12",
+    "kind": "single-member",
+    "name": "B県第12区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029190",
+          "name": "B19市",
+          "partial": false
+        },
+        {
+          "code": "029203",
+          "name": "B20市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-13",
+    "kind": "single-member",
+    "name": "B県第13区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029211",
+          "name": "B21町",
+          "partial": false
+        },
+        {
+          "code": "029203",
+          "name": "B20市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-14",
+    "kind": "single-member",
+    "name": "B県第14区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029220",
+          "name": "B22市",
+          "partial": false
+        },
+        {
+          "code": "029238",
+          "name": "B23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-15",
+    "kind": "single-member",
+    "name": "B県第15区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029246",
+          "name": "B24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-16",
+    "kind": "single-member",
+    "name": "B県第16区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029254",
+          "name": "B25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-17",
+    "kind": "single-member",
+    "name": "B県第17区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029262",
+          "name": "B26市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-18",
+    "kind": "single-member",
+    "name": "B県第18区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029271",
+          "name": "B27町",
+          "partial": false
+        },
+        {
+          "code": "029289",
+          "name": "B28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-19",
+    "kind": "single-member",
+    "name": "B県第19区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029297",
+          "name": "B29市",
+          "partial": false
+        },
+        {
+          "code": "029289",
+          "name": "B28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-20",
+    "kind": "single-member",
+    "name": "B県第20区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029301",
+          "name": "B30町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-21",
+    "kind": "single-member",
+    "name": "B県第21区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029319",
+          "name": "B31市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-22",
+    "kind": "single-member",
+    "name": "B県第22区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029327",
+          "name": "B32市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-23",
+    "kind": "single-member",
+    "name": "B県第23区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029335",
+          "name": "B33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-24",
+    "kind": "single-member",
+    "name": "B県第24区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029343",
+          "name": "B34市",
+          "partial": false
+        },
+        {
+          "code": "029351",
+          "name": "B35市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-25",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-25",
+    "kind": "single-member",
+    "name": "B県第25区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 25,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029360",
+          "name": "B36町",
+          "partial": false
+        },
+        {
+          "code": "029378",
+          "name": "B37市",
+          "partial": false
+        },
+        {
+          "code": "029351",
+          "name": "B35市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-26",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-26",
+    "kind": "single-member",
+    "name": "B県第26区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 26,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029386",
+          "name": "B38市",
+          "partial": false
+        },
+        {
+          "code": "029394",
+          "name": "B39町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-27",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-27",
+    "kind": "single-member",
+    "name": "B県第27区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 27,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029408",
+          "name": "B40市",
+          "partial": false
+        },
+        {
+          "code": "029416",
+          "name": "B41市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-28",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-28",
+    "kind": "single-member",
+    "name": "B県第28区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 28,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029424",
+          "name": "B42町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-29",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-29",
+    "kind": "single-member",
+    "name": "B県第29区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 29,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029432",
+          "name": "B43市",
+          "partial": false
+        },
+        {
+          "code": "029441",
+          "name": "B44市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-30",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-30",
+    "kind": "single-member",
+    "name": "B県第30区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 30,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029459",
+          "name": "B45町",
+          "partial": false
+        },
+        {
+          "code": "029467",
+          "name": "B46市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-31",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-31",
+    "kind": "single-member",
+    "name": "B県第31区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 31,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029475",
+          "name": "B47市",
+          "partial": false
+        },
+        {
+          "code": "029467",
+          "name": "B46市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-32",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-32",
+    "kind": "single-member",
+    "name": "B県第32区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 32,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029483",
+          "name": "B48町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-33",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-33",
+    "kind": "single-member",
+    "name": "B県第33区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 33,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029491",
+          "name": "B49市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-02-34",
+    "chamberId": "kokkai-shugiin",
+    "slug": "b-34",
+    "kind": "single-member",
+    "name": "B県第34区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 34,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "029505",
+          "name": "B50市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-1",
+    "kind": "single-member",
+    "name": "C県第1区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039012",
+          "name": "C1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-2",
+    "kind": "single-member",
+    "name": "C県第2区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039021",
+          "name": "C2市",
+          "partial": false
+        },
+        {
+          "code": "039039",
+          "name": "C3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-3",
+    "kind": "single-member",
+    "name": "C県第3区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039047",
+          "name": "C4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-4",
+    "kind": "single-member",
+    "name": "C県第4区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039055",
+          "name": "C5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-5",
+    "kind": "single-member",
+    "name": "C県第5区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039063",
+          "name": "C6町",
+          "partial": false
+        },
+        {
+          "code": "039071",
+          "name": "C7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-6",
+    "kind": "single-member",
+    "name": "C県第6区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039080",
+          "name": "C8市",
+          "partial": false
+        },
+        {
+          "code": "039098",
+          "name": "C9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-7",
+    "kind": "single-member",
+    "name": "C県第7区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039101",
+          "name": "C10市",
+          "partial": false
+        },
+        {
+          "code": "039110",
+          "name": "C11市",
+          "partial": false
+        },
+        {
+          "code": "039098",
+          "name": "C9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-8",
+    "kind": "single-member",
+    "name": "C県第8区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039128",
+          "name": "C12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-9",
+    "kind": "single-member",
+    "name": "C県第9区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039136",
+          "name": "C13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-10",
+    "kind": "single-member",
+    "name": "C県第10区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039144",
+          "name": "C14市",
+          "partial": false
+        },
+        {
+          "code": "039152",
+          "name": "C15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-11",
+    "kind": "single-member",
+    "name": "C県第11区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039161",
+          "name": "C16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-12",
+    "kind": "single-member",
+    "name": "C県第12区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039179",
+          "name": "C17市",
+          "partial": false
+        },
+        {
+          "code": "039187",
+          "name": "C18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-13",
+    "kind": "single-member",
+    "name": "C県第13区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039195",
+          "name": "C19市",
+          "partial": false
+        },
+        {
+          "code": "039209",
+          "name": "C20市",
+          "partial": false
+        },
+        {
+          "code": "039187",
+          "name": "C18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-14",
+    "kind": "single-member",
+    "name": "C県第14区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039217",
+          "name": "C21町",
+          "partial": false
+        },
+        {
+          "code": "039225",
+          "name": "C22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-15",
+    "kind": "single-member",
+    "name": "C県第15区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039233",
+          "name": "C23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-16",
+    "kind": "single-member",
+    "name": "C県第16区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039241",
+          "name": "C24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-17",
+    "kind": "single-member",
+    "name": "C県第17区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039250",
+          "name": "C25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-18",
+    "kind": "single-member",
+    "name": "C県第18区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039268",
+          "name": "C26市",
+          "partial": false
+        },
+        {
+          "code": "039276",
+          "name": "C27町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-19",
+    "kind": "single-member",
+    "name": "C県第19区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039284",
+          "name": "C28市",
+          "partial": false
+        },
+        {
+          "code": "039292",
+          "name": "C29市",
+          "partial": false
+        },
+        {
+          "code": "039276",
+          "name": "C27町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-20",
+    "kind": "single-member",
+    "name": "C県第20区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039306",
+          "name": "C30町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-21",
+    "kind": "single-member",
+    "name": "C県第21区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039314",
+          "name": "C31市",
+          "partial": false
+        },
+        {
+          "code": "039322",
+          "name": "C32市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-22",
+    "kind": "single-member",
+    "name": "C県第22区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039331",
+          "name": "C33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-23",
+    "kind": "single-member",
+    "name": "C県第23区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039349",
+          "name": "C34市",
+          "partial": false
+        },
+        {
+          "code": "039357",
+          "name": "C35市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-24",
+    "kind": "single-member",
+    "name": "C県第24区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039365",
+          "name": "C36町",
+          "partial": false
+        },
+        {
+          "code": "039373",
+          "name": "C37市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-25",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-25",
+    "kind": "single-member",
+    "name": "C県第25区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 25,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039381",
+          "name": "C38市",
+          "partial": false
+        },
+        {
+          "code": "039373",
+          "name": "C37市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-26",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-26",
+    "kind": "single-member",
+    "name": "C県第26区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 26,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039390",
+          "name": "C39町",
+          "partial": false
+        },
+        {
+          "code": "039403",
+          "name": "C40市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-27",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-27",
+    "kind": "single-member",
+    "name": "C県第27区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 27,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039411",
+          "name": "C41市",
+          "partial": false
+        },
+        {
+          "code": "039420",
+          "name": "C42町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-28",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-28",
+    "kind": "single-member",
+    "name": "C県第28区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 28,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039438",
+          "name": "C43市",
+          "partial": false
+        },
+        {
+          "code": "039446",
+          "name": "C44市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-29",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-29",
+    "kind": "single-member",
+    "name": "C県第29区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 29,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039454",
+          "name": "C45町",
+          "partial": false
+        },
+        {
+          "code": "039462",
+          "name": "C46市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-03-30",
+    "chamberId": "kokkai-shugiin",
+    "slug": "c-30",
+    "kind": "single-member",
+    "name": "C県第30区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 30,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "039471",
+          "name": "C47市",
+          "partial": false
+        },
+        {
+          "code": "039489",
+          "name": "C48町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-1",
+    "kind": "single-member",
+    "name": "D県第1区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049018",
+          "name": "D1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-2",
+    "kind": "single-member",
+    "name": "D県第2区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049026",
+          "name": "D2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-3",
+    "kind": "single-member",
+    "name": "D県第3区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049034",
+          "name": "D3町",
+          "partial": false
+        },
+        {
+          "code": "049042",
+          "name": "D4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-4",
+    "kind": "single-member",
+    "name": "D県第4区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049051",
+          "name": "D5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-5",
+    "kind": "single-member",
+    "name": "D県第5区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049069",
+          "name": "D6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-6",
+    "kind": "single-member",
+    "name": "D県第6区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049077",
+          "name": "D7市",
+          "partial": false
+        },
+        {
+          "code": "049085",
+          "name": "D8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-7",
+    "kind": "single-member",
+    "name": "D県第7区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049093",
+          "name": "D9町",
+          "partial": false
+        },
+        {
+          "code": "049085",
+          "name": "D8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-8",
+    "kind": "single-member",
+    "name": "D県第8区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049107",
+          "name": "D10市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-9",
+    "kind": "single-member",
+    "name": "D県第9区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049115",
+          "name": "D11市",
+          "partial": false
+        },
+        {
+          "code": "049123",
+          "name": "D12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-10",
+    "kind": "single-member",
+    "name": "D県第10区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049131",
+          "name": "D13市",
+          "partial": false
+        },
+        {
+          "code": "049140",
+          "name": "D14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-11",
+    "kind": "single-member",
+    "name": "D県第11区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049158",
+          "name": "D15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-12",
+    "kind": "single-member",
+    "name": "D県第12区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049166",
+          "name": "D16市",
+          "partial": false
+        },
+        {
+          "code": "049174",
+          "name": "D17市",
+          "partial": false
+        },
+        {
+          "code": "049182",
+          "name": "D18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-13",
+    "kind": "single-member",
+    "name": "D県第13区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049191",
+          "name": "D19市",
+          "partial": false
+        },
+        {
+          "code": "049204",
+          "name": "D20市",
+          "partial": false
+        },
+        {
+          "code": "049182",
+          "name": "D18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-14",
+    "kind": "single-member",
+    "name": "D県第14区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049212",
+          "name": "D21町",
+          "partial": false
+        },
+        {
+          "code": "049221",
+          "name": "D22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-15",
+    "kind": "single-member",
+    "name": "D県第15区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049239",
+          "name": "D23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-16",
+    "kind": "single-member",
+    "name": "D県第16区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049247",
+          "name": "D24町",
+          "partial": false
+        },
+        {
+          "code": "049255",
+          "name": "D25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-17",
+    "kind": "single-member",
+    "name": "D県第17区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049263",
+          "name": "D26市",
+          "partial": false
+        },
+        {
+          "code": "049271",
+          "name": "D27町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-18",
+    "kind": "single-member",
+    "name": "D県第18区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049280",
+          "name": "D28市",
+          "partial": false
+        },
+        {
+          "code": "049298",
+          "name": "D29市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-19",
+    "kind": "single-member",
+    "name": "D県第19区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049301",
+          "name": "D30町",
+          "partial": false
+        },
+        {
+          "code": "049298",
+          "name": "D29市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-20",
+    "kind": "single-member",
+    "name": "D県第20区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049310",
+          "name": "D31市",
+          "partial": false
+        },
+        {
+          "code": "049328",
+          "name": "D32市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-21",
+    "kind": "single-member",
+    "name": "D県第21区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049336",
+          "name": "D33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-22",
+    "kind": "single-member",
+    "name": "D県第22区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049344",
+          "name": "D34市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-23",
+    "kind": "single-member",
+    "name": "D県第23区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049352",
+          "name": "D35市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-24",
+    "kind": "single-member",
+    "name": "D県第24区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049361",
+          "name": "D36町",
+          "partial": false
+        },
+        {
+          "code": "049379",
+          "name": "D37市",
+          "partial": false
+        },
+        {
+          "code": "049387",
+          "name": "D38市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-25",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-25",
+    "kind": "single-member",
+    "name": "D県第25区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 25,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049395",
+          "name": "D39町",
+          "partial": false
+        },
+        {
+          "code": "049387",
+          "name": "D38市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-26",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-26",
+    "kind": "single-member",
+    "name": "D県第26区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 26,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049409",
+          "name": "D40市",
+          "partial": false
+        },
+        {
+          "code": "049417",
+          "name": "D41市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-27",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-27",
+    "kind": "single-member",
+    "name": "D県第27区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 27,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049425",
+          "name": "D42町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-04-28",
+    "chamberId": "kokkai-shugiin",
+    "slug": "d-28",
+    "kind": "single-member",
+    "name": "D県第28区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 28,
+    "parentId": "shugiin-block-2",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "049433",
+          "name": "D43市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-1",
+    "kind": "single-member",
+    "name": "E県第1区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059013",
+          "name": "E1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-2",
+    "kind": "single-member",
+    "name": "E県第2区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059021",
+          "name": "E2市",
+          "partial": false
+        },
+        {
+          "code": "059030",
+          "name": "E3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-3",
+    "kind": "single-member",
+    "name": "E県第3区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059048",
+          "name": "E4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-4",
+    "kind": "single-member",
+    "name": "E県第4区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059056",
+          "name": "E5市",
+          "partial": false
+        },
+        {
+          "code": "059064",
+          "name": "E6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-5",
+    "kind": "single-member",
+    "name": "E県第5区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059072",
+          "name": "E7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-6",
+    "kind": "single-member",
+    "name": "E県第6区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059081",
+          "name": "E8市",
+          "partial": false
+        },
+        {
+          "code": "059099",
+          "name": "E9町",
+          "partial": false
+        },
+        {
+          "code": "059102",
+          "name": "E10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-7",
+    "kind": "single-member",
+    "name": "E県第7区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059111",
+          "name": "E11市",
+          "partial": false
+        },
+        {
+          "code": "059102",
+          "name": "E10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-8",
+    "kind": "single-member",
+    "name": "E県第8区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059129",
+          "name": "E12町",
+          "partial": false
+        },
+        {
+          "code": "059137",
+          "name": "E13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-9",
+    "kind": "single-member",
+    "name": "E県第9区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059145",
+          "name": "E14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-10",
+    "kind": "single-member",
+    "name": "E県第10区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059153",
+          "name": "E15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-11",
+    "kind": "single-member",
+    "name": "E県第11区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059161",
+          "name": "E16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-12",
+    "kind": "single-member",
+    "name": "E県第12区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059170",
+          "name": "E17市",
+          "partial": false
+        },
+        {
+          "code": "059188",
+          "name": "E18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-13",
+    "kind": "single-member",
+    "name": "E県第13区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059196",
+          "name": "E19市",
+          "partial": false
+        },
+        {
+          "code": "059188",
+          "name": "E18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-14",
+    "kind": "single-member",
+    "name": "E県第14区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059200",
+          "name": "E20市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-15",
+    "kind": "single-member",
+    "name": "E県第15区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059218",
+          "name": "E21町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-16",
+    "kind": "single-member",
+    "name": "E県第16区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059226",
+          "name": "E22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-17",
+    "kind": "single-member",
+    "name": "E県第17区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059234",
+          "name": "E23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-18",
+    "kind": "single-member",
+    "name": "E県第18区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059242",
+          "name": "E24町",
+          "partial": false
+        },
+        {
+          "code": "059251",
+          "name": "E25市",
+          "partial": false
+        },
+        {
+          "code": "059269",
+          "name": "E26市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-19",
+    "kind": "single-member",
+    "name": "E県第19区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059277",
+          "name": "E27町",
+          "partial": false
+        },
+        {
+          "code": "059285",
+          "name": "E28市",
+          "partial": false
+        },
+        {
+          "code": "059269",
+          "name": "E26市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-20",
+    "kind": "single-member",
+    "name": "E県第20区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059293",
+          "name": "E29市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-21",
+    "kind": "single-member",
+    "name": "E県第21区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059307",
+          "name": "E30町",
+          "partial": false
+        },
+        {
+          "code": "059315",
+          "name": "E31市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-22",
+    "kind": "single-member",
+    "name": "E県第22区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059323",
+          "name": "E32市",
+          "partial": false
+        },
+        {
+          "code": "059331",
+          "name": "E33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-23",
+    "kind": "single-member",
+    "name": "E県第23区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059340",
+          "name": "E34市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-24",
+    "kind": "single-member",
+    "name": "E県第24区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059358",
+          "name": "E35市",
+          "partial": false
+        },
+        {
+          "code": "059366",
+          "name": "E36町",
+          "partial": false
+        },
+        {
+          "code": "059374",
+          "name": "E37市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-25",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-25",
+    "kind": "single-member",
+    "name": "E県第25区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 25,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059382",
+          "name": "E38市",
+          "partial": false
+        },
+        {
+          "code": "059374",
+          "name": "E37市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-05-26",
+    "chamberId": "kokkai-shugiin",
+    "slug": "e-26",
+    "kind": "single-member",
+    "name": "E県第26区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": 26,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "059391",
+          "name": "E39町",
+          "partial": false
+        },
+        {
+          "code": "059404",
+          "name": "E40市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-1",
+    "kind": "single-member",
+    "name": "F県第1区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069019",
+          "name": "F1市",
+          "partial": false
+        },
+        {
+          "code": "069027",
+          "name": "F2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-2",
+    "kind": "single-member",
+    "name": "F県第2区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069035",
+          "name": "F3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-3",
+    "kind": "single-member",
+    "name": "F県第3区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069043",
+          "name": "F4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-4",
+    "kind": "single-member",
+    "name": "F県第4区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069051",
+          "name": "F5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-5",
+    "kind": "single-member",
+    "name": "F県第5区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069060",
+          "name": "F6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-6",
+    "kind": "single-member",
+    "name": "F県第6区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069078",
+          "name": "F7市",
+          "partial": false
+        },
+        {
+          "code": "069086",
+          "name": "F8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-7",
+    "kind": "single-member",
+    "name": "F県第7区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069094",
+          "name": "F9町",
+          "partial": false
+        },
+        {
+          "code": "069086",
+          "name": "F8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-8",
+    "kind": "single-member",
+    "name": "F県第8区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069108",
+          "name": "F10市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-9",
+    "kind": "single-member",
+    "name": "F県第9区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069116",
+          "name": "F11市",
+          "partial": false
+        },
+        {
+          "code": "069124",
+          "name": "F12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-10",
+    "kind": "single-member",
+    "name": "F県第10区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069132",
+          "name": "F13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-11",
+    "kind": "single-member",
+    "name": "F県第11区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069141",
+          "name": "F14市",
+          "partial": false
+        },
+        {
+          "code": "069159",
+          "name": "F15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-12",
+    "kind": "single-member",
+    "name": "F県第12区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069167",
+          "name": "F16市",
+          "partial": false
+        },
+        {
+          "code": "069175",
+          "name": "F17市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-13",
+    "kind": "single-member",
+    "name": "F県第13区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069183",
+          "name": "F18町",
+          "partial": false
+        },
+        {
+          "code": "069191",
+          "name": "F19市",
+          "partial": false
+        },
+        {
+          "code": "069175",
+          "name": "F17市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-14",
+    "kind": "single-member",
+    "name": "F県第14区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069205",
+          "name": "F20市",
+          "partial": false
+        },
+        {
+          "code": "069213",
+          "name": "F21町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-15",
+    "kind": "single-member",
+    "name": "F県第15区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069221",
+          "name": "F22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-16",
+    "kind": "single-member",
+    "name": "F県第16区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069230",
+          "name": "F23市",
+          "partial": false
+        },
+        {
+          "code": "069248",
+          "name": "F24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-17",
+    "kind": "single-member",
+    "name": "F県第17区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069256",
+          "name": "F25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-18",
+    "kind": "single-member",
+    "name": "F県第18区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069264",
+          "name": "F26市",
+          "partial": false
+        },
+        {
+          "code": "069272",
+          "name": "F27町",
+          "partial": false
+        },
+        {
+          "code": "069281",
+          "name": "F28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-19",
+    "kind": "single-member",
+    "name": "F県第19区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069299",
+          "name": "F29市",
+          "partial": false
+        },
+        {
+          "code": "069281",
+          "name": "F28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-20",
+    "kind": "single-member",
+    "name": "F県第20区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069302",
+          "name": "F30町",
+          "partial": false
+        },
+        {
+          "code": "069311",
+          "name": "F31市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-21",
+    "kind": "single-member",
+    "name": "F県第21区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069329",
+          "name": "F32市",
+          "partial": false
+        },
+        {
+          "code": "069337",
+          "name": "F33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-22",
+    "kind": "single-member",
+    "name": "F県第22区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069345",
+          "name": "F34市",
+          "partial": false
+        },
+        {
+          "code": "069353",
+          "name": "F35市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-23",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-23",
+    "kind": "single-member",
+    "name": "F県第23区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 23,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069361",
+          "name": "F36町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-06-24",
+    "chamberId": "kokkai-shugiin",
+    "slug": "f-24",
+    "kind": "single-member",
+    "name": "F県第24区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": 24,
+    "parentId": "shugiin-block-3",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "069370",
+          "name": "F37市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-1",
+    "kind": "single-member",
+    "name": "G県第1区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079014",
+          "name": "G1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-2",
+    "kind": "single-member",
+    "name": "G県第2区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079022",
+          "name": "G2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-3",
+    "kind": "single-member",
+    "name": "G県第3区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079031",
+          "name": "G3町",
+          "partial": false
+        },
+        {
+          "code": "079049",
+          "name": "G4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-4",
+    "kind": "single-member",
+    "name": "G県第4区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079057",
+          "name": "G5市",
+          "partial": false
+        },
+        {
+          "code": "079065",
+          "name": "G6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-5",
+    "kind": "single-member",
+    "name": "G県第5区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079073",
+          "name": "G7市",
+          "partial": false
+        },
+        {
+          "code": "079081",
+          "name": "G8市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-6",
+    "kind": "single-member",
+    "name": "G県第6区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079090",
+          "name": "G9町",
+          "partial": false
+        },
+        {
+          "code": "079103",
+          "name": "G10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-7",
+    "kind": "single-member",
+    "name": "G県第7区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079111",
+          "name": "G11市",
+          "partial": false
+        },
+        {
+          "code": "079103",
+          "name": "G10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-8",
+    "kind": "single-member",
+    "name": "G県第8区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079120",
+          "name": "G12町",
+          "partial": false
+        },
+        {
+          "code": "079138",
+          "name": "G13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-9",
+    "kind": "single-member",
+    "name": "G県第9区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079146",
+          "name": "G14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-10",
+    "kind": "single-member",
+    "name": "G県第10区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079154",
+          "name": "G15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-11",
+    "kind": "single-member",
+    "name": "G県第11区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079162",
+          "name": "G16市",
+          "partial": false
+        },
+        {
+          "code": "079171",
+          "name": "G17市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-12",
+    "kind": "single-member",
+    "name": "G県第12区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079189",
+          "name": "G18町",
+          "partial": false
+        },
+        {
+          "code": "079197",
+          "name": "G19市",
+          "partial": false
+        },
+        {
+          "code": "079201",
+          "name": "G20市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-13",
+    "kind": "single-member",
+    "name": "G県第13区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079219",
+          "name": "G21町",
+          "partial": false
+        },
+        {
+          "code": "079201",
+          "name": "G20市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-14",
+    "kind": "single-member",
+    "name": "G県第14区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079227",
+          "name": "G22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-15",
+    "kind": "single-member",
+    "name": "G県第15区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079235",
+          "name": "G23市",
+          "partial": false
+        },
+        {
+          "code": "079243",
+          "name": "G24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-16",
+    "kind": "single-member",
+    "name": "G県第16区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079251",
+          "name": "G25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-17",
+    "kind": "single-member",
+    "name": "G県第17区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079260",
+          "name": "G26市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-18",
+    "kind": "single-member",
+    "name": "G県第18区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079278",
+          "name": "G27町",
+          "partial": false
+        },
+        {
+          "code": "079286",
+          "name": "G28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-19",
+    "kind": "single-member",
+    "name": "G県第19区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079294",
+          "name": "G29市",
+          "partial": false
+        },
+        {
+          "code": "079286",
+          "name": "G28市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-20",
+    "kind": "single-member",
+    "name": "G県第20区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079308",
+          "name": "G30町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-21",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-21",
+    "kind": "single-member",
+    "name": "G県第21区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 21,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079316",
+          "name": "G31市",
+          "partial": false
+        },
+        {
+          "code": "079324",
+          "name": "G32市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-07-22",
+    "chamberId": "kokkai-shugiin",
+    "slug": "g-22",
+    "kind": "single-member",
+    "name": "G県第22区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 22,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "079332",
+          "name": "G33町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-1",
+    "kind": "single-member",
+    "name": "H県第1区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089010",
+          "name": "H1市",
+          "partial": false
+        },
+        {
+          "code": "089028",
+          "name": "H2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-2",
+    "kind": "single-member",
+    "name": "H県第2区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089036",
+          "name": "H3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-3",
+    "kind": "single-member",
+    "name": "H県第3区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089044",
+          "name": "H4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-4",
+    "kind": "single-member",
+    "name": "H県第4区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089052",
+          "name": "H5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-5",
+    "kind": "single-member",
+    "name": "H県第5区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089061",
+          "name": "H6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-6",
+    "kind": "single-member",
+    "name": "H県第6区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089079",
+          "name": "H7市",
+          "partial": false
+        },
+        {
+          "code": "089087",
+          "name": "H8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-7",
+    "kind": "single-member",
+    "name": "H県第7区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089095",
+          "name": "H9町",
+          "partial": false
+        },
+        {
+          "code": "089087",
+          "name": "H8市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-8",
+    "kind": "single-member",
+    "name": "H県第8区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089109",
+          "name": "H10市",
+          "partial": false
+        },
+        {
+          "code": "089117",
+          "name": "H11市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-9",
+    "kind": "single-member",
+    "name": "H県第9区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089125",
+          "name": "H12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-10",
+    "kind": "single-member",
+    "name": "H県第10区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089133",
+          "name": "H13市",
+          "partial": false
+        },
+        {
+          "code": "089141",
+          "name": "H14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-11",
+    "kind": "single-member",
+    "name": "H県第11区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089150",
+          "name": "H15町",
+          "partial": false
+        },
+        {
+          "code": "089168",
+          "name": "H16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-12",
+    "kind": "single-member",
+    "name": "H県第12区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089176",
+          "name": "H17市",
+          "partial": false
+        },
+        {
+          "code": "089184",
+          "name": "H18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-13",
+    "kind": "single-member",
+    "name": "H県第13区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089192",
+          "name": "H19市",
+          "partial": false
+        },
+        {
+          "code": "089184",
+          "name": "H18町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-14",
+    "kind": "single-member",
+    "name": "H県第14区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089206",
+          "name": "H20市",
+          "partial": false
+        },
+        {
+          "code": "089214",
+          "name": "H21町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-15",
+    "kind": "single-member",
+    "name": "H県第15区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089222",
+          "name": "H22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-16",
+    "kind": "single-member",
+    "name": "H県第16区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089231",
+          "name": "H23市",
+          "partial": false
+        },
+        {
+          "code": "089249",
+          "name": "H24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-17",
+    "kind": "single-member",
+    "name": "H県第17区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089257",
+          "name": "H25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-18",
+    "kind": "single-member",
+    "name": "H県第18区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089265",
+          "name": "H26市",
+          "partial": false
+        },
+        {
+          "code": "089273",
+          "name": "H27町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-19",
+    "kind": "single-member",
+    "name": "H県第19区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089281",
+          "name": "H28市",
+          "partial": false
+        },
+        {
+          "code": "089273",
+          "name": "H27町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-08-20",
+    "chamberId": "kokkai-shugiin",
+    "slug": "h-20",
+    "kind": "single-member",
+    "name": "H県第20区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": 20,
+    "parentId": "shugiin-block-4",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "089290",
+          "name": "H29市",
+          "partial": false
+        },
+        {
+          "code": "089303",
+          "name": "H30町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-1",
+    "kind": "single-member",
+    "name": "I県第1区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099015",
+          "name": "I1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-2",
+    "kind": "single-member",
+    "name": "I県第2区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099023",
+          "name": "I2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-3",
+    "kind": "single-member",
+    "name": "I県第3区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099031",
+          "name": "I3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-4",
+    "kind": "single-member",
+    "name": "I県第4区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099040",
+          "name": "I4市",
+          "partial": false
+        },
+        {
+          "code": "099058",
+          "name": "I5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-5",
+    "kind": "single-member",
+    "name": "I県第5区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099066",
+          "name": "I6町",
+          "partial": false
+        },
+        {
+          "code": "099074",
+          "name": "I7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-6",
+    "kind": "single-member",
+    "name": "I県第6区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099082",
+          "name": "I8市",
+          "partial": false
+        },
+        {
+          "code": "099091",
+          "name": "I9町",
+          "partial": false
+        },
+        {
+          "code": "099104",
+          "name": "I10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-7",
+    "kind": "single-member",
+    "name": "I県第7区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099112",
+          "name": "I11市",
+          "partial": false
+        },
+        {
+          "code": "099121",
+          "name": "I12町",
+          "partial": false
+        },
+        {
+          "code": "099104",
+          "name": "I10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-8",
+    "kind": "single-member",
+    "name": "I県第8区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099139",
+          "name": "I13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-9",
+    "kind": "single-member",
+    "name": "I県第9区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099147",
+          "name": "I14市",
+          "partial": false
+        },
+        {
+          "code": "099155",
+          "name": "I15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-10",
+    "kind": "single-member",
+    "name": "I県第10区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099163",
+          "name": "I16市",
+          "partial": false
+        },
+        {
+          "code": "099171",
+          "name": "I17市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-11",
+    "kind": "single-member",
+    "name": "I県第11区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099180",
+          "name": "I18町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-12",
+    "kind": "single-member",
+    "name": "I県第12区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099198",
+          "name": "I19市",
+          "partial": false
+        },
+        {
+          "code": "099201",
+          "name": "I20市",
+          "partial": false
+        },
+        {
+          "code": "099210",
+          "name": "I21町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-13",
+    "kind": "single-member",
+    "name": "I県第13区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099228",
+          "name": "I22市",
+          "partial": false
+        },
+        {
+          "code": "099210",
+          "name": "I21町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-14",
+    "kind": "single-member",
+    "name": "I県第14区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099236",
+          "name": "I23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-15",
+    "kind": "single-member",
+    "name": "I県第15区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099244",
+          "name": "I24町",
+          "partial": false
+        },
+        {
+          "code": "099252",
+          "name": "I25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-16",
+    "kind": "single-member",
+    "name": "I県第16区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099261",
+          "name": "I26市",
+          "partial": false
+        },
+        {
+          "code": "099279",
+          "name": "I27町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-17",
+    "kind": "single-member",
+    "name": "I県第17区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099287",
+          "name": "I28市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-18",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-18",
+    "kind": "single-member",
+    "name": "I県第18区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 18,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099295",
+          "name": "I29市",
+          "partial": false
+        },
+        {
+          "code": "099309",
+          "name": "I30町",
+          "partial": false
+        },
+        {
+          "code": "099317",
+          "name": "I31市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-09-19",
+    "chamberId": "kokkai-shugiin",
+    "slug": "i-19",
+    "kind": "single-member",
+    "name": "I県第19区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": 19,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "099325",
+          "name": "I32市",
+          "partial": false
+        },
+        {
+          "code": "099317",
+          "name": "I31市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-1",
+    "kind": "single-member",
+    "name": "J県第1区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109011",
+          "name": "J1市",
+          "partial": false
+        },
+        {
+          "code": "109029",
+          "name": "J2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-2",
+    "kind": "single-member",
+    "name": "J県第2区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109037",
+          "name": "J3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-3",
+    "kind": "single-member",
+    "name": "J県第3区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109045",
+          "name": "J4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-4",
+    "kind": "single-member",
+    "name": "J県第4区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109053",
+          "name": "J5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-5",
+    "kind": "single-member",
+    "name": "J県第5区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109061",
+          "name": "J6町",
+          "partial": false
+        },
+        {
+          "code": "109070",
+          "name": "J7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-6",
+    "kind": "single-member",
+    "name": "J県第6区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109088",
+          "name": "J8市",
+          "partial": false
+        },
+        {
+          "code": "109096",
+          "name": "J9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-7",
+    "kind": "single-member",
+    "name": "J県第7区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109100",
+          "name": "J10市",
+          "partial": false
+        },
+        {
+          "code": "109118",
+          "name": "J11市",
+          "partial": false
+        },
+        {
+          "code": "109096",
+          "name": "J9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-8",
+    "kind": "single-member",
+    "name": "J県第8区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109126",
+          "name": "J12町",
+          "partial": false
+        },
+        {
+          "code": "109134",
+          "name": "J13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-9",
+    "kind": "single-member",
+    "name": "J県第9区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109142",
+          "name": "J14市",
+          "partial": false
+        },
+        {
+          "code": "109151",
+          "name": "J15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-10",
+    "kind": "single-member",
+    "name": "J県第10区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109169",
+          "name": "J16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-11",
+    "kind": "single-member",
+    "name": "J県第11区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109177",
+          "name": "J17市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-12",
+    "kind": "single-member",
+    "name": "J県第12区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109185",
+          "name": "J18町",
+          "partial": false
+        },
+        {
+          "code": "109193",
+          "name": "J19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-13",
+    "kind": "single-member",
+    "name": "J県第13区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109207",
+          "name": "J20市",
+          "partial": false
+        },
+        {
+          "code": "109215",
+          "name": "J21町",
+          "partial": false
+        },
+        {
+          "code": "109193",
+          "name": "J19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-14",
+    "kind": "single-member",
+    "name": "J県第14区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109223",
+          "name": "J22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-15",
+    "kind": "single-member",
+    "name": "J県第15区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109231",
+          "name": "J23市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-16",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-16",
+    "kind": "single-member",
+    "name": "J県第16区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 16,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109240",
+          "name": "J24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-10-17",
+    "chamberId": "kokkai-shugiin",
+    "slug": "j-17",
+    "kind": "single-member",
+    "name": "J県第17区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": 17,
+    "parentId": "shugiin-block-5",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "109258",
+          "name": "J25市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-1",
+    "kind": "single-member",
+    "name": "K県第1区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119016",
+          "name": "K1市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-2",
+    "kind": "single-member",
+    "name": "K県第2区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119024",
+          "name": "K2市",
+          "partial": false
+        },
+        {
+          "code": "119032",
+          "name": "K3町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-3",
+    "kind": "single-member",
+    "name": "K県第3区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119041",
+          "name": "K4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-4",
+    "kind": "single-member",
+    "name": "K県第4区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119059",
+          "name": "K5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-5",
+    "kind": "single-member",
+    "name": "K県第5区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119067",
+          "name": "K6町",
+          "partial": false
+        },
+        {
+          "code": "119075",
+          "name": "K7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-6",
+    "kind": "single-member",
+    "name": "K県第6区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119083",
+          "name": "K8市",
+          "partial": false
+        },
+        {
+          "code": "119091",
+          "name": "K9町",
+          "partial": false
+        },
+        {
+          "code": "119105",
+          "name": "K10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-7",
+    "kind": "single-member",
+    "name": "K県第7区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119113",
+          "name": "K11市",
+          "partial": false
+        },
+        {
+          "code": "119121",
+          "name": "K12町",
+          "partial": false
+        },
+        {
+          "code": "119105",
+          "name": "K10市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-8",
+    "kind": "single-member",
+    "name": "K県第8区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119130",
+          "name": "K13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-9",
+    "kind": "single-member",
+    "name": "K県第9区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119148",
+          "name": "K14市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-10",
+    "kind": "single-member",
+    "name": "K県第10区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119156",
+          "name": "K15町",
+          "partial": false
+        },
+        {
+          "code": "119164",
+          "name": "K16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-11",
+    "kind": "single-member",
+    "name": "K県第11区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119172",
+          "name": "K17市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-12",
+    "kind": "single-member",
+    "name": "K県第12区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119181",
+          "name": "K18町",
+          "partial": false
+        },
+        {
+          "code": "119199",
+          "name": "K19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-13",
+    "kind": "single-member",
+    "name": "K県第13区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119202",
+          "name": "K20市",
+          "partial": false
+        },
+        {
+          "code": "119199",
+          "name": "K19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-14",
+    "kind": "single-member",
+    "name": "K県第14区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119211",
+          "name": "K21町",
+          "partial": false
+        },
+        {
+          "code": "119229",
+          "name": "K22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-11-15",
+    "chamberId": "kokkai-shugiin",
+    "slug": "k-15",
+    "kind": "single-member",
+    "name": "K県第15区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": 15,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "119237",
+          "name": "K23市",
+          "partial": false
+        },
+        {
+          "code": "119245",
+          "name": "K24町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-1",
+    "kind": "single-member",
+    "name": "L県第1区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 1,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129011",
+          "name": "L1市",
+          "partial": false
+        },
+        {
+          "code": "129020",
+          "name": "L2市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-2",
+    "kind": "single-member",
+    "name": "L県第2区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 2,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129038",
+          "name": "L3町",
+          "partial": false
+        },
+        {
+          "code": "129046",
+          "name": "L4市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-3",
+    "kind": "single-member",
+    "name": "L県第3区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129054",
+          "name": "L5市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-4",
+    "kind": "single-member",
+    "name": "L県第4区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129062",
+          "name": "L6町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-5",
+    "kind": "single-member",
+    "name": "L県第5区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129071",
+          "name": "L7市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-6",
+    "kind": "single-member",
+    "name": "L県第6区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129089",
+          "name": "L8市",
+          "partial": false
+        },
+        {
+          "code": "129097",
+          "name": "L9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-7",
+    "kind": "single-member",
+    "name": "L県第7区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129101",
+          "name": "L10市",
+          "partial": false
+        },
+        {
+          "code": "129119",
+          "name": "L11市",
+          "partial": false
+        },
+        {
+          "code": "129097",
+          "name": "L9町",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-8",
+    "kind": "single-member",
+    "name": "L県第8区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 8,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129127",
+          "name": "L12町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-9",
+    "kind": "single-member",
+    "name": "L県第9区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 9,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129135",
+          "name": "L13市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-10",
+    "kind": "single-member",
+    "name": "L県第10区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 10,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129143",
+          "name": "L14市",
+          "partial": false
+        },
+        {
+          "code": "129151",
+          "name": "L15町",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-11",
+    "kind": "single-member",
+    "name": "L県第11区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 11,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129160",
+          "name": "L16市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-12",
+    "kind": "single-member",
+    "name": "L県第12区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 12,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129178",
+          "name": "L17市",
+          "partial": false
+        },
+        {
+          "code": "129186",
+          "name": "L18町",
+          "partial": false
+        },
+        {
+          "code": "129194",
+          "name": "L19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-13",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-13",
+    "kind": "single-member",
+    "name": "L県第13区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 13,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129208",
+          "name": "L20市",
+          "partial": false
+        },
+        {
+          "code": "129216",
+          "name": "L21町",
+          "partial": false
+        },
+        {
+          "code": "129194",
+          "name": "L19市",
+          "partial": true
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "shugiin-12-14",
+    "chamberId": "kokkai-shugiin",
+    "slug": "l-14",
+    "kind": "single-member",
+    "name": "L県第14区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": 14,
+    "parentId": "shugiin-block-6",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-districts"
+    },
+    "municipalities": {
+      "value": [
+        {
+          "code": "129224",
+          "name": "L22市",
+          "partial": false
+        }
+      ],
+      "sourceId": "src-sample-districts"
+    },
+    "validFrom": "2025-01-01",
+    "validTo": null
+  }
+]

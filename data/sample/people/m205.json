@@ -1,0 +1,67 @@
+{
+  "id": "m205",
+  "slug": "m205-karioki-mamoru",
+  "name": {
+    "value": "仮置 守",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき まもる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1966-06-16",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1988-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1988-04",
+        "end": "2002",
+        "text": "模擬省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2015",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "模擬省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

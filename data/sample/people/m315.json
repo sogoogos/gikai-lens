@@ -1,0 +1,65 @@
+{
+  "id": "m315",
+  "slug": "m315-reidai-sho",
+  "name": {
+    "value": "例題 翔",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい しょう",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1998-03",
+        "end": null,
+        "text": "架空大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2016",
+        "end": "2023",
+        "text": "E県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

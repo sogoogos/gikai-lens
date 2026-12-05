@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./node": "./src/node/dataset-io.ts"
   },
   "dependencies": {
-    "@gikai-lens/schema": "workspace:*"
+    "@gikai-lens/schema": "workspace:*",
+    "zod": "^4.6.7"
   }
 }

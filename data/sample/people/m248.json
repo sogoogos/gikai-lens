@@ -1,0 +1,74 @@
+{
+  "id": "m248",
+  "slug": "m248-mihon-noboru",
+  "name": {
+    "value": "見本 昇",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん のぼる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1946-02-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1968-03",
+        "end": null,
+        "text": "試作大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1990",
+        "end": "1997",
+        "text": "B県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1998",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "見本 菜々子",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

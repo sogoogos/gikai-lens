@@ -1,0 +1,65 @@
+{
+  "id": "m387",
+  "slug": "m387-mogi-riku",
+  "name": {
+    "value": "模擬 陸",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ りく",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1968-12-02",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1990-03",
+        "end": null,
+        "text": "模擬大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2017",
+        "end": "2024",
+        "text": "H県議会議員（1期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

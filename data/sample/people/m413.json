@@ -1,0 +1,74 @@
+{
+  "id": "m413",
+  "slug": "m413-mihon-tadashi",
+  "name": {
+    "value": "見本 正",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん ただし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1983-08-12",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2005-03",
+        "end": null,
+        "text": "試作大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2005-04",
+        "end": "2013",
+        "text": "I県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2019",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "見本 花子",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

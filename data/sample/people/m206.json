@@ -1,0 +1,67 @@
+{
+  "id": "m206",
+  "slug": "m206-mihon-manabu",
+  "name": {
+    "value": "見本 学",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん まなぶ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1968-04-17",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1990-03",
+        "end": null,
+        "text": "見本大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1990-04",
+        "end": "2010",
+        "text": "試作庁 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "試作庁"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

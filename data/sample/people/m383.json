@@ -1,0 +1,85 @@
+{
+  "id": "m383",
+  "slug": "m383-reidai-shinji",
+  "name": {
+    "value": "例題 慎二",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい しんじ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1969-03-19",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1991-03",
+        "end": null,
+        "text": "試作大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1992",
+        "end": "2003",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-11-24",
+      "reporter": {
+        "office": "例題 慎二 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-27"
+      }
+    },
+    {
+      "text": "子育て政策",
+      "reportedAt": "2026-11-24",
+      "reporter": {
+        "office": "例題 慎二 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-27"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "m517",
+  "slug": "m517-reidai-minato",
+  "name": {
+    "value": "例題 湊",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい みなと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-05-24",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "試作大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1985-04",
+        "end": "2000",
+        "text": "見本省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "例題 正人",
+          "offices": [
+            "D県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "見本省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "m384",
+  "slug": "m384-shisaku-aoi",
+  "name": {
+    "value": "試作 葵",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく あおい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1965-04-20",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1987-03",
+        "end": null,
+        "text": "架空大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1987-04",
+        "end": "1994",
+        "text": "模擬物産 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2015",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

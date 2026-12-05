@@ -1,0 +1,58 @@
+[
+  {
+    "id": "kokkai-shugiin",
+    "assemblyId": "kokkai",
+    "slug": "shugiin",
+    "name": "衆議院",
+    "shortName": "衆院",
+    "termYears": 4,
+    "seatCounts": [
+      {
+        "value": {
+          "from": "2025-01-01",
+          "to": null,
+          "total": 465,
+          "breakdown": [
+            {
+              "kind": "single-member",
+              "count": 289
+            },
+            {
+              "kind": "pr-block",
+              "count": 176
+            }
+          ]
+        },
+        "sourceId": "src-sample-structure"
+      }
+    ]
+  },
+  {
+    "id": "kokkai-sangiin",
+    "assemblyId": "kokkai",
+    "slug": "sangiin",
+    "name": "参議院",
+    "shortName": "参院",
+    "termYears": 6,
+    "seatCounts": [
+      {
+        "value": {
+          "from": "2025-01-01",
+          "to": null,
+          "total": 248,
+          "breakdown": [
+            {
+              "kind": "councillor-prefectural",
+              "count": 148
+            },
+            {
+              "kind": "councillor-national-pr",
+              "count": 100
+            }
+          ]
+        },
+        "sourceId": "src-sample-structure"
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "id": "m488",
+  "slug": "m488-karioki-noboru",
+  "name": {
+    "value": "仮置 昇",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき のぼる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1953-04-23",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1975-03",
+        "end": null,
+        "text": "見本大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1975-04",
+        "end": "1983",
+        "text": "B県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1992",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

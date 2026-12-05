@@ -1,0 +1,88 @@
+{
+  "id": "m495",
+  "slug": "m495-kaku-yui",
+  "name": {
+    "value": "架空 結衣",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう ゆい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1965-04-23",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1987-03",
+        "end": null,
+        "text": "模擬大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006",
+        "end": "2013",
+        "text": "B県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2014",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "環境",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "架空 結衣 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-25"
+      }
+    },
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "架空 結衣 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-25"
+      }
+    }
+  ]
+}

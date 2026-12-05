@@ -1,0 +1,74 @@
+{
+  "id": "m503",
+  "slug": "m503-shisaku-ryo",
+  "name": {
+    "value": "試作 亮",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく りょう",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1980-08-28",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2002-03",
+        "end": null,
+        "text": "試作大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2018",
+        "end": "2025",
+        "text": "C県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2026",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "試作 武",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

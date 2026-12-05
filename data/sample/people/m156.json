@@ -1,0 +1,77 @@
+{
+  "id": "m156",
+  "slug": "m156-reidai-mamoru",
+  "name": {
+    "value": "例題 守",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい まもる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1986-10-07",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2008-03",
+        "end": null,
+        "text": "架空大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2009",
+        "end": "2019",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "教育",
+      "reportedAt": "2026-09-10",
+      "reporter": {
+        "office": "例題 守 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-13"
+      }
+    }
+  ]
+}

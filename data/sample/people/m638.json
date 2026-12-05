@@ -1,0 +1,65 @@
+{
+  "id": "m638",
+  "slug": "m638-shisaku-kiyoshi",
+  "name": {
+    "value": "試作 清",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく きよし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1984-12-21",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2006-03",
+        "end": null,
+        "text": "例題大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006-04",
+        "end": "2015",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2020",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

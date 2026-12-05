@@ -1,0 +1,74 @@
+{
+  "id": "m527",
+  "slug": "m527-mogi-takashi",
+  "name": {
+    "value": "模擬 隆",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ たかし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1967-11-17",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1989-03",
+        "end": null,
+        "text": "模擬大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1994",
+        "end": "2001",
+        "text": "D県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2002",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "模擬 正",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

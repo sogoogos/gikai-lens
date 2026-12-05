@@ -1,0 +1,74 @@
+{
+  "id": "m662",
+  "slug": "m662-reidai-shohei",
+  "name": {
+    "value": "例題 昌平",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい しょうへい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1959-08-09",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1981-03",
+        "end": null,
+        "text": "架空大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1981-04",
+        "end": "1988",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "例題 翔",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

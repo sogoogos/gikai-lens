@@ -1,0 +1,76 @@
+{
+  "id": "m254",
+  "slug": "m254-mogi-kenichi",
+  "name": {
+    "value": "模擬 健一",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ けんいち",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1954-11-23",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1976-03",
+        "end": null,
+        "text": "試作大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1976-04",
+        "end": "1996",
+        "text": "例題省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2007",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "模擬 栄一",
+          "offices": [
+            "C県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "例題省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,99 @@
+{
+  "id": "m14",
+  "slug": "m14-shisaku-emi",
+  "name": {
+    "value": "試作 恵美",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく えみ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-11-04",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "見本大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1985-04",
+        "end": "2001",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2016",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地域交通",
+      "reportedAt": "2026-10-13",
+      "reporter": {
+        "office": "試作 恵美 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    },
+    {
+      "text": "医療・介護",
+      "reportedAt": "2026-10-13",
+      "reporter": {
+        "office": "試作 恵美 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    },
+    {
+      "text": "環境",
+      "reportedAt": "2026-10-13",
+      "reporter": {
+        "office": "試作 恵美 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-15"
+      }
+    }
+  ]
+}

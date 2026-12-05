@@ -1,0 +1,36 @@
+{
+  "title": "prefectures.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "pattern": "^(0[1-9]|[1-3]\\d|4[0-7])$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sourceId": {
+        "type": "string",
+        "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "locator": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "code",
+      "name",
+      "sourceId"
+    ],
+    "additionalProperties": false
+  }
+}

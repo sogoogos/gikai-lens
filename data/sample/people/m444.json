@@ -1,0 +1,76 @@
+{
+  "id": "m444",
+  "slug": "m444-mogi-mai",
+  "name": {
+    "value": "模擬 麻衣",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ まい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1971",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1993-03",
+        "end": null,
+        "text": "試作大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1993-04",
+        "end": "2000",
+        "text": "模擬省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2019",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "模擬 義男",
+          "offices": [
+            "K県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "模擬省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,74 @@
+{
+  "id": "m274",
+  "slug": "m274-mogi-takuya",
+  "name": {
+    "value": "模擬 拓也",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ たくや",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1990-08-14",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2012-03",
+        "end": null,
+        "text": "例題大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2012-04",
+        "end": "2023",
+        "text": "模擬物産 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "模擬 陸",
+          "offices": [
+            "C県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,76 @@
+{
+  "id": "m680",
+  "slug": "m680-karioki-kenji",
+  "name": {
+    "value": "仮置 健司",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき けんじ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1972",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1994-03",
+        "end": null,
+        "text": "架空大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1994-04",
+        "end": "2010",
+        "text": "架空省 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "仮置 賢治",
+          "offices": [
+            "H県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "架空省"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

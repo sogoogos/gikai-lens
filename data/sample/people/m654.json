@@ -1,0 +1,65 @@
+{
+  "id": "m654",
+  "slug": "m654-shisaku-mamoru",
+  "name": {
+    "value": "試作 守",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく まもる",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1988-12-19",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2010-03",
+        "end": null,
+        "text": "模擬大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2010-04",
+        "end": "2020",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

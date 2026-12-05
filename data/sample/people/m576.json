@@ -1,0 +1,65 @@
+{
+  "id": "m576",
+  "slug": "m576-shisaku-hiroyuki",
+  "name": {
+    "value": "試作 裕之",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく ひろゆき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1969-03-01",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1991-03",
+        "end": null,
+        "text": "模擬大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1991-04",
+        "end": "1998",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

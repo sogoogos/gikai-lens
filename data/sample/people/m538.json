@@ -1,0 +1,65 @@
+{
+  "id": "m538",
+  "slug": "m538-mogi-koji",
+  "name": {
+    "value": "模擬 浩二",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ こうじ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1968-10-09",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1990-03",
+        "end": null,
+        "text": "架空大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1990-04",
+        "end": "2002",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2010",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

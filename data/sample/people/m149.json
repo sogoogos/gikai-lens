@@ -1,0 +1,65 @@
+{
+  "id": "m149",
+  "slug": "m149-mihon-ryo",
+  "name": {
+    "value": "見本 亮",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん りょう",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-03-16",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "例題大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2014",
+        "end": "2021",
+        "text": "L県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

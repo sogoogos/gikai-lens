@@ -1,0 +1,62 @@
+{
+  "id": "m53",
+  "slug": "m53-mihon-aya",
+  "name": {
+    "value": "見本 彩",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん あや",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1970-04-22",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1992-03",
+        "end": null,
+        "text": "架空大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1992-04",
+        "end": "2008",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2012",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

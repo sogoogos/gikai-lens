@@ -1,0 +1,253 @@
+/**
+ * data/{normalized|sample}/ の読み書き（Node 専用。ブラウザ用の index.ts からは読み込まない）
+ */
+import { createHash } from "node:crypto";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  Assembly,
+  Chamber,
+  Committee,
+  type Dataset,
+  District,
+  Election,
+  Faction,
+  Lens,
+  Manifest,
+  Membership,
+  PageLastmod,
+  Party,
+  Person,
+  PostalTable,
+  Prefecture,
+  Role,
+  Source,
+} from "@gikai-lens/schema";
+import { z } from "zod";
+import { canonicalJson, pageDataEntries } from "../page-data.ts";
+
+export class DatasetError extends Error {
+  readonly problems: string[];
+  constructor(problems: string[]) {
+    super(
+      `データの検証に失敗しました（${problems.length}件）:\n${problems.slice(0, 50).join("\n")}`,
+    );
+    this.problems = problems;
+  }
+}
+
+/** 院のデータを置くディレクトリ（kokkai/shugiin、一院制なら pref/13） */
+export function chamberDir(assembly: Assembly, chamber: Chamber): string {
+  const base = assembly.urlBase.replace(/^\//, "");
+  return chamber.slug ? `${base}/${chamber.slug}` : base;
+}
+
+async function readJson<T extends z.ZodType>(
+  dir: string,
+  file: string,
+  schema: T,
+  problems: string[],
+): Promise<z.infer<T> | undefined> {
+  let text: string;
+  try {
+    text = await readFile(join(dir, file), "utf8");
+  } catch {
+    problems.push(`${file}: ファイルがない`);
+    return undefined;
+  }
+  const parsed = schema.safeParse(JSON.parse(text));
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues.slice(0, 20)) {
+      problems.push(`${file}: ${issue.path.join(".")}: ${issue.message}`);
+    }
+    return undefined;
+  }
+  return parsed.data;
+}
+
+/** データセットを読み込み、zod で検証する。問題があれば DatasetError */
+export async function loadDataset(dir: string): Promise<Dataset> {
+  const problems: string[] = [];
+  const r = <T extends z.ZodType>(file: string, schema: T) => readJson(dir, file, schema, problems);
+
+  const [
+    manifest,
+    sources,
+    assemblies,
+    prefectures,
+    chambers,
+    parties,
+    elections,
+    lenses,
+    roles,
+    postal,
+    pageLastmod,
+  ] = await Promise.all([
+    r("manifest.json", Manifest),
+    r("sources.json", z.array(Source)),
+    r("assemblies.json", z.array(Assembly)),
+    r("prefectures.json", z.array(Prefecture)),
+    r("chambers.json", z.array(Chamber)),
+    r("parties.json", z.array(Party)),
+    r("elections.json", z.array(Election)),
+    r("lenses.json", z.array(Lens)),
+    r("roles.json", z.array(Role)),
+    r("postal/areas.json", PostalTable),
+    r("page-lastmod.json", PageLastmod),
+  ]);
+
+  const factions: Faction[] = [];
+  const districts: District[] = [];
+  const committees: Committee[] = [];
+  const memberships: Membership[] = [];
+  for (const chamber of chambers ?? []) {
+    const assembly = assemblies?.find((a) => a.id === chamber.assemblyId);
+    if (!assembly) continue;
+    const cd = chamberDir(assembly, chamber);
+    const [f, d, c, m] = await Promise.all([
+      r(`${cd}/factions.json`, z.array(Faction)),
+      r(`${cd}/districts.json`, z.array(District)),
+      r(`${cd}/committees.json`, z.array(Committee)),
+      r(`${cd}/memberships.json`, z.array(Membership)),
+    ]);
+    factions.push(...(f ?? []));
+    districts.push(...(d ?? []));
+    committees.push(...(c ?? []));
+    memberships.push(...(m ?? []));
+  }
+
+  const people: Person[] = [];
+  const peopleFiles = (await readdir(join(dir, "people")).catch(() => [])).filter((f) =>
+    f.endsWith(".json"),
+  );
+  const idNum = (f: string) => Number(f.replace(/^m(\d+)\.json$/, "$1")) || 0;
+  for (const file of peopleFiles.sort((a, b) => idNum(a) - idNum(b) || (a < b ? -1 : 1))) {
+    const p = await r(`people/${file}`, Person);
+    if (p) {
+      if (`${p.id}.json` !== file) problems.push(`people/${file}: ファイル名と id(${p.id}) が違う`);
+      people.push(p);
+    }
+  }
+
+  if (
+    problems.length > 0 ||
+    !manifest ||
+    !sources ||
+    !assemblies ||
+    !prefectures ||
+    !chambers ||
+    !parties ||
+    !elections ||
+    !lenses ||
+    !roles ||
+    !postal ||
+    !pageLastmod
+  ) {
+    throw new DatasetError(problems);
+  }
+  return {
+    manifest,
+    sources,
+    assemblies,
+    prefectures,
+    chambers,
+    parties,
+    elections,
+    lenses,
+    factions,
+    districts,
+    committees,
+    memberships,
+    people,
+    roles,
+    postal,
+    pageLastmod,
+  };
+}
+
+function json(value: unknown): string {
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+/** データセットを書き出す（people/ は作り直す） */
+export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
+  await mkdir(join(dir, "postal"), { recursive: true });
+  const files: [string, unknown][] = [
+    ["manifest.json", ds.manifest],
+    ["sources.json", ds.sources],
+    ["assemblies.json", ds.assemblies],
+    ["prefectures.json", ds.prefectures],
+    ["chambers.json", ds.chambers],
+    ["parties.json", ds.parties],
+    ["elections.json", ds.elections],
+    ["lenses.json", ds.lenses],
+    ["roles.json", ds.roles],
+    ["postal/areas.json", ds.postal],
+    ["page-lastmod.json", ds.pageLastmod],
+  ];
+  for (const chamber of ds.chambers) {
+    const assembly = ds.assemblies.find((a) => a.id === chamber.assemblyId);
+    if (!assembly) throw new Error(`議会がない: ${chamber.assemblyId}`);
+    const cd = chamberDir(assembly, chamber);
+    await mkdir(join(dir, cd), { recursive: true });
+    const mine = <T extends { chamberId: string }>(xs: T[]) =>
+      xs.filter((x) => x.chamberId === chamber.id);
+    files.push(
+      [`${cd}/factions.json`, mine(ds.factions)],
+      [`${cd}/districts.json`, mine(ds.districts)],
+      [`${cd}/committees.json`, mine(ds.committees)],
+      [`${cd}/memberships.json`, mine(ds.memberships)],
+    );
+  }
+  for (const [file, value] of files) await writeFile(join(dir, file), json(value));
+
+  await rm(join(dir, "people"), { recursive: true, force: true });
+  await mkdir(join(dir, "people"), { recursive: true });
+  for (const p of ds.people) await writeFile(join(dir, "people", `${p.id}.json`), json(p));
+}
+
+export function sha256(text: string): string {
+  return createHash("sha256").update(text).digest("hex");
+}
+
+/** 全ページの内容ハッシュ */
+export function computePageHashes(ds: Dataset, refDate: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [key, data] of pageDataEntries(ds, refDate)) out.set(key, sha256(canonicalJson(data)));
+  return out;
+}
+
+/**
+ * page-lastmod.json を更新する。内容ハッシュが変わったページだけ updatedAt を today にする。
+ */
+export function updatePageLastmod(
+  prev: PageLastmod,
+  ds: Dataset,
+  refDate: string,
+  today: string,
+): PageLastmod {
+  const next: PageLastmod = {};
+  for (const [key, hash] of [...computePageHashes(ds, refDate)].sort(([a], [b]) =>
+    a < b ? -1 : 1,
+  )) {
+    const old = prev[key];
+    next[key] = old && old.hash === hash ? old : { hash, updatedAt: today };
+  }
+  return next;
+}
+
+/** page-lastmod.json が最新か（データを直したのに更新日を進め忘れていないか）を確かめる */
+export function checkPageLastmod(ds: Dataset, refDate: string): string[] {
+  const problems: string[] = [];
+  const hashes = computePageHashes(ds, refDate);
+  for (const [key, hash] of hashes) {
+    const entry = ds.pageLastmod[key];
+    if (!entry) problems.push(`page-lastmod: ${key} がない`);
+    else if (entry.hash !== hash)
+      problems.push(`page-lastmod: ${key} の内容が変わったのに更新されていない`);
+  }
+  for (const key of Object.keys(ds.pageLastmod)) {
+    if (!hashes.has(key)) problems.push(`page-lastmod: 存在しないページ ${key}`);
+  }
+  return problems;
+}

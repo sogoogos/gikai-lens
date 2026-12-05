@@ -1,0 +1,65 @@
+{
+  "id": "m560",
+  "slug": "m560-shisaku-nanako",
+  "name": {
+    "value": "試作 菜々子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく ななこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-07-18",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "架空大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2003",
+        "end": "2010",
+        "text": "G県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

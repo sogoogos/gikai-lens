@@ -1,0 +1,65 @@
+{
+  "id": "m552",
+  "slug": "m552-mihon-sachiko",
+  "name": {
+    "value": "見本 幸子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん さちこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-10-14",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "見本大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1985-04",
+        "end": "1991",
+        "text": "試作電機 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2017",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

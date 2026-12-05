@@ -1,0 +1,77 @@
+{
+  "id": "m694",
+  "slug": "m694-shisaku-atsushi",
+  "name": {
+    "value": "試作 敦",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく あつし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1945-12-18",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1967-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1968",
+        "end": "1982",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1992",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "環境",
+      "reportedAt": "2026-09-25",
+      "reporter": {
+        "office": "試作 敦 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-28"
+      }
+    }
+  ]
+}

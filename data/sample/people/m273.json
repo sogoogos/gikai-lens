@@ -1,0 +1,65 @@
+{
+  "id": "m273",
+  "slug": "m273-reidai-keiko",
+  "name": {
+    "value": "例題 恵子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい けいこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1984-11-25",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2006-03",
+        "end": null,
+        "text": "模擬大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2006-04",
+        "end": "2013",
+        "text": "C県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2018",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

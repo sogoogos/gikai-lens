@@ -1,0 +1,74 @@
+{
+  "id": "m480",
+  "slug": "m480-kaku-kaori",
+  "name": {
+    "value": "架空 香織",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう かおり",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1975-04-12",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1997-03",
+        "end": null,
+        "text": "試作大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1997-04",
+        "end": "2005",
+        "text": "試作電機 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "架空 純一",
+          "offices": [
+            "A県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

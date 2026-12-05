@@ -1,0 +1,65 @@
+{
+  "id": "m516",
+  "slug": "m516-kaku-junichi",
+  "name": {
+    "value": "架空 純一",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう じゅんいち",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1977-03-04",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1999-03",
+        "end": null,
+        "text": "架空大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": "2009",
+        "text": "D県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2010",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,75 @@
+{
+  "id": "m524",
+  "slug": "m524-reidai-fumiko",
+  "name": {
+    "value": "例題 文子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい ふみこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1956-11-12",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1978-03",
+        "end": null,
+        "text": "架空大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1978-04",
+        "end": "1985",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1998",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "例題 和也",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

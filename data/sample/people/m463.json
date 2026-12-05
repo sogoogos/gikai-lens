@@ -1,0 +1,99 @@
+{
+  "id": "m463",
+  "slug": "m463-karioki-shohei",
+  "name": {
+    "value": "仮置 昌平",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき しょうへい",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1971-01-01",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1993-03",
+        "end": null,
+        "text": "試作大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1993-04",
+        "end": "2004",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2023",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-11-22",
+      "reporter": {
+        "office": "仮置 昌平 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-24"
+      }
+    },
+    {
+      "text": "スポーツ",
+      "reportedAt": "2026-11-22",
+      "reporter": {
+        "office": "仮置 昌平 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-24"
+      }
+    },
+    {
+      "text": "子育て政策",
+      "reportedAt": "2026-11-22",
+      "reporter": {
+        "office": "仮置 昌平 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "m288",
+  "slug": "m288-mihon-yoko",
+  "name": {
+    "value": "見本 陽子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん ようこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1981-11-10",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2003-03",
+        "end": null,
+        "text": "架空大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2003-04",
+        "end": "2010",
+        "text": "架空総研 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2021",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "見本 宗一",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-10-08",
+      "reporter": {
+        "office": "見本 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-11"
+      }
+    },
+    {
+      "text": "子育て政策",
+      "reportedAt": "2026-10-08",
+      "reporter": {
+        "office": "見本 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-11"
+      }
+    },
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-10-08",
+      "reporter": {
+        "office": "見本 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-11"
+      }
+    }
+  ]
+}

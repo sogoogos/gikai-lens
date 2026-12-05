@@ -1,0 +1,100 @@
+import type { Dataset } from "@gikai-lens/schema";
+import { affiliationAt, currentMemberships } from "./dataset-helpers.ts";
+
+/**
+ * ページごとに「そのページが表示するデータ」を取り出す。
+ * パイプラインがこれをハッシュし、変わったときだけ page-lastmod.json の更新日を進める
+ * （sitemap の lastmod にビルド日時を入れないため）。
+ *
+ * 年齢のように基準日で変わる計算値は含めず、元のデータ（生年月日など）を含める。
+ */
+export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  const personById = new Map(ds.people.map((p) => [p.id, p]));
+  const nameOf = (personId: string) => personById.get(personId)?.name.value ?? null;
+
+  for (const chamber of ds.chambers) {
+    const current = currentMemberships(ds, chamber.id, refDate);
+    out.set(`chamber:${chamber.id}`, {
+      chamber,
+      factions: ds.factions.filter((f) => f.chamberId === chamber.id),
+      lenses: ds.lenses.filter((l) => l.chamberIds.includes(chamber.id)),
+      members: current.map((m) => {
+        const p = personById.get(m.personId);
+        return {
+          membership: m,
+          name: p?.name,
+          nameKana: p?.nameKana,
+          birthDate: p?.birthDate,
+          gender: p?.gender,
+          hereditary: p?.hereditary.value?.hasRelative ?? null,
+          exBureaucrat: p?.exBureaucrat.value?.isExBureaucrat ?? null,
+        };
+      }),
+    });
+
+    for (const d of ds.districts.filter((x) => x.chamberId === chamber.id)) {
+      out.set(`district:${d.id}`, {
+        district: d,
+        members: current
+          .filter((m) => m.districtId.value === d.id)
+          .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
+      });
+    }
+    for (const f of ds.factions.filter((x) => x.chamberId === chamber.id)) {
+      out.set(`faction:${f.id}`, {
+        faction: f,
+        members: current
+          .filter((m) => affiliationAt(m, refDate)?.factionId === f.id)
+          .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
+      });
+    }
+    for (const c of ds.committees.filter((x) => x.chamberId === chamber.id)) {
+      out.set(`committee:${c.id}`, {
+        committee: c,
+        roles: ds.roles
+          .filter((r) => r.kind === "committee" && r.orgId === c.id)
+          .map((r) => ({ ...r, name: nameOf(r.personId) })),
+      });
+    }
+  }
+
+  for (const party of ds.parties) {
+    const members = ds.memberships
+      .filter((m) => affiliationAt(m, refDate)?.partyId === party.id && m.to === null)
+      .map((m) => ({ personId: m.personId, chamberId: m.chamberId, name: nameOf(m.personId) }));
+    out.set(`party:${party.id}`, { party, members });
+  }
+
+  for (const person of ds.people) {
+    const memberships = ds.memberships.filter((m) => m.personId === person.id);
+    const districtIds = new Set(memberships.map((m) => m.districtId.value));
+    const factionIds = new Set(
+      memberships.flatMap((m) => m.affiliations.map((a) => a.value?.factionId)),
+    );
+    const roles = ds.roles.filter((r) => r.personId === person.id);
+    out.set(`member:${person.id}`, {
+      person,
+      memberships,
+      roles,
+      districts: ds.districts.filter((d) => districtIds.has(d.id)).map((d) => d.name),
+      factions: ds.factions.filter((f) => factionIds.has(f.id)).map((f) => f.name),
+      committees: ds.committees
+        .filter((c) => roles.some((r) => r.orgId === c.id))
+        .map((c) => c.name),
+    });
+  }
+
+  out.set("postal", ds.postal);
+  return out;
+}
+
+/** キー順を固定した JSON（ハッシュ用） */
+export function canonicalJson(value: unknown): string {
+  return JSON.stringify(value, (_k, v) => {
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      return Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    }
+    return v;
+  });
+}

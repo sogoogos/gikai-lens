@@ -1,0 +1,77 @@
+{
+  "id": "m404",
+  "slug": "m404-mihon-sanae",
+  "name": {
+    "value": "見本 早苗",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん さなえ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1980-09-27",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2002-03",
+        "end": null,
+        "text": "例題大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2002-04",
+        "end": "2020",
+        "text": "I県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "環境",
+      "reportedAt": "2026-11-23",
+      "reporter": {
+        "office": "見本 早苗 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-26"
+      }
+    }
+  ]
+}

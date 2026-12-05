@@ -1,0 +1,79 @@
+[
+  {
+    "id": "party-a",
+    "slug": "party-a",
+    "name": "A党",
+    "shortName": "A党",
+    "colorToken": "c1",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-a",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-b",
+    "slug": "party-b",
+    "name": "B党",
+    "shortName": "B党",
+    "colorToken": "c2",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-b",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-c",
+    "slug": "party-c",
+    "name": "C党",
+    "shortName": "C党",
+    "colorToken": "c3",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-c",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-d",
+    "slug": "party-d",
+    "name": "D党",
+    "shortName": "D党",
+    "colorToken": "c4",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-d",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-e",
+    "slug": "party-e",
+    "name": "E党",
+    "shortName": "E党",
+    "colorToken": "c5",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-e",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-f",
+    "slug": "party-f",
+    "name": "F党",
+    "shortName": "F党",
+    "colorToken": "c6",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-f",
+      "sourceId": "src-sample-parties"
+    }
+  },
+  {
+    "id": "party-g",
+    "slug": "party-g",
+    "name": "G党",
+    "shortName": "G党",
+    "colorToken": "c7",
+    "officialUrl": {
+      "value": "https://example.com/gikai-lens-sample/party-g",
+      "sourceId": "src-sample-parties"
+    }
+  }
+]

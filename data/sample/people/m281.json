@@ -1,0 +1,62 @@
+{
+  "id": "m281",
+  "slug": "m281-mogi-shunsuke",
+  "name": {
+    "value": "模擬 俊介",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ しゅんすけ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-02-04",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "試作大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2001-04",
+        "end": "2012",
+        "text": "模擬物産 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

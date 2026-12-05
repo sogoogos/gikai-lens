@@ -1,0 +1,65 @@
+{
+  "id": "m484",
+  "slug": "m484-kaku-eiichi",
+  "name": {
+    "value": "架空 栄一",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう えいいち",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1950-02-01",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1972-03",
+        "end": null,
+        "text": "模擬大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1991",
+        "end": "1998",
+        "text": "B県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1999",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

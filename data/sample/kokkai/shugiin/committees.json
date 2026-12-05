@@ -1,0 +1,121 @@
+[
+  {
+    "id": "shugiin-standing-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-1",
+    "name": "第1常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-2",
+    "name": "第2常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-3",
+    "name": "第3常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-4",
+    "name": "第4常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-5",
+    "name": "第5常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-6",
+    "name": "第6常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-7",
+    "name": "第7常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-8",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-8",
+    "name": "第8常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-9",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-9",
+    "name": "第9常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-10",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-10",
+    "name": "第10常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-11",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-11",
+    "name": "第11常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-standing-12",
+    "chamberId": "kokkai-shugiin",
+    "slug": "standing-12",
+    "name": "第12常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "shugiin-special-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "special-1",
+    "name": "第1特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "shugiin-special-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "special-2",
+    "name": "第2特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "shugiin-special-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "special-3",
+    "name": "第3特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "shugiin-special-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "special-4",
+    "name": "第4特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "shugiin-council-1",
+    "chamberId": "kokkai-shugiin",
+    "slug": "council-1",
+    "name": "サンプル審査会",
+    "kind": "council"
+  }
+]

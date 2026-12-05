@@ -1,0 +1,65 @@
+{
+  "id": "m581",
+  "slug": "m581-shisaku-kazuko",
+  "name": {
+    "value": "試作 和子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく かずこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1989-01-15",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2011-03",
+        "end": null,
+        "text": "試作大学 経済学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011-04",
+        "end": "2025",
+        "text": "I県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2026",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

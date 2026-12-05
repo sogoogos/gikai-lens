@@ -1,0 +1,108 @@
+{
+  "id": "m477",
+  "slug": "m477-mogi-kaori",
+  "name": {
+    "value": "模擬 香織",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ かおり",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1961-11-24",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1983-03",
+        "end": null,
+        "text": "例題大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1984",
+        "end": "1989",
+        "text": "議員秘書",
+        "category": "political-staff"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1990",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "模擬 亮",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "スポーツ",
+      "reportedAt": "2026-10-25",
+      "reporter": {
+        "office": "模擬 香織 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-27"
+      }
+    },
+    {
+      "text": "文化芸術",
+      "reportedAt": "2026-10-25",
+      "reporter": {
+        "office": "模擬 香織 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-27"
+      }
+    },
+    {
+      "text": "観光",
+      "reportedAt": "2026-10-25",
+      "reporter": {
+        "office": "模擬 香織 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-27"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "m475",
+  "slug": "m475-karioki-kenji",
+  "name": {
+    "value": "仮置 賢治",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき けんじ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1970-01-23",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1992-03",
+        "end": null,
+        "text": "例題大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1992-04",
+        "end": "2001",
+        "text": "例題建設 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "仮置 正人",
+          "offices": [
+            "衆議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地域交通",
+      "reportedAt": "2026-11-05",
+      "reporter": {
+        "office": "仮置 賢治 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-06"
+      }
+    },
+    {
+      "text": "文化芸術",
+      "reportedAt": "2026-11-05",
+      "reporter": {
+        "office": "仮置 賢治 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-06"
+      }
+    }
+  ]
+}

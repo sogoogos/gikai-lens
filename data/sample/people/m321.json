@@ -1,0 +1,99 @@
+{
+  "id": "m321",
+  "slug": "m321-mihon-junko",
+  "name": {
+    "value": "見本 淳子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "みほん じゅんこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1966-10-13",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1988-03",
+        "end": null,
+        "text": "例題大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1988-04",
+        "end": "1998",
+        "text": "E県庁 入庁",
+        "category": "local-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2019",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "教育",
+      "reportedAt": "2026-09-02",
+      "reporter": {
+        "office": "見本 淳子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-04"
+      }
+    },
+    {
+      "text": "観光",
+      "reportedAt": "2026-09-02",
+      "reporter": {
+        "office": "見本 淳子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-04"
+      }
+    },
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-09-02",
+      "reporter": {
+        "office": "見本 淳子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-04"
+      }
+    }
+  ]
+}

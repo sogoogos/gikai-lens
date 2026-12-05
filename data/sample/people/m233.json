@@ -1,0 +1,108 @@
+{
+  "id": "m233",
+  "slug": "m233-reidai-naoki",
+  "name": {
+    "value": "例題 直樹",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい なおき",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1966-04-12",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1988-03",
+        "end": null,
+        "text": "見本大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1988-04",
+        "end": "2008",
+        "text": "見本銀行 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2021",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "例題 浩二",
+          "offices": [
+            "B県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "中小企業",
+      "reportedAt": "2026-11-12",
+      "reporter": {
+        "office": "例題 直樹 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-15"
+      }
+    },
+    {
+      "text": "観光",
+      "reportedAt": "2026-11-12",
+      "reporter": {
+        "office": "例題 直樹 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-15"
+      }
+    },
+    {
+      "text": "文化芸術",
+      "reportedAt": "2026-11-12",
+      "reporter": {
+        "office": "例題 直樹 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-15"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "m573",
+  "slug": "m573-reidai-sota",
+  "name": {
+    "value": "例題 颯太",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい そうた",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1980-06-24",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2002-03",
+        "end": null,
+        "text": "例題大学 法学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2002-04",
+        "end": "2008",
+        "text": "試作庁 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2025",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "例題 二郎",
+          "offices": [
+            "H県知事"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "試作庁"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

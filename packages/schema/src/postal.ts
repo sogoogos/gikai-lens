@@ -21,3 +21,11 @@ export const PostalTable = z.strictObject({
   areas: z.array(PostalArea),
 });
 export type PostalTable = z.infer<typeof PostalTable>;
+
+/** 都道府県（サンプルでは架空の県） */
+export const Prefecture = z.strictObject({
+  code: PrefCode,
+  name: z.string().min(1),
+  ...SourceRef.shape,
+});
+export type Prefecture = z.infer<typeof Prefecture>;

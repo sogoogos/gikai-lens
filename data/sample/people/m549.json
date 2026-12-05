@@ -1,0 +1,109 @@
+{
+  "id": "m549",
+  "slug": "m549-shisaku-yoko",
+  "name": {
+    "value": "試作 陽子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく ようこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1953-03-26",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1975-03",
+        "end": null,
+        "text": "試作大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1978",
+        "end": null,
+        "text": "弁護士登録（架空法律事務所）",
+        "category": "legal"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1983",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "試作 純一",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "地元出身",
+      "reportedAt": "2026-11-24",
+      "reporter": {
+        "office": "試作 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-25"
+      }
+    },
+    {
+      "text": "医療・介護",
+      "reportedAt": "2026-11-24",
+      "reporter": {
+        "office": "試作 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-25"
+      }
+    },
+    {
+      "text": "地域交通",
+      "reportedAt": "2026-11-24",
+      "reporter": {
+        "office": "試作 陽子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "m651",
+  "slug": "m651-kaku-kumiko",
+  "name": {
+    "value": "架空 久美子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう くみこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1979-03",
+        "end": null,
+        "text": "見本大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1984",
+        "end": "1980",
+        "text": "C県議会議員（1期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1981",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

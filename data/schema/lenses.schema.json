@@ -1,0 +1,67 @@
+{
+  "title": "lenses.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "slug": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chamberIds": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "predicate": {
+        "type": "string",
+        "enum": [
+          "all",
+          "hereditary",
+          "first-term",
+          "female",
+          "ex-bureaucrat",
+          "age-70-plus"
+        ]
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "definition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "id",
+      "slug",
+      "chamberIds",
+      "predicate",
+      "label",
+      "definition",
+      "order"
+    ],
+    "additionalProperties": false
+  }
+}

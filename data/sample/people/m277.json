@@ -1,0 +1,65 @@
+{
+  "id": "m277",
+  "slug": "m277-karioki-yosuke",
+  "name": {
+    "value": "仮置 陽介",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき ようすけ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1979-01-07",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2001-03",
+        "end": null,
+        "text": "試作大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": null,
+        "text": "弁護士登録（架空法律事務所）",
+        "category": "legal"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2018",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

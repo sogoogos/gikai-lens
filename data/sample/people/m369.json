@@ -1,0 +1,99 @@
+{
+  "id": "m369",
+  "slug": "m369-shisaku-fumio",
+  "name": {
+    "value": "試作 文雄",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "しさく ふみお",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1954-11-13",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1976-03",
+        "end": null,
+        "text": "模擬大学 理学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1996",
+        "end": "2003",
+        "text": "G県議会議員（1期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2004",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "スポーツ",
+      "reportedAt": "2026-10-15",
+      "reporter": {
+        "office": "試作 文雄 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-17"
+      }
+    },
+    {
+      "text": "医療・介護",
+      "reportedAt": "2026-10-15",
+      "reporter": {
+        "office": "試作 文雄 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-17"
+      }
+    },
+    {
+      "text": "文化芸術",
+      "reportedAt": "2026-10-15",
+      "reporter": {
+        "office": "試作 文雄 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-17"
+      }
+    }
+  ]
+}

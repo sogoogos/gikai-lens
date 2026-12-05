@@ -1,0 +1,65 @@
+{
+  "id": "m158",
+  "slug": "m158-kaku-yoko",
+  "name": {
+    "value": "架空 洋子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう ようこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1977-06-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1999-03",
+        "end": null,
+        "text": "模擬大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1999-04",
+        "end": "2012",
+        "text": "架空商事 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

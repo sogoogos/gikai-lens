@@ -1,0 +1,67 @@
+{
+  "id": "m568",
+  "slug": "m568-reidai-kaori",
+  "name": {
+    "value": "例題 香織",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "れいだい かおり",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1978-01-24",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2000-03",
+        "end": null,
+        "text": "試作大学 医学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2000-04",
+        "end": "2015",
+        "text": "試作庁 入省",
+        "category": "central-government"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2016",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "試作庁"
+      ]
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

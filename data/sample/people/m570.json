@@ -1,0 +1,74 @@
+{
+  "id": "m570",
+  "slug": "m570-mogi-kosuke",
+  "name": {
+    "value": "模擬 康介",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ こうすけ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1985-05-13",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2007-03",
+        "end": null,
+        "text": "試作大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2014",
+        "end": "2021",
+        "text": "H県議会議員（3期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2022",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "母",
+          "degree": 1,
+          "name": "模擬 真理",
+          "offices": [
+            "参議院議員"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

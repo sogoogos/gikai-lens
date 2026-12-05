@@ -1,0 +1,65 @@
+{
+  "id": "m130",
+  "slug": "m130-mogi-noriko",
+  "name": {
+    "value": "模擬 紀子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ のりこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1986-09-18",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2008-03",
+        "end": null,
+        "text": "架空大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2011",
+        "end": null,
+        "text": "弁護士登録（架空法律事務所）",
+        "category": "legal"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -4,7 +4,7 @@ import { Lens } from "./lens.ts";
 import { Membership } from "./membership.ts";
 import { Committee, District, Election, Faction, Party, Role } from "./organization.ts";
 import { Person } from "./person.ts";
-import { PostalTable } from "./postal.ts";
+import { PostalTable, Prefecture } from "./postal.ts";
 import { IsoDate, Sha256 } from "./primitives.ts";
 import { Source } from "./source.ts";
 
@@ -34,6 +34,7 @@ export type Dataset = {
   manifest: Manifest;
   sources: Source[];
   assemblies: Assembly[];
+  prefectures: Prefecture[];
   chambers: Chamber[];
   parties: Party[];
   elections: Election[];
@@ -53,6 +54,7 @@ export const FILE_SCHEMAS = {
   "manifest.json": Manifest,
   "sources.json": z.array(Source),
   "assemblies.json": z.array(Assembly),
+  "prefectures.json": z.array(Prefecture),
   "chambers.json": z.array(Chamber),
   "parties.json": z.array(Party),
   "elections.json": z.array(Election),

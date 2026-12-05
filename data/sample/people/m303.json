@@ -1,0 +1,65 @@
+{
+  "id": "m303",
+  "slug": "m303-karioki-yoko",
+  "name": {
+    "value": "仮置 陽子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき ようこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1978-01-01",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2000-03",
+        "end": null,
+        "text": "試作大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2003",
+        "end": null,
+        "text": "弁護士登録（架空法律事務所）",
+        "category": "legal"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2021",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,77 @@
+{
+  "id": "m284",
+  "slug": "m284-karioki-kaito",
+  "name": {
+    "value": "仮置 海斗",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かりおき かいと",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1988-08-03",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "2010-03",
+        "end": null,
+        "text": "見本大学 農学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2010-04",
+        "end": "2023",
+        "text": "模擬物産 入社",
+        "category": "private-sector"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2024",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "観光",
+      "reportedAt": "2026-10-11",
+      "reporter": {
+        "office": "仮置 海斗 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-10-14"
+      }
+    }
+  ]
+}

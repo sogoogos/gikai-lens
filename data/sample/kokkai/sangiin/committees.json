@@ -1,0 +1,100 @@
+[
+  {
+    "id": "sangiin-standing-1",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-1",
+    "name": "第1常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-2",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-2",
+    "name": "第2常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-3",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-3",
+    "name": "第3常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-4",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-4",
+    "name": "第4常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-5",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-5",
+    "name": "第5常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-6",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-6",
+    "name": "第6常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-7",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-7",
+    "name": "第7常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-8",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-8",
+    "name": "第8常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-9",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-9",
+    "name": "第9常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-standing-10",
+    "chamberId": "kokkai-sangiin",
+    "slug": "standing-10",
+    "name": "第10常任委員会",
+    "kind": "standing"
+  },
+  {
+    "id": "sangiin-special-1",
+    "chamberId": "kokkai-sangiin",
+    "slug": "special-1",
+    "name": "第1特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "sangiin-special-2",
+    "chamberId": "kokkai-sangiin",
+    "slug": "special-2",
+    "name": "第2特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "sangiin-special-3",
+    "chamberId": "kokkai-sangiin",
+    "slug": "special-3",
+    "name": "第3特別委員会",
+    "kind": "special"
+  },
+  {
+    "id": "sangiin-council-1",
+    "chamberId": "kokkai-sangiin",
+    "slug": "council-1",
+    "name": "サンプル審査会",
+    "kind": "council"
+  }
+]

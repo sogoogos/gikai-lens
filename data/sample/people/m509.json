@@ -1,0 +1,88 @@
+{
+  "id": "m509",
+  "slug": "m509-kaku-hitoshi",
+  "name": {
+    "value": "架空 仁",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "かくう ひとし",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1964-12-21",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "male",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1986-03",
+        "end": null,
+        "text": "試作大学 文学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1986-04",
+        "end": "2005",
+        "text": "架空新聞社 記者",
+        "category": "media"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2020",
+        "end": null,
+        "text": "参議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": false,
+      "relatives": []
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "医療・介護",
+      "reportedAt": "2026-09-04",
+      "reporter": {
+        "office": "架空 仁 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-06"
+      }
+    },
+    {
+      "text": "スポーツ",
+      "reportedAt": "2026-09-04",
+      "reporter": {
+        "office": "架空 仁 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-09-06"
+      }
+    }
+  ]
+}

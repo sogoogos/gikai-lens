@@ -1,0 +1,109 @@
+{
+  "id": "m457",
+  "slug": "m457-mogi-keiko",
+  "name": {
+    "value": "模擬 恵子",
+    "sourceId": "src-sample-members"
+  },
+  "nameKana": {
+    "value": "もぎ けいこ",
+    "sourceId": "src-sample-members"
+  },
+  "birthDate": {
+    "value": "1963-10-25",
+    "sourceId": "src-sample-profiles"
+  },
+  "gender": {
+    "value": "female",
+    "sourceId": "src-sample-profiles"
+  },
+  "career": [
+    {
+      "value": {
+        "start": "1985-03",
+        "end": null,
+        "text": "見本大学 工学部 卒業",
+        "category": "education"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "1999",
+        "end": "2006",
+        "text": "L県議会議員（2期）",
+        "category": "local-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    },
+    {
+      "value": {
+        "start": "2007",
+        "end": null,
+        "text": "衆議院議員 初当選",
+        "category": "national-assembly"
+      },
+      "sourceId": "src-sample-profiles"
+    }
+  ],
+  "hereditary": {
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "模擬 義之",
+          "offices": [
+            "衆議院議員",
+            "国務大臣"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-sample-relatives"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sample-profiles"
+  },
+  "photo": null,
+  "selfReportedTags": [
+    {
+      "text": "農業",
+      "reportedAt": "2026-11-08",
+      "reporter": {
+        "office": "模擬 恵子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-09"
+      }
+    },
+    {
+      "text": "子育て政策",
+      "reportedAt": "2026-11-08",
+      "reporter": {
+        "office": "模擬 恵子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-09"
+      }
+    },
+    {
+      "text": "防災",
+      "reportedAt": "2026-11-08",
+      "reporter": {
+        "office": "模擬 恵子 事務所"
+      },
+      "verification": {
+        "method": "email",
+        "verifiedAt": "2026-11-09"
+      }
+    }
+  ]
+}

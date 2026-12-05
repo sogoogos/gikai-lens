@@ -1,0 +1,91 @@
+[
+  {
+    "id": "sangiin-a",
+    "chamberId": "kokkai-sangiin",
+    "slug": "a",
+    "name": "A党",
+    "shortName": "A党",
+    "partyIds": [
+      "party-a"
+    ],
+    "colorToken": "c1",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-b",
+    "chamberId": "kokkai-sangiin",
+    "slug": "b",
+    "name": "B党",
+    "shortName": "B党",
+    "partyIds": [
+      "party-b"
+    ],
+    "colorToken": "c2",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-c",
+    "chamberId": "kokkai-sangiin",
+    "slug": "c",
+    "name": "C党",
+    "shortName": "C党",
+    "partyIds": [
+      "party-c"
+    ],
+    "colorToken": "c3",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-d",
+    "chamberId": "kokkai-sangiin",
+    "slug": "d",
+    "name": "D党",
+    "shortName": "D党",
+    "partyIds": [
+      "party-d"
+    ],
+    "colorToken": "c4",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-e",
+    "chamberId": "kokkai-sangiin",
+    "slug": "e",
+    "name": "E党",
+    "shortName": "E党",
+    "partyIds": [
+      "party-e"
+    ],
+    "colorToken": "c5",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-f",
+    "chamberId": "kokkai-sangiin",
+    "slug": "f",
+    "name": "F党",
+    "shortName": "F党",
+    "partyIds": [
+      "party-f"
+    ],
+    "colorToken": "c6",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-independent",
+    "chamberId": "kokkai-sangiin",
+    "slug": "independent",
+    "name": "無所属",
+    "shortName": "無所属",
+    "partyIds": [],
+    "colorToken": "neutral",
+    "validFrom": "2025-01-01",
+    "validTo": null
+  }
+]

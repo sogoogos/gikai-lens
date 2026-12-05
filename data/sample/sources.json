@@ -1,0 +1,82 @@
+[
+  {
+    "id": "src-sample-structure",
+    "url": "https://example.com/gikai-lens-sample/structure",
+    "title": "サンプルデータ（架空）：議会の構成・定数",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-prefectures",
+    "url": "https://example.com/gikai-lens-sample/prefectures",
+    "title": "サンプルデータ（架空）：都道府県",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-parties",
+    "url": "https://example.com/gikai-lens-sample/parties",
+    "title": "サンプルデータ（架空）：政党",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-elections",
+    "url": "https://example.com/gikai-lens-sample/elections",
+    "title": "サンプルデータ（架空）：選挙",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-districts",
+    "url": "https://example.com/gikai-lens-sample/districts",
+    "title": "サンプルデータ（架空）：選挙区・区割り",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-members",
+    "url": "https://example.com/gikai-lens-sample/members",
+    "title": "サンプルデータ（架空）：議員一覧（会派・選挙区・当選回数）",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-profiles",
+    "url": "https://example.com/gikai-lens-sample/profiles",
+    "title": "サンプルデータ（架空）：議員の経歴・生年月日・性別",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-relatives",
+    "url": "https://example.com/gikai-lens-sample/relatives",
+    "title": "サンプルデータ（架空）：親族の公職経験",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-roles",
+    "url": "https://example.com/gikai-lens-sample/roles",
+    "title": "サンプルデータ（架空）：役職・委員会",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-postal",
+    "url": "https://example.com/gikai-lens-sample/postal",
+    "title": "サンプルデータ（架空）：郵便番号と選挙区の対応",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  }
+]
