@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint・型・テスト・データ検証・ビルド・Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: lint（Biome）
+        run: pnpm lint
+
+      - name: 型チェック
+        run: pnpm typecheck
+
+      - name: テスト
+        run: pnpm test
+
+      - name: データの検証（スキーマ・参照整合性・サンプルと実データの混在・ページ更新日）
+        run: pnpm data:validate data/sample
+
+      - name: JSON Schema が最新か
+        run: pnpm data:json-schema && git diff --exit-code -- data/schema
+
+      - name: サンプルデータが生成器の出力と一致するか
+        run: pnpm data:sample && git diff --exit-code -- data/sample
+
+      - name: ビルド（静的出力・OGP 画像・sitemap・検索インデックス）
+        run: pnpm build
+
+      - name: Lighthouse CI（アクセシビリティ・パフォーマンス）
+        run: pnpm dlx @lhci/cli@0.16.1 autorun

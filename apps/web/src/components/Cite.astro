@@ -19,10 +19,16 @@ const n = c.number(sourceId);
     margin-left: 2px;
     font-weight: 400;
   }
+  /* 押しやすさのため、見た目より広い 24px 四方を押せる範囲にする */
   .cite a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    vertical-align: middle;
     color: var(--text-sub);
     text-decoration: none;
-    padding: 2px;
   }
   .cite a:hover {
     color: var(--link);

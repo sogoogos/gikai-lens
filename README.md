@@ -41,7 +41,7 @@ pnpm dev                       # 開発サーバー（http://localhost:4321）
 pnpm build                     # 静的サイトを apps/web/dist に出力
 pnpm test                      # テスト
 pnpm data:validate data/sample # データの検証
-pnpm ci                        # lint・型チェック・テスト・データ検証・ビルドをまとめて実行
+pnpm check                     # lint・型チェック・テスト・データ検証・ビルドをまとめて実行
 ```
 
 サイトが読むデータは環境変数 `DATA_DIR`（既定は `data/sample`）で切り替えます。サンプルデータでビルドしたサイトには「サンプルデータ（架空）」のバナーが出て、検索エンジンにも載りません。

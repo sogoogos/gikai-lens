@@ -17,7 +17,7 @@ const { chamber, lenses, current } = Astro.props;
       lenses.map((l) => (
         <li>
           <a
-            href={`${urls.lens(chamber, l)}#chart`}
+            href={urls.lens(chamber, l)}
             aria-current={l.id === current.id ? "page" : undefined}
           >
             {l.label}

@@ -11,13 +11,15 @@
   --border-strong: #d3d9e1;
 
   --text: #1e293b;
-  --text-sub: #64748b;
+  /* 仕様の #64748B は薄い灰色の背景で 4.48:1 となり 4.5:1 に届かないため、わずかに濃くしている */
+  --text-sub: #5d6b80;
   --text-aux: #94a3b8;
 
   --accent: #6fae97;
   --accent-soft: #e7f2ee;
-  --link: #3f7f68;
-  --focus: #3f7f68;
+  /* 仕様の #3F7F68 は薄い灰色の背景で 4.44:1 となるため、わずかに濃くしている */
+  --link: #3a7761;
+  --focus: #3a7761;
 
   /* 政党・会派の色（低彩度。明度にも差をつけ、色だけで区別しない） */
   --c1: #8fa7cf;
@@ -37,8 +39,8 @@
   --radius-pill: 999px;
 
   --font-sans:
-    "Inter Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
-    sans-serif;
+    "Inter Variable", "Noto Sans JP Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", sans-serif;
   --font-logo: "Zen Maru Gothic", var(--font-sans);
 
   --header-h: 64px;

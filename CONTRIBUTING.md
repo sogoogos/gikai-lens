@@ -24,7 +24,7 @@ GitHub を使わない場合は、サイトの「誤りを報告する」ペー�
 ```sh
 pnpm install
 pnpm dev     # 開発サーバー
-pnpm ci      # lint・型チェック・テスト・データ検証・ビルド
+pnpm check   # lint・型チェック・テスト・データ検証・ビルド
 ```
 
 - コードは TypeScript（strict）。整形と lint は Biome（`pnpm format`）。

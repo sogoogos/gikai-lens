@@ -36,7 +36,7 @@ const C = {
   card: "#FFFFFF",
   border: "#E8ECF1",
   text: "#1E293B",
-  sub: "#64748B",
+  sub: "#5D6B80",
   accent: "#6FAE97",
   link: "#3F7F68",
 };
