@@ -1,0 +1,30 @@
+---
+import { isSample } from "../lib/data.ts";
+---
+
+{
+  isSample && (
+    <div class="sample-banner" role="note">
+      <strong>サンプルデータ（架空）</strong>
+      <span>
+        このサイトに表示している議員・政党・地名・数値はすべて開発用の架空のものです。実在の人物・団体とは関係ありません。
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .sample-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    justify-content: center;
+    padding: 8px var(--gutter);
+    background: #fff6df;
+    border-bottom: 1px solid #f0dfb0;
+    color: #5c4a14;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+  }
+</style>

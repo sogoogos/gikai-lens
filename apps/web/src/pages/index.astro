@@ -1,0 +1,10 @@
+---
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={`${siteConfig.name}｜${siteConfig.tagline}`} description={siteConfig.tagline}>
+  <div class="container">
+    <h1>{siteConfig.name}</h1>
+  </div>
+</Base>

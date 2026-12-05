@@ -1,0 +1,49 @@
+---
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+---
+
+<a href="/" class="logo" aria-label={`${siteConfig.name}（トップページ）`}>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect class="bg" width="32" height="32" rx="9"></rect>
+    <path class="outer" d="M7 21a9 9 0 0 1 18 0"></path>
+    <path class="inner" d="M11.5 21a4.5 4.5 0 0 1 9 0"></path>
+  </svg>
+  <span class="text">{siteConfig.logoText}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  .bg {
+    fill: var(--accent-soft);
+  }
+  .outer,
+  .inner {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .outer {
+    stroke: var(--accent);
+  }
+  .inner {
+    stroke: var(--link);
+  }
+  .text {
+    font-family: var(--font-logo);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+</style>

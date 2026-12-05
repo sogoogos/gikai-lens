@@ -1,0 +1,31 @@
+import type {
+  Chamber,
+  Committee,
+  District,
+  Faction,
+  Lens,
+  Party,
+  Person,
+} from "@gikai-lens/schema";
+import { chamberBase, chamberById, get, primaryMembership } from "./data.ts";
+
+export const urls = {
+  chamber: (c: Chamber) => chamberBase(c),
+  lens: (c: Chamber, l: Lens) => (l.slug ? `${chamberBase(c)}lens/${l.slug}/` : chamberBase(c)),
+  members: (c: Chamber) => `${chamberBase(c)}members/`,
+  member: (p: Person) => {
+    const m = primaryMembership(p.id);
+    return `${chamberBase(get(chamberById, m.chamberId))}members/${p.slug}/`;
+  },
+  districts: (c: Chamber) => `${chamberBase(c)}districts/`,
+  district: (d: District) => `${chamberBase(get(chamberById, d.chamberId))}districts/${d.slug}/`,
+  factions: (c: Chamber) => `${chamberBase(c)}factions/`,
+  faction: (f: Faction) => `${chamberBase(get(chamberById, f.chamberId))}factions/${f.slug}/`,
+  committees: (c: Chamber) => `${chamberBase(c)}committees/`,
+  committee: (c: Committee) => `${chamberBase(get(chamberById, c.chamberId))}committees/${c.slug}/`,
+  parties: () => "/parties/",
+  party: (p: Party) => `/parties/${p.slug}/`,
+  area: () => "/area/",
+  search: () => "/search/",
+  about: (page?: string) => (page ? `/about/${page}/` : "/about/"),
+};

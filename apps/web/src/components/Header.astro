@@ -1,0 +1,148 @@
+---
+import { shugiin } from "../lib/data.ts";
+import { urls } from "../lib/urls.ts";
+import Logo from "./Logo.astro";
+
+const path = Astro.url.pathname;
+const nav = [
+  {
+    href: urls.chamber(shugiin),
+    label: "議場",
+    match: (p: string) => p === urls.chamber(shugiin) || p.includes("/lens/"),
+  },
+  {
+    href: urls.members(shugiin),
+    label: "議員を探す",
+    match: (p: string) => p.includes("/members/"),
+  },
+  { href: urls.area(), label: "地元の代表", match: (p: string) => p.startsWith("/area/") },
+];
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <Logo />
+    <nav aria-label="メイン" class="nav">
+      {
+        nav.map((n) => (
+          <a href={n.href} aria-current={n.match(path) ? "page" : undefined}>
+            {n.label}
+          </a>
+        ))
+      }
+    </nav>
+    <!--
+      検索語・郵便番号は URL に入れない（閲覧者の関心がアクセスログや解析に残らないように）。
+      JS が動く環境では sessionStorage で検索ページに渡す。
+    -->
+    <form class="search" action="/search/" method="get" role="search" data-header-search>
+      <label class="visually-hidden" for="header-q">議員名・郵便番号で検索</label>
+      <svg aria-hidden="true" viewBox="0 0 20 20" class="icon"><circle cx="9" cy="9" r="6"></circle><path d="m14 14 4 4"></path></svg>
+      <input id="header-q" type="search" placeholder="議員名・郵便番号で検索" autocomplete="off" />
+    </form>
+    <a class="search-mobile" href="/search/" aria-label="検索">
+      <svg aria-hidden="true" viewBox="0 0 20 20" class="icon"><circle cx="9" cy="9" r="6"></circle><path d="m14 14 4 4"></path></svg>
+    </a>
+  </div>
+</header>
+
+<script>
+  import { handOffQuery } from "../lib/client/handoff.ts";
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-header-search]")) {
+    form.addEventListener("submit", (e) => {
+      const input = form.querySelector("input");
+      const q = input?.value.trim() ?? "";
+      if (!q) return;
+      e.preventDefault();
+      handOffQuery(q);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(255 255 255 / 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: var(--header-h);
+  }
+  .nav {
+    display: flex;
+    gap: 4px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-sub);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nav a:hover {
+    color: var(--text);
+    background: var(--bg-subtle);
+  }
+  .nav a[aria-current="page"] {
+    color: var(--text);
+    background: var(--bg-subtle);
+  }
+  .search {
+    margin-left: auto;
+    position: relative;
+    width: min(360px, 32vw);
+  }
+  .search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px 0 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .search .icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--text-sub);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .search-mobile {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .nav,
+    .search {
+      display: none;
+    }
+    .search-mobile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="ページが見つかりません｜議会レンズ" description="お探しのページは見つかりませんでした。" noindex>
+  <div class="container notfound">
+    <h1>ページが見つかりません</h1>
+    <p class="sub">URL が間違っているか、ページが移動した可能性があります。</p>
+    <p><a href="/">トップページへ</a> ／ <a href="/search/">サイト内を検索する</a></p>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    gap: 12px;
+    padding-top: 48px;
+  }
+</style>

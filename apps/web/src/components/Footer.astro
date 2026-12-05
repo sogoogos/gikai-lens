@@ -1,0 +1,64 @@
+---
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import { latestUpdate } from "../lib/data.ts";
+import { formatDate } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  /** このページのデータ更新日 */
+  updatedAt?: string | null;
+}
+const { updatedAt } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="updated small sub">
+      {updatedAt ? `このページのデータ更新日：${formatDate(updatedAt)}` : `データ更新日：${formatDate(latestUpdate)}`}
+    </p>
+    <nav aria-label="サイトについて" class="links">
+      <a href={urls.about("editorial-policy")}>編集方針</a>
+      <a href={urls.about("data-sources")}>データの出典</a>
+      <a href={urls.about("report")}>誤りを報告する</a>
+      <a href={urls.about("external-transmission")}>外部送信について</a>
+      <a href={urls.about("operator")}>運営者情報</a>
+      <a href={siteConfig.repository.url}>ソースコード</a>
+    </nav>
+    <p class="small sub">
+      {siteConfig.name}（{siteConfig.logoText}）— {siteConfig.tagline}
+    </p>
+    <p class="small sub">
+      コード：MIT ／ サイト独自の文章：<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a> ／
+      データ：出典ごとの利用条件に従います（<a href={urls.about("data-sources")}>詳細</a>）
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 64px;
+    padding: 32px 0 40px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .site-footer .container {
+    display: grid;
+    gap: 12px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  @media (max-width: 767px) {
+    .site-footer {
+      padding-bottom: calc(40px + var(--bottom-nav-h) + env(safe-area-inset-bottom));
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import { shugiin } from "../lib/data.ts";
+import { urls } from "../lib/urls.ts";
+
+const path = Astro.url.pathname;
+const items = [
+  { href: urls.search(), label: "探す", icon: "search", active: path.startsWith("/search/") },
+  {
+    href: urls.chamber(shugiin),
+    label: "議場",
+    icon: "chamber",
+    active: path === urls.chamber(shugiin) || path.includes("/lens/"),
+  },
+  {
+    href: urls.members(shugiin),
+    label: "議員",
+    icon: "person",
+    active: path.includes("/members/"),
+  },
+  { href: urls.area(), label: "地元", icon: "pin", active: path.startsWith("/area/") },
+];
+---
+
+<nav class="bottom-nav" aria-label="メイン（下部）">
+  {
+    items.map((i) => (
+      <a href={i.href} aria-current={i.active ? "page" : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {i.icon === "search" && (
+            <>
+              <circle cx="11" cy="11" r="6" />
+              <path d="m16 16 4 4" />
+            </>
+          )}
+          {i.icon === "chamber" && (
+            <>
+              <path d="M3 18a9 9 0 0 1 18 0" />
+              <path d="M8 18a4 4 0 0 1 8 0" />
+            </>
+          )}
+          {i.icon === "person" && (
+            <>
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </>
+          )}
+          {i.icon === "pin" && (
+            <>
+              <path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11Z" />
+              <circle cx="12" cy="10" r="2" />
+            </>
+          )}
+        </svg>
+        <span>{i.label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .bottom-nav {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgb(255 255 255 / 0.97);
+      border-top: 1px solid var(--border);
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bottom-nav a[aria-current="page"] {
+      color: var(--link);
+    }
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+</style>

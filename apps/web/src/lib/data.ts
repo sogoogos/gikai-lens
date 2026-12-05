@@ -1,0 +1,171 @@
+/**
+ * ビルド時にデータセットを読み込み、ページから使いやすい形にする。
+ * 閲覧時には動かない（すべて静的HTMLに焼き込まれる）。
+ */
+import {
+  affiliationAt,
+  checkIntegrity,
+  compareKana,
+  currentMemberships,
+  exactAge,
+  seatCountAt,
+} from "@gikai-lens/core";
+import { loadDataset } from "@gikai-lens/core/node";
+import type {
+  Chamber,
+  Committee,
+  District,
+  Faction,
+  Membership,
+  Party,
+  Person,
+  ResolvedSourced,
+  Role,
+  Source,
+  Sourced,
+} from "@gikai-lens/schema";
+
+const dir = process.env.GIKAI_DATA_DIR_ABS;
+if (!dir) throw new Error("GIKAI_DATA_DIR_ABS が未設定（astro.config.mjs で設定される）");
+
+export const ds = await loadDataset(dir);
+
+/** データの基準日（年齢・在職の判定に使う） */
+export const refDate = ds.manifest.generatedAt;
+export const isSample = ds.manifest.mode === "sample";
+
+const problems = checkIntegrity(ds, refDate);
+if (problems.length > 0) {
+  throw new Error(`データの整合性チェックに失敗:\n${problems.slice(0, 30).join("\n")}`);
+}
+
+// ---- 索引 ----
+const by = <T, K>(items: T[], key: (t: T) => K) => new Map(items.map((t) => [key(t), t]));
+export const sourceById = by(ds.sources, (s) => s.id);
+export const assemblyById = by(ds.assemblies, (a) => a.id);
+export const chamberById = by(ds.chambers, (c) => c.id);
+export const personById = by(ds.people, (p) => p.id);
+export const partyById = by(ds.parties, (p) => p.id);
+export const factionById = by(ds.factions, (f) => f.id);
+export const districtById = by(ds.districts, (d) => d.id);
+export const committeeById = by(ds.committees, (c) => c.id);
+export const prefByCode = by(ds.prefectures, (p) => p.code);
+
+const group = <T>(items: T[], key: (t: T) => string) => {
+  const map = new Map<string, T[]>();
+  for (const t of items) map.set(key(t), [...(map.get(key(t)) ?? []), t]);
+  return map;
+};
+const membershipsByPerson = group(ds.memberships, (m) => m.personId);
+const rolesByPerson = group(ds.roles, (r) => r.personId);
+
+export function get<K, V>(map: Map<K, V>, key: K): V {
+  const v = map.get(key);
+  if (v === undefined) throw new Error(`見つからない: ${String(key)}`);
+  return v;
+}
+
+// ---- 出典 ----
+export function resolveSource(id: string): Source {
+  return get(sourceById, id);
+}
+
+export function resolve<T>(s: Sourced<T>): ResolvedSourced<T> {
+  const src = resolveSource(s.sourceId);
+  return {
+    value: s.value,
+    source: {
+      url: src.url,
+      title: src.title,
+      publisher: src.publisher,
+      retrievedAt: src.retrievedAt,
+    },
+    locator: s.locator,
+    note: s.note,
+  };
+}
+
+// ---- 院・人・在職 ----
+export function chamberBase(chamber: Chamber): string {
+  const assembly = get(assemblyById, chamber.assemblyId);
+  return `${assembly.urlBase}${chamber.slug ? `/${chamber.slug}` : ""}/`;
+}
+
+/** 人の在職記録（新しい順） */
+export function membershipsOf(personId: string): Membership[] {
+  return [...(membershipsByPerson.get(personId) ?? [])].sort((a, b) => (a.from < b.from ? 1 : -1));
+}
+
+/** 人のページを置く院：最新の在職先 */
+export function primaryMembership(personId: string): Membership {
+  const m = membershipsOf(personId)[0];
+  if (!m) throw new Error(`在職記録がない: ${personId}`);
+  return m;
+}
+
+export function rolesOf(personId: string): Role[] {
+  return rolesByPerson.get(personId) ?? [];
+}
+
+export function currentRolesOf(personId: string): Role[] {
+  return rolesOf(personId).filter((r) => r.from <= refDate && (r.to === null || refDate <= r.to));
+}
+
+export function isCurrent(m: Membership): boolean {
+  return m.from <= refDate && (m.to === null || refDate <= m.to);
+}
+
+export function currentAffiliation(m: Membership) {
+  return affiliationAt(m, refDate);
+}
+
+export function factionOf(m: Membership): Faction | null {
+  const a = currentAffiliation(m);
+  return a ? (factionById.get(a.factionId) ?? null) : null;
+}
+
+export function partyOf(m: Membership): Party | null {
+  const a = currentAffiliation(m);
+  return a?.partyId ? (partyById.get(a.partyId) ?? null) : null;
+}
+
+export function districtOf(m: Membership): District | null {
+  return m.districtId.value ? (districtById.get(m.districtId.value) ?? null) : null;
+}
+
+export function ageOf(p: Person): number | null {
+  return exactAge(p.birthDate.value, refDate);
+}
+
+export function currentMembers(chamber: Chamber): Membership[] {
+  return currentMemberships(ds, chamber.id, refDate);
+}
+
+export function seatTotal(chamber: Chamber): number {
+  return seatCountAt(chamber, refDate)?.total ?? 0;
+}
+
+export function byKana(a: Person, b: Person): number {
+  return compareKana(a.nameKana.value ?? "", b.nameKana.value ?? "");
+}
+
+export function committeesOf(personId: string): { committee: Committee; title: string }[] {
+  return currentRolesOf(personId)
+    .filter((r) => r.kind === "committee" && r.orgId)
+    .map((r) => ({ committee: get(committeeById, r.orgId as string), title: r.title }));
+}
+
+/** ページのデータ更新日（page-lastmod.json） */
+export function lastmodOf(key: string): string | null {
+  return ds.pageLastmod[key]?.updatedAt ?? null;
+}
+
+/** サイト全体で最も新しいデータ更新日 */
+export const latestUpdate: string | null =
+  Object.values(ds.pageLastmod)
+    .map((e) => e.updatedAt)
+    .sort()
+    .at(-1) ?? null;
+
+export const chambers = ds.chambers;
+export const shugiin = get(chamberById, "kokkai-shugiin");

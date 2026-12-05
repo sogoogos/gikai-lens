@@ -1,0 +1,41 @@
+---
+import type { Crumb } from "./Seo.astro";
+
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav aria-label="パンくずリスト" class="crumbs">
+  <ol>
+    {
+      items.map((c, i) => (
+        <li>
+          {i < items.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    list-style: none;
+    margin: 0;
+    padding: 16px 0 0;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .crumbs li + li::before {
+    content: "›";
+    margin-right: 6px;
+    color: var(--text-sub);
+  }
+  .crumbs a {
+    color: var(--text-sub);
+  }
+</style>
