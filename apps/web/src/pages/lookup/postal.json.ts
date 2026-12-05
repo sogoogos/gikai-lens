@@ -1,0 +1,86 @@
+/**
+ * 郵便番号 → 選挙区の対応表（静的ファイルとして出力）。
+ * 実データでは件数が増えるため、市区町村単位でまとめるなどの圧縮を検討する。
+ */
+import type { APIRoute } from "astro";
+import {
+  byKana,
+  currentMembers,
+  ds,
+  factionOf,
+  get,
+  personById,
+  prefByCode,
+  primaryMembership,
+  resolveSource,
+} from "../../lib/data.ts";
+import type { PostalPayload } from "../../lib/postal-lookup.ts";
+import { urls } from "../../lib/urls.ts";
+
+export const GET: APIRoute = () => {
+  const members: PostalPayload["members"] = [];
+  const memberIndex = new Map<string, number>();
+  const districtIndex = new Map<string, number>();
+  const districts: PostalPayload["districts"] = [];
+
+  const membersOf = new Map<string, string[]>();
+  for (const chamber of ds.chambers) {
+    for (const m of currentMembers(chamber)) {
+      const d = m.districtId.value;
+      if (d) membersOf.set(d, [...(membersOf.get(d) ?? []), m.personId]);
+    }
+  }
+  const memberIdx = (personId: string) => {
+    const existing = memberIndex.get(personId);
+    if (existing !== undefined) return existing;
+    const p = get(personById, personId);
+    const f = factionOf(primaryMembership(personId));
+    members.push({
+      name: p.name.value ?? "データなし",
+      kana: p.nameKana.value ?? "",
+      faction: f?.shortName ?? "データなし",
+      color: f?.colorToken ?? "neutral",
+      url: urls.member(p),
+    });
+    memberIndex.set(personId, members.length - 1);
+    return members.length - 1;
+  };
+  const districtIdx = (id: string) => {
+    const existing = districtIndex.get(id);
+    if (existing !== undefined) return existing;
+    const d = ds.districts.find((x) => x.id === id);
+    if (!d) throw new Error(`選挙区がない: ${id}`);
+    const chamber = ds.chambers.find((c) => c.id === d.chamberId);
+    districts.push({
+      name: d.name,
+      kind: d.kind,
+      chamber: chamber?.name ?? "",
+      url: urls.district(d),
+      members: (membersOf.get(d.id) ?? [])
+        .map((pid) => get(personById, pid))
+        .sort(byKana)
+        .map((p) => memberIdx(p.id)),
+    });
+    districtIndex.set(id, districts.length - 1);
+    return districts.length - 1;
+  };
+
+  const areas: PostalPayload["areas"] = ds.postal.areas.map((a) => [
+    a.postalCode,
+    `${prefByCode.get(a.prefCode)?.name ?? ""} ${a.municipalityName}`,
+    a.townName,
+    a.districtIds.map(districtIdx),
+  ]);
+
+  const src = resolveSource(ds.postal.sourceId);
+  const payload: PostalPayload = {
+    v: 1,
+    source: { title: src.title, url: src.url, retrievedAt: src.retrievedAt },
+    districts,
+    members,
+    areas,
+  };
+  return new Response(JSON.stringify(payload), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+};

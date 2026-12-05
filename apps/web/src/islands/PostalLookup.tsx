@@ -1,0 +1,217 @@
+/**
+ * 郵便番号から「あなたの代表」を表示する。
+ * 対応表を丸ごと読み込んでブラウザ内で照合し、入力値はどこにも送信・記録しない（URL にも入れない）。
+ */
+import { useEffect, useRef, useState } from "preact/hooks";
+import "./PostalLookup.css";
+import { takeHandoff } from "../lib/client/handoff.ts";
+import {
+  formatPostal,
+  type LookupResult,
+  lookupPostal,
+  type PostalPayload,
+} from "../lib/postal-lookup.ts";
+
+type Props = {
+  /** 対応表のURL */
+  dataUrl: string;
+  /** サンプルデータのときの入力例 */
+  examples: { postal: string; note: string }[];
+};
+
+let payloadPromise: Promise<PostalPayload> | null = null;
+function loadPayload(url: string): Promise<PostalPayload> {
+  payloadPromise ??= fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`対応表を読み込めませんでした（${r.status}）`);
+    return r.json() as Promise<PostalPayload>;
+  });
+  return payloadPromise;
+}
+
+export default function PostalLookup({ dataUrl, examples }: Props) {
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState<LookupResult | null>(null);
+  const [payload, setPayload] = useState<PostalPayload | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const run = async (value: string) => {
+    setError(null);
+    setLoading(true);
+    try {
+      const p = await loadPayload(dataUrl);
+      setPayload(p);
+      setResult(lookupPostal(p, value));
+      requestAnimationFrame(() => resultRef.current?.focus());
+    } catch (e) {
+      payloadPromise = null;
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ヘッダーの検索欄から渡された郵便番号（sessionStorage 経由）
+  useEffect(() => {
+    const handed = takeHandoff("postal");
+    if (handed) {
+      setInput(formatPostal(handed));
+      void run(handed);
+    }
+  }, []);
+
+  return (
+    <div class="lookup">
+      <form
+        class="form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void run(input);
+        }}
+      >
+        <label for="postal-input" class="label">
+          郵便番号（7桁）
+        </label>
+        <div class="row">
+          <input
+            id="postal-input"
+            type="text"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            placeholder="例：000-0001"
+            value={input}
+            onInput={(e) => setInput((e.target as HTMLInputElement).value)}
+            onFocus={() => void loadPayload(dataUrl).catch(() => {})}
+            aria-describedby="postal-privacy"
+          />
+          <button type="submit" class="btn btn-primary" disabled={loading}>
+            {loading ? "照合中…" : "調べる"}
+          </button>
+        </div>
+        <p id="postal-privacy" class="small sub">
+          入力した郵便番号は、このブラウザの中だけで照合します。どこにも送信・記録しません（全国分の対応表を読み込んで手元で探しています）。
+        </p>
+        {examples.length > 0 && (
+          <p class="small sub examples">
+            サンプルの入力例：
+            {examples.map((ex) => (
+              <button
+                type="button"
+                class="example"
+                key={ex.postal}
+                onClick={() => {
+                  setInput(formatPostal(ex.postal));
+                  void run(ex.postal);
+                }}
+              >
+                {formatPostal(ex.postal)}（{ex.note}）
+              </button>
+            ))}
+          </p>
+        )}
+      </form>
+
+      <div ref={resultRef} tabIndex={-1} aria-live="polite" class="result">
+        {error && <p class="error">{error}</p>}
+        {result?.status === "invalid" && (
+          <p class="error">
+            郵便番号は7桁の数字で入力してください（ハイフンはあってもなくても構いません）。
+          </p>
+        )}
+        {result?.status === "not-found" && (
+          <p class="error">
+            {formatPostal(result.postal)} は対応表に見つかりませんでした。番号をご確認ください。
+          </p>
+        )}
+        {result?.status === "found" && payload && <Found result={result} payload={payload} />}
+      </div>
+    </div>
+  );
+}
+
+function Found({
+  result,
+  payload,
+}: {
+  result: Extract<LookupResult, { status: "found" }>;
+  payload: PostalPayload;
+}) {
+  return (
+    <div class="found">
+      <h2 class="title">
+        〒{formatPostal(result.postal)}
+        <span class="sub places">{result.places.join("、")}</span>
+      </h2>
+      {result.groups.map((g) => (
+        <section class="card group" key={g.kind}>
+          <h3 class="group-title">{g.label}</h3>
+          {g.ambiguous && (
+            <p class="small note">
+              この郵便番号の区域は複数の選挙区にまたがっていて、郵便番号だけでは1つに決まりません。候補は次の
+              {g.districts.length}つです（町名・番地で決まります）。
+            </p>
+          )}
+          {g.districts.map((di) => {
+            const d = payload.districts[di];
+            if (!d) return null;
+            return (
+              <div class="district" key={di}>
+                <p class="district-name">
+                  <a href={d.url}>{d.name}</a>
+                  {g.ambiguous && <span class="pill">候補</span>}
+                </p>
+                <MemberList ids={d.members} payload={payload} collapse={d.members.length > 6} />
+              </div>
+            );
+          })}
+        </section>
+      ))}
+      <p class="small sub">
+        出典：
+        <a href={payload.source.url} rel="noopener">
+          {payload.source.title}
+        </a>
+        （取得日 {payload.source.retrievedAt}）
+      </p>
+    </div>
+  );
+}
+
+function MemberList({
+  ids,
+  payload,
+  collapse,
+}: {
+  ids: number[];
+  payload: PostalPayload;
+  collapse: boolean;
+}) {
+  if (ids.length === 0) return <p class="small sub">現職の議員はいません（欠員）</p>;
+  const list = (
+    <ul class="members">
+      {ids.map((i) => {
+        const m = payload.members[i];
+        if (!m) return null;
+        return (
+          <li key={i}>
+            <a href={m.url}>{m.name}</a>
+            <span class="sub kana">{m.kana}</span>
+            <span class="pill">
+              <span class={`swatch bg-${m.color}`} aria-hidden="true" />
+              {m.faction}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return collapse ? (
+    <details>
+      <summary>現職の議員 {ids.length}人を表示</summary>
+      {list}
+    </details>
+  ) : (
+    list
+  );
+}

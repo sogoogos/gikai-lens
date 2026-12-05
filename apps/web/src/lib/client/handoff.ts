@@ -2,16 +2,11 @@
  * 検索語・郵便番号を URL に載せずに別ページへ渡す（ブラウザの sessionStorage だけを使う）。
  * 郵便番号らしい入力は「地元の代表」ページへ、それ以外はサイト内検索へ。
  */
+import { normalizePostal } from "../postal-lookup.ts";
+
 const KEY = "gikai-lens:handoff";
 
 export type Handoff = { kind: "postal" | "search"; value: string };
-
-export function normalizePostal(input: string): string | null {
-  const digits = input
-    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
-    .replace(/[-－ー‐\s〒]/g, "");
-  return /^\d{7}$/.test(digits) ? digits : null;
-}
 
 export function handOffQuery(q: string): void {
   const postal = normalizePostal(q);

@@ -1,0 +1,121 @@
+.lookup {
+  display: grid;
+  gap: 20px;
+}
+.lookup .form {
+  display: grid;
+  gap: 8px;
+}
+.lookup .label {
+  font-weight: 700;
+}
+.lookup .row {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+.lookup .examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.lookup .example {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--link);
+  cursor: pointer;
+  font-size: 13px;
+}
+.lookup .result:focus {
+  outline: none;
+}
+.lookup .error {
+  color: #8a2f1f;
+  background: #fbeeea;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.lookup .found {
+  display: grid;
+  gap: 16px;
+}
+.lookup .title {
+  font-size: 22px;
+  display: grid;
+  gap: 2px;
+}
+.lookup .places {
+  font-size: 14px;
+  font-weight: 400;
+}
+.lookup .group {
+  display: grid;
+  gap: 12px;
+}
+.lookup .group-title {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.lookup .note {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.lookup .district {
+  display: grid;
+  gap: 6px;
+}
+.lookup .district + .district {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.lookup .district-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.lookup .members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.lookup .members li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.lookup .members a {
+  font-weight: 700;
+  font-size: 16px;
+}
+.lookup .kana {
+  font-size: 12px;
+}
+.lookup summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--link);
+}

@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import {
+  formatPostal,
+  lookupPostal,
+  normalizePostal,
+  type PostalPayload,
+} from "../src/lib/postal-lookup.ts";
+
+const payload: PostalPayload = {
+  v: 1,
+  source: { title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" },
+  districts: [
+    { name: "A県第1区", kind: "single-member", chamber: "衆議院", url: "/a1/", members: [0] },
+    { name: "A県第2区", kind: "single-member", chamber: "衆議院", url: "/a2/", members: [1] },
+    { name: "第1ブロック", kind: "pr-block", chamber: "衆議院", url: "/b1/", members: [] },
+    {
+      name: "A県選挙区",
+      kind: "councillor-prefectural",
+      chamber: "参議院",
+      url: "/sa/",
+      members: [],
+    },
+  ],
+  members: [
+    { name: "架空 一郎", kana: "かくう いちろう", faction: "A党", color: "c1", url: "/m1/" },
+    { name: "見本 花子", kana: "みほん はなこ", faction: "B党", color: "c2", url: "/m2/" },
+  ],
+  areas: [
+    // 1つに決まる
+    ["0000001", "A県 A1市", "", [0, 2, 3]],
+    // 市が2つの区にまたがり、郵便番号だけでは決まらない
+    ["0000002", "A県 A2市", "", [0, 1, 2, 3]],
+    // 同じ市でも町域で決まる
+    ["0000003", "A県 A2市", "東町", [1, 2, 3]],
+    // 同じ郵便番号が複数の町域に割り当てられ、町域ごとに区が違う
+    ["0000004", "A県 A3市", "北町", [0, 2, 3]],
+    ["0000004", "A県 A3市", "南町", [1, 2, 3]],
+  ],
+};
+
+describe("normalizePostal", () => {
+  it.each([
+    ["0000001", "0000001"],
+    ["000-0001", "0000001"],
+    ["〒000-0001", "0000001"],
+    ["０００ー０００１", "0000001"],
+    [" 000 0001 ", "0000001"],
+  ])("%s → %s", (input, expected) => {
+    expect(normalizePostal(input)).toBe(expected);
+  });
+
+  it.each(["", "000001", "00000001", "abc-defg", "架空市"])("不正な入力 %s は null", (input) => {
+    expect(normalizePostal(input)).toBeNull();
+  });
+});
+
+describe("lookupPostal", () => {
+  it("1つに決まる郵便番号", () => {
+    const r = lookupPostal(payload, "000-0001");
+    expect(r.status).toBe("found");
+    if (r.status !== "found") return;
+    expect(r.places).toEqual(["A県 A1市"]);
+    expect(r.groups.map((g) => [g.kind, g.districts, g.ambiguous])).toEqual([
+      ["single-member", [0], false],
+      ["pr-block", [2], false],
+      ["councillor-prefectural", [3], false],
+    ]);
+  });
+
+  it("複数の選挙区にまたがる市は「候補が複数」", () => {
+    const r = lookupPostal(payload, "0000002");
+    if (r.status !== "found") throw new Error(r.status);
+    const smd = r.groups.find((g) => g.kind === "single-member");
+    expect(smd?.districts).toEqual([0, 1]);
+    expect(smd?.ambiguous).toBe(true);
+    // 比例ブロック・参院選挙区は1つに決まる
+    expect(r.groups.find((g) => g.kind === "pr-block")?.ambiguous).toBe(false);
+  });
+
+  it("町域で判別できる場合は確定する", () => {
+    const r = lookupPostal(payload, "0000003");
+    if (r.status !== "found") throw new Error(r.status);
+    expect(r.places).toEqual(["A県 A2市 東町"]);
+    expect(r.groups.find((g) => g.kind === "single-member")?.districts).toEqual([1]);
+  });
+
+  it("同じ郵便番号の町域ごとに区が違えば候補が複数", () => {
+    const r = lookupPostal(payload, "0000004");
+    if (r.status !== "found") throw new Error(r.status);
+    expect(r.places).toEqual(["A県 A3市 北町", "A県 A3市 南町"]);
+    expect(r.groups.find((g) => g.kind === "single-member")?.ambiguous).toBe(true);
+  });
+
+  it("見つからない・不正な入力", () => {
+    expect(lookupPostal(payload, "0009999")).toEqual({ status: "not-found", postal: "0009999" });
+    expect(lookupPostal(payload, "12")).toEqual({ status: "invalid" });
+  });
+
+  it("表示形式", () => {
+    expect(formatPostal("0000001")).toBe("000-0001");
+  });
+});

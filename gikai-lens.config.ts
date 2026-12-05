@@ -18,10 +18,10 @@ export const siteConfig = {
     tradeName: "（屋号は準備中）",
     contactEmail: "contact@gikai-lens.example",
   },
-  /** GitHub リポジトリ（公開先は未定） */
+  /** GitHub リポジトリ */
   repository: {
-    url: "https://github.com/OWNER/gikai-lens",
-    newIssueUrl: "https://github.com/OWNER/gikai-lens/issues/new?template=data-error.yml",
+    url: "https://github.com/sogoogos/gikai-lens",
+    newIssueUrl: "https://github.com/sogoogos/gikai-lens/issues/new?template=data-error.yml",
   },
   /** サイト独自の文章のライセンス */
   contentLicense: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/deed.ja" },
