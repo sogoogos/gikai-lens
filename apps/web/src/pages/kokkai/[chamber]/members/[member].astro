@@ -1,0 +1,636 @@
+---
+import { evaluateLens } from "@gikai-lens/core";
+import type { ElectedVia, Person } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { lensesFor } from "../../../../lib/chamber-view.ts";
+import { Citations } from "../../../../lib/citations.ts";
+import {
+  ageOf,
+  assemblyById,
+  chamberById,
+  committeeById,
+  currentAffiliation,
+  currentRolesOf,
+  districtOf,
+  ds,
+  factionById,
+  factionOf,
+  get,
+  isCurrent,
+  lastmodOf,
+  partyById,
+  partyOf,
+  primaryMembership,
+  refDate,
+} from "../../../../lib/data.ts";
+import { formatDate, NO_DATA } from "../../../../lib/format.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.people.flatMap((person) => {
+    const m = primaryMembership(person.id);
+    const chamber = get(chamberById, m.chamberId);
+    if (chamber.assemblyId !== "kokkai" || !chamber.slug) return [];
+    return [{ params: { chamber: chamber.slug, member: person.slug }, props: { person } }];
+  })) satisfies GetStaticPaths;
+
+const { person } = Astro.props as { person: Person };
+const membership = primaryMembership(person.id);
+const chamber = get(chamberById, membership.chamberId);
+const assembly = get(assemblyById, chamber.assemblyId);
+const current = isCurrent(membership);
+const faction = factionOf(membership);
+const party = partyOf(membership);
+const district = districtOf(membership);
+const age = ageOf(person);
+const roles = currentRolesOf(person.id);
+const committeeRoles = roles.filter((r) => r.kind === "committee");
+const otherRoles = roles.filter((r) => r.kind !== "committee");
+const affiliation = currentAffiliation(membership);
+const affiliationHistory = membership.affiliations.filter((a) => a.value);
+const election = membership.electionId
+  ? ds.elections.find((e) => e.id === membership.electionId)
+  : undefined;
+
+const name = person.name.value ?? NO_DATA;
+const kana = person.nameKana.value ?? "";
+
+// 出典番号を先に確定させる（表示順＝登録順）
+const c = new Citations()
+  .addFrom(person.name)
+  .addFrom(membership)
+  .addFrom(person.birthDate)
+  .addFrom(person.career)
+  .add(...roles.map((r) => r.sourceId))
+  .addFrom(person.hereditary)
+  .addFrom(person.exBureaucrat)
+  .addFrom(person.gender)
+  .add(election?.sourceId, district?.seats.sourceId);
+
+const electedViaLabel: Record<ElectedVia, string> = {
+  district: "選挙区",
+  pr: "比例代表",
+  "pr-revival": "比例代表（比例復活）",
+  "pr-replacement": "比例代表（繰上当選）",
+};
+const genderLabel = { female: "女性", male: "男性" } as const;
+
+const careerSorted = [...person.career]
+  .filter((x) => x.value)
+  .sort((a, b) => ((a.value?.start ?? "") < (b.value?.start ?? "") ? -1 : 1));
+
+const lensResults = lensesFor(chamber)
+  .filter((l) => l.predicate !== "all")
+  .map((lens) => ({
+    lens,
+    result: current ? evaluateLens(lens.predicate, { person, membership, refDate }) : null,
+  }));
+
+const tags = person.selfReportedTags;
+const latestReport = tags
+  .map((t) => t.reportedAt)
+  .sort()
+  .at(-1);
+
+const districtShort = district
+  ? district.kind === "pr-block"
+    ? `${district.name}（比例）`
+    : district.name
+  : NO_DATA;
+
+const title = `${name}（${kana}）${chamber.name}議員・${district?.name ?? NO_DATA}｜経歴・委員会｜議会レンズ`;
+const facts = [
+  faction?.name,
+  district?.name,
+  membership.timesElected.value ? `当選${membership.timesElected.value}回` : null,
+]
+  .filter(Boolean)
+  .join("、");
+const description = `${name}（${kana}）は${chamber.name}議員${facts ? `（${facts}）` : ""}。経歴・役職・所属委員会を出典付きで掲載しています。`;
+
+const breadcrumbs = [
+  { name: "トップ", href: "/" },
+  { name: assembly.name, href: `${assembly.urlBase}/` },
+  { name: chamber.name, href: urls.chamber(chamber) },
+  { name: "議員一覧", href: urls.members(chamber) },
+  { name, href: urls.member(person) },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  ogType="profile"
+  ogImage={`/og/members/${person.id}.png`}
+  updatedAt={lastmodOf(`member:${person.id}`)}
+>
+  <div class="container layout">
+    <aside class="profile card" aria-label="プロフィール">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8"></circle><path d="M9 41a15 15 0 0 1 30 0"></path></svg>
+      </div>
+      <p class="kana sub">{kana}</p>
+      <h1 class="name">{name}<Cite c={c} sourceId={person.name.sourceId} /></h1>
+      <p class="badges">
+        {
+          faction && (
+            <a class="pill" href={urls.faction(faction)}>
+              <span class={`swatch bg-${faction.colorToken}`} aria-hidden="true" />
+              {faction.shortName}
+            </a>
+          )
+        }
+        {party && party.shortName !== faction?.shortName && <a class="pill" href={urls.party(party)}>{party.shortName}</a>}
+        {!current && <span class="pill">前職</span>}
+      </p>
+
+      <dl class="stats">
+        <div>
+          <dt>選挙区</dt>
+          <dd>{district ? <a href={urls.district(district)}>{districtShort}</a> : NO_DATA}</dd>
+        </div>
+        <div>
+          <dt>年齢</dt>
+          <dd class="num">{age === null ? NO_DATA : <>{age}<small>歳</small></>}</dd>
+        </div>
+        <div>
+          <dt>当選</dt>
+          <dd class="num">
+            {membership.timesElected.value === null ? NO_DATA : <>{membership.timesElected.value}<small>回</small></>}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="self-reported">
+        <p class="sr-head small">
+          <span>本人の申告による特徴</span>
+          {latestReport && <span class="sub">申告日 {formatDate(latestReport)}</span>}
+        </p>
+        {
+          tags.length > 0 ? (
+            <ul class="tags">
+              {tags.map((t) => (
+                <li class="pill self-tag">#{t.text}</li>
+              ))}
+            </ul>
+          ) : (
+            <p class="small sub">申告はありません</p>
+          )
+        }
+        <p class="small sub help">
+          議員事務所から申告された内容をそのまま掲載しています（運営者は付けていません）。<a
+            href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a
+          >
+        </p>
+      </div>
+
+      <div class="actions">
+        {
+          current && (
+            <a class="btn btn-primary" href={`${urls.chamber(chamber)}#seat-${person.id}`}>
+              議場で位置を見る
+            </a>
+          )
+        }
+        <a class="btn" href={urls.members(chamber)}>ほかの議員を見る</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <section class="card" aria-labelledby="h-election">
+        <h2 id="h-election" class="card-title">選挙と所属</h2>
+        <dl class="kv">
+          <dt>院</dt>
+          <dd>{chamber.name}{current ? "" : "（前職）"}</dd>
+          <dt>選挙区</dt>
+          <dd>
+            {district ? <a href={urls.district(district)}>{district.name}</a> : NO_DATA}
+            <Cite c={c} sourceId={membership.districtId.sourceId} />
+          </dd>
+          <dt>当選の方法</dt>
+          <dd>
+            {membership.electedVia.value ? electedViaLabel[membership.electedVia.value] : NO_DATA}
+            <Cite c={c} sourceId={membership.electedVia.sourceId} />
+          </dd>
+          <dt>当選回数</dt>
+          <dd class="num">
+            {membership.timesElected.value === null ? NO_DATA : `${membership.timesElected.value}回`}
+            <Cite c={c} sourceId={membership.timesElected.sourceId} />
+          </dd>
+          <dt>会派</dt>
+          <dd>{faction ? <a href={urls.faction(faction)}>{faction.name}</a> : NO_DATA}</dd>
+          <dt>政党</dt>
+          <dd>{party ? <a href={urls.party(party)}>{party.name}</a> : affiliation ? "無所属" : NO_DATA}</dd>
+          {
+            election && (
+              <>
+                <dt>当選した選挙</dt>
+                <dd>
+                  {election.name}（{formatDate(election.date)}）
+                  <Cite c={c} sourceId={election.sourceId} />
+                </dd>
+              </>
+            )
+          }
+        </dl>
+        {
+          affiliationHistory.length > 1 && (
+            <div class="history">
+              <h3 class="small">会派・政党の所属の変遷</h3>
+              <ul>
+                {affiliationHistory.map((a) => {
+                  const v = a.value;
+                  if (!v) return null;
+                  const f = factionById.get(v.factionId);
+                  const p = v.partyId ? partyById.get(v.partyId) : null;
+                  return (
+                    <li class="small">
+                      {formatDate(v.from)}〜{v.to ? formatDate(v.to) : "現在"}：{f?.name ?? NO_DATA}
+                      {p ? `（${p.name}）` : ""}
+                      <Cite c={c} sourceId={a.sourceId} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+      </section>
+
+      <section class="card" aria-labelledby="h-profile">
+        <h2 id="h-profile" class="card-title">プロフィール</h2>
+        <dl class="kv">
+          <dt>氏名</dt>
+          <dd>{name}<Cite c={c} sourceId={person.name.sourceId} /></dd>
+          <dt>ふりがな</dt>
+          <dd>{kana || NO_DATA}<Cite c={c} sourceId={person.nameKana.sourceId} /></dd>
+          <dt>生年月日</dt>
+          <dd>
+            {formatDate(person.birthDate.value)}
+            <Cite c={c} sourceId={person.birthDate.sourceId} />
+          </dd>
+          <dt>年齢</dt>
+          <dd class="num">
+            {age === null ? NO_DATA : `${age}歳`}
+            <span class="sub small">（{formatDate(refDate)}時点）</span>
+          </dd>
+          <dt>性別</dt>
+          <dd>
+            {person.gender.value ? genderLabel[person.gender.value] : NO_DATA}
+            <span class="sub small">（公的資料の記載）</span>
+            <Cite c={c} sourceId={person.gender.sourceId} />
+          </dd>
+        </dl>
+      </section>
+
+      <section class="card wide" aria-labelledby="h-career">
+        <h2 id="h-career" class="card-title">経歴・活動</h2>
+        {
+          careerSorted.length === 0 ? (
+            <p class="sub">{NO_DATA}</p>
+          ) : (
+            <ol class="timeline">
+              {careerSorted.map((e) => (
+                <li>
+                  <span class="when num sub small">
+                    {e.value?.start.slice(0, 4)}
+                    {e.value?.end ? `〜${e.value.end.slice(0, 4)}` : ""}
+                  </span>
+                  <span class="what">
+                    {e.value?.text}
+                    <Cite c={c} sourceId={e.sourceId} />
+                  </span>
+                </li>
+              ))}
+              {current && (
+                <li class="now">
+                  <span class="when sub small">現在</span>
+                  <span class="what">
+                    {chamber.name}議員
+                    {membership.timesElected.value ? `（当選${membership.timesElected.value}回）` : ""}
+                    <Cite c={c} sourceId={membership.timesElected.sourceId} />
+                  </span>
+                </li>
+              )}
+            </ol>
+          )
+        }
+      </section>
+
+      <section class="card" aria-labelledby="h-committees">
+        <h2 id="h-committees" class="card-title">所属委員会</h2>
+        {
+          committeeRoles.length === 0 ? (
+            <p class="sub">{NO_DATA}</p>
+          ) : (
+            <ul class="list">
+              {committeeRoles.map((r) => {
+                const cm = r.orgId ? committeeById.get(r.orgId) : undefined;
+                return (
+                  <li>
+                    {cm ? <a href={urls.committee(cm)}>{cm.name}</a> : NO_DATA}
+                    <span class="pill">{r.title}</span>
+                    <Cite c={c} sourceId={r.sourceId} />
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
+      </section>
+
+      <section class="card" aria-labelledby="h-roles">
+        <h2 id="h-roles" class="card-title">役職</h2>
+        {
+          otherRoles.length === 0 ? (
+            <p class="sub">掲載している役職はありません</p>
+          ) : (
+            <ul class="list">
+              {otherRoles.map((r) => {
+                const org =
+                  r.kind === "party" && r.orgId
+                    ? partyById.get(r.orgId)?.name
+                    : r.kind === "chamber"
+                      ? chamber.name
+                      : r.kind === "cabinet"
+                        ? "内閣"
+                        : undefined;
+                return (
+                  <li>
+                    {org ? `${org} ` : ""}
+                    {r.title}
+                    <span class="sub small">（{formatDate(r.from)}〜）</span>
+                    <Cite c={c} sourceId={r.sourceId} />
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
+      </section>
+
+      <section class="card" aria-labelledby="h-relatives">
+        <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
+        <p class="small sub">
+          本人の3親等以内の血族・姻族のうち、国会議員・首長・閣僚の経験者だけを掲載します。私人である親族の情報は扱いません。
+        </p>
+        {
+          person.hereditary.value === null ? (
+            <p>{NO_DATA}<Cite c={c} sourceId={person.hereditary.sourceId} /></p>
+          ) : person.hereditary.value.relatives.length === 0 ? (
+            <p>
+              該当する親族は確認されていません
+              <Cite c={c} sourceId={person.hereditary.sourceId} />
+            </p>
+          ) : (
+            <ul class="list">
+              {person.hereditary.value.relatives.map((r) => (
+                <li>
+                  {r.relation}：{r.name}（{r.offices.join("・")}）
+                  <Cite c={c} sourceId={person.hereditary.sourceId} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </section>
+
+      <section class="card" aria-labelledby="h-lens">
+        <h2 id="h-lens" class="card-title">議場レンズの条件</h2>
+        {
+          current ? (
+            <ul class="lens-list">
+              {lensResults.map(({ lens, result }) => (
+                <li>
+                  <a href={urls.lens(chamber, lens)}>{lens.label}</a>
+                  <span class="pill">{result === null ? NO_DATA : result ? "該当" : "非該当"}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="sub">現職ではないため表示していません。</p>
+          )
+        }
+        <p class="small sub">各条件の定義はレンズのページに掲載しています。評価や順位を表すものではありません。</p>
+      </section>
+
+      <div class="wide">
+        <SourceList c={c} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 16px;
+  }
+  @media (min-width: 1024px) {
+    .layout {
+      grid-template-columns: 340px minmax(0, 1fr);
+      align-items: start;
+    }
+    .profile {
+      position: sticky;
+      top: calc(var(--header-h) + 16px);
+    }
+  }
+  .profile {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    text-align: center;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #dfe5ee;
+    display: grid;
+    place-items: center;
+  }
+  .avatar svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: #8291a7;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .kana {
+    font-size: 13px;
+    margin-bottom: -10px;
+  }
+  .name {
+    font-size: 26px;
+    letter-spacing: 0.04em;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .badges a.pill {
+    text-decoration: none;
+    min-height: 28px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+  .stats div {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 4px;
+  }
+  .stats dt {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .stats dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .stats dd a {
+    color: var(--text);
+  }
+  .stats small {
+    font-size: 11px;
+    margin-left: 1px;
+  }
+  .self-reported {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .sr-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .help {
+    font-size: 12px;
+  }
+  .actions {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 8px 12px;
+    margin: 0;
+    font-size: 14px;
+  }
+  .kv dt {
+    color: var(--text-sub);
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .history {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .history ul,
+  .list {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border-left: 2px solid var(--border);
+    display: grid;
+    gap: 14px;
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .timeline li.now::before {
+    background: var(--accent);
+  }
+  .what {
+    font-size: 15px;
+  }
+  .lens-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .lens-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    min-height: 32px;
+  }
+</style>

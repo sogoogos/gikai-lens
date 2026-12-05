@@ -1,0 +1,47 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import { ds } from "../../lib/data.ts";
+import { urls } from "../../lib/urls.ts";
+---
+
+<EntityPage
+  title="政党の一覧｜議会レンズ"
+  description="国会に議席を持つ政党の一覧。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "政党", href: urls.parties() },
+  ]}
+  heading="政党"
+  lead="掲載順は名前の五十音順です"
+>
+  <section class="card">
+    <ul class="list">
+      {
+        [...ds.parties]
+          .sort((a, b) => a.name.localeCompare(b.name, "ja"))
+          .map((p) => (
+            <li>
+              <span class={`swatch bg-${p.colorToken}`} aria-hidden="true" />
+              <a href={urls.party(p)}>{p.name}</a>
+            </li>
+          ))
+      }
+    </ul>
+  </section>
+</EntityPage>
+
+<style>
+  .list {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+</style>

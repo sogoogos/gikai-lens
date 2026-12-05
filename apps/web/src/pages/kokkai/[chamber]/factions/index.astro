@@ -1,0 +1,61 @@
+---
+import { orderFactionsBySize } from "@gikai-lens/core";
+import type { Chamber } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import { assemblyById, currentMembers, ds, factionOf, get } from "../../../../lib/data.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug)
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const counts = new Map<string, number>();
+for (const m of currentMembers(chamber)) {
+  const f = factionOf(m);
+  if (f) counts.set(f.id, (counts.get(f.id) ?? 0) + 1);
+}
+const factions = orderFactionsBySize(
+  ds.factions.filter((f) => f.chamberId === chamber.id),
+  counts,
+);
+---
+
+<EntityPage
+  title={`${chamber.name}の会派一覧｜議会レンズ`}
+  description={`${chamber.name}の会派と所属議員数の一覧。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "会派", href: urls.factions(chamber) },
+  ]}
+  heading={`${chamber.name}の会派`}
+  lead="所属議員の多い順"
+>
+  <section class="card">
+    <table class="data">
+      <caption class="visually-hidden">{chamber.name}の会派</caption>
+      <thead><tr><th scope="col">会派</th><th scope="col">所属議員</th></tr></thead>
+      <tbody>
+        {
+          factions.map((f) => (
+            <tr>
+              <th scope="row">
+                <span class={`swatch bg-${f.colorToken}`} aria-hidden="true" />{" "}
+                <a href={urls.faction(f)}>{f.name}</a>
+              </th>
+              <td class="num">{counts.get(f.id) ?? 0}人</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</EntityPage>

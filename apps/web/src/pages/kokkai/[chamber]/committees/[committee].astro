@@ -1,0 +1,86 @@
+---
+import type { Committee } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import {
+  assemblyById,
+  byKana,
+  chamberById,
+  ds,
+  factionOf,
+  get,
+  lastmodOf,
+  personById,
+  primaryMembership,
+  refDate,
+} from "../../../../lib/data.ts";
+import { NO_DATA } from "../../../../lib/format.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.committees.flatMap((committee) => {
+    const chamber = get(chamberById, committee.chamberId);
+    if (chamber.assemblyId !== "kokkai" || !chamber.slug) return [];
+    return [{ params: { chamber: chamber.slug, committee: committee.slug }, props: { committee } }];
+  })) satisfies GetStaticPaths;
+
+const { committee } = Astro.props as { committee: Committee };
+const chamber = get(chamberById, committee.chamberId);
+const assembly = get(assemblyById, chamber.assemblyId);
+const titleOrder = ["委員長", "理事", "委員"];
+const roles = ds.roles
+  .filter((r) => r.kind === "committee" && r.orgId === committee.id)
+  .filter((r) => r.from <= refDate && (r.to === null || refDate <= r.to))
+  .sort(
+    (a, b) =>
+      (titleOrder.indexOf(a.title) + 1 || 99) - (titleOrder.indexOf(b.title) + 1 || 99) ||
+      byKana(get(personById, a.personId), get(personById, b.personId)),
+  );
+const c = new Citations().add(...roles.map((r) => r.sourceId));
+---
+
+<EntityPage
+  title={`${chamber.name} ${committee.name}の委員（${roles.length}人）｜議会レンズ`}
+  description={`${chamber.name}の${committee.name}の委員長・理事・委員の一覧。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "委員会", href: urls.committees(chamber) },
+    { name: committee.name, href: urls.committee(committee) },
+  ]}
+  heading={committee.name}
+  lead={`${chamber.name}・委員 ${roles.length}人`}
+  noindex={roles.length === 0}
+  updatedAt={lastmodOf(`committee:${committee.id}`)}
+>
+  <section class="card">
+    <div class="table-wrap">
+      <table class="data">
+        <caption class="visually-hidden">{committee.name}の委員</caption>
+        <thead>
+          <tr><th scope="col">役職</th><th scope="col">氏名</th><th scope="col">会派</th></tr>
+        </thead>
+        <tbody>
+          {
+            roles.map((r) => {
+              const p = get(personById, r.personId);
+              const f = factionOf(primaryMembership(p.id));
+              return (
+                <tr>
+                  <td>{r.title}<Cite c={c} sourceId={r.sourceId} /></td>
+                  <th scope="row"><a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a></th>
+                  <td>{f ? f.shortName : NO_DATA}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <SourceList c={c} />
+</EntityPage>

@@ -1,0 +1,61 @@
+---
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import type { Citations } from "../lib/citations.ts";
+import { formatDate } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  c: Citations;
+}
+const { c } = Astro.props;
+---
+
+<section class="card sources" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h" class="card-title">出典</h2>
+  <ol>
+    {
+      c.list().map(({ n, source }) => (
+        <li id={`source-${n}`}>
+          <span class="n num">[{n}]</span>
+          <span>
+            <a href={source.url} rel="noopener">{source.title}</a>
+            <span class="sub small">
+              {source.publisher}・取得日 {formatDate(source.retrievedAt)}
+            </span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="small sub">
+    誤りを見つけた場合は<a href={urls.about("report")}>誤りの報告</a>からお知らせください。<a
+      href={siteConfig.repository.newIssueUrl}>GitHub の Issue</a
+    >でも受け付けています。
+  </p>
+</section>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  li {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+  }
+  li > span:last-child {
+    display: grid;
+  }
+  .n {
+    color: var(--text-sub);
+    flex: none;
+  }
+  li:target {
+    background: var(--accent-soft);
+    border-radius: 6px;
+  }
+</style>

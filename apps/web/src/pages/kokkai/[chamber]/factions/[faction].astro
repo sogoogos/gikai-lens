@@ -1,0 +1,70 @@
+---
+import type { Faction } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import MemberTable from "../../../../components/MemberTable.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import {
+  assemblyById,
+  byKana,
+  chamberById,
+  currentMembers,
+  ds,
+  factionOf,
+  get,
+  lastmodOf,
+  partyById,
+  personById,
+} from "../../../../lib/data.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.factions.flatMap((faction) => {
+    const chamber = get(chamberById, faction.chamberId);
+    if (chamber.assemblyId !== "kokkai" || !chamber.slug) return [];
+    return [{ params: { chamber: chamber.slug, faction: faction.slug }, props: { faction } }];
+  })) satisfies GetStaticPaths;
+
+const { faction } = Astro.props as { faction: Faction };
+const chamber = get(chamberById, faction.chamberId);
+const assembly = get(assemblyById, chamber.assemblyId);
+const members = currentMembers(chamber)
+  .filter((m) => factionOf(m)?.id === faction.id)
+  .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId)));
+const parties = faction.partyIds.map((id) => get(partyById, id));
+const c = new Citations().addFrom(members.map((m) => m.affiliations));
+---
+
+<EntityPage
+  title={`${chamber.name}の会派「${faction.name}」の所属議員（${members.length}人）｜議会レンズ`}
+  description={`${chamber.name}の会派「${faction.name}」に所属する議員${members.length}人の一覧。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "会派", href: urls.factions(chamber) },
+    { name: faction.name, href: urls.faction(faction) },
+  ]}
+  heading={faction.name}
+  lead={`${chamber.name}の会派・所属議員 ${members.length}人`}
+  updatedAt={lastmodOf(`faction:${faction.id}`)}
+>
+  {
+    parties.length > 0 && (
+      <p class="small">
+        構成する政党：
+        {parties.map((p, i) => (
+          <>
+            {i > 0 && "・"}
+            <a href={urls.party(p)}>{p.name}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+  <section class="card">
+    <MemberTable members={members} caption={`会派「${faction.name}」の所属議員`} captionHidden />
+  </section>
+  <SourceList c={c} />
+</EntityPage>

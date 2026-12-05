@@ -1,0 +1,31 @@
+---
+/** 値の横に付ける出典番号（ページ下部の出典一覧へのリンク） */
+import type { Citations } from "../lib/citations.ts";
+
+interface Props {
+  c: Citations;
+  sourceId: string;
+}
+const { c, sourceId } = Astro.props;
+const n = c.number(sourceId);
+---
+
+<sup class="cite"><a href={`#source-${n}`} aria-label={`出典${n}`}>[{n}]</a></sup>
+
+<style>
+  .cite {
+    font-size: 10px;
+    line-height: 0;
+    margin-left: 2px;
+    font-weight: 400;
+  }
+  .cite a {
+    color: var(--text-sub);
+    text-decoration: none;
+    padding: 2px;
+  }
+  .cite a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+</style>

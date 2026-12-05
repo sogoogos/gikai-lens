@@ -61,7 +61,7 @@ function extraCell(m: Membership): string {
           const f = factionOf(m);
           const d = districtOf(m);
           return (
-            <tr>
+            <tr data-q={[p.name.value, p.nameKana.value, f?.name, d?.name].filter(Boolean).join(" ")}>
               <th scope="row" class="name">
                 <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
                 <span class="kana sub">{p.nameKana.value ?? ""}</span>

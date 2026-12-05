@@ -1,0 +1,76 @@
+---
+import type { Chamber, District } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import { assemblyById, ds, get, prefByCode } from "../../../../lib/data.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug)
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const districts = ds.districts.filter((d) => d.chamberId === chamber.id);
+
+// 都道府県ごとにまとめる（複数県・全国の区域は「広域」へ）
+const groups = new Map<string, District[]>();
+for (const d of districts) {
+  const key =
+    d.prefCodes.length === 1 && d.kind !== "pr-block"
+      ? (prefByCode.get(d.prefCodes[0] as string)?.name ?? "")
+      : "広域（比例ブロック・合区・全国）";
+  groups.set(key, [...(groups.get(key) ?? []), d]);
+}
+---
+
+<EntityPage
+  title={`${chamber.name}の選挙区一覧｜議会レンズ`}
+  description={`${chamber.name}の選挙区・比例ブロックの一覧。各選挙区の現職議員と区割り。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "選挙区", href: urls.districts(chamber) },
+  ]}
+  heading={`${chamber.name}の選挙区`}
+  lead={`${districts.length}の区域`}
+>
+  {
+    [...groups].map(([name, ds]) => (
+      <section class="card">
+        <h2 class="card-title">{name}</h2>
+        <ul class="list">
+          {ds.map((d) => (
+            <li>
+              <a class="pill" href={urls.district(d)}>
+                {d.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</EntityPage>
+
+<style>
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list a.pill {
+    text-decoration: none;
+    color: var(--link);
+    min-height: 36px;
+    font-size: 13px;
+  }
+</style>

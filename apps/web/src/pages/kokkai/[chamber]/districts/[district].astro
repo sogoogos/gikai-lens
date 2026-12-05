@@ -1,0 +1,170 @@
+---
+import type { District } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import MemberTable from "../../../../components/MemberTable.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import {
+  assemblyById,
+  chamberById,
+  currentMembers,
+  districtById,
+  ds,
+  get,
+  lastmodOf,
+  prefByCode,
+} from "../../../../lib/data.ts";
+import { NO_DATA } from "../../../../lib/format.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.districts.flatMap((district) => {
+    const chamber = get(chamberById, district.chamberId);
+    if (chamber.assemblyId !== "kokkai" || !chamber.slug) return [];
+    return [{ params: { chamber: chamber.slug, district: district.slug }, props: { district } }];
+  })) satisfies GetStaticPaths;
+
+const { district } = Astro.props as { district: District };
+const chamber = get(chamberById, district.chamberId);
+const assembly = get(assemblyById, chamber.assemblyId);
+const members = currentMembers(chamber).filter((m) => m.districtId.value === district.id);
+const parent = district.parentId ? get(districtById, district.parentId) : null;
+const children = ds.districts.filter((d) => d.parentId === district.id);
+const prefs = district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code);
+const munis = district.municipalities.value ?? [];
+
+const c = new Citations()
+  .add(district.seats.sourceId, district.municipalities.sourceId)
+  .addFrom(members.map((m) => m.districtId));
+
+const kindLabel = {
+  "single-member": "小選挙区",
+  "pr-block": "比例代表ブロック",
+  "councillor-prefectural": "選挙区（参議院）",
+  "councillor-national-pr": "比例代表（全国）",
+  local: "選挙区",
+} as const;
+
+const isSingle = district.kind === "single-member";
+const title = isSingle
+  ? `${district.name}の${chamber.name}議員・区割り｜議会レンズ`
+  : `${district.name}の${chamber.name}議員｜議会レンズ`;
+// 現職も区割りもないページは中身が乏しいので検索に載せない
+const thin = members.length === 0 && munis.length === 0;
+---
+
+<EntityPage
+  title={title}
+  description={`${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員と区割りを出典付きで掲載。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "選挙区", href: urls.districts(chamber) },
+    { name: district.name, href: urls.district(district) },
+  ]}
+  heading={district.name}
+  lead={`${chamber.name}・${kindLabel[district.kind]}`}
+  noindex={thin}
+  updatedAt={lastmodOf(`district:${district.id}`)}
+>
+  <section class="card">
+    <h2 class="card-title">現職議員（{members.length}人）</h2>
+    {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">区域</h2>
+    <dl class="kv">
+      <dt>定数</dt>
+      <dd class="num">{district.seats.value ?? NO_DATA}<Cite c={c} sourceId={district.seats.sourceId} /></dd>
+      <dt>都道府県</dt>
+      <dd>{prefs.length > 0 ? prefs.join("・") : "全国"}</dd>
+      {
+        parent && (
+          <>
+            <dt>比例ブロック</dt>
+            <dd>
+              <a href={urls.district(parent)}>{parent.name}</a>
+            </dd>
+          </>
+        )
+      }
+    </dl>
+    {
+      munis.length > 0 ? (
+        <>
+          <h3 class="small sub-h">区割り（市区町村）<Cite c={c} sourceId={district.municipalities.sourceId} /></h3>
+          <ul class="munis">
+            {munis.map((m) => (
+              <li class="pill">
+                {m.name}
+                {m.partial && <span class="sub">（一部）</span>}
+              </li>
+            ))}
+          </ul>
+          {munis.some((m) => m.partial) && (
+            <p class="small sub">「一部」の市区町村は、住所によって別の選挙区になります。<a href={urls.area()}>郵便番号から確かめる</a></p>
+          )}
+        </>
+      ) : (
+        district.municipalities.note && (
+          <p class="small">
+            {district.municipalities.note}
+            <Cite c={c} sourceId={district.municipalities.sourceId} />
+          </p>
+        )
+      )
+    }
+    {
+      children.length > 0 && (
+        <>
+          <h3 class="small sub-h">このブロックに含まれる小選挙区（{children.length}）</h3>
+          <ul class="munis">
+            {children.map((d) => (
+              <li>
+                <a class="pill" href={urls.district(d)}>{d.name}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+
+  <SourceList c={c} />
+</EntityPage>
+
+<style>
+  .kv {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 8px 12px;
+    margin: 0 0 16px;
+    font-size: 14px;
+  }
+  .kv dt {
+    color: var(--text-sub);
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .sub-h {
+    margin: 12px 0 8px;
+  }
+  .munis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .munis a.pill {
+    text-decoration: none;
+    color: var(--link);
+    min-height: 32px;
+  }
+</style>

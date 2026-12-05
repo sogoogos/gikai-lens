@@ -40,7 +40,7 @@ const label = isAll
     {
       view.seats.map((s) =>
         s.member ? (
-          <a href={s.member.href} tabindex="-1" data-seat={s.index}>
+          <a href={s.member.href} tabindex="-1" data-seat={s.index} id={`seat-${s.member.person.id}`}>
             <title>{`${s.member.person.name.value ?? "データなし"}`}</title>
             <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)} />
           </a>
@@ -159,6 +159,17 @@ const label = isAll
   }
   a[data-seat]:focus {
     outline: none;
+  }
+  /* 議員ページの「議場で位置を見る」から来たとき（#seat-m123）その席を示す */
+  a[data-seat]:target .seat {
+    stroke: var(--text);
+    stroke-width: 4;
+    animation: seat-pulse 1.2s ease-in-out 3;
+  }
+  @keyframes seat-pulse {
+    50% {
+      stroke-width: 9;
+    }
   }
   .c-label {
     text-anchor: middle;

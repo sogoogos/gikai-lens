@@ -1,0 +1,102 @@
+---
+import type { Chamber } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import MemberTable from "../../../../components/MemberTable.astro";
+import {
+  assemblyById,
+  byKana,
+  currentMembers,
+  ds,
+  get,
+  lastmodOf,
+  personById,
+} from "../../../../lib/data.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug)
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const members = currentMembers(chamber).sort((a, b) =>
+  byKana(get(personById, a.personId), get(personById, b.personId)),
+);
+---
+
+<EntityPage
+  title={`${chamber.name}議員の一覧（${members.length}人）｜議会レンズ`}
+  description={`${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "議員一覧", href: urls.members(chamber) },
+  ]}
+  heading={`${chamber.name}議員の一覧`}
+  lead={`現職 ${members.length}人（五十音順）`}
+  updatedAt={lastmodOf(`chamber:${chamber.id}`)}
+>
+  <nav class="related small" aria-label="関連">
+    <a href={urls.chamber(chamber)}>議席図で見る</a>
+    <a href={urls.factions(chamber)}>会派から探す</a>
+    <a href={urls.districts(chamber)}>選挙区から探す</a>
+    <a href={urls.committees(chamber)}>委員会から探す</a>
+  </nav>
+  <section class="card">
+    <div class="filter">
+      <label for="member-filter" class="small">この一覧を絞り込む（氏名・ふりがな・会派・選挙区）</label>
+      <input id="member-filter" type="search" autocomplete="off" data-member-filter />
+      <p class="small sub" aria-live="polite" data-filter-status></p>
+    </div>
+    <MemberTable members={members} caption={`${chamber.name}議員の一覧`} captionHidden />
+  </section>
+</EntityPage>
+
+<script>
+  // 入力はこのページの中だけで使い、どこにも送信しない
+  const input = document.querySelector<HTMLInputElement>("[data-member-filter]");
+  const status = document.querySelector<HTMLElement>("[data-filter-status]");
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>("tr[data-q]")];
+  input?.addEventListener("input", () => {
+    const q = input.value.trim();
+    let shown = 0;
+    for (const row of rows) {
+      const hit = q === "" || (row.dataset.q ?? "").includes(q);
+      row.hidden = !hit;
+      if (hit) shown++;
+    }
+    if (status) status.textContent = q ? `${shown}人が該当` : "";
+  });
+</script>
+
+<style>
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .related a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .filter {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+    max-width: 480px;
+  }
+  .filter input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font: inherit;
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import type { Chamber } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import { assemblyById, ds, get } from "../../../../lib/data.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug)
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
+const kinds = [
+  { kind: "standing", label: "常任委員会" },
+  { kind: "special", label: "特別委員会" },
+  { kind: "council", label: "審査会など" },
+  { kind: "other", label: "その他" },
+] as const;
+---
+
+<EntityPage
+  title={`${chamber.name}の委員会一覧｜議会レンズ`}
+  description={`${chamber.name}の常任委員会・特別委員会の一覧と所属議員。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "委員会", href: urls.committees(chamber) },
+  ]}
+  heading={`${chamber.name}の委員会`}
+>
+  {
+    kinds.map(({ kind, label }) => {
+      const list = committees.filter((c) => c.kind === kind);
+      return (
+        list.length > 0 && (
+          <section class="card">
+            <h2 class="card-title">{label}</h2>
+            <ul class="list">
+              {list.map((c) => (
+                <li>
+                  <a href={urls.committee(c)}>{c.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })
+  }
+</EntityPage>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 4px 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+</style>
