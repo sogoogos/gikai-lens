@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.cache/
+coverage/
+*.log
+.DS_Store
+
+# 秘密情報（.env.example のみコミットする）
+.env
+.env.*
+!.env.example
+
+# ビルド時の生成物
+apps/web/public/og/
+apps/web/public/pagefind/
+.lighthouseci/

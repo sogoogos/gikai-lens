@@ -1,0 +1,30 @@
+{
+  "name": "gikai-lens",
+  "private": true,
+  "description": "議会レンズ（ぎかいレンズ）— 議員と政治資金を、いろいろな角度から",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @gikai-lens/web dev",
+    "build": "pnpm --filter @gikai-lens/web build",
+    "preview": "pnpm --filter @gikai-lens/web preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm --filter @gikai-lens/web typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data:sample": "node packages/pipeline/src/cli/generate-sample.ts",
+    "data:validate": "node packages/pipeline/src/cli/validate.ts",
+    "ci": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate data/sample && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

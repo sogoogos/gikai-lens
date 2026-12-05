@@ -1,0 +1,14 @@
+{
+  "name": "@gikai-lens/pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@gikai-lens/core": "workspace:*",
+    "@gikai-lens/schema": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
