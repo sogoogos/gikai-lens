@@ -49,10 +49,11 @@
         "enum": [
           "sample",
           "self-reported",
+          "pdl-1.0",
           "gov-standard-2.0",
+          "law",
           "shugiin",
           "sangiin",
-          "kokkai-kaigiroku",
           "japanpost-zipcode",
           "other"
         ]

@@ -15,3 +15,7 @@ coverage/
 apps/web/public/og/
 apps/web/public/pagefind/
 .lighthouseci/
+
+# 取得した原本は公開しない（URL・ハッシュ・取得日だけを sources.json で公開する。docs/plan.md の決定事項13）
+data/raw/*
+!data/raw/README.md

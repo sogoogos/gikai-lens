@@ -5,10 +5,11 @@ import { IsoDate, Sha256, SourceId } from "./primitives.ts";
 export const LicenseId = z.enum([
   "sample", // 架空のサンプルデータ（CC0）
   "self-reported", // 議員事務所からの本人申告
-  "gov-standard-2.0", // 政府標準利用規約（第2.0版）
-  "shugiin", // 衆議院ウェブサイト
-  "sangiin", // 参議院ウェブサイト
-  "kokkai-kaigiroku", // 国会会議録検索システム
+  "pdl-1.0", // 公共データ利用規約（第1.0版）：総務省・首相官邸・国立国会図書館（国会会議録）・e-Gov など
+  "gov-standard-2.0", // 政府標準利用規約（第2.0版）：e-Stat など
+  "law", // 法令の条文（著作権法第13条により著作権の対象外）
+  "shugiin", // 衆議院ウェブサイト（独自の規約）
+  "sangiin", // 参議院ウェブサイト（独自の規約）
   "japanpost-zipcode", // 日本郵便 郵便番号データ
   "other", // 個別に DATA_LICENSE.md に記載
 ]);
@@ -21,7 +22,10 @@ export const Source = z.strictObject({
   /** 発行者（衆議院、総務省 など） */
   publisher: z.string().min(1),
   retrievedAt: IsoDate,
-  /** data/raw/ に保存した原本スナップショット */
+  /**
+   * 原本スナップショット。原本そのものは公開リポジトリに入れず（data/raw/ は .gitignore）、
+   * 保存先とハッシュだけを公開する。取得時点の原本と照合できるようにするため
+   */
   raw: z.strictObject({ path: z.string().min(1), sha256: Sha256 }).optional(),
   licenseId: LicenseId,
 });
