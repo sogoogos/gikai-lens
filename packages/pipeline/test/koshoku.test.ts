@@ -3,6 +3,8 @@ import type { LawNode } from "../src/sources/egov-law.ts";
 import type { JapanPostTown } from "../src/sources/japanpost.ts";
 import {
   buildCoverage,
+  bureauShortName,
+  matchListedMunicipality,
   parseTownRef,
   resolvePostal,
   splitTopLevel,
@@ -205,5 +207,81 @@ describe("郵便番号との突き合わせ", () => {
   it("振興局の管内が複数の区にあると、管内の市町村の一覧がない限り決めない", () => {
     expect(c("0000010")).toEqual(["01-1", "01-2"]);
     expect(r("0000010")).toEqual(["bureau-unresolved"]);
+  });
+});
+
+describe("振興局の所管区域の一覧", () => {
+  const rows = parseSingleMemberDistricts(TABLE1);
+  const munis = new Map([
+    [
+      "01",
+      new Set([
+        "見本市",
+        "模擬市東区",
+        "模擬市西区",
+        "例題市",
+        "試郡甲町",
+        "試郡乙村",
+        "丙郡丁町",
+        "戊郡泊村",
+        "己郡泊村",
+        "庚郡辛町",
+      ]),
+    ],
+  ]);
+
+  it("一覧の名前を郵便番号データの市区町村名に当てる（郡名・指定都市の区）", () => {
+    const all = munis.get("01") ?? [];
+    expect(matchListedMunicipality("丁町", all)).toEqual(["丙郡丁町"]);
+    expect(matchListedMunicipality("戊郡泊村", all)).toEqual(["戊郡泊村"]);
+    expect(matchListedMunicipality("泊村", all)).toEqual(["戊郡泊村", "己郡泊村"]);
+    expect(matchListedMunicipality("模擬市", all)).toEqual(["模擬市東区", "模擬市西区"]);
+    expect(matchListedMunicipality("見本市", all)).toEqual(["見本市"]);
+    expect(bureauShortName("北海道甲振興局管内", "北海道")).toBe("甲振興局");
+  });
+
+  const areas = new Map([
+    // 別表で名前を挙げた市（見本市）は、一覧にあっても別表の割り当てのまま
+    ["01:甲振興局", ["見本市", "模擬市", "丁町", "戊郡泊村", "泊村", "存在しない町"]],
+    ["01:乙振興局", ["己郡泊村", "丁町"]],
+  ]);
+  const index = buildCoverage(rows, munis, areas);
+  const got = new Map(
+    resolvePostal(
+      [
+        town("丙郡丁町", "以下に掲載がない場合", "0000011"),
+        town("戊郡泊村", "以下に掲載がない場合", "0000012"),
+        town("己郡泊村", "以下に掲載がない場合", "0000013"),
+        town("庚郡辛町", "以下に掲載がない場合", "0000014"),
+        town("見本市", "以下に掲載がない場合", "0000015"),
+      ],
+      index,
+    ).map((p) => [p.postalCode, p]),
+  );
+
+  it("一覧にある町村は、その管内を含む区に決まる", () => {
+    expect(got.get("0000012")).toMatchObject({ candidates: ["01-1"], reasons: ["bureau-area"] });
+    expect(got.get("0000013")).toMatchObject({ candidates: ["01-2"], reasons: ["bureau-area"] });
+    expect(got.get("0000015")).toMatchObject({
+      candidates: ["01-1"],
+      reasons: ["whole-municipality"],
+    });
+  });
+  it("2つの管内の一覧にある町村は先の管内のまま警告し、どの一覧にもない町村は決めない", () => {
+    expect(got.get("0000011")?.candidates).toEqual(["01-1"]);
+    expect(got.get("0000014")).toMatchObject({
+      candidates: ["01-1", "01-2"],
+      reasons: ["bureau-unresolved"],
+    });
+    expect(index.warnings).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("「泊村」に当たる市町村が郵便番号データに複数あります"),
+        expect.stringContaining("「存在しない町」に当たる市町村が郵便番号データにありません"),
+        expect.stringContaining("「丙郡丁町」が北海道甲振興局管内と北海道乙振興局管内の両方"),
+        expect.stringContaining("「庚郡辛町」は別表にも振興局・支庁の所管区域の一覧にもありません"),
+      ]),
+    );
+    // 指定都市が区ごとに当たるのは「複数」の警告にしない
+    expect(index.warnings.filter((w) => w.includes("「模擬市」"))).toEqual([]);
   });
 });

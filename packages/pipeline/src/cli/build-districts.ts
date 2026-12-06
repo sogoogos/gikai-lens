@@ -1,5 +1,5 @@
 /**
- * 公職選挙法の別表と郵便番号データから、選挙区と「郵便番号 → 選挙区」を組み立てて確かめる。
+ * 公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表から、選挙区と「郵便番号 → 選挙区」を組み立てて確かめる。
  *   pnpm data:build:districts
  * 結果は data/work/（Git の対象外）に書き出す。実データとして data/normalized/ に入れるのは、運営者の確認後。
  */
@@ -8,8 +8,21 @@ import { resolve } from "node:path";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { appendixTable, type LawData, lawDataUrl } from "../sources/egov-law.ts";
+import {
+  HOKKAIDO_BUREAU,
+  pageUpdatedOn,
+  parseBureauTable,
+  REVIEWED_TABLE_SHA256,
+  tableDigest,
+} from "../sources/hokkaido-bureau.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
-import { buildCoverage, resolvePostal } from "../sources/koshoku/resolve.ts";
+import {
+  type BureauAreas,
+  buildCoverage,
+  bureauShortName,
+  muniKey,
+  resolvePostal,
+} from "../sources/koshoku/resolve.ts";
 import {
   KOSHOKU_LAW_ID,
   PREFECTURES,
@@ -29,9 +42,11 @@ const check = (ok: boolean, message: string) => {
 // 1. 取得（同じ日に取得済みなら再利用）
 const jp = await obtain(fetcher, repoRoot, JAPANPOST.zipUrl);
 const law = await obtain(fetcher, repoRoot, lawDataUrl(KOSHOKU_LAW_ID));
+const hkd = await obtain(fetcher, repoRoot, HOKKAIDO_BUREAU.url);
 for (const [label, o] of [
   ["郵便番号データ", jp],
   ["公職選挙法", law],
+  ["北海道の振興局の所管区域", hkd],
 ] as const) {
   console.log(
     `${label}：${o.reused ? "保存済みの原本" : "取得"} ${o.snapshot.path}（sha256 ${o.snapshot.sha256.slice(0, 12)}…）`,
@@ -78,6 +93,34 @@ for (const p of PREFECTURES) {
   check(jpName === p.name, `都道府県コード ${p.code}：${p.name} ≠ 郵便番号データの ${jpName}`);
 }
 
+// 北海道の振興局の所管区域：表が確認済みのものと同じで、別表第一の管内と1対1に対応すること
+const hkdHtml = new TextDecoder("utf-8", { fatal: true }).decode(hkd.body);
+const bureauRows = parseBureauTable(hkdHtml);
+const digest = tableDigest(bureauRows);
+console.log(
+  `北海道の振興局の所管区域：${bureauRows.length}局・町村 ${bureauRows.reduce((n, r) => n + r.municipalities.length, 0)}（ページの更新日 ${pageUpdatedOn(hkdHtml) ?? "不明"}）`,
+);
+check(
+  digest === REVIEWED_TABLE_SHA256,
+  `北海道の振興局の所管区域の表が、確認済みのものから変わっています（${digest}）。公職選挙法第13条第3項により小選挙区は従前の区域のままなので、変更点を確かめてから REVIEWED_TABLE_SHA256 を更新してください`,
+);
+const hokkaido = PREFECTURES.find((p) => p.name === "北海道");
+const lawBureaus = new Set(
+  singles
+    .filter((s) => s.prefName === "北海道")
+    .flatMap((s) => s.areas.map((a) => a.text))
+    .filter((t) => /振興局管内$/.test(t))
+    .map((t) => bureauShortName(t, "北海道")),
+);
+const tableBureaus = new Set(bureauRows.map((r) => r.name));
+check(
+  lawBureaus.size === tableBureaus.size && [...lawBureaus].every((b) => tableBureaus.has(b)),
+  `別表第一の振興局（${[...lawBureaus].join("、")}）と所管区域の表の局（${[...tableBureaus].join("、")}）が合わない`,
+);
+const bureauAreas: BureauAreas = new Map(
+  bureauRows.map((r) => [muniKey(hokkaido?.code ?? "01", r.name), r.municipalities]),
+);
+
 // 4. 郵便番号との突き合わせ
 const munisByPref = new Map<string, Set<string>>();
 for (const t of towns) {
@@ -85,7 +128,7 @@ for (const t of towns) {
   s.add(t.municipalityName);
   munisByPref.set(t.prefCode, s);
 }
-const index = buildCoverage(singles, munisByPref);
+const index = buildCoverage(singles, munisByPref, bureauAreas);
 const covered = new Set([...index.byMuni.values()].flatMap((es) => es.map((e) => e.district)));
 for (const s of singles) {
   const p = PREFECTURES.find((x) => x.name === s.prefName);
@@ -96,6 +139,11 @@ for (const s of singles) {
 }
 const postal = resolvePostal(towns, index);
 
+const unresolvedBureau = postal.filter((p) => p.reasons.includes("bureau-unresolved")).length;
+check(
+  unresolvedBureau === 0,
+  `振興局・支庁の管内で区が決まらない郵便番号が ${unresolvedBureau} 件（所管区域の表と郵便番号データが合わない）`,
+);
 const single = postal.filter((p) => p.candidates.length === 1).length;
 const multi = postal.filter((p) => p.candidates.length > 1);
 const none = postal.filter((p) => p.candidates.length === 0);
@@ -141,7 +189,7 @@ const outDir = resolve(repoRoot, "data/work");
 await mkdir(outDir, { recursive: true });
 await writeFile(
   resolve(outDir, "postal-districts.json"),
-  `${JSON.stringify({ law: lawData.revision_info.law_revision_id, japanpost: jp.snapshot.sha256, postal }, null, 0)}\n`,
+  `${JSON.stringify({ law: lawData.revision_info.law_revision_id, japanpost: jp.snapshot.sha256, hokkaidoBureau: hkd.snapshot.sha256, postal }, null, 0)}\n`,
 );
 await writeFile(
   resolve(outDir, "single-member-districts.json"),

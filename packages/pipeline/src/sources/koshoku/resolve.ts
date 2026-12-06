@@ -32,7 +32,9 @@ export type Coverage =
    * 別表の名前が今の市区町村名にない（指定都市の区の再編など）。公職選挙法第13条第3項により、
    * 選挙区は行政区画が変わっても従前の区域のままなので、新しい区の名前からは決められない
    */
-  | { kind: "renamed"; lawName: string };
+  | { kind: "renamed"; lawName: string }
+  /** 振興局・支庁の管内（所管区域の一覧で市町村を割り当てた） */
+  | { kind: "bureau"; name: string };
 
 export interface MuniCoverage {
   district: DistrictKey;
@@ -43,7 +45,7 @@ export interface CoverageIndex {
   /** キー：都道府県コード + ":" + 郵便番号データの市区町村名 */
   byMuni: Map<string, MuniCoverage[]>;
   /** 振興局・支庁の管内（市町村の一覧が別表にない） */
-  bureaus: { prefCode: string; name: string; district: DistrictKey }[];
+  bureaus: { prefCode: string; prefName: string; name: string; district: DistrictKey }[];
   /** 別表の名前が今の市区町村名にない区域 */
   renamed: { prefCode: string; lawName: string; district: DistrictKey }[];
   warnings: string[];
@@ -87,6 +89,33 @@ export function parseTownRef(raw: string): TownRef {
   return { raw, base, chome: m?.[2] ? kanjiNumber(m[2]) : null, qualified };
 }
 
+/**
+ * 振興局・支庁の所管区域。キーは muniKey(都道府県コード, 局の名前)。局の名前は都道府県名と「管内」を除いたもの（例「石狩振興局」）。
+ * 値は所管区域の市町村名（「当別町」「古宇郡泊村」のように、郵便番号データの市区町村名の末尾と照合できる形）
+ */
+export type BureauAreas = Map<string, string[]>;
+
+/** 別表の「北海道石狩振興局管内」→「石狩振興局」 */
+export function bureauShortName(lawText: string, prefName: string): string {
+  return normalizeName(lawText)
+    .replace(/管内$/, "")
+    .replace(new RegExp(`^${prefName}`), "");
+}
+
+/**
+ * 所管区域の一覧の名前に当たる郵便番号データの市区町村。
+ * 「当別町」は「石狩郡当別町」に、「札幌市」は「札幌市中央区」などに当たる
+ */
+export function matchListedMunicipality(listed: string, munis: Iterable<string>): string[] {
+  const l = normalizeName(listed);
+  return [...munis].filter((m) => {
+    const n = normalizeName(m);
+    if (n === l) return true;
+    if (n.endsWith(l) && /郡$/.test(n.slice(0, n.length - l.length))) return true;
+    return l.endsWith("市") && n.startsWith(l) && /区$/.test(n.slice(l.length));
+  });
+}
+
 const REMAINDER = /^((?:第[一二三四五六七八九十]+区(?:及び)?)+)に属しない区域$/;
 const BUREAU = /(振興局|支庁)管内$/;
 
@@ -114,6 +143,7 @@ function parsePart(node: AreaNode): Coverage[] {
 export function buildCoverage(
   rows: SingleMemberRow[],
   munisByPref: Map<string, Set<string>>,
+  bureauAreas: BureauAreas = new Map(),
 ): CoverageIndex {
   const byMuni = new Map<string, MuniCoverage[]>();
   const bureaus: CoverageIndex["bureaus"] = [];
@@ -134,7 +164,7 @@ export function buildCoverage(
 
     const visit = (node: AreaNode, prefix: string) => {
       if (BUREAU.test(node.text)) {
-        bureaus.push({ prefCode: pref.code, name: node.text, district });
+        bureaus.push({ prefCode: pref.code, prefName: pref.name, name: node.text, district });
         return;
       }
       const name = normalizeName(prefix + node.text);
@@ -185,16 +215,51 @@ export function buildCoverage(
     }
   }
 
-  // 振興局・支庁の管内：同じ都道府県で、名前で割り当てられなかった市町村がそこに入る。
+  // 振興局・支庁の管内（所管区域の一覧があるもの）：一覧の市町村のうち、別表で名前を挙げて
+  // 割り当てられていないものが、その管内を含む区に入る
+  const byBureau = new Map<string, string>();
+  for (const b of bureaus) {
+    const listed = bureauAreas.get(muniKey(b.prefCode, bureauShortName(b.name, b.prefName)));
+    if (!listed) continue;
+    const munis = munisByPref.get(b.prefCode) ?? new Set<string>();
+    for (const l of listed) {
+      const hits = matchListedMunicipality(l, munis);
+      // 指定都市は区ごとに当たる（「札幌市」→「札幌市中央区」…）。それ以外で複数に当たるのは同名の町村
+      const city =
+        hits.length > 1 && hits.every((h) => normalizeName(h).startsWith(normalizeName(l)));
+      if (hits.length === 0 || (hits.length > 1 && !city)) {
+        warnings.push(
+          `${b.name}の所管区域「${l}」に当たる市町村が郵便番号データに${hits.length === 0 ? "ありません" : `複数あります（${hits.join("、")}）`}`,
+        );
+        continue;
+      }
+      for (const m of hits) {
+        const key = muniKey(b.prefCode, m);
+        const other = byBureau.get(key);
+        if (other !== undefined && other !== b.name) {
+          warnings.push(`「${m}」が${other}と${b.name}の両方の所管区域にあります`);
+          continue;
+        }
+        byBureau.set(key, b.name);
+        if (byMuni.has(key)) continue; // 別表で名前を挙げて割り当て済み（市など）
+        byMuni.set(key, [{ district: b.district, coverage: { kind: "bureau", name: b.name } }]);
+      }
+    }
+  }
+
+  // 所管区域の一覧がない管内：同じ都道府県で、名前で割り当てられなかった市町村がそこに入る。
   // 管内を含む区が1つだけなら、その区に決まる。複数あれば、管内ごとの市町村の一覧が別に必要
   const bureauPrefs = new Set(bureaus.map((b) => b.prefCode));
   for (const prefCode of bureauPrefs) {
-    const districts = new Set(
-      bureaus.filter((b) => b.prefCode === prefCode).map((b) => b.district),
+    const inPref = bureaus.filter((b) => b.prefCode === prefCode);
+    const districts = new Set(inPref.map((b) => b.district));
+    const hasLists = inPref.some((b) =>
+      bureauAreas.has(muniKey(prefCode, bureauShortName(b.name, b.prefName))),
     );
     for (const m of munisByPref.get(prefCode) ?? []) {
       const key = muniKey(prefCode, m);
       if (byMuni.has(key)) continue;
+      if (hasLists) warnings.push(`「${m}」は別表にも振興局・支庁の所管区域の一覧にもありません`);
       if (districts.size === 1) {
         const [only] = districts;
         if (only) byMuni.set(key, [{ district: only, coverage: { kind: "whole" } }]);
@@ -219,6 +284,7 @@ export type Reason =
   | "split-by-chome"
   | "split-by-office"
   | "unnamed-town"
+  | "bureau-area"
   | "bureau-unresolved"
   | "renamed-area"
   | "unlisted-town"
@@ -239,7 +305,13 @@ export function resolveTown(
   const entries = index.byMuni.get(muniKey(t.prefCode, t.municipalityName)) ?? [];
   const all = new Set(entries.map((e) => e.district));
   if (all.size === 0) return { candidates: all, reason: "not-found" };
-  if (all.size === 1) return { candidates: all, reason: "whole-municipality" };
+  if (all.size === 1)
+    return {
+      candidates: all,
+      reason: entries.some((e) => e.coverage.kind === "bureau")
+        ? "bureau-area"
+        : "whole-municipality",
+    };
   if (entries.some((e) => e.coverage.kind === "office" && e.coverage.name === "振興局・支庁の管内"))
     return { candidates: all, reason: "bureau-unresolved" };
   if (entries.some((e) => e.coverage.kind === "renamed"))
@@ -261,7 +333,7 @@ export function resolveTown(
       }
     } else if (c.kind === "remainder") remainders.add(e.district);
     else if (c.kind === "office") offices.add(e.district);
-    else if (c.kind === "whole") full.add(e.district);
+    else if (c.kind === "whole" || c.kind === "bureau") full.add(e.district);
   }
 
   if (full.size === 1 && partial.size === 0) return { candidates: full, reason: "town" };
