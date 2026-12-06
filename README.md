@@ -54,7 +54,7 @@ CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が
 必要な設定（GitHub の Settings → Secrets and variables → Actions）：
 
 - Secrets：`CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集権限を持つ API トークン）、`CLOUDFLARE_ACCOUNT_ID`
-- Variables：`SITE_URL`（公開アドレス。例 `https://gikai-lens.pages.dev`）
+- Variables：`SITE_URL`（公開アドレス。独自ドメインを付けるまでは `https://gikai-lens.pages.dev`、付けたあとは `https://gikai-lens.org`）
 
 Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初の公開のときに作ります。
 

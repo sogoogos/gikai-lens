@@ -11,8 +11,8 @@ export const siteConfig = {
   nickname: "ギカレン",
   hashtag: "#ギカレン",
   tagline: "議員と政治資金を、いろいろな角度から",
-  /** 公開URL（未取得のため予約済みの .example ドメインを仮置き） */
-  siteUrl: process.env.SITE_URL || "https://gikai-lens.example",
+  /** 公開URL。公開の処理では GitHub の変数 SITE_URL で上書きする */
+  siteUrl: process.env.SITE_URL || "https://gikai-lens.org",
   /**
    * 運営者情報（屋号と専用連絡先のみ。住所は出さない）。
    * 空のあいだは画面に「準備中」と出し、連絡は GitHub の Issue へ案内する
