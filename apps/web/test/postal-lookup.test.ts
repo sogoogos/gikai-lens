@@ -7,8 +7,8 @@ import {
 } from "../src/lib/postal-lookup.ts";
 
 const payload: PostalPayload = {
-  v: 1,
-  source: { title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" },
+  v: 2,
+  sources: [{ title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" }],
   districts: [
     { name: "A県第1区", kind: "single-member", chamber: "衆議院", url: "/a1/", members: [0] },
     { name: "A県第2区", kind: "single-member", chamber: "衆議院", url: "/a2/", members: [1] },
@@ -29,12 +29,15 @@ const payload: PostalPayload = {
     // 1つに決まる
     ["0000001", "A県 A1市", "", [0, 2, 3]],
     // 市が2つの区にまたがり、郵便番号だけでは決まらない
-    ["0000002", "A県 A2市", "", [0, 1, 2, 3]],
+    ["0000002", "A県 A2市", "", [0, 1, 2, 3], ["unnamed-town"]],
     // 同じ市でも町域で決まる
     ["0000003", "A県 A2市", "東町", [1, 2, 3]],
     // 同じ郵便番号が複数の町域に割り当てられ、町域ごとに区が違う
     ["0000004", "A県 A3市", "北町", [0, 2, 3]],
     ["0000004", "A県 A3市", "南町", [1, 2, 3]],
+    // 丁目で分かれる町域と、決まる町域が同じ郵便番号
+    ["0000005", "A県 A4市", "西町", [0, 1, 2, 3], ["split-by-chome"]],
+    ["0000005", "A県 A4市", "東町", [1, 2, 3]],
   ],
 };
 
@@ -60,10 +63,10 @@ describe("lookupPostal", () => {
     expect(r.status).toBe("found");
     if (r.status !== "found") return;
     expect(r.places).toEqual(["A県 A1市"]);
-    expect(r.groups.map((g) => [g.kind, g.districts, g.ambiguous])).toEqual([
-      ["single-member", [0], false],
-      ["pr-block", [2], false],
-      ["councillor-prefectural", [3], false],
+    expect(r.groups.map((g) => [g.kind, g.districts, g.ambiguous, g.reasons])).toEqual([
+      ["single-member", [0], false, []],
+      ["pr-block", [2], false, []],
+      ["councillor-prefectural", [3], false, []],
     ]);
   });
 
@@ -73,6 +76,7 @@ describe("lookupPostal", () => {
     const smd = r.groups.find((g) => g.kind === "single-member");
     expect(smd?.districts).toEqual([0, 1]);
     expect(smd?.ambiguous).toBe(true);
+    expect(smd?.reasons).toEqual(["unnamed-town"]);
     // 比例ブロック・参院選挙区は1つに決まる
     expect(r.groups.find((g) => g.kind === "pr-block")?.ambiguous).toBe(false);
   });
@@ -89,6 +93,13 @@ describe("lookupPostal", () => {
     if (r.status !== "found") throw new Error(r.status);
     expect(r.places).toEqual(["A県 A3市 北町", "A県 A3市 南町"]);
     expect(r.groups.find((g) => g.kind === "single-member")?.ambiguous).toBe(true);
+    expect(r.groups.find((g) => g.kind === "single-member")?.reasons).toEqual(["multiple-towns"]);
+  });
+
+  it("町域の理由を集め、1つの町域が候補をすべて含むときは町域による違いとしない", () => {
+    const r = lookupPostal(payload, "0000005");
+    if (r.status !== "found") throw new Error(r.status);
+    expect(r.groups.find((g) => g.kind === "single-member")?.reasons).toEqual(["split-by-chome"]);
   });
 
   it("見つからない・不正な入力", () => {

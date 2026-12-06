@@ -1,8 +1,12 @@
 {
-  "title": "postal/areas.json",
+  "title": "postal/{prefCode}.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "prefCode": {
+      "type": "string",
+      "pattern": "^(0[1-9]|[1-3]\\d|4[0-7])$"
+    },
     "sourceId": {
       "type": "string",
       "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
@@ -15,6 +19,14 @@
       "type": "string",
       "minLength": 1
     },
+    "districtSourceIds": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
     "areas": {
       "type": "array",
       "items": {
@@ -24,13 +36,9 @@
             "type": "string",
             "pattern": "^\\d{7}$"
           },
-          "prefCode": {
-            "type": "string",
-            "pattern": "^(0[1-9]|[1-3]\\d|4[0-7])$"
-          },
           "municipalityCode": {
             "type": "string",
-            "pattern": "^\\d{6}$"
+            "pattern": "^\\d{5}$"
           },
           "municipalityName": {
             "type": "string",
@@ -46,11 +54,25 @@
               "type": "string",
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
             }
+          },
+          "ambiguity": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "split-by-chome",
+                "split-by-office",
+                "renamed-area",
+                "unnamed-town",
+                "unlisted-town",
+                "bureau-unresolved"
+              ]
+            }
           }
         },
         "required": [
           "postalCode",
-          "prefCode",
           "municipalityCode",
           "municipalityName",
           "townName",
@@ -61,7 +83,9 @@
     }
   },
   "required": [
+    "prefCode",
     "sourceId",
+    "districtSourceIds",
     "areas"
   ],
   "additionalProperties": false

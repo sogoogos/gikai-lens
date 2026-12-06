@@ -26,7 +26,13 @@ export const SourceId = z.string().regex(/^src-[a-z0-9]+(-[a-z0-9]+)*$/, "src- �
 /** 都道府県コード（JIS X 0401、2桁） */
 export const PrefCode = z.string().regex(/^(0[1-9]|[1-3]\d|4[0-7])$/, "01〜47");
 
-/** 全国地方公共団体コード（6桁、検査数字つき） */
+/**
+ * 市区町村コード（全国地方公共団体コードの先頭5桁。検査数字なし）。
+ * 郵便番号データと同じ形。指定都市は区ごとのコード（例: 01101 札幌市中央区）
+ */
+export const MunicipalityCode = z.string().regex(/^\d{5}$/, "5桁");
+
+/** 全国地方公共団体コード（6桁、検査数字つき。議会・首長の自治体を表す） */
 export const LocalGovCode = z.string().regex(/^\d{6}$/, "6桁");
 
 /** 郵便番号（ハイフンなし7桁） */

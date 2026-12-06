@@ -1,6 +1,6 @@
 /**
  * 郵便番号 → 選挙区の対応表（静的ファイルとして出力）。
- * 実データでは件数が増えるため、市区町村単位でまとめるなどの圧縮を検討する。
+ * 入力した郵便番号を送らないため、全員に同じファイルを丸ごと配る（番号の一部で分けて配ると、その一部が伝わる）。
  */
 import type { APIRoute } from "astro";
 import {
@@ -65,17 +65,26 @@ export const GET: APIRoute = () => {
     return districts.length - 1;
   };
 
-  const areas: PostalPayload["areas"] = ds.postal.areas.map((a) => [
-    a.postalCode,
-    `${prefByCode.get(a.prefCode)?.name ?? ""} ${a.municipalityName}`,
-    a.townName,
-    a.districtIds.map(districtIdx),
-  ]);
+  const areas: PostalPayload["areas"] = ds.postal.flatMap((t) => {
+    const pref = prefByCode.get(t.prefCode)?.name ?? "";
+    return t.areas.map((a): PostalPayload["areas"][number] => {
+      const row: [string, string, string, number[]] = [
+        a.postalCode,
+        `${pref} ${a.municipalityName}`,
+        a.townName,
+        a.districtIds.map(districtIdx),
+      ];
+      return a.ambiguity ? [...row, a.ambiguity] : row;
+    });
+  });
 
-  const src = resolveSource(ds.postal.sourceId);
+  const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
-    v: 1,
-    source: { title: src.title, url: src.url, retrievedAt: src.retrievedAt },
+    v: 2,
+    sources: sourceIds.map((id) => {
+      const s = resolveSource(id);
+      return { title: s.title, url: s.url, retrievedAt: s.retrievedAt };
+    }),
     districts,
     members,
     areas,

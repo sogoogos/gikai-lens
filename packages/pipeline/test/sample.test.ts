@@ -11,7 +11,7 @@ describe("サンプルデータ生成器", () => {
     for (const p of ds.people) expect(Person.safeParse(p).success).toBe(true);
     for (const m of ds.memberships) expect(Membership.safeParse(m).success).toBe(true);
     for (const d of ds.districts) expect(District.safeParse(d).success).toBe(true);
-    expect(PostalTable.safeParse(ds.postal).success).toBe(true);
+    for (const t of ds.postal) expect(PostalTable.safeParse(t).success).toBe(true);
   });
 
   it("参照整合性のエラーがない", () => {
@@ -30,14 +30,16 @@ describe("サンプルデータ生成器", () => {
     }
   });
 
+  const areas = ds.postal.flatMap((t) => t.areas);
+
   it("郵便番号は実在しない 000 で始まる番号だけ", () => {
-    for (const a of ds.postal.areas) expect(a.postalCode.startsWith("000")).toBe(true);
+    for (const a of areas) expect(a.postalCode.startsWith("000")).toBe(true);
   });
 
   it("候補が複数になる郵便番号と、町域で確定する郵便番号の両方を含む", () => {
     const smdCount = (ids: string[]) => ids.filter((id) => /^shugiin-\d{2}-\d+$/.test(id)).length;
-    expect(ds.postal.areas.some((a) => smdCount(a.districtIds) > 1)).toBe(true);
-    expect(ds.postal.areas.some((a) => smdCount(a.districtIds) === 1)).toBe(true);
+    expect(areas.some((a) => smdCount(a.districtIds) > 1 && a.ambiguity !== undefined)).toBe(true);
+    expect(areas.some((a) => smdCount(a.districtIds) === 1)).toBe(true);
   });
 
   it("衆院の在職者数は定数以下", () => {

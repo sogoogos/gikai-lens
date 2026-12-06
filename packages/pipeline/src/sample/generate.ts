@@ -108,13 +108,6 @@ const SANGIIN_FACTIONS: FactionPlan[] = [
   { key: "independent", size: 10 },
 ];
 
-/** 全国地方公共団体コードの検査数字 */
-function withCheckDigit(code5: string): string {
-  const weights = [6, 5, 4, 3, 2];
-  const sum = [...code5].reduce((acc, d, i) => acc + Number(d) * (weights[i] ?? 0), 0);
-  return `${code5}${(11 - (sum % 11)) % 10}`;
-}
-
 type Muni = { code: string; name: string; prefCode: string; smdIds: string[] };
 
 type Seat = {
@@ -289,7 +282,7 @@ export function generateSampleDataset(): Dataset {
       k++;
       const suffix = k % 3 === 0 ? "町" : "市";
       const m = {
-        code: withCheckDigit(`${prefCode(pi)}9${String(k).padStart(2, "0")}`),
+        code: `${prefCode(pi)}9${String(k).padStart(2, "0")}`,
         name: `${L}${k}${suffix}`,
         prefCode: prefCode(pi),
         smdIds,
@@ -374,7 +367,7 @@ export function generateSampleDataset(): Dataset {
   });
 
   // ---- 郵便番号（000 で始まる架空の番号のみ） ----
-  const areas: PostalArea[] = [];
+  const areasByPref = new Map<string, PostalArea[]>();
   let postalSeq = 0;
   const nextPostal = () => `000${String(++postalSeq).padStart(4, "0")}`;
   for (const m of munis) {
@@ -382,7 +375,9 @@ export function generateSampleDataset(): Dataset {
     const common = [blockOfPref.get(pi), sangiinDistrictOfPref.get(pi)].filter(
       (x): x is string => typeof x === "string",
     );
-    const base = { prefCode: m.prefCode, municipalityCode: m.code, municipalityName: m.name };
+    const areas = areasByPref.get(m.prefCode) ?? [];
+    areasByPref.set(m.prefCode, areas);
+    const base = { municipalityCode: m.code, municipalityName: m.name };
     if (m.smdIds.length === 1) {
       areas.push({
         postalCode: nextPostal(),
@@ -414,6 +409,7 @@ export function generateSampleDataset(): Dataset {
         ...base,
         townName: "",
         districtIds: [...m.smdIds, ...common],
+        ambiguity: ["unnamed-town"],
       });
     }
   }
@@ -953,7 +949,12 @@ export function generateSampleDataset(): Dataset {
     memberships,
     people,
     roles,
-    postal: { sourceId: SRC.postal, areas },
+    postal: prefectures.map((p) => ({
+      prefCode: p.code,
+      sourceId: SRC.postal,
+      districtSourceIds: [SRC.districts],
+      areas: areasByPref.get(p.code) ?? [],
+    })),
     pageLastmod: {},
   };
 }

@@ -80,7 +80,6 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     elections,
     lenses,
     roles,
-    postal,
     pageLastmod,
   ] = await Promise.all([
     r("manifest.json", Manifest),
@@ -92,9 +91,18 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     r("elections.json", z.array(Election)),
     r("lenses.json", z.array(Lens)),
     r("roles.json", z.array(Role)),
-    r("postal/areas.json", PostalTable),
     r("page-lastmod.json", PageLastmod),
   ]);
+
+  // 郵便番号の表は都道府県ごと（postal/{都道府県コード}.json）
+  const postal: PostalTable[] = [];
+  for (const pref of prefectures ?? []) {
+    const file = `postal/${pref.code}.json`;
+    const t = await r(file, PostalTable);
+    if (!t) continue;
+    if (t.prefCode !== pref.code) problems.push(`${file}: prefCode が ${t.prefCode}`);
+    postal.push(t);
+  }
 
   const factions: Faction[] = [];
   const districts: District[] = [];
@@ -140,7 +148,6 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     !elections ||
     !lenses ||
     !roles ||
-    !postal ||
     !pageLastmod
   ) {
     throw new DatasetError(problems);
@@ -169,9 +176,18 @@ function json(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
+/**
+ * 郵便番号の表は件数が多いので、1区域を1行に書く（差分を行単位で読めるように、大きさも抑える）
+ */
+export function postalTableJson(t: PostalTable): string {
+  const { areas, ...head } = t;
+  const headJson = JSON.stringify(head, null, 2).replace(/\n}$/, "");
+  const lines = areas.map((a) => `    ${JSON.stringify(a)}`);
+  return `${headJson},\n  "areas": [\n${lines.join(",\n")}\n  ]\n}\n`;
+}
+
 /** データセットを書き出す（people/ は作り直す） */
 export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
-  await mkdir(join(dir, "postal"), { recursive: true });
   const files: [string, unknown][] = [
     ["manifest.json", ds.manifest],
     ["sources.json", ds.sources],
@@ -182,7 +198,6 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     ["elections.json", ds.elections],
     ["lenses.json", ds.lenses],
     ["roles.json", ds.roles],
-    ["postal/areas.json", ds.postal],
     ["page-lastmod.json", ds.pageLastmod],
   ];
   for (const chamber of ds.chambers) {
@@ -200,6 +215,11 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
+
+  await rm(join(dir, "postal"), { recursive: true, force: true });
+  await mkdir(join(dir, "postal"), { recursive: true });
+  for (const t of ds.postal)
+    await writeFile(join(dir, "postal", `${t.prefCode}.json`), postalTableJson(t));
 
   await rm(join(dir, "people"), { recursive: true, force: true });
   await mkdir(join(dir, "people"), { recursive: true });

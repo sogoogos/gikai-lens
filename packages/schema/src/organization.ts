@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { DistrictKind } from "./assembly.ts";
-import { ColorToken, EntityId, IsoDate, PersonId, PrefCode, Slug } from "./primitives.ts";
+import {
+  ColorToken,
+  EntityId,
+  IsoDate,
+  MunicipalityCode,
+  PersonId,
+  PrefCode,
+  Slug,
+  SourceId,
+} from "./primitives.ts";
 import { SourceRef, sourced } from "./source.ts";
 
 /** 政党（院をまたぐので議会には属さない） */
@@ -54,11 +63,18 @@ export type Role = z.infer<typeof Role>;
 
 /** 区割りに含まれる市区町村 */
 export const DistrictMunicipality = z.strictObject({
-  code: z.string().regex(/^\d{6}$/),
+  /**
+   * 市区町村コード。区の再編などで今は存在しない区域は null
+   * （選挙区は法律が改正されるまで従前の区域のまま。公職選挙法第13条第3項）
+   */
+  code: MunicipalityCode.nullable(),
   name: z.string().min(1),
   /** 市区町村の一部だけが含まれる */
   partial: z.boolean(),
+  /** 一部だけのときの区域（法律の文言）など */
   note: z.string().min(1).optional(),
+  /** municipalities の出典のほかに、この市区町村の割り当てに使った出典（北海道の振興局の所管区域など） */
+  sourceId: SourceId.optional(),
 });
 
 /** 選挙区（小選挙区・比例ブロック・参院選挙区など） */

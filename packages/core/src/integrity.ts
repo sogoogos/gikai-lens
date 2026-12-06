@@ -83,6 +83,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ],
     used,
   );
+  for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -155,10 +156,24 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     const hasAnyLens = ds.lenses.some((l) => l.chamberIds.includes(c.id));
     if (hasAnyLens && all.length !== 1) err(`chamber ${c.id}: 「すべて」レンズがちょうど1つ必要`);
   }
-  for (const a of ds.postal.areas) {
-    if (!prefCodes.has(a.prefCode)) err(`postal ${a.postalCode}: 都道府県 ${a.prefCode} がない`);
-    for (const d of a.districtIds) {
-      if (!districtById.has(d)) err(`postal ${a.postalCode}: 選挙区 ${d} がない`);
+  for (const t of ds.postal) {
+    if (!prefCodes.has(t.prefCode)) err(`postal/${t.prefCode}: 都道府県がない`);
+    for (const a of t.areas) {
+      const where = `postal/${t.prefCode} ${a.postalCode}`;
+      if (!a.municipalityCode.startsWith(t.prefCode)) {
+        err(`${where}: 市区町村コード ${a.municipalityCode} が都道府県 ${t.prefCode} のものでない`);
+      }
+      const kinds = new Map<string, number>();
+      for (const d of a.districtIds) {
+        const district = districtById.get(d);
+        if (!district) err(`${where}: 選挙区 ${d} がない`);
+        else kinds.set(district.kind, (kinds.get(district.kind) ?? 0) + 1);
+      }
+      // 候補が複数（同じ種類の選挙区が2つ以上）なら理由を書く。1つなら書かない
+      const multiple = [...kinds.values()].some((n) => n > 1);
+      if (multiple !== (a.ambiguity !== undefined)) {
+        err(`${where}: 候補が複数${multiple ? "なのに理由がない" : "でないのに理由がある"}`);
+      }
     }
   }
 

@@ -45,7 +45,8 @@ export type Dataset = {
   memberships: Membership[];
   people: Person[];
   roles: Role[];
-  postal: PostalTable;
+  /** 都道府県ごとの郵便番号の表（prefectures の順） */
+  postal: PostalTable[];
   pageLastmod: PageLastmod;
 };
 
@@ -61,7 +62,7 @@ export const FILE_SCHEMAS = {
   "lenses.json": z.array(Lens),
   "roles.json": z.array(Role),
   "page-lastmod.json": PageLastmod,
-  "postal/areas.json": PostalTable,
+  "postal/{prefCode}.json": PostalTable,
   // 院ごとのディレクトリ（kokkai/shugiin/ など。一院制の地方議会は pref/13/ など）
   "{chamber}/factions.json": z.array(Faction),
   "{chamber}/districts.json": z.array(District),
