@@ -1,13 +1,35 @@
 /**
  * 公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表から、選挙区と「郵便番号 → 選挙区」を組み立てて確かめる。
  *   pnpm data:build:districts
- * 結果は data/work/（Git の対象外）に書き出す。実データとして data/normalized/ に入れるのは、運営者の確認後。
+ * 結果は data/work/normalized/（Git の対象外）に、サイトが読む形で書き出す。
+ * 実データとして data/normalized/ に入れるのは、運営者の確認後。
  */
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { postalTableJson } from "@gikai-lens/core/node";
+import { Source } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
-import { appendixTable, type LawData, lawDataUrl } from "../sources/egov-law.ts";
+import {
+  buildKokkaiDistricts,
+  CHAMBER_IDS,
+  checkKokkaiDistricts,
+  type Since,
+} from "../normalize/kokkai-districts.ts";
+import {
+  appendixTable,
+  contentSince,
+  EGOV_LAW,
+  type LawData,
+  type LawNode,
+  type LawRevision,
+  lawDataUrl,
+  lawElementUrl,
+  lawPageUrl,
+  lawRevisionsUrl,
+  mainProvisionArticle,
+  textOf,
+} from "../sources/egov-law.ts";
 import {
   HOKKAIDO_BUREAU,
   pageUpdatedOn,
@@ -28,6 +50,7 @@ import {
   PREFECTURES,
   parseCouncillorDistricts,
   parsePrBlocks,
+  parseSeatsArticle,
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
 import { readZip } from "../util/zip.ts";
@@ -66,16 +89,12 @@ const root = lawData.law_full_text;
 const singles = parseSingleMemberDistricts(appendixTable(root, "別表第一"));
 const blocks = parsePrBlocks(appendixTable(root, "別表第二"));
 const councillor = parseCouncillorDistricts(appendixTable(root, "別表第三"));
-
-// 3. 法律の数字との突き合わせ（公職選挙法第4条：小選挙区 289・比例 176、参議院 選挙区 148）
-check(singles.length === 289, `小選挙区の数が ${singles.length}（289 のはず）`);
-const prSeats = blocks.reduce((s, b) => s + b.seats, 0);
-check(
-  blocks.length === 11 && prSeats === 176,
-  `比例ブロック ${blocks.length}・議員数 ${prSeats}（11・176 のはず）`,
+const seats = parseSeatsArticle(mainProvisionArticle(root, "4"));
+console.log(
+  `第四条：衆議院 ${seats.shugiin.total}（小選挙区 ${seats.shugiin.singleMember}・比例代表 ${seats.shugiin.pr}）、参議院 ${seats.sangiin.total}（選挙区 ${seats.sangiin.prefectural}・比例代表 ${seats.sangiin.pr}）`,
 );
-const cSeats = councillor.reduce((s, d) => s + d.seats, 0);
-check(cSeats === 148, `参議院選挙区の議員数が ${cSeats}（148 のはず）`);
+
+// 3. 別表の都道府県の並び（定数との突き合わせは、サイトが読む形にしてから行う）
 for (const p of PREFECTURES) {
   const inBlocks = blocks.filter((b) => b.prefNames.includes(p.name)).length;
   const inCouncillor = councillor.filter((d) => d.prefNames.includes(p.name)).length;
@@ -185,21 +204,165 @@ if (index.bureaus.length > 0) {
   );
 }
 
-const outDir = resolve(repoRoot, "data/work");
-await mkdir(outDir, { recursive: true });
-await writeFile(
-  resolve(outDir, "postal-districts.json"),
-  `${JSON.stringify({ law: lawData.revision_info.law_revision_id, japanpost: jp.snapshot.sha256, hokkaidoBureau: hkd.snapshot.sha256, postal }, null, 0)}\n`,
+// 5. 別表・第四条が、いつの改正で今の内容になったか（e-Gov 法令 API の改正履歴で、古い版へさかのぼって比べる）
+const revisionsRaw = await obtain(fetcher, repoRoot, lawRevisionsUrl(KOSHOKU_LAW_ID));
+const revisions = (
+  JSON.parse(new TextDecoder().decode(revisionsRaw.body)) as { revisions: LawRevision[] }
+).revisions;
+const current = revisions.find((r) => r.current_revision_status === "CurrentEnforced");
+check(
+  current?.law_revision_id === lawData.revision_info.law_revision_id,
+  `改正履歴の施行中の版（${current?.law_revision_id}）と、取得した法令の版（${lawData.revision_info.law_revision_id}）が違う`,
 );
-await writeFile(
-  resolve(outDir, "single-member-districts.json"),
-  `${JSON.stringify(singles, null, 2)}\n`,
+let fetchedElements = 0;
+const element = async (revisionId: string, elm: string): Promise<LawNode> => {
+  const o = await obtain(fetcher, repoRoot, lawElementUrl(revisionId, elm));
+  if (!o.reused) fetchedElements++;
+  return (JSON.parse(new TextDecoder().decode(o.body)) as { law_full_text: LawNode }).law_full_text;
+};
+const titled = (node: LawNode, title: string): LawNode => {
+  const head = node.children.find(
+    (c): c is LawNode => typeof c !== "string" && c.tag === "AppdxTableTitle",
+  );
+  if (node.tag !== "AppdxTable" || !head || textOf(head).trim() !== title)
+    throw new Error(`${title} ではありません`);
+  return node;
+};
+const sinceOf = async (
+  label: string,
+  elm: string,
+  canonical: (node: LawNode) => string,
+  expected: string,
+): Promise<Since> => {
+  const r = await contentSince(revisions, async (id) => canonical(await element(id, elm)));
+  const nowContent = canonical(await element(current?.law_revision_id ?? "", elm));
+  check(nowContent === expected, `${label}：一部だけ取得した内容が、法令全体の内容と違う`);
+  check(
+    !r.reachedOldest,
+    `${label}：取得できるいちばん古い版（${r.since.amendment_enforcement_date}）まで同じ内容で、いつからの内容か分からない`,
+  );
+  const s = r.since;
+  console.log(
+    `${label}：${s.amendment_law_title}（${s.amendment_law_num}）による（${s.amendment_enforcement_date} 施行）`,
+  );
+  for (const u of r.upcoming) {
+    console.log(
+      `  ！ 施行前の改正で変わる：${u.amendment_law_title}（${u.amendment_law_num}、施行 ${u.amendment_enforcement_date ?? "未定"}）`,
+    );
+  }
+  return {
+    date: s.amendment_enforcement_date ?? "",
+    lawTitle: s.amendment_law_title,
+    lawNum: s.amendment_law_num,
+  };
+};
+console.log("\n今の内容になった改正：");
+const since = {
+  singles: await sinceOf(
+    "別表第一（小選挙区）",
+    "AppdxTable[1]",
+    (n) => JSON.stringify(parseSingleMemberDistricts(titled(n, "別表第一"))),
+    JSON.stringify(singles),
+  ),
+  blocks: await sinceOf(
+    "別表第二（比例代表ブロック）",
+    "AppdxTable[2]",
+    (n) => JSON.stringify(parsePrBlocks(titled(n, "別表第二"))),
+    JSON.stringify(blocks),
+  ),
+  councillor: await sinceOf(
+    "別表第三（参議院選挙区）",
+    "AppdxTable[3]",
+    (n) => JSON.stringify(parseCouncillorDistricts(titled(n, "別表第三"))),
+    JSON.stringify(councillor),
+  ),
+  nationalPr: await sinceOf(
+    "第四条第二項（参議院比例代表の議員数）",
+    "MainProvision-Article_4",
+    (n) => JSON.stringify(parseSeatsArticle(n).sangiin.pr),
+    JSON.stringify(seats.sangiin.pr),
+  ),
+};
+console.log(`（版ごとの取得 ${fetchedElements} 件。同じ日に取得済みのものは再利用）`);
+
+// 6. サイトが読む形にして確かめる
+const sources: Source[] = [
+  {
+    id: "src-egov-koshoku",
+    url: lawPageUrl(KOSHOKU_LAW_ID),
+    title: "公職選挙法",
+    publisher: EGOV_LAW.publisher,
+    retrievedAt: law.retrievedOn,
+    raw: law.snapshot,
+    licenseId: "law",
+  },
+  {
+    id: "src-japanpost-ken-all",
+    url: JAPANPOST.readmeUrl,
+    title: JAPANPOST.title,
+    publisher: JAPANPOST.publisher,
+    retrievedAt: jp.retrievedOn,
+    raw: jp.snapshot,
+    licenseId: "japanpost-zipcode",
+  },
+  {
+    id: "src-hokkaido-shicho",
+    url: HOKKAIDO_BUREAU.url,
+    title: HOKKAIDO_BUREAU.title,
+    publisher: HOKKAIDO_BUREAU.publisher,
+    retrievedAt: hkd.retrievedOn,
+    raw: hkd.snapshot,
+    licenseId: HOKKAIDO_BUREAU.licenseId,
+  },
+];
+for (const s of sources) check(Source.safeParse(s).success, `出典 ${s.id} がスキーマに合わない`);
+const out = buildKokkaiDistricts({
+  singles,
+  blocks,
+  councillor,
+  seats,
+  index,
+  towns,
+  since,
+  sourceIds: {
+    law: "src-egov-koshoku",
+    japanpost: "src-japanpost-ken-all",
+    hokkaidoBureau: "src-hokkaido-shicho",
+  },
+});
+for (const p of checkKokkaiDistricts(out, seats)) problems.push(p);
+
+// 7. 書き出し（data/work/normalized/。data/ と同じ並び）
+const outDir = resolve(repoRoot, "data/work/normalized");
+await rm(outDir, { recursive: true, force: true });
+const files: [string, string][] = [
+  ["sources.json", `${JSON.stringify(sources, null, 2)}\n`],
+  ["prefectures.json", `${JSON.stringify(out.prefectures, null, 2)}\n`],
+  ...Object.entries(CHAMBER_IDS).map(([slug, id]): [string, string] => [
+    `kokkai/${slug}/districts.json`,
+    `${JSON.stringify(
+      out.districts.filter((d) => d.chamberId === id),
+      null,
+      2,
+    )}\n`,
+  ]),
+  ...out.postal.map((t): [string, string] => [`postal/${t.prefCode}.json`, postalTableJson(t)]),
+];
+let bytes = 0;
+for (const [file, text] of files) {
+  const abs = resolve(outDir, file);
+  await mkdir(dirname(abs), { recursive: true });
+  await writeFile(abs, text);
+  bytes += (await stat(abs)).size;
+}
+const areaCount = out.postal.reduce((n, t) => n + t.areas.length, 0);
+console.log(
+  `\n書き出し：data/work/normalized/（選挙区 ${out.districts.length}、郵便番号の行 ${areaCount}、${files.length} ファイル・${(bytes / 1024 / 1024).toFixed(1)} MB）`,
 );
-console.log(`\n書き出し：data/work/postal-districts.json、data/work/single-member-districts.json`);
 
 if (problems.length > 0) {
   console.error(`\n確認に失敗（${problems.length}件）：`);
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log("法律の数字との突き合わせ：OK");
+console.log("確認：OK（第四条の定数と別表の合計、郵便番号から全選挙区に届くこと、スキーマ）");

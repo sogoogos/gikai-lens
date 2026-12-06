@@ -65,7 +65,7 @@ export type Role = z.infer<typeof Role>;
 export const DistrictMunicipality = z.strictObject({
   /**
    * 市区町村コード。区の再編などで今は存在しない区域は null
-   * （選挙区は法律が改正されるまで従前の区域のまま。公職選挙法第13条第3項）
+   * （選挙区は原則として従前の区域のまま。公職選挙法第13条第3項）
    */
   code: MunicipalityCode.nullable(),
   name: z.string().min(1),
@@ -76,6 +76,7 @@ export const DistrictMunicipality = z.strictObject({
   /** municipalities の出典のほかに、この市区町村の割り当てに使った出典（北海道の振興局の所管区域など） */
   sourceId: SourceId.optional(),
 });
+export type DistrictMunicipality = z.infer<typeof DistrictMunicipality>;
 
 /** 選挙区（小選挙区・比例ブロック・参院選挙区など） */
 export const District = z.strictObject({

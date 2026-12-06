@@ -230,3 +230,31 @@ export function parseSingleMemberDistricts(table: LawNode): SingleMemberRow[] {
   }
   return rows;
 }
+
+export interface ChamberSeats {
+  shugiin: { total: number; singleMember: number; pr: number };
+  sangiin: { total: number; pr: number; prefectural: number };
+}
+
+const N = "([〇一二三四五六七八九十百千]+)";
+
+/** 第四条（議員の定数）の第一項（衆議院）・第二項（参議院）を読む */
+export function parseSeatsArticle(article: LawNode): ChamberSeats {
+  const paragraphs = [...findAll(article, "Paragraph")].map((p) =>
+    textOf(p).replace(/[\s　]/g, ""),
+  );
+  const shu = new RegExp(
+    `衆議院議員の定数は、${N}人とし、そのうち、${N}人を小選挙区選出議員、${N}人を比例代表選出議員とする`,
+  );
+  const san = new RegExp(
+    `参議院議員の定数は${N}人とし、そのうち、${N}人を比例代表選出議員、${N}人を選挙区選出議員とする`,
+  );
+  const m1 = paragraphs.map((p) => shu.exec(p)).find((m) => m);
+  const m2 = paragraphs.map((p) => san.exec(p)).find((m) => m);
+  if (!m1 || !m2) throw new Error("第四条（議員の定数）を読めません");
+  const k = (m: RegExpExecArray, i: number) => kanjiNumber(m[i] ?? "");
+  return {
+    shugiin: { total: k(m1, 1), singleMember: k(m1, 2), pr: k(m1, 3) },
+    sangiin: { total: k(m2, 1), pr: k(m2, 2), prefectural: k(m2, 3) },
+  };
+}
