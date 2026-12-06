@@ -25,6 +25,7 @@ import {
   assembleKokkaiDataset,
   keepUnchangedSources,
   kokkaiChambers,
+  sameContent,
 } from "../normalize/kokkai-dataset.ts";
 import {
   buildKokkaiDistricts,
@@ -336,7 +337,7 @@ const sources: Source[] = [
     title: HOKKAIDO_BUREAU.title,
     publisher: HOKKAIDO_BUREAU.publisher,
     retrievedAt: hkd.retrievedOn,
-    raw: hkd.snapshot,
+    raw: { ...hkd.snapshot, contentSha256: digest },
     licenseId: HOKKAIDO_BUREAU.licenseId,
   },
 ];
@@ -415,7 +416,9 @@ if (again.length > 0) {
   for (const p of again) console.error(`  - ${p}`);
   process.exit(1);
 }
-const changed = ds.sources.filter((s) => !prevSources.some((p) => p.raw?.sha256 === s.raw?.sha256));
+const changed = ds.sources.filter(
+  (s) => !prevSources.some((p) => p.id === s.id && sameContent(p, s)),
+);
 console.log(
   `\n書き出し：${relative(repoRoot, outDir)}/（選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}、データの日付 ${refDate}）`,
 );

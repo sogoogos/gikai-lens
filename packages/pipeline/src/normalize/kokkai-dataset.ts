@@ -78,8 +78,15 @@ export function keepUnchangedSources(next: Source[], prev: Source[]): Source[] {
   const before = new Map(prev.map((s) => [s.id, s]));
   return next.map((s) => {
     const p = before.get(s.id);
-    return p?.raw && s.raw && p.raw.sha256 === s.raw.sha256 && p.url === s.url ? p : s;
+    return p && sameContent(p, s) ? p : s;
   });
+}
+
+/** 同じ出典の中身が同じか（使った部分のハッシュがあればそれで、なければ原本のハッシュで比べる） */
+export function sameContent(a: Source, b: Source): boolean {
+  if (!a.raw || !b.raw || a.url !== b.url) return false;
+  const key = (s: NonNullable<Source["raw"]>) => s.contentSha256 ?? s.sha256;
+  return key(a.raw) === key(b.raw);
 }
 
 export function assembleKokkaiDataset(args: {

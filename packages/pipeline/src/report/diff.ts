@@ -1,0 +1,217 @@
+/**
+ * 前回と今回のデータセットの差分を、Pull Request に載せる Markdown にまとめる（夜間の取り込み用）。
+ * 何が変わったかを人が確かめられるように、件数と代表的な例を出す。
+ */
+import { canonicalJson } from "@gikai-lens/core";
+import type { Dataset } from "@gikai-lens/schema";
+
+export type DiffInput = Pick<
+  Dataset,
+  "manifest" | "sources" | "chambers" | "districts" | "postal" | "elections" | "electionResults"
+>;
+
+export interface KeyedDiff<T> {
+  added: T[];
+  removed: T[];
+  changed: [T, T][];
+}
+
+export function keyedDiff<T>(prev: T[], next: T[], key: (t: T) => string): KeyedDiff<T> {
+  const before = new Map(prev.map((t) => [key(t), t]));
+  const after = new Map(next.map((t) => [key(t), t]));
+  const out: KeyedDiff<T> = { added: [], removed: [], changed: [] };
+  for (const [k, t] of after) {
+    const p = before.get(k);
+    if (p === undefined) out.added.push(t);
+    else if (canonicalJson(p) !== canonicalJson(t)) out.changed.push([p, t]);
+  }
+  for (const [k, t] of before) if (!after.has(k)) out.removed.push(t);
+  return out;
+}
+
+/** 変わった項目の名前（1段目のキー） */
+export function changedFields(a: object, b: object): string[] {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  return [...keys].filter(
+    (k) =>
+      canonicalJson((a as Record<string, unknown>)[k]) !==
+      canonicalJson((b as Record<string, unknown>)[k]),
+  );
+}
+
+const LIMIT = 30;
+const more = (n: number) => (n > LIMIT ? [`- ほか ${n - LIMIT}件`] : []);
+const count = (d: KeyedDiff<unknown>) =>
+  `追加 ${d.added.length}・削除 ${d.removed.length}・変更 ${d.changed.length}`;
+const empty = (d: KeyedDiff<unknown>) => d.added.length + d.removed.length + d.changed.length === 0;
+
+/** prevNote は前回のデータがないときの説明（「前回のデータなし」「読めなかった」など） */
+export function diffReport(
+  prev: DiffInput | null,
+  next: DiffInput,
+  prevNote = "（前回のデータなし）",
+): string {
+  const p: DiffInput = prev ?? {
+    manifest: next.manifest,
+    sources: [],
+    chambers: [],
+    districts: [],
+    postal: [],
+    elections: [],
+    electionResults: [],
+  };
+  const lines: string[] = [
+    "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
+    "取り込みの確かめ（定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、スキーマ、整合性）は通っています。",
+    "",
+    `データの日付：${prev ? p.manifest.generatedAt : prevNote} → ${next.manifest.generatedAt}`,
+  ];
+  const section = (title: string, body: string[]) => {
+    if (body.length > 0) lines.push("", `## ${title}`, "", ...body);
+  };
+
+  // 出典
+  const src = keyedDiff(p.sources, next.sources, (s) => s.id);
+  section(
+    "出典",
+    empty(src)
+      ? []
+      : [
+          count(src),
+          "",
+          "| 出典 | 変化 | 取得日 |",
+          "|---|---|---|",
+          ...[
+            ...src.added.map((s) => `| [${s.title}](${s.url}) | 新しい出典 | ${s.retrievedAt} |`),
+            ...src.changed.map(
+              ([a, b]) =>
+                `| [${b.title}](${b.url}) | ${a.raw?.sha256 !== b.raw?.sha256 ? "原本の中身が変わった" : changedFields(a, b).join("・")} | ${a.retrievedAt} → ${b.retrievedAt} |`,
+            ),
+            ...src.removed.map((s) => `| ${s.title} | 使わなくなった | ${s.retrievedAt} |`),
+          ].slice(0, LIMIT),
+          ...more(src.added.length + src.changed.length + src.removed.length),
+        ],
+  );
+
+  // 院の定数
+  const ch = keyedDiff(p.chambers, next.chambers, (c) => c.id);
+  section(
+    "院（定数）",
+    empty(ch)
+      ? []
+      : [
+          ...ch.added.map((c) => `- 追加：${c.name}`),
+          ...ch.changed.map(
+            ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+          ),
+          ...ch.removed.map((c) => `- 削除：${c.name}`),
+        ],
+  );
+
+  // 選挙区
+  const ds = keyedDiff(p.districts, next.districts, (d) => d.id);
+  section(
+    "選挙区",
+    empty(ds)
+      ? []
+      : [
+          count(ds),
+          "",
+          ...[
+            ...ds.added.map((d) => `- 追加：${d.name}（${d.id}）`),
+            ...ds.changed.map(
+              ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+            ),
+            ...ds.removed.map((d) => `- 削除：${d.name}（${d.id}）`),
+          ].slice(0, LIMIT),
+          ...more(ds.added.length + ds.changed.length + ds.removed.length),
+        ],
+  );
+
+  // 郵便番号（都道府県ごとの件数と例）
+  const name = new Map(next.districts.map((d) => [d.id, d.name]));
+  const rows = (d: DiffInput) =>
+    d.postal.flatMap((t) => t.areas.map((a) => ({ ...a, prefCode: t.prefCode })));
+  const pd = keyedDiff(
+    rows(p),
+    rows(next),
+    (a) => `${a.prefCode}|${a.postalCode}|${a.municipalityCode}|${a.townName}`,
+  );
+  if (!empty(pd)) {
+    const byPref = new Map<string, [number, number, number]>();
+    const bump = (code: string, i: 0 | 1 | 2) => {
+      const c = byPref.get(code) ?? [0, 0, 0];
+      c[i]++;
+      byPref.set(code, c);
+    };
+    for (const a of pd.added) bump(a.prefCode, 0);
+    for (const a of pd.removed) bump(a.prefCode, 1);
+    for (const [, b] of pd.changed) bump(b.prefCode, 2);
+    const place = (a: { postalCode: string; municipalityName: string; townName: string }) =>
+      `〒${a.postalCode.slice(0, 3)}-${a.postalCode.slice(3)} ${a.municipalityName}${a.townName ? ` ${a.townName}` : ""}`;
+    const smd = (ids: string[]) =>
+      ids
+        .filter((id) => /^shugiin-\d{2}-\d+$/.test(id))
+        .map((id) => name.get(id) ?? id)
+        .join("・");
+    section("郵便番号", [
+      count(pd),
+      "",
+      "| 都道府県コード | 追加 | 削除 | 変更 |",
+      "|---|---|---|---|",
+      ...[...byPref]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([c, [x, y, z]]) => `| ${c} | ${x} | ${y} | ${z} |`),
+      "",
+      "例：",
+      ...[
+        ...pd.changed.map(
+          ([a, b]) => `- ${place(b)}：小選挙区 ${smd(a.districtIds)} → ${smd(b.districtIds)}`,
+        ),
+        ...pd.added.map((a) => `- 追加 ${place(a)}：${smd(a.districtIds)}`),
+        ...pd.removed.map((a) => `- 削除 ${place(a)}`),
+      ].slice(0, LIMIT),
+      ...more(pd.added.length + pd.changed.length + pd.removed.length),
+    ]);
+  }
+
+  // 選挙と党派別の結果
+  const el = keyedDiff(p.elections, next.elections, (e) => e.id);
+  const er = keyedDiff(
+    p.electionResults,
+    next.electionResults,
+    (r) => `${r.electionId}|${r.party}|${r.kind}`,
+  );
+  const elName = new Map(next.elections.map((e) => [e.id, e.name]));
+  section(
+    "選挙",
+    empty(el) && empty(er)
+      ? []
+      : [
+          ...el.added.map((e) => `- 追加：${e.name}（${e.date}）`),
+          ...el.changed.map(
+            ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+          ),
+          ...el.removed.map((e) => `- 削除：${e.name}`),
+          ...(empty(er)
+            ? []
+            : [
+                `- 党派別の結果：${count(er)}（${[
+                  ...new Set(
+                    [...er.added, ...er.removed, ...er.changed.map(([, b]) => b)].map(
+                      (r) => elName.get(r.electionId) ?? r.electionId,
+                    ),
+                  ),
+                ].join("、")}）`,
+              ]),
+        ],
+  );
+
+  if (lines.length === 4) lines.push("", "（データの中身の変化はありません）");
+  lines.push(
+    "",
+    "---",
+    "この Pull Request は夜間の取り込み（GitHub Actions）が作りました。自動ではマージしません。中身を確かめてからマージしてください。",
+  );
+  return `${lines.join("\n")}\n`;
+}

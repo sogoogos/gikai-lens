@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # 夜間のデータ更新（nightly-data.yml）が作った Pull Request のブランチで起動する
+  workflow_dispatch:
 
 permissions:
   contents: read
