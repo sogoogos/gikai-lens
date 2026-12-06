@@ -1,0 +1,62 @@
+/**
+ * 取得した原本の保存。原本は data/raw/ に置くが、Git には入れない（公開しない）。
+ * 出典レジストリには保存先とハッシュだけを記録する（docs/plan.md の決定事項13）。
+ */
+import { createHash } from "node:crypto";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { dirname, join, posix } from "node:path";
+import type { FetchedResource } from "./http.ts";
+
+export function sha256Hex(data: Uint8Array): string {
+  return createHash("sha256").update(data).digest("hex");
+}
+
+/**
+ * URL と取得日から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
+ * 例：data/raw/www.post.japanpost.jp/2026-12-06/service/search/zipcode/download/utf/zip/utf_ken_all.zip
+ */
+export function rawPathFor(url: string, retrievedAt: string): string {
+  const u = new URL(url);
+  const date = retrievedAt.slice(0, 10);
+  const segments = u.pathname
+    .split("/")
+    .filter((s) => s !== "" && s !== "." && s !== "..")
+    .map((s) => decodeURIComponent(s).replace(/[^\w.\-ぁ-んァ-ヶ一-龠]/g, "_"));
+  if (u.pathname.endsWith("/") || segments.length === 0) segments.push("index.html");
+  if (u.search) {
+    const last = segments.pop() ?? "index";
+    const q = createHash("sha256").update(u.search).digest("hex").slice(0, 12);
+    segments.push(`${last}__q${q}`);
+  }
+  return posix.join("data/raw", u.host, date, ...segments);
+}
+
+export interface RawSnapshot {
+  path: string;
+  sha256: string;
+}
+
+export async function saveRaw(repoRoot: string, res: FetchedResource): Promise<RawSnapshot> {
+  const path = rawPathFor(res.url, res.retrievedAt);
+  const abs = join(repoRoot, path);
+  await mkdir(dirname(abs), { recursive: true });
+  await writeFile(abs, res.body);
+  return { path, sha256: sha256Hex(res.body) };
+}
+
+/** 同じ日に取得済みの原本があればそれを使う（開発中に同じファイルを何度も取りにいかないため） */
+export async function readRawIfExists(
+  repoRoot: string,
+  url: string,
+  date: string,
+): Promise<{ body: Uint8Array; snapshot: RawSnapshot } | null> {
+  const path = rawPathFor(url, `${date}T00:00:00Z`);
+  const abs = join(repoRoot, path);
+  try {
+    await stat(abs);
+  } catch {
+    return null;
+  }
+  const body = new Uint8Array(await readFile(abs));
+  return { body, snapshot: { path, sha256: sha256Hex(body) } };
+}

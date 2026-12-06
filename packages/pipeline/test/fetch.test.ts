@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { backoffMs, FetchError, PoliteFetcher, retryAfterMs } from "../src/fetch/http.ts";
+import { rawPathFor } from "../src/fetch/raw-store.ts";
+
+/** 時計を進める偽の sleep と、呼ばれた URL・時刻・ヘッダーを記録する偽の fetch */
+function harness(responder: (url: string, n: number) => Response) {
+  let t = 1_000_000;
+  const calls: { url: string; at: number; ua: string | null }[] = [];
+  const sleeps: number[] = [];
+  const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    const headers = new Headers(init?.headers);
+    calls.push({ url, at: t, ua: headers.get("user-agent") });
+    t += 100; // 応答に 100ms かかる
+    return responder(url, calls.length);
+  }) as typeof fetch;
+  const fetcher = new PoliteFetcher({
+    userAgent: "test-agent (+https://example.com/repo)",
+    minIntervalMs: 1000,
+    hostIntervalsMs: { "slow.example": 3000 },
+    fetchImpl,
+    now: () => t,
+    sleepImpl: async (ms) => {
+      sleeps.push(ms);
+      t += ms;
+    },
+  });
+  return { fetcher, calls, sleeps };
+}
+
+describe("PoliteFetcher", () => {
+  it("連絡先入りの User-Agent を送り、同じホストには前の取得が終わってから1秒以上あける", async () => {
+    const { fetcher, calls } = harness(() => new Response("ok"));
+    await Promise.all([
+      fetcher.get("https://a.example/1"),
+      fetcher.get("https://a.example/2"),
+      fetcher.get("https://a.example/3"),
+    ]);
+    expect(calls.map((c) => c.url)).toEqual([
+      "https://a.example/1",
+      "https://a.example/2",
+      "https://a.example/3",
+    ]);
+    expect(calls.every((c) => c.ua === "test-agent (+https://example.com/repo)")).toBe(true);
+    // 前の応答が終わった時刻（開始 + 100ms）から 1000ms 以上あいている
+    for (let i = 1; i < calls.length; i++) {
+      expect((calls[i]?.at ?? 0) - ((calls[i - 1]?.at ?? 0) + 100)).toBeGreaterThanOrEqual(1000);
+    }
+  });
+
+  it("ホストごとの間隔の上書きを守る", async () => {
+    const { fetcher, calls } = harness(() => new Response("ok"));
+    await fetcher.get("https://slow.example/a");
+    await fetcher.get("https://slow.example/b");
+    expect((calls[1]?.at ?? 0) - ((calls[0]?.at ?? 0) + 100)).toBeGreaterThanOrEqual(3000);
+  });
+
+  it("5xx は再試行し、Retry-After を尊重する", async () => {
+    const { fetcher, calls, sleeps } = harness((_, n) =>
+      n === 1
+        ? new Response("busy", { status: 503, headers: { "Retry-After": "30" } })
+        : new Response("ok"),
+    );
+    const res = await fetcher.get("https://a.example/x");
+    expect(new TextDecoder().decode(res.body)).toBe("ok");
+    expect(calls).toHaveLength(2);
+    expect(Math.max(...sleeps)).toBeGreaterThanOrEqual(30_000);
+  });
+
+  it("4xx（429 以外）は再試行せずに失敗する", async () => {
+    const { fetcher, calls } = harness(() => new Response("nope", { status: 404 }));
+    await expect(fetcher.get("https://a.example/missing")).rejects.toBeInstanceOf(FetchError);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("再試行の回数には上限がある", async () => {
+    const { fetcher, calls } = harness(() => new Response("down", { status: 500 }));
+    await expect(fetcher.get("https://a.example/down")).rejects.toThrow("HTTP 500");
+    expect(calls).toHaveLength(4); // 初回 + 再試行3回
+  });
+});
+
+describe("再試行の待ち時間", () => {
+  it("回数とともに長くなる", () => {
+    expect(backoffMs(0)).toBe(5000);
+    expect(backoffMs(2)).toBe(45000);
+  });
+  it("Retry-After は秒数と日時の両方を読む", () => {
+    expect(retryAfterMs("12", 0)).toBe(12000);
+    expect(retryAfterMs(new Date(60_000).toUTCString(), 0)).toBe(60000);
+    expect(retryAfterMs("not a date", 0)).toBeNull();
+    expect(retryAfterMs(null, 0)).toBeNull();
+  });
+});
+
+describe("rawPathFor", () => {
+  it("ホスト・取得日・パスから保存先を決める", () => {
+    expect(rawPathFor("https://www.example.go.jp/a/b/data.zip", "2026-12-06T03:00:00.000Z")).toBe(
+      "data/raw/www.example.go.jp/2026-12-06/a/b/data.zip",
+    );
+    expect(rawPathFor("https://www.example.go.jp/dir/", "2026-12-06T03:00:00.000Z")).toBe(
+      "data/raw/www.example.go.jp/2026-12-06/dir/index.html",
+    );
+  });
+  it("クエリは短いハッシュにし、パスの外へ出る .. は捨てる", () => {
+    const p = rawPathFor("https://api.example.jp/../api/x?q=1&r=2", "2026-12-06T00:00:00Z");
+    expect(p).toMatch(/^data\/raw\/api\.example\.jp\/2026-12-06\/api\/x__q[0-9a-f]{12}$/);
+  });
+});

@@ -20,6 +20,7 @@
     "data:sample": "node packages/pipeline/src/cli/generate-sample.ts",
     "data:validate": "node packages/pipeline/src/cli/validate.ts",
     "data:json-schema": "node packages/pipeline/src/cli/export-json-schema.ts",
+    "data:fetch:japanpost": "node packages/pipeline/src/cli/fetch-japanpost.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate data/sample && pnpm build"
   },
   "devDependencies": {
