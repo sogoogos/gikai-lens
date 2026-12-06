@@ -16,6 +16,28 @@ const isSample = manifest.mode === "sample";
 // 外部へ送信してよいのは Cloudflare Web Analytics だけ（本番のみ）
 const analytics = !isSample && siteConfig.cfWebAnalyticsToken;
 
+/**
+ * 本文のフォント（Noto Sans JP・Inter）は読み込みを待たない（font-display: optional）。
+ * 初回は端末のフォントで表示し、2回目以降はキャッシュ済みのフォントで表示する。表示途中の文字のずれも起きない。
+ * ロゴのフォントは小さいので swap のまま（初回からロゴの書体で出す）。
+ */
+const OPTIONAL_FONTS = new Set(["Noto Sans JP Variable", "Inter Variable"]);
+const fontDisplayOptional = {
+  postcssPlugin: "gikai-lens-font-display-optional",
+  AtRule: {
+    "font-face": (/** @type {any} */ rule) => {
+      let family = "";
+      rule.walkDecls("font-family", (/** @type {{ value: string }} */ d) => {
+        family = d.value.replace(/["']/g, "").trim();
+      });
+      if (!OPTIONAL_FONTS.has(family)) return;
+      rule.walkDecls("font-display", (/** @type {{ value: string }} */ d) => {
+        d.value = "optional";
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: siteConfig.siteUrl,
   output: "static",
@@ -23,6 +45,9 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [preact()],
   prefetch: false,
+  vite: {
+    css: { postcss: { plugins: [fontDisplayOptional] } },
+  },
   security: {
     csp: {
       directives: [
