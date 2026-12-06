@@ -36,8 +36,16 @@ import EntityPage from "../../components/EntityPage.astro";
     </div>
     <div class="way">
       <h3>メール</h3>
-      <p><a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a></p>
-      <p class="small sub">GitHub を使わない方はこちら。返信までに時間がかかることがあります。</p>
+      {
+        siteConfig.operator.contactEmail ? (
+          <>
+            <p><a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a></p>
+            <p class="small sub">GitHub を使わない方はこちら。返信までに時間がかかることがあります。</p>
+          </>
+        ) : (
+          <p class="small sub">メールの受付は準備中です。それまでは GitHub の Issue をお使いください。</p>
+        )
+      }
     </div>
   </section>
 </EntityPage>

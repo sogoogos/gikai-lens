@@ -13,15 +13,19 @@ export const siteConfig = {
   tagline: "議員と政治資金を、いろいろな角度から",
   /** 公開URL（未取得のため予約済みの .example ドメインを仮置き） */
   siteUrl: process.env.SITE_URL || "https://gikai-lens.example",
-  /** 運営者情報（屋号と専用連絡先のみ。住所は出さない）— 未定 */
+  /**
+   * 運営者情報（屋号と専用連絡先のみ。住所は出さない）。
+   * 空のあいだは画面に「準備中」と出し、連絡は GitHub の Issue へ案内する
+   */
   operator: {
-    tradeName: "（屋号は準備中）",
-    contactEmail: "contact@gikai-lens.example",
+    tradeName: process.env.OPERATOR_NAME || "",
+    contactEmail: process.env.CONTACT_EMAIL || "",
   },
   /** GitHub リポジトリ */
   repository: {
     url: "https://github.com/sogoogos/gikai-lens",
     newIssueUrl: "https://github.com/sogoogos/gikai-lens/issues/new?template=data-error.yml",
+    issuesUrl: "https://github.com/sogoogos/gikai-lens/issues",
   },
   /** サイト独自の文章のライセンス */
   contentLicense: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/deed.ja" },
