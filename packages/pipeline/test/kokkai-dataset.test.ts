@@ -26,6 +26,21 @@ describe("出典の取得日", () => {
     ]);
   });
 
+  it("使った部分のハッシュがあれば、原本のハッシュが違っても同じ中身とみなす", () => {
+    const withContent = (s: Source, c: string): Source => ({
+      ...s,
+      raw: { ...(s.raw as NonNullable<Source["raw"]>), contentSha256: c.repeat(64) },
+    });
+    const prev = [withContent(src("src-a", "a", "2026-01-01"), "c")];
+    expect(keepUnchangedSources([withContent(src("src-a", "b", "2026-02-01"), "c")], prev)).toEqual(
+      prev,
+    );
+    expect(
+      keepUnchangedSources([withContent(src("src-a", "b", "2026-02-01"), "d")], prev)[0]
+        ?.retrievedAt,
+    ).toBe("2026-02-01");
+  });
+
   it("データの日付は出典の取得日のうち最も新しい日", () => {
     const ds = assembleKokkaiDataset({
       sources: [src("src-a", "a", "2026-01-01"), src("src-b", "b", "2026-03-01")],

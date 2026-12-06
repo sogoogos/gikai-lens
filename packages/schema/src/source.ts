@@ -27,7 +27,17 @@ export const Source = z.strictObject({
    * 原本スナップショット。原本そのものは公開リポジトリに入れず（data/raw/ は .gitignore）、
    * 保存先とハッシュだけを公開する。取得時点の原本と照合できるようにするため
    */
-  raw: z.strictObject({ path: z.string().min(1), sha256: Sha256 }).optional(),
+  raw: z
+    .strictObject({
+      path: z.string().min(1),
+      sha256: Sha256,
+      /**
+       * 原本のうち、使った部分（表など）のハッシュ。ページの飾り（配信元が差し込む、取得のたびに変わるスクリプトなど）
+       * に左右されずに「中身が変わったか」を判断するため。ないときは sha256 で判断する
+       */
+      contentSha256: Sha256.optional(),
+    })
+    .optional(),
   licenseId: LicenseId,
 });
 export type Source = z.infer<typeof Source>;
