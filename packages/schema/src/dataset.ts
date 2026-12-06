@@ -2,7 +2,15 @@ import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
 import { Lens } from "./lens.ts";
 import { Membership } from "./membership.ts";
-import { Committee, District, Election, Faction, Party, Role } from "./organization.ts";
+import {
+  Committee,
+  District,
+  Election,
+  ElectionPartyResult,
+  Faction,
+  Party,
+  Role,
+} from "./organization.ts";
 import { Person } from "./person.ts";
 import { PostalTable, Prefecture } from "./postal.ts";
 import { IsoDate, Sha256 } from "./primitives.ts";
@@ -38,6 +46,8 @@ export type Dataset = {
   chambers: Chamber[];
   parties: Party[];
   elections: Election[];
+  /** 選挙の党派別の結果（院ごとのファイル） */
+  electionResults: ElectionPartyResult[];
   lenses: Lens[];
   factions: Faction[];
   districts: District[];
@@ -68,5 +78,6 @@ export const FILE_SCHEMAS = {
   "{chamber}/districts.json": z.array(District),
   "{chamber}/committees.json": z.array(Committee),
   "{chamber}/memberships.json": z.array(Membership),
+  "{chamber}/election-results.json": z.array(ElectionPartyResult),
   "people/{id}.json": Person,
 } as const;

@@ -75,6 +75,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.chambers,
       ds.parties,
       ds.elections,
+      ds.electionResults,
       ds.districts,
       ds.memberships,
       ds.people,
@@ -175,6 +176,25 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         err(`${where}: 候補が複数${multiple ? "なのに理由がない" : "でないのに理由がある"}`);
       }
     }
+  }
+
+  // --- 選挙の党派別の結果 ---
+  const electionById = new Map(ds.elections.map((e) => [e.id, e]));
+  const KINDS: Record<string, string[]> = {
+    "kokkai-shugiin": ["single-member", "pr-block"],
+    "kokkai-sangiin": ["councillor-prefectural", "councillor-national-pr"],
+  };
+  const seenResult = new Set<string>();
+  for (const r of ds.electionResults) {
+    const e = electionById.get(r.electionId);
+    const where = `election-results ${r.electionId} ${r.party} ${r.kind}`;
+    if (!e) err(`${where}: 選挙がない`);
+    else if (KINDS[e.chamberId] && !KINDS[e.chamberId]?.includes(r.kind)) {
+      err(`${where}: この院の選挙区の種類ではない`);
+    }
+    const key = `${r.electionId}|${r.party}|${r.kind}`;
+    if (seenResult.has(key)) err(`${where}: 重複`);
+    seenResult.add(key);
   }
 
   // --- 定数との整合 ---

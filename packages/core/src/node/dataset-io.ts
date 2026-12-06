@@ -11,6 +11,7 @@ import {
   type Dataset,
   District,
   Election,
+  ElectionPartyResult,
   Faction,
   Lens,
   Manifest,
@@ -108,20 +109,28 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   const districts: District[] = [];
   const committees: Committee[] = [];
   const memberships: Membership[] = [];
+  const electionResults: ElectionPartyResult[] = [];
   for (const chamber of chambers ?? []) {
     const assembly = assemblies?.find((a) => a.id === chamber.assemblyId);
     if (!assembly) continue;
     const cd = chamberDir(assembly, chamber);
-    const [f, d, c, m] = await Promise.all([
+    const [f, d, c, m, er] = await Promise.all([
       r(`${cd}/factions.json`, z.array(Faction)),
       r(`${cd}/districts.json`, z.array(District)),
       r(`${cd}/committees.json`, z.array(Committee)),
       r(`${cd}/memberships.json`, z.array(Membership)),
+      r(`${cd}/election-results.json`, z.array(ElectionPartyResult)),
     ]);
     factions.push(...(f ?? []));
     districts.push(...(d ?? []));
     committees.push(...(c ?? []));
     memberships.push(...(m ?? []));
+    for (const x of er ?? []) {
+      const e = elections?.find((y) => y.id === x.electionId);
+      if (e && e.chamberId !== chamber.id)
+        problems.push(`${cd}/election-results.json: ${x.electionId} は別の院の選挙`);
+      electionResults.push(x);
+    }
   }
 
   const people: Person[] = [];
@@ -160,6 +169,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     chambers,
     parties,
     elections,
+    electionResults,
     lenses,
     factions,
     districts,
@@ -212,6 +222,12 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
       [`${cd}/districts.json`, mine(ds.districts)],
       [`${cd}/committees.json`, mine(ds.committees)],
       [`${cd}/memberships.json`, mine(ds.memberships)],
+      [
+        `${cd}/election-results.json`,
+        ds.electionResults.filter(
+          (x) => ds.elections.find((e) => e.id === x.electionId)?.chamberId === chamber.id,
+        ),
+      ],
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
