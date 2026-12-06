@@ -8,7 +8,7 @@ import { findAll, type LawNode, textOf } from "../egov-law.ts";
 
 export const KOSHOKU_LAW_ID = "325AC1000000100";
 
-/** 都道府県（JIS X 0401）。名前は郵便番号データの都道府県名と照合して確かめる（build-districts） */
+/** 都道府県（JIS X 0401）。名前は郵便番号データの都道府県名と照合して確かめる（cli/build.ts） */
 export const PREFECTURES: readonly { code: string; name: string; slug: string }[] = [
   ["01", "北海道", "hokkaido"],
   ["02", "青森県", "aomori"],

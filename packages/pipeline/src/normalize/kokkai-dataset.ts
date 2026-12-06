@@ -86,6 +86,7 @@ export function assembleKokkaiDataset(args: {
   sources: Source[];
   chambers: Chamber[];
   districts: KokkaiDistricts;
+  elections?: Pick<Dataset, "elections" | "electionResults">;
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -101,14 +102,15 @@ export function assembleKokkaiDataset(args: {
       schemaVersion: 1,
       generatedAt,
       description:
-        "公式の出典から取得した実データ。いまは国会の院・都道府県・選挙区・郵便番号だけで、議員・政党・会派などは準備中（空）。",
+        "公式の出典から取得した実データ。いまは国会の院・都道府県・選挙区・郵便番号と、選挙の党派別の結果だけで、議員・政党・会派などは準備中（空）。",
     },
     sources,
     assemblies: [KOKKAI],
     prefectures: districts.prefectures,
     chambers,
     parties: [],
-    elections: [],
+    elections: args.elections?.elections ?? [],
+    electionResults: args.elections?.electionResults ?? [],
     lenses: [],
     factions: [],
     districts: districts.districts,

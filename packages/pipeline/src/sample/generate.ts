@@ -942,6 +942,7 @@ export function generateSampleDataset(): Dataset {
     chambers,
     parties,
     elections,
+    electionResults: [],
     lenses,
     factions,
     districts,

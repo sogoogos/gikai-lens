@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "id": "election-shugiin-51",
+    "chamberId": "kokkai-shugiin",
+    "name": "第51回衆議院議員総選挙",
+    "date": "2026-02-08",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-51"
+  },
+  {
+    "id": "election-shugiin-50",
+    "chamberId": "kokkai-shugiin",
+    "name": "第50回衆議院議員総選挙",
+    "date": "2024-10-27",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-50"
+  },
+  {
+    "id": "election-shugiin-49",
+    "chamberId": "kokkai-shugiin",
+    "name": "第49回衆議院議員総選挙",
+    "date": "2021-10-31",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-49"
+  },
+  {
+    "id": "election-shugiin-48",
+    "chamberId": "kokkai-shugiin",
+    "name": "第48回衆議院議員総選挙",
+    "date": "2017-10-22",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-48"
+  },
+  {
+    "id": "election-shugiin-47",
+    "chamberId": "kokkai-shugiin",
+    "name": "第47回衆議院議員総選挙",
+    "date": "2014-12-14",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-47"
+  },
+  {
+    "id": "election-shugiin-46",
+    "chamberId": "kokkai-shugiin",
+    "name": "第46回衆議院議員総選挙",
+    "date": "2012-12-16",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-46"
+  },
+  {
+    "id": "election-shugiin-45",
+    "chamberId": "kokkai-shugiin",
+    "name": "第45回衆議院議員総選挙",
+    "date": "2009-08-30",
+    "kind": "general",
+    "sourceId": "src-soumu-shugiin-45"
+  },
+  {
+    "id": "election-sangiin-27",
+    "chamberId": "kokkai-sangiin",
+    "name": "第27回参議院議員通常選挙",
+    "date": "2025-07-20",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-27"
+  },
+  {
+    "id": "election-sangiin-26",
+    "chamberId": "kokkai-sangiin",
+    "name": "第26回参議院議員通常選挙",
+    "date": "2022-07-10",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-26"
+  },
+  {
+    "id": "election-sangiin-25",
+    "chamberId": "kokkai-sangiin",
+    "name": "第25回参議院議員通常選挙",
+    "date": "2019-07-21",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-25"
+  },
+  {
+    "id": "election-sangiin-24",
+    "chamberId": "kokkai-sangiin",
+    "name": "第24回参議院議員通常選挙",
+    "date": "2016-07-10",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-24"
+  },
+  {
+    "id": "election-sangiin-23",
+    "chamberId": "kokkai-sangiin",
+    "name": "第23回参議院議員通常選挙",
+    "date": "2013-07-21",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-23"
+  },
+  {
+    "id": "election-sangiin-22",
+    "chamberId": "kokkai-sangiin",
+    "name": "第22回参議院議員通常選挙",
+    "date": "2010-07-11",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-22"
+  },
+  {
+    "id": "election-sangiin-21",
+    "chamberId": "kokkai-sangiin",
+    "name": "第21回参議院議員通常選挙",
+    "date": "2007-07-29",
+    "kind": "regular",
+    "sourceId": "src-soumu-sangiin-21"
+  }
+]

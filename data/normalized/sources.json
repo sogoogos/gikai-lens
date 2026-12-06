@@ -34,5 +34,677 @@
       "sha256": "cfb4a02667303d3afb20676987185823da97c982dd3c740aa3f9c2282a981517"
     },
     "licenseId": "cc-by-4.0"
+  },
+  {
+    "id": "src-soumu-shugiin-51",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin51/index.html",
+    "title": "第51回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin51/index.html",
+      "sha256": "210b2690476791555f5e41addff9ba20c273a29de64d70fec34d39ae241c195d"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-51-seats",
+    "url": "https://www.soumu.go.jp/main_content/001061475.xlsx",
+    "title": "第51回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001061475.xlsx",
+      "sha256": "04066fb2059eb7b47531d7384db57877e20893aada22872275a11a32306defff"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-51-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/001061478.xlsx",
+    "title": "第51回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001061478.xlsx",
+      "sha256": "4de993a75ed39273b9d877a0e9e013bd1a598875e57524b29f713b0c4d98155d"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-51-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/001061479.xlsx",
+    "title": "第51回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001061479.xlsx",
+      "sha256": "4b30706b5ac45e642c5036885584f70783cd21527f7149ef9b8561ff80a654b5"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-50",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin50/index.html",
+    "title": "第50回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin50/index.html",
+      "sha256": "9d4d994685322357a6e11d1264ab9b8ce11a70079cbc3eb3da9695f3323767cc"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-50-seats",
+    "url": "https://www.soumu.go.jp/main_content/000979122.xls",
+    "title": "第50回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000979122.xls",
+      "sha256": "420dd060d9be7556fede8ac34b4980d5f229806244f3fba4e5cff463133f643b"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-50-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000979125.xls",
+    "title": "第50回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000979125.xls",
+      "sha256": "b60af74ec8f20afd691561d178396a45057195046d79a322faa7710f1a7703a3"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-50-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000979126.xls",
+    "title": "第50回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000979126.xls",
+      "sha256": "895d4993736f7107dca65793d5c6e1df1724b161e865bfea0959c70b2987e1af"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin49/index.html",
+    "title": "第49回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin49/index.html",
+      "sha256": "76792fee9bef8b8e773cf44be68122fa58c18b3981306c86d76622a337686d39"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49-seats",
+    "url": "https://www.soumu.go.jp/main_content/000776967.xls",
+    "title": "第49回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000776967.xls",
+      "sha256": "d203497625d4593c6b414e99a8148f405f5684e99302a2a456ddad6ae44b692c"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000776970.xls",
+    "title": "第49回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000776970.xls",
+      "sha256": "16e1e767c31be9324801cdd5d67584ff69a83ddb489d1c8b92825a95d71a9ebf"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000776971.xlsx",
+    "title": "第49回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000776971.xlsx",
+      "sha256": "9470f386a2ae0b86fa851c075806f60771dc0c08193f3a8a580c8e9397f096e7"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-48",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin48/index.html",
+    "title": "第48回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin48/index.html",
+      "sha256": "e39da176eb4d6f64df6eb5de41bd3742a012494d8cfe153746112d4acfb2a8ea"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-48-seats",
+    "url": "https://www.soumu.go.jp/main_content/000516719.xls",
+    "title": "第48回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000516719.xls",
+      "sha256": "cf5f41823da6b90ee014d35c186c0daf4ef9243e1f410f7f9841fabcf2512c5a"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-48-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000516722.xls",
+    "title": "第48回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000516722.xls",
+      "sha256": "716720efd40693bd8c1df1a97dd96a5bf8b1cad817465370217c7874bdb86215"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-48-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000516723.xls",
+    "title": "第48回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000516723.xls",
+      "sha256": "ade5dc3ae00e507fe60203ba7e9e250ec8658d210af55ec3b5cd0fe692315be1"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin47/index.html",
+    "title": "第47回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin47/index.html",
+      "sha256": "84f8bdf1f23ec6f9f3e964bf3f3b6ddbed80f9e8679a2396014f183892f4357c"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47-seats",
+    "url": "https://www.soumu.go.jp/main_content/000328943.xls",
+    "title": "第47回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000328943.xls",
+      "sha256": "1055388f5c5de36883807084ae5b5656d11ae560d25812ba4d8eddbd38ddbf61"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000328946.xls",
+    "title": "第47回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000328946.xls",
+      "sha256": "baec13e5387b0af32c060762073dd29db76b71a82b26cb32bcf2384859eea323"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000328947.xls",
+    "title": "第47回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000328947.xls",
+      "sha256": "4e52ef1862bca802c56e2b4429d97a8f87c86fa87e7d595f78469e58ec9fe3ca"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-46",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin46/index.html",
+    "title": "第46回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin46/index.html",
+      "sha256": "adca521a237a34b47c860e11cfe3db00937da69b8f5e40b67dfc8ffe02c55942"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-46-seats",
+    "url": "https://www.soumu.go.jp/main_content/000194183.xls",
+    "title": "第46回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000194183.xls",
+      "sha256": "c2a86f26449b8ce17e4e1fd617b1d66678e4cb4f878de68e2089c7c72d741f97"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-46-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000194186.xls",
+    "title": "第46回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000194186.xls",
+      "sha256": "662534d839ce6df9619be05b5f42e8d347cd7eb1dc57d31e855215f89726583b"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-46-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000194187.xls",
+    "title": "第46回衆議院議員総選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000194187.xls",
+      "sha256": "50b21a817236f209a224099fc73675f77f40a429c651617e7675557e8b459d0c"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin45/index.html",
+    "title": "第45回衆議院議員総選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/shugiin45/index.html",
+      "sha256": "e908ba3a8885601b0042ad9df09d9879843a7f66617ce9b71da55d511f11e3cf"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45-seats",
+    "url": "https://www.soumu.go.jp/main_content/000037622.xls",
+    "title": "第45回衆議院議員総選挙 速報結果：届出政党等別男女別新前元別当選人数（小選挙区、比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000037622.xls",
+      "sha256": "78c8f83f900b879072cfe63a20ce5594c3302b7cfe4492eafd2fcc666e4bdbea"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45-votes-single",
+    "url": "https://www.soumu.go.jp/main_content/000037627.xls",
+    "title": "第45回衆議院議員総選挙 速報結果：届出政党等別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000037627.xls",
+      "sha256": "b6c32d90df0d6a55e711eedcc875f98fa5ae00afd217cacc326c2b1350d4fd9e"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000037629.xls",
+    "title": "第45回衆議院議員総選挙 速報結果：党派別得票数（比例）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000037629.xls",
+      "sha256": "375c255ab86dd0ce6f02bd0a0843517179c72473fdd9c1788aac4a2e4635ec10"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-27",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin27/index.html",
+    "title": "第27回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin27/index.html",
+      "sha256": "0c789c6e56f9872c03c074f374465f61e33211f708c971d2e062064d0a22e6cd"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-27-seats",
+    "url": "https://www.soumu.go.jp/main_content/001027813.xlsx",
+    "title": "第27回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001027813.xlsx",
+      "sha256": "c3399eb9bf7a8819a5cce294d87af57ad9ba91ae948a2494d586931c9f167040"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-27-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/001027815.xlsx",
+    "title": "第27回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001027815.xlsx",
+      "sha256": "1618a3f9aac29b2b770aea3df572d1a3c95d7f78e84dfea4f3e16a46a5ad381d"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-27-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/001027816.xlsx",
+    "title": "第27回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/001027816.xlsx",
+      "sha256": "db87c63939ba115dfec50501933ace9a4a795c9bf88c54b1abb43e1c19a31d90"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin26/index.html",
+    "title": "第26回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin26/index.html",
+      "sha256": "a731b44ca4619dcd6baa51a741f46818b213ecb584d5f4a82fd5a4b2281f6188"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26-seats",
+    "url": "https://www.soumu.go.jp/main_content/000825825.xls",
+    "title": "第26回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000825825.xls",
+      "sha256": "45fbeeddba9525859bc3500df98805aea591357b55da5cff6e17cd5d96b1901b"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000825827.xls",
+    "title": "第26回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000825827.xls",
+      "sha256": "78bf74ecfe740b5100d686c3964f4bda65e4eeabbb482c3576fc37fd82297bf7"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000825829.xls",
+    "title": "第26回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000825829.xls",
+      "sha256": "09869b4fdd9b6147552f3642bff94c35b3ac016d5340f369caa4e5a84e10459c"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-25",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin25/index.html",
+    "title": "第25回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin25/index.html",
+      "sha256": "e63039eacd611a87133dd9157c7c5fe6a54722e118e455d9e77bddc461b4609a"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-25-seats",
+    "url": "https://www.soumu.go.jp/main_content/000636671.xls",
+    "title": "第25回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000636671.xls",
+      "sha256": "8a3cc1d5b98686c81abbc39276c1581e0ff857141500d6223e305623e2aca919"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-25-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000636673.xls",
+    "title": "第25回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000636673.xls",
+      "sha256": "1c65609579106f9127be6f27743bb21e2a5d810f89a51452096badab579f5704"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-25-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000636674.xls",
+    "title": "第25回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000636674.xls",
+      "sha256": "a509296141b6285388d21a72b8c9dff9d2a8d530195bc238405a0177738c8463"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin24/index.html",
+    "title": "第24回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin24/index.html",
+      "sha256": "21b802abecb19d400995291e0427fbb9832aafa30b145cd601ae6b62d152073a"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24-seats",
+    "url": "https://www.soumu.go.jp/main_content/000430606.xls",
+    "title": "第24回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000430606.xls",
+      "sha256": "cdd0cf49560666e0d8fa616cab26b84803fe2b8df30ea5c756fa3539d4a6ae92"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000430608.xls",
+    "title": "第24回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000430608.xls",
+      "sha256": "06a19b2c688dcf48e8a8c255b2b38f919c0fa3ac1b20bbbf8832dbf83002f761"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000430609.xls",
+    "title": "第24回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000430609.xls",
+      "sha256": "b3326f149b475819ed9eee2351b370fb7f2cfdb6a8cc27f924ed4b51523b9c59"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-23",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin23/index.html",
+    "title": "第23回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin23/index.html",
+      "sha256": "6e0e9cef02a675a077b84ff2724bb3ab49f84b3aa239cc6d04be22649c2f8c57"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-23-seats",
+    "url": "https://www.soumu.go.jp/main_content/000244365.xls",
+    "title": "第23回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000244365.xls",
+      "sha256": "76729a7c220cee7dafd8807aa7d2bbfb6635d80fb0c50bf21fa2558e381dc6ec"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-23-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000244367.xls",
+    "title": "第23回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000244367.xls",
+      "sha256": "eb77b7d67fa91bafa08d69ebc175837353891f43f82dbea735b30035a3e82a88"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-23-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000244368.xls",
+    "title": "第23回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000244368.xls",
+      "sha256": "4b42930b9a8fd13009305fb591eaf665a8139aea782286b098711dfadc117a35"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-22",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin22/index_1.html",
+    "title": "第22回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin22/index_1.html",
+      "sha256": "1fb2828cd0b38b0da2c89aa5decd013d6b3917b0b5cc437d2f56ff89420c1c5a"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-22-seats",
+    "url": "https://www.soumu.go.jp/main_content/000074805.xls",
+    "title": "第22回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000074805.xls",
+      "sha256": "8c34f9308574d9c1e84c9fd1568766009edae2f0f5a095fdb6da05dc26c44c69"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-22-votes-pr",
+    "url": "https://www.soumu.go.jp/main_content/000074807.xls",
+    "title": "第22回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000074807.xls",
+      "sha256": "213efb078b4d00693ccc92e0fcc3fbe175edceed8d8a2cd628ae557437e4ba2e"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-22-votes-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000074808.xls",
+    "title": "第22回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000074808.xls",
+      "sha256": "f89e17afb96ae692836f0283327828dd50ef5fda7dbf94751e2922675535537b"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/index.html",
+    "title": "第21回参議院議員通常選挙 速報結果",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin21/index.html",
+      "sha256": "69e5af9d8f4e0b5decc7aebfac7d551c96a72286f63d28a8dc2a613a39afdc49"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21-seats",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_1.xls",
+    "title": "第21回参議院議員通常選挙 速報結果：党派別男女別新前元別当選人数（比例代表、選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_1.xls",
+      "sha256": "c866f94cb994c83c383ae05a8c48e0778dc1b408e2f21ef2bd4235360cbdefc8"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21-votes-pr",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_3.xls",
+    "title": "第21回参議院議員通常選挙 速報結果：党派別得票数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_3.xls",
+      "sha256": "552b48bb6919514ab10d3a72490efcbed3f1e3f2a30e41a85e84d57bebf17fb9"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21-votes-prefectural",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_4.xls",
+    "title": "第21回参議院議員通常選挙 速報結果：党派別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-06/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_4.xls",
+      "sha256": "6be9c177dbefea643a6b9f1bafef68b2303a1aa649d1573bf8ee261e08cac5a3"
+    },
+    "licenseId": "pdl-1.0"
   }
 ]

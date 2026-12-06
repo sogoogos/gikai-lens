@@ -1,0 +1,5391 @@
+[
+  {
+    "electionId": "election-shugiin-51",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 17,
+          "female": 9,
+          "total": 26
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 2,
+          "total": 18
+        },
+        "former": {
+          "male": 20,
+          "female": 3,
+          "total": 23
+        },
+        "total": {
+          "male": 53,
+          "female": 14,
+          "total": 67
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 21026140,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "中道改革連合",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 28,
+          "female": 7,
+          "total": 35
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 34,
+          "female": 8,
+          "total": 42
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 10438802,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本維新の会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "former": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "total": {
+          "male": 15,
+          "female": 1,
+          "total": 16
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 4943330,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "国民民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 15,
+          "female": 5,
+          "total": 20
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 5572951,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "参政党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 6,
+          "total": 13
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 8,
+          "total": 15
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 4260620,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 2519811,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "れいわ新選組",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 1672500,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "減税日本・ゆうこく連合",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 814874,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本保守党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 1455563,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 728602,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "チームみらい",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 2,
+          "total": 10
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 9,
+          "female": 2,
+          "total": 11
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 3813750,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "安楽死制度を考える会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 13014,
+      "sourceId": "src-soumu-shugiin-51-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 34,
+          "female": 6,
+          "total": 40
+        },
+        "incumbent": {
+          "male": 159,
+          "female": 17,
+          "total": 176
+        },
+        "former": {
+          "male": 30,
+          "female": 2,
+          "total": 32
+        },
+        "total": {
+          "male": 223,
+          "female": 25,
+          "total": 248
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 27710493.452,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "中道改革連合",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 12209641.795,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本維新の会",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 19,
+          "female": 0,
+          "total": 19
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 20,
+          "female": 0,
+          "total": 20
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 3742160.59,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "国民民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 3,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 3,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 4243282.144,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "参政党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 3924223.604,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 2283885.37,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "れいわ新選組",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 255496,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "減税日本・ゆうこく連合",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 354617,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "日本保守党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 97753,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 148666,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "チームみらい",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 156853,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 1253346,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-51",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-51-seats"
+    },
+    "votes": {
+      "value": 66308,
+      "sourceId": "src-soumu-shugiin-51-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 47,
+          "female": 4,
+          "total": 51
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 53,
+          "female": 6,
+          "total": 59
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 14582690,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "立憲民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 16,
+          "female": 9,
+          "total": 25
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "former": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "total": {
+          "male": 33,
+          "female": 11,
+          "total": 44
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 11565122.62,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "日本維新の会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 2,
+          "total": 11
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 11,
+          "female": 4,
+          "total": 15
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 5105127,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 2,
+          "total": 16
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 16,
+          "female": 4,
+          "total": 20
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 5964415,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 3362966,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "国民民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 12,
+          "female": 2,
+          "total": 14
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 14,
+          "female": 3,
+          "total": 17
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 6171533.489,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "れいわ新選組",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 3805060,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 934598,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "参政党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 1870347,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "みんなでつくる党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 23784,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "安楽死制度を考える会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 18455,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "日本保守党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 1145622,
+      "sourceId": "src-soumu-shugiin-50-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 113,
+          "female": 12,
+          "total": 125
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 119,
+          "female": 13,
+          "total": 132
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 20867762.299,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "立憲民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 4,
+          "total": 14
+        },
+        "incumbent": {
+          "male": 69,
+          "female": 14,
+          "total": 83
+        },
+        "former": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "total": {
+          "male": 85,
+          "female": 19,
+          "total": 104
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 15740860.279,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "日本維新の会",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 17,
+          "female": 0,
+          "total": 17
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 23,
+          "female": 0,
+          "total": 23
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 6048103.652,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 730401,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 3695806.959,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "国民民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 8,
+          "female": 3,
+          "total": 11
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 2349583.745,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "れいわ新選組",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 425445.111,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 283287.429,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "参政党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 1357189.159,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "みんなでつくる党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 29275,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "政党等所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-50-votes-single",
+      "note": "得票数の表にこの名前がない"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        }
+      },
+      "sourceId": "src-soumu-shugiin-50-seats"
+    },
+    "votes": {
+      "value": 2534571.071,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-50-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 199592.248,
+      "sourceId": "src-soumu-shugiin-50-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 1,
+          "total": 11
+        },
+        "incumbent": {
+          "male": 56,
+          "female": 4,
+          "total": 60
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 66,
+          "female": 6,
+          "total": 72
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 19914883,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "立憲民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 24,
+          "female": 3,
+          "total": 27
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 35,
+          "female": 4,
+          "total": 39
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 11492094.722000001,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 3,
+          "total": 11
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 19,
+          "female": 4,
+          "total": 23
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 7114282,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "日本維新の会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 17,
+          "female": 3,
+          "total": 20
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "total": {
+          "male": 21,
+          "female": 4,
+          "total": 25
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 8050830,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 4166076,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "国民民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 2593396.2409999995,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "ＮＨＫと裁判してる党弁護士法７２条違反で",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 796788,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "れいわ新選組",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 2215648,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 1018588,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "支持政党なし",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 46142,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "日本第一党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 33661,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "新党やまと",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 16970,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "政権交代によるコロナ対策強化新党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 6620,
+      "sourceId": "src-soumu-shugiin-49-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 21,
+          "female": 1,
+          "total": 22
+        },
+        "incumbent": {
+          "male": 151,
+          "female": 13,
+          "total": 164
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 173,
+          "female": 14,
+          "total": 187
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 27626235.498,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "立憲民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 40,
+          "female": 7,
+          "total": 47
+        },
+        "former": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "total": {
+          "male": 48,
+          "female": 9,
+          "total": 57
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 17215621.45,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 872931,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "日本維新の会",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 16,
+          "female": 0,
+          "total": 16
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 4802793,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 2639631,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "国民民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 1246812,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "ＮＨＫと裁判してる党弁護士法７２条違反で",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 150542.18,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "れいわ新選組",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 248280,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 313193,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "total": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        }
+      },
+      "sourceId": "src-soumu-shugiin-49-seats"
+    },
+    "votes": {
+      "value": 2269167.814,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-49",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 71826,
+      "sourceId": "src-soumu-shugiin-49-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 0,
+          "total": 10
+        },
+        "incumbent": {
+          "male": 45,
+          "female": 7,
+          "total": 52
+        },
+        "former": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "total": {
+          "male": 58,
+          "female": 8,
+          "total": 66
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 18555717,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "立憲民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 13,
+          "female": 7,
+          "total": 20
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 14,
+          "female": 0,
+          "total": 14
+        },
+        "total": {
+          "male": 30,
+          "female": 7,
+          "total": 37
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 11084890,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "希望の党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 1,
+          "total": 17
+        },
+        "former": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "total": {
+          "male": 31,
+          "female": 1,
+          "total": 32
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 9677524,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 3,
+          "total": 19
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 17,
+          "female": 4,
+          "total": 21
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 6977712,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 3,
+          "total": 11
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 8,
+          "female": 3,
+          "total": 11
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 4404081,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "日本維新の会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 3387097,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 941324,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "日本のこころ",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 85552,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "幸福実現党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 292084,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "新党大地",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 226552,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "支持政党なし",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 125019,
+      "sourceId": "src-soumu-shugiin-48-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 194,
+          "female": 11,
+          "total": 205
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 203,
+          "female": 12,
+          "total": 215
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 26500776.635,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "立憲民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 12,
+          "female": 5,
+          "total": 17
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 4726326.078,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "希望の党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 0,
+          "total": 14
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 17,
+          "female": 1,
+          "total": 18
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 11437601.615,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 832453,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 4998932.309,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "日本維新の会",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 1765053.396,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 634770,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 20,
+          "female": 5,
+          "total": 25
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 21,
+          "female": 5,
+          "total": 26
+        }
+      },
+      "sourceId": "src-soumu-shugiin-48-seats"
+    },
+    "votes": {
+      "value": 4315027.92,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-48-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 211251.998,
+      "sourceId": "src-soumu-shugiin-48-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        },
+        "incumbent": {
+          "male": 49,
+          "female": 6,
+          "total": 55
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 59,
+          "female": 9,
+          "total": 68
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 17658916,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 17,
+          "female": 5,
+          "total": 22
+        },
+        "former": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        },
+        "total": {
+          "male": 28,
+          "female": 7,
+          "total": 35
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 9775991,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "維新の党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 1,
+          "total": 15
+        },
+        "former": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "total": {
+          "male": 28,
+          "female": 2,
+          "total": 30
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 8382699,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 19,
+          "female": 3,
+          "total": 22
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 23,
+          "female": 3,
+          "total": 26
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 7314236,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 9,
+          "female": 5,
+          "total": 14
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 14,
+          "female": 6,
+          "total": 20
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 6062962,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "次世代の党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 1414919,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 1314441,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "生活の党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 1028721,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "新党改革",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 16597,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "幸福実現党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 260111,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "支持政党なし",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 104854,
+      "sourceId": "src-soumu-shugiin-47-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 204,
+          "female": 14,
+          "total": 218
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 206,
+          "female": 16,
+          "total": 222
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 25461448.922,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 32,
+          "female": 1,
+          "total": 33
+        },
+        "former": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "total": {
+          "male": 36,
+          "female": 2,
+          "total": 38
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 11916849.274,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "維新の党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 0,
+          "total": 11
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 11,
+          "female": 0,
+          "total": 11
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 4319645.823,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 765390,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 7040169.793,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "次世代の党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 947395.994,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 419347,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "生活の党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 514575,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-47-seats"
+    },
+    "votes": {
+      "value": 1511242.152,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 43726,
+      "sourceId": "src-soumu-shugiin-47-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 38,
+          "female": 4,
+          "total": 42
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        },
+        "former": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "total": {
+          "male": 50,
+          "female": 7,
+          "total": 57
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 16624457,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 27,
+          "female": 3,
+          "total": 30
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 27,
+          "female": 3,
+          "total": 30
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 9628653,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本維新の会",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 24,
+          "female": 5,
+          "total": 29
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "total": {
+          "male": 35,
+          "female": 5,
+          "total": 40
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 12262228,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 2,
+          "total": 13
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 19,
+          "female": 3,
+          "total": 22
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 7116474,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "みんなの党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 14,
+          "female": 0,
+          "total": 14
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 5245586,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本未来の党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 3423915,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 3689159,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 1420790,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "新党大地",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 346848,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "国民新党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 70847,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "新党改革",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 134781,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "幸福実現党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 216150,
+      "sourceId": "src-soumu-shugiin-46-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 70,
+          "female": 7,
+          "total": 77
+        },
+        "incumbent": {
+          "male": 95,
+          "female": 5,
+          "total": 100
+        },
+        "former": {
+          "male": 56,
+          "female": 4,
+          "total": 60
+        },
+        "total": {
+          "male": 221,
+          "female": 16,
+          "total": 237
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 25643309.437,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 26,
+          "female": 0,
+          "total": 26
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 27,
+          "female": 0,
+          "total": 27
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 13598773.592,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本維新の会",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 0,
+          "total": 10
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 14,
+          "female": 0,
+          "total": 14
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 6942353.536,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "total": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 885881,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "みんなの党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 2807244.61,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本未来の党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 2992365.627,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 4700289.803,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 451762.273,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "新党大地",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 315604,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "国民新党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 117185,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-shugiin-46-seats"
+    },
+    "votes": {
+      "value": 1006468.027,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 165331,
+      "sourceId": "src-soumu-shugiin-46-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 56,
+          "female": 16,
+          "total": 72
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "former": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "total": {
+          "male": 68,
+          "female": 19,
+          "total": 87
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 29844799,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "自由民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 47,
+          "female": 6,
+          "total": 53
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 49,
+          "female": 6,
+          "total": 55
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 18810217,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "公明党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 3,
+          "total": 19
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 18,
+          "female": 3,
+          "total": 21
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 8054007,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "日本共産党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 4943886,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "社会民主党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 3006160,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "みんなの党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 3005199,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "国民新党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 1219767,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "新党日本",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 528171,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "新党大地",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 433122,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "幸福実現党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 459387,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "改革クラブ",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 58141,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "新党本質",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 7399,
+      "sourceId": "src-soumu-shugiin-45-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 61,
+          "female": 10,
+          "total": 71
+        },
+        "incumbent": {
+          "male": 99,
+          "female": 8,
+          "total": 107
+        },
+        "former": {
+          "male": 40,
+          "female": 3,
+          "total": 43
+        },
+        "total": {
+          "male": 200,
+          "female": 21,
+          "total": 221
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 33475334.854,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "自由民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 59,
+          "female": 2,
+          "total": 61
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 62,
+          "female": 2,
+          "total": 64
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 27301982.074,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "公明党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 782984,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "日本共産党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 2978354.131,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "社会民主党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 1376739,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "みんなの党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 615244,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "国民新党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 730570,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "新党日本",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 220223,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "改革クラブ",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 36650,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-soumu-shugiin-45-seats"
+    },
+    "votes": {
+      "value": 1986055.873,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-45-seats",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 1077543.003,
+      "sourceId": "src-soumu-shugiin-45-votes-single"
+    }
+  }
+]
