@@ -14,7 +14,11 @@ import {
   primaryMembership,
   resolveSource,
 } from "../../lib/data.ts";
-import type { PostalPayload } from "../../lib/postal-lookup.ts";
+import {
+  encodePostalAreas,
+  type PostalAreaInput,
+  type PostalPayload,
+} from "../../lib/postal-lookup.ts";
 import { urls } from "../../lib/urls.ts";
 
 export const GET: APIRoute = () => {
@@ -65,29 +69,27 @@ export const GET: APIRoute = () => {
     return districts.length - 1;
   };
 
-  const areas: PostalPayload["areas"] = ds.postal.flatMap((t) => {
+  const areas: PostalAreaInput[] = ds.postal.flatMap((t) => {
     const pref = prefByCode.get(t.prefCode)?.name ?? "";
-    return t.areas.map((a): PostalPayload["areas"][number] => {
-      const row: [string, string, string, number[]] = [
-        a.postalCode,
-        `${pref} ${a.municipalityName}`,
-        a.townName,
-        a.districtIds.map(districtIdx),
-      ];
-      return a.ambiguity ? [...row, a.ambiguity] : row;
-    });
+    return t.areas.map((a) => ({
+      postal: a.postalCode,
+      place: `${pref} ${a.municipalityName}`,
+      town: a.townName,
+      districts: a.districtIds.map(districtIdx),
+      ambiguity: a.ambiguity,
+    }));
   });
 
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
-    v: 2,
+    v: 3,
     sources: sourceIds.map((id) => {
       const s = resolveSource(id);
       return { title: s.title, url: s.url, retrievedAt: s.retrievedAt };
     }),
     districts,
     members,
-    areas,
+    ...encodePostalAreas(areas),
   };
   return new Response(JSON.stringify(payload), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
