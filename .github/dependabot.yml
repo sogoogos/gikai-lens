@@ -11,6 +11,10 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
+    ignore:
+      # astro check が TypeScript 7 に未対応のため 6 系に留める。Astro が対応したらこの指定を外す
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
