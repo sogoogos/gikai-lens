@@ -26,7 +26,7 @@ packages/schema/     zod によるデータスキーマ（web と pipeline で�
 packages/core/       議席配置・レンズ判定・年齢・slug などの純粋関数
 packages/pipeline/   データの取得・検証・サンプル生成
 data/sample/         架空のサンプルデータ
-data/normalized/     検証済みの実データ（いまは選挙区・郵便番号だけ）
+data/normalized/     検証済みの実データ（いまは選挙区・郵便番号・選挙の党派別の結果だけ）
 data/schema/         データの JSON Schema
 docs/                編集方針・データの出典・計画
 ```

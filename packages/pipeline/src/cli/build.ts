@@ -1,6 +1,8 @@
 /**
- * 公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表から、選挙区と「郵便番号 → 選挙区」を組み立てて確かめる。
- *   pnpm data:build:districts
+ * 実データ（data/normalized/）を組み立てて確かめる。
+ *   選挙区と「郵便番号 → 選挙区」：公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表
+ *   選挙と党派別の結果：総務省の速報結果
+ *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
@@ -16,6 +18,7 @@ import {
 } from "@gikai-lens/core/node";
 import { PageLastmod, Source } from "@gikai-lens/schema";
 import { z } from "zod";
+import { buildElections } from "../build/elections.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -354,7 +357,20 @@ const out = buildKokkaiDistricts({
 });
 for (const p of checkKokkaiDistricts(out, seats)) problems.push(p);
 
-// 7. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+// 7. 選挙と党派別の結果（総務省の速報結果）
+console.log("\n選挙の党派別の結果（総務省の速報結果）：");
+const el = await buildElections(fetcher, repoRoot);
+for (const p of el.problems) problems.push(p);
+for (const e of el.elections) {
+  const rs = el.electionResults.filter((r) => r.electionId === e.id);
+  const seats = rs.reduce((n, r) => n + (r.elected.value?.total.total ?? 0), 0);
+  console.log(
+    `  ${e.name}（${e.date}）：党派 ${new Set(rs.map((r) => r.party)).size}・当選 ${seats}`,
+  );
+}
+for (const s of el.skipped) console.log(`  取り込まない：${s}`);
+
+// 8. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const readPrev = async <T extends z.ZodType>(
   file: string,
   schema: T,
@@ -368,13 +384,14 @@ const readPrev = async <T extends z.ZodType>(
 const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
 const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
 const draft = assembleKokkaiDataset({
-  sources: keepUnchangedSources(sources, prevSources),
+  sources: keepUnchangedSources([...sources, ...el.sources], prevSources),
   chambers: kokkaiChambers(
     seats,
     { shugiin: since.shugiinSeats, sangiin: since.sangiinSeats },
     "src-egov-koshoku",
   ),
   districts: out,
+  elections: { elections: el.elections, electionResults: el.electionResults },
   pageLastmod: {},
 });
 const refDate = draft.manifest.generatedAt;
@@ -389,7 +406,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-// 8. 書き出して、読み直して確かめる
+// 9. 書き出して、読み直して確かめる
 await writeDataset(outDir, ds);
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];
@@ -400,13 +417,14 @@ if (again.length > 0) {
 }
 const changed = ds.sources.filter((s) => !prevSources.some((p) => p.raw?.sha256 === s.raw?.sha256));
 console.log(
-  `\n書き出し：${relative(repoRoot, outDir)}/（選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、データの日付 ${refDate}）`,
+  `\n書き出し：${relative(repoRoot, outDir)}/（選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}、データの日付 ${refDate}）`,
 );
+const ids = changed.map((s) => s.id);
 console.log(
   changed.length > 0
-    ? `中身が変わった出典：${changed.map((s) => s.id).join("、")}`
+    ? `中身が変わった・新しい出典 ${changed.length}件：${ids.slice(0, 6).join("、")}${ids.length > 6 ? " ほか" : ""}`
     : "出典の中身は前回と同じ",
 );
 console.log(
-  "確認：OK（第四条の定数と別表の合計、郵便番号から全選挙区に届くこと、スキーマ、整合性）",
+  "確認：OK（第四条の定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、スキーマ、整合性）",
 );

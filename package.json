@@ -21,7 +21,7 @@
     "data:validate": "node packages/pipeline/src/cli/validate.ts",
     "data:json-schema": "node packages/pipeline/src/cli/export-json-schema.ts",
     "data:fetch:japanpost": "node packages/pipeline/src/cli/fetch-japanpost.ts",
-    "data:build:districts": "node packages/pipeline/src/cli/build-districts.ts",
+    "data:build": "node packages/pipeline/src/cli/build.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate data/sample && pnpm build"
   },
   "devDependencies": {
