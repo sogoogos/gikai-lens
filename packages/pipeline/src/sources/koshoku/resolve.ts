@@ -23,18 +23,22 @@ export interface TownRef {
 
 export type Coverage =
   | { kind: "whole" }
-  | { kind: "towns"; towns: TownRef[] }
+  /** text は法律の文言 */
+  | { kind: "towns"; towns: TownRef[]; text: string }
   /** 本庁管内・〇〇支所管内など、役所の管轄区域（町名では判別できない） */
   | { kind: "office"; name: string }
   /** 「第N区に属しない区域」 */
-  | { kind: "remainder"; except: number[] }
+  | { kind: "remainder"; except: number[]; text: string }
   /**
    * 別表の名前が今の市区町村名にない（指定都市の区の再編など）。公職選挙法第13条第3項により、
-   * 選挙区は行政区画が変わっても従前の区域のままなので、新しい区の名前からは決められない
+   * 選挙区は行政区画が変わっても原則として従前の区域のままなので、新しい区の名前からは決められない
    */
   | { kind: "renamed"; lawName: string }
-  /** 振興局・支庁の管内（所管区域の一覧で市町村を割り当てた） */
-  | { kind: "bureau"; name: string };
+  /**
+   * 振興局・支庁の管内。listed は所管区域の一覧で市町村を割り当てたもの。
+   * false は、管内を含む区が1つだけなので、名前で割り当てられなかった市町村をその区に入れたもの
+   */
+  | { kind: "bureau"; name: string; listed: boolean };
 
 export interface MuniCoverage {
   district: DistrictKey;
@@ -46,8 +50,8 @@ export interface CoverageIndex {
   byMuni: Map<string, MuniCoverage[]>;
   /** 振興局・支庁の管内（市町村の一覧が別表にない） */
   bureaus: { prefCode: string; prefName: string; name: string; district: DistrictKey }[];
-  /** 別表の名前が今の市区町村名にない区域 */
-  renamed: { prefCode: string; lawName: string; district: DistrictKey }[];
+  /** 別表の名前が今の市区町村名にない区域（partial は別表でさらに区域を限っているもの） */
+  renamed: { prefCode: string; lawName: string; district: DistrictKey; partial: boolean }[];
   warnings: string[];
 }
 
@@ -125,7 +129,7 @@ function parsePart(node: AreaNode): Coverage[] {
     const except = [...rem[1].matchAll(/第([一二三四五六七八九十]+)区/g)].map((x) =>
       kanjiNumber(x[1] ?? ""),
     );
-    return [{ kind: "remainder", except }];
+    return [{ kind: "remainder", except, text: node.text }];
   }
   if (node.text.endsWith("管内")) {
     // 管轄区域の中をさらに町名で限っている場合は、その町名で判別できる
@@ -133,7 +137,7 @@ function parsePart(node: AreaNode): Coverage[] {
     return node.children.flatMap(parsePart);
   }
   const towns = splitTopLevel(node.text).map(parseTownRef);
-  return [{ kind: "towns", towns }, ...node.children.flatMap(parsePart)];
+  return [{ kind: "towns", towns, text: node.text }, ...node.children.flatMap(parsePart)];
 }
 
 /**
@@ -184,7 +188,12 @@ export function buildCoverage(
         return;
       }
       if (prefix !== "") {
-        renamed.push({ prefCode: pref.code, lawName: prefix + node.text, district });
+        renamed.push({
+          prefCode: pref.code,
+          lawName: prefix + node.text,
+          district,
+          partial: node.children.length > 0,
+        });
         return;
       }
       warnings.push(
@@ -242,7 +251,9 @@ export function buildCoverage(
         }
         byBureau.set(key, b.name);
         if (byMuni.has(key)) continue; // 別表で名前を挙げて割り当て済み（市など）
-        byMuni.set(key, [{ district: b.district, coverage: { kind: "bureau", name: b.name } }]);
+        byMuni.set(key, [
+          { district: b.district, coverage: { kind: "bureau", name: b.name, listed: true } },
+        ]);
       }
     }
   }
@@ -262,7 +273,9 @@ export function buildCoverage(
       if (hasLists) warnings.push(`「${m}」は別表にも振興局・支庁の所管区域の一覧にもありません`);
       if (districts.size === 1) {
         const [only] = districts;
-        if (only) byMuni.set(key, [{ district: only, coverage: { kind: "whole" } }]);
+        const name = inPref.map((b) => b.name).join("・");
+        if (only)
+          byMuni.set(key, [{ district: only, coverage: { kind: "bureau", name, listed: false } }]);
       } else {
         byMuni.set(
           key,
