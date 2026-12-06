@@ -1,13 +1,41 @@
 import { describe, expect, it } from "vitest";
 import {
+  decodePostalRows,
+  encodePostalAreas,
   formatPostal,
   lookupPostal,
   normalizePostal,
+  type PostalAreaInput,
   type PostalPayload,
 } from "../src/lib/postal-lookup.ts";
 
+const area = (
+  postal: string,
+  place: string,
+  town: string,
+  districts: number[],
+  ambiguity?: PostalAreaInput["ambiguity"],
+): PostalAreaInput => ({ postal, place, town, districts, ambiguity });
+
+const AREAS: PostalAreaInput[] = [
+  // 郵便番号の順でなくても並べ直す。差が大きくても戻せる
+  area("9999999", "Z県 Z1村", "", [1, 2, 3]),
+  // 1つに決まる（町域名は配らない）
+  area("0000001", "A県 A1市", "本町", [0, 2, 3]),
+  // 市が2つの区にまたがり、郵便番号だけでは決まらない
+  area("0000002", "A県 A2市", "", [0, 1, 2, 3], ["unnamed-town"]),
+  // 同じ市でも町域で決まる
+  area("0000003", "A県 A2市", "東町", [1, 2, 3]),
+  // 同じ郵便番号が複数の町域に割り当てられ、町域ごとに区が違う
+  area("0000004", "A県 A3市", "北町", [0, 2, 3]),
+  area("0000004", "A県 A3市", "南町", [1, 2, 3]),
+  // 丁目で分かれる町域と、決まる町域が同じ郵便番号（町域名に「,」があっても戻せる）
+  area("0000005", "A県 A4市", "西町（1,2丁目）", [0, 1, 2, 3], ["split-by-chome"]),
+  area("0000005", "A県 A4市", "東町", [1, 2, 3]),
+];
+
 const payload: PostalPayload = {
-  v: 2,
+  v: 3,
   sources: [{ title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" }],
   districts: [
     { name: "A県第1区", kind: "single-member", chamber: "衆議院", url: "/a1/", members: [0] },
@@ -25,21 +53,40 @@ const payload: PostalPayload = {
     { name: "架空 一郎", kana: "かくう いちろう", faction: "A党", color: "c1", url: "/m1/" },
     { name: "見本 花子", kana: "みほん はなこ", faction: "B党", color: "c2", url: "/m2/" },
   ],
-  areas: [
-    // 1つに決まる
-    ["0000001", "A県 A1市", "", [0, 2, 3]],
-    // 市が2つの区にまたがり、郵便番号だけでは決まらない
-    ["0000002", "A県 A2市", "", [0, 1, 2, 3], ["unnamed-town"]],
-    // 同じ市でも町域で決まる
-    ["0000003", "A県 A2市", "東町", [1, 2, 3]],
-    // 同じ郵便番号が複数の町域に割り当てられ、町域ごとに区が違う
-    ["0000004", "A県 A3市", "北町", [0, 2, 3]],
-    ["0000004", "A県 A3市", "南町", [1, 2, 3]],
-    // 丁目で分かれる町域と、決まる町域が同じ郵便番号
-    ["0000005", "A県 A4市", "西町", [0, 1, 2, 3], ["split-by-chome"]],
-    ["0000005", "A県 A4市", "東町", [1, 2, 3]],
-  ],
+  ...encodePostalAreas(AREAS),
 };
+
+describe("配る形に詰める", () => {
+  it("郵便番号の順に並べ、市区町村と選挙区の組を表にする。展開すると元に戻る", () => {
+    expect(payload.places).toEqual(["A県 A1市", "A県 A2市", "A県 A3市", "A県 A4市", "Z県 Z1村"]);
+    expect(payload.sets.length).toBe(4);
+    expect(payload.rows.split("\n")[0]).toBe("1,0,0");
+    const rows = decodePostalRows(payload);
+    expect([...rows.keys()]).toEqual([
+      "0000001",
+      "0000002",
+      "0000003",
+      "0000004",
+      "0000005",
+      "9999999",
+    ]);
+    expect(rows.get("0000005")).toEqual([
+      {
+        place: "A県 A4市",
+        town: "西町（1,2丁目）",
+        districts: [0, 1, 2, 3],
+        ambiguity: ["split-by-chome"],
+      },
+      { place: "A県 A4市", town: "東町", districts: [1, 2, 3], ambiguity: [] },
+    ]);
+  });
+  it("町域名は、1つの郵便番号に町域が複数あるときと、候補が複数のときだけ", () => {
+    const rows = decodePostalRows(payload);
+    expect(rows.get("0000001")?.[0]?.town).toBe("");
+    expect(rows.get("0000003")?.[0]?.town).toBe("");
+    expect(rows.get("0000004")?.map((r) => r.town)).toEqual(["北町", "南町"]);
+  });
+});
 
 describe("normalizePostal", () => {
   it.each([
@@ -62,6 +109,7 @@ describe("lookupPostal", () => {
     const r = lookupPostal(payload, "000-0001");
     expect(r.status).toBe("found");
     if (r.status !== "found") return;
+    // 1つの町域だけで候補も1つなら、町域名は配らず市区町村名だけ
     expect(r.places).toEqual(["A県 A1市"]);
     expect(r.groups.map((g) => [g.kind, g.districts, g.ambiguous, g.reasons])).toEqual([
       ["single-member", [0], false, []],
@@ -84,7 +132,7 @@ describe("lookupPostal", () => {
   it("町域で判別できる場合は確定する", () => {
     const r = lookupPostal(payload, "0000003");
     if (r.status !== "found") throw new Error(r.status);
-    expect(r.places).toEqual(["A県 A2市 東町"]);
+    expect(r.places).toEqual(["A県 A2市"]);
     expect(r.groups.find((g) => g.kind === "single-member")?.districts).toEqual([1]);
   });
 

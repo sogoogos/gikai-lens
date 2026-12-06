@@ -1,11 +1,16 @@
 /**
  * 郵便番号 → 選挙区の照合（ブラウザ内で動く純粋関数）。
- * 対応表（PostalPayload）はビルド時に作り、全員に同じファイルを配る。入力値はどこにも送らない。
+ * 対応表（PostalPayload）はビルド時に作り、全員に同じファイルを配る。入力値はどこにも送らない
+ * （番号の一部でファイルを分けると、その一部が伝わるので分けない）。
+ *
+ * 全国で約12万行あるので、行は短い文字列に詰める：
+ *   市区町村名と「選挙区の組」は表にして添字で指し、郵便番号は前の行との差を書く。
+ *   町域名は、1つの郵便番号に町域が複数あるときと、候補が複数のときだけ書く（それ以外は市区町村名だけ表示）。
  */
 import type { DistrictKind, PostalAmbiguity } from "@gikai-lens/schema";
 
 export type PostalPayload = {
-  v: 2;
+  v: 3;
   /** 出典の表示用（郵便番号データ、選挙区の割り当てに使った資料） */
   sources: { title: string; url: string; retrievedAt: string }[];
   districts: {
@@ -17,15 +22,104 @@ export type PostalPayload = {
     members: number[];
   }[];
   members: { name: string; kana: string; faction: string; color: string; url: string }[];
+  /** 市区町村（都道府県名つき） */
+  places: string[];
+  /** 選挙区の組：[districts の添字, 候補が複数の理由（候補が複数のときだけ）] */
+  sets: ([number[]] | [number[], PostalAmbiguity[]])[];
   /**
-   * [郵便番号, 市区町村（都道府県名つき）, 町域（空なら市区町村全体）, districts の添字, 候補が複数の理由]
-   * 理由は候補が複数のときだけ付ける
+   * 1行1区域を改行でつないだもの。郵便番号の順。各行は
+   * 「前の行との郵便番号の差,places の添字,sets の添字[,町域名]」（数は36進）
    */
-  areas: (
-    | [string, string, string, number[]]
-    | [string, string, string, number[], PostalAmbiguity[]]
-  )[];
+  rows: string;
 };
+
+/** 対応表を作るときの1区域 */
+export type PostalAreaInput = {
+  postal: string;
+  /** 市区町村（都道府県名つき） */
+  place: string;
+  /** 町域（空なら市区町村全体） */
+  town: string;
+  /** districts の添字 */
+  districts: number[];
+  ambiguity?: PostalAmbiguity[] | undefined;
+};
+
+/** 区域の一覧を、配る形（places・sets・rows）に詰める */
+export function encodePostalAreas(
+  areas: PostalAreaInput[],
+): Pick<PostalPayload, "places" | "sets" | "rows"> {
+  const sorted = [...areas].sort((a, b) =>
+    a.postal < b.postal ? -1 : a.postal > b.postal ? 1 : 0,
+  );
+  const count = new Map<string, number>();
+  for (const a of sorted) count.set(a.postal, (count.get(a.postal) ?? 0) + 1);
+  const places = new Map<string, number>();
+  const sets = new Map<string, number>();
+  const setList: PostalPayload["sets"] = [];
+  const indexOf = (m: Map<string, number>, k: string) => {
+    const i = m.get(k);
+    if (i !== undefined) return i;
+    m.set(k, m.size);
+    return m.size - 1;
+  };
+  let prev = 0;
+  const lines = sorted.map((a) => {
+    const n = Number(a.postal);
+    const delta = n - prev;
+    prev = n;
+    const set: PostalPayload["sets"][number] = a.ambiguity
+      ? [a.districts, a.ambiguity]
+      : [a.districts];
+    const key = JSON.stringify(set);
+    if (!sets.has(key)) setList.push(set);
+    const fields = [delta, indexOf(places, a.place), indexOf(sets, key)].map((x) => x.toString(36));
+    const needTown = a.town !== "" && ((count.get(a.postal) ?? 0) > 1 || a.ambiguity !== undefined);
+    if (needTown) fields.push(a.town.replace(/\n/g, " "));
+    return fields.join(",");
+  });
+  return { places: [...places.keys()], sets: setList, rows: lines.join("\n") };
+}
+
+type DecodedRow = {
+  place: string;
+  town: string;
+  districts: number[];
+  ambiguity: PostalAmbiguity[];
+};
+
+/** rows を郵便番号ごとに戻す */
+export function decodePostalRows(p: PostalPayload): Map<string, DecodedRow[]> {
+  const out = new Map<string, DecodedRow[]>();
+  let n = 0;
+  for (const line of p.rows.split("\n")) {
+    if (line === "") continue;
+    const [d = "0", place = "0", set = "0", ...town] = line.split(",");
+    n += Number.parseInt(d, 36);
+    const postal = String(n).padStart(7, "0");
+    const [districts = [], ambiguity = []] = p.sets[Number.parseInt(set, 36)] ?? [];
+    const row: DecodedRow = {
+      place: p.places[Number.parseInt(place, 36)] ?? "",
+      // 町域名に「,」があっても、4つ目以降をつなぎ直せば元に戻る
+      town: town.join(","),
+      districts,
+      ambiguity,
+    };
+    out.set(postal, [...(out.get(postal) ?? []), row]);
+  }
+  return out;
+}
+
+/** 同じ対応表は1回だけ展開する */
+const decoded = new WeakMap<PostalPayload, Map<string, DecodedRow[]>>();
+function rowsOf(p: PostalPayload): Map<string, DecodedRow[]> {
+  let m = decoded.get(p);
+  if (!m) {
+    m = decodePostalRows(p);
+    decoded.set(p, m);
+  }
+  return m;
+}
 
 /** 候補が複数になる理由。multiple-towns は、1つの郵便番号の町域ごとに区が違う場合 */
 export type AmbiguityReason = PostalAmbiguity | "multiple-towns";
@@ -76,11 +170,11 @@ export function normalizePostal(input: string): string | null {
 export function lookupPostal(payload: PostalPayload, input: string): LookupResult {
   const postal = normalizePostal(input);
   if (!postal) return { status: "invalid" };
-  const rows = payload.areas.filter((a) => a[0] === postal);
+  const rows = rowsOf(payload).get(postal) ?? [];
   if (rows.length === 0) return { status: "not-found", postal };
 
-  const places = [...new Set(rows.map(([, muni, town]) => (town ? `${muni} ${town}` : muni)))];
-  const all = new Set(rows.flatMap((r) => r[3]));
+  const places = [...new Set(rows.map((r) => (r.town ? `${r.place} ${r.town}` : r.place)))];
+  const all = new Set(rows.flatMap((r) => r.districts));
   const groups: LookupGroup[] = [];
   for (const { kind, label } of LOOKUP_KINDS) {
     const ofKind = (ids: number[]) => ids.filter((i) => payload.districts[i]?.kind === kind);
@@ -90,8 +184,12 @@ export function lookupPostal(payload: PostalPayload, input: string): LookupResul
     const reasons = new Set<AmbiguityReason>();
     if (ambiguous) {
       // 町域ごとに候補が複数ならその理由、町域ごとには1つでも町域によって違えば multiple-towns
-      for (const r of rows) if (ofKind(r[3]).length > 1) for (const a of r[4] ?? []) reasons.add(a);
-      if (rows.every((r) => ofKind(r[3]).length < districts.length)) reasons.add("multiple-towns");
+      for (const r of rows) {
+        if (ofKind(r.districts).length > 1) for (const a of r.ambiguity) reasons.add(a);
+      }
+      if (rows.every((r) => ofKind(r.districts).length < districts.length)) {
+        reasons.add("multiple-towns");
+      }
     }
     groups.push({ kind, label, districts, ambiguous, reasons: [...reasons] });
   }
