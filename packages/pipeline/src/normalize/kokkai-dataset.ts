@@ -1,0 +1,122 @@
+/**
+ * 実データのデータセット（data/normalized/）を組み立てる。
+ * いまは国会・院・都道府県・選挙区・郵便番号だけ。議員・政党・会派などは、出典の利用条件が確認できるまで空。
+ */
+import type { Assembly, Chamber, Dataset, PageLastmod, Source } from "@gikai-lens/schema";
+import type { ChamberSeats } from "../sources/koshoku/tables.ts";
+import { CHAMBER_IDS, type KokkaiDistricts, type Since } from "./kokkai-districts.ts";
+
+export const KOKKAI: Assembly = {
+  id: "kokkai",
+  kind: "national",
+  name: "国会",
+  localGovCode: null,
+  urlBase: "/kokkai",
+};
+
+/** 院。定数は公職選挙法第四条（第一項・第二項）から。任期は日本国憲法第45条・第46条 */
+export function kokkaiChambers(
+  seats: ChamberSeats,
+  since: { shugiin: Since; sangiin: Since },
+  lawSourceId: string,
+): Chamber[] {
+  return [
+    {
+      id: CHAMBER_IDS.shugiin,
+      assemblyId: KOKKAI.id,
+      slug: "shugiin",
+      name: "衆議院",
+      shortName: "衆院",
+      termYears: 4,
+      seatCounts: [
+        {
+          value: {
+            from: since.shugiin.date,
+            to: null,
+            total: seats.shugiin.total,
+            breakdown: [
+              { kind: "single-member", count: seats.shugiin.singleMember },
+              { kind: "pr-block", count: seats.shugiin.pr },
+            ],
+          },
+          sourceId: lawSourceId,
+          locator: "第四条第一項",
+        },
+      ],
+    },
+    {
+      id: CHAMBER_IDS.sangiin,
+      assemblyId: KOKKAI.id,
+      slug: "sangiin",
+      name: "参議院",
+      shortName: "参院",
+      termYears: 6,
+      seatCounts: [
+        {
+          value: {
+            from: since.sangiin.date,
+            to: null,
+            total: seats.sangiin.total,
+            breakdown: [
+              { kind: "councillor-prefectural", count: seats.sangiin.prefectural },
+              { kind: "councillor-national-pr", count: seats.sangiin.pr },
+            ],
+          },
+          sourceId: lawSourceId,
+          locator: "第四条第二項",
+        },
+      ],
+    },
+  ];
+}
+
+/**
+ * 原本の中身（ハッシュ）が前回と同じ出典は、前回の記録（取得日・保存先）をそのまま使う。
+ * 取得し直しただけで取得日が変わり、毎回差分が出るのを避けるため（取得日は「この内容を取得した日」になる）
+ */
+export function keepUnchangedSources(next: Source[], prev: Source[]): Source[] {
+  const before = new Map(prev.map((s) => [s.id, s]));
+  return next.map((s) => {
+    const p = before.get(s.id);
+    return p?.raw && s.raw && p.raw.sha256 === s.raw.sha256 && p.url === s.url ? p : s;
+  });
+}
+
+export function assembleKokkaiDataset(args: {
+  sources: Source[];
+  chambers: Chamber[];
+  districts: KokkaiDistricts;
+  pageLastmod: PageLastmod;
+}): Dataset {
+  const { sources, chambers, districts, pageLastmod } = args;
+  // 作成日は出典の取得日のうち最も新しい日（出典が変わらなければ変わらない）
+  const generatedAt =
+    sources
+      .map((s) => s.retrievedAt)
+      .sort()
+      .at(-1) ?? "";
+  return {
+    manifest: {
+      mode: "real",
+      schemaVersion: 1,
+      generatedAt,
+      description:
+        "公式の出典から取得した実データ。いまは国会の院・都道府県・選挙区・郵便番号だけで、議員・政党・会派などは準備中（空）。",
+    },
+    sources,
+    assemblies: [KOKKAI],
+    prefectures: districts.prefectures,
+    chambers,
+    parties: [],
+    elections: [],
+    lenses: [],
+    factions: [],
+    districts: districts.districts,
+    committees: [],
+    memberships: [],
+    people: [],
+    roles: [],
+    postal: districts.postal,
+    pageLastmod,
+  };
+}

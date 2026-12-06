@@ -1,0 +1,38 @@
+[
+  {
+    "id": "src-egov-koshoku",
+    "url": "https://laws.e-gov.go.jp/law/325AC1000000100",
+    "title": "公職選挙法",
+    "publisher": "デジタル庁（e-Gov 法令検索）",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/laws.e-gov.go.jp/2026-12-06/api/2/law_data/325AC1000000100__q04f0638e2d30",
+      "sha256": "277f07daaf08d0dfd5b32c0420190f35925dd1bff31ecbd4bf4be859d990d1b8"
+    },
+    "licenseId": "law"
+  },
+  {
+    "id": "src-japanpost-ken-all",
+    "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf-readme.html",
+    "title": "郵便番号データ（1レコード1行、UTF-8形式）",
+    "publisher": "日本郵便株式会社",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.post.japanpost.jp/2026-12-06/service/search/zipcode/download/utf/zip/utf_ken_all.zip",
+      "sha256": "a091fca4727f031abdf17235f6835984de6e4a8f14b053e9c5424d6aa1108cf4"
+    },
+    "licenseId": "japanpost-zipcode"
+  },
+  {
+    "id": "src-hokkaido-shicho",
+    "url": "https://www.pref.hokkaido.lg.jp/ss/scs/shichou/sichoutowa.html",
+    "title": "支庁とは？（表「位置と所管区域」）",
+    "publisher": "北海道",
+    "retrievedAt": "2026-12-06",
+    "raw": {
+      "path": "data/raw/www.pref.hokkaido.lg.jp/2026-12-06/ss/scs/shichou/sichoutowa.html",
+      "sha256": "cfb4a02667303d3afb20676987185823da97c982dd3c740aa3f9c2282a981517"
+    },
+    "licenseId": "cc-by-4.0"
+  }
+]
