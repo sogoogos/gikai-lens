@@ -1,0 +1,307 @@
+/**
+ * 公職選挙法 別表第一（小選挙区の区域）と郵便番号データを突き合わせ、郵便番号ごとの小選挙区を決める。
+ *
+ * 判別できるのは「市区町村まるごと」と「町名（丁目を除く）」の単位まで。
+ * 丁目・番地・出張所の管轄で分かれている所は、郵便番号だけでは決まらないので「候補が複数」にする。
+ * 推測で1つに決めることはしない。
+ */
+import type { JapanPostTown } from "../japanpost.ts";
+import { type AreaNode, kanjiNumber, prefByName, type SingleMemberRow } from "./tables.ts";
+
+/** 選挙区のキー：都道府県コード-区の番号（例 13-1） */
+export type DistrictKey = string;
+export const districtKey = (prefCode: string, n: number): DistrictKey => `${prefCode}-${n}`;
+
+export interface TownRef {
+  raw: string;
+  /** 丁目・大字・括弧を除いた町名（郵便番号データの町域名と照合する） */
+  base: string;
+  chome: number | null;
+  /** 番地などで範囲が限られている（「…に限る。」「…を除く。」） */
+  qualified: boolean;
+}
+
+export type Coverage =
+  | { kind: "whole" }
+  | { kind: "towns"; towns: TownRef[] }
+  /** 本庁管内・〇〇支所管内など、役所の管轄区域（町名では判別できない） */
+  | { kind: "office"; name: string }
+  /** 「第N区に属しない区域」 */
+  | { kind: "remainder"; except: number[] }
+  /**
+   * 別表の名前が今の市区町村名にない（指定都市の区の再編など）。公職選挙法第13条第3項により、
+   * 選挙区は行政区画が変わっても従前の区域のままなので、新しい区の名前からは決められない
+   */
+  | { kind: "renamed"; lawName: string };
+
+export interface MuniCoverage {
+  district: DistrictKey;
+  coverage: Coverage;
+}
+
+export interface CoverageIndex {
+  /** キー：都道府県コード + ":" + 郵便番号データの市区町村名 */
+  byMuni: Map<string, MuniCoverage[]>;
+  /** 振興局・支庁の管内（市町村の一覧が別表にない） */
+  bureaus: { prefCode: string; name: string; district: DistrictKey }[];
+  /** 別表の名前が今の市区町村名にない区域 */
+  renamed: { prefCode: string; lawName: string; district: DistrictKey }[];
+  warnings: string[];
+}
+
+export const muniKey = (prefCode: string, name: string) => `${prefCode}:${name}`;
+
+/** 表記ゆれをそろえる（ヶ/ケ、ヵ/カ、空白） */
+export function normalizeName(s: string): string {
+  return s.replace(/[ヶヵ]/g, (c) => (c === "ヶ" ? "ケ" : "カ")).replace(/[\s　]/g, "");
+}
+
+/** 町名の照合用：先頭の「大字」「字」を除く */
+export function normalizeTown(s: string): string {
+  return normalizeName(s).replace(/^大?字/, "");
+}
+
+/** 括弧の入れ子を考えて、外側の「、」で区切る */
+export function splitTopLevel(text: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of text) {
+    if (ch === "（") depth++;
+    else if (ch === "）") depth = Math.max(0, depth - 1);
+    if (ch === "、" && depth === 0) {
+      if (cur.trim() !== "") out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur.trim() !== "") out.push(cur.trim());
+  return out;
+}
+
+export function parseTownRef(raw: string): TownRef {
+  const open = raw.indexOf("（");
+  const name = open >= 0 ? raw.slice(0, open) : raw;
+  const qualified = open >= 0;
+  const m = /^(.*?)([一二三四五六七八九十]+)丁目$/.exec(name);
+  const base = normalizeTown(m?.[1] ?? name);
+  return { raw, base, chome: m?.[2] ? kanjiNumber(m[2]) : null, qualified };
+}
+
+const REMAINDER = /^((?:第[一二三四五六七八九十]+区(?:及び)?)+)に属しない区域$/;
+const BUREAU = /(振興局|支庁)管内$/;
+
+function parsePart(node: AreaNode): Coverage[] {
+  const rem = REMAINDER.exec(node.text);
+  if (rem?.[1]) {
+    const except = [...rem[1].matchAll(/第([一二三四五六七八九十]+)区/g)].map((x) =>
+      kanjiNumber(x[1] ?? ""),
+    );
+    return [{ kind: "remainder", except }];
+  }
+  if (node.text.endsWith("管内")) {
+    // 管轄区域の中をさらに町名で限っている場合は、その町名で判別できる
+    if (node.children.length === 0) return [{ kind: "office", name: node.text }];
+    return node.children.flatMap(parsePart);
+  }
+  const towns = splitTopLevel(node.text).map(parseTownRef);
+  return [{ kind: "towns", towns }, ...node.children.flatMap(parsePart)];
+}
+
+/**
+ * 別表第一の区域を、郵便番号データの市区町村ごとの「どの区がどこまで含むか」に直す。
+ * @param munisByPref 都道府県コード → 郵便番号データの市区町村名
+ */
+export function buildCoverage(
+  rows: SingleMemberRow[],
+  munisByPref: Map<string, Set<string>>,
+): CoverageIndex {
+  const byMuni = new Map<string, MuniCoverage[]>();
+  const bureaus: CoverageIndex["bureaus"] = [];
+  const renamed: CoverageIndex["renamed"] = [];
+  const warnings: string[] = [];
+  /** 指定都市・郡（都道府県コード + ":" + 名前）→ その一部でも含む区 */
+  const parentDistricts = new Map<string, Set<DistrictKey>>();
+
+  for (const row of rows) {
+    const pref = prefByName(row.prefName);
+    const district = districtKey(pref.code, row.number);
+    const munis = munisByPref.get(pref.code) ?? new Set<string>();
+    const byNorm = new Map([...munis].map((m) => [normalizeName(m), m]));
+    const add = (muni: string, coverage: Coverage) => {
+      const key = muniKey(pref.code, muni);
+      byMuni.set(key, [...(byMuni.get(key) ?? []), { district, coverage }]);
+    };
+
+    const visit = (node: AreaNode, prefix: string) => {
+      if (BUREAU.test(node.text)) {
+        bureaus.push({ prefCode: pref.code, name: node.text, district });
+        return;
+      }
+      const name = normalizeName(prefix + node.text);
+      const exact = byNorm.get(name);
+      if (exact) {
+        if (node.children.length === 0) add(exact, { kind: "whole" });
+        else for (const c of node.children.flatMap(parsePart)) add(exact, c);
+        return;
+      }
+      // 指定都市（区に分かれる）や郡：郵便番号データでは「札幌市中央区」「石狩郡当別町」のように続けて書く
+      const under = [...byNorm.entries()].filter(([n]) => n.startsWith(name)).map(([, m]) => m);
+      if (under.length > 0) {
+        const pk = muniKey(pref.code, name);
+        parentDistricts.set(pk, new Set([...(parentDistricts.get(pk) ?? []), district]));
+        if (node.children.length === 0) for (const m of under) add(m, { kind: "whole" });
+        else for (const c of node.children) visit(c, prefix + node.text);
+        return;
+      }
+      if (prefix !== "") {
+        renamed.push({ prefCode: pref.code, lawName: prefix + node.text, district });
+        return;
+      }
+      warnings.push(
+        `${row.prefName}第${row.number}区：「${node.text}」に当たる市区町村が郵便番号データにありません`,
+      );
+    };
+    for (const a of row.areas) visit(a, "");
+  }
+
+  // 名前が変わった区域：別表に名前のない今の区は、旧区のどの区域を含むか分からないので、
+  // その指定都市・郡の一部でも含む区をすべて候補にする
+  for (const r of renamed) {
+    const parent = normalizeName(r.lawName.replace(/[^市郡]+$/, ""));
+    const districts = parentDistricts.get(muniKey(r.prefCode, parent)) ?? new Set([r.district]);
+    for (const m of munisByPref.get(r.prefCode) ?? []) {
+      if (!normalizeName(m).startsWith(parent)) continue;
+      const key = muniKey(r.prefCode, m);
+      const existing = byMuni.get(key) ?? [];
+      if (existing.some((e) => e.coverage.kind !== "renamed")) continue;
+      const have = new Set(existing.map((e) => e.district));
+      const added = [...districts]
+        .filter((d) => !have.has(d))
+        .map((d) => ({
+          district: d,
+          coverage: { kind: "renamed", lawName: r.lawName } as Coverage,
+        }));
+      byMuni.set(key, [...existing, ...added]);
+    }
+  }
+
+  // 振興局・支庁の管内：同じ都道府県で、名前で割り当てられなかった市町村がそこに入る。
+  // 管内を含む区が1つだけなら、その区に決まる。複数あれば、管内ごとの市町村の一覧が別に必要
+  const bureauPrefs = new Set(bureaus.map((b) => b.prefCode));
+  for (const prefCode of bureauPrefs) {
+    const districts = new Set(
+      bureaus.filter((b) => b.prefCode === prefCode).map((b) => b.district),
+    );
+    for (const m of munisByPref.get(prefCode) ?? []) {
+      const key = muniKey(prefCode, m);
+      if (byMuni.has(key)) continue;
+      if (districts.size === 1) {
+        const [only] = districts;
+        if (only) byMuni.set(key, [{ district: only, coverage: { kind: "whole" } }]);
+      } else {
+        byMuni.set(
+          key,
+          [...districts].map((d) => ({
+            district: d,
+            coverage: { kind: "office", name: "振興局・支庁の管内" } as Coverage,
+          })),
+        );
+      }
+    }
+  }
+  return { byMuni, bureaus, renamed, warnings };
+}
+
+export type Reason =
+  | "whole-municipality"
+  | "town"
+  | "remainder"
+  | "split-by-chome"
+  | "split-by-office"
+  | "unnamed-town"
+  | "bureau-unresolved"
+  | "renamed-area"
+  | "unlisted-town"
+  | "not-found";
+
+export interface PostalDistricts {
+  postalCode: string;
+  candidates: DistrictKey[];
+  /** 候補が複数・見つからない理由（1つに決まったときは決まり方） */
+  reasons: Reason[];
+}
+
+/** 郵便番号データの1行（町域）の小選挙区の候補 */
+export function resolveTown(
+  t: JapanPostTown,
+  index: CoverageIndex,
+): { candidates: Set<DistrictKey>; reason: Reason } {
+  const entries = index.byMuni.get(muniKey(t.prefCode, t.municipalityName)) ?? [];
+  const all = new Set(entries.map((e) => e.district));
+  if (all.size === 0) return { candidates: all, reason: "not-found" };
+  if (all.size === 1) return { candidates: all, reason: "whole-municipality" };
+  if (entries.some((e) => e.coverage.kind === "office" && e.coverage.name === "振興局・支庁の管内"))
+    return { candidates: all, reason: "bureau-unresolved" };
+  if (entries.some((e) => e.coverage.kind === "renamed"))
+    return { candidates: all, reason: "renamed-area" };
+  if (t.kind !== "named") return { candidates: all, reason: "unnamed-town" };
+
+  const town = normalizeTown(t.town);
+  const full = new Set<DistrictKey>();
+  const partial = new Set<DistrictKey>();
+  const remainders = new Set<DistrictKey>();
+  const offices = new Set<DistrictKey>();
+  for (const e of entries) {
+    const c = e.coverage;
+    if (c.kind === "towns") {
+      for (const ref of c.towns) {
+        if (ref.base !== town) continue;
+        if (ref.chome === null && !ref.qualified) full.add(e.district);
+        else partial.add(e.district);
+      }
+    } else if (c.kind === "remainder") remainders.add(e.district);
+    else if (c.kind === "office") offices.add(e.district);
+    else if (c.kind === "whole") full.add(e.district);
+  }
+
+  if (full.size === 1 && partial.size === 0) return { candidates: full, reason: "town" };
+  if (full.size === 0 && partial.size === 0) {
+    if (remainders.size === 1 && offices.size === 0)
+      return { candidates: remainders, reason: "remainder" };
+    if (offices.size > 0)
+      return { candidates: new Set([...remainders, ...offices]), reason: "split-by-office" };
+    return { candidates: remainders.size > 0 ? remainders : all, reason: "unlisted-town" };
+  }
+  if (partial.size > 0) {
+    return {
+      candidates: new Set([...full, ...partial, ...remainders, ...offices]),
+      reason: "split-by-chome",
+    };
+  }
+  return { candidates: full, reason: "split-by-chome" };
+}
+
+/** 郵便番号ごとにまとめる（1つの郵便番号が複数の町域を表すことがある） */
+export function resolvePostal(towns: JapanPostTown[], index: CoverageIndex): PostalDistricts[] {
+  const byPostal = new Map<string, { candidates: Set<DistrictKey>; reasons: Set<Reason> }>();
+  for (const t of towns) {
+    const r = resolveTown(t, index);
+    const cur = byPostal.get(t.postalCode) ?? { candidates: new Set(), reasons: new Set() };
+    for (const d of r.candidates) cur.candidates.add(d);
+    cur.reasons.add(r.reason);
+    byPostal.set(t.postalCode, cur);
+  }
+  return [...byPostal.entries()]
+    .map(([postalCode, v]) => ({
+      postalCode,
+      candidates: [...v.candidates].sort(compareDistrictKey),
+      reasons: [...v.reasons].sort(),
+    }))
+    .sort((a, b) => a.postalCode.localeCompare(b.postalCode));
+}
+
+export function compareDistrictKey(a: DistrictKey, b: DistrictKey): number {
+  const [pa = "", na = "0"] = a.split("-");
+  const [pb = "", nb = "0"] = b.split("-");
+  return pa.localeCompare(pb) || Number(na) - Number(nb);
+}
