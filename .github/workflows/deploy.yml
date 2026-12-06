@@ -4,7 +4,7 @@ name: サイトの公開
 # いまはサンプルデータ（架空）のビルド（バナーあり・検索エンジンに載せない・アクセス解析なし）。
 # 必要な設定（Settings → Secrets and variables → Actions）：
 #   Secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
-#   Variables：SITE_URL（公開アドレス。例 https://gikai-lens.pages.dev。未設定でも公開はできる）
+#   Variables：SITE_URL（公開アドレス。https://gikai-lens.pages.dev、独自ドメインを付けたあとは https://gikai-lens.org）
 on:
   workflow_run:
     workflows: [CI]
