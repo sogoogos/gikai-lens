@@ -1,0 +1,6574 @@
+[
+  {
+    "electionId": "election-sangiin-27",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 3,
+          "total": 6
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 12808306.775,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "立憲民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "total": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 7397457.498,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本維新の会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 4375927.682,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 5210569.4,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "国民民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 7620492.652,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 2864738.498,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "れいわ新選組",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 3879914.253,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "参政党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 7425053.574,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本保守党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 2982093.455,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 1217823.169,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "無所属連合",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 289222.312,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "チームみらい",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 1517890.306,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本誠真会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 333263,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本改革党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 55232,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "再生の道",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 524787.516,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "ＮＨＫ党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 682626.375,
+      "sourceId": "src-soumu-sangiin-27-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 18,
+          "female": 2,
+          "total": 20
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 23,
+          "female": 4,
+          "total": 27
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 14470016.925,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "立憲民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 3,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 4,
+          "total": 10
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 7,
+          "total": 14
+        },
+        "concurrentByElection": {
+          "new": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "incumbent": {
+            "male": 0,
+            "female": 1,
+            "total": 1
+          },
+          "former": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "total": {
+            "male": 0,
+            "female": 1,
+            "total": 1
+          }
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 9119655.732,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本維新の会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 3451834,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 3175790.908,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "国民民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 4,
+          "total": 10
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 7180653.202,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 2831672,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "れいわ新選組",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 1881606,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "参政党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 5,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 5,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 9264284,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本保守党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 652266,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 302775,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "みんなでつくる党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 6292,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "無所属連合",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 341436.751,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "チームみらい",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 956674.002,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本誠真会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 223067,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "日本改革党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 74274,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "再生の道",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 128746,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "ＮＨＫ党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 740740.05,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 428060,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-27",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 4,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-sangiin-27-seats"
+    },
+    "votes": {
+      "value": 3923802.168,
+      "sourceId": "src-soumu-sangiin-27-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 4,
+          "total": 10
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 13,
+          "female": 5,
+          "total": 18
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 18256245.412,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "立憲民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 3,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 6771945.011,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本維新の会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 7845995.352,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 6181431.937,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "国民民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 3159625.89,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 3618342.792,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "れいわ新選組",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 2319156.016,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 1258501.715,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "ＮＨＫ党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 1253872.467,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "参政党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 1768385.409,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "幸福実現党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 148020,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "ごぼうの党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 193724.387,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本第一党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 109045.614,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "新党くにもり",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 77861,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "維新政党・新風",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 65107,
+      "sourceId": "src-soumu-sangiin-26-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 3,
+          "total": 13
+        },
+        "incumbent": {
+          "male": 26,
+          "female": 5,
+          "total": 31
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 37,
+          "female": 8,
+          "total": 45
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 20603298.241,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "立憲民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 3,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        },
+        "concurrentByElection": {
+          "new": {
+            "male": 0,
+            "female": 1,
+            "total": 1
+          },
+          "incumbent": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "former": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "total": {
+            "male": 0,
+            "female": 1,
+            "total": 1
+          }
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 8154330.036,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本維新の会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 5533657.454,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 3600490,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "国民民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 2038654.596,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 3636533.992,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "れいわ新選組",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 989716,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 178911,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "ＮＨＫ党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 1106508.022,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "参政党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 2018214.627,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "幸福実現党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 134718,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "日本第一党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 74096.851,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "新党くにもり",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 111956.13,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "維新政党・新風",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 204101.522,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 509464.792,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-26",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 3,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-26-seats"
+    },
+    "votes": {
+      "value": 4285360.367,
+      "sourceId": "src-soumu-sangiin-26-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 3,
+          "total": 15
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 15,
+          "female": 4,
+          "total": 19
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 17712373.119,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "立憲民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 7917720.945,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "国民民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3481078.4,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 6536336.451,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "日本維新の会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 4907844.388,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 4483411.183,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 1046011.52,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "れいわ新選組",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 2280252.75,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "ＮＨＫから国民を守る党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 987885.326,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "オリーブの木",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 167897.997,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "幸福実現党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 202278.772,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "労働の解放をめざす労働者党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 80055.927,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "安楽死制度を考える会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 269052,
+      "sourceId": "src-soumu-sangiin-25-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 29,
+          "female": 4,
+          "total": 33
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 32,
+          "female": 6,
+          "total": 38
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 20030330.963,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "立憲民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 3,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 7951430,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "国民民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3256859,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3913359,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "日本維新の会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3664530,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3710768,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 191820,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "れいわ新選組",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 214438,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "ＮＨＫから国民を守る党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 1521344,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "オリーブの木",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 91675,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "幸福実現党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 187491,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "労働の解放をめざす労働者党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 75317.841,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "安楽死制度を考える会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 215181,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 3586.029,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-25",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 4,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        }
+      },
+      "sourceId": "src-soumu-sangiin-25-seats"
+    },
+    "votes": {
+      "value": 5335641.135,
+      "sourceId": "src-soumu-sangiin-25-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 14,
+          "female": 5,
+          "total": 19
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 20114788.264,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "民進党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 10,
+          "female": 1,
+          "total": 11
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 11751015.174,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 7572960.308,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 6016194.559,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "おおさか維新の会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 5153584.348,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 1536238.752,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "生活の党と山本太郎となかまたち",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 1067300.546,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "日本のこころを大切にする党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 734024.218,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "新党改革",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 580653.416,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "国民怒りの声",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 466706.136,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "幸福実現党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 366815.451,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "支持政党なし",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 647071.67,
+      "sourceId": "src-soumu-sangiin-24-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 27,
+          "female": 3,
+          "total": 30
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 31,
+          "female": 5,
+          "total": 36
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 22590793,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "民進党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 2,
+          "total": 13
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 15,
+          "female": 6,
+          "total": 21
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 14215956,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 4263422,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 4103514,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "おおさか維新の会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 3303419,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 289899,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "日本のこころを大切にする党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 535516.577,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "新党改革",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 60431,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "国民怒りの声",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 82357,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "幸福実現党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 963585,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "支持政党なし",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 127366.983,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 279681.178,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-24",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "total": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-24-seats"
+    },
+    "votes": {
+      "value": 5739452.157,
+      "sourceId": "src-soumu-sangiin-24-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 4,
+          "total": 9
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 13,
+          "female": 5,
+          "total": 18
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 18460335.204,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 3,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 7134215.038,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "日本維新の会",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 6355299.503,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 7568082.149,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "みんなの党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 4755160.805,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "生活の党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 943836.577,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 5154055.457,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 1255235,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "みどりの風",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 430742.879,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "新党大地",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 523146.445,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "緑の党グリーンズジャパン",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 457862.077,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "幸福実現党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 191643.622,
+      "sourceId": "src-soumu-sangiin-23-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 26,
+          "female": 2,
+          "total": 28
+        },
+        "incumbent": {
+          "male": 17,
+          "female": 2,
+          "total": 19
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 43,
+          "female": 4,
+          "total": 47
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 22681192,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 8646371.57,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "日本維新の会",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 3846649,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 2724447,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "みんなの党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 4159961,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "生活の党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 618355,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 5645937,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 271547,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "みどりの風",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 620272,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "新党大地",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 409007,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "緑の党グリーンズジャパン",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 58032,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "幸福実現党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 606692,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 685411.376,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-23",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-23-seats"
+    },
+    "votes": {
+      "value": 2098603,
+      "sourceId": "src-soumu-sangiin-23-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 14,
+          "female": 2,
+          "total": 16
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 18450139.059,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 5,
+          "total": 12
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 14071671.422,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 7639432.739,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 3563556.59,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 2242735.155,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "国民新党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 1000036.492,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "みんなの党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 7943649.369,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "新党改革",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 1172395.19,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "たちあがれ日本",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 1232207.336,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "幸福実現党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 229026.162,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "女性党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 414962.935,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "日本創新党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 493619.989,
+      "sourceId": "src-soumu-sangiin-22-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 20,
+          "female": 2,
+          "total": 22
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 24,
+          "female": 4,
+          "total": 28
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 22756000.342,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 16,
+          "female": 2,
+          "total": 18
+        },
+        "incumbent": {
+          "male": 18,
+          "female": 1,
+          "total": 19
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 36,
+          "female": 3,
+          "total": 39
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 19496083,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 2265818,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 4256400,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 602684,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "国民新党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 167555,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "みんなの党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 5977391.485,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "新党改革",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 625431,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "たちあがれ日本",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 328475,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "幸福実現党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 291810,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "日本創新党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 296697,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 22150,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-22",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-22-seats"
+    },
+    "votes": {
+      "value": 1314313.072,
+      "sourceId": "src-soumu-sangiin-22-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "自由民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 4,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 8,
+          "female": 6,
+          "total": 14
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 16544761.1,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 3,
+          "total": 13
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 16,
+          "female": 4,
+          "total": 20
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 23256247.299,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "公明党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 7765329.122,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "日本共産党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 4407932.856,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "社会民主党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 2634713.506,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "国民新党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 1269209.316,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "新党日本",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 1770707.114,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "維新政党・新風",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 170509.626,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "９条ネット",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 273745.206,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "共生新党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 146984.951,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "女性党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 673559.911,
+      "sourceId": "src-soumu-sangiin-21-votes-pr"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "自由民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 0,
+          "total": 14
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 21,
+          "female": 2,
+          "total": 23
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 18606193,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 17,
+          "female": 8,
+          "total": 25
+        },
+        "incumbent": {
+          "male": 13,
+          "female": 2,
+          "total": 15
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 30,
+          "female": 10,
+          "total": 40
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 24006817.693,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "公明党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 3534672,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "日本共産党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 5164572.184,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "社会民主党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 1352018,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "国民新党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 1111005,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "維新政党・新風",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 129222.472,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "９条ネット",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 185773,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "共生新党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 128622,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 33565,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  },
+  {
+    "electionId": "election-sangiin-21",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-soumu-sangiin-21-seats"
+    },
+    "votes": {
+      "value": 5095168.46,
+      "sourceId": "src-soumu-sangiin-21-votes-prefectural"
+    }
+  }
+]
