@@ -1,0 +1,1198 @@
+[
+  {
+    "id": "sangiin-01",
+    "chamberId": "kokkai-sangiin",
+    "slug": "hokkaido",
+    "kind": "councillor-prefectural",
+    "name": "北海道選挙区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 6,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "北海道の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-02",
+    "chamberId": "kokkai-sangiin",
+    "slug": "aomori",
+    "kind": "councillor-prefectural",
+    "name": "青森県選挙区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "青森県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-03",
+    "chamberId": "kokkai-sangiin",
+    "slug": "iwate",
+    "kind": "councillor-prefectural",
+    "name": "岩手県選挙区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "岩手県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-04",
+    "chamberId": "kokkai-sangiin",
+    "slug": "miyagi",
+    "kind": "councillor-prefectural",
+    "name": "宮城県選挙区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "宮城県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-05",
+    "chamberId": "kokkai-sangiin",
+    "slug": "akita",
+    "kind": "councillor-prefectural",
+    "name": "秋田県選挙区",
+    "prefCodes": [
+      "05"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "秋田県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-06",
+    "chamberId": "kokkai-sangiin",
+    "slug": "yamagata",
+    "kind": "councillor-prefectural",
+    "name": "山形県選挙区",
+    "prefCodes": [
+      "06"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "山形県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-07",
+    "chamberId": "kokkai-sangiin",
+    "slug": "fukushima",
+    "kind": "councillor-prefectural",
+    "name": "福島県選挙区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "福島県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-08",
+    "chamberId": "kokkai-sangiin",
+    "slug": "ibaraki",
+    "kind": "councillor-prefectural",
+    "name": "茨城県選挙区",
+    "prefCodes": [
+      "08"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 4,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "茨城県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-09",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tochigi",
+    "kind": "councillor-prefectural",
+    "name": "栃木県選挙区",
+    "prefCodes": [
+      "09"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "栃木県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-10",
+    "chamberId": "kokkai-sangiin",
+    "slug": "gunma",
+    "kind": "councillor-prefectural",
+    "name": "群馬県選挙区",
+    "prefCodes": [
+      "10"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "群馬県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-11",
+    "chamberId": "kokkai-sangiin",
+    "slug": "saitama",
+    "kind": "councillor-prefectural",
+    "name": "埼玉県選挙区",
+    "prefCodes": [
+      "11"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 8,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "埼玉県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-12",
+    "chamberId": "kokkai-sangiin",
+    "slug": "chiba",
+    "kind": "councillor-prefectural",
+    "name": "千葉県選挙区",
+    "prefCodes": [
+      "12"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 6,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "千葉県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-13",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tokyo",
+    "kind": "councillor-prefectural",
+    "name": "東京都選挙区",
+    "prefCodes": [
+      "13"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 12,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "東京都の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-14",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kanagawa",
+    "kind": "councillor-prefectural",
+    "name": "神奈川県選挙区",
+    "prefCodes": [
+      "14"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 8,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "神奈川県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-15",
+    "chamberId": "kokkai-sangiin",
+    "slug": "niigata",
+    "kind": "councillor-prefectural",
+    "name": "新潟県選挙区",
+    "prefCodes": [
+      "15"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "新潟県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-16",
+    "chamberId": "kokkai-sangiin",
+    "slug": "toyama",
+    "kind": "councillor-prefectural",
+    "name": "富山県選挙区",
+    "prefCodes": [
+      "16"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "富山県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-17",
+    "chamberId": "kokkai-sangiin",
+    "slug": "ishikawa",
+    "kind": "councillor-prefectural",
+    "name": "石川県選挙区",
+    "prefCodes": [
+      "17"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "石川県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-18",
+    "chamberId": "kokkai-sangiin",
+    "slug": "fukui",
+    "kind": "councillor-prefectural",
+    "name": "福井県選挙区",
+    "prefCodes": [
+      "18"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "福井県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-19",
+    "chamberId": "kokkai-sangiin",
+    "slug": "yamanashi",
+    "kind": "councillor-prefectural",
+    "name": "山梨県選挙区",
+    "prefCodes": [
+      "19"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "山梨県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-20",
+    "chamberId": "kokkai-sangiin",
+    "slug": "nagano",
+    "kind": "councillor-prefectural",
+    "name": "長野県選挙区",
+    "prefCodes": [
+      "20"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "長野県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-21",
+    "chamberId": "kokkai-sangiin",
+    "slug": "gifu",
+    "kind": "councillor-prefectural",
+    "name": "岐阜県選挙区",
+    "prefCodes": [
+      "21"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "岐阜県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-22",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shizuoka",
+    "kind": "councillor-prefectural",
+    "name": "静岡県選挙区",
+    "prefCodes": [
+      "22"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 4,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "静岡県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-23",
+    "chamberId": "kokkai-sangiin",
+    "slug": "aichi",
+    "kind": "councillor-prefectural",
+    "name": "愛知県選挙区",
+    "prefCodes": [
+      "23"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 8,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "愛知県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-24",
+    "chamberId": "kokkai-sangiin",
+    "slug": "mie",
+    "kind": "councillor-prefectural",
+    "name": "三重県選挙区",
+    "prefCodes": [
+      "24"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "三重県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-25",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shiga",
+    "kind": "councillor-prefectural",
+    "name": "滋賀県選挙区",
+    "prefCodes": [
+      "25"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "滋賀県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-26",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kyoto",
+    "kind": "councillor-prefectural",
+    "name": "京都府選挙区",
+    "prefCodes": [
+      "26"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 4,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "京都府の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-27",
+    "chamberId": "kokkai-sangiin",
+    "slug": "osaka",
+    "kind": "councillor-prefectural",
+    "name": "大阪府選挙区",
+    "prefCodes": [
+      "27"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 8,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "大阪府の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-28",
+    "chamberId": "kokkai-sangiin",
+    "slug": "hyogo",
+    "kind": "councillor-prefectural",
+    "name": "兵庫県選挙区",
+    "prefCodes": [
+      "28"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 6,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "兵庫県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-29",
+    "chamberId": "kokkai-sangiin",
+    "slug": "nara",
+    "kind": "councillor-prefectural",
+    "name": "奈良県選挙区",
+    "prefCodes": [
+      "29"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "奈良県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-30",
+    "chamberId": "kokkai-sangiin",
+    "slug": "wakayama",
+    "kind": "councillor-prefectural",
+    "name": "和歌山県選挙区",
+    "prefCodes": [
+      "30"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "和歌山県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-31-32",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tottori-shimane",
+    "kind": "councillor-prefectural",
+    "name": "鳥取県・島根県選挙区",
+    "prefCodes": [
+      "31",
+      "32"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "鳥取県・島根県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-33",
+    "chamberId": "kokkai-sangiin",
+    "slug": "okayama",
+    "kind": "councillor-prefectural",
+    "name": "岡山県選挙区",
+    "prefCodes": [
+      "33"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "岡山県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-34",
+    "chamberId": "kokkai-sangiin",
+    "slug": "hiroshima",
+    "kind": "councillor-prefectural",
+    "name": "広島県選挙区",
+    "prefCodes": [
+      "34"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 4,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "広島県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-35",
+    "chamberId": "kokkai-sangiin",
+    "slug": "yamaguchi",
+    "kind": "councillor-prefectural",
+    "name": "山口県選挙区",
+    "prefCodes": [
+      "35"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "山口県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-36-39",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tokushima-kochi",
+    "kind": "councillor-prefectural",
+    "name": "徳島県・高知県選挙区",
+    "prefCodes": [
+      "36",
+      "39"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "徳島県・高知県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-37",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kagawa",
+    "kind": "councillor-prefectural",
+    "name": "香川県選挙区",
+    "prefCodes": [
+      "37"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "香川県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-38",
+    "chamberId": "kokkai-sangiin",
+    "slug": "ehime",
+    "kind": "councillor-prefectural",
+    "name": "愛媛県選挙区",
+    "prefCodes": [
+      "38"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "愛媛県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-40",
+    "chamberId": "kokkai-sangiin",
+    "slug": "fukuoka",
+    "kind": "councillor-prefectural",
+    "name": "福岡県選挙区",
+    "prefCodes": [
+      "40"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 6,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "福岡県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-41",
+    "chamberId": "kokkai-sangiin",
+    "slug": "saga",
+    "kind": "councillor-prefectural",
+    "name": "佐賀県選挙区",
+    "prefCodes": [
+      "41"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "佐賀県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-42",
+    "chamberId": "kokkai-sangiin",
+    "slug": "nagasaki",
+    "kind": "councillor-prefectural",
+    "name": "長崎県選挙区",
+    "prefCodes": [
+      "42"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "長崎県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-43",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kumamoto",
+    "kind": "councillor-prefectural",
+    "name": "熊本県選挙区",
+    "prefCodes": [
+      "43"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "熊本県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-44",
+    "chamberId": "kokkai-sangiin",
+    "slug": "oita",
+    "kind": "councillor-prefectural",
+    "name": "大分県選挙区",
+    "prefCodes": [
+      "44"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "大分県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-45",
+    "chamberId": "kokkai-sangiin",
+    "slug": "miyazaki",
+    "kind": "councillor-prefectural",
+    "name": "宮崎県選挙区",
+    "prefCodes": [
+      "45"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "宮崎県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-46",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kagoshima",
+    "kind": "councillor-prefectural",
+    "name": "鹿児島県選挙区",
+    "prefCodes": [
+      "46"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "鹿児島県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-47",
+    "chamberId": "kokkai-sangiin",
+    "slug": "okinawa",
+    "kind": "councillor-prefectural",
+    "name": "沖縄県選挙区",
+    "prefCodes": [
+      "47"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 2,
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "別表第三の議員数（3年ごとに半数を改選する。日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "別表第三",
+      "note": "沖縄県の全域。選挙区と議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  },
+  {
+    "id": "sangiin-national",
+    "chamberId": "kokkai-sangiin",
+    "slug": "national",
+    "kind": "councillor-national-pr",
+    "name": "比例代表（全国）",
+    "prefCodes": [],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 100,
+      "sourceId": "src-egov-koshoku",
+      "locator": "第四条第二項",
+      "note": "3年ごとに半数を改選する（日本国憲法第46条）"
+    },
+    "municipalities": {
+      "value": [],
+      "sourceId": "src-egov-koshoku",
+      "locator": "第十二条第二項",
+      "note": "全国が1つの選挙区。議員数は公職選挙法の一部を改正する法律（平成三十年法律第七十五号）による（2018-10-25 施行）"
+    },
+    "validFrom": "2018-10-25",
+    "validTo": null
+  }
+]

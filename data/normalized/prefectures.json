@@ -1,0 +1,237 @@
+[
+  {
+    "code": "01",
+    "name": "北海道",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "02",
+    "name": "青森県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "03",
+    "name": "岩手県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "04",
+    "name": "宮城県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "05",
+    "name": "秋田県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "06",
+    "name": "山形県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "07",
+    "name": "福島県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "08",
+    "name": "茨城県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "09",
+    "name": "栃木県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "10",
+    "name": "群馬県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "11",
+    "name": "埼玉県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "12",
+    "name": "千葉県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "13",
+    "name": "東京都",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "14",
+    "name": "神奈川県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "15",
+    "name": "新潟県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "16",
+    "name": "富山県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "17",
+    "name": "石川県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "18",
+    "name": "福井県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "19",
+    "name": "山梨県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "20",
+    "name": "長野県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "21",
+    "name": "岐阜県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "22",
+    "name": "静岡県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "23",
+    "name": "愛知県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "24",
+    "name": "三重県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "25",
+    "name": "滋賀県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "26",
+    "name": "京都府",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "27",
+    "name": "大阪府",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "28",
+    "name": "兵庫県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "29",
+    "name": "奈良県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "30",
+    "name": "和歌山県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "31",
+    "name": "鳥取県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "32",
+    "name": "島根県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "33",
+    "name": "岡山県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "34",
+    "name": "広島県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "35",
+    "name": "山口県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "36",
+    "name": "徳島県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "37",
+    "name": "香川県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "38",
+    "name": "愛媛県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "39",
+    "name": "高知県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "40",
+    "name": "福岡県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "41",
+    "name": "佐賀県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "42",
+    "name": "長崎県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "43",
+    "name": "熊本県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "44",
+    "name": "大分県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "45",
+    "name": "宮崎県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "46",
+    "name": "鹿児島県",
+    "sourceId": "src-japanpost-ken-all"
+  },
+  {
+    "code": "47",
+    "name": "沖縄県",
+    "sourceId": "src-japanpost-ken-all"
+  }
+]
