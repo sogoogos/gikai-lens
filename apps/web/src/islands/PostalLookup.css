@@ -77,6 +77,13 @@
   border-radius: var(--radius-sm);
   padding: 10px 12px;
 }
+.lookup .note p {
+  margin: 0;
+}
+.lookup .reasons {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
 .lookup .district {
   display: grid;
   gap: 6px;

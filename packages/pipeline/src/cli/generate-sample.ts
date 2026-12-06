@@ -28,5 +28,5 @@ ds.pageLastmod = updatePageLastmod(
 );
 await writeDataset(outDir, ds);
 console.log(
-  `data/sample/ に書き出しました：議員 ${ds.people.length}人、選挙区 ${ds.districts.length}、郵便番号 ${ds.postal.areas.length}件`,
+  `data/sample/ に書き出しました：議員 ${ds.people.length}人、選挙区 ${ds.districts.length}、郵便番号 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}件`,
 );

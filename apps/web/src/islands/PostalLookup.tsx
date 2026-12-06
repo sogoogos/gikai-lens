@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import "./PostalLookup.css";
 import { takeHandoff } from "../lib/client/handoff.ts";
 import {
+  AMBIGUITY_TEXT,
   formatPostal,
   type LookupResult,
   lookupPostal,
@@ -147,10 +148,19 @@ function Found({
         <section class="card group" key={g.kind}>
           <h3 class="group-title">{g.label}</h3>
           {g.ambiguous && (
-            <p class="small note">
-              この郵便番号の区域は複数の選挙区にまたがっていて、郵便番号だけでは1つに決まりません。候補は次の
-              {g.districts.length}つです（町名・番地で決まります）。
-            </p>
+            <div class="small note">
+              <p>
+                この郵便番号の区域は複数の選挙区にまたがっていて、郵便番号だけでは1つに決まりません。候補は次の
+                {g.districts.length}つです。
+              </p>
+              {g.reasons.length > 0 && (
+                <ul class="reasons">
+                  {g.reasons.map((r) => (
+                    <li key={r}>{AMBIGUITY_TEXT[r]}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
           {g.districts.map((di) => {
             const d = payload.districts[di];
@@ -169,10 +179,15 @@ function Found({
       ))}
       <p class="small sub">
         出典：
-        <a href={payload.source.url} rel="noopener">
-          {payload.source.title}
-        </a>
-        （取得日 {payload.source.retrievedAt}）
+        {payload.sources.map((s, i) => (
+          <span key={s.url}>
+            {i > 0 && "、"}
+            <a href={s.url} rel="noopener">
+              {s.title}
+            </a>
+            （取得日 {s.retrievedAt}）
+          </span>
+        ))}
       </p>
     </div>
   );

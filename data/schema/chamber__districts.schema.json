@@ -106,8 +106,15 @@
                   "type": "object",
                   "properties": {
                     "code": {
-                      "type": "string",
-                      "pattern": "^\\d{6}$"
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{5}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     },
                     "name": {
                       "type": "string",
@@ -119,6 +126,10 @@
                     "note": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
                     }
                   },
                   "required": [

@@ -5,12 +5,13 @@ import { districtById, ds, get, isSample, shugiin } from "../../lib/data.ts";
 import { urls } from "../../lib/urls.ts";
 
 // サンプルデータのときだけ入力例を出す（1つに決まる例・候補が複数の例・町域で決まる例）
+const allAreas = ds.postal.flatMap((t) => t.areas);
 const smdCount = (ids: string[]) =>
   ids.filter((id) => get(districtById, id).kind === "single-member").length;
-const single = ds.postal.areas.find((a) => smdCount(a.districtIds) === 1 && a.townName === "");
-const multi = ds.postal.areas.find((a) => smdCount(a.districtIds) > 1);
+const single = allAreas.find((a) => smdCount(a.districtIds) === 1 && a.townName === "");
+const multi = allAreas.find((a) => smdCount(a.districtIds) > 1);
 const byTown = multi
-  ? ds.postal.areas.find(
+  ? allAreas.find(
       (a) =>
         a.municipalityCode === multi.municipalityCode &&
         a.townName !== "" &&
