@@ -1,18 +1,30 @@
 /**
  * 公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表から、選挙区と「郵便番号 → 選挙区」を組み立てて確かめる。
  *   pnpm data:build:districts
- * 結果は data/work/normalized/（Git の対象外）に、サイトが読む形で書き出す。
- * 実データとして data/normalized/ に入れるのは、運営者の確認後。
+ * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
+ * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
-import { mkdir, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
-import { postalTableJson } from "@gikai-lens/core/node";
-import { Source } from "@gikai-lens/schema";
+import { readFile } from "node:fs/promises";
+import { join, relative, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { checkIntegrity } from "@gikai-lens/core";
+import {
+  checkPageLastmod,
+  loadDataset,
+  updatePageLastmod,
+  writeDataset,
+} from "@gikai-lens/core/node";
+import { PageLastmod, Source } from "@gikai-lens/schema";
+import { z } from "zod";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
+  assembleKokkaiDataset,
+  keepUnchangedSources,
+  kokkaiChambers,
+} from "../normalize/kokkai-dataset.ts";
+import {
   buildKokkaiDistricts,
-  CHAMBER_IDS,
   checkKokkaiDistricts,
   type Since,
 } from "../normalize/kokkai-districts.ts";
@@ -56,6 +68,10 @@ import {
 import { readZip } from "../util/zip.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
+const { values: args } = parseArgs({
+  options: { out: { type: "string", default: "data/normalized" } },
+});
+const outDir = resolve(repoRoot, args.out);
 const fetcher = new PoliteFetcher();
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {
@@ -276,11 +292,17 @@ const since = {
     (n) => JSON.stringify(parseCouncillorDistricts(titled(n, "別表第三"))),
     JSON.stringify(councillor),
   ),
-  nationalPr: await sinceOf(
-    "第四条第二項（参議院比例代表の議員数）",
+  shugiinSeats: await sinceOf(
+    "第四条第一項（衆議院の定数）",
     "MainProvision-Article_4",
-    (n) => JSON.stringify(parseSeatsArticle(n).sangiin.pr),
-    JSON.stringify(seats.sangiin.pr),
+    (n) => JSON.stringify(parseSeatsArticle(n).shugiin),
+    JSON.stringify(seats.shugiin),
+  ),
+  sangiinSeats: await sinceOf(
+    "第四条第二項（参議院の定数）",
+    "MainProvision-Article_4",
+    (n) => JSON.stringify(parseSeatsArticle(n).sangiin),
+    JSON.stringify(seats.sangiin),
   ),
 };
 console.log(`（版ごとの取得 ${fetchedElements} 件。同じ日に取得済みのものは再利用）`);
@@ -323,7 +345,7 @@ const out = buildKokkaiDistricts({
   seats,
   index,
   towns,
-  since,
+  since: { ...since, nationalPr: since.sangiinSeats },
   sourceIds: {
     law: "src-egov-koshoku",
     japanpost: "src-japanpost-ken-all",
@@ -332,37 +354,59 @@ const out = buildKokkaiDistricts({
 });
 for (const p of checkKokkaiDistricts(out, seats)) problems.push(p);
 
-// 7. 書き出し（data/work/normalized/。data/ と同じ並び）
-const outDir = resolve(repoRoot, "data/work/normalized");
-await rm(outDir, { recursive: true, force: true });
-const files: [string, string][] = [
-  ["sources.json", `${JSON.stringify(sources, null, 2)}\n`],
-  ["prefectures.json", `${JSON.stringify(out.prefectures, null, 2)}\n`],
-  ...Object.entries(CHAMBER_IDS).map(([slug, id]): [string, string] => [
-    `kokkai/${slug}/districts.json`,
-    `${JSON.stringify(
-      out.districts.filter((d) => d.chamberId === id),
-      null,
-      2,
-    )}\n`,
-  ]),
-  ...out.postal.map((t): [string, string] => [`postal/${t.prefCode}.json`, postalTableJson(t)]),
-];
-let bytes = 0;
-for (const [file, text] of files) {
-  const abs = resolve(outDir, file);
-  await mkdir(dirname(abs), { recursive: true });
-  await writeFile(abs, text);
-  bytes += (await stat(abs)).size;
-}
-const areaCount = out.postal.reduce((n, t) => n + t.areas.length, 0);
-console.log(
-  `\n書き出し：data/work/normalized/（選挙区 ${out.districts.length}、郵便番号の行 ${areaCount}、${files.length} ファイル・${(bytes / 1024 / 1024).toFixed(1)} MB）`,
-);
+// 7. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+const readPrev = async <T extends z.ZodType>(
+  file: string,
+  schema: T,
+): Promise<z.infer<T> | null> => {
+  try {
+    return schema.parse(JSON.parse(await readFile(join(outDir, file), "utf8")));
+  } catch {
+    return null;
+  }
+};
+const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
+const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
+const draft = assembleKokkaiDataset({
+  sources: keepUnchangedSources(sources, prevSources),
+  chambers: kokkaiChambers(
+    seats,
+    { shugiin: since.shugiinSeats, sangiin: since.sangiinSeats },
+    "src-egov-koshoku",
+  ),
+  districts: out,
+  pageLastmod: {},
+});
+const refDate = draft.manifest.generatedAt;
+const today = new Date().toISOString().slice(0, 10);
+const ds = { ...draft, pageLastmod: updatePageLastmod(prevLastmod, draft, refDate, today) };
+for (const p of checkIntegrity(ds, refDate)) problems.push(`整合性：${p}`);
+for (const p of checkPageLastmod(ds, refDate)) problems.push(`ページ更新日：${p}`);
 
 if (problems.length > 0) {
-  console.error(`\n確認に失敗（${problems.length}件）：`);
+  console.error(`\n確認に失敗（${problems.length}件）。書き出しません：`);
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log("確認：OK（第四条の定数と別表の合計、郵便番号から全選挙区に届くこと、スキーマ）");
+
+// 8. 書き出して、読み直して確かめる
+await writeDataset(outDir, ds);
+const reloaded = await loadDataset(outDir);
+const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];
+if (again.length > 0) {
+  console.error(`\n書き出したデータの読み直しで問題（${again.length}件）：`);
+  for (const p of again) console.error(`  - ${p}`);
+  process.exit(1);
+}
+const changed = ds.sources.filter((s) => !prevSources.some((p) => p.raw?.sha256 === s.raw?.sha256));
+console.log(
+  `\n書き出し：${relative(repoRoot, outDir)}/（選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、データの日付 ${refDate}）`,
+);
+console.log(
+  changed.length > 0
+    ? `中身が変わった出典：${changed.map((s) => s.id).join("、")}`
+    : "出典の中身は前回と同じ",
+);
+console.log(
+  "確認：OK（第四条の定数と別表の合計、郵便番号から全選挙区に届くこと、スキーマ、整合性）",
+);

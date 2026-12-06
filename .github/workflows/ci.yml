@@ -42,7 +42,7 @@ jobs:
         run: pnpm test
 
       - name: データの検証（スキーマ・参照整合性・サンプルと実データの混在・ページ更新日）
-        run: pnpm data:validate data/sample
+        run: pnpm data:validate data/sample && pnpm data:validate data/normalized
 
       - name: JSON Schema が最新か
         run: pnpm data:json-schema && git diff --exit-code -- data/schema
