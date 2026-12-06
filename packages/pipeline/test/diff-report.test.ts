@@ -1,0 +1,105 @@
+import type { District, PostalTable, Source } from "@gikai-lens/schema";
+import { describe, expect, it } from "vitest";
+import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
+
+// 架空の出典・選挙区・郵便番号だけの小さなデータ
+const source = (id: string, sha: string, date: string): Source => ({
+  id,
+  url: `https://example.com/${id}`,
+  title: `架空の資料 ${id}`,
+  publisher: "架空の発行者",
+  retrievedAt: date,
+  raw: { path: `data/raw/example.com/${date}/${id}`, sha256: sha.repeat(64) },
+  licenseId: "other",
+});
+const district = (id: string, name: string, validFrom = "2020-01-01"): District => ({
+  id,
+  chamberId: "kokkai-shugiin",
+  slug: id.replace(/^shugiin-/, "x"),
+  kind: "single-member",
+  name,
+  prefCodes: ["01"],
+  number: 1,
+  parentId: null,
+  seats: { value: 1, sourceId: "src-a" },
+  municipalities: { value: [], sourceId: "src-a" },
+  validFrom,
+  validTo: null,
+});
+const postal = (areas: [string, string, string[]][]): PostalTable[] => [
+  {
+    prefCode: "01",
+    sourceId: "src-a",
+    districtSourceIds: ["src-a"],
+    areas: areas.map(([postalCode, townName, districtIds]) => ({
+      postalCode,
+      municipalityCode: "01999",
+      municipalityName: "見本市",
+      townName,
+      districtIds,
+    })),
+  },
+];
+const data = (over: Partial<DiffInput>): DiffInput => ({
+  manifest: { mode: "real", schemaVersion: 1, generatedAt: "2026-01-01", description: "架空" },
+  sources: [source("src-a", "a", "2026-01-01")],
+  chambers: [],
+  districts: [district("shugiin-01-1", "架空県第1区"), district("shugiin-01-2", "架空県第2区")],
+  postal: postal([
+    ["0000001", "本町", ["shugiin-01-1"]],
+    ["0000002", "", ["shugiin-01-2"]],
+  ]),
+  elections: [],
+  electionResults: [],
+  ...over,
+});
+
+describe("差分", () => {
+  it("キーで追加・削除・変更を分け、変わった項目の名前を出す", () => {
+    const d = keyedDiff(
+      [
+        { id: "a", v: 1 },
+        { id: "b", v: 1 },
+      ],
+      [
+        { id: "b", v: 2 },
+        { id: "c", v: 1 },
+      ],
+      (x) => x.id,
+    );
+    expect(d.added.map((x) => x.id)).toEqual(["c"]);
+    expect(d.removed.map((x) => x.id)).toEqual(["a"]);
+    expect(d.changed.map(([, b]) => b.v)).toEqual([2]);
+    expect(changedFields({ a: 1, b: { c: 1 } }, { a: 1, b: { c: 2 }, d: 3 })).toEqual(["b", "d"]);
+  });
+
+  it("出典・選挙区・郵便番号の変化を Markdown にまとめる", () => {
+    const prev = data({});
+    const next = data({
+      manifest: { ...prev.manifest, generatedAt: "2026-02-01" },
+      sources: [source("src-a", "b", "2026-02-01")],
+      districts: [
+        district("shugiin-01-1", "架空県第1区", "2026-02-01"),
+        district("shugiin-01-2", "架空県第2区"),
+      ],
+      postal: postal([
+        ["0000001", "本町", ["shugiin-01-2"]],
+        ["0000003", "新町", ["shugiin-01-1"]],
+      ]),
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("データの日付：2026-01-01 → 2026-02-01");
+    expect(md).toContain("| 原本の中身が変わった | 2026-01-01 → 2026-02-01 |");
+    expect(md).toContain("- 架空県第1区：validFrom が変わった");
+    expect(md).toContain("- 〒000-0001 見本市 本町：小選挙区 架空県第1区 → 架空県第2区");
+    expect(md).toContain("- 追加 〒000-0003 見本市 新町：架空県第1区");
+    expect(md).toContain("- 削除 〒000-0002 見本市");
+    expect(md).toContain("| 01 | 1 | 1 | 1 |");
+    expect(md).toContain("自動ではマージしません");
+  });
+
+  it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
+    expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
+    expect(diffReport(null, data({}))).toContain("（前回のデータなし）");
+  });
+});

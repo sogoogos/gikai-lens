@@ -1,0 +1,78 @@
+name: 夜間のデータ更新
+
+# 公式の出典から実データ（data/normalized/）を取り込み直し、前回から変わっていれば Pull Request を作る（自動ではマージしない）。
+# 取り込みの確かめに通らないときは失敗として終わる（data/normalized/ は書き換えない）。
+on:
+  schedule:
+    - cron: "17 18 * * *" # 毎日 3時17分（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: write # data/nightly ブランチへの push
+  pull-requests: write # Pull Request の作成・更新・クローズ
+  actions: write # data/nightly ブランチで CI を起動する
+
+concurrency:
+  group: nightly-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: 取り込み・差分の報告・Pull Request
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCH: data/nightly
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 前回のデータを控える
+        run: cp -R data/normalized "$RUNNER_TEMP/prev"
+
+      # 取得した原本（data/raw/）はこの実行の中だけで使い、どこにも残さない
+      - name: 公式の出典から取り込む
+        run: pnpm data:build
+
+      - name: 差分の報告を作る
+        run: node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized > "$RUNNER_TEMP/report.md"
+
+      - name: Pull Request を作る・更新する（差分がなければ閉じる）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          open_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$(git status --porcelain -- data/normalized)" ]; then
+            echo "main との差分はありません"
+            if [ -n "$open_pr" ]; then
+              gh pr close "$open_pr" --delete-branch --comment "最新の取り込みで main との差分がなくなったため閉じます。"
+            fi
+            exit 0
+          fi
+          today=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -A data/normalized
+          git commit -q -m "実データの更新（${today} の取り込み）"
+          git push --force origin "$BRANCH"
+          title="実データの更新（${today}）"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
+          # Actions が作った Pull Request では CI が自動で動かないので、明示的に起動する
+          gh workflow run ci.yml --ref "$BRANCH"
