@@ -18,9 +18,19 @@ import EntityPage from "../../components/EntityPage.astro";
       <dt>サイト名</dt>
       <dd>{siteConfig.name}（{siteConfig.logoText}）</dd>
       <dt>運営者</dt>
-      <dd>{siteConfig.operator.tradeName}</dd>
+      <dd>{siteConfig.operator.tradeName || "準備中"}</dd>
       <dt>連絡先</dt>
-      <dd><a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a></dd>
+      <dd>
+        {
+          siteConfig.operator.contactEmail ? (
+            <a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a>
+          ) : (
+            <>
+              準備中です。それまでは <a href={siteConfig.repository.issuesUrl}>GitHub の Issue</a> でご連絡ください。
+            </>
+          )
+        }
+      </dd>
       <dt>ソースコード</dt>
       <dd><a href={siteConfig.repository.url}>{siteConfig.repository.url}</a></dd>
     </dl>

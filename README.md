@@ -48,6 +48,17 @@ pnpm check                     # lint・型チェック・テスト・データ�
 
 サイトが読むデータは環境変数 `DATA_DIR`（既定は `data/sample`）で切り替えます。サンプルデータでビルドしたサイトには「サンプルデータ（架空）」のバナーが出て、検索エンジンにも載りません。
 
+## 公開（Cloudflare Pages）
+
+CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Pages に公開します。いまはサンプルデータ（架空）のビルドです。
+
+必要な設定（GitHub の Settings → Secrets and variables → Actions）：
+
+- Secrets：`CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集権限を持つ API トークン）、`CLOUDFLARE_ACCOUNT_ID`
+- Variables：`SITE_URL`（公開アドレス。例 `https://gikai-lens.pages.dev`）
+
+Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初の公開のときに作ります。
+
 ## 貢献
 
 データの誤りの報告や改善の提案を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。
