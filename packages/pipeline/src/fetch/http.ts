@@ -28,7 +28,7 @@ export interface PoliteFetcherOptions {
   /** ホストごとの間隔の上書き（例：国会会議録 API は数秒） */
   hostIntervalsMs?: Record<string, number>;
   /**
-   * 取得してよいホスト。指定すると、ほかのホストへの取得と、ほかのホストへの転送（リダイレクト）を失敗にする。
+   * 取得してよいホスト。指定すると、ほかのホストへは取りにいかない（転送の行き先がほかのホストのときも、たどらずに止める）。
    * 取得先をページの中のリンクから決めるときに、出典のサイトの外のものを出典として取り込まないため
    */
   allowedHosts?: readonly string[];
@@ -104,18 +104,52 @@ export class PoliteFetcher {
     if (wait > 0) await this.#sleep(wait);
   }
 
+  /**
+   * 転送（リダイレクト）を自分でたどる。fetch に任せると、取得してよいホストの外へもそのまま取りにいってしまうので、
+   * 転送のたびに行き先のホストを確かめ、外なら取りにいかずに止める。行き先のホストへの間隔も守る
+   */
+  async #fetchFollowing(url: string): Promise<{ res: Response; finalUrl: string }> {
+    let current = url;
+    for (let hop = 0; ; hop++) {
+      const res = await this.#fetch(current, {
+        headers: { "User-Agent": this.#userAgent, Accept: "*/*" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(this.#timeoutMs),
+      });
+      const location = REDIRECT_STATUSES.has(res.status) ? res.headers.get("location") : null;
+      if (location === null) return { res, finalUrl: current };
+
+      await res.body?.cancel();
+      const from = new URL(current);
+      this.#lastDone.set(from.host, this.#now());
+      if (hop >= MAX_REDIRECTS) throw new FetchError(`転送が多すぎます: ${url}`, url, res.status);
+      const next = new URL(location, current);
+      if (next.protocol !== "https:" && next.protocol !== "http:") {
+        throw new FetchError(`http・https でないところへの転送です: ${url}`, url, res.status);
+      }
+      if (!this.#allows(next.host)) {
+        throw new FetchError(
+          `取得してよいホストではないところへの転送です（${next.host}）: ${url}`,
+          url,
+          res.status,
+        );
+      }
+      await this.#waitTurn(next.host);
+      current = next.toString();
+    }
+  }
+
   async #getSerial(url: string, host: string): Promise<FetchedResource> {
     for (let attempt = 0; ; attempt++) {
       await this.#waitTurn(host);
       let res: Response;
+      let finalUrl: string;
       try {
-        res = await this.#fetch(url, {
-          headers: { "User-Agent": this.#userAgent, Accept: "*/*" },
-          redirect: "follow",
-          signal: AbortSignal.timeout(this.#timeoutMs),
-        });
+        ({ res, finalUrl } = await this.#fetchFollowing(url));
       } catch (e) {
         this.#lastDone.set(host, this.#now());
+        // 転送先が取得してよいホストの外、転送が多すぎる、などは再試行しても同じなので止める
+        if (e instanceof FetchError) throw e;
         if (attempt < this.#retries) {
           await this.#sleep(backoffMs(attempt));
           continue;
@@ -123,26 +157,20 @@ export class PoliteFetcher {
         throw new FetchError(`取得できませんでした: ${url}（${String(e)}）`, url, null);
       }
 
-      // 転送（リダイレクト）で、取得してよいホストの外へ出ていたら使わない
-      const finalHost = new URL(res.url || url).host;
-      if (finalHost !== host && !this.#allows(finalHost)) {
-        await res.body?.cancel();
-        this.#lastDone.set(host, this.#now());
-        throw new FetchError(
-          `取得してよいホストではないところへ転送されました（${finalHost}）: ${url}`,
-          url,
-          res.status,
-        );
-      }
-
       if (res.status === 429 || res.status >= 500) {
         await res.body?.cancel();
         this.#lastDone.set(host, this.#now());
-        if (attempt < this.#retries) {
-          const retryAfter = retryAfterMs(res.headers.get("retry-after"), this.#now());
-          await this.#sleep(
-            Math.max(Math.min(retryAfter ?? 0, MAX_RETRY_AFTER_MS), backoffMs(attempt)),
+        const retryAfter = retryAfterMs(res.headers.get("retry-after"), this.#now());
+        // 長く待つよう言われたら、それより早くは取りにいかない。待ちきれないので、今回は失敗として終える
+        if (retryAfter !== null && retryAfter > MAX_RETRY_AFTER_MS) {
+          throw new FetchError(
+            `HTTP ${res.status}（Retry-After が ${Math.round(retryAfter / 1000)} 秒と長いので、再試行しません）: ${url}`,
+            url,
+            res.status,
           );
+        }
+        if (attempt < this.#retries) {
+          await this.#sleep(Math.max(retryAfter ?? 0, backoffMs(attempt)));
           continue;
         }
         throw new FetchError(`HTTP ${res.status}: ${url}`, url, res.status);
@@ -156,8 +184,9 @@ export class PoliteFetcher {
       const body = new Uint8Array(await res.arrayBuffer());
       const done = this.#now();
       this.#lastDone.set(host, done);
+      this.#lastDone.set(new URL(finalUrl).host, done);
       return {
-        url: res.url || url,
+        url: finalUrl,
         status: res.status,
         contentType: res.headers.get("content-type"),
         body,
@@ -168,10 +197,14 @@ export class PoliteFetcher {
 }
 
 /**
- * Retry-After で待つ時間の上限。これより長く待つよう言われても、ここまで待ったら再試行する
- * （極端に長い値で、取り込みが時間切れまで止まったままにならないようにする）
+ * Retry-After で待つ時間の上限。これより長く待つよう言われたら、再試行せずに失敗として終える
+ * （言われた時間より早く取りにいかない。取り込みを時間切れまで止めたままにもしない）
  */
 export const MAX_RETRY_AFTER_MS = 10 * 60_000;
+
+/** たどる転送（リダイレクト）の回数の上限 */
+export const MAX_REDIRECTS = 5;
+const REDIRECT_STATUSES: ReadonlySet<number> = new Set([301, 302, 303, 307, 308]);
 
 /** 再試行の待ち時間：5秒、15秒、45秒… */
 export function backoffMs(attempt: number): number {

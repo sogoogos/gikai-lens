@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   backoffMs,
   FetchError,
+  MAX_REDIRECTS,
   MAX_RETRY_AFTER_MS,
   PoliteFetcher,
   retryAfterMs,
@@ -89,13 +90,26 @@ describe("PoliteFetcher", () => {
     expect(calls).toHaveLength(4); // 初回 + 再試行3回
   });
 
-  it("Retry-After が極端に長くても、上限まで待ったら再試行する", async () => {
-    const { fetcher, sleeps } = harness((_, n) =>
+  it("Retry-After が上限より長いときは、言われた時間より早く取りにいかず、再試行せずに止める", async () => {
+    const { fetcher, calls, sleeps } = harness(
+      () => new Response("busy", { status: 503, headers: { "Retry-After": "86400" } }),
+    );
+    await expect(fetcher.get("https://a.example/x")).rejects.toThrow("再試行しません");
+    expect(calls).toHaveLength(1);
+    expect(sleeps).toEqual([]);
+  });
+
+  it("Retry-After が上限までなら、その時間を待って再試行する", async () => {
+    const { fetcher, calls, sleeps } = harness((_, n) =>
       n === 1
-        ? new Response("busy", { status: 503, headers: { "Retry-After": "86400" } })
+        ? new Response("busy", {
+            status: 503,
+            headers: { "Retry-After": String(MAX_RETRY_AFTER_MS / 1000) },
+          })
         : new Response("ok"),
     );
     await fetcher.get("https://a.example/x");
+    expect(calls).toHaveLength(2);
     expect(Math.max(...sleeps)).toBe(MAX_RETRY_AFTER_MS);
   });
 
@@ -108,27 +122,83 @@ describe("PoliteFetcher", () => {
     await expect(fetcher.get("https://a.example/x")).resolves.toMatchObject({ status: 200 });
   });
 
-  it("取得してよいホストの外へ転送されたら使わない（同じホストの中・許したホストへの転送は使う）", async () => {
-    const redirected = (to: string) => {
-      const res = new Response("moved");
-      Object.defineProperty(res, "url", { value: to });
-      return res;
+  describe("転送（リダイレクト）", () => {
+    const redirect = (to: string, status = 302) =>
+      new Response(null, { status, headers: { Location: to } });
+    /** 行き先の表（URL → 転送先）。表にない URL は 200 を返す */
+    const site = (table: Record<string, string>) => (url: string) => {
+      const to = table[url];
+      return to === undefined ? new Response("ok") : redirect(to);
     };
-    const { fetcher } = harness(
-      (url) =>
-        url.endsWith("/out")
-          ? redirected("https://evil.example/x")
-          : url.endsWith("/other")
-            ? redirected("https://b.example/x")
-            : redirected("https://a.example/moved"),
-      { allowedHosts: ["a.example", "b.example"] },
-    );
-    await expect(fetcher.get("https://a.example/out")).rejects.toThrow("転送されました");
-    await expect(fetcher.get("https://a.example/other")).resolves.toMatchObject({
-      url: "https://b.example/x",
+    const allowedHosts = ["a.example", "b.example"];
+
+    it("同じホストの中・取得してよいホストへの転送はたどり、最後の URL を返す", async () => {
+      const { fetcher, calls } = harness(
+        site({
+          "https://a.example/same": "/moved",
+          "https://a.example/other": "https://b.example/x",
+        }),
+        { allowedHosts },
+      );
+      await expect(fetcher.get("https://a.example/same")).resolves.toMatchObject({
+        status: 200,
+        url: "https://a.example/moved",
+      });
+      await expect(fetcher.get("https://a.example/other")).resolves.toMatchObject({
+        url: "https://b.example/x",
+      });
+      expect(calls.map((c) => c.url)).toEqual([
+        "https://a.example/same",
+        "https://a.example/moved",
+        "https://a.example/other",
+        "https://b.example/x",
+      ]);
+      // 同じホストへ続けて取りにいくときは、転送でも間隔をあける
+      expect((calls[1]?.at ?? 0) - (calls[0]?.at ?? 0)).toBeGreaterThanOrEqual(1000);
     });
-    await expect(fetcher.get("https://a.example/same")).resolves.toMatchObject({
-      url: "https://a.example/moved",
+
+    it("取得してよいホストの外への転送は、取りにいかずに止める（途中に挟まる場合も）", async () => {
+      const { fetcher, calls } = harness(
+        site({
+          "https://a.example/out": "https://evil.example/x",
+          "https://a.example/via": "https://b.example/hop",
+          "https://b.example/hop": "https://evil.example/y",
+          "https://evil.example/y": "https://a.example/back",
+        }),
+        { allowedHosts },
+      );
+      await expect(fetcher.get("https://a.example/out")).rejects.toThrow(
+        "取得してよいホストではないところへの転送です（evil.example）",
+      );
+      await expect(fetcher.get("https://a.example/via")).rejects.toThrow("evil.example");
+      // 再試行もしない。外のホストには1度も取りにいっていない
+      expect(calls.map((c) => c.url)).toEqual([
+        "https://a.example/out",
+        "https://a.example/via",
+        "https://b.example/hop",
+      ]);
+    });
+
+    it("http・https でない行き先や、多すぎる転送は止める", async () => {
+      const { fetcher, calls } = harness(
+        site({
+          "https://a.example/file": "file:///etc/passwd",
+          "https://a.example/loop": "https://a.example/loop",
+        }),
+        { allowedHosts },
+      );
+      await expect(fetcher.get("https://a.example/file")).rejects.toThrow("http・https でない");
+      await expect(fetcher.get("https://a.example/loop")).rejects.toThrow("転送が多すぎます");
+      expect(calls.filter((c) => c.url === "https://a.example/loop")).toHaveLength(
+        MAX_REDIRECTS + 1,
+      );
+    });
+
+    it("取得してよいホストを指定しないときは、ほかのホストへの転送もたどる（これまでどおり）", async () => {
+      const { fetcher } = harness(site({ "https://a.example/x": "https://c.example/y" }));
+      await expect(fetcher.get("https://a.example/x")).resolves.toMatchObject({
+        url: "https://c.example/y",
+      });
     });
   });
 });
