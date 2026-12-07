@@ -1,9 +1,10 @@
-import type { District, Election } from "@gikai-lens/schema";
+import type { District, Election, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { profileDue } from "../src/build/shugiin-members.ts";
 import {
   buildShugiinMembers,
   type Fetched,
+  factionMatches,
   matchPerson,
   type ShugiinMembersInput,
 } from "../src/normalize/shugiin-members.ts";
@@ -642,5 +643,48 @@ describe("取得しなかった日の議員プロフィール", () => {
     });
     const r = buildShugiinMembers(next);
     expect(r.people[0]?.birthDate).toEqual(first.people[0]?.birthDate);
+  });
+});
+
+describe("会派の欄の照合", () => {
+  it("略称・正式名のほか、一覧の「無」は無所属", () => {
+    const f = { name: "甲党・無所属の会", shortName: "甲" };
+    expect(factionMatches(f, "甲")).toBe(true);
+    expect(factionMatches(f, "甲党・無所属の会")).toBe(true);
+    expect(factionMatches(f, "無")).toBe(false);
+    expect(factionMatches({ name: "無所属", shortName: "無所属" }, "無")).toBe(true);
+  });
+});
+
+describe("議長・副議長", () => {
+  it("プロフィールの見出しの肩書から院の役職を作り、前回からある役職は始まりの日を引き継ぐ", () => {
+    const i = input();
+    const p1 = i.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, headingTitle: "衆議院議長" };
+    const first = buildShugiinMembers(i);
+    expect(first.roles).toEqual([
+      {
+        id: "role-kokkai-shugiin-gicho-m1",
+        personId: "m1",
+        kind: "chamber",
+        title: "議長",
+        orgId: "kokkai-shugiin",
+        from: "2026-12-07",
+        to: null,
+        sourceId: "src-shugiin-profile-m1",
+        note: "就任日ではなく、議員プロフィールで確かめた日",
+      },
+    ]);
+    const next = input({
+      prev: {
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+        roles: [{ ...first.roles[0], from: "2026-11-11" } as Role],
+      },
+    });
+    const q1 = next.profiles.get(P1);
+    if (q1) q1.parsed = { ...q1.parsed, headingTitle: "衆議院議長" };
+    expect(buildShugiinMembers(next).roles[0]?.from).toBe("2026-11-11");
   });
 });

@@ -1,16 +1,18 @@
 /**
  * 実データのデータセット（data/normalized/）を組み立てる。
- * 国会・院・都道府県・選挙区・郵便番号・選挙の党派別の結果と、衆議院の議員・会派。
- * 参議院の議員・会派、政党・委員会・役職は、出典の利用条件や出典が決まるまで空。
+ * 国会・院・都道府県・選挙区・郵便番号・選挙の党派別の結果と、衆議院の議員・会派・委員会・役職。
+ * 参議院の議員・会派・委員会、政党、内閣・政党の役職は、出典の利用条件や出典が決まるまで空。
  */
 import type {
   Assembly,
   Chamber,
+  Committee,
   Dataset,
   Faction,
   Membership,
   PageLastmod,
   Person,
+  Role,
   Source,
 } from "@gikai-lens/schema";
 import type { ChamberSeats } from "../sources/koshoku/tables.ts";
@@ -105,7 +107,13 @@ export function assembleKokkaiDataset(args: {
   chambers: Chamber[];
   districts: KokkaiDistricts;
   elections?: Pick<Dataset, "elections" | "electionResults">;
-  members?: { people: Person[]; memberships: Membership[]; factions: Faction[] };
+  members?: {
+    people: Person[];
+    memberships: Membership[];
+    factions: Faction[];
+    committees: Committee[];
+    roles: Role[];
+  };
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -121,7 +129,7 @@ export function assembleKokkaiDataset(args: {
       schemaVersion: 1,
       generatedAt,
       description:
-        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員と会派。参議院の議員・会派、政党・委員会・役職は準備中（空）。",
+        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職）。参議院の議員・会派・委員会、政党、内閣・政党の役職は準備中（空）。",
     },
     sources,
     assemblies: [KOKKAI],
@@ -133,10 +141,10 @@ export function assembleKokkaiDataset(args: {
     lenses: args.members ? kokkaiLenses(chambers.map((c) => c.id)) : [],
     factions: args.members?.factions ?? [],
     districts: districts.districts,
-    committees: [],
+    committees: args.members?.committees ?? [],
     memberships: args.members?.memberships ?? [],
     people: args.members?.people ?? [],
-    roles: [],
+    roles: args.members?.roles ?? [],
     postal: districts.postal,
     pageLastmod,
   };

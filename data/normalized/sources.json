@@ -6882,5 +6882,369 @@
       "contentSha256": "cd034bc2d8a4a735034d7ac0ab8b08289452b1c8f4e9ebce2a64b270a0d49b74"
     },
     "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-list",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/list.htm",
+    "title": "委員名簿（委員会・審査会の一覧）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/list.htm",
+      "sha256": "45b0de8d796028a7d1e2882c39adcf5343e82bb4b0ed7beb54b45d7f61f865c3",
+      "contentSha256": "d7db8ea0adea239a36cca8d9a4e6f86349645cba066076445ded1c45c9952fba"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-naikaku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0010.htm",
+    "title": "委員名簿（内閣委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0010.htm",
+      "sha256": "ddccead0fbe4353e44d62705cd4471b74bf5ffbfe24f460178ea8df416a53692",
+      "contentSha256": "e5d01bc429ffdbdb04c766e865209ef73f96039a8a2ad864f75c3bd77f470630"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-somu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0020.htm",
+    "title": "委員名簿（総務委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0020.htm",
+      "sha256": "f9b9c58146ca5b53545805a1c16b14fd6b4e8b8b875434497cc8f5743788baf3",
+      "contentSha256": "183b4ebad64f89a552efbe6394a8e85eb4da90f1212c364bde41d547191cfadf"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-homu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0030.htm",
+    "title": "委員名簿（法務委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0030.htm",
+      "sha256": "aeb7adb0a1e676983947a5fcedaffff1e6fdf2a2507429430adb51f562db2309",
+      "contentSha256": "537c11e46c2403b128d542a8bcc079addf77cf8c39bcddcde8c4f13e0e34fb75"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-gaimu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0040.htm",
+    "title": "委員名簿（外務委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0040.htm",
+      "sha256": "0aba94bf0c5174cc82db06caaa1f75228cea0944d197268312b2f13987f3bbfc",
+      "contentSha256": "a8cac7b5e3aed8f7117348656d3ee5895b35e61a987f480e4b29340ae982d473"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-zaimu-kinyu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0050.htm",
+    "title": "委員名簿（財務金融委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0050.htm",
+      "sha256": "3cb8bd5723e7785a580e6bc1dc960a53da09ff65c5e27668cfbce59d0a0958c6",
+      "contentSha256": "3793524f78a7be5c30374f208fbba2cc0a203bc230cdd7fe3a0722b0ab5235a3"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-monbu-kagaku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0060.htm",
+    "title": "委員名簿（文部科学委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0060.htm",
+      "sha256": "d98b5af5bced60ae61cb90187411167b55d95eb95dbb2b94d22a51727f6d2957",
+      "contentSha256": "5bc9b87ab2f90bd4f5b8b049b5135582141da9e67c07505493b8493cd01189a1"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kosei-rodo",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0070.htm",
+    "title": "委員名簿（厚生労働委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0070.htm",
+      "sha256": "4b17ef29217204ae7bcd9524d08126a5b64bce244db74dcb9eba6be534d6365a",
+      "contentSha256": "2920d19e08020c95541c5fdd11c15eaee771aaf87a3810f290702e7f3e4dd7a0"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-norin-suisan",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0080.htm",
+    "title": "委員名簿（農林水産委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0080.htm",
+      "sha256": "d1cd3ba4ce2add4aded2ef953e37bc637e5d5b1f001f04b0df544aacdb445ac6",
+      "contentSha256": "68751e8d608b1988405ecba2aa22e57b952a12f4834880da55f868149910c51e"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-keizai-sangyo",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0090.htm",
+    "title": "委員名簿（経済産業委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0090.htm",
+      "sha256": "011a7d3090c24378df717d3052dd984ccfe7b058130c48ee0eba0222f89fa030",
+      "contentSha256": "dc6c4d0beadb95be3002f54b257ff23f8494a73e1444eb0f8d3254c5955f52bf"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kokudo-kotsu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0100.htm",
+    "title": "委員名簿（国土交通委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0100.htm",
+      "sha256": "9e87d13688e12754c9a09d317f7ef20ec44a302ba5a7fd846ee0bd2f7955cd14",
+      "contentSha256": "9edbe734bd090fbd45612db3f148f03540f29f81bb7090db29dfb9b7efae7a9b"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kankyo",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0110.htm",
+    "title": "委員名簿（環境委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0110.htm",
+      "sha256": "c474a665c42d39c902e544cf2e0d580926e98527cdad2158965fa6e6936216f6",
+      "contentSha256": "90a25dcc5a480519916fa01a529589d126348ece3982b2e14d4a3a68a032d993"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-anzen-hosho",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0120.htm",
+    "title": "委員名簿（安全保障委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0120.htm",
+      "sha256": "48d2e09db9d163c99873174739f365a0cfd5489d87ec8f2313432cf2c93cfb04",
+      "contentSha256": "942ad03c232d1bf7197990f0d110fa1e4c8ac59d8d8968b431f9773cddce17bf"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kokka-kihon-seisaku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0130.htm",
+    "title": "委員名簿（国家基本政策委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0130.htm",
+      "sha256": "29414b6785760d070940a2b6672bc177da482dd2ebe7941dd861660ab5732b06",
+      "contentSha256": "5bdd894310a8af1f47bf4e1e9ef68c9c51752eaa8d52d40b277375dbbe84960b"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-yosan",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0140.htm",
+    "title": "委員名簿（予算委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0140.htm",
+      "sha256": "8aa2423a98c4f569f4048360fad1691fc46868b11a03aad15cd2fd303406e682",
+      "contentSha256": "7e53e3d5ae4c4ee7198a9aee3695781652a6e9341cdcf773d68f1315167488f3"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kessan-gyosei-kanshi",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0150.htm",
+    "title": "委員名簿（決算行政監視委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0150.htm",
+      "sha256": "f523a7c157180ae7aa7913743a07e9514617c6f3df8e57410922764454f8193f",
+      "contentSha256": "50607a25690144ea9ae375a40b9ae5be8a178b64d1ba5db2225013a49200bebf"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-giin-unei",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0160.htm",
+    "title": "委員名簿（議院運営委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0160.htm",
+      "sha256": "3ed4165b9b402a9f79e7ba0f9d261f6a8979f22560f121e9f13502fefd25d7b5",
+      "contentSha256": "425894ce5fe67852f69d0fbe34275e670eef0ce31503b251a1751bb11ff6f5e3"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-chobatsu",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_j0170.htm",
+    "title": "委員名簿（懲罰委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_j0170.htm",
+      "sha256": "dea638d8d6d9886ad80a644edcbf8a3533c6f529095f511e668eee72657efb54",
+      "contentSha256": "fbe76bb2ac1d05af556f46b2b5ab3da91264306ca13abf9cc14df9261e16a233"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-saigai-taisaku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5010.htm",
+    "title": "委員名簿（災害対策特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5010.htm",
+      "sha256": "d434cac126d231069578821a6d4281b6937954d76fdaee309258e8b605b25975",
+      "contentSha256": "c9978d56b8364496dda1a3c40bd6452e7554c6f415dfdc4dedbb5337f115bf24"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-seiji-kaikaku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5021.htm",
+    "title": "委員名簿（政治改革に関する特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5021.htm",
+      "sha256": "155656744d2f858b037654b36a82b91a173dad59eb99868aa4d0b205793c6590",
+      "contentSha256": "87eabbc85bfd007c57bc4142bfb041b55792d09e1130a63e26e9c21a48cc994a"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-okinawa-hoppo",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5060.htm",
+    "title": "委員名簿（沖縄及び北方問題に関する特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5060.htm",
+      "sha256": "6010f4f0068bda626a24f25cd2f70e3426e8de03c5abeb93d03f8ac3014a2b09",
+      "contentSha256": "3e92483c451f7e47ce3f289b9ae80e44026b4f6a8866d998f5f98b0f15623674"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-rachi-mondai",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5130.htm",
+    "title": "委員名簿（北朝鮮による拉致問題等に関する特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5130.htm",
+      "sha256": "f5c224d77897118818936ac9d2701c6da17089a379e9e1fd56cca4e1b07911c0",
+      "contentSha256": "f8fc0fde66e48d2ece153d4432d2a3865ffe7e49a596850e488239704bd8f5d4"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-shohisha-mondai",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5140.htm",
+    "title": "委員名簿（消費者問題に関する特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5140.htm",
+      "sha256": "2ec2d724138af03f494c04629655ab8b22d7d8871c08c4a64224aeb9890d4882",
+      "contentSha256": "ed7408013bd7e8322d6d1a71bea8f6cc992ac44591a3b5dc2241d363ca11f729"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-fukko-genshiryoku",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5210.htm",
+    "title": "委員名簿（東日本大震災復興及び原子力問題調査特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5210.htm",
+      "sha256": "88788cde2257565695e2d9ca479ed9251ab157c31f3483615951b16c6c712fbb",
+      "contentSha256": "f84d34941a6366f128860e10d80a5c588058c7f739cde966e3b2e12df651cce3"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-chiiki-kodomo-dejitaru",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_t5240.htm",
+    "title": "委員名簿（地域活性化・こども政策・デジタル社会形成に関する特別委員会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_t5240.htm",
+      "sha256": "1e9e01fdd7bb6b937cc1c1649dbf63c00ecb94edec3fc9b1d2d1cd53fbc69be7",
+      "contentSha256": "5e7b362e0ebeee64f6be15730bf19908171c9d2570309a87ca3393b51b9b6e53"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-kenpo-shinsakai",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_s9005.htm",
+    "title": "委員名簿（憲法審査会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_s9005.htm",
+      "sha256": "c1dce7058779db88465bad279265203d09f0dcbe06d0229ce1b6fdc6df0b9fd0",
+      "contentSha256": "404b34298bc89e07720d2fc3a5012215baedfadf489f28bb4339b5c95aaa723d"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-joho-kanshi-shinsakai",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_s9008.htm",
+    "title": "委員名簿（情報監視審査会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_s9008.htm",
+      "sha256": "252160d9b61dd4741f9f045c53d91205d62f613ded876230d92f3d2a644d0962",
+      "contentSha256": "15a51ca3fd03e8063aff5af73640fc133327a31140ed1401f4d6bc4776d0b585"
+    },
+    "licenseId": "shugiin"
+  },
+  {
+    "id": "src-shugiin-iin-seiji-rinri-shinsakai",
+    "url": "https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iin_s9010.htm",
+    "title": "委員名簿（政治倫理審査会）",
+    "publisher": "衆議院",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.shugiin.go.jp/2026-12-07/internet/itdb_iinkai.nsf/html/iinkai/iin_s9010.htm",
+      "sha256": "b854e2d161de34cdc0342447f421f9ebd4cc2d04db19b5c4945ec3fe64c40d69",
+      "contentSha256": "2e2fc0a988888c8f679c8266d2bcae32c46acfe2d6e41bfaf07600ab983a1c21"
+    },
+    "licenseId": "shugiin"
   }
 ]

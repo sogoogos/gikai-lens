@@ -1,1 +1,218 @@
-[]
+[
+  {
+    "id": "shugiin-naikaku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "naikaku",
+    "name": "内閣委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-somu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "somu",
+    "name": "総務委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-homu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "homu",
+    "name": "法務委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-gaimu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "gaimu",
+    "name": "外務委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-zaimu-kinyu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "zaimu-kinyu",
+    "name": "財務金融委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-monbu-kagaku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "monbu-kagaku",
+    "name": "文部科学委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kosei-rodo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kosei-rodo",
+    "name": "厚生労働委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-norin-suisan",
+    "chamberId": "kokkai-shugiin",
+    "slug": "norin-suisan",
+    "name": "農林水産委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-keizai-sangyo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "keizai-sangyo",
+    "name": "経済産業委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kokudo-kotsu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kokudo-kotsu",
+    "name": "国土交通委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kankyo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kankyo",
+    "name": "環境委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-anzen-hosho",
+    "chamberId": "kokkai-shugiin",
+    "slug": "anzen-hosho",
+    "name": "安全保障委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kokka-kihon-seisaku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kokka-kihon-seisaku",
+    "name": "国家基本政策委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-yosan",
+    "chamberId": "kokkai-shugiin",
+    "slug": "yosan",
+    "name": "予算委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kessan-gyosei-kanshi",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kessan-gyosei-kanshi",
+    "name": "決算行政監視委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-giin-unei",
+    "chamberId": "kokkai-shugiin",
+    "slug": "giin-unei",
+    "name": "議院運営委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-chobatsu",
+    "chamberId": "kokkai-shugiin",
+    "slug": "chobatsu",
+    "name": "懲罰委員会",
+    "kind": "standing",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-saigai-taisaku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "saigai-taisaku",
+    "name": "災害対策特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-seiji-kaikaku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "seiji-kaikaku",
+    "name": "政治改革に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-okinawa-hoppo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "okinawa-hoppo",
+    "name": "沖縄及び北方問題に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-rachi-mondai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "rachi-mondai",
+    "name": "北朝鮮による拉致問題等に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-shohisha-mondai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "shohisha-mondai",
+    "name": "消費者問題に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-fukko-genshiryoku",
+    "chamberId": "kokkai-shugiin",
+    "slug": "fukko-genshiryoku",
+    "name": "東日本大震災復興及び原子力問題調査特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-chiiki-kodomo-dejitaru",
+    "chamberId": "kokkai-shugiin",
+    "slug": "chiiki-kodomo-dejitaru",
+    "name": "地域活性化・こども政策・デジタル社会形成に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-kenpo-shinsakai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kenpo-shinsakai",
+    "name": "憲法審査会",
+    "kind": "council",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-joho-kanshi-shinsakai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "joho-kanshi-shinsakai",
+    "name": "情報監視審査会",
+    "kind": "council",
+    "sourceId": "src-shugiin-iin-list"
+  },
+  {
+    "id": "shugiin-seiji-rinri-shinsakai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "seiji-rinri-shinsakai",
+    "name": "政治倫理審査会",
+    "kind": "council",
+    "sourceId": "src-shugiin-iin-list"
+  }
+]

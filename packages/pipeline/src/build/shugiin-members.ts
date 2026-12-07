@@ -2,13 +2,22 @@
  * 衆議院のウェブサイトから、議員（人・在職）と会派を作る（取得・読み込み・突き合わせ）。
  * 取得の条件は docs/plan.md の決定事項19（同じホストへの間隔は3秒以上。fetcher の設定で守る）。
  */
-import type { District, Election, Faction, Membership, Person, Source } from "@gikai-lens/schema";
+import type {
+  District,
+  Election,
+  Faction,
+  Membership,
+  Person,
+  Role,
+  Source,
+} from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildShugiinMembers,
   type Fetched,
+  factionMatches,
   listedDistrictId,
   SHUGIIN_SOURCE_IDS,
   type ShugiinMembers,
@@ -64,6 +73,7 @@ export async function buildShugiinMembersFromSite(
       memberships: Membership[];
       factions: Faction[];
       sources: Source[];
+      roles: Role[];
     };
     /** 今日（YYYY-MM-DD） */
     today: string;
@@ -118,9 +128,14 @@ export async function buildShugiinMembersFromSite(
   const prevSources = new Map(prev.sources.map((x) => [x.id, x]));
   const prevFactions = new Map(prev.factions.map((x) => [x.id, x]));
   const electionById = new Map(ctx.elections.map((x) => [x.id, x]));
+  // 議長・副議長はプロフィールの見出しからしか分からないので、毎回取得する
+  const chamberRoleHolders = new Set(
+    prev.roles.filter((r) => r.kind === "chamber" && r.to === null).map((r) => r.personId),
+  );
   const fromPrevious = (m: ListedMember): Fetched<ProfileFacts> | null => {
     const p = prevByName.get(`${m.name}|${m.nameKana}`);
-    if (ctx.allProfiles || !p || profileDue(p.id, ctx.today)) return null;
+    if (ctx.allProfiles || !p || chamberRoleHolders.has(p.id) || profileDue(p.id, ctx.today))
+      return null;
     const ms = prevCurrent.get(p.id);
     const src = prevSources.get(SHUGIIN_SOURCE_IDS.profile(p.id));
     const aff = ms?.affiliations.at(-1)?.value;
@@ -129,7 +144,7 @@ export async function buildShugiinMembersFromSite(
     if (!ms || !src?.raw || !faction || !election) return null;
     const same =
       src.url === m.profileUrl &&
-      (faction.shortName === m.factionShort || faction.name === m.factionShort) &&
+      factionMatches(faction, m.factionShort) &&
       ms.districtId.value === listedDistrictId(m, ctx.districts) &&
       ms.timesElected.value === m.timesElected;
     if (!same) return null;

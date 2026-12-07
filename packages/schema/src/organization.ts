@@ -47,6 +47,8 @@ export const Committee = z.strictObject({
   slug: Slug,
   name: z.string().min(1),
   kind: z.enum(["standing", "special", "council", "other"]),
+  /** 委員会の名前・種類の出典（委員名簿の一覧など） */
+  sourceId: SourceId.optional(),
 });
 export type Committee = z.infer<typeof Committee>;
 

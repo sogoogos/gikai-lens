@@ -374,6 +374,130 @@ export function parseFactionCounts(html: string): FactionCountsPage {
   return { asOf, factions, vacancies: vacancies ?? 0, total: total.n, totalWomen: total.women };
 }
 
+/** 委員名簿（委員会・審査会の一覧） */
+export const COMMITTEE_LIST_URL = `${ORIGIN}/internet/itdb_iinkai.nsf/html/iinkai/list.htm`;
+
+export type CommitteeKind = "standing" | "special" | "council";
+
+export interface ListedCommittee {
+  name: string;
+  kind: CommitteeKind;
+  /** 委員名簿のページ */
+  url: string;
+}
+
+const SECTION_KINDS: [RegExp, CommitteeKind][] = [
+  [/^【常任委員会】$/, "standing"],
+  [/^【特別委員会】$/, "special"],
+  [/^【.+審査会】$/, "council"],
+];
+
+/** 委員名簿の一覧：見出し（【常任委員会】【特別委員会】【〇〇審査会】）ごとに、委員会の名前と委員名簿のページを読む */
+export function parseCommitteeList(html: string, pageUrl: string): ListedCommittee[] {
+  const out: ListedCommittee[] = [];
+  for (const part of html.split(/<H2\b[^>]*>/i).slice(1)) {
+    const heading = cellText(part.split(/<\/H2>/i)[0] ?? "");
+    const kind = SECTION_KINDS.find(([re]) => re.test(heading))?.[1];
+    if (!kind) throw new Error(`委員名簿の一覧：見出しを読めません「${heading}」`);
+    for (const m of part.matchAll(
+      /<A\b[^>]*\bhref\s*=\s*"(iin_[a-z]\d+\.htm)"[^>]*>([\s\S]*?)<\/A>/gi,
+    )) {
+      out.push({ name: cellText(m[2] ?? ""), kind, url: new URL(m[1] ?? "", pageUrl).toString() });
+    }
+  }
+  if (out.length === 0) throw new Error("委員名簿の一覧：委員会が1つもありません");
+  return out;
+}
+
+/** 委員名簿の1行 */
+export interface RosterMember {
+  /** 役職（委員長・理事・委員、審査会は会長・幹事・委員） */
+  title: string;
+  name: string;
+  nameKana: string;
+  factionShort: string;
+}
+
+export interface CommitteeRoster {
+  /** 見出しの委員会の名前（「内閣委員会」） */
+  name: string;
+  /** 「令和8年11月2日現在」（YYYY-MM-DD） */
+  asOf: string;
+  members: RosterMember[];
+  vacancies: number;
+}
+
+/**
+ * 委員会ごとの委員名簿。名簿の表（役職・氏名・ふりがな・会派）を読み、
+ * 下の集計の表（委員 N名、委員長・理事などの人数、欠員）と人数が合わなければ止める
+ */
+export function parseCommitteeRoster(html: string, url: string): CommitteeRoster {
+  const asOfMatch =
+    /((?:明治|大正|昭和|平成|令和)[\s　]*(?:元|[0-9０-９\s]+)年[0-9０-９\s]+月[0-9０-９\s]+日)現在/.exec(
+      html,
+    );
+  if (!asOfMatch?.[1]) throw new Error(`委員名簿：「現在」の日付がありません: ${url}`);
+  const asOf = warekiDate(asOfMatch[1].replace(/[\s　]/g, ""));
+  const h4 = cellText(/<H4\b[^>]*>([\s\S]*?)<\/H4>/i.exec(html)?.[1] ?? "");
+  const name = h4.replace(/\s*委員名簿$/, "");
+  if (!name || name === h4) throw new Error(`委員名簿：見出しを読めません「${h4}」: ${url}`);
+
+  const tables = [...html.matchAll(/<TABLE\b[^>]*>([\s\S]*?)<\/TABLE>/gi)].map((m) => m[1] ?? "");
+  const rowsOf = (t: string) =>
+    [...t.matchAll(/<TR\b[^>]*>([\s\S]*?)<\/TR>/gi)]
+      .map((r) =>
+        [...(r[1] ?? "").matchAll(/<TD\b[^>]*>([\s\S]*?)<\/TD>/gi)].map((c) =>
+          cellText(c[1] ?? ""),
+        ),
+      )
+      .filter((cells) => cells.length > 0);
+  const main = tables.filter((t) => t.includes("IIN.YAKUSHOKU"));
+  const summary = tables.filter((t) => /class="td_1_1"/i.test(t));
+  if (main.length !== 1 || summary.length !== 1)
+    throw new Error(`委員名簿：名簿の表 ${main.length} 個・集計の表 ${summary.length} 個: ${url}`);
+
+  const members = rowsOf(main[0] ?? "").map((cells): RosterMember => {
+    const [title = "", nameCell = "", kana = "", faction = ""] = cells;
+    if (cells.length !== 4 || !nameCell.endsWith("君"))
+      throw new Error(`委員名簿：行を読めません「${cells.join(" | ")}」: ${url}`);
+    return {
+      title,
+      name: squeeze(nameCell.slice(0, -1)),
+      nameKana: squeeze(kana),
+      factionShort: squeeze(faction),
+    };
+  });
+
+  // 集計の表：委員 35名（3名）、委員長 1名、理事 8名、欠員 0名（委員は役職のある人を含む）
+  const counts = new Map<string, number>();
+  for (const cells of rowsOf(summary[0] ?? "")) {
+    const label = (cells[0] ?? "").replace(/[\s　]/g, "");
+    const n = /^(\d+)名$/.exec(toHalfWidth(cells[1] ?? "").replace(/\s/g, ""));
+    if (!label || !n?.[1])
+      throw new Error(`委員名簿：集計の行を読めません「${cells.join(" | ")}」: ${url}`);
+    counts.set(label, Number(n[1]));
+  }
+  const total = counts.get("委員");
+  if (total === undefined || total !== members.length)
+    throw new Error(
+      `委員名簿：名簿の人数 ${members.length} が集計の委員 ${total} と合いません: ${url}`,
+    );
+  let titled = 0;
+  for (const [label, n] of counts) {
+    if (label === "委員" || label === "欠員") continue;
+    const rows = members.filter((m) => m.title === label).length;
+    if (rows !== n)
+      throw new Error(`委員名簿：${label}が名簿では ${rows} 人、集計では ${n} 人: ${url}`);
+    titled += n;
+  }
+  const plain = members.filter((m) => m.title === "委員").length;
+  if (titled + plain !== members.length)
+    throw new Error(
+      `委員名簿：集計にない役職があります（${[...new Set(members.map((m) => m.title))].join("、")}）: ${url}`,
+    );
+  return { name, asOf, members, vacancies: counts.get("欠員") ?? 0 };
+}
+
 /** robots.txt で、User-agent: * に対して path が禁止されているか（Allow は見ない簡易版） */
 export function disallowedByRobots(robots: string, path: string): boolean {
   let applies = false;

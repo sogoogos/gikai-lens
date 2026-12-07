@@ -15,6 +15,7 @@ import type {
   Faction,
   Membership,
   Person,
+  Role,
   Source,
 } from "@gikai-lens/schema";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
@@ -52,7 +53,13 @@ export interface ShugiinMembersInput {
   /** 衆議院の選挙（総選挙） */
   elections: Election[];
   /** 前回のデータ */
-  prev: { people: Person[]; memberships: Membership[]; factions: Faction[] };
+  prev: {
+    people: Person[];
+    memberships: Membership[];
+    factions: Faction[];
+    /** 前回の役職（議長・副議長の始まりの日を引き継ぐため） */
+    roles?: Role[];
+  };
   /** 会派名 → URL 用の名前 */
   factionSlugs: Record<string, string>;
 }
@@ -61,6 +68,8 @@ export interface ShugiinMembers {
   people: Person[];
   memberships: Membership[];
   factions: Faction[];
+  /** 院の役職（議長・副議長。議員プロフィールの見出しの肩書から） */
+  roles: Role[];
   sources: Source[];
   /** これがあれば書き出さない */
   problems: string[];
@@ -72,6 +81,15 @@ const PALETTE: ColorToken[] = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "
 const INDEPENDENT = "無所属";
 /** 議員一覧の会派の欄での無所属の書き方（会派別の議員数の表では略称が空） */
 const INDEPENDENT_SHORT = "無";
+
+/** 議員一覧・委員名簿の会派の欄（略称。無所属は「無」）が、その会派を指すか */
+export function factionMatches(f: Pick<Faction, "name" | "shortName">, listed: string): boolean {
+  return (
+    f.shortName === listed ||
+    f.name === listed ||
+    (f.name === INDEPENDENT && listed === INDEPENDENT_SHORT)
+  );
+}
 
 /** 比例代表のブロックの名前をそろえる（一覧は「東京」、プロフィールは「東京都」、選挙区のデータは「東京都ブロック」） */
 const blockKey = (name: string) => name.replace(/ブロック$/, "").replace(/都$/, "");
@@ -274,6 +292,8 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
 
   const people: Person[] = [];
   const memberships: Membership[] = [];
+  const roles: Role[] = [];
+  const prevRoles = new Map((input.prev.roles ?? []).map((r) => [r.id, r]));
   const memberCountByFaction = new Map<string, number>();
 
   for (const { m, page } of listed) {
@@ -371,6 +391,24 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       selfReportedTags: prev?.selfReportedTags ?? [],
     });
 
+    // 議長・副議長（見出しの「衆議院議長」などの肩書）
+    if (f.headingTitle) {
+      const title = f.headingTitle.replace(/^衆議院/, "");
+      const roleId = `role-${chamberId}-${title === "議長" ? "gicho" : "fukugicho"}-${id}`;
+      const prevRole = prevRoles.get(roleId);
+      roles.push({
+        id: roleId,
+        personId: id,
+        kind: "chamber",
+        title,
+        orgId: chamberId,
+        from: prevRole?.from ?? prof.retrievedOn,
+        to: null,
+        sourceId: profileSourceId,
+        note: prevRole?.note ?? "就任日ではなく、議員プロフィールで確かめた日",
+      });
+    }
+
     const prevMs = input.prev.memberships.find(
       (x) => x.personId === id && x.chamberId === chamberId && x.to === null,
     );
@@ -439,5 +477,5 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       );
   }
 
-  return { people, memberships, factions, sources, problems };
+  return { people, memberships, factions, roles, sources, problems };
 }
