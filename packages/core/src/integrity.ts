@@ -79,6 +79,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.electionResults,
       ds.districts,
       ds.factions,
+      ds.committees,
       ds.memberships,
       ds.people,
       ds.roles,

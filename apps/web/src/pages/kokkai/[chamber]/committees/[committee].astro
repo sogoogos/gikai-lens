@@ -30,7 +30,7 @@ export const getStaticPaths = (() =>
 const { committee } = Astro.props as { committee: Committee };
 const chamber = get(chamberById, committee.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
-const titleOrder = ["委員長", "理事", "委員"];
+const titleOrder = ["委員長", "会長", "理事", "幹事", "委員"];
 const roles = ds.roles
   .filter((r) => r.kind === "committee" && r.orgId === committee.id)
   .filter((r) => r.from <= refDate && (r.to === null || refDate <= r.to))

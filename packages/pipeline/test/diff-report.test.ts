@@ -4,6 +4,7 @@ import type {
   Membership,
   Person,
   PostalTable,
+  Role,
   Source,
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -61,6 +62,8 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   people: [],
   memberships: [],
   factions: [],
+  committees: [],
+  roles: [],
   ...over,
 });
 
@@ -165,5 +168,32 @@ describe("差分", () => {
     expect(md).toContain("人：追加 1・削除 0・変更 0、在職：追加 1・削除 0・変更 1");
     expect(md).toContain("- 新しい議員：見本 花子（m2、架空県第1区）");
     expect(md).toContain("- 架空 一郎：在職の affiliations が変わった（会派 甲 → 乙）");
+  });
+
+  it("委員会と役職の変化（役職の変更・委員の入れ替え）をまとめる", () => {
+    const committee = {
+      id: "shugiin-ko",
+      chamberId: "kokkai-shugiin",
+      slug: "ko",
+      name: "甲委員会",
+      kind: "standing" as const,
+    };
+    const role = (personId: string, title: string): Role => ({
+      id: `role-shugiin-ko-${personId}`,
+      personId,
+      kind: "committee",
+      title,
+      orgId: "shugiin-ko",
+      from: "2026-11-02",
+      to: null,
+      sourceId: "src-a",
+    });
+    const prev = data({ committees: [committee], roles: [role("m1", "委員"), role("m2", "委員")] });
+    const next = data({ committees: [committee], roles: [role("m1", "理事"), role("m3", "委員")] });
+    const md = diffReport(prev, next);
+    expect(md).toContain("委員会：追加 0・削除 0・変更 0、役職：追加 1・削除 1・変更 1");
+    expect(md).toContain("- 追加 m3：甲委員会 委員");
+    expect(md).toContain("- m1：甲委員会 理事（委員 から）");
+    expect(md).toContain("- 削除 m2：甲委員会 委員");
   });
 });

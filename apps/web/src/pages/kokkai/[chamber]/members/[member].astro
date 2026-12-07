@@ -49,6 +49,17 @@ const age = ageOf(person);
 const roles = currentRolesOf(person.id);
 const committeeRoles = roles.filter((r) => r.kind === "committee");
 const otherRoles = roles.filter((r) => r.kind !== "committee");
+// この院の委員名簿を取り込んでいれば、委員会の役職がないのは「名簿に名前がない」こと（データなしではない）
+const hasCommitteeData = ds.committees.some((cm) => cm.chamberId === chamber.id);
+// データに1件もない種類の役職（実データでまだ取り込んでいない内閣・政党の役職など）は「データなし」と示す
+const ROLE_KIND_LABEL = {
+  cabinet: "内閣の役職",
+  party: "政党の役職",
+  chamber: "院の役職",
+} as const;
+const missingRoleKinds = (Object.keys(ROLE_KIND_LABEL) as (keyof typeof ROLE_KIND_LABEL)[]).filter(
+  (k) => !ds.roles.some((r) => r.kind === k),
+);
 const affiliation = currentAffiliation(membership);
 const affiliationHistory = membership.affiliations.filter((a) => a.value);
 const election = membership.electionId
@@ -331,7 +342,7 @@ const breadcrumbs = [
         <h2 id="h-committees" class="card-title">所属委員会</h2>
         {
           committeeRoles.length === 0 ? (
-            <p class="sub">{NO_DATA}</p>
+            <p class="sub">{hasCommitteeData ? "委員名簿に名前がありません" : NO_DATA}</p>
           ) : (
             <ul class="list">
               {committeeRoles.map((r) => {
@@ -352,7 +363,7 @@ const breadcrumbs = [
       <section class="card" aria-labelledby="h-roles">
         <h2 id="h-roles" class="card-title">役職</h2>
         {
-          otherRoles.length === 0 ? (
+          otherRoles.length === 0 && missingRoleKinds.length > 0 ? null : otherRoles.length === 0 ? (
             <p class="sub">掲載している役職はありません</p>
           ) : (
             <ul class="list">
@@ -369,12 +380,19 @@ const breadcrumbs = [
                   <li>
                     {org ? `${org} ` : ""}
                     {r.title}
-                    <span class="sub small">（{formatDate(r.from)}〜）</span>
+                    <span class="sub small">（{formatDate(r.from)}〜{r.note ? `。${r.note}` : ""}）</span>
                     <Cite c={c} sourceId={r.sourceId} />
                   </li>
                 );
               })}
             </ul>
+          )
+        }
+        {
+          missingRoleKinds.length > 0 && (
+            <p class="sub small">
+              {missingRoleKinds.map((k) => ROLE_KIND_LABEL[k]).join("・")}：{NO_DATA}（まだ取り込んでいません）
+            </p>
           )
         }
       </section>

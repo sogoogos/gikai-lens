@@ -17,6 +17,8 @@ export type DiffInput = Pick<
   | "people"
   | "memberships"
   | "factions"
+  | "committees"
+  | "roles"
 >;
 
 export interface KeyedDiff<T> {
@@ -71,10 +73,12 @@ export function diffReport(
     people: [],
     memberships: [],
     factions: [],
+    committees: [],
+    roles: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
-    "取り込みの確かめ（定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、議員一覧と会派別の議員数の人数、スキーマ、整合性）は通っています。",
+    "取り込みの確かめ（定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、議員一覧と会派別の議員数の人数、委員名簿の人数、スキーマ、整合性）は通っています。",
     "",
     `データの日付：${prev ? p.manifest.generatedAt : prevNote} → ${next.manifest.generatedAt}`,
   ];
@@ -283,6 +287,47 @@ export function diffReport(
             ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
           ),
           ...fa.removed.map((f) => `- 削除：${f.name}（${f.id}）`),
+        ],
+  );
+
+  // 委員会と役職
+  const co = keyedDiff(p.committees, next.committees, (x) => x.id);
+  const ro = keyedDiff(p.roles, next.roles, (x) => x.id);
+  const orgName = new Map<string, string>([
+    ...[...p.committees, ...next.committees].map((c): [string, string] => [c.id, c.name]),
+    ...[...p.chambers, ...next.chambers].map((c): [string, string] => [c.id, c.name]),
+  ]);
+  const roleText = (r: (typeof next.roles)[number]) =>
+    `${personName.get(r.personId) ?? r.personId}：${r.orgId ? `${orgName.get(r.orgId) ?? r.orgId} ` : ""}${r.title}`;
+  section(
+    "委員会と役職",
+    empty(co) && empty(ro)
+      ? []
+      : [
+          `委員会：${count(co)}、役職：${count(ro)}`,
+          "",
+          ...[
+            ...co.added.map((c) => `- 委員会の追加：${c.name}（${c.id}）`),
+            ...co.changed.map(
+              ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+            ),
+            ...co.removed.map((c) => `- 委員会の削除：${c.name}（${c.id}）`),
+            ...ro.added.map((r) => `- 追加 ${roleText(r)}`),
+            ...ro.changed.map(([a, b]) =>
+              a.title !== b.title
+                ? `- ${roleText(b)}（${a.title} から）`
+                : `- ${roleText(b)}：${changedFields(a, b).join("・")} が変わった`,
+            ),
+            ...ro.removed.map((r) => `- 削除 ${roleText(r)}`),
+          ].slice(0, LIMIT),
+          ...more(
+            co.added.length +
+              co.changed.length +
+              co.removed.length +
+              ro.added.length +
+              ro.changed.length +
+              ro.removed.length,
+          ),
         ],
   );
 
