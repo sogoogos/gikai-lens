@@ -20,9 +20,26 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m6",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "赤澤 正道",
+          "offices": [
+            "自治大臣",
+            "国務大臣（国家公安委員会委員長）"
+          ],
+          "sourceIds": [
+            "src-curated-c36edd2192dc",
+            "src-curated-e74b35950f3a"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-c36edd2192dc",
+    "note": "運営者が出典で確かめて登録（2026-12-07）"
   },
   "exBureaucrat": {
     "value": {

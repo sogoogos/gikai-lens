@@ -7246,5 +7246,21 @@
       "contentSha256": "2e2fc0a988888c8f679c8266d2bcae32c46acfe2d6e41bfaf07600ab983a1c21"
     },
     "licenseId": "shugiin"
+  },
+  {
+    "id": "src-curated-c36edd2192dc",
+    "url": "https://www.ryosei-akazawa.com/profile/",
+    "title": "プロフィール",
+    "publisher": "赤沢りょうせい公式WEBサイト",
+    "retrievedAt": "2026-12-07",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-e74b35950f3a",
+    "url": "https://www.kantei.go.jp/jp/rekidainaikaku/062.html",
+    "title": "第62代 佐藤 榮作｜歴代内閣",
+    "publisher": "首相官邸",
+    "retrievedAt": "2026-12-07",
+    "licenseId": "pdl-1.0"
   }
 ]

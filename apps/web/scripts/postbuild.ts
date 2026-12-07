@@ -226,7 +226,9 @@ for (const chamber of data.chambers) {
                 ? `定数${view.seatTotal}・現員${view.memberCount}人`
                 : view.official
                   ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
-                  : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
+                  : view.positiveOnly
+                    ? "出典で確かめられた人数"
+                    : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
             ),
           ),
           seatChartImage(view, 560),

@@ -54,7 +54,9 @@ const label = isAll
   ? `${view.chamber.name}の議席図。定数${view.seatTotal}、現員${view.memberCount}人。`
   : view.official
     ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」は、${view.chamber.name}が公表する会派別の人数で${view.tally.matched}人（${view.tally.known}人のうち${formatPercent(pct)}）。議員ごとの資料がないため、席は強調していません。`
-    : `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は${view.tally.matched}人（判定できた${view.tally.known}人のうち${formatPercent(pct)}）。`;
+    : view.positiveOnly
+      ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は、出典で確かめられた${view.tally.matched}人（ほかの${view.tally.unknown}人はデータなし）。`
+      : `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は${view.tally.matched}人（判定できた${view.tally.known}人のうち${formatPercent(pct)}）。`;
 ---
 
 <figure class="chart">
@@ -108,7 +110,7 @@ const label = isAll
           <span class="c-label">{view.lens.label}</span>
           <span class="c-big num">{view.tally.matched}</span>
           <span class="c-label num">
-            {formatPercent(pct)}（{view.tally.known}人中）
+            {view.positiveOnly ? "出典で確かめられた人数" : `${formatPercent(pct)}（${view.tally.known}人中）`}
           </span>
         </>
       )
