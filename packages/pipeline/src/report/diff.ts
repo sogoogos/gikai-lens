@@ -333,20 +333,30 @@ export function diffReport(
         ],
   );
 
-  // 発言件数（議員ごとに週1回数え直す）
-  const sp = keyedDiff(p.speechStats, next.speechStats, (x) => `${x.personId}|${x.chamberId}`);
+  // 発言件数（議員ごとに7日ごとに数え直す）。数え直した日（checkedOn）だけの違いは、変わったものに数えない
+  const withoutChecked = (xs: Dataset["speechStats"]) =>
+    xs.map(({ checkedOn: _, ...rest }) => rest);
+  const spKey = (x: { personId: string; chamberId: string }) => `${x.personId}|${x.chamberId}`;
+  const sp = keyedDiff(withoutChecked(p.speechStats), withoutChecked(next.speechStats), spKey);
+  const prevChecked = new Map(p.speechStats.map((x) => [spKey(x), x.checkedOn]));
+  const rechecked = next.speechStats.filter((x) => {
+    const before = prevChecked.get(spKey(x));
+    return before !== undefined && before !== x.checkedOn;
+  }).length;
   section(
     "発言件数",
     empty(sp)
-      ? []
+      ? rechecked > 0
+        ? [`件数の変化なし（数え直した ${rechecked}人）`]
+        : []
       : [
-          `追加 ${sp.added.length}・削除 ${sp.removed.length}・件数が変わった ${sp.changed.length}`,
+          `追加 ${sp.added.length}・削除 ${sp.removed.length}・件数が変わった ${sp.changed.length}（数え直した ${rechecked}人）`,
           "",
           ...sp.changed
             .slice(0, LIMIT)
             .map(
               ([a, b]) =>
-                `- ${personName.get(b.personId) ?? b.personId}：${a.counts.value?.total ?? "データなし"} → ${b.counts.value?.total ?? "データなし"}件（${b.period.to}まで）`,
+                `- ${personName.get(b.personId) ?? b.personId}：${a.counts.value?.total ?? "データなし"} → ${b.counts.value?.total ?? "データなし"}件（${b.period.to}時点の会議録で）`,
             ),
           ...more(sp.changed.length),
         ],

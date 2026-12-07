@@ -1,128 +1,233 @@
 /**
  * 国会会議録の API から、衆議院議員の発言件数を作る（取得・集計）。docs/plan.md の決定事項24。
  *
- * - 議員ごとに、いまの任期の始まりから今日までの発言を、新しい順に100件ずつ取得する
- * - 取得は議員ごとに週1回（議員プロフィールと同じ曜日の割り振り）。それ以外の日は前回の記録をそのまま使う
- * - 取得し直しても件数と最近の会議が前回と同じなら、前回の記録（数えた日・出典）のまま
- *   （ページの更新日が毎週進まないように）
+ * - 議員ごとに、いまの任期の始まりから今日までの発言を、新しい順に100件ずつ取得し、すべて数え直す
+ *   （会議録は数週間遅れて公開されるので、前回より後の日付だけを足していく方法では取りこぼす）
+ * - 数え直すのは、まだ数えていない議員と、最後に数え直した日（checkedOn）から7日以上たった議員。
+ *   1回に数える人数には上限があり、残りは次の日以降に回す（夜間の実行時間を一定に保つ。
+ *   夜間の Pull Request をマージしなくても、main の記録が古いままなら翌日また数え直すので、作業が失われない）
+ * - 取得し直しても件数と最近の会議が前回と同じなら、件数の記録（数えた日・出典）は前回のまま（ページの更新日が進まない）
+ * - 応答の原本は保存しない（発言の本文を含むため）
+ * - 1人分の取得に失敗したとき・上限を超えたとき・件数が合わないときは、前回の記録を残して警告にとどめる
+ *   （ほかのデータの更新を止めない）
  */
-import type { Membership, Person, Source, SpeechStats } from "@gikai-lens/schema";
-import { obtain } from "../fetch/cached.ts";
-import type { PoliteFetcher } from "../fetch/http.ts";
+import { canonicalJson } from "@gikai-lens/core";
+import { type Membership, type Person, type Source, SpeechStats } from "@gikai-lens/schema";
+import { FetchError, type PoliteFetcher } from "../fetch/http.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
-import { buildSpeechStats, speechSourceId } from "../normalize/speech-stats.ts";
+import {
+  buildSpeechStats,
+  type MemberSpeechStats,
+  speechSourceId,
+  unknownSpeechStats,
+} from "../normalize/speech-stats.ts";
 import { NDL, parseSpeechPage, type SpeechRecord, speechQueryUrl } from "../sources/ndl-speech.ts";
-import { profileDue } from "./shugiin-members.ts";
 
 /** fetcher に設定する、国会会議録検索システムへの間隔 */
 export const NDL_HOST_INTERVAL = { [NDL.host]: NDL.minIntervalMs };
 
-/** 1人あたりの取得の上限（大臣などで件数がとても多いとき。超えたら止めて確かめる） */
-const MAX_PAGES = 30;
+/** 数え直すまでの日数 */
+export const RECHECK_DAYS = 7;
+/** 1回に数え直す人数の上限（夜間の実行時間を一定に保つ。--all-speeches では使わない） */
+export const MAX_MEMBERS_PER_RUN = 80;
+/** 1人あたりの取得の上限（100件ずつ） */
+const MAX_PAGES = 100;
 
-const same = (a: SpeechStats, b: SpeechStats) =>
-  JSON.stringify([a.counts.value, a.recent, a.period.from]) ===
-  JSON.stringify([b.counts.value, b.recent, b.period.from]);
+const noSpace = (s: string) => s.replace(/[\s　]/g, "");
+const daysBetween = (a: string, b: string) =>
+  Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+
+/**
+ * 数えた日（期間の終わり・数え直した日・出典の取得日）のほかが、前回と同じか（同じなら件数の記録は前回のまま）。
+ * 件数だけでなく、出典や注記の書き方も比べる（数え方や書き方を変えたときに、古い記録が残らないように）
+ */
+const sameRecord = (
+  a: { stats: SpeechStats; source: Source },
+  b: { stats: SpeechStats; source: Source },
+) => {
+  const key = (x: { stats: SpeechStats; source: Source }) => {
+    const { checkedOn: _c, period, ...stats } = x.stats;
+    const { retrievedAt: _r, ...source } = x.source;
+    return canonicalJson({ stats, from: period.from, source });
+  };
+  return key(a) === key(b);
+};
+
+async function getJson(fetcher: PoliteFetcher, url: string): Promise<unknown> {
+  const res = await fetcher.get(url);
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(res.body));
+}
+
+/** 発言者（読み）の発言を全ページ取得する。件数が API の件数と合わなければ例外 */
+async function fetchAll(
+  fetcher: PoliteFetcher,
+  q: { speaker: string; from: string; until: string },
+): Promise<{ records: SpeechRecord[]; requests: number }> {
+  const records = new Map<string, SpeechRecord>();
+  let start = 1;
+  let total = 0;
+  let requests = 0;
+  for (let page = 0; ; page++) {
+    if (page >= MAX_PAGES)
+      throw new Error(`発言が ${MAX_PAGES * NDL.maximumRecords} 件を超える（上限を確かめる）`);
+    const url = speechQueryUrl({ ...q, startRecord: start });
+    const p = parseSpeechPage(await getJson(fetcher, url), url);
+    requests++;
+    total = p.numberOfRecords;
+    for (const r of p.records) records.set(r.speechID, r);
+    if (p.nextRecordPosition === null || p.records.length === 0) break;
+    start = p.nextRecordPosition;
+  }
+  // 取得の途中で会議録が公開されると、新しい順の位置がずれて重複や取りこぼしが出る。重複は除き、件数を照合する
+  if (records.size !== total)
+    throw new Error(`集めた発言 ${records.size}件が、API の件数 ${total}件と合わない`);
+  return { records: [...records.values()], requests };
+}
+
+export interface SpeechStatsBuild {
+  speechStats: SpeechStats[];
+  sources: Source[];
+  /** 前回の記録を残した議員など（取り込みは止めない） */
+  warnings: string[];
+  requests: number;
+  refreshed: number;
+  /** 上限のため、次の日以降に回した人数 */
+  deferred: number;
+}
 
 export async function buildSpeechStatsFromApi(
   fetcher: PoliteFetcher,
-  repoRoot: string,
   ctx: {
     people: Person[];
     memberships: Membership[];
     prev: { speechStats: SpeechStats[]; sources: Source[] };
     today: string;
-    /** 週1回の順番によらず全員分を取得し直す */
+    /** 期限や上限によらず全員分を数え直す（数え方を変えたとき） */
     all?: boolean;
+    /** 取得しない（ほかの手順で問題があり、書き出さないと分かっているとき）。前回の記録だけを使う */
+    skip?: boolean;
   },
-): Promise<{
-  speechStats: SpeechStats[];
-  sources: Source[];
-  problems: string[];
-  fetched: number;
-  refreshed: number;
-  nameMismatches: string[];
-}> {
+): Promise<SpeechStatsBuild> {
   if (fetcher.intervalFor(NDL.host) < NDL.minIntervalMs)
     throw new Error(`国会会議録検索システムへの間隔が ${NDL.minIntervalMs} ミリ秒より短い`);
-  const problems: string[] = [];
-  const nameMismatches: string[] = [];
+  const warnings: string[] = [];
   const prevStats = new Map(ctx.prev.speechStats.map((s) => [s.personId, s]));
   const prevSources = new Map(ctx.prev.sources.map((s) => [s.id, s]));
   const personById = new Map(ctx.people.map((p) => [p.id, p]));
-  const speechStats: SpeechStats[] = [];
-  const sources: Source[] = [];
-  let fetched = 0;
-  let refreshed = 0;
+  const members = ctx.memberships
+    .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
+    .flatMap((membership) => {
+      const person = personById.get(membership.personId);
+      return person ? [{ person, membership }] : [];
+    });
 
-  const members = ctx.memberships.filter(
-    (m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null,
+  // 数え直す順番：まだ数えていない議員（任期が変わった議員を含む）→ 最後に数えた日が古い議員
+  const ageOf = (personId: string, from: string) => {
+    const p = prevStats.get(personId);
+    return p && p.period.from === from
+      ? daysBetween(p.checkedOn, ctx.today)
+      : Number.POSITIVE_INFINITY;
+  };
+  const due = members
+    .filter(
+      ({ person, membership }) => ctx.all || ageOf(person.id, membership.from) >= RECHECK_DAYS,
+    )
+    .sort(
+      (a, b) =>
+        ageOf(b.person.id, b.membership.from) - ageOf(a.person.id, a.membership.from) ||
+        Number(a.person.id.slice(1)) - Number(b.person.id.slice(1)),
+    );
+  const toCount = new Set(
+    (ctx.skip ? [] : ctx.all ? due : due.slice(0, MAX_MEMBERS_PER_RUN)).map((d) => d.person.id),
   );
-  for (const membership of members) {
-    const person = personById.get(membership.personId);
-    if (!person) continue;
-    const prev = prevStats.get(person.id);
-    const prevSource = prevSources.get(speechSourceId(person.id));
-    const reusable = prev && prevSource && prev.period.from === membership.from;
-    if (reusable && !ctx.all && !profileDue(person.id, ctx.today)) {
-      speechStats.push(prev);
-      sources.push(prevSource);
+
+  const out: { stats: SpeechStats; source: Source }[] = [];
+  // 前回の記録を使う。任期が変わった議員の前回の記録は前の任期のものなので使わない（データなしになる）
+  const keepPrev = (personId: string, from: string) => {
+    const s = prevStats.get(personId);
+    const src = prevSources.get(speechSourceId(personId));
+    if (s && src && s.period.from === from) out.push({ stats: s, source: src });
+  };
+  let requests = 0;
+  let refreshed = 0;
+  for (const { person, membership } of members) {
+    if (!toCount.has(person.id)) {
+      keepPrev(person.id, membership.from);
       continue;
     }
     const kana = person.nameKana.value;
-    if (!kana) {
-      problems.push(`${person.name.value}（${person.id}）：ふりがながないので発言を検索できない`);
+    const name = person.name.value;
+    const who = `${name}（${person.id}）`;
+    if (!kana || !name) {
+      warnings.push(`${who}：氏名かふりがながないので数えない`);
+      keepPrev(person.id, membership.from);
       continue;
     }
-    // 1ページ目から、次がなくなるまで取得する
-    const records: SpeechRecord[] = [];
-    let first: Awaited<ReturnType<typeof obtain>> | null = null;
-    let firstUrl = "";
-    let start = 1;
-    for (let page = 0; ; page++) {
-      if (page >= MAX_PAGES) {
-        problems.push(
-          `${person.name.value}（${person.id}）：発言が ${MAX_PAGES * NDL.maximumRecords} 件を超える（上限を確かめる）`,
+    let built: MemberSpeechStats;
+    try {
+      const q = { speaker: kana, from: membership.from, until: ctx.today };
+      let got: Awaited<ReturnType<typeof fetchAll>>;
+      try {
+        got = await fetchAll(fetcher, q);
+      } catch (e) {
+        if (!(e instanceof Error) || !e.message.includes("合わない")) throw e;
+        got = await fetchAll(fetcher, q); // 取得の途中で会議録が公開されたときは、1回だけ取り直す
+      }
+      requests += got.requests;
+      built = buildSpeechStats({ person, membership, records: got.records, until: ctx.today });
+      // 0件のときは、会議録の読みの書き方が議員のふりがなと違って数え漏れていないか、氏名で確かめる
+      if (built.stats.counts.value?.total === 0) {
+        const url = speechQueryUrl({ speaker: name, from: membership.from, until: ctx.today });
+        const p = parseSpeechPage(await getJson(fetcher, url), url);
+        requests++;
+        const other = p.records.find(
+          (r) =>
+            r.speechOrder > 0 &&
+            noSpace(r.speaker) === noSpace(name) &&
+            noSpace(r.speakerYomi ?? "") !== noSpace(kana),
         );
-        break;
+        if (other) {
+          built = unknownSpeechStats(
+            { person, membership, until: ctx.today },
+            `会議録の読み「${other.speakerYomi ?? "なし"}」が、衆議院のサイトのふりがなと違うため、確かめるまで数えていない`,
+          );
+          warnings.push(
+            `${who}：会議録の読み「${other.speakerYomi}」がふりがなと違う（件数はデータなし）`,
+          );
+        }
       }
-      const url = speechQueryUrl({
-        speakerKana: kana,
-        from: membership.from,
-        until: ctx.today,
-        startRecord: start,
-      });
-      const o = await obtain(fetcher, repoRoot, url);
-      if (!o.reused) fetched++;
-      const p = parseSpeechPage(JSON.parse(new TextDecoder().decode(o.body)), url);
-      if (!first) {
-        first = o;
-        firstUrl = url;
-      }
-      records.push(...p.records);
-      if (p.nextRecordPosition === null || p.records.length === 0) break;
-      start = p.nextRecordPosition;
+    } catch (e) {
+      const msg = e instanceof FetchError || e instanceof Error ? e.message : String(e);
+      warnings.push(`${who}：数えられなかったので前回の記録のまま（${msg}）`);
+      keepPrev(person.id, membership.from);
+      continue;
     }
-    if (!first) continue;
-    refreshed++;
-    const built = buildSpeechStats({
-      person,
-      membership,
-      records,
-      firstPage: { url: firstUrl, raw: first.snapshot, retrievedOn: first.retrievedOn },
-      until: ctx.today,
-    });
-    if (built.nameMismatches > 0)
-      nameMismatches.push(
-        `${person.name.value}（${person.id}）：読みが同じで氏名が違う発言 ${built.nameMismatches}件`,
+    const parsed = SpeechStats.safeParse(built.stats);
+    if (!parsed.success) {
+      warnings.push(
+        `${who}：記録がスキーマに合わないので前回のまま（${parsed.error.issues[0]?.message}）`,
       );
-    if (prev && prevSource && same(prev, built.stats)) {
-      speechStats.push(prev);
-      sources.push(prevSource);
+      keepPrev(person.id, membership.from);
+      continue;
+    }
+    refreshed++;
+    if (built.nameMismatches > 0)
+      warnings.push(`${who}：読みが同じで氏名が違う発言 ${built.nameMismatches}件を数えていない`);
+    const prev = prevStats.get(person.id);
+    const prevSource = prevSources.get(speechSourceId(person.id));
+    if (prev && prevSource && sameRecord({ stats: prev, source: prevSource }, built)) {
+      // 件数は前回のまま。数え直した日だけ進める（ページの更新日には含めない）
+      out.push({ stats: { ...prev, checkedOn: ctx.today }, source: prevSource });
     } else {
-      speechStats.push(built.stats);
-      sources.push(built.source);
+      out.push({ stats: built.stats, source: built.source });
     }
   }
-  return { speechStats, sources, problems, fetched, refreshed, nameMismatches };
+  return {
+    speechStats: out.map((x) => x.stats),
+    sources: out.map((x) => x.source),
+    warnings,
+    requests,
+    refreshed,
+    deferred: Math.max(0, due.length - toCount.size),
+  };
 }

@@ -5,7 +5,8 @@
  * - 多重リクエストをせず、取得し終えてから数秒あけて次を送る（fetcher の設定で 5 秒）
  * - 発言者は「ひらがな可・部分一致」。半角空白は OR になるので、読みは空白を除いて渡す
  * - 1回に最大100件、会議の日付の新しい順
- * - 発言の本文は保存しない（著作権は発言者にある）。立場の判定のために冒頭の「○岩田委員長」の書き方だけを見る
+ * - 発言の本文は保存しない（著作権は発言者にある）。立場の判定のために冒頭の「○岩田委員長」の書き方だけを見る。
+ *   応答の原本も data/raw/ に残さない（取得したらその場で読み、件数と冒頭の書き方だけを使う）
  */
 
 const ORIGIN = "https://kokkai.ndl.go.jp";
@@ -19,18 +20,23 @@ export const NDL = {
   maximumRecords: 100,
 } as const;
 
-/** 発言者（読み）と期間で、発言を新しい順に取得する URL */
+/** 国会会議録検索システムのトップ（出典のリンク。検索結果のページの決まった URL はないため） */
+export const NDL_TOP_URL = `${ORIGIN}/`;
+
+/** 発言者（読みのひらがな、または氏名）と期間で、発言を新しい順に取得する URL */
 export function speechQueryUrl(q: {
-  speakerKana: string;
+  speaker: string;
   from: string;
   until: string;
   startRecord?: number;
+  maximumRecords?: number;
 }): string {
   const u = new URL(`${ORIGIN}/api/speech`);
-  u.searchParams.set("speaker", q.speakerKana.replace(/[\s　]/g, ""));
+  // 半角空白は OR になるので除く
+  u.searchParams.set("speaker", q.speaker.replace(/[\s　]/g, ""));
   u.searchParams.set("from", q.from);
   u.searchParams.set("until", q.until);
-  u.searchParams.set("maximumRecords", String(NDL.maximumRecords));
+  u.searchParams.set("maximumRecords", String(q.maximumRecords ?? NDL.maximumRecords));
   u.searchParams.set("recordPacking", "json");
   if (q.startRecord && q.startRecord > 1) u.searchParams.set("startRecord", String(q.startRecord));
   return u.toString();
@@ -72,13 +78,24 @@ export function parseSpeechPage(json: unknown, url: string): SpeechPage {
     const label = /^○([^\s　]+)/.exec(speech)?.[1] ?? "";
     const speechURL = str(r.speechURL);
     const date = str(r.date);
-    if (!speechURL || !date || typeof r.speechOrder !== "number")
+    const speechID = str(r.speechID);
+    const nameOfHouse = str(r.nameOfHouse);
+    const nameOfMeeting = str(r.nameOfMeeting);
+    // 画面に出す項目（院・会議名・リンク）と、重複を除くための ID が欠けていたら止める
+    if (
+      !speechURL ||
+      !date ||
+      !speechID ||
+      !nameOfHouse ||
+      !nameOfMeeting ||
+      typeof r.speechOrder !== "number"
+    )
       throw new Error(`国会会議録の API の発言を読めません（${String(r.speechID)}）: ${url}`);
     return {
-      speechID: str(r.speechID) ?? "",
+      speechID,
       issueID: str(r.issueID) ?? "",
-      nameOfHouse: str(r.nameOfHouse) ?? "",
-      nameOfMeeting: str(r.nameOfMeeting) ?? "",
+      nameOfHouse,
+      nameOfMeeting,
       date,
       speechOrder: r.speechOrder,
       speaker: str(r.speaker) ?? "",

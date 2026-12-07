@@ -407,18 +407,23 @@ const breadcrumbs = [
           speech?.counts.value ? (
             <>
               <p>
-                {formatDate(speech.period.from)}から{formatDate(speech.period.to)}までの発言
+                {formatDate(speech.period.from)}以降の発言
                 <strong class="num"> {speech.counts.value.total}件</strong>
                 <span class="sub small">（{speech.counts.value.meetings}の会議）</span>
                 <Cite c={c} sourceId={speech.counts.sourceId} />
               </p>
+              <p class="small sub">
+                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
+                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
+                {speech.counts.note && <>{speech.counts.note}。</>}
+              </p>
               <dl class="kv speech">
                 <dt>議員として</dt>
-                <dd class="num">{speech.counts.value.asMember}件<span class="sub small">（質問・討論など）</span></dd>
+                <dd class="num">{speech.counts.value.asMember}件<span class="sub small">（質問・討論、本会議での委員長報告など）</span></dd>
                 <dt>政府の立場として</dt>
                 <dd class="num">{speech.counts.value.asGovernment}件<span class="sub small">（大臣・副大臣・政務官などの答弁）</span></dd>
                 <dt>委員長・議長などとして</dt>
-                <dd class="num">{speech.counts.value.presiding}件<span class="sub small">（議事進行・委員長報告など）</span></dd>
+                <dd class="num">{speech.counts.value.presiding}件<span class="sub small">（議事進行）</span></dd>
               </dl>
               {speech.recent.length > 0 && (
                 <>
@@ -439,7 +444,11 @@ const breadcrumbs = [
               </p>
             </>
           ) : (
-            <p class="sub">{NO_DATA}</p>
+            <p class="sub">
+              {NO_DATA}
+              {speech?.counts.note && <span class="small">（{speech.counts.note}）</span>}
+              {speech && <Cite c={c} sourceId={speech.counts.sourceId} />}
+            </p>
           )
         }
       </section>
@@ -644,8 +653,16 @@ const breadcrumbs = [
     grid-template-columns: 11em minmax(0, 1fr);
     margin: 10px 0 16px;
   }
-  .recent {
+  /* 最近発言した会議：押せる高さを 44px 以上にする */
+  .list.recent {
     margin-top: 6px;
+    gap: 0;
+  }
+  .list.recent a {
+    display: block;
+    min-height: 44px;
+    padding: 12px 0;
+    box-sizing: border-box;
   }
   .speech-note {
     margin-top: 12px;

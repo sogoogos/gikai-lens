@@ -936,6 +936,7 @@ function sampleSpeechStats(rng: Rng, memberships: Membership[], roles: Role[]): 
           sourceId: SRC.speeches,
         },
         recent,
+        checkedOn: SAMPLE_DATE,
       };
     });
 }

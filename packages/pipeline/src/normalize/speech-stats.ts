@@ -2,26 +2,22 @@
  * 国会会議録の発言から、議員ごとの発言件数（立場ごとの内訳・会議の数・最近発言した会議）を作る（docs/plan.md の決定事項24）。
  *
  * - 発言者の検索は読みの部分一致なので、読みと氏名（空白を除く）が議員と同じ発言だけを数える
- * - 会議録の冒頭（発言番号 0。出席者などの情報）は数えない
+ * - 読みが同じで氏名が違う発言（同じ読みの別の議員など）は数えず、その件数を注記に書く
+ * - 会議録の冒頭（発言番号 0。出席者などの情報）は数えない。同じ発言（speechID）は1回だけ数える
  * - 数える期間は、いまの任期の始まり（在職の始まりの日）から、数えた日まで
  */
-import { createHash } from "node:crypto";
 import type { Membership, Person, RecentMeeting, Source, SpeechStats } from "@gikai-lens/schema";
-import { NDL, type SpeechRecord, stanceOf } from "../sources/ndl-speech.ts";
-import type { Fetched } from "./shugiin-members.ts";
+import { NDL, NDL_TOP_URL, type SpeechRecord, stanceOf } from "../sources/ndl-speech.ts";
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
-const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 export const speechSourceId = (personId: string) => `src-ndl-speech-${personId}`;
 
 export interface MemberSpeeches {
   person: Person;
   membership: Membership;
-  /** 取得した発言（全ページ分） */
+  /** 取得した発言（全ページ分。重複があってもよい） */
   records: SpeechRecord[];
-  /** 1ページ目の取得（出典の記録に使う） */
-  firstPage: Omit<Fetched<unknown>, "parsed">;
   /** 数えた日（期間の終わり） */
   until: string;
 }
@@ -29,77 +25,106 @@ export interface MemberSpeeches {
 export interface MemberSpeechStats {
   stats: SpeechStats;
   source: Source;
-  /** 読みは同じで氏名が違うため数えなかった発言の件数（表記の揺れの確認用） */
+  /** 読みは同じで氏名が違うため数えなかった発言の件数 */
   nameMismatches: number;
 }
 
-export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
-  const kana = noSpace(m.person.nameKana.value ?? "");
-  const name = noSpace(m.person.name.value ?? "");
-  let nameMismatches = 0;
-  const mine = m.records.filter((r) => {
-    if (r.speechOrder === 0 || r.date < m.membership.from || r.date > m.until) return false;
-    if (noSpace(r.speakerYomi ?? "") !== kana) return false;
-    if (noSpace(r.speaker) !== name) {
-      nameMismatches++;
-      return false;
-    }
-    return true;
-  });
-  const counts = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
-  const meetings = new Set<string>();
-  const recent: RecentMeeting[] = [];
-  // 新しい順に並べ、会議ごとに最初に出てきた発言（その会議でのいちばん後の発言）へリンクする
-  const sorted = [...mine].sort((a, b) =>
-    a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.speechOrder - a.speechOrder,
-  );
-  for (const r of sorted) {
-    counts.total++;
-    const s = stanceOf(r);
-    if (s === "member") counts.asMember++;
-    else if (s === "government") counts.asGovernment++;
-    else counts.presiding++;
-    if (!meetings.has(r.issueID)) {
-      meetings.add(r.issueID);
-      if (recent.length < 5)
-        recent.push({
-          date: r.date,
-          house: r.nameOfHouse,
-          meeting: r.nameOfMeeting,
-          url: r.speechURL,
-        });
-    }
-  }
-  counts.meetings = meetings.size;
-
+/** 件数を確かめられないときの記録（件数は null） */
+export function unknownSpeechStats(
+  m: Pick<MemberSpeeches, "person" | "membership" | "until">,
+  note: string,
+): MemberSpeechStats {
   const id = speechSourceId(m.person.id);
-  const value = {
-    total: counts.total,
-    asMember: counts.asMember,
-    asGovernment: counts.asGovernment,
-    presiding: counts.presiding,
-    meetings: counts.meetings,
-  };
   return {
     stats: {
       personId: m.person.id,
       chamberId: m.membership.chamberId,
       period: { from: m.membership.from, to: m.until },
-      counts: { value, sourceId: id },
-      recent,
+      counts: { value: null, sourceId: id, note },
+      recent: [],
+      checkedOn: m.until,
     },
-    source: {
-      id,
-      url: m.firstPage.url,
-      title: `国会会議録検索システム 検索用API（発言者：${m.person.name.value ?? ""}、${m.membership.from}から）`,
-      publisher: NDL.publisher,
-      retrievedAt: m.firstPage.retrievedOn,
-      raw: {
-        ...m.firstPage.raw,
-        contentSha256: digest({ value, recent, from: m.membership.from }),
+    source: sourceOf(m.person, m.membership, m.until),
+    nameMismatches: 0,
+  };
+}
+
+function sourceOf(person: Person, membership: Membership, until: string): Source {
+  // 応答の原本は保存しない（発言の本文を含むため）。出典のリンクは、人が読めるシステムのトップにする
+  return {
+    id: speechSourceId(person.id),
+    url: NDL_TOP_URL,
+    title: `国会会議録検索システム（発言者「${person.name.value ?? ""}」、${membership.from}以降の会議録で検索）`,
+    publisher: NDL.publisher,
+    retrievedAt: until,
+    licenseId: NDL.licenseId,
+  };
+}
+
+export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
+  const kana = noSpace(m.person.nameKana.value ?? "");
+  const name = noSpace(m.person.name.value ?? "");
+  const seen = new Set<string>();
+  let nameMismatches = 0;
+  const mine: SpeechRecord[] = [];
+  for (const r of m.records) {
+    if (seen.has(r.speechID)) continue;
+    seen.add(r.speechID);
+    if (r.speechOrder === 0 || r.date < m.membership.from || r.date > m.until) continue;
+    if (noSpace(r.speakerYomi ?? "") !== kana) continue;
+    if (noSpace(r.speaker) !== name) {
+      nameMismatches++;
+      continue;
+    }
+    mine.push(r);
+  }
+  const counts = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
+  // 会議ごとの、いちばん初めの発言（発言番号がいちばん小さいもの）
+  const firstInMeeting = new Map<string, SpeechRecord>();
+  for (const r of mine) {
+    counts.total++;
+    const s = stanceOf(r);
+    if (s === "member") counts.asMember++;
+    else if (s === "government") counts.asGovernment++;
+    else counts.presiding++;
+    const f = firstInMeeting.get(r.issueID);
+    if (!f || r.speechOrder < f.speechOrder) firstInMeeting.set(r.issueID, r);
+  }
+  counts.meetings = firstInMeeting.size;
+  const recent: RecentMeeting[] = [...firstInMeeting.values()]
+    .sort((a, b) =>
+      a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.issueID < b.issueID ? 1 : -1,
+    )
+    .slice(0, 5)
+    .map((r) => ({
+      date: r.date,
+      house: r.nameOfHouse,
+      meeting: r.nameOfMeeting,
+      url: r.speechURL,
+    }));
+
+  const id = speechSourceId(m.person.id);
+  const value = { ...counts };
+  const note =
+    nameMismatches > 0
+      ? `読みが同じで氏名の違う発言（${nameMismatches}件。同じ読みの別の人のもの）は数えていない`
+      : undefined;
+  return {
+    stats: {
+      personId: m.person.id,
+      chamberId: m.membership.chamberId,
+      period: { from: m.membership.from, to: m.until },
+      counts: {
+        value,
+        sourceId: id,
+        // 数えた日は入れない（数え直すたびに変わり、件数が同じでもページの更新日が進んでしまう）
+        locator: `発言者の読み「${m.person.nameKana.value ?? ""}」、${m.membership.from}以降`,
+        ...(note ? { note } : {}),
       },
-      licenseId: NDL.licenseId,
+      recent,
+      checkedOn: m.until,
     },
+    source: sourceOf(m.person, m.membership, m.until),
     nameMismatches,
   };
 }

@@ -1,11 +1,13 @@
-import type { Membership, Person } from "@gikai-lens/schema";
+import type { Membership, Person, SpeechStats } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
+import { buildSpeechStatsFromApi, MAX_MEMBERS_PER_RUN } from "../src/build/speech-stats.ts";
+import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildSpeechStats } from "../src/normalize/speech-stats.ts";
 import { parseSpeechPage, speechQueryUrl, stanceOf } from "../src/sources/ndl-speech.ts";
 
 // 国会会議録の API の応答と同じ形の架空の発言（人名・会議は架空）
 const rec = (o: Record<string, unknown>) => ({
-  speechID: "X_001",
+  speechID: `${String(o.issueID ?? "X")}_${String(o.speechOrder ?? 1)}`,
   issueID: "X",
   nameOfHouse: "衆議院",
   nameOfMeeting: "甲委員会",
@@ -17,15 +19,15 @@ const rec = (o: Record<string, unknown>) => ({
   speakerPosition: null,
   speakerRole: null,
   speech: "○架空委員　おはようございます。",
-  speechURL: "https://kokkai.ndl.go.jp/txt/X/1",
+  speechURL: `https://kokkai.ndl.go.jp/txt/${String(o.issueID ?? "X")}/${String(o.speechOrder ?? 1)}`,
   ...o,
 });
 
 describe("国会会議録の API", () => {
-  it("読みの空白を除いて、期間と100件ずつの条件で URL を作る", () => {
+  it("発言者の空白を除いて、期間と100件ずつの条件で URL を作る", () => {
     const u = new URL(
       speechQueryUrl({
-        speakerKana: "かくう いちろう",
+        speaker: "かくう いちろう",
         from: "2026-02-08",
         until: "2026-12-07",
         startRecord: 101,
@@ -37,7 +39,7 @@ describe("国会会議録の API", () => {
     expect(u.searchParams.get("startRecord")).toBe("101");
   });
 
-  it("発言を読み、本文は持たずに冒頭の書き方だけを残す", () => {
+  it("発言を読み、本文は持たずに冒頭の書き方だけを残す。院・会議名などが欠けていたら止める", () => {
     const p = parseSpeechPage(
       { numberOfRecords: 1, nextRecordPosition: null, speechRecord: [rec({})] },
       "x",
@@ -45,26 +47,29 @@ describe("国会会議録の API", () => {
     expect(p.records[0]).toMatchObject({ label: "架空委員", speakerYomi: "かくういちろう" });
     expect(JSON.stringify(p.records[0])).not.toContain("おはようございます");
     expect(() => parseSpeechPage({ message: "error" }, "x")).toThrow("読めません");
+    expect(() =>
+      parseSpeechPage({ numberOfRecords: 1, speechRecord: [rec({ nameOfMeeting: null })] }, "x"),
+    ).toThrow("発言を読めません");
   });
 
   it("立場：委員長・議長などの議事進行、政府の立場、議員として", () => {
     expect(stanceOf({ label: "架空委員長", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "架空委員長代理", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "議長（架空一郎君）", speakerPosition: null })).toBe("presiding");
-    expect(stanceOf({ label: "甲委員長（架空一郎君）", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "架空国務大臣", speakerPosition: "甲大臣" })).toBe("government");
     expect(stanceOf({ label: "架空副大臣", speakerPosition: null })).toBe("government");
     expect(stanceOf({ label: "架空委員", speakerPosition: null })).toBe("member");
+    // 本会議の委員長報告は「○氏名君」で始まるので、議員としての発言に数える
     expect(stanceOf({ label: "架空一郎君", speakerPosition: null })).toBe("member");
     expect(stanceOf({ label: "架空議員", speakerPosition: null })).toBe("member");
   });
 });
 
-const person: Person = {
-  id: "m1",
-  slug: "m1",
-  name: { value: "架空 一郎", sourceId: "src-x" },
-  nameKana: { value: "かくう いちろう", sourceId: "src-x" },
+const person = (id: string, name: string, kana: string): Person => ({
+  id,
+  slug: id,
+  name: { value: name, sourceId: "src-x" },
+  nameKana: { value: kana, sourceId: "src-x" },
   birthDate: { value: null, sourceId: "src-x" },
   gender: { value: null, sourceId: "src-x" },
   career: [],
@@ -72,10 +77,10 @@ const person: Person = {
   exBureaucrat: { value: null, sourceId: "src-x" },
   photo: null,
   selfReportedTags: [],
-};
-const membership: Membership = {
-  id: "ms-m1-shugiin",
-  personId: "m1",
+});
+const membership = (personId: string): Membership => ({
+  id: `ms-${personId}-shugiin`,
+  personId,
   chamberId: "kokkai-shugiin",
   electionId: null,
   from: "2026-02-08",
@@ -84,27 +89,20 @@ const membership: Membership = {
   electedVia: { value: null, sourceId: "src-x" },
   timesElected: { value: 1, sourceId: "src-x" },
   affiliations: [],
-};
-const RAW = { path: "data/raw/x", sha256: "0".repeat(64) };
+});
+const M1 = person("m1", "架空 一郎", "かくう いちろう");
 
 describe("議員ごとの発言件数", () => {
-  it("読みと氏名が同じ発言だけを、立場ごと・会議ごとに数え、最近の会議を新しい順に並べる", () => {
+  it("読みと氏名が同じ発言だけを、重複を除いて立場ごと・会議ごとに数え、会議のいちばん初めの発言へリンクする", () => {
     const records = parseSpeechPage(
       {
-        numberOfRecords: 7,
+        numberOfRecords: 8,
         speechRecord: [
-          rec({
-            issueID: "B",
-            date: "2026-11-02",
-            speechOrder: 3,
-            speechURL: "https://kokkai.ndl.go.jp/txt/B/3",
-          }),
+          rec({ issueID: "B", date: "2026-11-02", speechOrder: 9 }),
+          rec({ issueID: "B", date: "2026-11-02", speechOrder: 3 }),
+          rec({ issueID: "B", date: "2026-11-02", speechOrder: 3 }), // 重複
           rec({ issueID: "B", date: "2026-11-02", speechOrder: 0, speech: "令和八年…" }),
-          rec({
-            issueID: "A",
-            speech: "○架空委員長　これより会議を開きます。",
-            speechURL: "https://kokkai.ndl.go.jp/txt/A/1",
-          }),
+          rec({ issueID: "A", speechOrder: 1, speech: "○架空委員長　これより会議を開きます。" }),
           rec({
             issueID: "A",
             speechOrder: 5,
@@ -119,34 +117,242 @@ describe("議員ごとの発言件数", () => {
       "x",
     ).records;
     const r = buildSpeechStats({
-      person,
-      membership,
+      person: M1,
+      membership: membership("m1"),
       records,
-      firstPage: {
-        url: "https://kokkai.ndl.go.jp/api/speech?speaker=x",
-        raw: RAW,
-        retrievedOn: "2026-12-07",
-      },
       until: "2026-12-07",
     });
     expect(r.stats.counts.value).toEqual({
-      total: 3,
-      asMember: 1,
+      total: 4,
+      asMember: 2,
       asGovernment: 1,
       presiding: 1,
       meetings: 2,
     });
     expect(r.stats.recent.map((x) => [x.date, x.url])).toEqual([
       ["2026-11-02", "https://kokkai.ndl.go.jp/txt/B/3"],
-      ["2026-10-30", "https://kokkai.ndl.go.jp/txt/X/1"],
+      ["2026-10-30", "https://kokkai.ndl.go.jp/txt/A/1"],
     ]);
-    expect(r.stats.period).toEqual({ from: "2026-02-08", to: "2026-12-07" });
-    expect(r.nameMismatches).toBe(1);
-    expect(r.source).toMatchObject({
-      id: "src-ndl-speech-m1",
-      publisher: "国立国会図書館",
-      licenseId: "pdl-1.0",
-      retrievedAt: "2026-12-07",
+    expect(r.stats.counts.note).toBe(
+      "読みが同じで氏名の違う発言（1件。同じ読みの別の人のもの）は数えていない",
+    );
+    expect(r.stats.counts.locator).toBe("発言者の読み「かくう いちろう」、2026-02-08以降");
+    expect(r.stats).toMatchObject({
+      period: { from: "2026-02-08", to: "2026-12-07" },
+      checkedOn: "2026-12-07",
     });
+    expect(r.source).toEqual({
+      id: "src-ndl-speech-m1",
+      url: "https://kokkai.ndl.go.jp/",
+      title: "国会会議録検索システム（発言者「架空 一郎」、2026-02-08以降の会議録で検索）",
+      publisher: "国立国会図書館",
+      retrievedAt: "2026-12-07",
+      licenseId: "pdl-1.0",
+    });
+  });
+});
+
+// ---- 取得の手順（偽の API で確かめる） ----
+type Page = {
+  numberOfRecords: number;
+  nextRecordPosition?: number | null;
+  speechRecord: unknown[];
+};
+function fakeFetcher(answer: (speaker: string, start: number) => Page | Error) {
+  const calls: string[] = [];
+  const fetcher = new PoliteFetcher({
+    hostIntervalsMs: { "kokkai.ndl.go.jp": 5000 },
+    sleepImpl: async () => {},
+    retries: 0,
+    fetchImpl: (async (input: string | URL | Request) => {
+      const u = new URL(String(input));
+      const speaker = u.searchParams.get("speaker") ?? "";
+      calls.push(speaker);
+      const a = answer(speaker, Number(u.searchParams.get("startRecord") ?? "1"));
+      if (a instanceof Error) return new Response("x", { status: 404 });
+      return new Response(JSON.stringify(a), { status: 200 });
+    }) as typeof fetch,
+  });
+  return { fetcher, calls };
+}
+const one = (o: Record<string, unknown> = {}): Page => ({
+  numberOfRecords: 1,
+  nextRecordPosition: null,
+  speechRecord: [rec(o)],
+});
+const stats = (personId: string, checkedOn: string, total: number): SpeechStats => ({
+  personId,
+  chamberId: "kokkai-shugiin",
+  period: { from: "2026-02-08", to: checkedOn },
+  counts: {
+    value: { total, asMember: total, asGovernment: 0, presiding: 0, meetings: total > 0 ? 1 : 0 },
+    sourceId: `src-ndl-speech-${personId}`,
+  },
+  recent: [],
+  checkedOn,
+});
+const src = (personId: string) => ({
+  id: `src-ndl-speech-${personId}`,
+  url: "https://kokkai.ndl.go.jp/",
+  title: "x",
+  publisher: "国立国会図書館",
+  retrievedAt: "2026-12-01",
+  licenseId: "pdl-1.0" as const,
+});
+
+describe("発言件数の取得の手順", () => {
+  it("7日たった議員とまだ数えていない議員だけを数え、ほかは前回の記録を使う。取得に失敗した議員は前回のまま", async () => {
+    const people = [
+      M1,
+      person("m2", "見本 花子", "みほん はなこ"),
+      person("m3", "仮置 次郎", "かりおき じろう"),
+    ];
+    const { fetcher, calls } = fakeFetcher((speaker) =>
+      speaker === "かくういちろう" ? one() : speaker === "かりおきじろう" ? new Error("x") : one(),
+    );
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: {
+        speechStats: [
+          stats("m1", "2026-11-30", 5),
+          stats("m2", "2026-12-05", 2),
+          stats("m3", "2026-11-01", 9),
+        ],
+        sources: [src("m1"), src("m2"), src("m3")],
+      },
+      today: "2026-12-07",
+    });
+    // m3（いちばん古い）と m1 を数える。m2 は7日たっていない
+    expect([...calls].sort()).toEqual(["かくういちろう", "かりおきじろう"]);
+    expect(r.speechStats.map((s) => [s.personId, s.counts.value?.total, s.checkedOn])).toEqual([
+      ["m1", 1, "2026-12-07"],
+      ["m2", 2, "2026-12-05"],
+      ["m3", 9, "2026-11-01"],
+    ]);
+    expect(r.warnings).toEqual([
+      expect.stringContaining("仮置 次郎（m3）：数えられなかったので前回の記録のまま"),
+    ]);
+  });
+
+  it("件数も出典も前回と同じなら、件数の記録は前回のままで数え直した日だけ進める", async () => {
+    const { fetcher } = fakeFetcher(() => ({ numberOfRecords: 0, speechRecord: [] }));
+    const realSrc = {
+      ...src("m1"),
+      title: "国会会議録検索システム（発言者「架空 一郎」、2026-02-08以降の会議録で検索）",
+      retrievedAt: "2026-11-30",
+    };
+    const prev = {
+      ...stats("m1", "2026-11-30", 0),
+      counts: {
+        value: { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 },
+        sourceId: "src-ndl-speech-m1",
+        locator: "発言者の読み「かくう いちろう」、2026-02-08以降",
+      },
+    };
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people: [M1],
+      memberships: [membership("m1")],
+      prev: { speechStats: [prev], sources: [realSrc] },
+      today: "2026-12-07",
+    });
+    expect(r.speechStats[0]).toEqual({ ...prev, checkedOn: "2026-12-07" });
+    expect(r.sources[0]).toEqual(realSrc);
+
+    // 出典の書き方が前と違う（API の URL だった）ときは、件数が同じでも新しい記録に置き換える
+    const old = { ...realSrc, url: "https://kokkai.ndl.go.jp/api/speech?speaker=x" };
+    const r2 = await buildSpeechStatsFromApi(
+      fakeFetcher(() => ({ numberOfRecords: 0, speechRecord: [] })).fetcher,
+      {
+        people: [M1],
+        memberships: [membership("m1")],
+        prev: { speechStats: [prev], sources: [old] },
+        today: "2026-12-07",
+      },
+    );
+    expect(r2.sources[0]).toEqual({ ...realSrc, retrievedAt: "2026-12-07" });
+    expect(r2.speechStats[0]?.period.to).toBe("2026-12-07");
+  });
+
+  it("0件のときは氏名でも検索し、会議録の読みが違えば件数をデータなしにする", async () => {
+    const { fetcher, calls } = fakeFetcher((speaker) =>
+      speaker === "架空一郎"
+        ? one({ speakerYomi: "かくういちろお" })
+        : { numberOfRecords: 0, speechRecord: [] },
+    );
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people: [M1],
+      memberships: [membership("m1")],
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    });
+    expect(calls).toEqual(["かくういちろう", "架空一郎"]);
+    expect(r.speechStats[0]?.counts).toEqual({
+      value: null,
+      sourceId: "src-ndl-speech-m1",
+      note: "会議録の読み「かくういちろお」が、衆議院のサイトのふりがなと違うため、確かめるまで数えていない",
+    });
+  });
+
+  it("API の件数と集めた件数が合わなければ1回取り直し、それでも合わなければ前回のまま", async () => {
+    const { fetcher, calls } = fakeFetcher(() => ({
+      numberOfRecords: 2,
+      nextRecordPosition: null,
+      speechRecord: [rec({})],
+    }));
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people: [M1],
+      memberships: [membership("m1")],
+      prev: { speechStats: [stats("m1", "2026-11-01", 3)], sources: [src("m1")] },
+      today: "2026-12-07",
+    });
+    expect(calls).toHaveLength(2);
+    expect(r.speechStats[0]?.counts.value?.total).toBe(3);
+    expect(r.warnings[0]).toContain("API の件数 2件と合わない");
+  });
+
+  it("上限のため次の日以降に回した議員は前回の記録を使うが、任期が変わっていれば使わない", async () => {
+    const people = Array.from({ length: MAX_MEMBERS_PER_RUN + 2 }, (_, i) =>
+      person(`m${i + 1}`, `架空 ${i + 1}`, "かくう"),
+    );
+    const { fetcher } = fakeFetcher(() => ({ numberOfRecords: 0, speechRecord: [] }));
+    const last = people.length;
+    // 最後の2人は、前回の記録が新しい（古い順に数えるので、上限で後回しになる）。片方は任期が変わった
+    const prevOf = (i: number, from: string): SpeechStats => ({
+      ...stats(`m${i}`, "2026-11-20", 4),
+      period: { from, to: "2026-11-20" },
+    });
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: {
+        speechStats: [prevOf(last - 1, "2026-02-08"), prevOf(last, "2024-10-27")],
+        sources: [src(`m${last - 1}`), src(`m${last}`)],
+      },
+      today: "2026-12-07",
+    });
+    expect(r.deferred).toBe(2);
+    expect(r.speechStats.find((s) => s.personId === `m${last - 1}`)?.counts.value?.total).toBe(4);
+    expect(r.speechStats.find((s) => s.personId === `m${last}`)).toBeUndefined();
+  });
+
+  it("1回に数える人数には上限があり、残りは次の日以降に回す。ほかで問題があるときは取得しない", async () => {
+    const people = Array.from({ length: MAX_MEMBERS_PER_RUN + 5 }, (_, i) =>
+      person(`m${i + 1}`, `架空 ${i + 1}`, "かくう"),
+    );
+    const { fetcher, calls } = fakeFetcher(() => ({ numberOfRecords: 0, speechRecord: [] }));
+    const ctx = {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    };
+    const r = await buildSpeechStatsFromApi(fetcher, ctx);
+    expect(r.refreshed).toBe(MAX_MEMBERS_PER_RUN);
+    expect(r.deferred).toBe(5);
+    const before = calls.length;
+    const skipped = await buildSpeechStatsFromApi(fetcher, { ...ctx, skip: true });
+    expect(calls.length).toBe(before);
+    expect(skipped.speechStats).toEqual([]);
   });
 });

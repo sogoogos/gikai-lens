@@ -6,6 +6,7 @@ import type {
   PostalTable,
   Role,
   Source,
+  SpeechStats,
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
@@ -196,5 +197,41 @@ describe("差分", () => {
     expect(md).toContain("- 追加 m3：甲委員会 委員");
     expect(md).toContain("- m1：甲委員会 理事（委員 から）");
     expect(md).toContain("- 削除 m2：甲委員会 委員");
+  });
+  it("発言件数：数え直した日だけが進んだ議員は、件数が変わったものに数えない", () => {
+    const st = (personId: string, total: number, checkedOn: string): SpeechStats => ({
+      personId,
+      chamberId: "kokkai-shugiin",
+      period: { from: "2026-02-08", to: "2026-11-30" },
+      counts: {
+        value: {
+          total,
+          asMember: total,
+          asGovernment: 0,
+          presiding: 0,
+          meetings: total > 0 ? 1 : 0,
+        },
+        sourceId: "src-a",
+      },
+      recent: [],
+      checkedOn,
+    });
+    const prev = data({ speechStats: [st("m1", 3, "2026-11-30"), st("m2", 5, "2026-11-30")] });
+    const same = diffReport(
+      prev,
+      data({ speechStats: [st("m1", 3, "2026-12-07"), st("m2", 5, "2026-11-30")] }),
+    );
+    expect(same).toContain("件数の変化なし（数え直した 1人）");
+    const changed = diffReport(
+      prev,
+      data({
+        speechStats: [
+          st("m1", 3, "2026-12-07"),
+          { ...st("m2", 6, "2026-12-07"), period: { from: "2026-02-08", to: "2026-12-07" } },
+        ],
+      }),
+    );
+    expect(changed).toContain("追加 0・削除 0・件数が変わった 1（数え直した 2人）");
+    expect(changed).toContain("5 → 6件（2026-12-07時点の会議録で）");
   });
 });

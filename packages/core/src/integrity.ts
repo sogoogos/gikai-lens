@@ -146,7 +146,18 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       }
     }
   }
+  const speechKeys = new Set<string>();
   for (const s of ds.speechStats) {
+    const key = `${s.personId}|${s.chamberId}`;
+    if (speechKeys.has(key)) err(`speech-stats ${s.personId}: 同じ議員・院の記録が2つある`);
+    speechKeys.add(key);
+    if (!ds.memberships.some((m) => m.personId === s.personId && m.chamberId === s.chamberId))
+      err(`speech-stats ${s.personId}: ${s.chamberId} での在職がない`);
+    for (const r of s.recent)
+      if (r.date < s.period.from || r.date > s.period.to)
+        err(`speech-stats ${s.personId}: 最近の会議の日付 ${r.date} が期間の外`);
+    if (s.checkedOn < s.period.to)
+      err(`speech-stats ${s.personId}: 数え直した日が数えた期間の終わりより前`);
     if (!personIds.has(s.personId)) err(`speech-stats ${s.personId}: 人がいない`);
     if (!chamberIds.has(s.chamberId)) err(`speech-stats ${s.personId}: 院 ${s.chamberId} がない`);
     if (s.period.from > s.period.to) err(`speech-stats ${s.personId}: 期間の始まりが終わりより後`);
