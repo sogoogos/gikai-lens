@@ -14,7 +14,6 @@ import {
   type District,
   type Election,
   type Faction,
-  type Lens,
   type Membership,
   type Party,
   type Person,
@@ -25,6 +24,7 @@ import {
   type SelfReportedTag,
   type Source,
 } from "@gikai-lens/schema";
+import { kokkaiLenses } from "../normalize/lenses.ts";
 import {
   sampleElectionCount,
   sampleElectionDate,
@@ -862,65 +862,7 @@ export function generateSampleDataset(): Dataset {
   }
 
   // ---- レンズ ----
-  const both = [shugiin.id, sangiin.id];
-  const lenses: Lens[] = [
-    {
-      id: "lens-all",
-      slug: null,
-      chamberIds: both,
-      predicate: "all",
-      label: "すべて",
-      definition: "すべての議員。",
-      order: 0,
-    },
-    {
-      id: "lens-hereditary",
-      slug: "hereditary",
-      chamberIds: both,
-      predicate: "hereditary",
-      label: "世襲",
-      definition:
-        "本人の3親等以内の血族・姻族に、国会議員・首長（知事・市区町村長）・閣僚の経験者がいる議員。出典で確認できたものに限ります。",
-      order: 1,
-    },
-    {
-      id: "lens-first-term",
-      slug: "first-term",
-      chamberIds: both,
-      predicate: "first-term",
-      label: "当選1回",
-      definition: "その院での当選回数が1回の議員。",
-      order: 2,
-    },
-    {
-      id: "lens-women",
-      slug: "women",
-      chamberIds: both,
-      predicate: "female",
-      label: "女性",
-      definition: "公的資料で性別が女性と記載されている議員。",
-      order: 3,
-    },
-    {
-      id: "lens-ex-bureaucrat",
-      slug: "ex-bureaucrat",
-      chamberIds: both,
-      predicate: "ex-bureaucrat",
-      label: "元官僚",
-      definition:
-        "中央省庁（府省庁）で職員として勤務した経歴が出典で確認できる議員。自治体職員・独立行政法人・議員秘書の経歴は含みません。",
-      order: 4,
-    },
-    {
-      id: "lens-age-70-plus",
-      slug: "age-70-plus",
-      chamberIds: both,
-      predicate: "age-70-plus",
-      label: "70歳以上",
-      definition: "基準日時点で満70歳以上の議員。",
-      order: 5,
-    },
-  ];
+  const lenses = kokkaiLenses([shugiin.id, sangiin.id]);
 
   return {
     manifest: {

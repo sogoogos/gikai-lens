@@ -2,6 +2,7 @@
  * 実データ（data/normalized/）を組み立てて確かめる。
  *   選挙区と「郵便番号 → 選挙区」：公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表
  *   選挙と党派別の結果：総務省の速報結果
+ *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
@@ -19,6 +20,7 @@ import {
 import { PageLastmod, Source } from "@gikai-lens/schema";
 import { z } from "zod";
 import { buildElections } from "../build/elections.ts";
+import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -29,6 +31,7 @@ import {
 } from "../normalize/kokkai-dataset.ts";
 import {
   buildKokkaiDistricts,
+  CHAMBER_IDS,
   checkKokkaiDistricts,
   type Since,
 } from "../normalize/kokkai-districts.ts";
@@ -76,7 +79,7 @@ const { values: args } = parseArgs({
   options: { out: { type: "string", default: "data/normalized" } },
 });
 const outDir = resolve(repoRoot, args.out);
-const fetcher = new PoliteFetcher();
+const fetcher = new PoliteFetcher({ hostIntervalsMs: SHUGIIN_HOST_INTERVAL });
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
@@ -371,7 +374,26 @@ for (const e of el.elections) {
 }
 for (const s of el.skipped) console.log(`  取り込まない：${s}`);
 
-// 8. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+// 8. 衆議院の議員と会派（衆議院のウェブサイト）
+console.log("\n衆議院の議員と会派（衆議院のウェブサイト）：");
+const prevDs = await loadDataset(outDir).catch(() => null);
+const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
+  districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
+  elections: el.elections,
+  prev: {
+    people: prevDs?.people ?? [],
+    memberships: prevDs?.memberships ?? [],
+    factions: prevDs?.factions ?? [],
+    sources: prevDs?.sources ?? [],
+  },
+  today: new Date().toISOString().slice(0, 10),
+});
+for (const p of shu.problems) problems.push(`衆議院：${p}`);
+console.log(
+  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
+);
+
+// 9. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const readPrev = async <T extends z.ZodType>(
   file: string,
   schema: T,
@@ -385,7 +407,7 @@ const readPrev = async <T extends z.ZodType>(
 const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
 const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
 const draft = assembleKokkaiDataset({
-  sources: keepUnchangedSources([...sources, ...el.sources], prevSources),
+  sources: keepUnchangedSources([...sources, ...el.sources, ...shu.sources], prevSources),
   chambers: kokkaiChambers(
     seats,
     { shugiin: since.shugiinSeats, sangiin: since.sangiinSeats },
@@ -393,6 +415,7 @@ const draft = assembleKokkaiDataset({
   ),
   districts: out,
   elections: { elections: el.elections, electionResults: el.electionResults },
+  members: { people: shu.people, memberships: shu.memberships, factions: shu.factions },
   pageLastmod: {},
 });
 const refDate = draft.manifest.generatedAt;
@@ -407,7 +430,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-// 9. 書き出して、読み直して確かめる
+// 10. 書き出して、読み直して確かめる
 await writeDataset(outDir, ds);
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];
@@ -420,7 +443,7 @@ const changed = ds.sources.filter(
   (s) => !prevSources.some((p) => p.id === s.id && sameContent(p, s)),
 );
 console.log(
-  `\n書き出し：${relative(repoRoot, outDir)}/（選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}、データの日付 ${refDate}）`,
+  `\n書き出し：${relative(repoRoot, outDir)}/（議員 ${ds.people.length}人、会派 ${ds.factions.length}、選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}、データの日付 ${refDate}）`,
 );
 const ids = changed.map((s) => s.id);
 console.log(

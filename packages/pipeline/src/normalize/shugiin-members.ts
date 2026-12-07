@@ -1,0 +1,448 @@
+/**
+ * 衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール）から、
+ * 人（Person）・衆議院での在職（Membership）・会派（Faction）と、その出典を組み立てる。
+ *
+ * - 人の ID は前回のデータと「ふりがな＋生年月」で突き合わせて引き継ぐ。新しい人には次の連番を付ける
+ * - 衆議院のサイトに載っていない項目（政党・性別・世襲・元官僚・経歴）は「データなし」
+ * - 前回いた議員が一覧から外れた、会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
+ */
+import { createHash } from "node:crypto";
+import { personSlug } from "@gikai-lens/core";
+import type {
+  ColorToken,
+  District,
+  Election,
+  Faction,
+  Membership,
+  Person,
+  Source,
+} from "@gikai-lens/schema";
+import { PREFECTURES } from "../sources/koshoku/tables.ts";
+import type {
+  BirthReading,
+  FactionCountsPage,
+  ListedMember,
+  MemberListPage,
+  ProfileFacts,
+} from "../sources/shugiin.ts";
+import { kanjiNumber, SHUGIIN_SITE } from "../sources/shugiin.ts";
+import { CHAMBER_IDS } from "./kokkai-districts.ts";
+
+/** 取得して読んだページ */
+export interface Fetched<T> {
+  url: string;
+  parsed: T;
+  raw: { path: string; sha256: string };
+  /** 取得日（YYYY-MM-DD） */
+  retrievedOn: string;
+  /**
+   * 今回は取得せず、前回のデータから作った（議員プロフィールは議員ごとに週1回だけ取得する）。
+   * このときは一覧との突き合わせを省く
+   */
+  fromPrevious?: boolean;
+}
+
+export interface ShugiinMembersInput {
+  /** 議員一覧（50音順）。あ行から順に */
+  lists: Fetched<MemberListPage>[];
+  factionCounts: Fetched<FactionCountsPage>;
+  /** 議員プロフィール（キーはプロフィールの URL） */
+  profiles: Map<string, Fetched<ProfileFacts>>;
+  /** 衆議院の選挙区 */
+  districts: District[];
+  /** 衆議院の選挙（総選挙） */
+  elections: Election[];
+  /** 前回のデータ */
+  prev: { people: Person[]; memberships: Membership[]; factions: Faction[] };
+  /** 会派名 → URL 用の名前 */
+  factionSlugs: Record<string, string>;
+}
+
+export interface ShugiinMembers {
+  people: Person[];
+  memberships: Membership[];
+  factions: Faction[];
+  sources: Source[];
+  /** これがあれば書き出さない */
+  problems: string[];
+}
+
+const GYO = ["あ行", "か行", "さ行", "た行", "な行", "は行", "ま行", "や行", "ら行", "わ行"];
+const PALETTE: ColorToken[] = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10"];
+/** 会派別の議員数の表で、会派に属さない議員の行 */
+const INDEPENDENT = "無所属";
+/** 議員一覧の会派の欄での無所属の書き方（会派別の議員数の表では略称が空） */
+const INDEPENDENT_SHORT = "無";
+
+/** 比例代表のブロックの名前をそろえる（一覧は「東京」、プロフィールは「東京都」、選挙区のデータは「東京都ブロック」） */
+const blockKey = (name: string) => name.replace(/ブロック$/, "").replace(/都$/, "");
+
+export const SHUGIIN_SOURCE_IDS = {
+  list: (page: number) => `src-shugiin-giin-list-${page}`,
+  factionCounts: "src-shugiin-kaiha",
+  profile: (personId: string) => `src-shugiin-profile-${personId}`,
+};
+
+function dayBefore(date: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+/**
+ * 議員プロフィールのうち、データに使う部分（生年月日・最後に当選した回）のハッシュ。
+ * 前回のデータから作った場合も同じ値になるので、取得し直さなかった日に出典の記録が変わらない
+ */
+export const profileDigest = (f: ProfileFacts) =>
+  digest({ birth: acceptedBirth(f), lastTerm: f.electedTerms?.at(-1) ?? null });
+
+/**
+ * 生年として載せる書き方。「昭和三十五年…出身」のような「出身」の書き方は、
+ * 生まれた年と書かれてはいないので、いまは載せない（運営者の確認待ち）
+ */
+export const BIRTH_WORDINGS: readonly BirthReading["wording"][] = ["born"];
+
+/** プロフィールから載せる生年（月日） */
+export function acceptedBirth(f: ProfileFacts): string | null {
+  return f.birth && BIRTH_WORDINGS.includes(f.birth.wording) ? f.birth.date : null;
+}
+
+/** プロフィールの「〇〇選出」が一覧の選挙区と同じか（「小選挙区（岡山県第一区）」「比例代表（北関東）」） */
+export function sameDistrict(m: ListedMember, electedFrom: string): boolean {
+  const d = m.district;
+  if (d.kind === "pr-block") {
+    const pr = /^比例代表（(.+)）$/.exec(electedFrom);
+    return pr?.[1] !== undefined && blockKey(pr[1]) === blockKey(d.block);
+  }
+  const smd = /^小選挙区（(.+?)第([一二三四五六七八九十]+)区）$/.exec(electedFrom);
+  if (!smd?.[1] || !smd[2]) return false;
+  const pref = smd[1] === d.pref || smd[1].replace(/[都府県]$/, "") === d.pref;
+  return pref && kanjiNumber(smd[2]) === d.number;
+}
+
+/** 一覧の「選挙区」欄に当たる選挙区の ID */
+export function listedDistrictId(m: ListedMember, districts: District[]): string | null {
+  const d = m.district;
+  if (d.kind === "pr-block") {
+    const found = districts.find(
+      (x) => x.kind === "pr-block" && blockKey(x.name) === blockKey(d.block),
+    );
+    return found?.id ?? null;
+  }
+  const pref = PREFECTURES.find(
+    (p) => p.name === d.pref || p.name.replace(/[都府県]$/, "") === d.pref,
+  );
+  const found = districts.find(
+    (x) =>
+      x.kind === "single-member" &&
+      x.number === d.number &&
+      pref !== undefined &&
+      x.prefCodes.includes(pref.code),
+  );
+  return found?.id ?? null;
+}
+
+/** 部分日付どうしが矛盾しないか（同じか、片方がもう片方を詳しくしたものか。分からないときは矛盾しない） */
+const compatibleDates = (a: string | null, b: string | null) =>
+  a === null || b === null || a.startsWith(b) || b.startsWith(a);
+
+/**
+ * 前回の人と突き合わせる：ふりがなが同じで、生年（月日）が矛盾しない人（漢字の表記が変わっても同じ人として扱う）。
+ * 候補が複数なら、生年（月日）が同じ人に絞る。それでも決まらなければ undefined と ambiguous
+ */
+export function matchPerson(
+  people: Person[],
+  kana: string,
+  birth: string | null,
+): { person?: Person; ambiguous: boolean } {
+  const candidates = people.filter(
+    (p) => p.nameKana.value === kana && compatibleDates(p.birthDate.value, birth),
+  );
+  if (candidates.length <= 1) return { person: candidates[0], ambiguous: false };
+  const exact = candidates.filter((p) => p.birthDate.value === birth);
+  return exact.length === 1 ? { person: exact[0], ambiguous: false } : { ambiguous: true };
+}
+
+export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers {
+  const problems: string[] = [];
+  const chamberId = CHAMBER_IDS.shugiin;
+  const { lists, factionCounts: fc } = input;
+  const asOfs = new Set([...lists.map((l) => l.parsed.asOf), fc.parsed.asOf]);
+  if (asOfs.size !== 1)
+    problems.push(
+      `議員一覧と会派別の議員数の「現在」の日付がそろっていない（${[...asOfs].join("、")}）`,
+    );
+  const asOf = fc.parsed.asOf;
+
+  // ---- 出典 ----
+  const sources: Source[] = lists.map((l, i) => ({
+    id: SHUGIIN_SOURCE_IDS.list(i + 1),
+    url: l.url,
+    title: `議員一覧（${GYO[i] ?? `${i + 1}`}）`,
+    publisher: SHUGIIN_SITE.publisher,
+    retrievedAt: l.retrievedOn,
+    raw: { ...l.raw, contentSha256: digest(l.parsed) },
+    licenseId: SHUGIIN_SITE.licenseId,
+  }));
+  sources.push({
+    id: SHUGIIN_SOURCE_IDS.factionCounts,
+    url: fc.url,
+    title: "会派名及び会派別所属議員数",
+    publisher: SHUGIIN_SITE.publisher,
+    retrievedAt: fc.retrievedOn,
+    raw: { ...fc.raw, contentSha256: digest(fc.parsed) },
+    licenseId: SHUGIIN_SITE.licenseId,
+  });
+
+  // ---- 会派 ----
+  const prevFactions = new Map(
+    input.prev.factions.filter((f) => f.chamberId === chamberId).map((f) => [f.id, f]),
+  );
+  const ordered = [...fc.parsed.factions].sort((a, b) => b.members - a.members);
+  const used = new Set<ColorToken>();
+  const factions: Faction[] = [];
+  for (const row of ordered) {
+    const slug = row.name === INDEPENDENT ? "independent" : input.factionSlugs[row.name];
+    if (!slug) {
+      problems.push(
+        `会派「${row.name}」の URL 用の名前が決まっていない（FACTION_SLUGS に追加する）`,
+      );
+      continue;
+    }
+    const id = `${chamberId.replace(/^kokkai-/, "")}-${slug}`;
+    const prev = prevFactions.get(id);
+    const color: ColorToken =
+      row.name === INDEPENDENT ? "neutral" : (prev?.colorToken ?? "neutral");
+    if (color !== "neutral") used.add(color);
+    factions.push({
+      id,
+      chamberId,
+      slug,
+      name: row.name,
+      shortName: row.shortName || row.name,
+      partyIds: [],
+      colorToken: color,
+      sourceId: SHUGIIN_SOURCE_IDS.factionCounts,
+      validFrom: prev?.validFrom ?? null,
+      validTo: null,
+    });
+  }
+  // 新しい会派には、議員の多い順に空いている色を割り当てる（前回からある会派の色は変えない）
+  for (const f of factions) {
+    if (f.colorToken !== "neutral" || f.name === INDEPENDENT || prevFactions.get(f.id)) continue;
+    const free = PALETTE.find((c) => !used.has(c));
+    if (free) {
+      f.colorToken = free;
+      used.add(free);
+    }
+  }
+  for (const p of prevFactions.values()) {
+    if (!factions.some((f) => f.id === p.id))
+      problems.push(
+        `前回あった会派「${p.name}」が会派別の議員数の表にない（解散・改称など。人が確かめる）`,
+      );
+  }
+  const factionByShort = new Map<string, Faction>();
+  for (const f of factions) {
+    factionByShort.set(f.shortName, f);
+    factionByShort.set(f.name, f);
+    if (f.name === INDEPENDENT) factionByShort.set(INDEPENDENT_SHORT, f);
+  }
+
+  // ---- 一覧の人数 ----
+  const listed = lists.flatMap((l, i) => l.parsed.members.map((m) => ({ m, page: i + 1 })));
+  if (listed.length + fc.parsed.vacancies !== fc.parsed.total)
+    problems.push(
+      `議員一覧の人数 ${listed.length} と欠員 ${fc.parsed.vacancies} の合計が定数 ${fc.parsed.total} と合わない`,
+    );
+
+  // ---- 選挙区・選挙 ----
+  const districtId = (m: ListedMember) => listedDistrictId(m, input.districts);
+  const electionByTerm = new Map(
+    input.elections
+      .filter((e) => e.chamberId === chamberId && e.kind === "general")
+      .map((e) => [e.slug, e]),
+  );
+
+  // ---- 人の ID の引き継ぎ ----
+  let nextId = Math.max(0, ...input.prev.people.map((p) => Number(p.id.slice(1)))) + 1;
+  const matchedIds = new Set<string>();
+
+  const people: Person[] = [];
+  const memberships: Membership[] = [];
+  const memberCountByFaction = new Map<string, number>();
+
+  for (const { m, page } of listed) {
+    const listSourceId = SHUGIIN_SOURCE_IDS.list(page);
+    const prof = input.profiles.get(m.profileUrl);
+    if (!prof) {
+      problems.push(`プロフィールがない：${m.name}（${m.profileUrl}）`);
+      continue;
+    }
+    const f = prof.parsed;
+    const birth = acceptedBirth(f);
+    const match = matchPerson(input.prev.people, m.nameKana, birth);
+    if (match.ambiguous)
+      problems.push(`前回のデータに、ふりがなと生年が同じで見分けられない人が複数いる：${m.name}`);
+    const prev = match.person;
+    if (prev && matchedIds.has(prev.id))
+      problems.push(`前回の同じ人（${prev.id}）に、今回の議員が2人当たった：${m.name}`);
+    if (prev) matchedIds.add(prev.id);
+    const id = prev?.id ?? `m${nextId++}`;
+    const where = `${m.name}（${id}）`;
+
+    const faction = factionByShort.get(m.factionShort);
+    if (!faction) problems.push(`会派「${m.factionShort}」が会派別の議員数の表にない：${where}`);
+    else memberCountByFaction.set(faction.id, (memberCountByFaction.get(faction.id) ?? 0) + 1);
+    const did = districtId(m);
+    if (!did) problems.push(`選挙区が見つからない：${where}`);
+
+    // 一覧とプロフィールの突き合わせ（今回取得したプロフィールだけ）
+    if (!prof.fromPrevious) {
+      // 一覧は姓と名の間に空白がないことがある（「山田タロウ」など）ので、空白を除いて比べる
+      if (m.name.replace(/ /g, "") !== f.name.replace(/ /g, ""))
+        problems.push(`氏名が一覧とプロフィールで違う：${where}「${f.name}」`);
+      if (m.nameKana !== f.nameKana)
+        problems.push(`ふりがなが一覧とプロフィールで違う：${where}「${f.nameKana}」`);
+      if (f.timesElected !== null && f.timesElected !== m.timesElected)
+        problems.push(
+          `当選回数が一覧（${m.timesElected}）とプロフィール（${f.timesElected}）で違う：${where}`,
+        );
+      if (f.electedTerms && f.electedTerms.length !== m.timesElected)
+        problems.push(
+          `当選した回の数（${f.electedTerms.length}）が当選回数（${m.timesElected}）と違う：${where}`,
+        );
+      if (faction && faction.name !== f.factionName)
+        problems.push(
+          `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
+        );
+      if (!sameDistrict(m, f.electedFrom))
+        problems.push(
+          `選出が一覧の選挙区と合わない：${where}（一覧 ${JSON.stringify(m.district)}、プロフィール「${f.electedFrom}」）`,
+        );
+    }
+
+    // 今の議席を得た選挙（最後に当選した回）。補欠選挙・繰上当選で今の議席を得た議員は、まだ扱えない
+    const lastTerm = f.electedTerms?.at(-1);
+    const election =
+      lastTerm?.via === "general" ? electionByTerm.get(String(lastTerm.term)) : undefined;
+    if (!election)
+      problems.push(
+        lastTerm && lastTerm.via !== "general"
+          ? `最後の当選が${lastTerm.via === "by-election" ? "補欠選挙" : "繰上当選"}（第${lastTerm.term}回の総選挙の後）：${where}（日付の出典をまだ決めていない）`
+          : `最後に当選した総選挙が分からない：${where}（${lastTerm ? `第${lastTerm.term}回` : "記載なし"}）`,
+      );
+
+    const profileSourceId = SHUGIIN_SOURCE_IDS.profile(id);
+    sources.push({
+      id: profileSourceId,
+      url: m.profileUrl,
+      title: `議員プロフィール（${m.name}）`,
+      publisher: SHUGIIN_SITE.publisher,
+      retrievedAt: prof.retrievedOn,
+      raw: { ...prof.raw, contentSha256: profileDigest(f) },
+      licenseId: SHUGIIN_SITE.licenseId,
+    });
+
+    const notListed = { value: null, sourceId: profileSourceId };
+    people.push({
+      id,
+      slug: prev?.slug ?? personSlug(id, m.nameKana),
+      name: { value: m.name, sourceId: listSourceId },
+      nameKana: { value: m.nameKana, sourceId: listSourceId },
+      // 今回プロフィールを取得していなければ、前回の記録（値と注記）をそのまま使う
+      birthDate:
+        prof.fromPrevious && prev
+          ? { ...prev.birthDate, sourceId: profileSourceId }
+          : {
+              value: birth,
+              sourceId: profileSourceId,
+              ...(birth === null
+                ? {
+                    note:
+                      f.birth?.wording === "origin"
+                        ? "経歴の冒頭の年は「出身」と書かれていて、生まれた年とは書かれていない"
+                        : "生年の記載がない",
+                  }
+                : {}),
+            },
+      gender: { ...notListed, note: "衆議院のサイトに記載がない" },
+      career: [],
+      hereditary: { ...notListed, note: "出典を検討中のため未掲載" },
+      exBureaucrat: { ...notListed, note: "出典を検討中のため未掲載" },
+      photo: null,
+      selfReportedTags: prev?.selfReportedTags ?? [],
+    });
+
+    const prevMs = input.prev.memberships.find(
+      (x) => x.personId === id && x.chamberId === chamberId && x.to === null,
+    );
+    if (prevMs && election && prevMs.electionId !== election.id)
+      problems.push(
+        `最後に当選した総選挙が前回（${prevMs.electionId}）から変わった：${where}（在職の切り替えはまだ作っていない）`,
+      );
+    const affiliations = prevMs ? [...prevMs.affiliations] : [];
+    const lastEntry = affiliations.at(-1);
+    const last = lastEntry?.value;
+    if (faction && last?.factionId !== faction.id) {
+      // 会派が変わった：前の所属を「この一覧の前日」で閉じる（実際に変わった日は一覧からは分からない）
+      if (lastEntry && last) {
+        affiliations[affiliations.length - 1] = {
+          ...lastEntry,
+          value: { ...last, to: dayBefore(asOf) },
+          note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、衆議院の議員一覧（${asOf}現在）で変わっていたことを確かめた日の前日`,
+        };
+      }
+      affiliations.push({
+        value: { factionId: faction.id, from: asOf, to: null },
+        sourceId: listSourceId,
+        note: `会派に入った日ではなく、衆議院の議員一覧（${asOf}現在）で確かめた日`,
+      });
+    }
+    memberships.push({
+      id: `ms-${id}-shugiin`,
+      personId: id,
+      chamberId,
+      electionId: election?.id ?? null,
+      from: election?.date ?? asOf,
+      to: null,
+      districtId: { value: did, sourceId: listSourceId },
+      electedVia: {
+        value: m.district.kind === "pr-block" ? "pr" : "district",
+        sourceId: profileSourceId,
+      },
+      timesElected: {
+        value: m.timesElected,
+        sourceId: listSourceId,
+        ...(m.councillorTimesElected
+          ? { note: `ほかに参議院議員として${m.councillorTimesElected}回当選` }
+          : {}),
+      },
+      affiliations,
+    });
+  }
+
+  // 会派ごとの人数が表と合うか
+  for (const row of fc.parsed.factions) {
+    const f = factions.find((x) => x.name === row.name);
+    if (!f) continue;
+    const n = memberCountByFaction.get(f.id) ?? 0;
+    if (n !== row.members)
+      problems.push(
+        `会派「${row.name}」の人数：議員一覧では ${n}、会派別の議員数の表では ${row.members}`,
+      );
+  }
+
+  // 前回いた議員が一覧から外れていないか
+  const now = new Set(people.map((p) => p.id));
+  for (const ms of input.prev.memberships) {
+    if (ms.chamberId === chamberId && ms.to === null && !now.has(ms.personId))
+      problems.push(
+        `前回の衆議院議員 ${ms.personId} が議員一覧にない（退職・死去など。人が確かめる）`,
+      );
+  }
+
+  return { people, memberships, factions, sources, problems };
+}

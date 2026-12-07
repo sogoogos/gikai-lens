@@ -1,0 +1,34 @@
+{
+  "id": "m123",
+  "slug": "m123-kaneko-yasushi",
+  "name": {
+    "value": "金子 恭之",
+    "sourceId": "src-shugiin-giin-list-2"
+  },
+  "nameKana": {
+    "value": "かねこ やすし",
+    "sourceId": "src-shugiin-giin-list-2"
+  },
+  "birthDate": {
+    "value": "1961-02",
+    "sourceId": "src-shugiin-profile-m123"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m123",
+    "note": "衆議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m123",
+    "note": "出典を検討中のため未掲載"
+  },
+  "exBureaucrat": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m123",
+    "note": "出典を検討中のため未掲載"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

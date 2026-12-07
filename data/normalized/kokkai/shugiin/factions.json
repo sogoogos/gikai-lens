@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "id": "shugiin-jimin",
+    "chamberId": "kokkai-shugiin",
+    "slug": "jimin",
+    "name": "自由民主党・無所属の会",
+    "shortName": "自民",
+    "partyIds": [],
+    "colorToken": "c1",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-chudo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "chudo",
+    "name": "中道",
+    "shortName": "中道",
+    "partyIds": [],
+    "colorToken": "c2",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-ishin",
+    "chamberId": "kokkai-shugiin",
+    "slug": "ishin",
+    "name": "日本維新の会",
+    "shortName": "維新",
+    "partyIds": [],
+    "colorToken": "c3",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-kokumin",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kokumin",
+    "name": "国民民主党・無所属クラブ",
+    "shortName": "国民",
+    "partyIds": [],
+    "colorToken": "c4",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-sansei",
+    "chamberId": "kokkai-shugiin",
+    "slug": "sansei",
+    "name": "参政党",
+    "shortName": "参政",
+    "partyIds": [],
+    "colorToken": "c5",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-mirai",
+    "chamberId": "kokkai-shugiin",
+    "slug": "mirai",
+    "name": "チームみらい",
+    "shortName": "みらい",
+    "partyIds": [],
+    "colorToken": "c6",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-independent",
+    "chamberId": "kokkai-shugiin",
+    "slug": "independent",
+    "name": "無所属",
+    "shortName": "無所属",
+    "partyIds": [],
+    "colorToken": "neutral",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-kyosan",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kyosan",
+    "name": "日本共産党",
+    "shortName": "共産",
+    "partyIds": [],
+    "colorToken": "c7",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-shishi",
+    "chamberId": "kokkai-shugiin",
+    "slug": "shishi",
+    "name": "志士の会",
+    "shortName": "志士",
+    "partyIds": [],
+    "colorToken": "c8",
+    "sourceId": "src-shugiin-kaiha",
+    "validFrom": null,
+    "validTo": null
+  }
+]

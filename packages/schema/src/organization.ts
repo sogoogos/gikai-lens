@@ -32,7 +32,10 @@ export const Faction = z.strictObject({
   shortName: z.string().min(1),
   partyIds: z.array(EntityId),
   colorToken: ColorToken,
-  validFrom: IsoDate,
+  /** 会派名の出典（会派名及び会派別所属議員数など） */
+  sourceId: SourceId.optional(),
+  /** 会派ができた日。出典で分からないときは null */
+  validFrom: IsoDate.nullable(),
   validTo: IsoDate.nullable(),
 });
 export type Faction = z.infer<typeof Faction>;

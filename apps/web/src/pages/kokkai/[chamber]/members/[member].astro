@@ -226,7 +226,7 @@ const breadcrumbs = [
           <dt>会派</dt>
           <dd>{faction ? <a href={urls.faction(faction)}>{faction.name}</a> : NO_DATA}</dd>
           <dt>政党</dt>
-          <dd>{party ? <a href={urls.party(party)}>{party.name}</a> : affiliation ? "無所属" : NO_DATA}</dd>
+          <dd>{party ? <a href={urls.party(party)}>{party.name}</a> : affiliation?.partyId === null ? "無所属" : NO_DATA}</dd>
           {
             election && (
               <>
