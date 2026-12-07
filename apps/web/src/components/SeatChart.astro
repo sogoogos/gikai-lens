@@ -7,6 +7,7 @@
 import { ratio } from "@gikai-lens/core";
 import type { ChamberView } from "../lib/chamber-view.ts";
 import { VIEW } from "../lib/chamber-view.ts";
+import { districtOf, factionOf } from "../lib/data.ts";
 import { formatPercent } from "../lib/format.ts";
 
 interface Props {
@@ -21,6 +22,32 @@ const seatClass = (s: ChamberView["seats"][number]) => {
   if (isAll || s.result === true) return `seat fill-${s.colorToken}`;
   if (s.result === null) return "seat unknown";
   return "seat dim";
+};
+
+/** 席にマウスを乗せた・フォーカスしたときのカードの中身（事実だけ。判定はレンズのページのみ） */
+const tipOf = (s: ChamberView["seats"][number]) => {
+  if (!s.member) return {};
+  const { person, membership } = s.member;
+  const faction = factionOf(membership);
+  const district = districtOf(membership);
+  const times = membership.timesElected.value;
+  return {
+    "data-name": person.name.value ?? "データなし",
+    "data-kana": person.nameKana.value ?? "",
+    "data-faction": faction?.shortName ?? "データなし",
+    "data-color": faction?.colorToken ?? "neutral",
+    "data-district": district
+      ? district.kind === "pr-block"
+        ? `${district.name}（比例）`
+        : district.name
+      : "データなし",
+    "data-times": times === null ? "当選回数 データなし" : `当選${times}回`,
+    ...(isAll
+      ? {}
+      : {
+          "data-result": `${view.lens.label}：${s.result === null ? "データなし" : s.result ? "該当" : "非該当"}`,
+        }),
+  };
 };
 
 const label = isAll
@@ -42,8 +69,14 @@ const label = isAll
     {
       view.seats.map((s) =>
         s.member ? (
-          <a href={s.member.href} tabindex="-1" data-seat={s.index} id={`seat-${s.member.person.id}`}>
-            <title>{`${s.member.person.name.value ?? "データなし"}`}</title>
+          <a
+            href={s.member.href}
+            tabindex="-1"
+            data-seat={s.index}
+            id={`seat-${s.member.person.id}`}
+            aria-label={s.member.person.name.value ?? "データなし"}
+            {...tipOf(s)}
+          >
             <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)} />
           </a>
         ) : (
@@ -54,6 +87,13 @@ const label = isAll
       )
     }
   </svg>
+  {/* 席のカード（マウスを乗せた・キーボードで選んだ席の議員。下の script で中身と位置を入れる） */}
+  <div class="seat-tip" data-seat-tip hidden aria-hidden="true" data-pagefind-ignore>
+    <p class="tip-name"><strong data-tip="name"></strong> <span class="tip-kana" data-tip="kana"></span></p>
+    <p class="tip-line"><span class="swatch" data-tip="swatch"></span><span data-tip="faction"></span>・<span data-tip="district"></span></p>
+    <p class="tip-line" data-tip="times"></p>
+    <p class="tip-line tip-result" data-tip="result"></p>
+  </div>
   {/* 中央の数字。SVG の text だと図と一緒に縮んで小さな画面で読めなくなるので HTML で重ねる。内容は svg の aria-label と同じ */}
   <p class="center" aria-hidden="true" data-pagefind-ignore>
     {
@@ -109,6 +149,52 @@ const label = isAll
 </ul>
 
 <script>
+  // 席のカード：マウスを乗せた席・キーボードで選んだ席の議員を、席の近くに出す（タッチではタップで議員ページへ移るので出さない）
+  for (const frame of document.querySelectorAll<HTMLElement>(".chart .frame")) {
+    const tip = frame.querySelector<HTMLElement>("[data-seat-tip]");
+    if (!tip) continue;
+    const field = (k: string) => tip.querySelector<HTMLElement>(`[data-tip="${k}"]`);
+    const show = (a: SVGAElement) => {
+      const d = a.dataset;
+      for (const k of ["name", "kana", "faction", "district", "times", "result"] as const) {
+        const el = field(k);
+        if (el) {
+          el.textContent = d[k] ?? "";
+          el.hidden = !d[k];
+        }
+      }
+      const sw = field("swatch");
+      if (sw) sw.className = `swatch bg-${d.color ?? "neutral"}`;
+      tip.hidden = false;
+      // 席の上に出す。上にはみ出すなら下に。左右は枠の中に収める
+      const f = frame.getBoundingClientRect();
+      const c = (a.querySelector("circle") ?? a).getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+      const x = Math.min(Math.max(c.left + c.width / 2 - f.left - w / 2, 0), f.width - w);
+      const above = c.top - f.top - h - 8;
+      const y = above >= 0 ? above : c.bottom - f.top + 8;
+      tip.style.setProperty("left", `${x}px`);
+      tip.style.setProperty("top", `${y}px`);
+    };
+    const hide = () => {
+      tip.hidden = true;
+    };
+    frame.addEventListener("pointerover", (e) => {
+      const a = (e.target as Element).closest<SVGAElement>("a[data-seat]");
+      if (a && e.pointerType !== "touch") show(a);
+    });
+    frame.addEventListener("pointerout", (e) => {
+      const to = e.relatedTarget as Element | null;
+      if (!to?.closest("a[data-seat]")) hide();
+    });
+    frame.addEventListener("focusin", (e) => {
+      const a = (e.target as Element).closest<SVGAElement>("a[data-seat]");
+      if (a) show(a);
+    });
+    frame.addEventListener("focusout", hide);
+  }
+
   // 矢印キーで席を移動する（roving focus）。Enter でその議員のページへ。
   for (const svg of document.querySelectorAll<SVGSVGElement>("[data-seat-chart]")) {
     const seats = [...svg.querySelectorAll<SVGAElement>("a[data-seat]")];
@@ -220,6 +306,45 @@ const label = isAll
     50% {
       stroke-width: 9;
     }
+  }
+  .seat-tip {
+    position: absolute;
+    z-index: 2;
+    min-width: 160px;
+    max-width: 260px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 6px 20px rgb(30 41 59 / 0.12);
+    font-size: 13px;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .seat-tip[hidden] {
+    display: none;
+  }
+  .seat-tip p {
+    margin: 0;
+  }
+  .tip-name strong {
+    font-size: 15px;
+  }
+  .tip-kana,
+  .tip-line {
+    color: var(--text-sub);
+  }
+  .tip-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tip-line[hidden] {
+    display: none;
+  }
+  .tip-result {
+    color: var(--text);
+    font-weight: 700;
   }
   figcaption {
     margin-top: 8px;
