@@ -23,6 +23,7 @@ import {
   Prefecture,
   Role,
   Source,
+  SpeechStats,
 } from "@gikai-lens/schema";
 import { z } from "zod";
 import { canonicalJson, pageDataEntries } from "../page-data.ts";
@@ -110,10 +111,23 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   const committees: Committee[] = [];
   const memberships: Membership[] = [];
   const electionResults: ElectionPartyResult[] = [];
+  const speechStats: SpeechStats[] = [];
   for (const chamber of chambers ?? []) {
     const assembly = assemblies?.find((a) => a.id === chamber.assemblyId);
     if (!assembly) continue;
     const cd = chamberDir(assembly, chamber);
+    // 発言件数のファイルはなくてもよい（取り込んでいない院・古いデータ）
+    const hasSpeech = await readFile(join(dir, `${cd}/speech-stats.json`)).then(
+      () => true,
+      () => false,
+    );
+    if (hasSpeech) {
+      for (const x of (await r(`${cd}/speech-stats.json`, z.array(SpeechStats))) ?? []) {
+        if (x.chamberId !== chamber.id)
+          problems.push(`${cd}/speech-stats.json: ${x.personId} が別の院（${x.chamberId}）`);
+        speechStats.push(x);
+      }
+    }
     const [f, d, c, m, er] = await Promise.all([
       r(`${cd}/factions.json`, z.array(Faction)),
       r(`${cd}/districts.json`, z.array(District)),
@@ -177,6 +191,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     memberships,
     people,
     roles,
+    speechStats,
     postal,
     pageLastmod,
   };
@@ -222,6 +237,7 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
       [`${cd}/districts.json`, mine(ds.districts)],
       [`${cd}/committees.json`, mine(ds.committees)],
       [`${cd}/memberships.json`, mine(ds.memberships)],
+      [`${cd}/speech-stats.json`, mine(ds.speechStats)],
       [
         `${cd}/election-results.json`,
         ds.electionResults.filter(

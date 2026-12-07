@@ -86,5 +86,13 @@
     "publisher": "議会レンズ（サンプル）",
     "retrievedAt": "2026-12-01",
     "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-speeches",
+    "url": "https://example.com/gikai-lens-sample/speeches",
+    "title": "サンプルデータ（架空）：国会での発言件数（会議録）",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
   }
 ]

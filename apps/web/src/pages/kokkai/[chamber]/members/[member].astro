@@ -25,6 +25,7 @@ import {
   partyOf,
   primaryMembership,
   refDate,
+  speechStatsOf,
 } from "../../../../lib/data.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import { urls } from "../../../../lib/urls.ts";
@@ -62,6 +63,8 @@ const missingRoleKinds = (Object.keys(ROLE_KIND_LABEL) as (keyof typeof ROLE_KIN
 );
 const affiliation = currentAffiliation(membership);
 const affiliationHistory = membership.affiliations.filter((a) => a.value);
+// 国会での発言件数（決定事項24）。いまの院の在職中のものだけ
+const speech = current ? speechStatsOf(person.id, membership.chamberId) : null;
 const election = membership.electionId
   ? ds.elections.find((e) => e.id === membership.electionId)
   : undefined;
@@ -79,6 +82,7 @@ const c = new Citations()
   .addFrom(person.hereditary)
   .addFrom(person.exBureaucrat)
   .addFrom(person.gender)
+  .addFrom(speech?.counts)
   .add(election?.sourceId, district?.seats.sourceId);
 
 const electedViaLabel: Record<ElectedVia, string> = {
@@ -397,6 +401,58 @@ const breadcrumbs = [
         }
       </section>
 
+      <section class="card wide" aria-labelledby="h-speech">
+        <h2 id="h-speech" class="card-title">国会での発言</h2>
+        {
+          speech?.counts.value ? (
+            <>
+              <p>
+                {formatDate(speech.period.from)}以降の発言
+                <strong class="num"> {speech.counts.value.total}件</strong>
+                <span class="sub small">（{speech.counts.value.meetings}の会議）</span>
+                <Cite c={c} sourceId={speech.counts.sourceId} />
+              </p>
+              <p class="small sub">
+                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
+                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
+                {speech.counts.note && <>{speech.counts.note}。</>}
+              </p>
+              <dl class="kv speech">
+                <dt>議員として</dt>
+                <dd class="num">{speech.counts.value.asMember}件<span class="sub small">（質問・討論、本会議での委員長報告など）</span></dd>
+                <dt>政府の立場として</dt>
+                <dd class="num">{speech.counts.value.asGovernment}件<span class="sub small">（大臣・副大臣・政務官などの答弁）</span></dd>
+                <dt>委員長・議長などとして</dt>
+                <dd class="num">{speech.counts.value.presiding}件<span class="sub small">（議事進行）</span></dd>
+              </dl>
+              {speech.recent.length > 0 && (
+                <>
+                  <h3 class="small">最近発言した会議</h3>
+                  <ul class="list recent">
+                    {speech.recent.map((r) => (
+                      <li>
+                        <a href={r.url}>
+                          {formatDate(r.date)} {r.house} {r.meeting}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p class="small sub speech-note" data-pagefind-ignore>
+                国会会議録の発言の単位で数えています（質疑の短いやりとりも1件）。件数は立場（大臣・委員長など）によって大きく違います。評価や順位を表すものではありません。発言の内容は会議録でご覧ください。
+              </p>
+            </>
+          ) : (
+            <p class="sub">
+              {NO_DATA}
+              {speech?.counts.note && <span class="small">（{speech.counts.note}）</span>}
+              {speech && <Cite c={c} sourceId={speech.counts.sourceId} />}
+            </p>
+          )
+        }
+      </section>
+
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
         <p class="small sub" data-pagefind-ignore>
@@ -592,6 +648,24 @@ const breadcrumbs = [
     gap: 8px 12px;
     margin: 0;
     font-size: 14px;
+  }
+  .kv.speech {
+    grid-template-columns: 11em minmax(0, 1fr);
+    margin: 10px 0 16px;
+  }
+  /* 最近発言した会議：押せる高さを 44px 以上にする */
+  .list.recent {
+    margin-top: 6px;
+    gap: 0;
+  }
+  .list.recent a {
+    display: block;
+    min-height: 44px;
+    padding: 12px 0;
+    box-sizing: border-box;
+  }
+  .speech-note {
+    margin-top: 12px;
   }
   .kv dt {
     color: var(--text-sub);

@@ -23,6 +23,7 @@ import {
   SCHEMA_VERSION,
   type SelfReportedTag,
   type Source,
+  type SpeechStats,
 } from "@gikai-lens/schema";
 import { kokkaiLenses } from "../normalize/lenses.ts";
 import {
@@ -61,6 +62,7 @@ const SRC = {
   relatives: "src-sample-relatives",
   roles: "src-sample-roles",
   postal: "src-sample-postal",
+  speeches: "src-sample-speeches",
 } as const;
 
 const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
@@ -75,6 +77,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   relatives: "親族の公職経験",
   roles: "役職・委員会",
   postal: "郵便番号と選挙区の対応",
+  speeches: "国会での発言件数（会議録）",
 };
 
 const s = <T>(value: T | null, key: keyof typeof SRC) => ({ value, sourceId: SRC[key] });
@@ -886,6 +889,8 @@ export function generateSampleDataset(): Dataset {
     memberships,
     people,
     roles,
+    // 発言件数も別の乱数列で作る
+    speechStats: sampleSpeechStats(new Rng(SEED + 2), memberships, roles),
     postal: prefectures.map((p) => ({
       prefCode: p.code,
       sourceId: SRC.postal,
@@ -894,4 +899,44 @@ export function generateSampleDataset(): Dataset {
     })),
     pageLastmod: {},
   };
+}
+
+/**
+ * 架空の発言件数。閣僚などは政府の立場としての答弁、委員長・議長は議事進行の発言を持たせる
+ * （画面で立場ごとの内訳を確かめられるように）。リンクは example.com
+ */
+function sampleSpeechStats(rng: Rng, memberships: Membership[], roles: Role[]): SpeechStats[] {
+  const MEETINGS = ["本会議", "第1常任委員会", "第2常任委員会", "第3常任委員会", "第1特別委員会"];
+  return memberships
+    .filter((m) => m.to === null)
+    .map((m) => {
+      const mine = roles.filter((r) => r.personId === m.personId && r.to === null);
+      const gov = mine.some((r) => r.kind === "cabinet");
+      const chair = mine.some(
+        (r) => (r.kind === "committee" && r.title === "委員長") || r.kind === "chamber",
+      );
+      const asMember = rng.int(0, 120);
+      const asGovernment = gov ? rng.int(100, 600) : 0;
+      const presiding = chair ? rng.int(20, 200) : 0;
+      const total = asMember + asGovernment + presiding;
+      const meetings = total === 0 ? 0 : Math.max(1, Math.round(total / rng.int(3, 12)));
+      const house = m.chamberId === "kokkai-shugiin" ? "衆議院" : "参議院";
+      const recent = Array.from({ length: Math.min(meetings, 3) }, (_, i) => ({
+        date: `2026-11-${String(28 - i * 7).padStart(2, "0")}`,
+        house,
+        meeting: MEETINGS[rng.int(0, MEETINGS.length - 1)] ?? "本会議",
+        url: `https://example.com/gikai-lens-sample/kaigiroku/${m.personId}/${i + 1}`,
+      }));
+      return {
+        personId: m.personId,
+        chamberId: m.chamberId,
+        period: { from: m.from, to: SAMPLE_DATE },
+        counts: {
+          value: { total, asMember, asGovernment, presiding, meetings },
+          sourceId: SRC.speeches,
+        },
+        recent,
+        checkedOn: SAMPLE_DATE,
+      };
+    });
 }

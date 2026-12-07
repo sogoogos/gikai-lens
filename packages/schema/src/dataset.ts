@@ -15,6 +15,7 @@ import { Person } from "./person.ts";
 import { PostalTable, Prefecture } from "./postal.ts";
 import { IsoDate, Sha256 } from "./primitives.ts";
 import { Source } from "./source.ts";
+import { SpeechStats } from "./speech.ts";
 
 export const SCHEMA_VERSION = 1;
 
@@ -55,6 +56,8 @@ export type Dataset = {
   memberships: Membership[];
   people: Person[];
   roles: Role[];
+  /** 国会での発言件数（院ごとのファイル。ないときは空） */
+  speechStats: SpeechStats[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
   postal: PostalTable[];
   pageLastmod: PageLastmod;
@@ -79,5 +82,6 @@ export const FILE_SCHEMAS = {
   "{chamber}/committees.json": z.array(Committee),
   "{chamber}/memberships.json": z.array(Membership),
   "{chamber}/election-results.json": z.array(ElectionPartyResult),
+  "{chamber}/speech-stats.json": z.array(SpeechStats),
   "people/{id}.json": Person,
 } as const;

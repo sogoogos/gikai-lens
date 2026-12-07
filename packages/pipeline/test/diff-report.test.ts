@@ -6,6 +6,7 @@ import type {
   PostalTable,
   Role,
   Source,
+  SpeechStats,
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
@@ -64,6 +65,7 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   factions: [],
   committees: [],
   roles: [],
+  speechStats: [],
   ...over,
 });
 
@@ -195,5 +197,96 @@ describe("差分", () => {
     expect(md).toContain("- 追加 m3：甲委員会 委員");
     expect(md).toContain("- m1：甲委員会 理事（委員 から）");
     expect(md).toContain("- 削除 m2：甲委員会 委員");
+  });
+  it("発言件数：数え直した日だけが進んだ議員は、件数が変わったものに数えない", () => {
+    const st = (personId: string, total: number, checkedOn: string): SpeechStats => ({
+      personId,
+      chamberId: "kokkai-shugiin",
+      period: { from: "2026-02-08", to: "2026-11-30" },
+      counts: {
+        value: {
+          total,
+          asMember: total,
+          asGovernment: 0,
+          presiding: 0,
+          meetings: total > 0 ? 1 : 0,
+        },
+        sourceId: "src-a",
+      },
+      recent: [],
+      checkedOn,
+    });
+    const prev = data({ speechStats: [st("m1", 3, "2026-11-30"), st("m2", 5, "2026-11-30")] });
+    const same = diffReport(
+      prev,
+      data({ speechStats: [st("m1", 3, "2026-12-07"), st("m2", 5, "2026-11-30")] }),
+    );
+    expect(same).toContain("件数の変化なし（数え直した 1人）");
+    const changed = diffReport(
+      prev,
+      data({
+        speechStats: [
+          st("m1", 3, "2026-12-07"),
+          { ...st("m2", 6, "2026-12-07"), period: { from: "2026-02-08", to: "2026-12-07" } },
+        ],
+      }),
+    );
+    expect(changed).toContain("追加 0・削除 0・件数が変わった 1（数え直した 2人）");
+    expect(changed).toContain("5 → 6件（2026-12-07時点の会議録で）");
+  });
+
+  it("発言件数：数え直してから21日を超えた議員と、データなしの議員を出す", () => {
+    const st = (
+      personId: string,
+      checkedOn: string,
+      value: SpeechStats["counts"]["value"],
+      note?: string,
+    ): SpeechStats => ({
+      personId,
+      chamberId: "kokkai-shugiin",
+      period: { from: "2026-02-08", to: checkedOn },
+      counts: { value, sourceId: "src-a", ...(note ? { note } : {}) },
+      recent: [],
+      checkedOn,
+    });
+    const zero = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
+    const prev = data({});
+    const next = data({
+      manifest: { ...prev.manifest, generatedAt: "2026-12-30" },
+      speechStats: [
+        st("m1", "2026-12-09", zero),
+        st("m2", "2026-12-08", zero),
+        st("m3", "2026-12-28", null, "会議録の読みが違う"),
+      ],
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("## 発言件数で確かめてほしいこと");
+    expect(md).toContain("最後に数え直してから21日を超えた議員 1人");
+    expect(md).toContain("m2（2026-12-08）");
+    expect(md).not.toContain("m1（2026-12-09）");
+    expect(md).toContain("- 件数がデータなし：m3（会議録の読みが違う）");
+  });
+
+  it("発言件数：日数は実行した日から数える（データの日付は、出典が変わらない間は進まない）", () => {
+    const zero = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
+    const st = (personId: string, checkedOn: string): SpeechStats => ({
+      personId,
+      chamberId: "kokkai-shugiin",
+      period: { from: "2026-02-08", to: checkedOn },
+      counts: { value: zero, sourceId: "src-a" },
+      recent: [],
+      checkedOn,
+    });
+    const prev = data({});
+    // データの日付は古いまま、半分は60日前に数えたまま、残りは今夜数え直した
+    const next = data({
+      manifest: { ...prev.manifest, generatedAt: "2026-12-01" },
+      speechStats: [st("m1", "2026-12-01"), st("m2", "2027-01-30")],
+    });
+    // 実行した日を渡したとき
+    expect(diffReport(prev, next, undefined, "2027-01-30")).toContain("21日を超えた議員 1人");
+    // 渡さないときは、数え直した日のうち最も新しい日を使う
+    expect(diffReport(prev, next)).toContain("21日を超えた議員 1人");
+    expect(diffReport(prev, next)).toContain("m1（2026-12-01）");
   });
 });

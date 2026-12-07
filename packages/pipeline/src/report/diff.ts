@@ -19,6 +19,7 @@ export type DiffInput = Pick<
   | "factions"
   | "committees"
   | "roles"
+  | "speechStats"
 >;
 
 export interface KeyedDiff<T> {
@@ -51,16 +52,23 @@ export function changedFields(a: object, b: object): string[] {
 }
 
 const LIMIT = 30;
+/** 最後に数え直してからこの日数を超えた議員を、差分レポートに出す（数え直すのは7日ごと） */
+export const STALE_SPEECH_DAYS = 21;
 const more = (n: number) => (n > LIMIT ? [`- ほか ${n - LIMIT}件`] : []);
 const count = (d: KeyedDiff<unknown>) =>
   `追加 ${d.added.length}・削除 ${d.removed.length}・変更 ${d.changed.length}`;
 const empty = (d: KeyedDiff<unknown>) => d.added.length + d.removed.length + d.changed.length === 0;
 
-/** prevNote は前回のデータがないときの説明（「前回のデータなし」「読めなかった」など） */
+/**
+ * prevNote は前回のデータがないときの説明（「前回のデータなし」「読めなかった」など）。
+ * runDate は実行した日（発言件数を最後に数え直してからの日数を数える起点）。
+ * 渡さないときは、データの日付と、数え直した日のうち最も新しい日の、新しいほう
+ */
 export function diffReport(
   prev: DiffInput | null,
   next: DiffInput,
   prevNote = "（前回のデータなし）",
+  runDate?: string,
 ): string {
   const p: DiffInput = prev ?? {
     manifest: next.manifest,
@@ -75,6 +83,7 @@ export function diffReport(
     factions: [],
     committees: [],
     roles: [],
+    speechStats: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -331,7 +340,65 @@ export function diffReport(
         ],
   );
 
+  // 発言件数（議員ごとに7日ごとに数え直す）。数え直した日（checkedOn）だけの違いは、変わったものに数えない
+  const withoutChecked = (xs: Dataset["speechStats"]) =>
+    xs.map(({ checkedOn: _, ...rest }) => rest);
+  const spKey = (x: { personId: string; chamberId: string }) => `${x.personId}|${x.chamberId}`;
+  const sp = keyedDiff(withoutChecked(p.speechStats), withoutChecked(next.speechStats), spKey);
+  const prevChecked = new Map(p.speechStats.map((x) => [spKey(x), x.checkedOn]));
+  const rechecked = next.speechStats.filter((x) => {
+    const before = prevChecked.get(spKey(x));
+    return before !== undefined && before !== x.checkedOn;
+  }).length;
+  section(
+    "発言件数",
+    empty(sp)
+      ? rechecked > 0
+        ? [`件数の変化なし（数え直した ${rechecked}人）`]
+        : []
+      : [
+          `追加 ${sp.added.length}・削除 ${sp.removed.length}・件数が変わった ${sp.changed.length}（数え直した ${rechecked}人）`,
+          "",
+          ...sp.changed
+            .slice(0, LIMIT)
+            .map(
+              ([a, b]) =>
+                `- ${personName.get(b.personId) ?? b.personId}：${a.counts.value?.total ?? "データなし"} → ${b.counts.value?.total ?? "データなし"}件（${b.period.to}時点の会議録で）`,
+            ),
+          ...more(sp.changed.length),
+        ],
+  );
+
   if (lines.length === 4) lines.push("", "（データの中身の変化はありません）");
+
+  // 発言件数の状態（変化ではない）。前回の記録のままの議員やデータなしの議員に、Actions のログを開かずに気づけるように。
+  // データの日付（出典の取得日のうち最も新しい日）は、出典が変わらない間は進まないので、日数の起点には実行した日を使う
+  const today =
+    runDate ??
+    [next.manifest.generatedAt, ...next.speechStats.map((x) => x.checkedOn)].sort().at(-1) ??
+    next.manifest.generatedAt;
+  const daysSince = (d: string) =>
+    Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000);
+  const stale = next.speechStats.filter((x) => daysSince(x.checkedOn) > STALE_SPEECH_DAYS);
+  const unknown = next.speechStats.filter((x) => x.counts.value === null);
+  const nameOf = (personId: string) => personName.get(personId) ?? personId;
+  const statusLines = [
+    ...(stale.length > 0
+      ? [
+          `- 最後に数え直してから${STALE_SPEECH_DAYS}日を超えた議員 ${stale.length}人（取得の失敗が続いている、または夜間の Pull Request をしばらくマージしていない）：` +
+            stale
+              .slice(0, LIMIT)
+              .map((x) => `${nameOf(x.personId)}（${x.checkedOn}）`)
+              .join("、") +
+            (stale.length > LIMIT ? ` ほか ${stale.length - LIMIT}人` : ""),
+        ]
+      : []),
+    ...unknown
+      .slice(0, LIMIT)
+      .map((x) => `- 件数がデータなし：${nameOf(x.personId)}（${x.counts.note ?? "注記なし"}）`),
+    ...more(unknown.length),
+  ];
+  section("発言件数で確かめてほしいこと", statusLines);
   lines.push(
     "",
     "---",

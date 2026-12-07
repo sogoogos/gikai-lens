@@ -150,6 +150,11 @@ export function byKana(a: Person, b: Person): number {
   return compareKana(a.nameKana.value ?? "", b.nameKana.value ?? "");
 }
 
+/** 国会での発言件数（いまの院での。なければ null） */
+export function speechStatsOf(personId: string, chamberId: string) {
+  return ds.speechStats.find((s) => s.personId === personId && s.chamberId === chamberId) ?? null;
+}
+
 export function committeesOf(personId: string): { committee: Committee; title: string }[] {
   return currentRolesOf(personId)
     .filter((r) => r.kind === "committee" && r.orgId)
