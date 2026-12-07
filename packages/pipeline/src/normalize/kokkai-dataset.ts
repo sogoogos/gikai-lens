@@ -14,6 +14,7 @@ import type {
   Person,
   Role,
   Source,
+  SpeechStats,
 } from "@gikai-lens/schema";
 import type { ChamberSeats } from "../sources/koshoku/tables.ts";
 import { CHAMBER_IDS, type KokkaiDistricts, type Since } from "./kokkai-districts.ts";
@@ -116,6 +117,7 @@ export function assembleKokkaiDataset(args: {
     factions: Faction[];
     committees: Committee[];
     roles: Role[];
+    speechStats?: SpeechStats[];
   };
   pageLastmod: PageLastmod;
 }): Dataset {
@@ -148,6 +150,7 @@ export function assembleKokkaiDataset(args: {
     memberships: args.members?.memberships ?? [],
     people: args.members?.people ?? [],
     roles: args.members?.roles ?? [],
+    speechStats: args.members?.speechStats ?? [],
     postal: districts.postal,
     pageLastmod,
   };

@@ -19,6 +19,7 @@ export type DiffInput = Pick<
   | "factions"
   | "committees"
   | "roles"
+  | "speechStats"
 >;
 
 export interface KeyedDiff<T> {
@@ -75,6 +76,7 @@ export function diffReport(
     factions: [],
     committees: [],
     roles: [],
+    speechStats: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -328,6 +330,25 @@ export function diffReport(
               ro.changed.length +
               ro.removed.length,
           ),
+        ],
+  );
+
+  // 発言件数（議員ごとに週1回数え直す）
+  const sp = keyedDiff(p.speechStats, next.speechStats, (x) => `${x.personId}|${x.chamberId}`);
+  section(
+    "発言件数",
+    empty(sp)
+      ? []
+      : [
+          `追加 ${sp.added.length}・削除 ${sp.removed.length}・件数が変わった ${sp.changed.length}`,
+          "",
+          ...sp.changed
+            .slice(0, LIMIT)
+            .map(
+              ([a, b]) =>
+                `- ${personName.get(b.personId) ?? b.personId}：${a.counts.value?.total ?? "データなし"} → ${b.counts.value?.total ?? "データなし"}件（${b.period.to}まで）`,
+            ),
+          ...more(sp.changed.length),
         ],
   );
 

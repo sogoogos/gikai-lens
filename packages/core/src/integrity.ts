@@ -85,6 +85,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.memberships,
       ds.people,
       ds.roles,
+      ds.speechStats,
       ds.postal,
     ],
     used,
@@ -144,6 +145,11 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         err(`${where}: 政党 ${a.value.partyId} がない`);
       }
     }
+  }
+  for (const s of ds.speechStats) {
+    if (!personIds.has(s.personId)) err(`speech-stats ${s.personId}: 人がいない`);
+    if (!chamberIds.has(s.chamberId)) err(`speech-stats ${s.personId}: 院 ${s.chamberId} がない`);
+    if (s.period.from > s.period.to) err(`speech-stats ${s.personId}: 期間の始まりが終わりより後`);
   }
   for (const r of ds.roles) {
     if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);

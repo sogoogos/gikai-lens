@@ -64,6 +64,7 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   factions: [],
   committees: [],
   roles: [],
+  speechStats: [],
   ...over,
 });
 

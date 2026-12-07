@@ -95,6 +95,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       person,
       memberships,
       roles,
+      speechStats: ds.speechStats.filter((s) => s.personId === person.id),
       districts: ds.districts.filter((d) => districtIds.has(d.id)).map((d) => d.name),
       factions: ds.factions.filter((f) => factionIds.has(f.id)).map((f) => f.name),
       committees: ds.committees

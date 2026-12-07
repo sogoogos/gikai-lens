@@ -5,9 +5,11 @@
  *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
  *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
+ *   衆議院議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに週1回。決定事項24）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
+ * --all-speeches：発言件数を、週1回の順番によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
 import { readFile } from "node:fs/promises";
@@ -26,6 +28,7 @@ import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabine
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
+import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
@@ -85,11 +88,12 @@ const { values: args } = parseArgs({
   options: {
     out: { type: "string", default: "data/normalized" },
     "all-profiles": { type: "boolean", default: false },
+    "all-speeches": { type: "boolean", default: false },
   },
 });
 const outDir = resolve(repoRoot, args.out);
 const fetcher = new PoliteFetcher({
-  hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL },
+  hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL, ...NDL_HOST_INTERVAL },
 });
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {
@@ -431,6 +435,21 @@ console.log(
   `  衆議院議員の役職 ${cab.roles.length}（名簿の参議院議員 ${cab.skippedCouncillors}人は、議員のデータがないので取り込まない）、新たに取得 ${cab.fetched}件`,
 );
 
+// 10a. 衆議院議員の発言件数（国会会議録検索システム）
+console.log("\n衆議院議員の発言件数（国会会議録検索システム）：");
+const sp = await buildSpeechStatsFromApi(fetcher, repoRoot, {
+  people: shu.people,
+  memberships: shu.memberships,
+  prev: { speechStats: prevDs?.speechStats ?? [], sources: prevDs?.sources ?? [] },
+  today: new Date().toISOString().slice(0, 10),
+  all: args["all-speeches"],
+});
+for (const p of sp.problems) problems.push(`発言件数：${p}`);
+console.log(
+  `  ${sp.speechStats.length}人（今回数えた ${sp.refreshed}人、ほかは前回の記録）、新たに取得 ${sp.fetched}件`,
+);
+for (const m of sp.nameMismatches.slice(0, 20)) console.log(`  ！ ${m}`);
+
 // 10b. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
 const hered = applyCuratedHereditary(
   shu.people,
@@ -454,7 +473,15 @@ const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
 const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
 const draft = assembleKokkaiDataset({
   sources: keepUnchangedSources(
-    [...sources, ...el.sources, ...shu.sources, ...iin.sources, ...cab.sources, ...hered.sources],
+    [
+      ...sources,
+      ...el.sources,
+      ...shu.sources,
+      ...iin.sources,
+      ...cab.sources,
+      ...sp.sources,
+      ...hered.sources,
+    ],
     prevSources,
   ),
   chambers: kokkaiChambers(
@@ -470,6 +497,7 @@ const draft = assembleKokkaiDataset({
     factions: shu.factions,
     committees: iin.committees,
     roles: [...shu.roles, ...cab.roles, ...iin.roles],
+    speechStats: sp.speechStats,
   },
   pageLastmod: {},
 });
