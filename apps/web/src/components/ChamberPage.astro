@@ -5,6 +5,7 @@ import type { Chamber, Lens } from "@gikai-lens/schema";
 import Base from "../layouts/Base.astro";
 import { buildChamberView } from "../lib/chamber-view.ts";
 import { assemblyById, get, lastmodOf } from "../lib/data.ts";
+import { electionsOf } from "../lib/elections.ts";
 import { formatPercent } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
 import FactionBars from "./FactionBars.astro";
@@ -21,6 +22,7 @@ const view = buildChamberView(chamber, lens);
 const assembly = get(assemblyById, chamber.assemblyId);
 const isAll = lens.predicate === "all";
 const pct = formatPercent(ratio(view.tally));
+const hasElections = electionsOf(chamber).length > 0;
 
 const title = isAll
   ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
@@ -80,10 +82,15 @@ const breadcrumbs = [
       </h2>
       {
         isAll ? (
-          <p>
+          <p class="actions">
             <a class="btn" href={urls.members(chamber)}>
               議員の一覧を見る（{view.memberCount}人）
             </a>
+            {hasElections && (
+              <a class="btn" href={urls.elections(chamber)}>
+                選挙の結果（党派別の当選者数の変遷）
+              </a>
+            )}
           </p>
         ) : (
           <>
@@ -144,6 +151,11 @@ const breadcrumbs = [
   }
   .skip {
     margin-top: 8px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
   .unknown {
     margin-top: 20px;

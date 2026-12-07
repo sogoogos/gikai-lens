@@ -1,8 +1,45 @@
 [
   {
-    "id": "shugiin-sample-general",
+    "id": "shugiin-sample-general-1",
     "chamberId": "kokkai-shugiin",
-    "name": "サンプル総選挙（架空）",
+    "slug": "1",
+    "name": "サンプル総選挙（架空・第1回）",
+    "date": "2013-05-19",
+    "kind": "general",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "shugiin-sample-general-2",
+    "chamberId": "kokkai-shugiin",
+    "slug": "2",
+    "name": "サンプル総選挙（架空・第2回）",
+    "date": "2016-10-09",
+    "kind": "general",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "shugiin-sample-general-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "3",
+    "name": "サンプル総選挙（架空・第3回）",
+    "date": "2019-11-24",
+    "kind": "general",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "shugiin-sample-general-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "4",
+    "name": "サンプル総選挙（架空・第4回）",
+    "date": "2022-06-26",
+    "kind": "general",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "shugiin-sample-general-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "5",
+    "name": "サンプル総選挙（架空・第5回）",
     "date": "2025-03-16",
     "kind": "general",
     "sourceId": "src-sample-elections"
@@ -10,15 +47,44 @@
   {
     "id": "sangiin-sample-regular-1",
     "chamberId": "kokkai-sangiin",
+    "slug": "1",
     "name": "サンプル通常選挙（架空・第1回）",
-    "date": "2023-07-09",
+    "date": "2014-07-06",
     "kind": "regular",
     "sourceId": "src-sample-elections"
   },
   {
     "id": "sangiin-sample-regular-2",
     "chamberId": "kokkai-sangiin",
+    "slug": "2",
     "name": "サンプル通常選挙（架空・第2回）",
+    "date": "2017-07-02",
+    "kind": "regular",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "sangiin-sample-regular-3",
+    "chamberId": "kokkai-sangiin",
+    "slug": "3",
+    "name": "サンプル通常選挙（架空・第3回）",
+    "date": "2020-07-05",
+    "kind": "regular",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "sangiin-sample-regular-4",
+    "chamberId": "kokkai-sangiin",
+    "slug": "4",
+    "name": "サンプル通常選挙（架空・第4回）",
+    "date": "2023-07-09",
+    "kind": "regular",
+    "sourceId": "src-sample-elections"
+  },
+  {
+    "id": "sangiin-sample-regular-5",
+    "chamberId": "kokkai-sangiin",
+    "slug": "5",
+    "name": "サンプル通常選挙（架空・第5回）",
     "date": "2026-07-12",
     "kind": "regular",
     "sourceId": "src-sample-elections"

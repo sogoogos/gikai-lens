@@ -1,1 +1,2702 @@
-[]
+[
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "A党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 20,
+          "female": 5,
+          "total": 25
+        },
+        "incumbent": {
+          "male": 106,
+          "female": 9,
+          "total": 115
+        },
+        "former": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "total": {
+          "male": 135,
+          "female": 15,
+          "total": 150
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 30994897.197,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "A党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 17,
+          "female": 1,
+          "total": 18
+        },
+        "incumbent": {
+          "male": 31,
+          "female": 6,
+          "total": 37
+        },
+        "former": {
+          "male": 2,
+          "female": 3,
+          "total": 5
+        },
+        "total": {
+          "male": 50,
+          "female": 10,
+          "total": 60
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 21237830,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "B党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 16,
+          "female": 3,
+          "total": 19
+        },
+        "incumbent": {
+          "male": 63,
+          "female": 5,
+          "total": 68
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 82,
+          "female": 8,
+          "total": 90
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 18016991.556,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "B党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 33,
+          "female": 9,
+          "total": 42
+        },
+        "former": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "total": {
+          "male": 45,
+          "female": 11,
+          "total": 56
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 17092824,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "C党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 8,
+          "female": 2,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2036092.123,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "C党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 17,
+          "female": 3,
+          "total": 20
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 22,
+          "female": 3,
+          "total": 25
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 8674958,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "D党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1757344.534,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "D党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 13,
+          "female": 2,
+          "total": 15
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5758434,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "E党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1349149.3,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "E党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 7,
+          "female": 3,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4198848,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "H党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1583326.621,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "H党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 10,
+          "female": 0,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4271244,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 2,
+          "total": 11
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 18,
+          "female": 2,
+          "total": 20
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4267876.622,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 130823.382,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-1",
+    "party": "諸派",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 167835,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "A党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 30,
+          "female": 6,
+          "total": 36
+        },
+        "incumbent": {
+          "male": 104,
+          "female": 21,
+          "total": 125
+        },
+        "former": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "total": {
+          "male": 142,
+          "female": 28,
+          "total": 170
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 35790251.386,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "A党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 12,
+          "female": 1,
+          "total": 13
+        },
+        "incumbent": {
+          "male": 39,
+          "female": 3,
+          "total": 42
+        },
+        "former": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "total": {
+          "male": 57,
+          "female": 5,
+          "total": 62
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 22325415,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "B党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 15,
+          "female": 3,
+          "total": 18
+        },
+        "incumbent": {
+          "male": 42,
+          "female": 10,
+          "total": 52
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 57,
+          "female": 13,
+          "total": 70
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13636560.252,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "B党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 12,
+          "female": 3,
+          "total": 15
+        },
+        "incumbent": {
+          "male": 23,
+          "female": 6,
+          "total": 29
+        },
+        "former": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "total": {
+          "male": 38,
+          "female": 10,
+          "total": 48
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 14287032,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "C党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2292132.108,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "C党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 22,
+          "female": 2,
+          "total": 24
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 8576669,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "D党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2331022.824,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "D党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 15,
+          "female": 1,
+          "total": 16
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 6375193,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "E党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1583317.553,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "E党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4726515,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "H党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1211892.918,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "H党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2724160,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "F党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 372485.417,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "F党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2120772,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 3,
+          "total": 15
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 14,
+          "female": 4,
+          "total": 18
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3299356.059,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-2",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 102598.985,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "A党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 30,
+          "female": 5,
+          "total": 35
+        },
+        "incumbent": {
+          "male": 88,
+          "female": 24,
+          "total": 112
+        },
+        "former": {
+          "male": 13,
+          "female": 0,
+          "total": 13
+        },
+        "total": {
+          "male": 131,
+          "female": 29,
+          "total": 160
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 26733547.667,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "A党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 10,
+          "female": 3,
+          "total": 13
+        },
+        "incumbent": {
+          "male": 30,
+          "female": 13,
+          "total": 43
+        },
+        "former": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "total": {
+          "male": 47,
+          "female": 17,
+          "total": 64
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 22600214,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "B党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 23,
+          "female": 0,
+          "total": 23
+        },
+        "incumbent": {
+          "male": 43,
+          "female": 8,
+          "total": 51
+        },
+        "former": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "total": {
+          "male": 70,
+          "female": 10,
+          "total": 80
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 17274509.957,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "B党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 3,
+          "total": 11
+        },
+        "incumbent": {
+          "male": 27,
+          "female": 6,
+          "total": 33
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 36,
+          "female": 10,
+          "total": 46
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 16676916,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "C党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 12,
+          "female": 2,
+          "total": 14
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2779933.552,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "C党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 3,
+          "total": 17
+        },
+        "former": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "total": {
+          "male": 20,
+          "female": 4,
+          "total": 24
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 9033160,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "D党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 10,
+          "female": 0,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1952108.05,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "D党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 4,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 10,
+          "female": 6,
+          "total": 16
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5666928,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "E党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1371578.288,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "E党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 3,
+          "total": 7
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4377659,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "F党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 983850.783,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "F党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3227996,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "G党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 409479.665,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "G党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2320990,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 14,
+          "female": 2,
+          "total": 16
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3786631.407,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-3",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 121891.515,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "A党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 28,
+          "female": 6,
+          "total": 34
+        },
+        "incumbent": {
+          "male": 79,
+          "female": 26,
+          "total": 105
+        },
+        "former": {
+          "male": 7,
+          "female": 4,
+          "total": 11
+        },
+        "total": {
+          "male": 114,
+          "female": 36,
+          "total": 150
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 25327178.82,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "A党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 8,
+          "total": 14
+        },
+        "incumbent": {
+          "male": 36,
+          "female": 6,
+          "total": 42
+        },
+        "former": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "total": {
+          "male": 47,
+          "female": 15,
+          "total": 62
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 18947358,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "B党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 16,
+          "female": 3,
+          "total": 19
+        },
+        "incumbent": {
+          "male": 44,
+          "female": 13,
+          "total": 57
+        },
+        "former": {
+          "male": 9,
+          "female": 0,
+          "total": 9
+        },
+        "total": {
+          "male": 69,
+          "female": 16,
+          "total": 85
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 17547926.282,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "B党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 1,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 24,
+          "female": 5,
+          "total": 29
+        },
+        "former": {
+          "male": 5,
+          "female": 3,
+          "total": 8
+        },
+        "total": {
+          "male": 36,
+          "female": 9,
+          "total": 45
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 12815909,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "C党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 0,
+          "total": 12
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 14,
+          "female": 1,
+          "total": 15
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3296425.285,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "C党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 0,
+          "total": 16
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 24,
+          "female": 0,
+          "total": 24
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 8037465,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "D党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2463713.274,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "D党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 4,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "total": {
+          "male": 11,
+          "female": 6,
+          "total": 17
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5481102,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "E党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 2,
+          "total": 8
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1758437.624,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "E党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3927307,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "F党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1222728.421,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "F党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3882903,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "G党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 498391.801,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "G党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2961300,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 2,
+          "total": 9
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 11,
+          "female": 3,
+          "total": 14
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3475199.212,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-4",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 126949.709,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "A党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 20,
+          "female": 4,
+          "total": 24
+        },
+        "incumbent": {
+          "male": 67,
+          "female": 25,
+          "total": 92
+        },
+        "former": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        },
+        "total": {
+          "male": 97,
+          "female": 31,
+          "total": 128
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 22037023.067,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "A党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "incumbent": {
+          "male": 31,
+          "female": 5,
+          "total": 36
+        },
+        "former": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "total": {
+          "male": 42,
+          "female": 8,
+          "total": 50
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 14765432,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "B党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 11,
+          "female": 1,
+          "total": 12
+        },
+        "incumbent": {
+          "male": 38,
+          "female": 12,
+          "total": 50
+        },
+        "former": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "total": {
+          "male": 57,
+          "female": 13,
+          "total": 70
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13897957.358,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "B党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 22,
+          "female": 7,
+          "total": 29
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 27,
+          "female": 11,
+          "total": 38
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13378085,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "C党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 13,
+          "female": 2,
+          "total": 15
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 17,
+          "female": 3,
+          "total": 20
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3565857.502,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "C党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 18,
+          "female": 5,
+          "total": 23
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 23,
+          "female": 7,
+          "total": 30
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 9334543,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "D党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 4,
+          "total": 10
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 9,
+          "female": 5,
+          "total": 14
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3032308.855,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "D党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 16,
+          "female": 3,
+          "total": 19
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 21,
+          "female": 3,
+          "total": 24
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 8291043,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "E党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 4,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 4,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2309109.288,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "E党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 8,
+          "female": 0,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 1,
+          "total": 9
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 17,
+          "female": 1,
+          "total": 18
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5794437,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "F党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1432866.004,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "F党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 8,
+          "female": 2,
+          "total": 10
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3776750,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "G党",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 734227.758,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "G党",
+    "kind": "pr-block",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2156267,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "無所属",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 25,
+          "female": 5,
+          "total": 30
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 33,
+          "female": 6,
+          "total": 39
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7818119.936,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "諸派",
+    "kind": "single-member",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 120952.853,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "shugiin-sample-general-5",
+    "party": "I党",
+    "kind": "pr-block",
+    "elected": {
+      "value": null,
+      "sourceId": "src-sample-election-results",
+      "note": "当選人数の表にこの名前がない"
+    },
+    "votes": {
+      "value": 188309,
+      "sourceId": "src-sample-election-results"
+    }
+  }
+]

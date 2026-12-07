@@ -26,6 +26,13 @@ import {
   type Source,
 } from "@gikai-lens/schema";
 import {
+  sampleElectionCount,
+  sampleElectionDate,
+  sampleElectionId,
+  sampleElectionResults,
+  sampleElections,
+} from "./elections.ts";
+import {
   COMPANIES,
   FACULTIES,
   GIVEN_FEMALE,
@@ -47,6 +54,7 @@ const SRC = {
   prefectures: "src-sample-prefectures",
   parties: "src-sample-parties",
   elections: "src-sample-elections",
+  electionResults: "src-sample-election-results",
   districts: "src-sample-districts",
   members: "src-sample-members",
   profiles: "src-sample-profiles",
@@ -60,6 +68,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   prefectures: "都道府県",
   parties: "政党",
   elections: "選挙",
+  electionResults: "選挙の党派別の結果（当選人数・得票数）",
   districts: "選挙区・区割り",
   members: "議員一覧（会派・選挙区・当選回数）",
   profiles: "議員の経歴・生年月日・性別",
@@ -83,8 +92,9 @@ const BLOCKS = [
   [10, 11],
 ] as const;
 
-const SHUGIIN_ELECTION = "2025-03-16";
-const SANGIIN_ELECTIONS = ["2023-07-09", "2026-07-12"] as const;
+/** 在職中の議員が当選した選挙：衆院は最後の総選挙、参院は最後の2回の通常選挙 */
+const SHUGIIN_LAST = sampleElectionCount("shugiin");
+const SANGIIN_LAST = sampleElectionCount("sangiin");
 const DISTRICTS_VALID_FROM = "2025-01-01";
 
 type FactionPlan = { key: string; size: number };
@@ -225,24 +235,7 @@ export function generateSampleDataset(): Dataset {
   ];
 
   // ---- 選挙 ----
-  const elections: Election[] = [
-    {
-      id: "shugiin-sample-general",
-      chamberId: "kokkai-shugiin",
-      name: "サンプル総選挙（架空）",
-      date: SHUGIIN_ELECTION,
-      kind: "general",
-      sourceId: SRC.elections,
-    },
-    ...SANGIIN_ELECTIONS.map((date, i) => ({
-      id: `sangiin-sample-regular-${i + 1}`,
-      chamberId: "kokkai-sangiin",
-      name: `サンプル通常選挙（架空・第${i + 1}回）`,
-      date,
-      kind: "regular" as const,
-      sourceId: SRC.elections,
-    })),
-  ];
+  const elections: Election[] = sampleElections(SRC.elections);
 
   // ---- 市区町村と衆院の選挙区 ----
   const munis: Muni[] = [];
@@ -722,8 +715,8 @@ export function generateSampleDataset(): Dataset {
       shSeats.push({
         districtId: d.id,
         pr: d.kind === "pr-block",
-        electionId: "shugiin-sample-general",
-        electionDate: SHUGIIN_ELECTION,
+        electionId: sampleElectionId("shugiin", SHUGIIN_LAST),
+        electionDate: sampleElectionDate("shugiin", SHUGIIN_LAST),
         prefIndex: d.kind === "single-member" ? Number(d.prefCodes[0]) - 1 : null,
       });
     }
@@ -738,8 +731,8 @@ export function generateSampleDataset(): Dataset {
       saSeats.push({
         districtId: d.id,
         pr: d.kind === "councillor-national-pr",
-        electionId: `sangiin-sample-regular-${half + 1}`,
-        electionDate: SANGIIN_ELECTIONS[half] ?? SANGIIN_ELECTIONS[0],
+        electionId: sampleElectionId("sangiin", SANGIIN_LAST - 1 + half),
+        electionDate: sampleElectionDate("sangiin", SANGIIN_LAST - 1 + half),
         prefIndex: d.prefCodes.length === 1 ? Number(d.prefCodes[0]) - 1 : null,
       });
     }
@@ -942,7 +935,8 @@ export function generateSampleDataset(): Dataset {
     chambers,
     parties,
     elections,
-    electionResults: [],
+    // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
+    electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),
     lenses,
     factions,
     districts,

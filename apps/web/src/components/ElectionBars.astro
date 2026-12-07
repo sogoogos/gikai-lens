@@ -1,0 +1,133 @@
+---
+/**
+ * 選挙ごとの党派別の当選者数（横に積み上げた棒）。
+ * すべての回で同じ尺度（1人＝同じ長さ）にし、党派は当選者の多い順に左から並べる。
+ * 色は見分けるためのもので、政党のイメージカラーや評価を表さない。
+ * 数は近くの表・一覧で読めるので、棒そのものは読み上げの対象にしない。
+ */
+import type { ElectionView } from "../lib/elections.ts";
+import { shortName } from "../lib/elections.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  views: ElectionView[];
+  /** 棒の全長にあたる人数 */
+  max: number;
+  /** 回の名前を出す（各回のページへのリンク）。1回だけのページでは出さない */
+  label?: boolean;
+}
+const { views, max, label = true } = Astro.props;
+const yearMonth = (iso: string) => `${iso.slice(0, 4)}年${Number(iso.slice(5, 7))}月`;
+const W = 1000;
+const H = 24;
+
+const segments = (v: ElectionView) => {
+  let x = 0;
+  return v.rows.flatMap((r) => {
+    const n = r.elected?.total ?? 0;
+    if (n === 0) return [];
+    const w = (n / max) * W;
+    const seg = { x, w, n, party: r.party, colorToken: r.colorToken };
+    x += w;
+    return [seg];
+  });
+};
+---
+
+<ol class:list={["bars", { "no-label": !label }]}>
+  {
+    views.map((v) => (
+      <li>
+        {label && (
+          <span class="label">
+            <a href={urls.election(v.election)}>{shortName(v.election)}</a>
+            <span class="sub small num">
+              <time datetime={v.election.date}>{yearMonth(v.election.date)}</time>
+            </span>
+          </span>
+        )}
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect class="track" x="0" y="0" width={W} height={H} />
+          {segments(v).map((s) => (
+            <rect class={`seg fill-${s.colorToken}`} x={s.x} y="0" width={s.w} height={H}>
+              <title>
+                {s.party} {s.n}人
+              </title>
+            </rect>
+          ))}
+        </svg>
+        <span class="total num">
+          {v.total.total}
+          <span class="unit">人</span>
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr) 4em;
+    align-items: center;
+    gap: 10px;
+  }
+  .no-label li {
+    grid-template-columns: minmax(0, 1fr) 4em;
+  }
+  .label {
+    display: grid;
+    line-height: 1.3;
+  }
+  .label a {
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 28px;
+  }
+  .track {
+    fill: var(--bg-subtle);
+  }
+  /* 党派の境目に白い線（拡大しても太さは変えない） */
+  .seg {
+    stroke: #fff;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .total {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .unit {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  @media (max-width: 480px) {
+    li {
+      grid-template-columns: 5.5em minmax(0, 1fr) 3.5em;
+      gap: 8px;
+    }
+    .no-label li {
+      grid-template-columns: minmax(0, 1fr) 3.5em;
+    }
+  }
+</style>

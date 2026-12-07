@@ -1,1 +1,2472 @@
-[]
+[
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "A党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 11,
+          "female": 0,
+          "total": 11
+        },
+        "incumbent": {
+          "male": 22,
+          "female": 4,
+          "total": 26
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 36,
+          "female": 4,
+          "total": 40
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 31303957.275,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "A党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 14,
+          "female": 1,
+          "total": 15
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 18,
+          "female": 2,
+          "total": 20
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 21307449,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "B党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 1,
+          "total": 10
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 17,
+          "female": 1,
+          "total": 18
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13633501.408,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "B党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 1,
+          "total": 13
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 12,
+          "female": 1,
+          "total": 13
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 16356848,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "C党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 6166620.12,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "C党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 9719587,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "D党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3154570.547,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "D党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7457649,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "E党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1387058.87,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "E党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4086563,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "H党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2397137.259,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "H党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4738907,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-1",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5443525.016,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "A党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 25,
+          "female": 3,
+          "total": 28
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 33,
+          "female": 3,
+          "total": 36
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 23963972.837,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "A党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 13,
+          "female": 1,
+          "total": 14
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 17,
+          "female": 2,
+          "total": 19
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 23892669,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "B党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 13,
+          "female": 3,
+          "total": 16
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 19,
+          "female": 3,
+          "total": 22
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 16747369.135,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "B党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 10,
+          "female": 3,
+          "total": 13
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13965998,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "C党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4487368.59,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "C党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7986374,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "D党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4587620.637,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "D党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7963617,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "E党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2302349.39,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "E党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4966748,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "F党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1436554.5,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "F党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4435300,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "H党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1898334.654,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "H党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2711566,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 2,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4511936.006,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 383141.845,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-2",
+    "party": "諸派",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 595719,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "A党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 3,
+          "total": 8
+        },
+        "incumbent": {
+          "male": 25,
+          "female": 0,
+          "total": 25
+        },
+        "former": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        },
+        "total": {
+          "male": 34,
+          "female": 4,
+          "total": 38
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 26825200.215,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "A党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 2,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 14,
+          "female": 5,
+          "total": 19
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 18759115,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "B党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 12,
+          "female": 2,
+          "total": 14
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 17,
+          "female": 3,
+          "total": 20
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 14072198.822,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "B党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 7,
+          "female": 3,
+          "total": 10
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 9,
+          "female": 3,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 14394776,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "C党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 6093598.969,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "C党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 9022185,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "D党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 3,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3799009.212,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "D党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7249851,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "E党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2404482.602,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "E党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5561699,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "F党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2374382.975,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "F党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4373516,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4249314.131,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-3",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 363467.33,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "A党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 23,
+          "female": 5,
+          "total": 28
+        },
+        "former": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "total": {
+          "male": 29,
+          "female": 7,
+          "total": 36
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 24929692.645,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "A党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 13,
+          "female": 2,
+          "total": 15
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 17,
+          "female": 2,
+          "total": 19
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 20162048,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "B党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 3,
+          "female": 3,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 5,
+          "total": 13
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 12,
+          "female": 8,
+          "total": 20
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13201833.099,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "B党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 1,
+          "total": 6
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 10,
+          "female": 2,
+          "total": 12
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 14947857,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "C党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 5,
+          "female": 2,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5488591.57,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "C党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 6,
+          "female": 1,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 10096900,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "D党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5151422.12,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "D党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 2,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7681750,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "E党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2768182.295,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "E党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 6783047,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "F党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 2279478.179,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "F党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5422330,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3023342.501,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-4",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 460042.79,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "A党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "incumbent": {
+          "male": 17,
+          "female": 5,
+          "total": 22
+        },
+        "former": {
+          "male": 4,
+          "female": 2,
+          "total": 6
+        },
+        "total": {
+          "male": 25,
+          "female": 9,
+          "total": 34
+        },
+        "concurrentByElection": {
+          "new": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "incumbent": {
+            "male": 1,
+            "female": 0,
+            "total": 1
+          },
+          "former": {
+            "male": 0,
+            "female": 0,
+            "total": 0
+          },
+          "total": {
+            "male": 1,
+            "female": 0,
+            "total": 1
+          }
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 25390460.963,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "A党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 4,
+          "total": 12
+        },
+        "former": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "total": {
+          "male": 13,
+          "female": 5,
+          "total": 18
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 17294688,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "B党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 2,
+          "total": 3
+        },
+        "incumbent": {
+          "male": 11,
+          "female": 4,
+          "total": 15
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 12,
+          "female": 6,
+          "total": 18
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 13431324.037,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "B党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 8,
+          "female": 4,
+          "total": 12
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 9,
+          "female": 4,
+          "total": 13
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 15175107,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "C党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 3,
+          "total": 6
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 4,
+          "female": 4,
+          "total": 8
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 6213504.985,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "C党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "total": {
+          "male": 7,
+          "female": 0,
+          "total": 7
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 9719408,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "D党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 5,
+          "female": 0,
+          "total": 5
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 6,
+          "female": 0,
+          "total": 6
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5110045.225,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "D党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 1,
+          "total": 5
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 7438145,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "E党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "incumbent": {
+          "male": 2,
+          "female": 0,
+          "total": 2
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 0,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 3599360.035,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "E党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 4,
+          "female": 0,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 5337808,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "F党",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 1,
+          "total": 1
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 1793559.095,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "F党",
+    "kind": "councillor-national-pr",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 1,
+          "female": 1,
+          "total": 2
+        },
+        "former": {
+          "male": 1,
+          "female": 0,
+          "total": 1
+        },
+        "total": {
+          "male": 2,
+          "female": 1,
+          "total": 3
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4694231,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "無所属",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 3,
+          "female": 1,
+          "total": 4
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 4516271.794,
+      "sourceId": "src-sample-election-results"
+    }
+  },
+  {
+    "electionId": "sangiin-sample-regular-5",
+    "party": "諸派",
+    "kind": "councillor-prefectural",
+    "elected": {
+      "value": {
+        "new": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "incumbent": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "former": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        },
+        "total": {
+          "male": 0,
+          "female": 0,
+          "total": 0
+        }
+      },
+      "sourceId": "src-sample-election-results"
+    },
+    "votes": {
+      "value": 474318.074,
+      "sourceId": "src-sample-election-results"
+    }
+  }
+]

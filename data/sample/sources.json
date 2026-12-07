@@ -32,6 +32,14 @@
     "licenseId": "sample"
   },
   {
+    "id": "src-sample-election-results",
+    "url": "https://example.com/gikai-lens-sample/electionResults",
+    "title": "サンプルデータ（架空）：選挙の党派別の結果（当選人数・得票数）",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
     "id": "src-sample-districts",
     "url": "https://example.com/gikai-lens-sample/districts",
     "title": "サンプルデータ（架空）：選挙区・区割り",

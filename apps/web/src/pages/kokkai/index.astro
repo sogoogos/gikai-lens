@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { currentMembers, ds, seatTotal } from "../../lib/data.ts";
+import { electionsOf } from "../../lib/elections.ts";
 import { urls } from "../../lib/urls.ts";
 
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
@@ -26,8 +27,9 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
             <p class="sub num">
               定数 {seatTotal(c)} ／ 現員 {currentMembers(c).length}人
             </p>
-            <p>
+            <p class="links">
               <a href={urls.members(c)}>議員の一覧</a>
+              {electionsOf(c).length > 0 && <a href={urls.elections(c)}>選挙の結果</a>}
             </p>
           </li>
         ))
@@ -57,5 +59,15 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
   .chambers li {
     display: grid;
     gap: 8px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 </style>
