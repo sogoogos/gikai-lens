@@ -71,6 +71,8 @@ jobs:
           path: ${{ runner.temp }}/out
           include-hidden-files: true
           if-no-files-found: error
+          # 1日で消す。それより後に Pull Request を作るジョブだけをやり直すことはできない（古いデータで Pull Request を作らないよう、
+          # 取り込みからやり直す。次の晩の実行でも置き換わる）
           retention-days: 1
 
   pull-request:

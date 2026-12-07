@@ -66,7 +66,8 @@ jobs:
           path: apps/web/dist
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          # 送るジョブだけをあとからやり直せるよう、数日は残す（これを過ぎたら、ビルドからやり直す）
+          retention-days: 7
 
   deploy:
     name: Cloudflare Pages に送る
@@ -129,8 +130,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          set -euo pipefail
           wrangler="$GITHUB_WORKSPACE/workflow/tools/deploy/node_modules/.bin/wrangler"
-          if "$wrangler" pages project list | grep -qw "$PROJECT"; then
+          # 名前が完全に同じものだけを「ある」とする（grep -w は「-」を区切りとみるので、gikai-lens-preview にも当たる）。
+          # 一覧を取れない・読めないときは、作る手順へ進まずにここで止める
+          list=$("$wrangler" pages project list --json)
+          found=$(jq --arg name "$PROJECT" 'any(.[]; ."Project Name" == $name)' <<< "$list")
+          if [ "$found" = "true" ]; then
             echo "プロジェクト $PROJECT はあります"
           else
             "$wrangler" pages project create "$PROJECT" --production-branch=main
