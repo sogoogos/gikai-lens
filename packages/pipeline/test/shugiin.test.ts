@@ -765,3 +765,13 @@ describe("元官僚：府省庁でない勤め先、検察官・自衛官", () =
     expect(ministriesFromCareer("○財務省主計局主査、防衛省会計課長")).toEqual(["財務省", "防衛省"]);
   });
 });
+
+describe("会派の女性議員数（公表された集計）", () => {
+  it("会派別の議員数の表の（ ）内の数を、出典と日付付きで会派に持たせる", () => {
+    const r = buildShugiinMembers(input());
+    expect(r.factions.map((f) => [f.id, f.womenCount])).toEqual([
+      ["shugiin-ko", { value: 0, sourceId: "src-shugiin-kaiha", note: "2026-09-28現在" }],
+      ["shugiin-otsu", { value: 1, sourceId: "src-shugiin-kaiha", note: "2026-09-28現在" }],
+    ]);
+  });
+});

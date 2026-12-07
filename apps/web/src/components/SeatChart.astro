@@ -25,7 +25,9 @@ const seatClass = (s: ChamberView["seats"][number]) => {
 
 const label = isAll
   ? `${view.chamber.name}の議席図。定数${view.seatTotal}、現員${view.memberCount}人。`
-  : `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は${view.tally.matched}人（判定できた${view.tally.known}人のうち${formatPercent(pct)}）。`;
+  : view.official
+    ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」は、${view.chamber.name}が公表する会派別の人数で${view.tally.matched}人（${view.tally.known}人のうち${formatPercent(pct)}）。議員ごとの資料がないため、席は強調していません。`
+    : `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は${view.tally.matched}人（判定できた${view.tally.known}人のうち${formatPercent(pct)}）。`;
 ---
 
 <figure class="chart">
@@ -80,7 +82,14 @@ const label = isAll
 
 <ul class="legend small" aria-label="凡例">
   {
-    !isAll && (
+    view.official && (
+      <li>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>議員ごとの資料がないため、席は強調していません
+      </li>
+    )
+  }
+  {
+    !isAll && !view.official && (
       <>
         <li>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="fill-c1" /></svg>該当（会派の色）

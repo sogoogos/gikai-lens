@@ -8,6 +8,11 @@
     "partyIds": [],
     "colorToken": "c1",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 39,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -20,6 +25,11 @@
     "partyIds": [],
     "colorToken": "c2",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 8,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -32,6 +42,11 @@
     "partyIds": [],
     "colorToken": "c3",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 1,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -44,6 +59,11 @@
     "partyIds": [],
     "colorToken": "c4",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 8,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -56,6 +76,11 @@
     "partyIds": [],
     "colorToken": "c5",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 8,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -68,6 +93,11 @@
     "partyIds": [],
     "colorToken": "c6",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -80,6 +110,11 @@
     "partyIds": [],
     "colorToken": "neutral",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 0,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -92,6 +127,11 @@
     "partyIds": [],
     "colorToken": "c7",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   },
@@ -104,6 +144,11 @@
     "partyIds": [],
     "colorToken": "c8",
     "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 0,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-09-28現在"
+    },
     "validFrom": null,
     "validTo": null
   }

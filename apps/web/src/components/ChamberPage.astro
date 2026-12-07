@@ -11,6 +11,7 @@ import { urls } from "../lib/urls.ts";
 import FactionBars from "./FactionBars.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
+import OfficialCountSource from "./OfficialCountSource.astro";
 import SeatChart from "./SeatChart.astro";
 
 interface Props {
@@ -27,9 +28,12 @@ const hasElections = electionsOf(chamber).length > 0;
 const title = isAll
   ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
   : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
+const summary = view.official
+  ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
+  : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
 const description = isAll
   ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
-  : `${lens.definition} ${chamber.name}で該当するのは${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）。`;
+  : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
@@ -53,7 +57,7 @@ const breadcrumbs = [
         {
           isAll
             ? `定数${view.seatTotal}・現員${view.memberCount}人${view.vacancies > 0 ? `（欠員${view.vacancies}）` : ""}。レンズを選ぶと、条件に当てはまる議員の席が強調されます。`
-            : `該当 ${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`
+            : `該当 ${summary}`
         }
       </p>
     </header>
@@ -91,6 +95,12 @@ const breadcrumbs = [
                 選挙の結果（党派別の当選者数の変遷）
               </a>
             )}
+          </p>
+        ) : view.official ? (
+          <p class="sub">
+            議員ごとの{lens.predicate === "female" ? "性別" : "データ"}を載せた公的資料がないため、該当する議員の一覧は出していません。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
+            <br />
+            <span class="small"><OfficialCountSource official={view.official} /></span>
           </p>
         ) : (
           <>

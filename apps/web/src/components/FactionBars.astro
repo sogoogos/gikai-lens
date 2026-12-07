@@ -5,6 +5,7 @@
  */
 import type { ChamberView } from "../lib/chamber-view.ts";
 import { urls } from "../lib/urls.ts";
+import OfficialCountSource from "./OfficialCountSource.astro";
 
 interface Props {
   view: ChamberView;
@@ -58,10 +59,17 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
     }
   </ul>
   {
-    !isAll && (
+    view.official ? (
       <p class="small sub note">
-        全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人。割合は「データなし」を除いた人数を分母にしています。
+        全体：{view.lens.label} {view.tally.matched}人 ／ {view.tally.known}人。{view.chamber.name}が公表している会派別の人数によります（議員ごとの資料はありません）。
+        <OfficialCountSource official={view.official} />
       </p>
+    ) : (
+      !isAll && (
+        <p class="small sub note">
+          全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人。割合は「データなし」を除いた人数を分母にしています。
+        </p>
+      )
     )
   }
 </div>
