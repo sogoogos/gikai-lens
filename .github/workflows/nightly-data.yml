@@ -53,7 +53,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          open_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          # gh pr list --head はブランチの名前だけで探し（持ち主を見ない）、新しい順に30件までしか返さない。
+          # フォークから同じ名前のブランチで出された Pull Request を取り違えたり、それに押し出されたりしないよう、
+          # 持ち主（このリポジトリ）と取り込み先（main）を GitHub の側で絞って探す
+          open_pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
           if [ -z "$(git status --porcelain -- data/normalized)" ]; then
             echo "main との差分はありません"
             if [ -n "$open_pr" ]; then

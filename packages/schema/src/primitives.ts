@@ -38,6 +38,30 @@ export const LocalGovCode = z.string().regex(/^\d{6}$/, "6桁");
 /** 郵便番号（ハイフンなし7桁） */
 export const PostalCode = z.string().regex(/^\d{7}$/, "7桁の数字");
 
+/** new URL() で読めるか */
+const canParseUrl = (s: string) => {
+  try {
+    new URL(s);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * 画面でリンクにする URL：http・https だけ（z.url() は javascript: や data: も通す）。
+ * ホスト名の形は絞らない（IP アドレスや国際化ドメインの出典も通す）。
+ *
+ * 書いてあるとおりの文字で確かめる（スキームは小文字。前後にも途中にも空白を入れない）。
+ * z.url() は前後の空白を取り除いてから確かめるので、公開する JSON Schema の pattern と結果が食い違う。
+ * 同じ正規表現を zod と JSON Schema の両方で使い、どちらで確かめても同じ結果にする
+ */
+export const HttpUrl = z
+  .string()
+  .regex(/^https?:\/\/\S+$/, "小文字の http:// か https:// で始め、空白を含めない")
+  .refine(canParseUrl, "URL として読めない")
+  .meta({ format: "uri" });
+
 /** SHA-256（16進小文字） */
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 
