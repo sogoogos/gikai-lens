@@ -11,14 +11,16 @@ export function sha256Hex(data: Uint8Array): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
-/** パスの1区切りを読める文字に戻す。UTF-8 でない符号化（Shift_JIS など）や壊れた % は、戻さずそのまま使う */
-function decodeSegment(s: string): string {
+/** パスの1区切りを読める文字に戻す。UTF-8 でない符号化（Shift_JIS など）や壊れた % で戻せないときは null */
+function decodeSegment(s: string): string | null {
   try {
     return decodeURIComponent(s);
   } catch {
-    return s;
+    return null;
   }
 }
+
+const shortHash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 12);
 
 /**
  * URL と取得日から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
@@ -30,12 +32,17 @@ export function rawPathFor(url: string, retrievedAt: string): string {
   const segments = u.pathname
     .split("/")
     .filter((s) => s !== "" && s !== "." && s !== "..")
-    .map((s) => decodeSegment(s).replace(/[^\w.\-ぁ-んァ-ヶ一-龠]/g, "_"));
+    .map((s) => {
+      const decoded = decodeSegment(s);
+      const safe = (decoded ?? s).replace(/[^\w.\-ぁ-んァ-ヶ一-龠]/g, "_");
+      // 戻せなかった区切りは「%82%A0」が「_82_A0」になる。もとから「_82_A0」と書いてある別の URL と
+      // 同じ保存先にならないよう、元の文字の短いハッシュを付ける
+      return decoded === null ? `${safe}__p${shortHash(s)}` : safe;
+    });
   if (u.pathname.endsWith("/") || segments.length === 0) segments.push("index.html");
   if (u.search) {
     const last = segments.pop() ?? "index";
-    const q = createHash("sha256").update(u.search).digest("hex").slice(0, 12);
-    segments.push(`${last}__q${q}`);
+    segments.push(`${last}__q${shortHash(u.search)}`);
   }
   return posix.join("data/raw", u.host, date, ...segments);
 }
