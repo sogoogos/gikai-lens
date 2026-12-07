@@ -38,6 +38,16 @@ export const LocalGovCode = z.string().regex(/^\d{6}$/, "6桁");
 /** 郵便番号（ハイフンなし7桁） */
 export const PostalCode = z.string().regex(/^\d{7}$/, "7桁の数字");
 
+/**
+ * 画面でリンクにする URL：http・https だけ（z.url() は javascript: や data: も通す）。
+ * ホスト名の形は絞らない（IP アドレスや国際化ドメインの出典も通す）。
+ * 公開する JSON Schema にも同じ制限が pattern として出るよう、先頭の文字でも確かめる（スキームは小文字で書く）
+ */
+export const HttpUrl = z
+  .url({ protocol: /^https?$/ })
+  .regex(/^https?:\/\//, "http:// か https:// で始める")
+  .meta({ format: "uri" });
+
 /** SHA-256（16進小文字） */
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   Chamber,
   Counterparty,
@@ -93,6 +94,20 @@ describe("URL は http・https だけ（リンクにしたときにスクリプ�
     expenditure: [],
     transfers: [],
     reconciliation: { status: "unchecked", checkedAt: null },
+  });
+
+  it("ホスト名の形は絞らない（IP アドレス・末尾にドットのある名前・国際化ドメイン）", () => {
+    for (const url of ["https://192.0.2.1/a", "https://example.com./a", "https://example.東京/"]) {
+      expect(Source.safeParse({ ...source, url }).success).toBe(true);
+    }
+  });
+
+  it("公開する JSON Schema にも同じ制限が出る（pattern）", () => {
+    const url = z.toJSONSchema(Source).properties?.url as unknown as Record<string, unknown>;
+    expect(url).toMatchObject({ type: "string", format: "uri" });
+    const pattern = new RegExp(String(url.pattern));
+    expect(pattern.test("https://example.com/")).toBe(true);
+    for (const url of BAD) expect(pattern.test(url)).toBe(false);
   });
 
   it("http・https は受け付ける", () => {

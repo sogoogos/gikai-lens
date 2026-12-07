@@ -46,6 +46,7 @@
               "properties": {
                 "url": {
                   "type": "string",
+                  "pattern": "^https?:\\/\\/",
                   "format": "uri"
                 },
                 "title": {
@@ -96,6 +97,7 @@
               "properties": {
                 "url": {
                   "type": "string",
+                  "pattern": "^https?:\\/\\/",
                   "format": "uri"
                 },
                 "title": {
