@@ -12,6 +12,7 @@
  * - 1人分の取得に失敗したとき・上限を超えたとき・件数が合わないときは、前回の記録を残して警告にとどめる
  *   （ほかのデータの更新を止めない）
  * - API が止まっている夜に再試行を重ねないよう、取得の失敗が続いたら、その晩の残りは取りにいかない。
+ *   まだ1人も数え直せていないうちの失敗が続くときも、種類によらず止める（断られている・API が変わったなど）。
  *   1回の実行で使うリクエストの数と時間にも上限がある（夜間の実行の制限時間の中に収める）。残りは次の日以降に回す
  */
 import { canonicalJson } from "@gikai-lens/core";
@@ -43,6 +44,11 @@ export const MAX_MEMBERS_PER_RUN = 80;
 const MAX_PAGES = 100;
 /** 取得の失敗がこの人数だけ続いたら、その晩の残りは取りにいかない（API が止まっているとみる） */
 export const MAX_CONSECUTIVE_FAILURES = 2;
+/**
+ * その晩まだ1人も数え直せていないうちに、失敗の種類によらずこの人数だけ失敗したら、その晩の残りは取りにいかない
+ * （全員が同じ400番台で失敗するとき。断られている・API の URL や項目名が変わったなど、議員の事情ではないとみる）
+ */
+export const MAX_FAILURES_BEFORE_FIRST_SUCCESS = 5;
 /** 1回の実行で使うリクエストの数と時間の上限（--all-speeches では使わない）。超えたら、残りは次の日以降に回す */
 export const RUN_BUDGET = { requests: 300, ms: 25 * 60_000 };
 
@@ -187,6 +193,7 @@ export async function buildSpeechStatsFromApi(
   let refreshed = 0;
   let stopped = 0;
   let consecutiveFailures = 0;
+  let failures = 0;
   let stopReason: string | null = null;
   for (const { person, membership } of members) {
     if (!toCount.has(person.id)) {
@@ -249,12 +256,16 @@ export async function buildSpeechStatsFromApi(
       const msg = e instanceof Error ? e.message : String(e);
       warnings.push(`${who}：数えられなかったので前回の記録のまま（${msg}）`);
       keepPrev(person.id, membership.from);
+      failures++;
       // API 全体の障害を示す失敗が続くときは、API が止まっているとみて、その晩の残りは取りにいかない
       if (isOutage(e)) {
         consecutiveFailures++;
         if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES)
           stopReason = `国会会議録の API の取得に ${consecutiveFailures}人続けて失敗した`;
       }
+      // まだ1人も数え直せていないうちの失敗が続くときは、種類によらず止める（断られている・API が変わったなど）
+      if (stopReason === null && refreshed === 0 && failures >= MAX_FAILURES_BEFORE_FIRST_SUCCESS)
+        stopReason = `その晩まだ1人も数え直せていないうちに、国会会議録の API の取得に ${failures}人続けて失敗した（断られているか、API が変わったおそれ）`;
       continue;
     }
     consecutiveFailures = 0;

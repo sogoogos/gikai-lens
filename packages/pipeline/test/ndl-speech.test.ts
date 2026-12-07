@@ -2,6 +2,7 @@ import type { Membership, Person, SpeechStats } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildSpeechStatsFromApi,
+  MAX_FAILURES_BEFORE_FIRST_SUCCESS,
   MAX_MEMBERS_PER_RUN,
   RUN_BUDGET,
 } from "../src/build/speech-stats.ts";
@@ -467,28 +468,60 @@ describe("発言件数の取得の手順", () => {
 
   it("応答がない・429・500番台・JSON として読めない応答は、API 全体の障害として数える", async () => {
     const people = ["m1", "m2", "m3"].map((id) => person(id, "架空 一郎", "かくう いちろう"));
-    for (const fail of [new Error("429"), new Error("500"), "<html>メンテナンス中</html>"]) {
-      const { fetcher, calls } = fakeFetcher(() => fail as Error);
-      const fetcher2 =
-        typeof fail === "string"
-          ? new PoliteFetcher({
-              hostIntervalsMs: { "kokkai.ndl.go.jp": 5000 },
-              sleepImpl: async () => {},
-              retries: 0,
-              fetchImpl: (async () => {
-                calls.push("x");
-                return new Response(fail, { status: 200 });
-              }) as typeof fetch,
-            })
-          : fetcher;
-      const r = await buildSpeechStatsFromApi(fetcher2, {
+    const fails: (() => Response)[] = [
+      () => {
+        throw new TypeError("fetch failed"); // 応答がない（通信の失敗）
+      },
+      () => new Response("x", { status: 429 }),
+      () => new Response("x", { status: 500 }),
+      () => new Response("<html>メンテナンス中</html>", { status: 200 }),
+    ];
+    for (const fail of fails) {
+      let calls = 0;
+      const fetcher = new PoliteFetcher({
+        hostIntervalsMs: { "kokkai.ndl.go.jp": 5000 },
+        sleepImpl: async () => {},
+        retries: 0,
+        fetchImpl: (async () => {
+          calls++;
+          return fail();
+        }) as typeof fetch,
+      });
+      const r = await buildSpeechStatsFromApi(fetcher, {
         people,
         memberships: people.map((p) => membership(p.id)),
         prev: { speechStats: [], sources: [] },
         today: "2026-12-07",
       });
-      expect(calls).toHaveLength(2);
+      expect(calls).toBe(2);
       expect(r.deferred).toBe(1);
     }
+  });
+
+  it("まだ1人も数え直せていないうちの失敗が続くときは、種類によらず止める（断られている・API が変わったなど）", async () => {
+    const people = Array.from({ length: 8 }, (_, i) =>
+      person(`m${i + 1}`, "架空 一郎", "かくう いちろう"),
+    );
+    const ctx = {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    };
+    const { fetcher, calls } = fakeFetcher(() => new Error("403"));
+    const r = await buildSpeechStatsFromApi(fetcher, ctx);
+    expect(calls).toHaveLength(MAX_FAILURES_BEFORE_FIRST_SUCCESS);
+    expect(r.deferred).toBe(8 - MAX_FAILURES_BEFORE_FIRST_SUCCESS);
+    expect(r.warnings[0]).toBe(
+      `その晩まだ1人も数え直せていないうちに、国会会議録の API の取得に ${MAX_FAILURES_BEFORE_FIRST_SUCCESS}人続けて失敗した（断られているか、API が変わったおそれ）ので、残りの 3人は取りにいかず、前回の記録のまま（次の日以降に数え直す）`,
+    );
+
+    // 1人でも数え直せた晩は、その議員だけの事情とみて止めない
+    let n = 0;
+    const later = fakeFetcher(() => (++n === 1 ? one() : new Error("403")));
+    const r2 = await buildSpeechStatsFromApi(later.fetcher, ctx);
+    expect(later.calls).toHaveLength(8);
+    expect(r2.refreshed).toBe(1);
+    expect(r2.deferred).toBe(0);
   });
 });
