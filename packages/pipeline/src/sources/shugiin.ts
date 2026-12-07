@@ -199,6 +199,11 @@ export interface ProfileFacts {
   factionName: string;
   /** 経歴の冒頭の生年（月日）。書かれていなければ null */
   birth: BirthReading | null;
+  /**
+   * 経歴に書かれた、職員として勤務した府省庁（書かれたとおりの名前。旧省庁を含む）。なければ空。
+   * 読み方は ministriesFromCareer（docs/plan.md の決定事項23）
+   */
+  ministries: string[];
   /** 当選した回。書かれていなければ null */
   electedTerms: ElectedTerm[] | null;
   /** 当選回数（文章中の「当選〇回」） */
@@ -262,6 +267,128 @@ export function birthFromCareer(career: string): BirthReading | null {
 }
 
 /**
+ * 府省庁（内閣官房・内閣法制局・外局・旧省庁を含む）。会計検査院・人事院・国家公安委員会は府省庁ではないので含めない。
+ * 検察庁は、検察官を含めない（決定事項23）ので含めない。長い名前を先に置く（「内閣府」より「内閣官房」など、部分一致を避ける）
+ */
+const MINISTRIES = [
+  "内閣官房",
+  "内閣法制局",
+  "内閣府",
+  "宮内庁",
+  "公正取引委員会",
+  "警察庁",
+  "金融庁",
+  "消費者庁",
+  "こども家庭庁",
+  "デジタル庁",
+  "復興庁",
+  "総務省",
+  "法務省",
+  "公安調査庁",
+  "出入国在留管理庁",
+  "外務省",
+  "財務省",
+  "国税庁",
+  "文部科学省",
+  "文化庁",
+  "スポーツ庁",
+  "厚生労働省",
+  "農林水産省",
+  "林野庁",
+  "水産庁",
+  "経済産業省",
+  "資源エネルギー庁",
+  "特許庁",
+  "中小企業庁",
+  "国土交通省",
+  "観光庁",
+  "気象庁",
+  "海上保安庁",
+  "環境省",
+  "原子力規制委員会",
+  "防衛省",
+  "防衛装備庁",
+  // 旧省庁・略称
+  "大蔵省",
+  "通商産業省",
+  "通産省",
+  "経産省",
+  "自治省",
+  "建設省",
+  "運輸省",
+  "郵政省",
+  "厚生省",
+  "労働省",
+  "厚労省",
+  "文部省",
+  "文科省",
+  "国交省",
+  "農水省",
+  "科学技術庁",
+  "経済企画庁",
+  "国土庁",
+  "環境庁",
+  "総理府",
+  "総務庁",
+  "行政管理庁",
+  "北海道開発庁",
+  "沖縄開発庁",
+  "防衛庁",
+  "食糧庁",
+].sort((a, b) => b.length - a.length);
+
+/** 職員として勤務したことを表す書き方（入省・入庁、職員、勤務、省庁の役職名） */
+const SERVICE =
+  /入省|入庁|職員|勤務|事務官|技官|課長|局長|部長|審議官|参事官|室長|企画官|調査官|書記官|理事官|係長|主計官|主査|次官|官房長|統括官|領事|専門官/;
+/** 含めない書き方（決定事項23：民間からの出向・専門調査員など。政治任用の役職、審議会などの委員） */
+const NOT_SERVICE =
+  /出向|専門調査員|非常勤|任期付|研修|派遣|副大臣|政務官|政務次官|秘書官|補佐官|参与|顧問|長官|特命担当|担当相|審議会|委員(?!会)|構成員|大臣(?!官房)|所管|財団|社団|法人|協会|機構|公社|公団|事業団/;
+/**
+ * 検察官・自衛官として府省庁で勤務した経歴は含めない（決定事項23）。
+ * 経歴にこれらがあれば、その府省庁（法務省、防衛省・防衛庁）での勤務は数えない
+ */
+const EXCLUDED_CAREERS: [RegExp, string[]][] = [
+  [/検事|検察官/, ["法務省"]],
+  [/自衛官|陸上自衛隊|海上自衛隊|航空自衛隊|自衛隊入隊/, ["防衛省", "防衛庁"]],
+];
+/** 学歴の項目の終わり（その次の項目は、最初の勤め先） */
+const EDUCATION_END = /(卒業|修了|卒|中退|満期退学)(（[^）]*）)?$/;
+
+/**
+ * 経歴の文章から、職員として勤務した府省庁を読む（決定事項23）。次のどちらかで、出向・専門調査員・政治任用の役職などでないもの
+ * 1. 府省庁の名前から次の区切り（、。○）までに、入省・入庁・役職名などがある（「大蔵省入省」「外務省課長」）
+ * 2. 経歴の項目として府省庁の名前だけが書かれている（「○自治省、国土庁」「…卒業、通商産業省（現経済産業省）」
+ *    「○厚生労働省で…」）。項目の先頭、学歴の直後、またはそうした府省庁の名前の続き
+ */
+export function ministriesFromCareer(career: string): string[] {
+  const names = MINISTRIES.join("|");
+  const found: string[] = [];
+  const add = (name: string) => {
+    if (!found.includes(name)) found.push(name);
+  };
+  for (const m of career.matchAll(new RegExp(`(?:旧)?(${names})[^、。○]{0,30}`, "g"))) {
+    if (SERVICE.test(m[0]) && !NOT_SERVICE.test(m[0])) add(m[1] ?? "");
+  }
+  const date = `(?:(?:明治|大正|昭和|平成|令和)[元${KANJI}]+年(?:[${KANJI}]+月)?)?`;
+  const bare = new RegExp(`^${date}(?:旧)?(${names})(?:（[^）]*）?|で.*)?$`);
+  for (const item of career.split("○")) {
+    const parts = item.split("、");
+    let run = false;
+    parts.forEach((part, i) => {
+      const name = bare.exec(part)?.[1];
+      const ok =
+        name !== undefined &&
+        !NOT_SERVICE.test(part) &&
+        (i === 0 || run || EDUCATION_END.test(parts[i - 1] ?? ""));
+      if (ok) add(name);
+      run = ok;
+    });
+  }
+  const excluded = EXCLUDED_CAREERS.filter(([re]) => re.test(career)).flatMap(([, orgs]) => orgs);
+  return found.filter((name) => !excluded.includes(name));
+}
+
+/**
  * 議員プロフィールの本文から事実だけを読む。経歴の文章そのものは返さない。
  * 本文の作り：見出し「（肩書）氏名（ふりがな）」、「〇〇選出、会派名」、今の役職（ない人も複数の人もいる）、
  * 経歴の文章（○区切り）、「（令和8年4月現在）」（ない人もいる）
@@ -304,6 +431,7 @@ export function parseProfile(html: string, url: string): ProfileFacts {
     electedFrom: elected[1],
     factionName: squeeze(elected[2]),
     birth: birthFromCareer(career),
+    ministries: ministriesFromCareer(career),
     electedTerms: terms?.[2] ? parseElectedTerms(terms[2]) : null,
     timesElected: terms?.[1] ? kanjiNumber(terms[1]) : null,
     asOf,

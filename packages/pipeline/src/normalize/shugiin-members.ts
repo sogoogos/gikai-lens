@@ -113,7 +113,11 @@ const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).di
  * 前回のデータから作った場合も同じ値になるので、取得し直さなかった日に出典の記録が変わらない
  */
 export const profileDigest = (f: ProfileFacts) =>
-  digest({ birth: acceptedBirth(f), lastTerm: f.electedTerms?.at(-1) ?? null });
+  digest({
+    birth: acceptedBirth(f),
+    lastTerm: f.electedTerms?.at(-1) ?? null,
+    ministries: f.ministries,
+  });
 
 /**
  * プロフィールから載せる生年（月日）。「昭和三十五年…出身」のように「出身」と書かれた年も、
@@ -386,7 +390,17 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       gender: { ...notListed, note: "衆議院のサイトに記載がない" },
       career: [],
       hereditary: { ...notListed, note: "出典を検討中のため未掲載" },
-      exBureaucrat: { ...notListed, note: "出典を検討中のため未掲載" },
+      // 元官僚：経歴に書かれた府省庁での勤務（決定事項23）。今回プロフィールを取得していなければ前回の記録を使う
+      exBureaucrat:
+        prof.fromPrevious && prev
+          ? { ...prev.exBureaucrat, sourceId: profileSourceId }
+          : {
+              value: { isExBureaucrat: f.ministries.length > 0, organizations: f.ministries },
+              sourceId: profileSourceId,
+              ...(f.ministries.length === 0
+                ? { note: "経歴に、府省庁で職員として勤務した記載がない" }
+                : {}),
+            },
       photo: null,
       selfReportedTags: prev?.selfReportedTags ?? [],
     });

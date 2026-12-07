@@ -25,9 +25,15 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m358",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "自治省",
+        "金融庁",
+        "内閣官房"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m358"
   },
   "photo": null,
   "selfReportedTags": []

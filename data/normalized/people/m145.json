@@ -25,9 +25,13 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m145",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "農林水産省"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m145"
   },
   "photo": null,
   "selfReportedTags": []

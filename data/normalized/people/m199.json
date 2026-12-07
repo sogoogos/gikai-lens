@@ -25,9 +25,14 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m199",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "国土交通省",
+        "環境省"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m199"
   },
   "photo": null,
   "selfReportedTags": []

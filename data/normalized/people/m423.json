@@ -25,9 +25,14 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m423",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "運輸省",
+        "国土交通省"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m423"
   },
   "photo": null,
   "selfReportedTags": []
