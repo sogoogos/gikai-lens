@@ -18,7 +18,7 @@ draft: true
 
 | データ | 出典 | 形式 | 利用条件 |
 |---|---|---|---|
-| 議員一覧・会派・選挙区・当選回数・委員会・役職 | [衆議院](https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/link.html)・[参議院](https://www.sangiin.go.jp/jpn/footer/chosaku.html)のウェブサイト | HTML | 各院独自の規約。著作権法で認められた範囲（引用など）で、出所を明示して利用できる。無断の改変は不可。写真は許可が必要（使わない）。**定期的な取得・加工したデータの再配布・下層ページへの出典リンクについて両院に問い合わせた。衆議院からは「規約を確認し、著作権法に留意して自身で判断を」との回答（2026-12-07）。参議院は回答待ち。どちらもまだ取得しない** |
+| 議員一覧・会派・選挙区・当選回数・委員会・役職 | [衆議院](https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/link.html)・[参議院](https://www.sangiin.go.jp/jpn/footer/chosaku.html)のウェブサイト | HTML | 各院独自の規約。著作権法で認められた範囲（引用など）で、出所を明示して利用できる。無断の改変は不可。写真は許可が必要（使わない）。**定期的な取得・加工したデータの再配布・下層ページへの出典リンクについて両院に問い合わせた。衆議院からは「規約を確認し、著作権法に留意して自身で判断を」との回答（2026-12-07）。これを受けて、衆議院は事実の項目だけを取り込む条件で取得する（docs/plan.md の決定事項19）。参議院は回答待ちで、まだ取得しない** |
 | 閣僚・副大臣・大臣政務官 | [首相官邸](https://www.kantei.go.jp/jp/terms.html) | HTML | 公共データ利用規約（第1.0版）（PDL1.0） |
 | 選挙結果 | [総務省](https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html)の「[選挙関連資料](https://www.soumu.go.jp/senkyo/senkyo_s/data/)」（速報結果）・e-Stat | Excel（.xls・.xlsx）・PDF | 総務省は PDL1.0、e-Stat は政府標準利用規約（第2.0版）。どちらも CC BY 4.0 と互換。いまは党派別の当選人数・得票数だけを取り込む（衆議院 第45〜51回、参議院 第21〜27回。第44回衆院選は表計算のファイルがないので取り込まない） |
 | 選挙区の区割り | 公職選挙法 別表第一〜第三（e-Gov 法令 API）、総務省の区割り資料 | JSON/XML・PDF | 法令の条文は著作権の対象外（著作権法第13条）。総務省の資料は PDL1.0 |
