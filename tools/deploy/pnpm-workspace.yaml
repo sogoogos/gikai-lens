@@ -1,0 +1,10 @@
+# サイトの公開（.github/workflows/deploy.yml）で使う wrangler を、サイト本体とは別に入れるための場所。
+# Cloudflare のトークンを持つジョブで動くのは、ここの pnpm-lock.yaml で固定したものだけにする
+# （pnpm dlx は wrangler の版だけを固定し、その依存パッケージは実行のたびに解決し直す）。
+# このファイルがあるので、ここで pnpm を動かしてもリポジトリ直下のワークスペースには入らない。
+packages: []
+
+# 依存パッケージのインストール時のスクリプトは実行しない（Pages への送信には要らない）
+allowBuilds:
+  esbuild: false
+  workerd: false

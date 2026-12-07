@@ -62,6 +62,7 @@ import {
   REVIEWED_TABLE_SHA256,
   tableDigest,
 } from "../sources/hokkaido-bureau.ts";
+import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
 import {
   type BureauAreas,
@@ -90,6 +91,8 @@ const { values: args } = parseArgs({
 const outDir = resolve(repoRoot, args.out);
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL },
+  // 取得するのは出典のサイトだけ（sources/hosts.ts）。ページの中のリンクや転送の行き先がほかのサイトなら、取りにいかずに止める
+  allowedHosts: SOURCE_HOSTS,
 });
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {

@@ -27,12 +27,20 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
+          cache_dependency_path: |
+            pnpm-lock.yaml
+            tools/deploy/pnpm-lock.yaml
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
 
       - run: pnpm install --frozen-lockfile
+
+      # サイトの公開（deploy.yml）でしか使わないので、ここで確かめておく（Dependabot の更新や lockfile の食い違いを、公開の前に見つける）
+      - name: 公開に使う wrangler（tools/deploy/）が lockfile のとおりに入り、起動するか
+        working-directory: tools/deploy
+        run: pnpm install --frozen-lockfile && ./node_modules/.bin/wrangler --version
 
       - name: lint（Biome）
         run: pnpm lint
