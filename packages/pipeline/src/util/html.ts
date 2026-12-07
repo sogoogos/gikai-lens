@@ -9,15 +9,22 @@ const NAMED: Record<string, string> = {
   nbsp: " ",
 };
 
+/** 置き換えの文字（U+FFFD） */
+const REPLACEMENT = String.fromCodePoint(0xfffd);
+
 export function decodeEntities(s: string): string {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, e: string) => {
     if (e[0] === "#") {
       const code =
         e[1] === "x" || e[1] === "X" ? Number.parseInt(e.slice(2), 16) : Number(e.slice(1));
-      // 範囲の外の番号（&#99999999; など）は、そのまま残す（String.fromCodePoint は例外になる）
-      return Number.isInteger(code) && code >= 0 && code <= 0x10ffff
-        ? String.fromCodePoint(code)
-        : all;
+      // HTML の決まりと同じ：0・サロゲート（0xD800〜0xDFFF）・範囲の外の番号は、置き換えの文字（U+FFFD）にする
+      // （String.fromCodePoint は、範囲の外では例外になり、サロゲートでは片割れの文字を作る）
+      const valid =
+        Number.isInteger(code) &&
+        code > 0 &&
+        code <= 0x10ffff &&
+        !(code >= 0xd800 && code <= 0xdfff);
+      return valid ? String.fromCodePoint(code) : REPLACEMENT;
     }
     return NAMED[e.toLowerCase()] ?? all;
   });
