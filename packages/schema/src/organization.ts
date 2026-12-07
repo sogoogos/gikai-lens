@@ -34,6 +34,11 @@ export const Faction = z.strictObject({
   colorToken: ColorToken,
   /** 会派名の出典（会派名及び会派別所属議員数など） */
   sourceId: SourceId.optional(),
+  /**
+   * 会派の女性議員数（院が公表する集計）。議員ごとの性別の公的資料がないときに、
+   * 女性のレンズで集計だけを示すのに使う（docs/plan.md の決定事項21）
+   */
+  womenCount: sourced(z.int().nonnegative()).optional(),
   /** 会派ができた日。出典で分からないときは null */
   validFrom: IsoDate.nullable(),
   validTo: IsoDate.nullable(),

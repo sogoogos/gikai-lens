@@ -249,6 +249,11 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       partyIds: [],
       colorToken: color,
       sourceId: SHUGIIN_SOURCE_IDS.factionCounts,
+      womenCount: {
+        value: row.women,
+        sourceId: SHUGIIN_SOURCE_IDS.factionCounts,
+        note: `${fc.parsed.asOf}現在`,
+      },
       validFrom: prev?.validFrom ?? null,
       validTo: null,
     });

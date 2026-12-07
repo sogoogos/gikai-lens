@@ -1,0 +1,26 @@
+---
+/** レンズを院の公表する集計で示すときの出典（決定事項21） */
+import type { ChamberView } from "../lib/chamber-view.ts";
+import { resolveSource } from "../lib/data.ts";
+import { formatDate } from "../lib/format.ts";
+
+interface Props {
+  official: NonNullable<ChamberView["official"]>;
+}
+const { official } = Astro.props;
+const sources = official.sourceIds.map((id) => resolveSource(id));
+---
+
+<span>
+  出典：{
+    sources.map((s, i) => (
+      <>
+        {i > 0 && "、"}
+        <a href={s.url}>
+          {s.publisher}「{s.title}」
+        </a>
+        （{official.note ? `${official.note}、` : ""}取得日 {formatDate(s.retrievedAt)}）
+      </>
+    ))
+  }
+</span>

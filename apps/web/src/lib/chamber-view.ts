@@ -60,6 +60,11 @@ export type ChamberView = {
   matched: Membership[];
   /** 「データなし」の在職者 */
   unknown: Membership[];
+  /**
+   * 議員ごとのデータがなく、院が公表する会派別の集計だけで示すレンズ（いまは女性。決定事項21）。
+   * このときは席を強調せず、該当数と会派別のバーは集計の数を使う
+   */
+  official: { sourceIds: string[]; note: string | null } | null;
 };
 
 export function lensesFor(chamber: Chamber): Lens[] {
@@ -131,6 +136,33 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     };
   });
 
+  // 女性のレンズで、議員ごとの性別が1人もなく、すべての会派に公表された女性議員数があれば、集計で示す
+  const official =
+    lens.predicate === "female" &&
+    tally.known === 0 &&
+    ordered.length > 0 &&
+    ordered.every((f) => typeof f.womenCount?.value === "number")
+      ? {
+          sourceIds: [...new Set(ordered.map((f) => f.womenCount?.sourceId ?? ""))],
+          note: ordered[0]?.womenCount?.note ?? null,
+        }
+      : null;
+  if (official) {
+    const sum = emptyTally();
+    for (const f of ordered) {
+      const n = counts.get(f.id) ?? 0;
+      const women = f.womenCount?.value ?? 0;
+      const t = { matched: women, notMatched: n - women, unknown: 0, known: n, total: n };
+      factionTallies.set(f.id, t);
+      sum.matched += t.matched;
+      sum.notMatched += t.notMatched;
+      sum.known += t.known;
+      sum.total += t.total;
+    }
+    Object.assign(tally, sum);
+    unknown.length = 0;
+  }
+
   const sortByKana = (a: Membership, b: Membership) =>
     byKana(get(personById, a.personId), get(personById, b.personId));
 
@@ -151,5 +183,6 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     })),
     matched: matched.sort(sortByKana),
     unknown: unknown.sort(sortByKana),
+    official,
   };
 }
