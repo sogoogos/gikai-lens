@@ -4,6 +4,7 @@
  *   選挙と党派別の結果：総務省の速報結果
  *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
+ *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
@@ -21,6 +22,7 @@ import {
 } from "@gikai-lens/core/node";
 import { PageLastmod, Source } from "@gikai-lens/schema";
 import { z } from "zod";
+import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
@@ -86,7 +88,9 @@ const { values: args } = parseArgs({
   },
 });
 const outDir = resolve(repoRoot, args.out);
-const fetcher = new PoliteFetcher({ hostIntervalsMs: SHUGIIN_HOST_INTERVAL });
+const fetcher = new PoliteFetcher({
+  hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL },
+});
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
@@ -415,7 +419,19 @@ console.log(
   `  委員会 ${iin.committees.length}（常任 ${kindCount("standing")}・特別 ${kindCount("special")}・審査会 ${kindCount("council")}）、委員会の役職 ${iin.roles.length}、院の役職 ${shu.roles.map((r) => r.title).join("・") || "なし"}、新たに取得 ${iin.fetched}件`,
 );
 
-// 10. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
+// 10. 内閣の役職（首相官邸の名簿）
+console.log("\n内閣の役職（首相官邸の名簿）：");
+const cab = await buildCabinetRolesFromSite(fetcher, repoRoot, {
+  people: shu.people,
+  memberships: shu.memberships,
+  prevRoles: prevDs?.roles ?? [],
+});
+for (const p of cab.problems) problems.push(`内閣の役職：${p}`);
+console.log(
+  `  衆議院議員の役職 ${cab.roles.length}（名簿の参議院議員 ${cab.skippedCouncillors}人は、議員のデータがないので取り込まない）、新たに取得 ${cab.fetched}件`,
+);
+
+// 10b. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
 const hered = applyCuratedHereditary(
   shu.people,
   await readCuratedHereditary(join(repoRoot, "data/curated/hereditary")),
@@ -438,7 +454,7 @@ const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
 const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
 const draft = assembleKokkaiDataset({
   sources: keepUnchangedSources(
-    [...sources, ...el.sources, ...shu.sources, ...iin.sources, ...hered.sources],
+    [...sources, ...el.sources, ...shu.sources, ...iin.sources, ...cab.sources, ...hered.sources],
     prevSources,
   ),
   chambers: kokkaiChambers(
@@ -453,7 +469,7 @@ const draft = assembleKokkaiDataset({
     memberships: shu.memberships,
     factions: shu.factions,
     committees: iin.committees,
-    roles: [...shu.roles, ...iin.roles],
+    roles: [...shu.roles, ...cab.roles, ...iin.roles],
   },
   pageLastmod: {},
 });
