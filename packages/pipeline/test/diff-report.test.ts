@@ -234,4 +234,36 @@ describe("差分", () => {
     expect(changed).toContain("追加 0・削除 0・件数が変わった 1（数え直した 2人）");
     expect(changed).toContain("5 → 6件（2026-12-07時点の会議録で）");
   });
+
+  it("発言件数：数え直してから21日を超えた議員と、データなしの議員を出す", () => {
+    const st = (
+      personId: string,
+      checkedOn: string,
+      value: SpeechStats["counts"]["value"],
+      note?: string,
+    ): SpeechStats => ({
+      personId,
+      chamberId: "kokkai-shugiin",
+      period: { from: "2026-02-08", to: checkedOn },
+      counts: { value, sourceId: "src-a", ...(note ? { note } : {}) },
+      recent: [],
+      checkedOn,
+    });
+    const zero = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
+    const prev = data({});
+    const next = data({
+      manifest: { ...prev.manifest, generatedAt: "2026-12-30" },
+      speechStats: [
+        st("m1", "2026-12-09", zero),
+        st("m2", "2026-12-08", zero),
+        st("m3", "2026-12-28", null, "会議録の読みが違う"),
+      ],
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("## 発言件数で確かめてほしいこと");
+    expect(md).toContain("最後に数え直してから21日を超えた議員 1人");
+    expect(md).toContain("m2（2026-12-08）");
+    expect(md).not.toContain("m1（2026-12-09）");
+    expect(md).toContain("- 件数がデータなし：m3（会議録の読みが違う）");
+  });
 });

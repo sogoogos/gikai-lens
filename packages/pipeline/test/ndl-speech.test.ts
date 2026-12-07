@@ -1,6 +1,10 @@
 import type { Membership, Person, SpeechStats } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { buildSpeechStatsFromApi, MAX_MEMBERS_PER_RUN } from "../src/build/speech-stats.ts";
+import {
+  buildSpeechStatsFromApi,
+  MAX_MEMBERS_PER_RUN,
+  RUN_BUDGET,
+} from "../src/build/speech-stats.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildSpeechStats } from "../src/normalize/speech-stats.ts";
 import { parseSpeechPage, speechQueryUrl, stanceOf } from "../src/sources/ndl-speech.ts";
@@ -49,6 +53,9 @@ describe("国会会議録の API", () => {
     expect(() => parseSpeechPage({ message: "error" }, "x")).toThrow("読めません");
     expect(() =>
       parseSpeechPage({ numberOfRecords: 1, speechRecord: [rec({ nameOfMeeting: null })] }, "x"),
+    ).toThrow("発言を読めません");
+    expect(() =>
+      parseSpeechPage({ numberOfRecords: 1, speechRecord: [rec({ issueID: null })] }, "x"),
     ).toThrow("発言を読めません");
   });
 
@@ -133,9 +140,7 @@ describe("議員ごとの発言件数", () => {
       ["2026-11-02", "https://kokkai.ndl.go.jp/txt/B/3"],
       ["2026-10-30", "https://kokkai.ndl.go.jp/txt/A/1"],
     ]);
-    expect(r.stats.counts.note).toBe(
-      "読みが同じで氏名の違う発言（1件。同じ読みの別の人のもの）は数えていない",
-    );
+    expect(r.stats.counts.note).toBe("読みが同じで氏名の表記が違う発言（1件）は数えていない");
     expect(r.stats.counts.locator).toBe("発言者の読み「かくう いちろう」、2026-02-08以降");
     expect(r.stats).toMatchObject({
       period: { from: "2026-02-08", to: "2026-12-07" },
@@ -149,6 +154,30 @@ describe("議員ごとの発言件数", () => {
       retrievedAt: "2026-12-07",
       licenseId: "pdl-1.0",
     });
+  });
+});
+
+describe("0件で、読みが同じで氏名の表記が違う発言だけがあるとき", () => {
+  it("本人の発言を除いたのかもしれないので、件数をデータなしにする", () => {
+    const records = parseSpeechPage(
+      {
+        numberOfRecords: 2,
+        speechRecord: [rec({ speaker: "架空壱郎" }), rec({ issueID: "Y", speaker: "架空壱郎" })],
+      },
+      "x",
+    ).records;
+    const r = buildSpeechStats({
+      person: M1,
+      membership: membership("m1"),
+      records,
+      until: "2026-12-07",
+    });
+    expect(r.stats.counts).toEqual({
+      value: null,
+      sourceId: "src-ndl-speech-m1",
+      note: "読みが同じで氏名の表記が違う発言（2件）があり、本人のものか確かめるまで数えていない",
+    });
+    expect(r.nameMismatches).toBe(2);
   });
 });
 
@@ -354,5 +383,63 @@ describe("発言件数の取得の手順", () => {
     const skipped = await buildSpeechStatsFromApi(fetcher, { ...ctx, skip: true });
     expect(calls.length).toBe(before);
     expect(skipped.speechStats).toEqual([]);
+  });
+  it("取得の失敗（API が止まっている）が続いたら、その晩の残りは取りにいかず前回の記録を使う", async () => {
+    const people = [
+      M1,
+      person("m2", "見本 花子", "みほん はなこ"),
+      person("m3", "仮置 次郎", "かりおき じろう"),
+    ];
+    const { fetcher, calls } = fakeFetcher(() => new Error("503"));
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [stats("m3", "2026-11-01", 9)], sources: [src("m3")] },
+      today: "2026-12-07",
+    });
+    expect(calls).toHaveLength(2); // 2人続けて失敗したところで止める
+    expect(r.speechStats.map((s) => [s.personId, s.counts.value?.total])).toEqual([["m3", 9]]);
+    expect(r.deferred).toBe(1);
+    expect(r.warnings[0]).toBe(
+      "国会会議録の API の取得に 2人続けて失敗したので、残りの 1人は取りにいかず、前回の記録のまま（次の日以降に数え直す）",
+    );
+  });
+
+  it("議員だけの事情（件数が合わない）の失敗では止めない", async () => {
+    const people = [
+      M1,
+      person("m2", "見本 花子", "みほん はなこ"),
+      person("m3", "仮置 次郎", "かりおき じろう"),
+    ];
+    const { fetcher, calls } = fakeFetcher(() => ({ numberOfRecords: 2, speechRecord: [rec({})] }));
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    });
+    expect(calls).toHaveLength(6); // 3人とも、取り直しを含めて2回ずつ
+    expect(r.deferred).toBe(0);
+  });
+
+  it("1回の実行の時間の上限を超えたら、残りは次の日以降に回す", async () => {
+    // 偽の応答（架空一郎の発言1件）と読み・氏名が合う議員にする（0件だと氏名でも検索して、取得が増える）
+    const people = ["m1", "m2", "m3"].map((id) => person(id, "架空 一郎", "かくう いちろう"));
+    let t = 0;
+    const { fetcher, calls } = fakeFetcher(() => {
+      t += RUN_BUDGET.ms / 2; // 1回の取得で上限の半分の時間がかかる
+      return { numberOfRecords: 1, speechRecord: [rec({})] };
+    });
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+      now: () => t,
+    });
+    expect(calls).toHaveLength(2);
+    expect(r.refreshed).toBe(2);
+    expect(r.deferred).toBe(1);
+    expect(r.warnings[0]).toContain("25分を超えたので、残りの 1人は取りにいかず");
   });
 });

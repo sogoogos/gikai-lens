@@ -5,15 +5,18 @@
  *   （会議録は数週間遅れて公開されるので、前回より後の日付だけを足していく方法では取りこぼす）
  * - 数え直すのは、まだ数えていない議員と、最後に数え直した日（checkedOn）から7日以上たった議員。
  *   1回に数える人数には上限があり、残りは次の日以降に回す（夜間の実行時間を一定に保つ。
- *   夜間の Pull Request をマージしなくても、main の記録が古いままなら翌日また数え直すので、作業が失われない）
+ *   夜間の Pull Request をマージしなくても、main の記録が古いままなら翌日また数え直すので、作業が失われない。
+ *   そのかわり、数え直しが次の議員へ進むのはマージしたときだけ）
  * - 取得し直しても件数と最近の会議が前回と同じなら、件数の記録（数えた日・出典）は前回のまま（ページの更新日が進まない）
  * - 応答の原本は保存しない（発言の本文を含むため）
  * - 1人分の取得に失敗したとき・上限を超えたとき・件数が合わないときは、前回の記録を残して警告にとどめる
  *   （ほかのデータの更新を止めない）
+ * - API が止まっている夜に再試行を重ねないよう、取得の失敗が続いたら、その晩の残りは取りにいかない。
+ *   1回の実行で使うリクエストの数と時間にも上限がある（夜間の実行の制限時間の中に収める）。残りは次の日以降に回す
  */
 import { canonicalJson } from "@gikai-lens/core";
 import { type Membership, type Person, type Source, SpeechStats } from "@gikai-lens/schema";
-import { FetchError, type PoliteFetcher } from "../fetch/http.ts";
+import type { PoliteFetcher } from "../fetch/http.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildSpeechStats,
@@ -32,6 +35,13 @@ export const RECHECK_DAYS = 7;
 export const MAX_MEMBERS_PER_RUN = 80;
 /** 1人あたりの取得の上限（100件ずつ） */
 const MAX_PAGES = 100;
+/** 取得の失敗がこの人数だけ続いたら、その晩の残りは取りにいかない（API が止まっているとみる） */
+export const MAX_CONSECUTIVE_FAILURES = 2;
+/** 1回の実行で使うリクエストの数と時間の上限（--all-speeches では使わない）。超えたら、残りは次の日以降に回す */
+export const RUN_BUDGET = { requests: 300, ms: 25 * 60_000 };
+
+/** その議員だけの事情で数えられないとき（件数が多すぎる・合わない）。API が止まっているとはみなさない */
+class MemberSpecificError extends Error {}
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
 const daysBetween = (a: string, b: string) =>
@@ -69,7 +79,9 @@ async function fetchAll(
   let requests = 0;
   for (let page = 0; ; page++) {
     if (page >= MAX_PAGES)
-      throw new Error(`発言が ${MAX_PAGES * NDL.maximumRecords} 件を超える（上限を確かめる）`);
+      throw new MemberSpecificError(
+        `発言が ${MAX_PAGES * NDL.maximumRecords} 件を超える（上限を確かめる）`,
+      );
     const url = speechQueryUrl({ ...q, startRecord: start });
     const p = parseSpeechPage(await getJson(fetcher, url), url);
     requests++;
@@ -80,7 +92,9 @@ async function fetchAll(
   }
   // 取得の途中で会議録が公開されると、新しい順の位置がずれて重複や取りこぼしが出る。重複は除き、件数を照合する
   if (records.size !== total)
-    throw new Error(`集めた発言 ${records.size}件が、API の件数 ${total}件と合わない`);
+    throw new MemberSpecificError(
+      `集めた発言 ${records.size}件が、API の件数 ${total}件と合わない`,
+    );
   return { records: [...records.values()], requests };
 }
 
@@ -91,7 +105,7 @@ export interface SpeechStatsBuild {
   warnings: string[];
   requests: number;
   refreshed: number;
-  /** 上限のため、次の日以降に回した人数 */
+  /** 上限や取得の失敗が続いたため、次の日以降に回した人数 */
   deferred: number;
 }
 
@@ -106,6 +120,8 @@ export async function buildSpeechStatsFromApi(
     all?: boolean;
     /** 取得しない（ほかの手順で問題があり、書き出さないと分かっているとき）。前回の記録だけを使う */
     skip?: boolean;
+    /** 時計（テスト用） */
+    now?: () => number;
   },
 ): Promise<SpeechStatsBuild> {
   if (fetcher.intervalFor(NDL.host) < NDL.minIntervalMs)
@@ -148,10 +164,26 @@ export async function buildSpeechStatsFromApi(
     const src = prevSources.get(speechSourceId(personId));
     if (s && src && s.period.from === from) out.push({ stats: s, source: src });
   };
+  const now = ctx.now ?? Date.now;
+  const startedAt = now();
   let requests = 0;
   let refreshed = 0;
+  let stopped = 0;
+  let consecutiveFailures = 0;
+  let stopReason: string | null = null;
   for (const { person, membership } of members) {
     if (!toCount.has(person.id)) {
+      keepPrev(person.id, membership.from);
+      continue;
+    }
+    if (stopReason === null && !ctx.all) {
+      if (requests >= RUN_BUDGET.requests)
+        stopReason = `リクエストが ${RUN_BUDGET.requests}件に達した`;
+      else if (now() - startedAt >= RUN_BUDGET.ms)
+        stopReason = `${Math.round(RUN_BUDGET.ms / 60_000)}分を超えた`;
+    }
+    if (stopReason !== null) {
+      stopped++;
       keepPrev(person.id, membership.from);
       continue;
     }
@@ -197,11 +229,18 @@ export async function buildSpeechStatsFromApi(
         }
       }
     } catch (e) {
-      const msg = e instanceof FetchError || e instanceof Error ? e.message : String(e);
+      const msg = e instanceof Error ? e.message : String(e);
       warnings.push(`${who}：数えられなかったので前回の記録のまま（${msg}）`);
       keepPrev(person.id, membership.from);
+      // 通信の失敗や読めない応答が続くときは、API が止まっているとみて、その晩の残りは取りにいかない
+      if (!(e instanceof MemberSpecificError)) {
+        consecutiveFailures++;
+        if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES)
+          stopReason = `国会会議録の API の取得に ${consecutiveFailures}人続けて失敗した`;
+      }
       continue;
     }
+    consecutiveFailures = 0;
     const parsed = SpeechStats.safeParse(built.stats);
     if (!parsed.success) {
       warnings.push(
@@ -222,12 +261,16 @@ export async function buildSpeechStatsFromApi(
       out.push({ stats: built.stats, source: built.source });
     }
   }
+  if (stopReason !== null && stopped > 0)
+    warnings.unshift(
+      `${stopReason}ので、残りの ${stopped}人は取りにいかず、前回の記録のまま（次の日以降に数え直す）`,
+    );
   return {
     speechStats: out.map((x) => x.stats),
     sources: out.map((x) => x.source),
     warnings,
     requests,
     refreshed,
-    deferred: Math.max(0, due.length - toCount.size),
+    deferred: Math.max(0, due.length - toCount.size) + stopped,
   };
 }

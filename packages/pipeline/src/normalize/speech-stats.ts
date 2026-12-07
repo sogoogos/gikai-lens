@@ -104,10 +104,21 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     }));
 
   const id = speechSourceId(m.person.id);
+  // 0件で、読みが同じで氏名の違う発言だけがあるときは、字体の違いなどで本人の発言を除いたのかもしれないので、
+  // 0件とは言わずにデータなしにする
+  if (counts.total === 0 && nameMismatches > 0)
+    return {
+      ...unknownSpeechStats(
+        m,
+        `読みが同じで氏名の表記が違う発言（${nameMismatches}件）があり、本人のものか確かめるまで数えていない`,
+      ),
+      nameMismatches,
+    };
   const value = { ...counts };
+  // 別の人の発言かどうかは確かめていないので、言い切らない
   const note =
     nameMismatches > 0
-      ? `読みが同じで氏名の違う発言（${nameMismatches}件。同じ読みの別の人のもの）は数えていない`
+      ? `読みが同じで氏名の表記が違う発言（${nameMismatches}件）は数えていない`
       : undefined;
   return {
     stats: {

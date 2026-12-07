@@ -450,7 +450,7 @@ const sp = await buildSpeechStatsFromApi(fetcher, {
   skip: problems.length > 0,
 });
 console.log(
-  `  ${sp.speechStats.length}人（今回数えた ${sp.refreshed}人、上限のため次の日以降に回した ${sp.deferred}人、ほかは前回の記録）、取得 ${sp.requests}件${problems.length > 0 ? "（ほかの手順で問題があるので取得を省いた）" : ""}`,
+  `  ${sp.speechStats.length}人（今回数えた ${sp.refreshed}人、上限や取得の失敗のため次の日以降に回した ${sp.deferred}人、ほかは前回の記録）、取得 ${sp.requests}件${problems.length > 0 ? "（ほかの手順で問題があるので取得を省いた）" : ""}`,
 );
 for (const w of sp.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
 

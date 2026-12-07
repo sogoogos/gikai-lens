@@ -52,6 +52,8 @@ export function changedFields(a: object, b: object): string[] {
 }
 
 const LIMIT = 30;
+/** 最後に数え直してからこの日数を超えた議員を、差分レポートに出す（数え直すのは7日ごと） */
+export const STALE_SPEECH_DAYS = 21;
 const more = (n: number) => (n > LIMIT ? [`- ほか ${n - LIMIT}件`] : []);
 const count = (d: KeyedDiff<unknown>) =>
   `追加 ${d.added.length}・削除 ${d.removed.length}・変更 ${d.changed.length}`;
@@ -363,6 +365,31 @@ export function diffReport(
   );
 
   if (lines.length === 4) lines.push("", "（データの中身の変化はありません）");
+
+  // 発言件数の状態（変化ではない）。前回の記録のままの議員やデータなしの議員に、Actions のログを開かずに気づけるように
+  const today = next.manifest.generatedAt;
+  const daysSince = (d: string) =>
+    Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000);
+  const stale = next.speechStats.filter((x) => daysSince(x.checkedOn) > STALE_SPEECH_DAYS);
+  const unknown = next.speechStats.filter((x) => x.counts.value === null);
+  const nameOf = (personId: string) => personName.get(personId) ?? personId;
+  const statusLines = [
+    ...(stale.length > 0
+      ? [
+          `- 最後に数え直してから${STALE_SPEECH_DAYS}日を超えた議員 ${stale.length}人（取得の失敗が続いている、または夜間の Pull Request をしばらくマージしていない）：` +
+            stale
+              .slice(0, LIMIT)
+              .map((x) => `${nameOf(x.personId)}（${x.checkedOn}）`)
+              .join("、") +
+            (stale.length > LIMIT ? ` ほか ${stale.length - LIMIT}人` : ""),
+        ]
+      : []),
+    ...unknown
+      .slice(0, LIMIT)
+      .map((x) => `- 件数がデータなし：${nameOf(x.personId)}（${x.counts.note ?? "注記なし"}）`),
+    ...more(unknown.length),
+  ];
+  section("発言件数で確かめてほしいこと", statusLines);
   lines.push(
     "",
     "---",

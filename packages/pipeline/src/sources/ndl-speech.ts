@@ -81,11 +81,13 @@ export function parseSpeechPage(json: unknown, url: string): SpeechPage {
     const speechID = str(r.speechID);
     const nameOfHouse = str(r.nameOfHouse);
     const nameOfMeeting = str(r.nameOfMeeting);
-    // 画面に出す項目（院・会議名・リンク）と、重複を除くための ID が欠けていたら止める
+    const issueID = str(r.issueID);
+    // 画面に出す項目（院・会議名・リンク）と、重複を除く・会議ごとにまとめるための ID が欠けていたら止める
     if (
       !speechURL ||
       !date ||
       !speechID ||
+      !issueID ||
       !nameOfHouse ||
       !nameOfMeeting ||
       typeof r.speechOrder !== "number"
@@ -93,7 +95,7 @@ export function parseSpeechPage(json: unknown, url: string): SpeechPage {
       throw new Error(`国会会議録の API の発言を読めません（${String(r.speechID)}）: ${url}`);
     return {
       speechID,
-      issueID: str(r.issueID) ?? "",
+      issueID,
       nameOfHouse,
       nameOfMeeting,
       date,
