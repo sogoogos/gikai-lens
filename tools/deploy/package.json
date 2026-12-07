@@ -1,0 +1,8 @@
+{
+  "name": "gikai-lens-deploy",
+  "private": true,
+  "description": "サイトの公開（.github/workflows/deploy.yml）で使う wrangler。サイト本体とは別の lockfile で版を固定する",
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}
