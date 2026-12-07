@@ -27,4 +27,8 @@ describe("jsonLdText", () => {
     const value = breadcrumb("架空の議員 No.1");
     expect(jsonLdText(value)).toBe(JSON.stringify(value));
   });
+
+  it("JSON にできない値は、分かるエラーにする", () => {
+    expect(() => jsonLdText(undefined as never)).toThrow("JSON-LD にできない値");
+  });
 });
