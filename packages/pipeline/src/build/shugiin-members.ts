@@ -67,6 +67,8 @@ export async function buildShugiinMembersFromSite(
     };
     /** 今日（YYYY-MM-DD） */
     today: string;
+    /** 議員プロフィールを全員分読み直す（読み取りのルールを変えたときなど。同じ日に取得済みの原本があればそれを使う） */
+    allProfiles?: boolean;
   },
 ): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number }> {
   if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
@@ -118,7 +120,7 @@ export async function buildShugiinMembersFromSite(
   const electionById = new Map(ctx.elections.map((x) => [x.id, x]));
   const fromPrevious = (m: ListedMember): Fetched<ProfileFacts> | null => {
     const p = prevByName.get(`${m.name}|${m.nameKana}`);
-    if (!p || profileDue(p.id, ctx.today)) return null;
+    if (ctx.allProfiles || !p || profileDue(p.id, ctx.today)) return null;
     const ms = prevCurrent.get(p.id);
     const src = prevSources.get(SHUGIIN_SOURCE_IDS.profile(p.id));
     const aff = ms?.affiliations.at(-1)?.value;

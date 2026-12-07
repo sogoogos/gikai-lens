@@ -19,7 +19,6 @@ import type {
 } from "@gikai-lens/schema";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
 import type {
-  BirthReading,
   FactionCountsPage,
   ListedMember,
   MemberListPage,
@@ -99,14 +98,17 @@ export const profileDigest = (f: ProfileFacts) =>
   digest({ birth: acceptedBirth(f), lastTerm: f.electedTerms?.at(-1) ?? null });
 
 /**
- * 生年として載せる書き方。「昭和三十五年…出身」のような「出身」の書き方は、
- * 生まれた年と書かれてはいないので、いまは載せない（運営者の確認待ち）
+ * プロフィールから載せる生年（月日）。「昭和三十五年…出身」のように「出身」と書かれた年も、
+ * 経歴の冒頭の年は生年を書く慣例なので生年として載せ、その旨を注記する（docs/plan.md の決定事項20）
  */
-export const BIRTH_WORDINGS: readonly BirthReading["wording"][] = ["born"];
-
-/** プロフィールから載せる生年（月日） */
 export function acceptedBirth(f: ProfileFacts): string | null {
-  return f.birth && BIRTH_WORDINGS.includes(f.birth.wording) ? f.birth.date : null;
+  return f.birth?.date ?? null;
+}
+
+/** 生年の注記 */
+export function birthNote(f: ProfileFacts): string | undefined {
+  if (f.birth === null) return "生年の記載がない";
+  return f.birth.wording === "origin" ? "経歴の冒頭に「…出身」と書かれた年" : undefined;
 }
 
 /** プロフィールの「〇〇選出」が一覧の選挙区と同じか（「小選挙区（岡山県第一区）」「比例代表（北関東）」） */
@@ -359,14 +361,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
           : {
               value: birth,
               sourceId: profileSourceId,
-              ...(birth === null
-                ? {
-                    note:
-                      f.birth?.wording === "origin"
-                        ? "経歴の冒頭の年は「出身」と書かれていて、生まれた年とは書かれていない"
-                        : "生年の記載がない",
-                  }
-                : {}),
+              ...(birthNote(f) ? { note: birthNote(f) } : {}),
             },
       gender: { ...notListed, note: "衆議院のサイトに記載がない" },
       career: [],

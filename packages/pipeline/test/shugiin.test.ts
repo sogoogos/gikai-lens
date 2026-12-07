@@ -604,15 +604,22 @@ describe("前回の人との突き合わせと生年の書き方", () => {
     expect(matchPerson(twins, "かくう いちろう", "1960").ambiguous).toBe(true);
   });
 
-  it("「出身」の書き方の年は生年として載せず、その理由を書く", () => {
+  it("「出身」と書かれた年も生年として載せ、その旨を注記する。書かれていなければデータなし", () => {
     const i = input();
     const p1 = i.profiles.get(P1);
     if (p1) p1.parsed = { ...p1.parsed, birth: { date: "1960", wording: "origin" } };
+    const p2 = i.profiles.get(P2);
+    if (p2) p2.parsed = { ...p2.parsed, birth: null };
     const r = buildShugiinMembers(i);
     expect(r.people[0]?.birthDate).toEqual({
-      value: null,
+      value: "1960",
       sourceId: "src-shugiin-profile-m1",
-      note: "経歴の冒頭の年は「出身」と書かれていて、生まれた年とは書かれていない",
+      note: "経歴の冒頭に「…出身」と書かれた年",
+    });
+    expect(r.people[1]?.birthDate).toEqual({
+      value: null,
+      sourceId: "src-shugiin-profile-m2",
+      note: "生年の記載がない",
     });
   });
 });

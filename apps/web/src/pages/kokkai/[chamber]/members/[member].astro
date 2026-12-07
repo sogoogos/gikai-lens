@@ -77,6 +77,8 @@ const electedViaLabel: Record<ElectedVia, string> = {
   "pr-replacement": "比例代表（繰上当選）",
 };
 const genderLabel = { female: "女性", male: "男性" } as const;
+/** 出典付きの値の注記（「経歴の冒頭に…と書かれた年」など）。なければ空 */
+const noteOf = (x: { note?: string | undefined }) => (x.note ? `（${x.note}）` : "");
 
 const careerSorted = [...person.career]
   .filter((x) => x.value)
@@ -221,6 +223,7 @@ const breadcrumbs = [
           <dt>当選回数</dt>
           <dd class="num">
             {membership.timesElected.value === null ? NO_DATA : `${membership.timesElected.value}回`}
+            {membership.timesElected.note && <span class="sub small">{noteOf(membership.timesElected)}</span>}
             <Cite c={c} sourceId={membership.timesElected.sourceId} />
           </dd>
           <dt>会派</dt>
@@ -273,6 +276,7 @@ const breadcrumbs = [
           <dt>生年月日</dt>
           <dd>
             {formatDate(person.birthDate.value)}
+            {person.birthDate.note && <span class="sub small">{noteOf(person.birthDate)}</span>}
             <Cite c={c} sourceId={person.birthDate.sourceId} />
           </dd>
           <dt>年齢</dt>
@@ -283,7 +287,7 @@ const breadcrumbs = [
           <dt>性別</dt>
           <dd>
             {person.gender.value ? genderLabel[person.gender.value] : NO_DATA}
-            <span class="sub small">（公的資料の記載）</span>
+            <span class="sub small">{noteOf(person.gender) || "（公的資料の記載）"}</span>
             <Cite c={c} sourceId={person.gender.sourceId} />
           </dd>
         </dl>
@@ -382,7 +386,7 @@ const breadcrumbs = [
         </p>
         {
           person.hereditary.value === null ? (
-            <p>{NO_DATA}<Cite c={c} sourceId={person.hereditary.sourceId} /></p>
+            <p>{NO_DATA}<span class="sub small">{noteOf(person.hereditary)}</span><Cite c={c} sourceId={person.hereditary.sourceId} /></p>
           ) : person.hereditary.value.relatives.length === 0 ? (
             <p>
               該当する親族は確認されていません

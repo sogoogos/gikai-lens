@@ -5,6 +5,7 @@
  *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
+ * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
 import { readFile } from "node:fs/promises";
@@ -76,7 +77,10 @@ import { readZip } from "../util/zip.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
 const { values: args } = parseArgs({
-  options: { out: { type: "string", default: "data/normalized" } },
+  options: {
+    out: { type: "string", default: "data/normalized" },
+    "all-profiles": { type: "boolean", default: false },
+  },
 });
 const outDir = resolve(repoRoot, args.out);
 const fetcher = new PoliteFetcher({ hostIntervalsMs: SHUGIIN_HOST_INTERVAL });
@@ -387,6 +391,7 @@ const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
     sources: prevDs?.sources ?? [],
   },
   today: new Date().toISOString().slice(0, 10),
+  allProfiles: args["all-profiles"],
 });
 for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
