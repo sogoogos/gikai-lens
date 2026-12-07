@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EntityId, IsoDate, PersonId } from "./primitives.ts";
+import { EntityId, HttpUrl, IsoDate, PersonId } from "./primitives.ts";
 import { sourced } from "./source.ts";
 
 /**
@@ -40,7 +40,7 @@ export const FinanceReport = z.strictObject({
         id: EntityId,
         name: z.string().min(1),
         kind: z.enum(["fund-management", "party-branch", "other"]),
-        pdf: z.strictObject({ url: z.url(), retrievedAt: IsoDate }),
+        pdf: z.strictObject({ url: HttpUrl, retrievedAt: IsoDate }),
         /** 報告書に記載された合計（団体ごと） */
         statedTotals: z.strictObject({
           income: sourced(z.int().nonnegative()),

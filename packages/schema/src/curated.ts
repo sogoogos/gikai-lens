@@ -2,12 +2,12 @@
  * 運営者が出典を調べて登録するデータ（data/curated/）。取り込みのときに検証し、データセットに反映する。
  */
 import { z } from "zod";
-import { IsoDate, PersonId } from "./primitives.ts";
+import { HttpUrl, IsoDate, PersonId } from "./primitives.ts";
 import { LicenseId } from "./source.ts";
 
 /** 調べたときに見た出典 */
 export const CuratedSource = z.strictObject({
-  url: z.url(),
+  url: HttpUrl,
   title: z.string().min(1),
   /** 発行者（衆議院、首相官邸、〇〇事務所 など） */
   publisher: z.string().min(1),

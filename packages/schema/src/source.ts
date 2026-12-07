@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate, Sha256, SourceId } from "./primitives.ts";
+import { HttpUrl, IsoDate, Sha256, SourceId } from "./primitives.ts";
 
 /** データの利用条件の区分（DATA_LICENSE.md の見出しと対応） */
 export const LicenseId = z.enum([
@@ -19,7 +19,7 @@ export const LicenseId = z.enum([
 /** 出典レジストリ（sources.json）の1件 */
 export const Source = z.strictObject({
   id: SourceId,
-  url: z.url(),
+  url: HttpUrl,
   title: z.string().min(1),
   /** 発行者（衆議院、総務省 など） */
   publisher: z.string().min(1),

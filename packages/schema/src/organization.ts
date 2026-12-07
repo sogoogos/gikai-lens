@@ -3,6 +3,7 @@ import { DistrictKind } from "./assembly.ts";
 import {
   ColorToken,
   EntityId,
+  HttpUrl,
   IsoDate,
   MunicipalityCode,
   PersonId,
@@ -19,7 +20,7 @@ export const Party = z.strictObject({
   name: z.string().min(1),
   shortName: z.string().min(1),
   colorToken: ColorToken,
-  officialUrl: sourced(z.url()),
+  officialUrl: sourced(HttpUrl),
 });
 export type Party = z.infer<typeof Party>;
 
