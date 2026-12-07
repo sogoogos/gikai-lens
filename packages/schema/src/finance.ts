@@ -40,7 +40,7 @@ export const FinanceReport = z.strictObject({
         id: EntityId,
         name: z.string().min(1),
         kind: z.enum(["fund-management", "party-branch", "other"]),
-        pdf: z.strictObject({ url: z.url(), retrievedAt: IsoDate }),
+        pdf: z.strictObject({ url: z.httpUrl(), retrievedAt: IsoDate }),
         /** 報告書に記載された合計（団体ごと） */
         statedTotals: z.strictObject({
           income: sourced(z.int().nonnegative()),

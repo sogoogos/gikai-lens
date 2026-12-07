@@ -19,7 +19,8 @@ export const LicenseId = z.enum([
 /** 出典レジストリ（sources.json）の1件 */
 export const Source = z.strictObject({
   id: SourceId,
-  url: z.url(),
+  /** 画面でリンクにするので http・https だけ（z.url() は javascript: や data: も通す） */
+  url: z.httpUrl(),
   title: z.string().min(1),
   /** 発行者（衆議院、総務省 など） */
   publisher: z.string().min(1),

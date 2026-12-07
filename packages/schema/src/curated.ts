@@ -7,7 +7,7 @@ import { LicenseId } from "./source.ts";
 
 /** 調べたときに見た出典 */
 export const CuratedSource = z.strictObject({
-  url: z.url(),
+  url: z.httpUrl(),
   title: z.string().min(1),
   /** 発行者（衆議院、首相官邸、〇〇事務所 など） */
   publisher: z.string().min(1),

@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   Chamber,
   Counterparty,
+  CuratedSource,
   FinanceItem,
+  FinanceReport,
   Hereditary,
   Lens,
+  Party,
   Person,
   SelfReportedTag,
   Source,
@@ -54,6 +57,58 @@ describe("Source", () => {
       licenseId: "other",
     });
     expect(r.success).toBe(false);
+  });
+});
+
+describe("URL は http・https だけ（リンクにしたときにスクリプトが動く javascript: などを通さない）", () => {
+  const BAD = [
+    "javascript:alert(document.domain)",
+    "data:text/html,<script>alert(1)</script>",
+    "file:///etc/passwd",
+    "ftp://example.com/a",
+  ];
+  const source = {
+    id: "src-x",
+    title: "x",
+    publisher: "x",
+    retrievedAt: "2026-12-01",
+    licenseId: "other",
+  };
+  const curated = { title: "x", publisher: "x", retrievedAt: "2026-12-01", licenseId: "other" };
+  const party = { id: "party-a", slug: "a", name: "A党", shortName: "A", colorToken: "c1" };
+  const report = (url: string) => ({
+    id: "fin-m1-2025",
+    personId: "m1",
+    year: 2025,
+    organizations: [
+      {
+        id: "org-1",
+        name: "架空の会",
+        kind: "fund-management",
+        pdf: { url, retrievedAt: "2026-12-01" },
+        statedTotals: { income: { value: 0, ...ref }, expenditure: { value: 0, ...ref } },
+      },
+    ],
+    income: [],
+    expenditure: [],
+    transfers: [],
+    reconciliation: { status: "unchecked", checkedAt: null },
+  });
+
+  it("http・https は受け付ける", () => {
+    for (const url of ["https://example.com/a?b=1#c", "http://example.com/"]) {
+      expect(Source.safeParse({ ...source, url }).success).toBe(true);
+      expect(CuratedSource.safeParse({ ...curated, url }).success).toBe(true);
+      expect(Party.safeParse({ ...party, officialUrl: { value: url, ...ref } }).success).toBe(true);
+      expect(FinanceReport.safeParse(report(url)).success).toBe(true);
+    }
+  });
+
+  it.each(BAD)("%s は落とす", (url) => {
+    expect(Source.safeParse({ ...source, url }).success).toBe(false);
+    expect(CuratedSource.safeParse({ ...curated, url }).success).toBe(false);
+    expect(Party.safeParse({ ...party, officialUrl: { value: url, ...ref } }).success).toBe(false);
+    expect(FinanceReport.safeParse(report(url)).success).toBe(false);
   });
 });
 
