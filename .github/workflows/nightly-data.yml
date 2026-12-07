@@ -53,7 +53,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          open_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          # --head はブランチの名前だけで探す（持ち主を見ない）。フォークから同じ名前のブランチで出された
+          # Pull Request を取り違えないよう、このリポジトリのブランチから出たものだけを選ぶ
+          open_pr=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
           if [ -z "$(git status --porcelain -- data/normalized)" ]; then
             echo "main との差分はありません"
             if [ -n "$open_pr" ]; then
