@@ -411,14 +411,19 @@ const breadcrumbs = [
               <Cite c={c} sourceId={person.hereditary.sourceId} />
             </p>
           ) : (
+            <>
             <ul class="list">
               {person.hereditary.value.relatives.map((r) => (
                 <li>
                   {r.relation}：{r.name}（{r.offices.join("・")}）
-                  <Cite c={c} sourceId={person.hereditary.sourceId} />
+                  {(r.sourceIds ?? [person.hereditary.sourceId]).map((id) => (
+                    <Cite c={c} sourceId={id} />
+                  ))}
                 </li>
               ))}
             </ul>
+            {person.hereditary.note && <p class="small sub">{person.hereditary.note}</p>}
+            </>
           )
         }
       </section>

@@ -4,13 +4,19 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { FILE_SCHEMAS } from "@gikai-lens/schema";
+import { CuratedHereditary, FILE_SCHEMAS } from "@gikai-lens/schema";
 import { z } from "zod";
 
 const outDir = resolve(import.meta.dirname, "../../../../data/schema");
 await mkdir(outDir, { recursive: true });
 
-for (const [file, schema] of Object.entries(FILE_SCHEMAS)) {
+// 運営者が登録するデータ（data/curated/）。登録するときにエディタで形式を確かめられるように
+const schemas: Record<string, z.ZodType> = {
+  ...FILE_SCHEMAS,
+  "curated/hereditary/{id}.json": CuratedHereditary,
+};
+
+for (const [file, schema] of Object.entries(schemas)) {
   const name = file
     .replace(/[{}]/g, "")
     .replace(/\//g, "__")
@@ -21,6 +27,4 @@ for (const [file, schema] of Object.entries(FILE_SCHEMAS)) {
     `${JSON.stringify({ title: file, ...json }, null, 2)}\n`,
   );
 }
-console.log(
-  `data/schema/ に ${Object.keys(FILE_SCHEMAS).length} 件の JSON Schema を書き出しました`,
-);
+console.log(`data/schema/ に ${Object.keys(schemas).length} 件の JSON Schema を書き出しました`);

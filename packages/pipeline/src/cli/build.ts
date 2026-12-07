@@ -24,6 +24,7 @@ import { z } from "zod";
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
+import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -414,7 +415,15 @@ console.log(
   `  委員会 ${iin.committees.length}（常任 ${kindCount("standing")}・特別 ${kindCount("special")}・審査会 ${kindCount("council")}）、委員会の役職 ${iin.roles.length}、院の役職 ${shu.roles.map((r) => r.title).join("・") || "なし"}、新たに取得 ${iin.fetched}件`,
 );
 
-// 10. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+// 10. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
+const hered = applyCuratedHereditary(
+  shu.people,
+  await readCuratedHereditary(join(repoRoot, "data/curated/hereditary")),
+);
+for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
+console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
+
+// 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const readPrev = async <T extends z.ZodType>(
   file: string,
   schema: T,
@@ -429,7 +438,7 @@ const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
 const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
 const draft = assembleKokkaiDataset({
   sources: keepUnchangedSources(
-    [...sources, ...el.sources, ...shu.sources, ...iin.sources],
+    [...sources, ...el.sources, ...shu.sources, ...iin.sources, ...hered.sources],
     prevSources,
   ),
   chambers: kokkaiChambers(
@@ -440,7 +449,7 @@ const draft = assembleKokkaiDataset({
   districts: out,
   elections: { elections: el.elections, electionResults: el.electionResults },
   members: {
-    people: shu.people,
+    people: hered.people,
     memberships: shu.memberships,
     factions: shu.factions,
     committees: iin.committees,
@@ -460,7 +469,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-// 11. 書き出して、読み直して確かめる
+// 12. 書き出して、読み直して確かめる
 await writeDataset(outDir, ds);
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];

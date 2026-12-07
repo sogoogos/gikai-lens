@@ -1,4 +1,5 @@
 export * from "./assembly.ts";
+export * from "./curated.ts";
 export * from "./dataset.ts";
 export * from "./finance.ts";
 export * from "./lens.ts";
