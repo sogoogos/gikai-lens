@@ -30,7 +30,9 @@ const title = isAll
   : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
-  : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
+  : view.positiveOnly
+    ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし）`
+    : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
 const description = isAll
   ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
   : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;

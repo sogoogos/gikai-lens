@@ -65,6 +65,11 @@ export type ChamberView = {
    * このときは席を強調せず、該当数と会派別のバーは集計の数を使う
    */
   official: { sourceIds: string[]; note: string | null } | null;
+  /**
+   * 「非該当」を1人も判定していないレンズ（世襲のように、出典で確かめた「該当」だけを載せるもの。決定事項22）。
+   * このときは「判定できた人のうちの割合」に意味がないので、割合を出さない
+   */
+  positiveOnly: boolean;
 };
 
 export function lensesFor(chamber: Chamber): Lens[] {
@@ -184,5 +189,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     matched: matched.sort(sortByKana),
     unknown: unknown.sort(sortByKana),
     official,
+    positiveOnly:
+      official === null && lens.predicate !== "all" && tally.notMatched === 0 && tally.unknown > 0,
   };
 }

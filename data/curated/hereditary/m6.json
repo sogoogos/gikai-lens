@@ -1,0 +1,31 @@
+{
+  "personId": "m6",
+  "name": "赤澤 亮正",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "赤澤 正道",
+      "offices": ["自治大臣", "国務大臣（国家公安委員会委員長）"],
+      "relationshipSources": [
+        {
+          "url": "https://www.ryosei-akazawa.com/profile/",
+          "title": "プロフィール",
+          "publisher": "赤沢りょうせい公式WEBサイト",
+          "retrievedAt": "2026-12-07",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/062.html",
+          "title": "第62代 佐藤 榮作｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-07",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-07"
+}
