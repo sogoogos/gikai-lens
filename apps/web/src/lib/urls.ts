@@ -29,6 +29,9 @@ export const urls = {
   parties: () => "/parties/",
   party: (p: Party) => `/parties/${p.slug}/`,
   area: () => "/area/",
+  /** 地図（都道府県のタイル）と都道府県ごとのページ。/pref/ は将来の都道府県議会のために空けておく */
+  map: () => "/kokkai/map/",
+  prefecture: (p: { code: string }) => `/kokkai/prefectures/${p.code}/`,
   search: () => "/search/",
   about: (page?: string) => (page ? `/about/${page}/` : "/about/"),
 };

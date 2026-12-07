@@ -1,0 +1,99 @@
+---
+/** 地図から探す：都道府県のタイル地図と、地方ごとの一覧（同じ内容。タップしやすく、読み上げにも向く） */
+import type { Prefecture } from "@gikai-lens/schema";
+import EntityPage from "../../../components/EntityPage.astro";
+import PrefTileMap from "../../../components/PrefTileMap.astro";
+import { ds, lastmodOf, shugiin } from "../../../lib/data.ts";
+import { urls } from "../../../lib/urls.ts";
+
+const smdCount = (p: Prefecture) =>
+  ds.districts.filter(
+    (d) => d.chamberId === shugiin.id && d.kind === "single-member" && d.prefCodes.includes(p.code),
+  ).length;
+const prefectures = [...ds.prefectures].sort((a, b) => a.code.localeCompare(b.code));
+
+// 地方の区分（都道府県コードの範囲。一覧の見出しに使うだけ）
+const REGIONS: [string, string, string][] = [
+  ["北海道・東北", "01", "07"],
+  ["関東", "08", "14"],
+  ["中部", "15", "23"],
+  ["近畿", "24", "30"],
+  ["中国・四国", "31", "39"],
+  ["九州・沖縄", "40", "47"],
+];
+const geographic = prefectures.length === 47;
+const groups = geographic
+  ? REGIONS.map(([name, from, to]) => ({
+      name,
+      prefs: prefectures.filter((p) => p.code >= from && p.code <= to),
+    }))
+  : [{ name: "都道府県", prefs: prefectures }];
+---
+
+<EntityPage
+  title="地図から探す：都道府県ごとの国会議員と選挙区｜議会レンズ"
+  description="都道府県を選ぶと、その都道府県の衆議院の小選挙区・比例代表ブロック、参議院の選挙区と、現職の国会議員がわかります。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "地図から探す", href: urls.map() },
+  ]}
+  heading="地図から探す"
+  lead="都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの数字は衆議院の小選挙区の数です。"
+  updatedAt={lastmodOf("map")}
+>
+  <section class="card" aria-labelledby="map-h">
+    <h2 id="map-h" class="visually-hidden">都道府県の地図</h2>
+    <PrefTileMap
+      prefectures={prefectures}
+      noteOf={(p) => `${smdCount(p)}区`}
+      labelOf={(p) => `${p.name}（衆議院の小選挙区 ${smdCount(p)}）`}
+    />
+    <p class="small sub note">
+      {geographic ? "都道府県をおおよその位置に同じ大きさで並べた図で、面積や人口は表していません。" : ""}
+      郵便番号から自分の選挙区を調べるときは<a href={urls.area()}>地元の代表</a>へ。
+    </p>
+  </section>
+
+  {
+    groups.map((g) => (
+      <section class="card">
+        <h2 class="card-title">{g.name}</h2>
+        <ul class="prefs">
+          {g.prefs.map((p) => (
+            <li>
+              <a href={urls.prefecture(p)}>{p.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</EntityPage>
+
+<style>
+  .note {
+    margin-top: 12px;
+  }
+  .prefs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .prefs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: var(--link);
+  }
+  .prefs a:hover {
+    background: var(--accent-soft);
+  }
+</style>
