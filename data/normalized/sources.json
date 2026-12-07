@@ -7248,6 +7248,58 @@
     "licenseId": "shugiin"
   },
   {
+    "id": "src-kantei-meibo-daijin",
+    "url": "https://www.kantei.go.jp/jp/105/meibo/index.html",
+    "title": "第２次高市改造内閣 閣僚等名簿",
+    "publisher": "首相官邸",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.kantei.go.jp/2026-12-07/jp/105/meibo/index.html",
+      "sha256": "2e265ab2221ca2827252edca737cead0026ef948249b0eb25edb40a0190b9231",
+      "contentSha256": "650704c8035e81048f8cd3611ebba32c642d1723549082be34b39af90d62978e"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-kantei-meibo-fukudaijin",
+    "url": "https://www.kantei.go.jp/jp/105/meibo/fukudaijin.html",
+    "title": "第２次高市改造内閣 副大臣名簿",
+    "publisher": "首相官邸",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.kantei.go.jp/2026-12-07/jp/105/meibo/fukudaijin.html",
+      "sha256": "e41b80e567249bdcc56aa6d3b7ab85ce0a0ae90ebc866ec08fbc7961c78cbc03",
+      "contentSha256": "a4550622d2a8415495adafd4082508376fe03693d0328b60b9f2329008a19659"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-kantei-meibo-seimukan",
+    "url": "https://www.kantei.go.jp/jp/105/meibo/seimukan.html",
+    "title": "第２次高市改造内閣 大臣政務官名簿",
+    "publisher": "首相官邸",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.kantei.go.jp/2026-12-07/jp/105/meibo/seimukan.html",
+      "sha256": "c1bf276b265289d3b599053c9c6f18e2554dde27f94339a2ca2d344725e695b3",
+      "contentSha256": "ef9b150c939a0a7f8e1945a12c8bd77f09f76f2b1c2d46c8be3bdbbc3dd352cf"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-kantei-meibo-hosakan",
+    "url": "https://www.kantei.go.jp/jp/105/meibo/sourihosakan.html",
+    "title": "第２次高市改造内閣 内閣総理大臣補佐官名簿",
+    "publisher": "首相官邸",
+    "retrievedAt": "2026-12-07",
+    "raw": {
+      "path": "data/raw/www.kantei.go.jp/2026-12-07/jp/105/meibo/sourihosakan.html",
+      "sha256": "645ba232e892a51dd28e35c9eecac9788eb18b444214fa0e78d268c7993cc0c6",
+      "contentSha256": "28571805545fb74556a626076e02aa68e789bb082e6ae9529506ce0492f4d577"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-curated-c36edd2192dc",
     "url": "https://www.ryosei-akazawa.com/profile/",
     "title": "プロフィール",

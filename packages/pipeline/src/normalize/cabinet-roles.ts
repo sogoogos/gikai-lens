@@ -1,0 +1,116 @@
+/**
+ * 首相官邸の名簿（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官）から、内閣の役職（Role kind=cabinet）を作る。
+ *
+ * - 名簿の「衆議院」の人を、衆議院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める
+ * - 「参議院」の人は、参議院の議員のデータがまだないので数えるだけ。議員でない人（院の欄が空）は取り込まない
+ * - 退任した人（名簿に在任期間とともに残っている人）は取り込まない（いまの名簿の写しとして持つ）
+ * - 始まりの日は就任日ではなく、名簿で確かめた日（前回からある同じ役職はその日のまま）
+ */
+import { createHash } from "node:crypto";
+import type { Membership, Person, Role, Source } from "@gikai-lens/schema";
+import { type CabinetRoster, KANTEI, type RosterKind } from "../sources/kantei.ts";
+import { CHAMBER_IDS } from "./kokkai-districts.ts";
+import type { Fetched } from "./shugiin-members.ts";
+
+export interface CabinetRolesInput {
+  rosters: { kind: RosterKind; page: Fetched<CabinetRoster> }[];
+  people: Person[];
+  memberships: Membership[];
+  prevRoles: Role[];
+}
+
+export interface CabinetRoles {
+  roles: Role[];
+  sources: Source[];
+  problems: string[];
+  /** 名簿の参議院議員（データがないので取り込んでいない）の人数 */
+  skippedCouncillors: number;
+}
+
+const noSpace = (s: string) => s.replace(/[\s　]/g, "");
+const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+/** 名簿の役職の行をつなぐ。「（〇〇担当）」のような括弧の行は前の行に続ける */
+export function joinTitles(titles: string[]): string {
+  const out: string[] = [];
+  for (const t of titles) {
+    if (t.startsWith("（") && out.length > 0) out[out.length - 1] += t;
+    else out.push(t);
+  }
+  return out.join("、");
+}
+
+export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
+  const problems: string[] = [];
+  const current = new Set(
+    input.memberships
+      .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
+      .map((m) => m.personId),
+  );
+  const shugiin = input.people.filter((p) => current.has(p.id));
+  const prevRoles = new Map(input.prevRoles.map((r) => [r.id, r]));
+
+  const sources: Source[] = [];
+  const roles: Role[] = [];
+  let skippedCouncillors = 0;
+  for (const { kind, page } of input.rosters) {
+    const sourceId = `src-kantei-meibo-${kind}`;
+    sources.push({
+      id: sourceId,
+      url: page.url,
+      title: page.parsed.title,
+      publisher: KANTEI.publisher,
+      retrievedAt: page.retrievedOn,
+      raw: { ...page.raw, contentSha256: digest(page.parsed) },
+      licenseId: KANTEI.licenseId,
+    });
+    const shuEntries = page.parsed.entries.filter((e) => !e.retired && e.house === "衆議院");
+    if (shuEntries.length === 0)
+      problems.push(
+        `${page.parsed.title}：衆議院の議員が1人もいない（ページの作りが変わったかもしれない）`,
+      );
+    skippedCouncillors += page.parsed.entries.filter(
+      (e) => !e.retired && e.house === "参議院",
+    ).length;
+
+    for (const e of shuEntries) {
+      const candidates = shugiin.filter(
+        (p) =>
+          p.nameKana.value === e.nameKana &&
+          (e.name === null || noSpace(p.name.value ?? "") === noSpace(e.name)),
+      );
+      const who = `${page.parsed.title}「${e.name ?? "（氏名は画像）"}（${e.nameKana}）」`;
+      if (candidates.length !== 1) {
+        problems.push(
+          candidates.length === 0
+            ? `${who}が衆議院の議員一覧にいない`
+            : `${who}に当たる衆議院の議員が${candidates.length}人いて決められない`,
+        );
+        continue;
+      }
+      const person = candidates[0] as Person;
+      const id = `role-cabinet-${kind}-${person.id}`;
+      const title = joinTitles(e.titles);
+      const prev = prevRoles.get(id);
+      const same = prev?.title === title;
+      roles.push({
+        id,
+        personId: person.id,
+        kind: "cabinet",
+        title,
+        orgId: null,
+        from: same && prev ? prev.from : page.retrievedOn,
+        to: null,
+        sourceId,
+        note:
+          same && prev?.note
+            ? prev.note
+            : `就任日ではなく、首相官邸の名簿（${page.parsed.title}）で確かめた日`,
+      });
+    }
+  }
+  const ids = roles.map((r) => r.id);
+  const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+  if (dup.length > 0) problems.push(`同じ名簿に同じ議員が2回：${[...new Set(dup)].join("、")}`);
+  return { roles, sources, problems, skippedCouncillors };
+}

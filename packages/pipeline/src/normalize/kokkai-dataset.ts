@@ -1,7 +1,7 @@
 /**
  * 実データのデータセット（data/normalized/）を組み立てる。
  * 国会・院・都道府県・選挙区・郵便番号・選挙の党派別の結果と、衆議院の議員・会派・委員会・役職。
- * 参議院の議員・会派・委員会、政党、内閣・政党の役職は、出典の利用条件や出典が決まるまで空。
+ * 内閣の役職は衆議院議員の分だけ（首相官邸の名簿）。参議院の議員・会派・委員会、政党、政党の役職は、出典の利用条件や出典が決まるまで空。
  */
 import type {
   Assembly,
@@ -97,7 +97,10 @@ export function keepUnchangedSources(next: Source[], prev: Source[]): Source[] {
 
 /** 同じ出典の中身が同じか（使った部分のハッシュがあればそれで、なければ原本のハッシュで比べる） */
 export function sameContent(a: Source, b: Source): boolean {
-  if (!a.raw || !b.raw || a.url !== b.url) return false;
+  if (a.url !== b.url) return false;
+  // 原本を保存しない出典（運営者が調べて登録したもの）は、記録そのものが同じなら同じ
+  if (!a.raw && !b.raw) return JSON.stringify(a) === JSON.stringify(b);
+  if (!a.raw || !b.raw) return false;
   const key = (s: NonNullable<Source["raw"]>) => s.contentSha256 ?? s.sha256;
   return key(a.raw) === key(b.raw);
 }
@@ -129,7 +132,7 @@ export function assembleKokkaiDataset(args: {
       schemaVersion: 1,
       generatedAt,
       description:
-        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職）。参議院の議員・会派・委員会、政党、内閣・政党の役職は準備中（空）。",
+        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。",
     },
     sources,
     assemblies: [KOKKAI],
