@@ -15,6 +15,7 @@ import {
   kanjiNumber,
   type MemberListPage,
   memberListUrl,
+  ministriesFromCareer,
   type ProfileFacts,
   parseDistrictCell,
   parseElectedTerms,
@@ -184,6 +185,7 @@ describe("衆議院の議員プロフィール", () => {
       electedFrom: "小選挙区（甲山県第一区）",
       factionName: "甲党・無所属の会",
       birth: { date: "1954-06", wording: "born" },
+      ministries: [],
       electedTerms: [
         { term: 49, via: "general" },
         { term: 50, via: "general" },
@@ -295,6 +297,7 @@ const profileOf = (o: Partial<ProfileFacts>): ProfileFacts => ({
   electedFrom: "小選挙区（青森県第一区）",
   factionName: "甲党・無所属の会",
   birth: { date: "1960-01", wording: "born" },
+  ministries: [],
   electedTerms: [
     { term: 50, via: "general" },
     { term: 51, via: "general" },
@@ -686,5 +689,79 @@ describe("議長・副議長", () => {
     const q1 = next.profiles.get(P1);
     if (q1) q1.parsed = { ...q1.parsed, headingTitle: "衆議院議長" };
     expect(buildShugiinMembers(next).roles[0]?.from).toBe("2026-11-11");
+  });
+});
+
+describe("元官僚（経歴に書かれた府省庁での勤務）", () => {
+  it("入省・入庁・役職名・勤務を読み、旧省庁の名前は書かれたとおりに残す", () => {
+    expect(ministriesFromCareer("架空大学卒業○昭和五十九年旧自治省に入省、甲課長○甲党")).toEqual([
+      "自治省",
+    ]);
+    expect(
+      ministriesFromCareer("大蔵省入省、外務省在甲国大使館一等書記官、財務省大臣官房課長"),
+    ).toEqual(["大蔵省", "外務省", "財務省"]);
+    expect(ministriesFromCareer("自治省（現総務省）入省")).toEqual(["自治省"]);
+    expect(ministriesFromCareer("財務省に十五年間勤務")).toEqual(["財務省"]);
+    expect(ministriesFromCareer("警察庁入庁")).toEqual(["警察庁"]);
+  });
+
+  it("出向・専門調査員・政治任用の役職・検察官・自衛官・名前だけの言及は含めない", () => {
+    expect(ministriesFromCareer("架空銀行入行、金融庁出向")).toEqual([]);
+    expect(ministriesFromCareer("外務省専門調査員として在甲国大使館に勤務")).toEqual([]);
+    expect(ministriesFromCareer("財務副大臣○内閣府副大臣○環境大臣政務官")).toEqual([]);
+    expect(ministriesFromCareer("経済産業大臣政務官、総務省顧問")).toEqual([]);
+    expect(ministriesFromCareer("甲地方検察庁検事")).toEqual([]);
+    expect(ministriesFromCareer("防衛大学校卒業、陸上自衛隊入隊")).toEqual([]);
+    expect(ministriesFromCareer("厚生労働省の審議会委員")).toEqual([]);
+  });
+
+  it("読んだ府省庁を元官僚として載せ、なければ「非該当（経歴に記載なし）」の注記", () => {
+    const i = input();
+    const p1 = i.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, ministries: ["大蔵省"] };
+    const r = buildShugiinMembers(i);
+    expect(r.people[0]?.exBureaucrat).toEqual({
+      value: { isExBureaucrat: true, organizations: ["大蔵省"] },
+      sourceId: "src-shugiin-profile-m1",
+    });
+    expect(r.people[1]?.exBureaucrat).toEqual({
+      value: { isExBureaucrat: false, organizations: [] },
+      sourceId: "src-shugiin-profile-m2",
+      note: "経歴に、府省庁で職員として勤務した記載がない",
+    });
+  });
+});
+
+describe("元官僚：経歴の項目として府省庁の名前だけが書かれたもの", () => {
+  it("項目の先頭・学歴の直後・その続きの府省庁を読む", () => {
+    expect(
+      ministriesFromCareer("架空大学法学部卒業、自治省、国土庁、通商産業省、架空大学講師○甲党"),
+    ).toEqual(["自治省", "国土庁", "通商産業省"]);
+    expect(ministriesFromCareer("架空大学院修了○国土交通省、環境省、甲市港湾部長")).toEqual([
+      "国土交通省",
+      "環境省",
+    ]);
+    expect(ministriesFromCareer("○通商産業省（現経済産業省）、架空社")).toEqual(["通商産業省"]);
+    expect(ministriesFromCareer("○大蔵省（甲国税局、架空大学フェロー）")).toEqual(["大蔵省"]);
+    expect(ministriesFromCareer("○厚生労働省で介護保険制度改正に従事")).toEqual(["厚生労働省"]);
+  });
+  it("民間の勤め先の続き・政治任用・審議会などは読まない", () => {
+    expect(ministriesFromCareer("○架空合同会社、内閣府甲推進室（ＰＰＰ推進室）")).toEqual([]);
+    expect(ministriesFromCareer("○内閣官房副長官○防衛庁長官○経済企画庁長官")).toEqual([]);
+    expect(ministriesFromCareer("○内閣府甲審議会専門委員○こども家庭庁甲部会構成員")).toEqual([]);
+    expect(ministriesFromCareer("○内閣府特命担当相")).toEqual([]);
+    expect(ministriesFromCareer("著書『厚生労働省改造論』")).toEqual([]);
+  });
+});
+
+describe("元官僚：府省庁でない勤め先、検察官・自衛官", () => {
+  it("府省庁が所管する財団などは読まない", () => {
+    expect(ministriesFromCareer("○大学卒業後内閣府所管の財団で勤務")).toEqual([]);
+    expect(ministriesFromCareer("○経済産業省所管の独立行政法人職員")).toEqual([]);
+  });
+  it("検察官・自衛官の経歴があれば、法務省・防衛省での勤務は数えない", () => {
+    expect(ministriesFromCareer("○弁護士、検事、法務省甲企画官")).toEqual([]);
+    expect(ministriesFromCareer("○陸上自衛隊、防衛省甲課長")).toEqual([]);
+    expect(ministriesFromCareer("○財務省主計局主査、防衛省会計課長")).toEqual(["財務省", "防衛省"]);
   });
 });

@@ -25,9 +25,16 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m395",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "外務省",
+        "厚生労働省",
+        "中小企業庁",
+        "内閣府"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m395"
   },
   "photo": null,
   "selfReportedTags": []

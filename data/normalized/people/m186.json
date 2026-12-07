@@ -25,9 +25,14 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m186",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "公正取引委員会",
+        "内閣府"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m186"
   },
   "photo": null,
   "selfReportedTags": []

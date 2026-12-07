@@ -155,6 +155,7 @@ export async function buildShugiinMembersFromSite(
         nameKana: m.nameKana,
         electedFrom: "",
         headingTitle: null,
+        ministries: p.exBureaucrat.value?.organizations ?? [],
         factionName: faction.name,
         birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
         electedTerms: [{ term: Number(election.slug), via: "general" }],

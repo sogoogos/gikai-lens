@@ -25,9 +25,14 @@
     "note": "出典を検討中のため未掲載"
   },
   "exBureaucrat": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m371",
-    "note": "出典を検討中のため未掲載"
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "内閣官房",
+        "大蔵省"
+      ]
+    },
+    "sourceId": "src-shugiin-profile-m371"
   },
   "photo": null,
   "selfReportedTags": []
