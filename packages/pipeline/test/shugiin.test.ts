@@ -1,0 +1,646 @@
+import type { District, Election } from "@gikai-lens/schema";
+import { describe, expect, it } from "vitest";
+import { profileDue } from "../src/build/shugiin-members.ts";
+import {
+  buildShugiinMembers,
+  type Fetched,
+  matchPerson,
+  type ShugiinMembersInput,
+} from "../src/normalize/shugiin-members.ts";
+import {
+  birthFromCareer,
+  disallowedByRobots,
+  type FactionCountsPage,
+  kanjiNumber,
+  type MemberListPage,
+  memberListUrl,
+  type ProfileFacts,
+  parseDistrictCell,
+  parseElectedTerms,
+  parseFactionCounts,
+  parseMemberList,
+  parseProfile,
+  parseTimesCell,
+  warekiDate,
+  westernYear,
+} from "../src/sources/shugiin.ts";
+
+// 衆議院の議員一覧と同じ作りの架空のページ（人名・会派名は架空）
+const row = (
+  n: string,
+  name: string,
+  kana: string,
+  faction: string,
+  district: string,
+  times: string,
+) => `
+<TR VALIGN = top><TD class="sh1td5"><TT class="sh1tt1"><a
+href='../../../../itdb_giinprof.nsf/html/profile/${n}.html'>${name}君</a>
+</TT></TD>
+<TD class="sh1td6"><TT class="sh1tt1">${kana.replace(" ", "\n　")}
+</TT></TD>
+<TD class="sh1td7"><TT class="sh1tt1"><CENTER>${faction}
+</CENTER></TT></TD>
+<TD class="sh1td5"><TT class="sh1tt1">${district}
+</TT></TD>
+<TD class="sh1td8"><TT class="sh1tt1"><CENTER>${times}
+</CENTER></TT></TD>
+</TR>`;
+
+const listPage = (rows: string) => `<HTML><BODY>
+<TABLE BORDER = 0 WIDTH = "85%"><TR><TD ALIGN = "right">令和8年9月28日現在
+</TD></TR></TABLE>
+<TABLE BORDER=0><TR><TD NOWRAP BGCOLOR="#333333">
+<TABLE BORDER=0 CELLPADDING=1 CELLSPACING=1 WIDTH="100%">
+<TR  VALIGN = top>
+<TD class="sh1td1"><TT class="sh1tt1"><center><B>氏名</B></center></TT></TD>
+<TD class="sh1td2"><TT class="sh1tt1"><center><B>ふりがな</B></center></TT></TD>
+<TD class="sh1td3"><TT class="sh1tt1"><center><B>会派</B></center></TT></TD>
+<TD class="sh1td1"><TT class="sh1tt1"><center><B>選挙区</B></center></TT></TD>
+<TD class="sh1td4"><TT class="sh1tt1"><center><B>当選回数</B></center></TT></TD>
+</CENTER></TT></TD>
+</TR>${rows}
+</TABLE></TD></TR></TABLE></BODY></HTML>`;
+
+const profilePage = (
+  heading: string,
+  line: string,
+  body: string,
+  asOf = "（令和8年4月現在）",
+) => `<html><body>
+<div id="wrapper"><div id="contents">
+        <h2 id="TopContents">${heading}</h2>
+        <br>
+        ${line}<br>
+        <br>
+        <br>
+        ${body}
+        <br>
+        <br>
+        ${asOf}
+      </div>
+      <div id="photo"><img src="001.jpg" alt=""></div></div></body></html>`;
+
+const factionPage = (
+  rows: [string, string, string][],
+  vacancy: string,
+  total: string,
+) => `<html><body>
+<div>会派名をクリックすると会派別議員一覧がご覧いただけます。<br>
+各会派の所属議員数の（　）内は女性議員で、内数です。</div>
+<table>
+<caption>令和8年9月28日現在</caption>
+<tr><th class="kaiha">会派名</th><th>会派略称</th><th>所属議員数</th></tr>
+${rows.map(([n, s, c]) => `<TR><TD class="kaiha"><a href =../syu/011kaiha.htm>${n}</a></TD><TD>${s}</TD><TD>${c}</TD></TR>`).join("\n")}
+<TR><TD NOWRAP colspan = 2 class="kaiha">欠員</TD><TD>${vacancy}</TD></TR>
+<tr><TD NOWRAP colspan = 2 class="kaiha">計</TD><TD>${total}</TD></tr>
+</TABLE></body></html>`;
+
+describe("和暦と漢数字", () => {
+  it("漢数字を数にする", () => {
+    expect(kanjiNumber("二十九")).toBe(29);
+    expect(kanjiNumber("十四")).toBe(14);
+    expect(kanjiNumber("十")).toBe(10);
+    expect(kanjiNumber("元")).toBe(1);
+    expect(kanjiNumber("百二")).toBe(102);
+    expect(() => kanjiNumber("2")).toThrow();
+  });
+  it("和暦を西暦にする", () => {
+    expect(westernYear("昭和", 29)).toBe(1954);
+    expect(westernYear("平成", 1)).toBe(1989);
+    expect(westernYear("令和", 8)).toBe(2026);
+    expect(warekiDate("令和8年9月28日")).toBe("2026-09-28");
+    expect(warekiDate("令和８年１０月１日")).toBe("2026-10-01");
+    expect(warekiDate("平成元年1月8日")).toBe("1989-01-08");
+    expect(() => warekiDate("2026年9月28日")).toThrow();
+  });
+});
+
+describe("衆議院の議員一覧", () => {
+  it("選挙区と当選回数の欄を読む", () => {
+    expect(parseDistrictCell("甲山12\n")).toEqual({
+      kind: "single-member",
+      pref: "甲山",
+      number: 12,
+    });
+    expect(parseDistrictCell("（比）北関東")).toEqual({ kind: "pr-block", block: "北関東" });
+    expect(() => parseDistrictCell("比例")).toThrow();
+    expect(parseTimesCell("14　　 　")).toEqual({ times: 14, councillor: null });
+    expect(parseTimesCell("1（参2）")).toEqual({ times: 1, councillor: 2 });
+    expect(() => parseTimesCell("一")).toThrow();
+  });
+
+  it("行を読み、氏名の「君」と空白を整え、プロフィールの URL を絶対にする", () => {
+    const html = listPage(
+      row("001", "架空　　一郎", "かくう いちろう", "甲", "甲山1", "3　　 　") +
+        row("002", "見本　花子", "みほん はなこ", "乙", "（比）近畿", "1（参2）"),
+    );
+    const p = parseMemberList(html, memberListUrl(1));
+    expect(p.asOf).toBe("2026-09-28");
+    expect(p.members).toEqual([
+      {
+        name: "架空 一郎",
+        nameKana: "かくう いちろう",
+        factionShort: "甲",
+        district: { kind: "single-member", pref: "甲山", number: 1 },
+        timesElected: 3,
+        councillorTimesElected: null,
+        profileUrl: "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/001.html",
+      },
+      expect.objectContaining({ name: "見本 花子", councillorTimesElected: 2 }),
+    ]);
+  });
+
+  it("作りが違うページでは止まる", () => {
+    expect(() => parseMemberList("<html></html>", memberListUrl(1))).toThrow("現在");
+    expect(() =>
+      parseMemberList(
+        listPage(row("001", "架空 一郎", "かくう いちろう", "甲", "甲山1", "3")).replace(
+          "君</a>",
+          "</a>",
+        ),
+        memberListUrl(1),
+      ),
+    ).toThrow("君");
+    expect(() => memberListUrl(11)).toThrow();
+  });
+});
+
+describe("衆議院の議員プロフィール", () => {
+  it("事実だけを読み、経歴の文章は返さない", () => {
+    const f = parseProfile(
+      profilePage(
+        "架空　一郎（かくう　いちろう）",
+        "小選挙区（甲山県第一区）選出、甲党・無所属の会",
+        "昭和二十九年六月甲山県甲市に生まれる、架空大学卒業○甲党政務調査会長○当選三回（49 50 51）",
+      ),
+      "x",
+    );
+    expect(f).toEqual({
+      name: "架空 一郎",
+      nameKana: "かくう いちろう",
+      headingTitle: null,
+      electedFrom: "小選挙区（甲山県第一区）",
+      factionName: "甲党・無所属の会",
+      birth: { date: "1954-06", wording: "born" },
+      electedTerms: [
+        { term: 49, via: "general" },
+        { term: 50, via: "general" },
+        { term: 51, via: "general" },
+      ],
+      timesElected: 3,
+      asOf: "2026-04",
+    });
+    expect(JSON.stringify(f)).not.toContain("架空大学");
+  });
+
+  it("書かれていない項目は null", () => {
+    const f = parseProfile(
+      profilePage("見本　花子（みほん　はなこ）", "比例代表（近畿）選出、乙党", "架空大学卒業", ""),
+      "x",
+    );
+    expect(f.birth).toBeNull();
+    expect(f.electedTerms).toBeNull();
+    expect(f.timesElected).toBeNull();
+    expect(f.asOf).toBeNull();
+  });
+
+  it("作りが違うページでは止まる", () => {
+    expect(() => parseProfile("<html></html>", "x")).toThrow("本文");
+    expect(() =>
+      parseProfile(profilePage("架空　一郎（かくう　いちろう）", "甲党", "本文"), "x"),
+    ).toThrow("選出");
+  });
+});
+
+describe("衆議院の会派別の議員数", () => {
+  it("会派ごとの人数と女性の人数を読み、計と突き合わせる", () => {
+    const p = parseFactionCounts(
+      factionPage(
+        [
+          ["甲党・無所属の会", "甲", "3（1）"],
+          ["乙党", "乙", "1（0）"],
+          ["無所属", "", "1（1）"],
+        ],
+        "1",
+        "6（2）",
+      ),
+    );
+    expect(p.asOf).toBe("2026-09-28");
+    expect(p.factions).toEqual([
+      { name: "甲党・無所属の会", shortName: "甲", members: 3, women: 1 },
+      { name: "乙党", shortName: "乙", members: 1, women: 0 },
+      { name: "無所属", shortName: "", members: 1, women: 1 },
+    ]);
+    expect(p).toMatchObject({ vacancies: 1, total: 6, totalWomen: 2 });
+  });
+  it("計と合わなければ止まる", () => {
+    expect(() =>
+      parseFactionCounts(factionPage([["甲党", "甲", "3（1）"]], "0", "4（1）")),
+    ).toThrow("合いません");
+  });
+});
+
+describe("robots.txt", () => {
+  it("User-agent: * の Disallow だけを見る", () => {
+    const robots = "User-agent: other\nDisallow: /\n\nUser-agent: *\nDisallow: /private/\n";
+    expect(disallowedByRobots(robots, "/private/a.html")).toBe(true);
+    expect(disallowedByRobots(robots, "/internet/a.html")).toBe(false);
+    expect(disallowedByRobots("User-agent: *\nDisallow:\n", "/a")).toBe(false);
+  });
+});
+
+// ---- 組み立て ----
+const RAW = { path: "data/raw/x", sha256: "0".repeat(64) };
+const fetched = <T>(url: string, parsed: T): Fetched<T> => ({
+  url,
+  parsed,
+  raw: RAW,
+  retrievedOn: "2026-12-07",
+});
+const district = (
+  id: string,
+  kind: District["kind"],
+  name: string,
+  prefCodes: string[],
+  number: number | null,
+): District => ({
+  id,
+  chamberId: "kokkai-shugiin",
+  slug: id,
+  kind,
+  name,
+  prefCodes,
+  number,
+  parentId: null,
+  seats: { value: 1, sourceId: "src-x" },
+  municipalities: { value: [], sourceId: "src-x" },
+  validFrom: "2022-12-28",
+  validTo: null,
+});
+const ELECTION: Election = {
+  id: "election-shugiin-51",
+  chamberId: "kokkai-shugiin",
+  slug: "51",
+  name: "第51回衆議院議員総選挙",
+  date: "2026-02-08",
+  kind: "general",
+  sourceId: "src-x",
+};
+const profileOf = (o: Partial<ProfileFacts>): ProfileFacts => ({
+  name: "架空 一郎",
+  nameKana: "かくう いちろう",
+  headingTitle: null,
+  electedFrom: "小選挙区（青森県第一区）",
+  factionName: "甲党・無所属の会",
+  birth: { date: "1960-01", wording: "born" },
+  electedTerms: [
+    { term: 50, via: "general" },
+    { term: 51, via: "general" },
+  ],
+  timesElected: 2,
+  asOf: "2026-04",
+  ...o,
+});
+const P1 = "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/001.html";
+const P2 = "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/002.html";
+
+function input(over: Partial<ShugiinMembersInput> = {}): ShugiinMembersInput {
+  const list: MemberListPage = {
+    asOf: "2026-09-28",
+    members: [
+      {
+        name: "架空 一郎",
+        nameKana: "かくう いちろう",
+        factionShort: "甲",
+        district: { kind: "single-member", pref: "青森", number: 1 },
+        timesElected: 2,
+        councillorTimesElected: null,
+        profileUrl: P1,
+      },
+      {
+        name: "見本 花子",
+        nameKana: "みほん はなこ",
+        factionShort: "乙",
+        district: { kind: "pr-block", block: "東北" },
+        timesElected: 1,
+        councillorTimesElected: 2,
+        profileUrl: P2,
+      },
+    ],
+  };
+  const fc: FactionCountsPage = {
+    asOf: "2026-09-28",
+    factions: [
+      { name: "甲党・無所属の会", shortName: "甲", members: 1, women: 0 },
+      { name: "乙党", shortName: "乙", members: 1, women: 1 },
+    ],
+    vacancies: 1,
+    total: 3,
+    totalWomen: 1,
+  };
+  return {
+    lists: [fetched(memberListUrl(1), list)],
+    factionCounts: fetched("https://www.shugiin.go.jp/k.htm", fc),
+    profiles: new Map([
+      [P1, fetched(P1, profileOf({}))],
+      [
+        P2,
+        fetched(
+          P2,
+          profileOf({
+            name: "見本 花子",
+            nameKana: "みほん はなこ",
+            electedFrom: "比例代表（東北）",
+            factionName: "乙党",
+            birth: { date: "1970-05", wording: "born" },
+            electedTerms: [{ term: 51, via: "general" }],
+            timesElected: 1,
+          }),
+        ),
+      ],
+    ]),
+    districts: [
+      district("shugiin-02-1", "single-member", "青森県第1区", ["02"], 1),
+      district("shugiin-block-tohoku", "pr-block", "東北ブロック", [], null),
+    ],
+    elections: [ELECTION],
+    prev: { people: [], memberships: [], factions: [] },
+    factionSlugs: { "甲党・無所属の会": "ko", 乙党: "otsu" },
+    ...over,
+  };
+}
+
+describe("衆議院の議員と会派を組み立てる", () => {
+  it("人・在職・会派・出典を作る。載っていない項目はデータなし", () => {
+    const r = buildShugiinMembers(input());
+    expect(r.problems).toEqual([]);
+    expect(r.people.map((p) => [p.id, p.slug, p.birthDate.value])).toEqual([
+      ["m1", "m1-kaku-ichiro", "1960-01"],
+      ["m2", "m2-mihon-hanako", "1970-05"],
+    ]);
+    const p1 = r.people[0];
+    expect(p1?.gender.value).toBeNull();
+    expect(p1?.hereditary.value).toBeNull();
+    expect(p1?.career).toEqual([]);
+    expect(p1?.name.sourceId).toBe("src-shugiin-giin-list-1");
+    expect(p1?.birthDate.sourceId).toBe("src-shugiin-profile-m1");
+
+    const [m1, m2] = r.memberships;
+    expect(m1).toMatchObject({
+      id: "ms-m1-shugiin",
+      electionId: "election-shugiin-51",
+      from: "2026-02-08",
+      districtId: { value: "shugiin-02-1" },
+      electedVia: { value: "district" },
+      timesElected: { value: 2 },
+    });
+    expect(m1?.affiliations).toEqual([
+      expect.objectContaining({
+        value: { factionId: "shugiin-ko", from: "2026-09-28", to: null },
+      }),
+    ]);
+    // 政党は書かれていないので省く（無所属の null とは区別する）
+    expect(m1?.affiliations[0]?.value).not.toHaveProperty("partyId");
+    expect(m2?.districtId.value).toBe("shugiin-block-tohoku");
+    expect(m2?.electedVia.value).toBe("pr");
+    expect(m2?.timesElected.note).toBe("ほかに参議院議員として2回当選");
+
+    expect(r.factions.map((f) => [f.id, f.colorToken, f.validFrom])).toEqual([
+      ["shugiin-ko", "c1", null],
+      ["shugiin-otsu", "c2", null],
+    ]);
+    expect(r.sources.map((s) => s.id)).toEqual([
+      "src-shugiin-giin-list-1",
+      "src-shugiin-kaiha",
+      "src-shugiin-profile-m1",
+      "src-shugiin-profile-m2",
+    ]);
+  });
+
+  it("前回の人の ID・slug・色を引き継ぎ、会派が変わったら前の所属を閉じる", () => {
+    const first = buildShugiinMembers(input());
+    const prevFactions = first.factions.map((f) =>
+      f.id === "shugiin-otsu" ? { ...f, colorToken: "c5" as const } : f,
+    );
+    const next = input({
+      prev: { people: first.people, memberships: first.memberships, factions: prevFactions },
+    });
+    const list = next.lists[0];
+    const m = list?.parsed.members[0];
+    if (!list || !m) throw new Error("fixture");
+    list.parsed = {
+      asOf: "2026-10-15",
+      members: [{ ...m, factionShort: "乙" }, ...list.parsed.members.slice(1)],
+    };
+    next.factionCounts.parsed = {
+      ...next.factionCounts.parsed,
+      asOf: "2026-10-15",
+      factions: [
+        { name: "甲党・無所属の会", shortName: "甲", members: 0, women: 0 },
+        { name: "乙党", shortName: "乙", members: 2, women: 1 },
+      ],
+    };
+    const p1 = next.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, factionName: "乙党" };
+
+    const r = buildShugiinMembers(next);
+    expect(r.problems).toEqual([]);
+    expect(r.people.map((p) => p.id)).toEqual(["m1", "m2"]);
+    expect(r.factions.find((f) => f.id === "shugiin-otsu")?.colorToken).toBe("c5");
+    expect(r.memberships[0]?.affiliations.map((a) => a.value)).toEqual([
+      { factionId: "shugiin-ko", from: "2026-09-28", to: "2026-10-14" },
+      { factionId: "shugiin-otsu", from: "2026-10-15", to: null },
+    ]);
+  });
+
+  it("人数・会派・選挙区・選挙が合わないときは問題として返す", () => {
+    const bad = input({ factionSlugs: { "甲党・無所属の会": "ko" }, elections: [] });
+    const fc = bad.factionCounts.parsed;
+    bad.factionCounts.parsed = { ...fc, vacancies: 0 };
+    const p2 = bad.profiles.get(P2);
+    if (p2) p2.parsed = { ...p2.parsed, electedFrom: "小選挙区（青森県第二区）" };
+    const r = buildShugiinMembers(bad);
+    expect(r.problems).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("会派「乙党」の URL 用の名前が決まっていない"),
+        expect.stringContaining("議員一覧の人数 2 と欠員 0 の合計が定数 3 と合わない"),
+        expect.stringContaining("選出が一覧の選挙区と合わない：見本 花子"),
+        expect.stringContaining("最後に当選した総選挙が分からない：架空 一郎"),
+      ]),
+    );
+  });
+
+  it("前回の議員が一覧にいなければ止める", () => {
+    const first = buildShugiinMembers(input());
+    const next = input({
+      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+    });
+    const list = next.lists[0];
+    if (list) list.parsed = { ...list.parsed, members: list.parsed.members.slice(0, 1) };
+    const r = buildShugiinMembers(next);
+    expect(r.problems).toEqual(
+      expect.arrayContaining([expect.stringContaining("前回の衆議院議員 m2 が議員一覧にない")]),
+    );
+  });
+});
+
+describe("議員プロフィールを取得し直す日", () => {
+  it("議員ごとに7日に1回", () => {
+    const days = [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13",
+    ];
+    for (const id of ["m1", "m2", "m465"]) {
+      expect(days.filter((d) => profileDue(id, d))).toHaveLength(1);
+    }
+  });
+
+  it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {
+    const first = buildShugiinMembers(input());
+    const next = input({
+      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+    });
+    const p1 = next.profiles.get(P1);
+    if (!p1) throw new Error("fixture");
+    next.profiles.set(P1, {
+      ...p1,
+      parsed: {
+        ...p1.parsed,
+        electedFrom: "",
+        electedTerms: [{ term: 51, via: "general" }],
+        asOf: null,
+      },
+      fromPrevious: true,
+    });
+    const r = buildShugiinMembers(next);
+    expect(r.problems).toEqual([]);
+    const id = "src-shugiin-profile-m1";
+    expect(r.sources.find((s) => s.id === id)?.raw?.contentSha256).toBe(
+      first.sources.find((s) => s.id === id)?.raw?.contentSha256,
+    );
+  });
+});
+
+describe("議員プロフィールのいろいろな書き方", () => {
+  it("当選した回：補欠選挙・繰上当選の印のあとに空白がなくても分ける", () => {
+    expect(parseElectedTerms("49補50 51")).toEqual([
+      { term: 49, via: "by-election" },
+      { term: 50, via: "general" },
+      { term: 51, via: "general" },
+    ]);
+    expect(parseElectedTerms("47 48繰49").map((t) => t.via)).toEqual([
+      "general",
+      "replacement",
+      "general",
+    ]);
+    expect(parseElectedTerms("41補43")).toHaveLength(2);
+    expect(() => parseElectedTerms("参21")).toThrow();
+  });
+
+  it("生年：和暦・漢数字の西暦、年だけ・年月・年月日。「生まれ」と「出身」を区別する", () => {
+    const born = (date: string) => ({ date, wording: "born" });
+    expect(birthFromCareer("昭和二十九年六月甲山県甲市に生まれる、架空大学卒業")).toEqual(
+      born("1954-06"),
+    );
+    expect(birthFromCareer("一九八六年生。甲山県育ち")).toEqual(born("1986"));
+    expect(birthFromCareer("昭和四十四年生まれ。甲山県出身")).toEqual(born("1969"));
+    expect(birthFromCareer("平成元年一月十日甲市生まれ")).toEqual(born("1989-01-10"));
+    expect(birthFromCareer("昭和四十一年一月、甲山県甲市生まれ。架空高校")).toEqual(
+      born("1966-01"),
+    );
+    expect(birthFromCareer("一九六二年（昭和三十七年）四月三十日、甲市に生まれる。")).toEqual(
+      born("1962-04-30"),
+    );
+    expect(birthFromCareer("昭和二十九年一月十九日甲市（現、乙市）に生まれる、架空大学")).toEqual(
+      born("1954-01-19"),
+    );
+    expect(birthFromCareer("昭和三十五年甲山県甲市出身、架空大学卒業")).toEqual({
+      date: "1960",
+      wording: "origin",
+    });
+    expect(birthFromCareer("一九九一年（平成三年）、甲山県出身○架空大学")).toEqual({
+      date: "1991",
+      wording: "origin",
+    });
+    expect(birthFromCareer("甲山県生まれ、架空幼稚園")).toBeNull();
+    expect(birthFromCareer("昭和六十年生命保険会社入社")).toBeNull();
+    expect(birthFromCareer("昭和六十年、架空大学の学生")).toBeNull();
+  });
+
+  it("見出しの肩書を除き、今の役職の行を飛ばして経歴を読む。「現在」は日付まであってもよい", () => {
+    const html = profilePage(
+      "衆議院議長　架空　一郎（かくう　いちろう）",
+      "小選挙区（甲山県第一区）選出、無所属<br>架空委員長",
+      "昭和三十年一月生まれ○当選二回（50 51）",
+      "（令和8年9月18日現在）",
+    );
+    const f = parseProfile(html, "x");
+    expect(f).toMatchObject({
+      name: "架空 一郎",
+      headingTitle: "衆議院議長",
+      birth: { date: "1955-01", wording: "born" },
+      timesElected: 2,
+      asOf: "2026-09-18",
+    });
+  });
+});
+
+describe("前回の人との突き合わせと生年の書き方", () => {
+  it("ふりがなが同じで生年が矛盾しない人を同じ人とする。見分けられなければ決めない", () => {
+    const first = buildShugiinMembers(input()).people;
+    expect(matchPerson(first, "かくう いちろう", "1960-01-05").person?.id).toBe("m1");
+    expect(matchPerson(first, "かくう いちろう", null).person?.id).toBe("m1");
+    expect(matchPerson(first, "かくう いちろう", "1961").person).toBeUndefined();
+    const m1 = first[0];
+    if (!m1) throw new Error("fixture");
+    const twins = [m1, { ...m1, id: "m9", birthDate: { value: null, sourceId: "src-x" } }];
+    expect(matchPerson(twins, "かくう いちろう", "1960-01").person?.id).toBe("m1");
+    expect(matchPerson(twins, "かくう いちろう", "1960").ambiguous).toBe(true);
+  });
+
+  it("「出身」と書かれた年も生年として載せ、その旨を注記する。書かれていなければデータなし", () => {
+    const i = input();
+    const p1 = i.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, birth: { date: "1960", wording: "origin" } };
+    const p2 = i.profiles.get(P2);
+    if (p2) p2.parsed = { ...p2.parsed, birth: null };
+    const r = buildShugiinMembers(i);
+    expect(r.people[0]?.birthDate).toEqual({
+      value: "1960",
+      sourceId: "src-shugiin-profile-m1",
+      note: "経歴の冒頭に「…出身」と書かれた年",
+    });
+    expect(r.people[1]?.birthDate).toEqual({
+      value: null,
+      sourceId: "src-shugiin-profile-m2",
+      note: "生年の記載がない",
+    });
+  });
+});
+
+describe("取得しなかった日の議員プロフィール", () => {
+  it("生年の記録（値と注記）は前回のものをそのまま使う", () => {
+    const i = input();
+    const p1 = i.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, birth: { date: "1960", wording: "origin" } };
+    const first = buildShugiinMembers(i);
+    const next = input({
+      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+    });
+    const q1 = next.profiles.get(P1);
+    if (!q1) throw new Error("fixture");
+    next.profiles.set(P1, {
+      ...q1,
+      parsed: { ...q1.parsed, birth: null, electedFrom: "" },
+      fromPrevious: true,
+    });
+    const r = buildShugiinMembers(next);
+    expect(r.people[0]?.birthDate).toEqual(first.people[0]?.birthDate);
+  });
+});

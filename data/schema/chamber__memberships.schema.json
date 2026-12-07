@@ -196,7 +196,6 @@
                   },
                   "required": [
                     "factionId",
-                    "partyId",
                     "from",
                     "to"
                   ],

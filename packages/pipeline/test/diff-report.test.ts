@@ -1,4 +1,11 @@
-import type { District, PostalTable, Source } from "@gikai-lens/schema";
+import type {
+  District,
+  Faction,
+  Membership,
+  Person,
+  PostalTable,
+  Source,
+} from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
 
@@ -51,6 +58,9 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   ]),
   elections: [],
   electionResults: [],
+  people: [],
+  memberships: [],
+  factions: [],
   ...over,
 });
 
@@ -101,5 +111,59 @@ describe("差分", () => {
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");
+  });
+
+  it("議員と会派の変化（新しい議員・会派の移動）をまとめる", () => {
+    const person = (id: string, name: string): Person => ({
+      id,
+      slug: id,
+      name: { value: name, sourceId: "src-a" },
+      nameKana: { value: "かくう", sourceId: "src-a" },
+      birthDate: { value: null, sourceId: "src-a" },
+      gender: { value: null, sourceId: "src-a" },
+      career: [],
+      hereditary: { value: null, sourceId: "src-a" },
+      exBureaucrat: { value: null, sourceId: "src-a" },
+      photo: null,
+      selfReportedTags: [],
+    });
+    const membership = (personId: string, factionId: string): Membership => ({
+      id: `ms-${personId}-shugiin`,
+      personId,
+      chamberId: "kokkai-shugiin",
+      electionId: null,
+      from: "2026-01-01",
+      to: null,
+      districtId: { value: "shugiin-01-1", sourceId: "src-a" },
+      electedVia: { value: "district", sourceId: "src-a" },
+      timesElected: { value: 1, sourceId: "src-a" },
+      affiliations: [{ value: { factionId, from: "2026-01-01", to: null }, sourceId: "src-a" }],
+    });
+    const faction = (id: string, name: string): Faction => ({
+      id,
+      chamberId: "kokkai-shugiin",
+      slug: id,
+      name,
+      shortName: name,
+      partyIds: [],
+      colorToken: "c1",
+      validFrom: null,
+      validTo: null,
+    });
+    const factions = [faction("shugiin-a", "甲"), faction("shugiin-b", "乙")];
+    const prev = data({
+      people: [person("m1", "架空 一郎")],
+      memberships: [membership("m1", "shugiin-a")],
+      factions,
+    });
+    const next = data({
+      people: [person("m1", "架空 一郎"), person("m2", "見本 花子")],
+      memberships: [membership("m1", "shugiin-b"), membership("m2", "shugiin-a")],
+      factions,
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("人：追加 1・削除 0・変更 0、在職：追加 1・削除 0・変更 1");
+    expect(md).toContain("- 新しい議員：見本 花子（m2、架空県第1区）");
+    expect(md).toContain("- 架空 一郎：在職の affiliations が変わった（会派 甲 → 乙）");
   });
 });

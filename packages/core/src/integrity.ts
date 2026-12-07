@@ -78,6 +78,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.elections,
       ds.electionResults,
       ds.districts,
+      ds.factions,
       ds.memberships,
       ds.people,
       ds.roles,
@@ -136,7 +137,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       const f = factionById.get(a.value.factionId);
       if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
-      if (a.value.partyId !== null && !partyIds.has(a.value.partyId)) {
+      if (typeof a.value.partyId === "string" && !partyIds.has(a.value.partyId)) {
         err(`${where}: 政党 ${a.value.partyId} がない`);
       }
     }

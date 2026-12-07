@@ -1,0 +1,34 @@
+{
+  "id": "m15",
+  "slug": "m15-aso-taro",
+  "name": {
+    "value": "麻生 太郎",
+    "sourceId": "src-shugiin-giin-list-1"
+  },
+  "nameKana": {
+    "value": "あそう たろう",
+    "sourceId": "src-shugiin-giin-list-1"
+  },
+  "birthDate": {
+    "value": "1940-09",
+    "sourceId": "src-shugiin-profile-m15"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m15",
+    "note": "衆議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m15",
+    "note": "出典を検討中のため未掲載"
+  },
+  "exBureaucrat": {
+    "value": null,
+    "sourceId": "src-shugiin-profile-m15",
+    "note": "出典を検討中のため未掲載"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -7,7 +7,16 @@ import type { Dataset } from "@gikai-lens/schema";
 
 export type DiffInput = Pick<
   Dataset,
-  "manifest" | "sources" | "chambers" | "districts" | "postal" | "elections" | "electionResults"
+  | "manifest"
+  | "sources"
+  | "chambers"
+  | "districts"
+  | "postal"
+  | "elections"
+  | "electionResults"
+  | "people"
+  | "memberships"
+  | "factions"
 >;
 
 export interface KeyedDiff<T> {
@@ -59,10 +68,13 @@ export function diffReport(
     postal: [],
     elections: [],
     electionResults: [],
+    people: [],
+    memberships: [],
+    factions: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
-    "取り込みの確かめ（定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、スキーマ、整合性）は通っています。",
+    "取り込みの確かめ（定数と別表の合計、郵便番号から全選挙区に届くこと、選挙結果の合計、議員一覧と会派別の議員数の人数、スキーマ、整合性）は通っています。",
     "",
     `データの日付：${prev ? p.manifest.generatedAt : prevNote} → ${next.manifest.generatedAt}`,
   ];
@@ -204,6 +216,73 @@ export function diffReport(
                   ),
                 ].join("、")}）`,
               ]),
+        ],
+  );
+
+  // 議員と会派
+  const personName = new Map(
+    [...p.people, ...next.people].map((x) => [x.id, x.name.value ?? x.id]),
+  );
+  const factionName = new Map([...p.factions, ...next.factions].map((f) => [f.id, f.shortName]));
+  const districtName = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
+  const pe = keyedDiff(p.people, next.people, (x) => x.id);
+  const ms = keyedDiff(p.memberships, next.memberships, (x) => x.id);
+  const fa = keyedDiff(p.factions, next.factions, (x) => x.id);
+  const msOf = new Map(next.memberships.map((m) => [m.personId, m]));
+  const where = (id: string) => {
+    const m = msOf.get(id);
+    const d = m?.districtId.value;
+    return d ? `、${districtName.get(d) ?? d}` : "";
+  };
+  const lastFaction = (m: (typeof next.memberships)[number]) =>
+    m.affiliations.at(-1)?.value?.factionId ?? "";
+  section(
+    "議員",
+    empty(pe) && empty(ms)
+      ? []
+      : [
+          `人：${count(pe)}、在職：${count(ms)}`,
+          "",
+          ...[
+            ...pe.added.map((x) => `- 新しい議員：${x.name.value}（${x.id}${where(x.id)}）`),
+            ...pe.removed.map((x) => `- 削除：${x.name.value}（${x.id}）`),
+            ...pe.changed.map(
+              ([a, b]) =>
+                `- ${b.name.value}（${b.id}）：${changedFields(a, b).join("・")} が変わった`,
+            ),
+            ...ms.changed.map(([a, b]) => {
+              const fields = changedFields(a, b);
+              const fa0 = lastFaction(a);
+              const fa1 = lastFaction(b);
+              const faction =
+                fa0 !== fa1
+                  ? `（会派 ${factionName.get(fa0) ?? fa0} → ${factionName.get(fa1) ?? fa1}）`
+                  : "";
+              return `- ${personName.get(b.personId) ?? b.personId}：在職の ${fields.join("・")} が変わった${faction}`;
+            }),
+            ...ms.removed.map(
+              (m) => `- 在職の削除：${personName.get(m.personId) ?? m.personId}（${m.id}）`,
+            ),
+          ].slice(0, LIMIT),
+          ...more(
+            pe.added.length +
+              pe.removed.length +
+              pe.changed.length +
+              ms.changed.length +
+              ms.removed.length,
+          ),
+        ],
+  );
+  section(
+    "会派",
+    empty(fa)
+      ? []
+      : [
+          ...fa.added.map((f) => `- 追加：${f.name}（${f.id}）`),
+          ...fa.changed.map(
+            ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+          ),
+          ...fa.removed.map((f) => `- 削除：${f.name}（${f.id}）`),
         ],
   );
 

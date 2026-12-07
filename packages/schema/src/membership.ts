@@ -13,8 +13,11 @@ export type ElectedVia = z.infer<typeof ElectedVia>;
 /** 会派・政党への所属（期間付き） */
 export const Affiliation = z.strictObject({
   factionId: EntityId,
-  /** 無所属は null */
-  partyId: EntityId.nullable(),
+  /**
+   * 政党。無所属は null。出典に政党が書かれていない（データなし）ときは省く。
+   * 衆議院・参議院のサイトは会派だけを載せていて、政党は載せていない
+   */
+  partyId: EntityId.nullable().optional(),
   from: IsoDate,
   to: IsoDate.nullable(),
 });
