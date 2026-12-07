@@ -3,6 +3,7 @@ import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor } from "../lib/chamber-view.ts";
 import { currentMembers, ds, seatTotal, shugiin } from "../lib/data.ts";
+import { electionsOf } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
 
 const all = lensesFor(shugiin).find((l) => l.predicate === "all");
@@ -21,6 +22,15 @@ const entrances = [
     title: "議員から",
     text: "五十音順の一覧から、議員の経歴・委員会・役職へ。",
   },
+  ...(electionsOf(shugiin).length > 0
+    ? [
+        {
+          href: urls.elections(shugiin),
+          title: "選挙から",
+          text: "選挙ごとの党派別の当選者数を、回を追って見比べられます。",
+        },
+      ]
+    : []),
   {
     href: urls.area(),
     title: "地元から",
@@ -174,7 +184,7 @@ const entrances = [
   }
   .entrances {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
     list-style: none;
     margin: 0;

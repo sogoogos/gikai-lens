@@ -49,6 +49,24 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
       });
     }
+    // 選挙の結果（院の一覧と回ごとのページ）
+    const elections = ds.elections
+      .filter((e) => e.chamberId === chamber.id)
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const resultsOf = (id: string) => ds.electionResults.filter((r) => r.electionId === id);
+    out.set(`elections:${chamber.id}`, {
+      elections,
+      results: elections.map((e) => resultsOf(e.id)),
+    });
+    elections.forEach((e, i) => {
+      out.set(`election:${e.id}`, {
+        election: e,
+        results: resultsOf(e.id),
+        // 前後の回へのリンク
+        prev: elections[i - 1]?.name ?? null,
+        next: elections[i + 1]?.name ?? null,
+      });
+    });
     for (const c of ds.committees.filter((x) => x.chamberId === chamber.id)) {
       out.set(`committee:${c.id}`, {
         committee: c,

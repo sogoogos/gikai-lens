@@ -1,0 +1,241 @@
+---
+import type { Chamber } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import ElectionBars from "../../../../components/ElectionBars.astro";
+import ElectionNotes from "../../../../components/ElectionNotes.astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import { assemblyById, ds, get, lastmodOf } from "../../../../lib/data.ts";
+import {
+  colorsFor,
+  electionsOf,
+  electionView,
+  partiesAcross,
+  resultsOf,
+  shortName,
+} from "../../../../lib/elections.ts";
+import { formatNumber } from "../../../../lib/format.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug && electionsOf(c).length > 0)
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const elections = electionsOf(chamber);
+const views = elections.map((e) => electionView(chamber, e));
+const first = elections[0];
+const last = elections.at(-1);
+if (!first || !last) throw new Error(`${chamber.id}: 選挙がない`);
+const max = Math.max(...views.map((v) => v.total.total));
+const colors = colorsFor(chamber);
+const parties = partiesAcross(views);
+const colored = parties.filter((p) => (colors.get(p) ?? "neutral") !== "neutral");
+const kindName = last.kind === "general" ? "総選挙" : last.kind === "regular" ? "通常選挙" : "選挙";
+const year = (d: string) => `${d.slice(0, 4)}年`;
+const span = `${shortName(first)}（${year(first.date)}）から${shortName(last)}（${year(last.date)}）まで`;
+
+// 出典：各回の当選人数の表（列の見出しに付ける）と選挙の一覧
+const seatSourceIds = elections.map(
+  (e) => resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
+);
+const c = new Citations().add(...seatSourceIds, ...elections.map((e) => e.sourceId));
+
+/** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
+const cell = (party: string, i: number) => {
+  const row = views[i]?.rows.find((r) => r.party === party);
+  if (!row) return undefined;
+  return row.elected?.total ?? null;
+};
+---
+
+<EntityPage
+  title={`${chamber.name}の選挙の結果：党派別の当選者数の変遷（${span}）｜議会レンズ`}
+  description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数。各回の男女・新前元別の人数と得票数へ。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "選挙の結果", href: urls.elections(chamber) },
+  ]}
+  heading={`${chamber.name}の選挙の結果`}
+  lead={`${span}、${elections.length}回の${kindName}の党派別の当選者数`}
+  updatedAt={lastmodOf(`elections:${chamber.id}`)}
+  searchable
+>
+  <section class="card" aria-labelledby="chart-h">
+    <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
+    <ElectionBars views={views} max={max} />
+    <ul class="legend small" aria-label="色と党派">
+      {
+        colored.map((p) => (
+          <li>
+            <span class={`swatch bg-${colors.get(p)}`} aria-hidden="true" />
+            {p}
+          </li>
+        ))
+      }
+      <li>
+        <span class="swatch bg-neutral" aria-hidden="true" />
+        そのほかの党派・無所属・諸派
+      </li>
+    </ul>
+    <p class="small sub note">
+      棒の長さは、すべての回で同じ尺度（1人あたり同じ長さ）です。党派は、その回の当選者の多い順に左から並べています。<a
+        href="#table">同じ内容を表で見る</a
+      >
+    </p>
+  </section>
+
+  <section class="card" id="table" aria-labelledby="table-h">
+    <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+      <table class="data matrix">
+        <caption class="visually-hidden">
+          {chamber.name}の{kindName}の党派別の当選者数（行：党派、列：回）
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">党派</th>
+            {
+              elections.map((e, i) => (
+                <th scope="col" class="num">
+                  <a href={urls.election(e)}>{shortName(e)}</a>
+                  {seatSourceIds[i] && <Cite c={c} sourceId={seatSourceIds[i] as string} />}
+                  <span class="year sub">{year(e.date)}</span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            parties.map((p) => (
+              <tr>
+                <th scope="row">
+                  <span class={`swatch bg-${colors.get(p) ?? "neutral"}`} aria-hidden="true" /> {p}
+                </th>
+                {elections.map((_, i) => {
+                  const n = cell(p, i);
+                  return (
+                    <td class="num">
+                      {n === undefined ? (
+                        <>
+                          <span class="sub" aria-hidden="true">
+                            —
+                          </span>
+                          <span class="visually-hidden">資料に名前なし</span>
+                        </>
+                      ) : n === null ? (
+                        <span class="sub small">データなし</span>
+                      ) : (
+                        formatNumber(n)
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">計</th>
+            {views.map((v) => <td class="num">{formatNumber(v.total.total)}</td>)}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="small sub note">
+      「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
+    </p>
+  </section>
+
+  <ElectionNotes
+    chamber={chamber}
+    parties={parties}
+    concurrent={views.some((v) => v.total.concurrentByElection > 0)}
+  />
+
+  <section class="card" aria-labelledby="list-h">
+    <h2 id="list-h" class="card-title">各回の結果</h2>
+    <ul class="elections">
+      {
+        [...views].reverse().map((v) => (
+          <li>
+            <a href={urls.election(v.election)}>{v.election.name}</a>
+            <span class="sub small num">
+              {" "}
+              {formatNumber(v.total.total)}人
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <SourceList c={c} />
+</EntityPage>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .matrix th[scope="row"] {
+    white-space: normal;
+    min-width: 10em;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .matrix thead th {
+    text-align: right;
+  }
+  .matrix thead th:first-child {
+    text-align: left;
+  }
+  .matrix td {
+    text-align: right;
+  }
+  .year {
+    display: block;
+    font-weight: 400;
+  }
+  .matrix tfoot th,
+  .matrix tfoot td {
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: none;
+  }
+  .elections {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .elections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

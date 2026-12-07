@@ -1,0 +1,417 @@
+---
+import type { DistrictKind, Election } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import ElectionBars from "../../../../components/ElectionBars.astro";
+import ElectionNotes from "../../../../components/ElectionNotes.astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import { assemblyById, chamberById, ds, get, lastmodOf } from "../../../../lib/data.ts";
+import {
+  electionsOf,
+  electionView,
+  kindsOf,
+  resultsOf,
+  shortName,
+} from "../../../../lib/elections.ts";
+import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.elections.flatMap((election) => {
+    const chamber = get(chamberById, election.chamberId);
+    if (chamber.assemblyId !== "kokkai" || !chamber.slug) return [];
+    return [{ params: { chamber: chamber.slug, election: election.slug }, props: { election } }];
+  })) satisfies GetStaticPaths;
+
+const { election } = Astro.props as { election: Election };
+const chamber = get(chamberById, election.chamberId);
+const assembly = get(assemblyById, chamber.assemblyId);
+const view = electionView(chamber, election);
+const kinds = kindsOf(chamber);
+const results = resultsOf(election);
+const all = electionsOf(chamber);
+const i = all.findIndex((e) => e.id === election.id);
+const prev = all[i - 1];
+const next = all[i + 1];
+
+// 出典：当選人数の表、区分ごとの得票数の表、選挙の一覧
+const seatSourceIds = [...new Set(results.map((r) => r.elected.sourceId))];
+const voteSourceId = (kind: DistrictKind) => results.find((r) => r.kind === kind)?.votes.sourceId;
+const c = new Citations()
+  .add(...seatSourceIds)
+  .add(...kinds.map((k) => voteSourceId(k.kind)))
+  .add(election.sourceId);
+
+const date = formatDate(election.date);
+const byKindText = kinds
+  .map((k) => `${k.label} ${formatNumber(view.byKind.get(k.kind) ?? 0)}`)
+  .join("・");
+const pct = (n: number) =>
+  formatPercent(view.total.total > 0 ? (n / view.total.total) * 100 : null);
+const withSeats = view.rows.filter((r) => (r.elected?.total ?? 0) > 0);
+const concurrentRows = view.rows.flatMap((r) =>
+  kinds.flatMap((k) => {
+    const n = r.byKind[k.kind]?.elected.value?.concurrentByElection?.total.total ?? 0;
+    return n > 0 ? [{ party: r.party, label: k.label, n }] : [];
+  }),
+);
+const hasDecimals = results.some((r) => r.votes.value !== null && !Number.isInteger(r.votes.value));
+
+/** 区分ごとの当選者数のセル：区分の行がなければ「—」、当選人数がなければ「データなし」 */
+const seatCell = (row: (typeof view.rows)[number], kind: DistrictKind) => {
+  const r = row.byKind[kind];
+  if (!r) return undefined;
+  return r.elected.value?.total.total ?? null;
+};
+const voteCell = (row: (typeof view.rows)[number], kind: DistrictKind) => {
+  const r = row.byKind[kind];
+  if (!r) return undefined;
+  return r.votes.value;
+};
+const fmtVotes = (n: number) =>
+  new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
+---
+
+<EntityPage
+  title={`${election.name}（${date}）の党派別の当選者数・得票数｜議会レンズ`}
+  description={`${election.name}（${date}執行）の結果。当選者${view.total.total}人（${byKindText}）の党派別の内訳、男女・新前元別の人数、党派別の得票数。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "選挙の結果", href: urls.elections(chamber) },
+    { name: shortName(election), href: urls.election(election) },
+  ]}
+  heading={election.name}
+  lead={`${date}執行・当選者 ${formatNumber(view.total.total)}人（${byKindText}）`}
+  updatedAt={lastmodOf(`election:${election.id}`)}
+  searchable
+>
+  <section class="card" aria-labelledby="chart-h">
+    <h2 id="chart-h" class="card-title">
+      党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+    </h2>
+    <ElectionBars views={[view]} max={view.total.total} label={false} />
+    <ul class="legend small">
+      {
+        withSeats.map((r) => (
+          <li>
+            <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" />
+            {r.party}
+            <span class="num strong">{formatNumber(r.elected?.total ?? 0)}人</span>
+          </li>
+        ))
+      }
+    </ul>
+    <dl class="facts">
+      <div>
+        <dt class="sub small">女性</dt>
+        <dd class="num">
+          {formatNumber(view.total.female)}人<span class="sub small">（{pct(view.total.female)}）</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="sub small">新人</dt>
+        <dd class="num">{formatNumber(view.total.new)}人</dd>
+      </div>
+      <div>
+        <dt class="sub small">前職</dt>
+        <dd class="num">{formatNumber(view.total.incumbent)}人</dd>
+      </div>
+      <div>
+        <dt class="sub small">元職</dt>
+        <dd class="num">{formatNumber(view.total.former)}人</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card" id="seats" aria-labelledby="seats-h">
+    <h2 id="seats-h" class="card-title">
+      当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+    </h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="seats-h">
+      <table class="data nums">
+        <caption class="visually-hidden">{election.name}の党派別の当選人数</caption>
+        <thead>
+          <tr>
+            <th scope="col">党派</th>
+            {kinds.map((k) => <th scope="col">{k.label}</th>)}
+            <th scope="col">計</th>
+            <th scope="col">うち女性</th>
+            <th scope="col">新</th>
+            <th scope="col">前</th>
+            <th scope="col">元</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            view.rows.map((r) => (
+              <tr>
+                <th scope="row">
+                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> {r.party}
+                </th>
+                {r.elected ? (
+                  <>
+                    {kinds.map((k) => {
+                      const n = seatCell(r, k.kind);
+                      return (
+                        <td>
+                          {n === undefined ? (
+                            <>
+                              <span class="sub" aria-hidden="true">
+                                —
+                              </span>
+                              <span class="visually-hidden">資料に名前なし</span>
+                            </>
+                          ) : n === null ? (
+                            <span class="sub small">{NO_DATA}</span>
+                          ) : (
+                            formatNumber(n)
+                          )}
+                        </td>
+                      );
+                    })}
+                    <td class="strong">{formatNumber(r.elected.total)}</td>
+                    <td>{formatNumber(r.elected.female)}</td>
+                    <td>{formatNumber(r.elected.new)}</td>
+                    <td>{formatNumber(r.elected.incumbent)}</td>
+                    <td>{formatNumber(r.elected.former)}</td>
+                  </>
+                ) : (
+                  <td colspan={kinds.length + 5} class="sub small nodata">
+                    {NO_DATA}（当選人数の表にこの名前がない）
+                  </td>
+                )}
+              </tr>
+            ))
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">計</th>
+            {kinds.map((k) => <td>{formatNumber(view.byKind.get(k.kind) ?? 0)}</td>)}
+            <td>{formatNumber(view.total.total)}</td>
+            <td>{formatNumber(view.total.female)}</td>
+            <td>{formatNumber(view.total.new)}</td>
+            <td>{formatNumber(view.total.incumbent)}</td>
+            <td>{formatNumber(view.total.former)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="small sub note">
+      「—」は、その区分の資料にその名前がないことを表します。新・前・元は、総務省の資料の区分（新人・前職・元職）です。
+    </p>
+    {
+      concurrentRows.length > 0 && (
+        <p class="small note">
+          このほか、同時に行われた補欠選挙で
+          {concurrentRows.map((x) => `${x.party}（${x.label}）${x.n}人`).join("、")}
+          が当選しました（外数：上の表の人数には含めていません）。
+        </p>
+      )
+    }
+  </section>
+
+  <section class="card" id="votes" aria-labelledby="votes-h">
+    <h2 id="votes-h" class="card-title">得票数</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="votes-h">
+      <table class="data nums">
+        <caption class="visually-hidden">{election.name}の党派別の得票数</caption>
+        <thead>
+          <tr>
+            <th scope="col">党派</th>
+            {
+              kinds.map((k) => {
+                const id = voteSourceId(k.kind);
+                return (
+                  <th scope="col">
+                    {k.label}
+                    {id && <Cite c={c} sourceId={id} />}
+                  </th>
+                );
+              })
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            view.rows.map((r) => (
+              <tr>
+                <th scope="row">
+                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> {r.party}
+                </th>
+                {kinds.map((k) => {
+                  const v = voteCell(r, k.kind);
+                  return (
+                    <td>
+                      {v === undefined ? (
+                        <>
+                          <span class="sub" aria-hidden="true">
+                            —
+                          </span>
+                          <span class="visually-hidden">資料に名前なし</span>
+                        </>
+                      ) : v === null ? (
+                        <span class="sub small">{NO_DATA}</span>
+                      ) : (
+                        fmtVotes(v)
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">計</th>
+            {
+              kinds.map((k) => {
+                const v = view.votesByKind.get(k.kind);
+                return <td>{v === undefined ? NO_DATA : fmtVotes(v)}</td>;
+              })
+            }
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    {
+      hasDecimals && (
+        <p class="small sub note">
+          小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。
+        </p>
+      )
+    }
+  </section>
+
+  <ElectionNotes
+    chamber={chamber}
+    parties={view.rows.map((r) => r.party)}
+    concurrent={concurrentRows.length > 0}
+  />
+
+  <nav class="card pager" aria-label="前後の回">
+    {
+      prev ? (
+        <a href={urls.election(prev)} rel="prev">
+          <span class="sub small">前の回</span>
+          {prev.name}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    <a href={urls.elections(chamber)} class="all">
+      {chamber.name}の選挙の結果の一覧
+    </a>
+    {
+      next ? (
+        <a href={urls.election(next)} rel="next" class="next">
+          <span class="sub small">次の回</span>
+          {next.name}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+
+  <SourceList c={c} />
+</EntityPage>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .facts div {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  @media (max-width: 480px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .nums th[scope="row"] {
+    white-space: normal;
+    min-width: 9em;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .nums thead th,
+  .nums td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .nums thead th:first-child {
+    text-align: left;
+  }
+  .nums td.nodata {
+    text-align: left;
+  }
+  .nums tfoot th,
+  .nums tfoot td {
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: none;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .pager a {
+    display: grid;
+    min-height: 44px;
+    align-content: center;
+  }
+  .pager .all {
+    text-align: center;
+  }
+  .pager .next {
+    text-align: right;
+  }
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager .all,
+    .pager .next {
+      text-align: left;
+    }
+  }
+</style>

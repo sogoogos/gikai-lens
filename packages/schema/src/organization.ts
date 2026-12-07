@@ -102,6 +102,8 @@ export type District = z.infer<typeof District>;
 export const Election = z.strictObject({
   id: EntityId,
   chamberId: EntityId,
+  /** URL 用（院の中で一意。国会の選挙は回次。例：51） */
+  slug: Slug,
   name: z.string().min(1),
   date: IsoDate,
   kind: z.enum(["general", "regular", "by-election"]),

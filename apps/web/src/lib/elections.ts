@@ -1,0 +1,132 @@
+/**
+ * 選挙の結果（党派別の当選人数・得票数）の表示用データをビルド時に組み立てる。
+ * 党派の名前は資料の表記のまま。改称・合流した党派を結び付けない。
+ */
+import {
+  compareKana,
+  type ElectedSummary,
+  type PartyRow,
+  partyColors,
+  partyRows,
+} from "@gikai-lens/core";
+import type {
+  Chamber,
+  ColorToken,
+  DistrictKind,
+  Election,
+  ElectionPartyResult,
+} from "@gikai-lens/schema";
+import { ds } from "./data.ts";
+
+/** 区分の表示名と、表の列の順 */
+const KIND_LABEL: [DistrictKind, string][] = [
+  ["single-member", "小選挙区"],
+  ["pr-block", "比例代表"],
+  ["councillor-prefectural", "選挙区"],
+  ["councillor-national-pr", "比例代表"],
+];
+
+/** 用語の説明（資料の区分の名前） */
+export const LABEL_NOTES: Record<string, string> = {
+  無所属: "政党・政治団体に所属しない候補者。",
+  諸派: "当選人数・得票数の表で、個別の名前を挙げずにまとめられた政治団体。",
+  政党等所属:
+    "小選挙区で、政党の届出ではなく本人または推薦の届出で立候補した候補者のうち、政党等に所属する人（総務省の表の区分）。",
+};
+
+export function electionsOf(chamber: Chamber): Election[] {
+  return ds.elections
+    .filter((e) => e.chamberId === chamber.id)
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+const resultsByElection = new Map<string, ElectionPartyResult[]>();
+for (const r of ds.electionResults) {
+  resultsByElection.set(r.electionId, [...(resultsByElection.get(r.electionId) ?? []), r]);
+}
+export const resultsOf = (e: Election) => resultsByElection.get(e.id) ?? [];
+
+const colorCache = new Map<string, Map<string, ColorToken>>();
+/** 院のすべての回を通した、党派の名前ごとの色 */
+export function colorsFor(chamber: Chamber): Map<string, ColorToken> {
+  let colors = colorCache.get(chamber.id);
+  if (!colors) {
+    colors = partyColors(electionsOf(chamber).flatMap(resultsOf));
+    colorCache.set(chamber.id, colors);
+  }
+  return colors;
+}
+
+/** 院の結果に出てくる区分（表の列） */
+export function kindsOf(chamber: Chamber): { kind: DistrictKind; label: string }[] {
+  const present = new Set(electionsOf(chamber).flatMap((e) => resultsOf(e).map((r) => r.kind)));
+  return KIND_LABEL.filter(([k]) => present.has(k)).map(([kind, label]) => ({ kind, label }));
+}
+
+/** 「第51回」のような短い名前（回次がなければ日付） */
+export function shortName(e: Election): string {
+  const m = /第(\d+)回/.exec(e.name);
+  return m ? `第${m[1]}回` : e.date;
+}
+
+export interface ElectionView {
+  election: Election;
+  rows: (PartyRow & { colorToken: ColorToken })[];
+  /** 当選者の合計（当選人数の表にある党派の合計） */
+  total: ElectedSummary;
+  /** 区分ごとの当選者数 */
+  byKind: Map<DistrictKind, number>;
+  /** 区分ごとの得票数の合計 */
+  votesByKind: Map<DistrictKind, number>;
+  /** この回の出典（当選人数の表、区分ごとの得票数の表） */
+  sourceIds: string[];
+}
+
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
+export function electionView(chamber: Chamber, election: Election): ElectionView {
+  const results = resultsOf(election);
+  const colors = colorsFor(chamber);
+  const rows = partyRows(results).map((r) => ({
+    ...r,
+    colorToken: colors.get(r.party) ?? "neutral",
+  }));
+  const total: ElectedSummary = {
+    total: 0,
+    female: 0,
+    new: 0,
+    incumbent: 0,
+    former: 0,
+    concurrentByElection: 0,
+  };
+  for (const r of rows) {
+    if (!r.elected) continue;
+    for (const k of Object.keys(total) as (keyof ElectedSummary)[]) total[k] += r.elected[k];
+  }
+  const byKind = new Map<DistrictKind, number>();
+  const votesByKind = new Map<DistrictKind, number>();
+  for (const r of results) {
+    byKind.set(r.kind, (byKind.get(r.kind) ?? 0) + (r.elected.value?.total.total ?? 0));
+    if (r.votes.value !== null) {
+      votesByKind.set(r.kind, round3((votesByKind.get(r.kind) ?? 0) + r.votes.value));
+    }
+  }
+  // 当選人数の表を先に、得票数の表を区分の順に
+  const sourceIds = [
+    ...new Set([
+      ...results.map((r) => r.elected.sourceId),
+      ...results.map((r) => r.votes.sourceId),
+    ]),
+  ];
+  return { election, rows, total, byKind, votesByKind, sourceIds };
+}
+
+/** 院のすべての回を通した党派の並び（当選者数の合計の多い順、同数なら五十音順） */
+export function partiesAcross(views: ElectionView[]): string[] {
+  const totals = new Map<string, number>();
+  for (const v of views) {
+    for (const r of v.rows)
+      totals.set(r.party, (totals.get(r.party) ?? 0) + (r.elected?.total ?? 0));
+  }
+  return [...totals].sort(([a, x], [b, y]) => y - x || compareKana(a, b)).map(([p]) => p);
+}

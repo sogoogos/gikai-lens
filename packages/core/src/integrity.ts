@@ -39,6 +39,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ["chambers", ds.chambers.map((x) => x.id)],
     ["parties", ds.parties.map((x) => x.id)],
     ["elections", ds.elections.map((x) => x.id)],
+    ["elections.slug", ds.elections.map((x) => `${x.chamberId}/${x.slug}`)],
     ["lenses", ds.lenses.map((x) => x.id)],
     ["factions", ds.factions.map((x) => x.id)],
     ["districts", ds.districts.map((x) => x.id)],

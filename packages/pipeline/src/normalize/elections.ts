@@ -14,6 +14,7 @@ export function election(chamber: ChamberKey, n: number, date: string, sourceId:
   return {
     id: electionId(chamber, n),
     chamberId: CHAMBER_IDS[chamber],
+    slug: String(n),
     name: electionName(chamber, n),
     date,
     kind: chamber === "shugiin" ? "general" : "regular",
