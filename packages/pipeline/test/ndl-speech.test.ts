@@ -198,7 +198,8 @@ function fakeFetcher(answer: (speaker: string, start: number) => Page | Error) {
       const speaker = u.searchParams.get("speaker") ?? "";
       calls.push(speaker);
       const a = answer(speaker, Number(u.searchParams.get("startRecord") ?? "1"));
-      if (a instanceof Error) return new Response("x", { status: 404 });
+      // Error のメッセージが数字なら、その HTTP の状態で失敗させる（ほかは 404）
+      if (a instanceof Error) return new Response("x", { status: Number(a.message) || 404 });
       return new Response(JSON.stringify(a), { status: 200 });
     }) as typeof fetch,
   });
@@ -391,6 +392,7 @@ describe("発言件数の取得の手順", () => {
       person("m3", "仮置 次郎", "かりおき じろう"),
     ];
     const { fetcher, calls } = fakeFetcher(() => new Error("503"));
+    // 503 は API 全体の障害として数える
     const r = await buildSpeechStatsFromApi(fetcher, {
       people,
       memberships: people.map((p) => membership(p.id)),
@@ -441,5 +443,52 @@ describe("発言件数の取得の手順", () => {
     expect(r.refreshed).toBe(2);
     expect(r.deferred).toBe(1);
     expect(r.warnings[0]).toContain("25分を超えたので、残りの 1人は取りにいかず");
+  });
+  it("400番台や発言1件の項目の欠けは、その議員だけの事情とみて、続いても止めない", async () => {
+    const people = ["m1", "m2", "m3", "m4"].map((id) => person(id, "架空 一郎", "かくう いちろう"));
+    let n = 0;
+    const { fetcher, calls } = fakeFetcher(() => {
+      n++;
+      if (n === 1) return new Error("404");
+      if (n === 2) return { numberOfRecords: 1, speechRecord: [rec({ nameOfMeeting: null })] };
+      return one();
+    });
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    });
+    expect(calls).toHaveLength(4);
+    expect(r.refreshed).toBe(2);
+    expect(r.deferred).toBe(0);
+    expect(r.warnings).toHaveLength(2);
+  });
+
+  it("応答がない・429・500番台・JSON として読めない応答は、API 全体の障害として数える", async () => {
+    const people = ["m1", "m2", "m3"].map((id) => person(id, "架空 一郎", "かくう いちろう"));
+    for (const fail of [new Error("429"), new Error("500"), "<html>メンテナンス中</html>"]) {
+      const { fetcher, calls } = fakeFetcher(() => fail as Error);
+      const fetcher2 =
+        typeof fail === "string"
+          ? new PoliteFetcher({
+              hostIntervalsMs: { "kokkai.ndl.go.jp": 5000 },
+              sleepImpl: async () => {},
+              retries: 0,
+              fetchImpl: (async () => {
+                calls.push("x");
+                return new Response(fail, { status: 200 });
+              }) as typeof fetch,
+            })
+          : fetcher;
+      const r = await buildSpeechStatsFromApi(fetcher2, {
+        people,
+        memberships: people.map((p) => membership(p.id)),
+        prev: { speechStats: [], sources: [] },
+        today: "2026-12-07",
+      });
+      expect(calls).toHaveLength(2);
+      expect(r.deferred).toBe(1);
+    }
   });
 });

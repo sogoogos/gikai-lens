@@ -66,6 +66,9 @@ export interface SpeechPage {
 
 const str = (x: unknown) => (typeof x === "string" ? x : null);
 
+/** 発言1件の項目が欠けているとき（その検索結果だけの事情で、API 全体の障害ではない） */
+export class SpeechRecordError extends Error {}
+
 export function parseSpeechPage(json: unknown, url: string): SpeechPage {
   const j = json as Record<string, unknown>;
   if (typeof j.numberOfRecords !== "number")
@@ -92,7 +95,9 @@ export function parseSpeechPage(json: unknown, url: string): SpeechPage {
       !nameOfMeeting ||
       typeof r.speechOrder !== "number"
     )
-      throw new Error(`国会会議録の API の発言を読めません（${String(r.speechID)}）: ${url}`);
+      throw new SpeechRecordError(
+        `国会会議録の API の発言を読めません（${String(r.speechID)}）: ${url}`,
+      );
     return {
       speechID,
       issueID,

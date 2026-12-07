@@ -16,7 +16,7 @@
  */
 import { canonicalJson } from "@gikai-lens/core";
 import { type Membership, type Person, type Source, SpeechStats } from "@gikai-lens/schema";
-import type { PoliteFetcher } from "../fetch/http.ts";
+import { FetchError, type PoliteFetcher } from "../fetch/http.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildSpeechStats,
@@ -24,7 +24,13 @@ import {
   speechSourceId,
   unknownSpeechStats,
 } from "../normalize/speech-stats.ts";
-import { NDL, parseSpeechPage, type SpeechRecord, speechQueryUrl } from "../sources/ndl-speech.ts";
+import {
+  NDL,
+  parseSpeechPage,
+  type SpeechRecord,
+  SpeechRecordError,
+  speechQueryUrl,
+} from "../sources/ndl-speech.ts";
 
 /** fetcher に設定する、国会会議録検索システムへの間隔 */
 export const NDL_HOST_INTERVAL = { [NDL.host]: NDL.minIntervalMs };
@@ -42,6 +48,17 @@ export const RUN_BUDGET = { requests: 300, ms: 25 * 60_000 };
 
 /** その議員だけの事情で数えられないとき（件数が多すぎる・合わない）。API が止まっているとはみなさない */
 class MemberSpecificError extends Error {}
+
+/**
+ * API 全体の障害を示す失敗か（応答がない・429・500番台・JSON として読めない・応答全体の形が違う）。
+ * 400番台・転送を断ったとき・発言1件の項目の欠け・件数が多すぎる・合わないは、その議員の検索結果だけの事情とみる
+ * （いつも失敗する議員が続いても、ほかの議員の数え直しを止めないように）
+ */
+function isOutage(e: unknown): boolean {
+  if (e instanceof MemberSpecificError || e instanceof SpeechRecordError) return false;
+  if (e instanceof FetchError) return e.status === null || e.status === 429 || e.status >= 500;
+  return true;
+}
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
 const daysBetween = (a: string, b: string) =>
@@ -232,8 +249,8 @@ export async function buildSpeechStatsFromApi(
       const msg = e instanceof Error ? e.message : String(e);
       warnings.push(`${who}：数えられなかったので前回の記録のまま（${msg}）`);
       keepPrev(person.id, membership.from);
-      // 通信の失敗や読めない応答が続くときは、API が止まっているとみて、その晩の残りは取りにいかない
-      if (!(e instanceof MemberSpecificError)) {
+      // API 全体の障害を示す失敗が続くときは、API が止まっているとみて、その晩の残りは取りにいかない
+      if (isOutage(e)) {
         consecutiveFailures++;
         if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES)
           stopReason = `国会会議録の API の取得に ${consecutiveFailures}人続けて失敗した`;
