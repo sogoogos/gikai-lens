@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { classifyTown, parseUtfKenAll } from "../src/sources/japanpost.ts";
 import { parseCsv } from "../src/util/csv.ts";
-import { readZip } from "../src/util/zip.ts";
+import { MAX_ENTRY_BYTES, readZip } from "../src/util/zip.ts";
 import { makeZip } from "./fixtures/zip.ts";
 
 describe("readZip", () => {
@@ -21,6 +21,22 @@ describe("readZip", () => {
   });
   it("ZIP でなければ失敗する", () => {
     expect(() => readZip(new TextEncoder().encode("not a zip file at all, just text"))).toThrow();
+  });
+  it("書かれた大きさを超えて展開しない（大きさを偽った ZIP）", () => {
+    const zip = makeZip([{ name: "big.txt", text: "a".repeat(100_000), method: 8 }]);
+    const dv = new DataView(zip.buffer);
+    let central = -1;
+    for (let i = 0; i + 4 <= zip.length; i++) if (dv.getUint32(i, true) === 0x02014b50) central = i;
+    dv.setUint32(central + 24, 10, true); // 展開後の大きさを 10 バイトと偽る
+    expect(() => readZip(zip)).toThrow("展開できません");
+  });
+  it("展開後の大きさが上限を超えるものは、展開する前に止める", () => {
+    const zip = makeZip([{ name: "huge.txt", text: "a".repeat(1000), method: 8 }]);
+    const dv = new DataView(zip.buffer);
+    let central = -1;
+    for (let i = 0; i + 4 <= zip.length; i++) if (dv.getUint32(i, true) === 0x02014b50) central = i;
+    dv.setUint32(central + 24, MAX_ENTRY_BYTES + 1, true);
+    expect(() => readZip(zip)).toThrow("上限");
   });
 });
 

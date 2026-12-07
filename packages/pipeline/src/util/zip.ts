@@ -9,9 +9,25 @@ export interface ZipEntry {
   data: Uint8Array;
 }
 
+/**
+ * 展開後の大きさの上限（1ファイルと、1つの ZIP の合計）。郵便番号データは展開して約20MB。
+ * 大きさを偽った ZIP や、展開すると極端に大きくなる ZIP で記憶域を使い切らないようにする
+ */
+export const MAX_ENTRY_BYTES = 256 * 1024 * 1024;
+export const MAX_TOTAL_BYTES = 512 * 1024 * 1024;
+
 const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
 const LOCAL = 0x04034b50;
+
+/** 中央ディレクトリに書かれた大きさまでしか展開しない（それを超えたら失敗） */
+function inflate(comp: Uint8Array, size: number, name: string): Uint8Array {
+  try {
+    return new Uint8Array(inflateRawSync(comp, { maxOutputLength: Math.max(1, size) }));
+  } catch (e) {
+    throw new Error(`展開できません（${e instanceof Error ? e.message : String(e)}）: ${name}`);
+  }
+}
 
 export function readZip(buf: Uint8Array): ZipEntry[] {
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
@@ -27,6 +43,7 @@ export function readZip(buf: Uint8Array): ZipEntry[] {
   const count = dv.getUint16(eocd + 10, true);
   let p = dv.getUint32(eocd + 16, true);
   const entries: ZipEntry[] = [];
+  let total = 0;
   const decoder = new TextDecoder("utf-8");
   for (let n = 0; n < count; n++) {
     if (dv.getUint32(p, true) !== CENTRAL) throw new Error("ZIP の中央ディレクトリが壊れています");
@@ -46,6 +63,9 @@ export function readZip(buf: Uint8Array): ZipEntry[] {
     if (compSize === 0xffffffff || size === 0xffffffff)
       throw new Error(`ZIP64 は扱えません: ${name}`);
     if (name.endsWith("/")) continue;
+    total += size;
+    if (size > MAX_ENTRY_BYTES || total > MAX_TOTAL_BYTES)
+      throw new Error(`展開後の大きさが上限を超えます: ${name}`);
 
     if (dv.getUint32(localOff, true) !== LOCAL)
       throw new Error(`ZIP のローカルヘッダーが壊れています: ${name}`);
@@ -54,7 +74,7 @@ export function readZip(buf: Uint8Array): ZipEntry[] {
     const comp = buf.subarray(start, start + compSize);
     let data: Uint8Array;
     if (method === 0) data = comp;
-    else if (method === 8) data = new Uint8Array(inflateRawSync(comp));
+    else if (method === 8) data = inflate(comp, size, name);
     else throw new Error(`未対応の圧縮方式（${method}）: ${name}`);
 
     if (data.length !== size) throw new Error(`展開後のサイズが合いません: ${name}`);

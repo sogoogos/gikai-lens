@@ -63,6 +63,7 @@ import {
   tableDigest,
 } from "../sources/hokkaido-bureau.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
+import { KANTEI } from "../sources/kantei.ts";
 import {
   type BureauAreas,
   buildCoverage,
@@ -78,6 +79,8 @@ import {
   parseSeatsArticle,
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
+import { SHUGIIN_SITE } from "../sources/shugiin.ts";
+import { SOUMU } from "../sources/soumu-election.ts";
 import { readZip } from "../util/zip.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
@@ -90,6 +93,15 @@ const { values: args } = parseArgs({
 const outDir = resolve(repoRoot, args.out);
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL },
+  // 取得するのは出典のサイトだけ。ページの中のリンクや転送で、ほかのサイトへは出ない
+  allowedHosts: [
+    new URL(JAPANPOST.zipUrl).host,
+    new URL(EGOV_LAW.apiBase).host,
+    new URL(HOKKAIDO_BUREAU.url).host,
+    new URL(SOUMU.base).host,
+    SHUGIIN_SITE.host,
+    KANTEI.host,
+  ],
 });
 const problems: string[] = [];
 const check = (ok: boolean, message: string) => {

@@ -23,6 +23,8 @@ const ROWS = `
 describe("HTML の表", () => {
   it("実体参照を戻し、タグと空白（全角を含む）を詰める", () => {
     expect(decodeEntities("A&amp;B&nbsp;&#x753A;&#30010;&unknown;")).toBe("A&B 町町&unknown;");
+    // 範囲の外の番号はそのまま残す（例外にしない）
+    expect(decodeEntities("&#99999999;&#x110000;&#x1F600;")).toBe("&#99999999;&#x110000;😀");
     expect(cellText(" 見本市　　<br/>二行目 ")).toBe("見本市 二行目");
   });
   it("見出しで表を選ぶ。見つからない・複数あるときは止める", () => {

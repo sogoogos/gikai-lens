@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { backoffMs, FetchError, PoliteFetcher, retryAfterMs } from "../src/fetch/http.ts";
+import {
+  backoffMs,
+  FetchError,
+  MAX_RETRY_AFTER_MS,
+  PoliteFetcher,
+  retryAfterMs,
+} from "../src/fetch/http.ts";
 import { rawPathFor } from "../src/fetch/raw-store.ts";
 
 /** 時計を進める偽の sleep と、呼ばれた URL・時刻・ヘッダーを記録する偽の fetch */
-function harness(responder: (url: string, n: number) => Response) {
+function harness(
+  responder: (url: string, n: number) => Response,
+  opts: { allowedHosts?: string[] } = {},
+) {
   let t = 1_000_000;
   const calls: { url: string; at: number; ua: string | null }[] = [];
   const sleeps: number[] = [];
@@ -18,6 +27,7 @@ function harness(responder: (url: string, n: number) => Response) {
     userAgent: "test-agent (+https://example.com/repo)",
     minIntervalMs: 1000,
     hostIntervalsMs: { "slow.example": 3000 },
+    ...opts,
     fetchImpl,
     now: () => t,
     sleepImpl: async (ms) => {
@@ -78,6 +88,49 @@ describe("PoliteFetcher", () => {
     await expect(fetcher.get("https://a.example/down")).rejects.toThrow("HTTP 500");
     expect(calls).toHaveLength(4); // 初回 + 再試行3回
   });
+
+  it("Retry-After が極端に長くても、上限まで待ったら再試行する", async () => {
+    const { fetcher, sleeps } = harness((_, n) =>
+      n === 1
+        ? new Response("busy", { status: 503, headers: { "Retry-After": "86400" } })
+        : new Response("ok"),
+    );
+    await fetcher.get("https://a.example/x");
+    expect(Math.max(...sleeps)).toBe(MAX_RETRY_AFTER_MS);
+  });
+
+  it("取得してよいホストを指定すると、ほかのホストへは取りにいかない", async () => {
+    const { fetcher, calls } = harness(() => new Response("ok"), {
+      allowedHosts: ["a.example"],
+    });
+    await expect(fetcher.get("https://evil.example/x")).rejects.toThrow("取得してよいホスト");
+    expect(calls).toHaveLength(0);
+    await expect(fetcher.get("https://a.example/x")).resolves.toMatchObject({ status: 200 });
+  });
+
+  it("取得してよいホストの外へ転送されたら使わない（同じホストの中・許したホストへの転送は使う）", async () => {
+    const redirected = (to: string) => {
+      const res = new Response("moved");
+      Object.defineProperty(res, "url", { value: to });
+      return res;
+    };
+    const { fetcher } = harness(
+      (url) =>
+        url.endsWith("/out")
+          ? redirected("https://evil.example/x")
+          : url.endsWith("/other")
+            ? redirected("https://b.example/x")
+            : redirected("https://a.example/moved"),
+      { allowedHosts: ["a.example", "b.example"] },
+    );
+    await expect(fetcher.get("https://a.example/out")).rejects.toThrow("転送されました");
+    await expect(fetcher.get("https://a.example/other")).resolves.toMatchObject({
+      url: "https://b.example/x",
+    });
+    await expect(fetcher.get("https://a.example/same")).resolves.toMatchObject({
+      url: "https://a.example/moved",
+    });
+  });
 });
 
 describe("再試行の待ち時間", () => {
@@ -105,5 +158,13 @@ describe("rawPathFor", () => {
   it("クエリは短いハッシュにし、パスの外へ出る .. は捨てる", () => {
     const p = rawPathFor("https://api.example.jp/../api/x?q=1&r=2", "2026-12-06T00:00:00Z");
     expect(p).toMatch(/^data\/raw\/api\.example\.jp\/2026-12-06\/api\/x__q[0-9a-f]{12}$/);
+  });
+  it("UTF-8 でない % の符号（Shift_JIS など）や壊れた % があっても失敗しない", () => {
+    expect(rawPathFor("https://www.example.go.jp/a/%82%A0.html", "2026-12-06T00:00:00Z")).toBe(
+      "data/raw/www.example.go.jp/2026-12-06/a/_82_A0.html",
+    );
+    expect(rawPathFor("https://www.example.go.jp/100%.html", "2026-12-06T00:00:00Z")).toBe(
+      "data/raw/www.example.go.jp/2026-12-06/100_.html",
+    );
   });
 });

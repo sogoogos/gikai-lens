@@ -27,6 +27,11 @@ export interface PoliteFetcherOptions {
   minIntervalMs?: number;
   /** ホストごとの間隔の上書き（例：国会会議録 API は数秒） */
   hostIntervalsMs?: Record<string, number>;
+  /**
+   * 取得してよいホスト。指定すると、ほかのホストへの取得と、ほかのホストへの転送（リダイレクト）を失敗にする。
+   * 取得先をページの中のリンクから決めるときに、出典のサイトの外のものを出典として取り込まないため
+   */
+  allowedHosts?: readonly string[];
   retries?: number;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
@@ -49,6 +54,7 @@ export class PoliteFetcher {
   readonly #userAgent: string;
   readonly #minIntervalMs: number;
   readonly #hostIntervalsMs: Record<string, number>;
+  readonly #allowedHosts: ReadonlySet<string> | null;
   readonly #retries: number;
   readonly #timeoutMs: number;
   readonly #fetch: typeof fetch;
@@ -63,6 +69,7 @@ export class PoliteFetcher {
     this.#userAgent = opts.userAgent ?? DEFAULT_USER_AGENT;
     this.#minIntervalMs = opts.minIntervalMs ?? 1000;
     this.#hostIntervalsMs = opts.hostIntervalsMs ?? {};
+    this.#allowedHosts = opts.allowedHosts ? new Set(opts.allowedHosts) : null;
     this.#retries = opts.retries ?? 3;
     this.#timeoutMs = opts.timeoutMs ?? 60_000;
     this.#fetch = opts.fetchImpl ?? fetch;
@@ -74,8 +81,16 @@ export class PoliteFetcher {
     return this.#hostIntervalsMs[host] ?? this.#minIntervalMs;
   }
 
+  #allows(host: string): boolean {
+    return this.#allowedHosts === null || this.#allowedHosts.has(host);
+  }
+
   get(url: string): Promise<FetchedResource> {
     const host = new URL(url).host;
+    if (!this.#allows(host))
+      return Promise.reject(
+        new FetchError(`取得してよいホストではありません（${host}）: ${url}`, url, null),
+      );
     const prev = this.#tail.get(host) ?? Promise.resolve();
     const run = prev.catch(() => {}).then(() => this.#getSerial(url, host));
     this.#tail.set(host, run);
@@ -108,12 +123,26 @@ export class PoliteFetcher {
         throw new FetchError(`取得できませんでした: ${url}（${String(e)}）`, url, null);
       }
 
+      // 転送（リダイレクト）で、取得してよいホストの外へ出ていたら使わない
+      const finalHost = new URL(res.url || url).host;
+      if (finalHost !== host && !this.#allows(finalHost)) {
+        await res.body?.cancel();
+        this.#lastDone.set(host, this.#now());
+        throw new FetchError(
+          `取得してよいホストではないところへ転送されました（${finalHost}）: ${url}`,
+          url,
+          res.status,
+        );
+      }
+
       if (res.status === 429 || res.status >= 500) {
         await res.body?.cancel();
         this.#lastDone.set(host, this.#now());
         if (attempt < this.#retries) {
           const retryAfter = retryAfterMs(res.headers.get("retry-after"), this.#now());
-          await this.#sleep(Math.max(retryAfter ?? 0, backoffMs(attempt)));
+          await this.#sleep(
+            Math.max(Math.min(retryAfter ?? 0, MAX_RETRY_AFTER_MS), backoffMs(attempt)),
+          );
           continue;
         }
         throw new FetchError(`HTTP ${res.status}: ${url}`, url, res.status);
@@ -137,6 +166,12 @@ export class PoliteFetcher {
     }
   }
 }
+
+/**
+ * Retry-After で待つ時間の上限。これより長く待つよう言われても、ここまで待ったら再試行する
+ * （極端に長い値で、取り込みが時間切れまで止まったままにならないようにする）
+ */
+export const MAX_RETRY_AFTER_MS = 10 * 60_000;
 
 /** 再試行の待ち時間：5秒、15秒、45秒… */
 export function backoffMs(attempt: number): number {

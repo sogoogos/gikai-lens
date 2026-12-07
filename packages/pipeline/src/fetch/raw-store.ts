@@ -11,6 +11,15 @@ export function sha256Hex(data: Uint8Array): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
+/** パスの1区切りを読める文字に戻す。UTF-8 でない符号化（Shift_JIS など）や壊れた % は、戻さずそのまま使う */
+function decodeSegment(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
 /**
  * URL と取得日から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
  * 例：data/raw/www.post.japanpost.jp/2026-12-06/service/search/zipcode/download/utf/zip/utf_ken_all.zip
@@ -21,7 +30,7 @@ export function rawPathFor(url: string, retrievedAt: string): string {
   const segments = u.pathname
     .split("/")
     .filter((s) => s !== "" && s !== "." && s !== "..")
-    .map((s) => decodeURIComponent(s).replace(/[^\w.\-ぁ-んァ-ヶ一-龠]/g, "_"));
+    .map((s) => decodeSegment(s).replace(/[^\w.\-ぁ-んァ-ヶ一-龠]/g, "_"));
   if (u.pathname.endsWith("/") || segments.length === 0) segments.push("index.html");
   if (u.search) {
     const last = segments.pop() ?? "index";
