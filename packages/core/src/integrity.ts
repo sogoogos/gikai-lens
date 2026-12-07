@@ -8,7 +8,9 @@ function collectSourceIds(value: unknown, out: Set<string>): void {
   } else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
       if (k === "sourceId" && typeof v === "string") out.add(v);
-      else collectSourceIds(v, out);
+      else if (k === "sourceIds" && Array.isArray(v)) {
+        for (const id of v) if (typeof id === "string") out.add(id);
+      } else collectSourceIds(v, out);
     }
   }
 }

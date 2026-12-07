@@ -22,7 +22,9 @@ export class Citations {
     } else if (value && typeof value === "object") {
       for (const [k, v] of Object.entries(value)) {
         if (k === "sourceId" && typeof v === "string") this.add(v);
-        else this.addFrom(v);
+        else if (k === "sourceIds" && Array.isArray(v)) {
+          for (const id of v) if (typeof id === "string") this.add(id);
+        } else this.addFrom(v);
       }
     }
     return this;

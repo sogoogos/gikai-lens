@@ -394,7 +394,8 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
             },
       gender: { ...notListed, note: "衆議院のサイトに記載がない" },
       career: [],
-      hereditary: { ...notListed, note: "出典を検討中のため未掲載" },
+      // 世襲：人が出典を調べて登録したもの（data/curated/hereditary/）を、あとで反映する（決定事項22）
+      hereditary: { ...notListed, note: "出典で確かめたものだけを載せる（まだ登録していない）" },
       // 元官僚：経歴に書かれた府省庁での勤務（決定事項23）。今回プロフィールを取得していなければ前回の記録を使う
       exBureaucrat:
         prof.fromPrevious && prev
