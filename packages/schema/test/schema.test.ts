@@ -102,12 +102,36 @@ describe("URL は http・https だけ（リンクにしたときにスクリプ�
     }
   });
 
-  it("公開する JSON Schema にも同じ制限が出る（pattern）", () => {
+  it("書いてあるとおりの文字で確かめる（大文字のスキーム、前後や途中の空白は落とす）", () => {
+    for (const url of [
+      "HTTPS://example.com/",
+      " https://example.com/",
+      "https://example.com/ ",
+      "https://example.com/a b",
+      "https://:80",
+    ]) {
+      expect(Source.safeParse({ ...source, url }).success).toBe(false);
+    }
+    const r = Source.safeParse({ ...source, url: "HTTPS://example.com/" });
+    expect(r.error?.issues[0]?.message).toContain("小文字の http:// か https://");
+  });
+
+  it("公開する JSON Schema の pattern は、zod と同じ結果になる", () => {
     const url = z.toJSONSchema(Source).properties?.url as unknown as Record<string, unknown>;
     expect(url).toMatchObject({ type: "string", format: "uri" });
     const pattern = new RegExp(String(url.pattern));
-    expect(pattern.test("https://example.com/")).toBe(true);
-    for (const url of BAD) expect(pattern.test(url)).toBe(false);
+    for (const u of [
+      ...BAD,
+      "https://example.com/",
+      "http://192.0.2.1/a",
+      "https://example.東京/",
+      "HTTPS://example.com/",
+      " https://example.com/",
+      "https://example.com/ ",
+      "https://example.com/a b",
+    ]) {
+      expect(pattern.test(u), u).toBe(Source.safeParse({ ...source, url: u }).success);
+    }
   });
 
   it("http・https は受け付ける", () => {
