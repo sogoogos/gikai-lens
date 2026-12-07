@@ -5,6 +5,11 @@ name: サイトの公開
 # 必要な設定（Settings → Secrets and variables → Actions）：
 #   Secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
 #   Variables：SITE_URL（公開アドレス。https://gikai-lens.pages.dev、独自ドメインを付けたあとは https://gikai-lens.org）
+#
+# 2つのジョブに分けている。サイトのビルドで動くコード（依存パッケージを含む）に、Cloudflare のトークンを渡さないため：
+#   build  … 依存パッケージを入れてサイトをビルドする。Secrets は使わない
+#   deploy … ビルド結果を受け取って Cloudflare Pages に送る。トークンを持つのはこのジョブだけで、
+#            動かすのは tools/deploy/ の lockfile で固定した wrangler だけ
 on:
   workflow_run:
     workflows: [CI]
@@ -19,9 +24,12 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+env:
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+
 jobs:
-  deploy:
-    name: ビルドして Cloudflare Pages に送る
+  build:
+    name: ビルド
     # 自分のリポジトリの main への push で CI が通ったときだけ（Pull Request では公開しない）
     if: >-
       github.event_name == 'workflow_dispatch' ||
@@ -31,20 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_URL: ${{ vars.SITE_URL }}
-      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
-      PROJECT: gikai-lens
-      WRANGLER: wrangler@4.171.0
     steps:
-      - name: 設定の確認
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定してください"
-            exit 1
-          fi
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.COMMIT }}
@@ -63,13 +59,73 @@ jobs:
       - name: ビルド（サンプルデータ）
         run: pnpm build
 
-      - name: Cloudflare Pages のプロジェクトがなければ作る
+      - name: ビルド結果を次のジョブへ渡す
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: apps/web/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Cloudflare Pages に送る
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT: gikai-lens
+    steps:
+      # このジョブは Cloudflare のトークンを使う。サイトのビルドやその依存パッケージは、ここでは動かさない
+      - name: 設定の確認
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if pnpm dlx "$WRANGLER" pages project list | grep -qw "$PROJECT"; then
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定してください"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.COMMIT }}
+          persist-credentials: false
+
+      # pnpm の保存先のキャッシュは使わない（ビルドのジョブが書いたものを、トークンを持つジョブで使わないため）
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: wrangler を入れる（tools/deploy/pnpm-lock.yaml で固定した版）
+        working-directory: tools/deploy
+        run: pnpm install --frozen-lockfile
+
+      - name: ビルド結果を受け取る
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      - name: Cloudflare Pages のプロジェクトがなければ作る
+        working-directory: tools/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ./node_modules/.bin/wrangler pages project list | grep -qw "$PROJECT"; then
             echo "プロジェクト $PROJECT はあります"
           else
-            pnpm dlx "$WRANGLER" pages project create "$PROJECT" --production-branch=main
+            ./node_modules/.bin/wrangler pages project create "$PROJECT" --production-branch=main
           fi
 
       - name: 送る
-        run: pnpm dlx "$WRANGLER" pages deploy apps/web/dist --project-name="$PROJECT" --branch=main --commit-hash="$COMMIT"
+        working-directory: tools/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -f "$RUNNER_TEMP/site/index.html"
+          ./node_modules/.bin/wrangler pages deploy "$RUNNER_TEMP/site" --project-name="$PROJECT" --branch=main --commit-hash="$COMMIT"
