@@ -40,6 +40,7 @@ for (const d of districts) {
   heading={`${chamber.name}の選挙区`}
   lead={`${districts.length}の区域`}
 >
+  <p class="to-map"><a href={urls.map()}>地図から都道府県を選ぶ</a></p>
   {
     [...groups].map(([name, ds]) => (
       <section class="card">
@@ -59,6 +60,9 @@ for (const d of districts) {
 </EntityPage>
 
 <style>
+  .to-map {
+    margin: 0;
+  }
   .list {
     display: flex;
     flex-wrap: wrap;

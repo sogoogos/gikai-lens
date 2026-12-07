@@ -1,0 +1,112 @@
+---
+/**
+ * 都道府県のタイル地図（静的 SVG）。各タイルは都道府県のページへのリンク。
+ * 党派で色を塗り分けない（中立）。同じ内容は地図の下の一覧にもある（読み上げ・タップしやすさのため）。
+ */
+import type { Prefecture } from "@gikai-lens/schema";
+import { prefTiles } from "../lib/pref-tiles.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  prefectures: Prefecture[];
+  /** タイルに添える小さな文字（「30区」など）。なければ空 */
+  noteOf: (p: Prefecture) => string;
+  /** 読み上げ用の説明（「東京都：衆議院の小選挙区30」など） */
+  labelOf: (p: Prefecture) => string;
+}
+const { prefectures, noteOf, labelOf } = Astro.props;
+const { tiles, cols, rows, geographic } = prefTiles(prefectures);
+const U = 100;
+const GAP = 6;
+---
+
+<div class="map-scroll" data-pref-map-scroll>
+  <svg
+    class={`pref-map${geographic ? " geo" : ""}`}
+    viewBox={`0 0 ${cols * U} ${rows * U}`}
+    role="group"
+    aria-label={geographic ? "都道府県の地図（おおよその位置にタイルで並べたもの）" : "都道府県の一覧（タイル）"}
+  >
+    {
+      tiles.map((t) => (
+        <a href={urls.prefecture(t.prefecture)} aria-label={labelOf(t.prefecture)}>
+          <rect
+            x={t.col * U + GAP / 2}
+            y={t.row * U + GAP / 2}
+            width={t.width * U - GAP}
+            height={U - GAP}
+            rx="12"
+            class="tile"
+          />
+          <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 44} class="t-name" text-anchor="middle">
+            {t.label}
+          </text>
+          <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 74} class="t-note" text-anchor="middle">
+            {noteOf(t.prefecture)}
+          </text>
+        </a>
+      ))
+    }
+  </svg>
+</div>
+{geographic && <p class="scroll-hint small sub">地図は左右にスクロールできます。</p>}
+
+<script>
+  // 狭い画面では地図が横にはみ出すので、最初は東側（北海道・東北・関東・中部）が見えるように右端から表示する
+  for (const el of document.querySelectorAll<HTMLElement>("[data-pref-map-scroll]")) {
+    if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth;
+  }
+</script>
+
+<style>
+  /* 狭い画面では地図を横にスクロールさせ、文字を読める大きさに保つ */
+  .map-scroll {
+    overflow-x: auto;
+  }
+  .scroll-hint {
+    display: none;
+    margin: 6px 0 0;
+  }
+  @media (max-width: 680px) {
+    .scroll-hint {
+      display: block;
+    }
+  }
+  .pref-map {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pref-map.geo {
+    min-width: 620px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .pref-map:not(.geo) {
+    max-width: 720px;
+  }
+  .tile {
+    fill: #fff;
+    stroke: var(--border-strong);
+    stroke-width: 2;
+    transition: fill 0.15s ease;
+  }
+  .t-name {
+    font-size: 26px;
+    font-weight: 700;
+    fill: var(--text);
+  }
+  .t-note {
+    font-size: 19px;
+    fill: var(--text-sub);
+  }
+  a:hover .tile,
+  a:focus .tile {
+    fill: var(--accent-soft);
+    stroke: var(--focus);
+    stroke-width: 4;
+  }
+  a:focus {
+    outline: none;
+  }
+</style>

@@ -1599,6 +1599,10 @@
     "hash": "703a0b221ef2149cb5abf9c8753defd12db51bd350ed675f98728e1ea983d666",
     "updatedAt": "2026-12-07"
   },
+  "map": {
+    "hash": "cfe1bcf907da5995fbad15f0bf0e3e8d18d9a330d65dcb05b8275842bc872a61",
+    "updatedAt": "2026-12-07"
+  },
   "member:m1": {
     "hash": "721451af8ed3eb164ffbe7a82294903067377cdd940484ccd5cc96e2e72ecac6",
     "updatedAt": "2026-12-07"
@@ -3458,5 +3462,193 @@
   "postal": {
     "hash": "893b8a5374ddee1ed685f7240fcb5d1c68ed7d064160c210780e6050d69600a3",
     "updatedAt": "2026-12-06"
+  },
+  "prefecture:01": {
+    "hash": "c0310bf6289e00dacb0a14f0acd808ac025f89f7a1883da644dca1682c506ff2",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:02": {
+    "hash": "1a367c1af7c18e0fe6b79a42b1d1e6ba583c9aabee41c7de26fcc2ccea81e5fa",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:03": {
+    "hash": "c32e4a1b933a0015ea4226a8b9c7e462bd4833a80c770d14a8169b2b6a29f650",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:04": {
+    "hash": "7042a10308bc29c3caf88fb63bb71250f01e1aeae13b57955fd81bd5edd32c81",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:05": {
+    "hash": "e753c63dcdeeeebcf26356d9577344f401d8a548191b144822aa9e18111a262d",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:06": {
+    "hash": "e77e1012b72fd15219ddca8e879ff72ca97f66ba9cdcff80a5a49eea77775633",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:07": {
+    "hash": "68537423e5e31a407f2fe212c344dabfb71ee3f549ba483297d3268a2345fcb7",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:08": {
+    "hash": "e45aba4c9fc16dde4171bdb8c1e5bfd7cb259cf5e4afe9fb029c8f15bacf552c",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:09": {
+    "hash": "26f2809ba235a74ac243bf6e8ae49232e733ec928a7e8acee1721d3f6f343480",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:10": {
+    "hash": "4ea54f9150c1f40c1b99f388279464874d3aa7e419a82ed46bf5d4a3d74ef7c9",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:11": {
+    "hash": "466a19c86b097ac84414f90e63c1b83660b047a71c3fd05ac3186011cf603f26",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:12": {
+    "hash": "c171065e2bcfd176f49d6dfae5f0486c0acdb5e356e95dd6db07341bf4c8c188",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:13": {
+    "hash": "962c93e075f8f84b9c3239d6eadacc7421527bfbe87da36f75d9631175fd640c",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:14": {
+    "hash": "163b91628b1370628e03e4dafcb114f48d562848ac9b32dbaa74f1440d56ad91",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:15": {
+    "hash": "bd1952544831ab1bdee79dca11b1e22a517e8a2874cf84a72b808c1face1755a",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:16": {
+    "hash": "9a6022b909622fca2f4b1aa348d2ac9a2ad22135325cbe6c1c2345bf915421ff",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:17": {
+    "hash": "8b1b85a2f988b5353dc8e8466997a5097b1a6ee1a153f1b1c547a51291c0bb9b",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:18": {
+    "hash": "74656297494e48c12169cc26dead6d666bb2b0daa7d91a508a560bdfcfd8b699",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:19": {
+    "hash": "7ebeb63ad6c94bdc027450cd182c6e086cc23639e8d996d7f5aed708dc38e750",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:20": {
+    "hash": "19ba73b1ffb3fa2e8b265095861b1d358f44609eda8b4414cf87a52e52849ccb",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:21": {
+    "hash": "8f0c3a4c89d6e0600d5bd715c683d44ccaaff7ae3551216c66ff6e262dd06ff1",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:22": {
+    "hash": "ff204bab2bf1654380cb9811d0b31caeb3204576fdf8057e831214ffd9c1850d",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:23": {
+    "hash": "e8601d6a025030d73f49e75301cf9a3ad5dd15d13076f62f63c468f8671369b8",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:24": {
+    "hash": "2af16e7fe1d41daa3e91baa1597f08d8dce391aa2963923cf27f34ca2d784578",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:25": {
+    "hash": "230b96c95689b58429070659ae31cf5987b2ea842d1114f571adbe3f758ffe2c",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:26": {
+    "hash": "ed289ff4f366b2f79d0be237c13de91ad913d8319b613a1793617b58e45f1c3d",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:27": {
+    "hash": "508a148f69c0df8a819259f022ab57adf8ca5941c888f6708c1caf6b20ede267",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:28": {
+    "hash": "fd3435b28f881ef37fbecee81632e5567cd8d23f7938da2f4231239d4d04b2dc",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:29": {
+    "hash": "dfca1ceb51c82b3b73a6e2a7be313c4e97a26d788abf8e519ad803f09ba41230",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:30": {
+    "hash": "1774b7640a4dd6f070ee7f9c5606824ddf66782590bf949e21b82614839fd709",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:31": {
+    "hash": "c2b31a92afaa62943aace62069f500b87e77acd3d06d0fa0f0338ae358187743",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:32": {
+    "hash": "18bfcbbd524b2be4f23b79020457ea5a14d5fd4c951647cd3258992cc12319ba",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:33": {
+    "hash": "9fb6f31a600aa638ca91060ef288aa16d4f32a991a9c05dc4ee84ef2a059e263",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:34": {
+    "hash": "b0837766c119532999c68f2b4e46ebbc19a4a3da4c6767c9569f4c24262ba159",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:35": {
+    "hash": "afda509af9b3e42e73668e6580ccce37ebecd47796a36770ab3f2532ebeeaaa6",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:36": {
+    "hash": "b06461ecc6c5b79d474e932c714cec896a04034d80f6efb01e605613301ac97b",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:37": {
+    "hash": "34cc791a147cc8f9e67f655f04aa7e6face5c91aa014c1cccde31f294c3a42b9",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:38": {
+    "hash": "7caeedd3198f49c209c458c15198b7d9d7a0457ec26066aec8646915ff709780",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:39": {
+    "hash": "e6950fe70b70db7f9e76b652a0c10ce9d8d2d90bf88d9493a966ccc33b2066f4",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:40": {
+    "hash": "495f5cd2212ea79a5c0426724144e82bfc4e90e4023622f345d2971252c522e5",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:41": {
+    "hash": "8791bf36fce1cb76d54d55c56a43b8b3cf5c8b81fef308d072198ef331e9eb76",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:42": {
+    "hash": "aa05f4e9e42a7a2724dbc04e6133f47032646fc9660af437f531230b815143d5",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:43": {
+    "hash": "39a3aebc8d92e4c6f4535e030c27f11ea39deedfb35fd621e53da1c4261df163",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:44": {
+    "hash": "55ac95e09693bb80216c6162c5b909f71fdf537bdeb76479e2cefbc6b819d4f6",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:45": {
+    "hash": "91f2b707fbcc95ebe63163b2f909b9c031f2fc13274456db3fb89aaf7f5f2804",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:46": {
+    "hash": "894906f9436bee47cc98731934466c5b953dff897b31090e6f73a821712cdcd5",
+    "updatedAt": "2026-12-07"
+  },
+  "prefecture:47": {
+    "hash": "258dddbe267ecfa6d7f3b908cb888c6c7a83085054c9e8f49fe7faf699c51d06",
+    "updatedAt": "2026-12-07"
   }
 }

@@ -1,0 +1,170 @@
+---
+/** 都道府県ごとのページ：その都道府県の衆議院の小選挙区・比例代表ブロック、参議院の選挙区と、現職の議員 */
+import type { District, Membership, Prefecture } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import EntityPage from "../../../components/EntityPage.astro";
+import { currentMembers, ds, factionOf, get, lastmodOf, personById } from "../../../lib/data.ts";
+import { urls } from "../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.prefectures.map((prefecture) => ({
+    params: { code: prefecture.code },
+    props: { prefecture },
+  }))) satisfies GetStaticPaths;
+
+const { prefecture } = Astro.props as { prefecture: Prefecture };
+const NO_DATA = "データなし";
+
+const inPref = (d: District) => d.prefCodes.includes(prefecture.code);
+const byNumber = (a: District, b: District) => (a.number ?? 0) - (b.number ?? 0);
+const kokkai = ds.chambers.filter((c) => c.assemblyId === "kokkai");
+
+// 選挙区ごとの現職議員
+const membersByDistrict = new Map<string, Membership[]>();
+for (const chamber of kokkai) {
+  for (const m of currentMembers(chamber)) {
+    const id = m.districtId.value;
+    if (id) membersByDistrict.set(id, [...(membersByDistrict.get(id) ?? []), m]);
+  }
+}
+const membersOf = (d: District) =>
+  (membersByDistrict.get(d.id) ?? []).map((m) => ({
+    person: get(personById, m.personId),
+    faction: factionOf(m),
+  }));
+
+const sections = kokkai.map((chamber) => {
+  const ds_ = ds.districts.filter((d) => d.chamberId === chamber.id && inPref(d));
+  return {
+    chamber,
+    local: ds_
+      .filter((d) => d.kind === "single-member" || d.kind === "councillor-prefectural")
+      .sort(byNumber),
+    blocks: ds_.filter((d) => d.kind === "pr-block"),
+  };
+});
+const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 0;
+---
+
+<EntityPage
+  title={`${prefecture.name}の国会議員と選挙区｜議会レンズ`}
+  description={`${prefecture.name}の衆議院の小選挙区（${smd}区）・比例代表ブロックと参議院の選挙区、それぞれの現職の国会議員の一覧です。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "地図から探す", href: urls.map() },
+    { name: prefecture.name, href: urls.prefecture(prefecture) },
+  ]}
+  heading={`${prefecture.name}の国会議員`}
+  lead={`${prefecture.name}の選挙区と、その現職の議員です。住所によって選挙区が分かれる市区町村もあるので、自分の選挙区は郵便番号から確かめてください。`}
+  updatedAt={lastmodOf(`prefecture:${prefecture.code}`)}
+>
+  {
+    sections.map(({ chamber, local, blocks }) => (
+      <section class="card" aria-labelledby={`h-${chamber.slug}`}>
+        <h2 id={`h-${chamber.slug}`} class="card-title">
+          {chamber.name}
+        </h2>
+        {local.length === 0 ? (
+          <p class="sub">{NO_DATA}</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">{`${prefecture.name}の${chamber.name}の選挙区と現職議員`}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">選挙区</th>
+                  <th scope="col">現職の議員（会派）</th>
+                </tr>
+              </thead>
+              <tbody>
+                {local.map((d) => {
+                  const ms = membersOf(d);
+                  return (
+                    <tr>
+                      <th scope="row">
+                        <a href={urls.district(d)}>{d.name}</a>
+                        {d.prefCodes.length > 1 && <span class="sub small">（合区）</span>}
+                      </th>
+                      <td>
+                        {ms.length === 0 ? (
+                          <span class="sub">{NO_DATA}</span>
+                        ) : (
+                          <ul class="names">
+                            {ms.map(({ person, faction }) => (
+                              <li>
+                                <a href={urls.member(person)}>{person.name.value ?? NO_DATA}</a>
+                                <span class="sub small">（{faction?.shortName ?? NO_DATA}）</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {blocks.map((b) => (
+          <p class="block">
+            比例代表：{prefecture.name}は<a href={urls.district(b)}>{b.name}</a>
+            （定数 {b.seats.value ?? NO_DATA}、現職 {membersOf(b).length}人）に含まれます。
+          </p>
+        ))}
+        {chamber.slug === "sangiin" && (
+          <p class="small sub">参議院の比例代表は全国で1つの区域です。</p>
+        )}
+      </section>
+    ))
+  }
+
+  <section class="card">
+    <p class="links">
+      <a class="btn" href={urls.area()}>郵便番号から自分の選挙区を調べる</a>
+      <a class="btn" href={urls.map()}>ほかの都道府県を見る</a>
+    </p>
+  </section>
+</EntityPage>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .names {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .block {
+    margin-top: 12px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+  }
+</style>

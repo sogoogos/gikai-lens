@@ -44,6 +44,7 @@ const examples = isSample
         郵便番号検索には JavaScript が必要です。<a href={urls.districts(shugiin)}>選挙区の一覧</a>からも探せます。
       </p>
     </noscript>
+    <p class="small to-map">郵便番号が分からないときは、<a href={urls.map()}>地図から都道府県を選ぶ</a>こともできます。</p>
   </section>
   <section class="card small sub">
     <h2 class="card-title">この結果について</h2>
@@ -56,6 +57,9 @@ const examples = isSample
 </EntityPage>
 
 <style>
+  .to-map {
+    margin: 12px 0 0;
+  }
   .notes {
     margin: 0;
     padding-left: 1.2em;

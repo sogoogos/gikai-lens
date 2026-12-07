@@ -1467,6 +1467,10 @@
     "hash": "fd3b3e6c6613b241ae2638767b3223c3be96e56f2a9ebf0953f3c43b1631bd73",
     "updatedAt": "2026-12-01"
   },
+  "map": {
+    "hash": "df65ebf63b8edc86fd860f4b7e86e1d4932b7cc27642dd885c2ab374b922b16f",
+    "updatedAt": "2026-12-01"
+  },
   "member:m1": {
     "hash": "3e40295160bc2f786faabad5ffd0b147b0111718efcbb19bcbd2e6b6c6e57f93",
     "updatedAt": "2026-12-01"
@@ -4325,6 +4329,54 @@
   },
   "postal": {
     "hash": "c5135d7db4b0e389fe77995820d2274ff0fac533098ef4fd1e5ac7782629f35e",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:01": {
+    "hash": "5b7899caa0c7c13fa420571d3f5ec1b6ca0467dff56ee32b0edd5960be101c28",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:02": {
+    "hash": "3be11638210394aaadd3fbf585f73c2d9230be059769aaeeadb8f880a20eb213",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:03": {
+    "hash": "633750bbad382faa5efab10429234c94cadc953b2578e7bd00100a616d62a02a",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:04": {
+    "hash": "399113eb7c1d5927707552d668b5afa344cb03d83638be8d98eafc3f4872542d",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:05": {
+    "hash": "b571bcb13906b63c36a7c713ef020bc22fde7650a999a427d9c550307011f401",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:06": {
+    "hash": "5533a434866af7bbdc20dc80f6f98eee5d53869707a56e92ce0ee07857ac701e",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:07": {
+    "hash": "b5fafaa80023d84faa695fd4beeff6f109188e39d0313ce8ce3cd4caabfb2b6a",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:08": {
+    "hash": "c110bc9daf0b149f47d358714f2038913677ec4a3d88e6138b36f9e53a81b530",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:09": {
+    "hash": "aad0a363829d6db3c8e61da6771c9b3b88f0f6427e31bf1c8dae08691c666a36",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:10": {
+    "hash": "1c1a509896f2678c62899f55bf3ee6e8895fa8db5f00cf3d8ec3234461dd4c48",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:11": {
+    "hash": "85554ea9932aeaf8e0d94a48eee95aa21a72f21b6c2cf26b05785ab9f08ab6ed",
+    "updatedAt": "2026-12-01"
+  },
+  "prefecture:12": {
+    "hash": "34db02241e7268ec4df0b0fee1eaf17634548210f8014336f2e254f228907d23",
     "updatedAt": "2026-12-01"
   }
 }
