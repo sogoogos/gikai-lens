@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { ageRange, exactAge } from "../src/age.ts";
+import { ageRange, ageText, exactAge } from "../src/age.ts";
 import { kanaToRomajiSlug, personSlug } from "../src/romaji.ts";
+
+describe("ageText", () => {
+  it("満年齢が決まれば1つ、生年だけ・生年月だけで決まらなければ幅、分からなければ null", () => {
+    expect(ageText("1954-06-10", "2026-12-07")).toBe("72");
+    expect(ageText("1954-06", "2026-12-07")).toBe("72");
+    // 生年月が基準日と同じ月だと、その月の誕生日の前か後かで1歳違う
+    expect(ageText("1954-12", "2026-12-07")).toBe("71〜72");
+    expect(ageText("1960", "2026-12-07")).toBe("65〜66");
+    expect(ageText(null, "2026-12-07")).toBeNull();
+  });
+});
 
 describe("ageRange", () => {
   it("誕生日の前日・当日", () => {

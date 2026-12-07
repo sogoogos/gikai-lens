@@ -4,10 +4,10 @@
  */
 import {
   affiliationAt,
+  ageText,
   checkIntegrity,
   compareKana,
   currentMemberships,
-  exactAge,
   seatCountAt,
 } from "@gikai-lens/core";
 import { loadDataset } from "@gikai-lens/core/node";
@@ -133,8 +133,9 @@ export function districtOf(m: Membership): District | null {
   return m.districtId.value ? (districtById.get(m.districtId.value) ?? null) : null;
 }
 
-export function ageOf(p: Person): number | null {
-  return exactAge(p.birthDate.value, refDate);
+/** 年齢の表示用の文字（「72」、生年だけなどで決まらなければ「65〜66」）。分からなければ null */
+export function ageOf(p: Person): string | null {
+  return ageText(p.birthDate.value, refDate);
 }
 
 export function currentMembers(chamber: Chamber): Membership[] {

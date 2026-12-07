@@ -104,6 +104,48 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     });
   }
 
+  // 地図（都道府県のタイル）と都道府県ごとのページ：その都道府県の選挙区と現職議員
+  const districtMembers = new Map<
+    string,
+    { personId: string; name: string | null; factionId: string | null }[]
+  >();
+  for (const chamber of ds.chambers) {
+    for (const m of currentMemberships(ds, chamber.id, refDate)) {
+      const id = m.districtId.value;
+      if (!id) continue;
+      districtMembers.set(id, [
+        ...(districtMembers.get(id) ?? []),
+        {
+          personId: m.personId,
+          name: nameOf(m.personId),
+          factionId: affiliationAt(m, refDate)?.factionId ?? null,
+        },
+      ]);
+    }
+  }
+  for (const pref of ds.prefectures) {
+    out.set(`prefecture:${pref.code}`, {
+      prefecture: pref,
+      districts: ds.districts
+        .filter((d) => d.prefCodes.includes(pref.code))
+        .map((d) => ({
+          id: d.id,
+          name: d.name,
+          kind: d.kind,
+          seats: d.seats.value,
+          members: districtMembers.get(d.id) ?? [],
+        })),
+    });
+  }
+  out.set(
+    "map",
+    ds.prefectures.map((p) => ({
+      code: p.code,
+      name: p.name,
+      districts: ds.districts.filter((d) => d.prefCodes.includes(p.code)).map((d) => d.id),
+    })),
+  );
+
   out.set("postal", ds.postal);
   return out;
 }

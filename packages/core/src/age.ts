@@ -30,6 +30,16 @@ export function ageRange(
   return { min: exact(12, 31), max: exact(1, 1) };
 }
 
+/**
+ * 年齢の表示用の文字（「歳」は付けない）。満年齢が1つに決まれば「72」、
+ * 生年だけ・生年月だけで決まらなければ幅で「65〜66」。生年月日が分からなければ null
+ */
+export function ageText(birth: string | null | undefined, refDate: string): string | null {
+  const r = ageRange(birth, refDate);
+  if (!r) return null;
+  return r.min === r.max ? String(r.min) : `${r.min}〜${r.max}`;
+}
+
 /** 範囲が1点に定まるときだけ年齢を返す */
 export function exactAge(birth: string | null | undefined, refDate: string): number | null {
   const r = ageRange(birth, refDate);

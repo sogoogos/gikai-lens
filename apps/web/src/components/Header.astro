@@ -15,6 +15,11 @@ const nav = [
     label: "議員を探す",
     match: (p: string) => p.includes("/members/"),
   },
+  {
+    href: urls.map(),
+    label: "地図",
+    match: (p: string) => p.startsWith("/kokkai/map/") || p.startsWith("/kokkai/prefectures/"),
+  },
   { href: urls.area(), label: "地元の代表", match: (p: string) => p.startsWith("/area/") },
 ];
 ---
