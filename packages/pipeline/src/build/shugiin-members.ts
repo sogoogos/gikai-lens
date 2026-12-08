@@ -2,17 +2,21 @@
  * 衆議院のウェブサイトから、議員（人・在職）と会派を作る（取得・読み込み・突き合わせ）。
  * 取得の条件は docs/plan.md の決定事項19（同じホストへの間隔は3秒以上。fetcher の設定で守る）。
  */
-import type {
-  District,
-  Election,
-  Faction,
-  Membership,
-  Person,
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  type District,
+  type Election,
+  type Faction,
+  type Membership,
+  type Person,
   Role,
   Source,
 } from "@gikai-lens/schema";
+import { z } from "zod";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { sameContent } from "../normalize/kokkai-dataset.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildShugiinMembers,
@@ -59,6 +63,48 @@ export function profileDue(personId: string, today: string): boolean {
   return Number(personId.slice(1)) % 7 === day % 7;
 }
 
+/** マージ前の夜間のデータのうち、取得し直す議員を決めるのに使うもの（値には使わない） */
+export interface PendingNightly {
+  sources: Source[];
+  roles: Role[];
+}
+
+/**
+ * マージ前の夜間のデータ（data/nightly）から、週1回の日でなくても、マージされるまで毎晩取り直す議員を決める。
+ * 値はマージ前のデータからは使わず、取り直したものを使う（週1回しか取得しない議員の変更が、翌晩の Pull Request から
+ * 消えないように。#45）。
+ * - 議員プロフィールの出典（読み取った事実のハッシュ）が main と違い、マージ前のデータの側で取得し直したもの
+ *   （取得日が main より新しいもの）。main の側だけが変わったとき（別の PR をマージしたときなど）は数えない
+ * - main にいない議員の出典（新しい議員）
+ * - 議長・副議長に就いている議員。肩書はプロフィールの見出しからしか分からず、出典のハッシュに入らないため
+ */
+export function pendingProfileChanges(prevSources: Source[], pending: PendingNightly): Set<string> {
+  const prev = new Map(prevSources.map((s) => [s.id, s]));
+  const prefix = SHUGIIN_SOURCE_IDS.profile("");
+  const out = new Set<string>();
+  for (const s of pending.sources) {
+    if (!s.id.startsWith(prefix)) continue;
+    const p = prev.get(s.id);
+    if (!p || (!sameContent(p, s) && s.retrievedAt > p.retrievedAt))
+      out.add(s.id.slice(prefix.length));
+  }
+  for (const r of pending.roles) if (r.kind === "chamber" && r.to === null) out.add(r.personId);
+  return out;
+}
+
+/** マージ前の夜間のデータ（data/normalized の形）から、出典と役職だけを読む */
+export async function readPendingNightly(dir: string): Promise<PendingNightly> {
+  const read = async <T>(file: string, schema: z.ZodType<T>): Promise<T> => {
+    const parsed = schema.safeParse(JSON.parse(await readFile(join(dir, file), "utf8")));
+    if (!parsed.success) throw new Error(`${file} の形が違う`);
+    return parsed.data;
+  };
+  return {
+    sources: await read("sources.json", z.array(Source)),
+    roles: await read("roles.json", z.array(Role)),
+  };
+}
+
 /** fetcher に設定する、衆議院のサイトへの間隔 */
 export const SHUGIIN_HOST_INTERVAL = { [SHUGIIN_SITE.host]: SHUGIIN_SITE.minIntervalMs };
 
@@ -79,8 +125,10 @@ export async function buildShugiinMembersFromSite(
     today: string;
     /** 議員プロフィールを全員分読み直す（読み取りのルールを変えたときなど。同じ日に取得済みの原本があればそれを使う） */
     allProfiles?: boolean;
+    /** マージ前の夜間のデータ（議員プロフィールが変わった議員などを、今夜も取り直すため。#45） */
+    pending?: PendingNightly;
   },
-): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number }> {
+): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number; pendingProfiles: number }> {
   if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
     throw new Error(`衆議院のサイトへの間隔が ${SHUGIIN_SITE.minIntervalMs} ミリ秒より短い`);
   let fetched = 0;
@@ -132,9 +180,19 @@ export async function buildShugiinMembersFromSite(
   const chamberRoleHolders = new Set(
     prev.roles.filter((r) => r.kind === "chamber" && r.to === null).map((r) => r.personId),
   );
+  const pending = pendingProfileChanges(prev.sources, ctx.pending ?? { sources: [], roles: [] });
+  let pendingProfiles = 0;
   const fromPrevious = (m: ListedMember): Fetched<ProfileFacts> | null => {
     const p = prevByName.get(`${m.name}|${m.nameKana}`);
-    if (ctx.allProfiles || !p || chamberRoleHolders.has(p.id) || profileDue(p.id, ctx.today))
+    if (p && pending.has(p.id) && !chamberRoleHolders.has(p.id) && !profileDue(p.id, ctx.today))
+      pendingProfiles++;
+    if (
+      ctx.allProfiles ||
+      !p ||
+      chamberRoleHolders.has(p.id) ||
+      pending.has(p.id) ||
+      profileDue(p.id, ctx.today)
+    )
       return null;
     const ms = prevCurrent.get(p.id);
     const src = prevSources.get(SHUGIIN_SOURCE_IDS.profile(p.id));
@@ -193,5 +251,5 @@ export async function buildShugiinMembersFromSite(
     prev: ctx.prev,
     factionSlugs: SHUGIIN_FACTION_SLUGS,
   });
-  return { ...built, fetched, reusedProfiles };
+  return { ...built, fetched, reusedProfiles, pendingProfiles };
 }

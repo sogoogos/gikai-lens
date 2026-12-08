@@ -9,6 +9,8 @@
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
+ * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
+ *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
  * --all-speeches：発言件数を、数え直す期限や1回の上限によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
@@ -27,7 +29,11 @@ import { z } from "zod";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
-import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
+import {
+  buildShugiinMembersFromSite,
+  readPendingNightly,
+  SHUGIIN_HOST_INTERVAL,
+} from "../build/shugiin-members.ts";
 import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { readCuratedPdfText } from "../curated/pdf-text.ts";
@@ -97,6 +103,7 @@ const { values: args } = parseArgs({
   options: {
     out: { type: "string", default: "data/normalized" },
     "all-profiles": { type: "boolean", default: false },
+    pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
   },
 });
@@ -405,6 +412,16 @@ for (const s of el.skipped) console.log(`  取り込まない：${s}`);
 // 8. 衆議院の議員と会派（衆議院のウェブサイト）
 console.log("\n衆議院の議員と会派（衆議院のウェブサイト）：");
 const prevDs = await loadDataset(outDir).catch(() => null);
+// マージ前の夜間のデータ（--pending）。取得し直す議員を決めるための出典と役職だけを読む。
+// 読めなければ使わない（ほかのファイルのスキーマの変更には影響されない）
+const pending = args.pending
+  ? await readPendingNightly(resolve(repoRoot, args.pending)).catch((e: unknown) => {
+      console.log(
+        `  ！ マージ前の夜間のデータが読めないので使わない（${e instanceof Error ? e.message.split("\n")[0] : String(e)}）`,
+      );
+      return undefined;
+    })
+  : undefined;
 const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
@@ -417,10 +434,11 @@ const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   },
   today: new Date().toISOString().slice(0, 10),
   allProfiles: args["all-profiles"],
+  pending,
 });
 for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
-  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
+  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`,
 );
 
 // 8a. 衆議院議員総選挙の候補者ごとの結果（総務省の速報結果の PDF・Excel）。直近の回は議員と結び、

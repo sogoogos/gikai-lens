@@ -52,9 +52,41 @@ jobs:
       - name: 前回のデータを控える
         run: cp -R data/normalized "$RUNNER_TEMP/prev"
 
+      # マージ前の夜間のデータ（data/nightly）。値は使わず、議員プロフィールが変わった議員と議長・副議長を、
+      # 週1回の日でなくても今夜取り直すためだけに使う（週1回しか取得しない議員の変更が、翌晩の Pull Request から消えないように）。
+      # 確かめられなかったとき（API の一時的な失敗など）は、警告を出して、使わずに取り込む
+      - name: マージ前の夜間のデータがあるか確かめる
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/branches/data/nightly" --jq .name 2>&1); then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$out" | grep -q "HTTP 404"; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::マージ前の夜間のデータがあるか確かめられなかったので、今夜は使わずに取り込む（${out}）"
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 取り出すのは出典と役職のファイルだけ（ほかのファイルやスクリプトは取り出さない）
+      - name: マージ前の夜間のデータを受け取る
+        if: steps.pending.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data/nightly
+          path: pending
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/normalized/sources.json
+            /data/normalized/roles.json
+
       # 取得した原本（data/raw/）はこの実行の中だけで使い、どこにも残さない
       - name: 公式の出典から取り込む
-        run: pnpm data:build
+        env:
+          PENDING: ${{ steps.pending.outputs.exists == 'true' && 'pending/data/normalized' || '' }}
+        run: pnpm data:build ${PENDING:+--pending "$PENDING"}
 
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |
