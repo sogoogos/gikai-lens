@@ -1,6 +1,7 @@
 ---
 import * as doc from "../../../../../docs/external-transmission.md";
 import DocPage from "../../components/DocPage.astro";
+import { analyticsEnabled } from "../../lib/data.ts";
 
 const { title, description, draft } = doc.frontmatter as {
   title: string;
@@ -10,5 +11,19 @@ const { title, description, draft } = doc.frontmatter as {
 ---
 
 <DocPage title={title} description={description} path="/about/external-transmission/" draft={draft}>
+  {
+    // 解析を設定していないビルドでは、下の「Cloudflare Web Analytics」の送信はしていないことを先に書く
+    !analyticsEnabled && (
+      <p class="card notice" slot="before" role="note">
+        いまは、アクセス解析（下の「Cloudflare Web Analytics」）を使っていません。このサイトのページには解析のための仕組みが入っておらず、閲覧者の情報を解析のために送っていません。使い始めたら、この表示は消えます。
+      </p>
+    )
+  }
   <doc.Content />
 </DocPage>
+
+<style>
+  .notice {
+    font-size: 14px;
+  }
+</style>

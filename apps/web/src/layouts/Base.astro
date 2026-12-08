@@ -11,7 +11,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import SampleBanner from "../components/SampleBanner.astro";
 import Seo, { type Crumb } from "../components/Seo.astro";
-import { isSample } from "../lib/data.ts";
+import { analyticsEnabled } from "../lib/data.ts";
 
 interface Props {
   title: string;
@@ -30,7 +30,6 @@ interface Props {
 }
 
 const { breadcrumbs = [], updatedAt, searchable = false, searchTitle, ...seo } = Astro.props;
-const showAnalytics = !isSample && siteConfig.cfWebAnalyticsToken !== "";
 ---
 
 <!doctype html>
@@ -46,7 +45,7 @@ const showAnalytics = !isSample && siteConfig.cfWebAnalyticsToken !== "";
         Cloudflare Web Analytics のビーコン（本番のみ）。配信元がファイルを随時更新するため SRI は付けられない。
         代わりに CSP で送信先を cloudflareinsights.com に限定している（astro.config.mjs）。
       */
-      showAnalytics && (
+      analyticsEnabled && (
         <script
           is:inline
           defer

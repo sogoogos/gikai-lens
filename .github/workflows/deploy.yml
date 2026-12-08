@@ -1,10 +1,12 @@
 name: サイトの公開
 
 # CI が通った main を、Cloudflare Pages に公開する。
-# いまはサンプルデータ（架空）のビルド（バナーあり・検索エンジンに載せない・アクセス解析なし）。
+# 実データ（data/normalized）のビルド（検索エンジンに載せる。決定事項17）。
 # 必要な設定（Settings → Secrets and variables → Actions）：
 #   Secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
-#   Variables：SITE_URL（公開アドレス。https://gikai-lens.pages.dev、独自ドメインを付けたあとは https://gikai-lens.org）
+#   Variables：SITE_URL（公開アドレス。https://gikai-lens.org）
+#              OPERATOR_NAME・CONTACT_EMAIL（運営者情報の屋号と連絡先。ないときは公開しない）
+#              CF_WEB_ANALYTICS_TOKEN（Cloudflare Web Analytics のトークン。ないときは解析のビーコンを入れない）
 #
 # 2つのジョブに分けている。サイトのビルドで動くコード（依存パッケージを含む）に、Cloudflare のトークンを渡さないため：
 #   build  … 依存パッケージを入れてサイトをビルドする。Secrets は使わない
@@ -40,7 +42,19 @@ jobs:
     timeout-minutes: 20
     env:
       SITE_URL: ${{ vars.SITE_URL }}
+      DATA_DIR: data/normalized
+      OPERATOR_NAME: ${{ vars.OPERATOR_NAME }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
     steps:
+      # 実データのサイトは運営者情報（屋号と連絡先）を載せて公開する（決定事項17）
+      - name: 設定の確認
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$OPERATOR_NAME" ] || [ -z "$CONTACT_EMAIL" ]; then
+            echo "::error::Variables に SITE_URL・OPERATOR_NAME・CONTACT_EMAIL を設定してください"
+            exit 1
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.COMMIT }}
@@ -56,8 +70,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: ビルド（サンプルデータ）
+      - name: ビルド（実データ）
         run: pnpm build
+
+      # サンプルのビルドを公開しないための確かめ（サンプルは robots.txt ですべてのクロールを拒否する）
+      - name: 実データのビルドか
+        run: |
+          grep -qx "Allow: /" apps/web/dist/robots.txt
 
       - name: ビルド結果を次のジョブへ渡す
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

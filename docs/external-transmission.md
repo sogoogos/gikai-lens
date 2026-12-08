@@ -1,7 +1,6 @@
 ---
 title: 外部送信について
 description: 議会レンズを閲覧したときに、閲覧者の情報がどこに送られるか。
-draft: true
 ---
 
 # 外部送信について
@@ -23,12 +22,14 @@ draft: true
 
 | 項目 | 内容 |
 |---|---|
-| 送信先 | Cloudflare, Inc. |
+| 送信先 | Cloudflare, Inc.（このサイトの `/cdn-cgi/rum`、または `cloudflareinsights.com`） |
 | 目的 | ページごとの閲覧数、参照元、国、表示速度の把握 |
-| 送信される情報 | 閲覧したページの URL、参照元の URL、ブラウザの種類、表示にかかった時間 など（Cookie や端末の指紋採取は使われません） |
+| 送信される情報 | 閲覧したページの URL（`?` 以降の文字列は記録されません）、参照元、ページの表示にかかった時間などの計測値。Cloudflare の集計では、国・ブラウザ・OS・端末の種類（パソコン・スマートフォンなど）ごとに数えられます |
+| 使わないもの | Cookie や localStorage など、ブラウザに情報を残す仕組みは使われません。解析のために、IP アドレスやブラウザの情報から閲覧者を見分けること（フィンガープリント）もされません |
+| 保存 | 送られた計測値は、7日間はそのまま保存され、その後は約10%に間引いて集計されます。運営者が見られるのは過去6か月分の集計です |
 | 相手方のプライバシーポリシー | https://www.cloudflare.com/privacypolicy/ |
 
-※ 送信される項目の正確な一覧は、公開前に Cloudflare の資料で確認して更新します。
+上の内容は、Cloudflare の資料（[Web Analytics について](https://developers.cloudflare.com/web-analytics/about/)・[データの集め方](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)・[よくある質問](https://developers.cloudflare.com/web-analytics/faq/)・[製品の説明](https://www.cloudflare.com/web-analytics/)）で確かめたものです（2026年12月8日）。解析で見るのはページ単位の閲覧数だけで、議場レンズの切り替えなどの操作は計測していません。
 
 ### サイトの配信
 
