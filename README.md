@@ -49,12 +49,15 @@ pnpm check                     # lint・型チェック・テスト・データ�
 
 ## 公開（Cloudflare Pages）
 
-CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Pages に公開します。いまはサンプルデータ（架空）のビルドです。
+CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Pages に公開します。公開するのは実データ（`data/normalized`）のビルドです。
 
 必要な設定（GitHub の Settings → Secrets and variables → Actions）：
 
 - Secrets：`CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集権限を持つ API トークン）、`CLOUDFLARE_ACCOUNT_ID`
-- Variables：`SITE_URL`（公開アドレス。独自ドメインを付けるまでは `https://gikai-lens.pages.dev`、付けたあとは `https://gikai-lens.org`）
+- Variables：
+  - `SITE_URL`（公開アドレス。`https://gikai-lens.org`）
+  - `OPERATOR_NAME`・`CONTACT_EMAIL`（運営者情報の屋号と連絡先。ないときは公開の処理を止める）
+  - `CF_WEB_ANALYTICS_TOKEN`（Cloudflare Web Analytics のトークン。ないときは解析のビーコンを入れず、「外部送信について」のページに使っていないと書く）
 
 Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初の公開のときに作ります。
 

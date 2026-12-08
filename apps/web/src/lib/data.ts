@@ -24,6 +24,7 @@ import type {
   Source,
   Sourced,
 } from "@gikai-lens/schema";
+import { siteConfig } from "../../../../gikai-lens.config.ts";
 
 const dir = process.env.GIKAI_DATA_DIR_ABS;
 if (!dir) throw new Error("GIKAI_DATA_DIR_ABS が未設定（astro.config.mjs で設定される）");
@@ -33,6 +34,8 @@ export const ds = await loadDataset(dir);
 /** データの基準日（年齢・在職の判定に使う） */
 export const refDate = ds.manifest.generatedAt;
 export const isSample = ds.manifest.mode === "sample";
+/** アクセス解析（Cloudflare Web Analytics）のビーコンを入れるか（実データで、トークンを設定したときだけ） */
+export const analyticsEnabled = !isSample && siteConfig.cfWebAnalyticsToken !== "";
 
 const problems = checkIntegrity(ds, refDate);
 if (problems.length > 0) {

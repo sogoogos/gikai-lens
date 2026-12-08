@@ -65,3 +65,9 @@ jobs:
 
       - name: Lighthouse CI（アクセシビリティ・パフォーマンス）
         run: pnpm dlx @lhci/cli@0.16.1 autorun
+
+      # 公開（deploy.yml）は実データでビルドする。夜間の更新の Pull Request などで、実データのビルドが通らなくなっていないかをマージの前に確かめる
+      - name: ビルド（実データ。公開と同じ）
+        run: pnpm build
+        env:
+          DATA_DIR: data/normalized

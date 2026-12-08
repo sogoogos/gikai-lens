@@ -24,6 +24,7 @@ const { title, description, path, draft = false } = Astro.props;
 >
   <div class="container page">
     {draft && <DraftNotice />}
+    <slot name="before" />
     <article class="card prose">
       <slot />
     </article>
