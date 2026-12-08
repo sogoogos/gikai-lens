@@ -18,6 +18,28 @@ describe("サンプルデータ生成器", () => {
     expect(checkIntegrity(ds, SAMPLE_DATE)).toEqual([]);
   });
 
+  it("候補者の名前・党派に本名の括弧書きや読めない字があれば、参照整合性のエラーにする", () => {
+    const [first, ...rest] = ds.candidateResults;
+    if (!first) throw new Error("サンプルに候補者がない");
+    const withRealName = { ...first, name: `${first.name}(見本 花子)` };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [withRealName, ...rest] }, SAMPLE_DATE).join("\n"),
+    ).toContain("入るはずのない字（「(」・「)」）");
+    const unreadable = { ...first, party: `（${String.fromCodePoint(0xfffd)}党）` };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [unreadable, ...rest] }, SAMPLE_DATE).join("\n"),
+    ).toContain("U+FFFD");
+    const control = { ...first, name: `${first.name}${String.fromCodePoint(0)}` };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [control, ...rest] }, SAMPLE_DATE).join("\n"),
+    ).toContain("U+0000");
+    // 本人届出の党派の外側の括弧はよい
+    const bracketParty = { ...first, party: "（無所属）" };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [bracketParty, ...rest] }, SAMPLE_DATE),
+    ).toEqual([]);
+  });
+
   it("毎回同じ結果になる", () => {
     expect(generateSampleDataset()).toEqual(ds);
   });

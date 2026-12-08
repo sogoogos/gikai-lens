@@ -1,0 +1,186 @@
+---
+/**
+ * 選挙区ページの、直近の選挙の候補者ごとの結果（docs/plan.md の決定事項16）。
+ * 小選挙区は候補者全員を得票の多い順に（得票数の棒はすべて同じ色）、
+ * 比例代表のブロックは当選人を資料の順に出す。
+ */
+import type { CandidateResult, District, Election } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { districtById, ds, get, personById } from "../lib/data.ts";
+import { formatDate } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  district: District;
+  election: Election;
+  results: CandidateResult[];
+  c: Citations;
+}
+const { district, election, results, c } = Astro.props;
+const single = district.kind === "single-member";
+const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
+const fmtVotes = (n: number) =>
+  new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
+
+const rows = single ? [...results].sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0)) : results;
+const max = Math.max(1, ...rows.map((r) => r.votes ?? 0));
+const memberLink = (r: CandidateResult) => {
+  const p = r.personId ? personById.get(r.personId) : undefined;
+  return p ? urls.member(p) : null;
+};
+// 小選挙区の落選者のうち、比例代表で当選した人（同じブロックの当選人の表に、同じ党派・届出の名前で、重複立候補として載っている）
+const prWinnerOf = (r: CandidateResult) =>
+  ds.candidateResults.find(
+    (x) =>
+      x.electionId === r.electionId &&
+      x.kind === "pr-block" &&
+      x.dualCandidacy &&
+      x.districtId === district.parentId &&
+      x.party === r.party &&
+      x.name === r.name,
+  );
+// 比例代表の当選人が落選した小選挙区
+const lostIn = (r: CandidateResult) => {
+  const x = ds.candidateResults.find(
+    (y) =>
+      y.electionId === r.electionId &&
+      y.kind === "single-member" &&
+      !y.elected &&
+      y.dualCandidacy &&
+      y.party === r.party &&
+      y.name === r.name &&
+      get(districtById, y.districtId).parentId === district.id,
+  );
+  return x ? get(districtById, x.districtId) : null;
+};
+const sourceIds = [...new Set(rows.map((r) => r.sourceId))];
+const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));
+const hasBracketParty = rows.some((r) => /^（.+）$/.test(r.party));
+const headingId = `candidates-${election.id}`;
+---
+
+<section class="card" aria-labelledby={headingId}>
+  <h2 id={headingId} class="card-title">
+    {single ? `${election.name}の結果` : `${election.name}の比例代表の当選人（${rows.length}人）`}
+  </h2>
+  <p class="small sub lead">
+    {formatDate(election.date)}執行。{single ? "候補者を得票の多い順に並べています。" : "資料の順に並べています。"}
+    {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby={headingId}>
+    <table class="data cand">
+      <caption class="visually-hidden">
+        {single ? `${district.name}の候補者ごとの得票数` : `${district.name}の比例代表の当選人`}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">届出の名前</th>
+          <th scope="col">党派</th>
+          {
+            single ? (
+              <>
+                <th scope="col">新前元</th>
+                <th scope="col" class="r">得票数</th>
+                <th scope="col">当落</th>
+                <th scope="col">比例代表との重複立候補</th>
+              </>
+            ) : (
+              <th scope="col">小選挙区との重複立候補</th>
+            )
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => {
+            const href = memberLink(r);
+            const lost = single ? null : r.dualCandidacy ? lostIn(r) : null;
+            return (
+              <tr>
+                <th scope="row">{href ? <a href={href}>{r.name}</a> : r.name}</th>
+                <td>{r.party}</td>
+                {single ? (
+                  <>
+                    <td>{r.status ? STATUS[r.status] : "—"}</td>
+                    <td class="r votes">
+                      <span class="v">{r.votes === null ? "—" : fmtVotes(r.votes)}</span>
+                      <span class="bar" aria-hidden="true">
+                        <span style={`width:${(((r.votes ?? 0) / max) * 100).toFixed(1)}%`} />
+                      </span>
+                    </td>
+                    <td>{r.elected ? "当選" : prWinnerOf(r) ? "落選（比例代表で当選）" : "落選"}</td>
+                    <td>{r.dualCandidacy ? "あり" : "なし"}</td>
+                  </>
+                ) : (
+                  <td>
+                    {r.dualCandidacy ? (
+                      lost ? (
+                        <>
+                          <a href={urls.district(lost)}>{lost.name}</a>で落選（比例復活）
+                        </>
+                      ) : (
+                        "小選挙区で落選（比例復活）"
+                      )
+                    ) : (
+                      "なし（比例代表だけに立候補）"
+                    )}
+                  </td>
+                )}
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <ul class="small sub notes">
+    <li>届出の名前は、立候補の届出のとおりです（ひらがなの通称を含みます）。年齢・職業は載せていません。</li>
+    {single && <li>新前元は、総務省の資料の区分（新人・前職・元職）です。</li>}
+    {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
+    {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}
+    {!single && <li>比例代表の名簿の順位は載せていません。</li>}
+  </ul>
+</section>
+
+<style>
+  .lead {
+    margin: 0 0 12px;
+  }
+  .cand th[scope="row"] {
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .cand td,
+  .cand th {
+    vertical-align: middle;
+  }
+  .cand .r {
+    text-align: right;
+  }
+  .votes {
+    min-width: 9em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .votes .v {
+    display: block;
+  }
+  .bar {
+    display: block;
+    height: 6px;
+    margin-top: 4px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  .notes {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+  }
+</style>

@@ -14,6 +14,7 @@ import {
   committeeById,
   currentAffiliation,
   currentRolesOf,
+  districtById,
   districtOf,
   ds,
   factionById,
@@ -68,6 +69,12 @@ const speech = current ? speechStatsOf(person.id, membership.chamberId) : null;
 const election = membership.electionId
   ? ds.elections.find((e) => e.id === membership.electionId)
   : undefined;
+// 当選した選挙での、候補者としての結果（小選挙区・比例代表）
+const candidateRows = election
+  ? ds.candidateResults.filter((r) => r.personId === person.id && r.electionId === election.id)
+  : [];
+const fmtVotes = (n: number) =>
+  new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
 
 const name = person.name.value ?? NO_DATA;
 const kana = person.nameKana.value ?? "";
@@ -83,7 +90,7 @@ const c = new Citations()
   .addFrom(person.exBureaucrat)
   .addFrom(person.gender)
   .addFrom(speech?.counts)
-  .add(election?.sourceId, district?.seats.sourceId);
+  .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId);
 
 const electedViaLabel: Record<ElectedVia, string> = {
   district: "選挙区",
@@ -252,6 +259,31 @@ const breadcrumbs = [
                 <dd>
                   {election.name}（{formatDate(election.date)}）
                   <Cite c={c} sourceId={election.sourceId} />
+                </dd>
+              </>
+            )
+          }
+          {
+            candidateRows.length > 0 && (
+              <>
+                <dt>選挙の結果</dt>
+                <dd>
+                  <ul class="results">
+                    {candidateRows.map((r) => {
+                      const d = get(districtById, r.districtId);
+                      return (
+                        <li>
+                          <a href={urls.district(d)}>{d.name}</a>：
+                          {r.kind === "single-member"
+                            ? `${r.elected ? "当選" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
+                            : r.dualCandidacy
+                              ? "比例代表で当選（比例復活）"
+                              : "比例代表で当選"}
+                          <Cite c={c} sourceId={r.sourceId} />
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </dd>
               </>
             )
@@ -672,6 +704,13 @@ const breadcrumbs = [
   }
   .kv dd {
     margin: 0;
+  }
+  .results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
   }
   .history {
     margin-top: 16px;

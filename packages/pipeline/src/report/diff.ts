@@ -14,6 +14,7 @@ export type DiffInput = Pick<
   | "postal"
   | "elections"
   | "electionResults"
+  | "candidateResults"
   | "people"
   | "memberships"
   | "factions"
@@ -78,6 +79,7 @@ export function diffReport(
     postal: [],
     elections: [],
     electionResults: [],
+    candidateResults: [],
     people: [],
     memberships: [],
     factions: [],
@@ -207,10 +209,16 @@ export function diffReport(
     next.electionResults,
     (r) => `${r.electionId}|${r.party}|${r.kind}`,
   );
+  const cr = keyedDiff(
+    p.candidateResults,
+    next.candidateResults,
+    (r) => `${r.electionId}|${r.districtId}|${r.name}|${r.party}`,
+  );
   const elName = new Map(next.elections.map((e) => [e.id, e.name]));
+  const crPlace = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
   section(
     "選挙",
-    empty(el) && empty(er)
+    empty(el) && empty(er) && empty(cr)
       ? []
       : [
           ...el.added.map((e) => `- 追加：${e.name}（${e.date}）`),
@@ -228,6 +236,20 @@ export function diffReport(
                     ),
                   ),
                 ].join("、")}）`,
+              ]),
+          ...(empty(cr)
+            ? []
+            : [
+                `- 候補者ごとの結果：${count(cr)}`,
+                ...[
+                  ...cr.changed.map(
+                    ([a, b]) =>
+                      `  - ${crPlace.get(b.districtId) ?? b.districtId} ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+                  ),
+                  ...cr.removed.map(
+                    (r) => `  - 削除 ${crPlace.get(r.districtId) ?? r.districtId} ${r.name}`,
+                  ),
+                ].slice(0, LIMIT),
               ]),
         ],
   );

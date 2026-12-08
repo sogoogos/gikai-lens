@@ -6,6 +6,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   Assembly,
+  CandidateResult,
   Chamber,
   Committee,
   type Dataset,
@@ -111,17 +112,19 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   const committees: Committee[] = [];
   const memberships: Membership[] = [];
   const electionResults: ElectionPartyResult[] = [];
+  const candidateResults: CandidateResult[] = [];
   const speechStats: SpeechStats[] = [];
   for (const chamber of chambers ?? []) {
     const assembly = assemblies?.find((a) => a.id === chamber.assemblyId);
     if (!assembly) continue;
     const cd = chamberDir(assembly, chamber);
     // 発言件数のファイルはなくてもよい（取り込んでいない院・古いデータ）
-    const hasSpeech = await readFile(join(dir, `${cd}/speech-stats.json`)).then(
-      () => true,
-      () => false,
-    );
-    if (hasSpeech) {
+    const exists = (file: string) =>
+      readFile(join(dir, file)).then(
+        () => true,
+        () => false,
+      );
+    if (await exists(`${cd}/speech-stats.json`)) {
       for (const x of (await r(`${cd}/speech-stats.json`, z.array(SpeechStats))) ?? []) {
         if (x.chamberId !== chamber.id)
           problems.push(`${cd}/speech-stats.json: ${x.personId} が別の院（${x.chamberId}）`);
@@ -144,6 +147,15 @@ export async function loadDataset(dir: string): Promise<Dataset> {
       if (e && e.chamberId !== chamber.id)
         problems.push(`${cd}/election-results.json: ${x.electionId} は別の院の選挙`);
       electionResults.push(x);
+    }
+    // 候補者ごとの結果のファイルもなくてもよい（取り込んでいない院・古いデータ）
+    if (await exists(`${cd}/candidate-results.json`)) {
+      for (const x of (await r(`${cd}/candidate-results.json`, z.array(CandidateResult))) ?? []) {
+        const e = elections?.find((y) => y.id === x.electionId);
+        if (e && e.chamberId !== chamber.id)
+          problems.push(`${cd}/candidate-results.json: ${x.electionId} は別の院の選挙`);
+        candidateResults.push(x);
+      }
     }
   }
 
@@ -184,6 +196,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     parties,
     elections,
     electionResults,
+    candidateResults,
     lenses,
     factions,
     districts,
@@ -241,6 +254,12 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
       [
         `${cd}/election-results.json`,
         ds.electionResults.filter(
+          (x) => ds.elections.find((e) => e.id === x.electionId)?.chamberId === chamber.id,
+        ),
+      ],
+      [
+        `${cd}/candidate-results.json`,
+        ds.candidateResults.filter(
           (x) => ds.elections.find((e) => e.id === x.electionId)?.chamberId === chamber.id,
         ),
       ],

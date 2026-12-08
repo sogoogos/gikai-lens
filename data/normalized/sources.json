@@ -85,6 +85,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-shugiin-51-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/001061487.pdf",
+    "title": "第51回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/001061487.pdf",
+      "sha256": "14f2f22707be9e889bc843988555229766e8007b0f46dbd546423bfaa2c6ccd9"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-51-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/001061485.pdf",
+    "title": "第51回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/001061485.pdf",
+      "sha256": "a441efa42efde19879f827016a4b5d7ddfd1764d28ad4a4e6002560b2c5348c9"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-shugiin-50",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin50/index.html",
     "title": "第50回衆議院議員総選挙 速報結果",

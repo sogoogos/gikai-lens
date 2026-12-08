@@ -167,3 +167,32 @@ export const ElectionPartyResult = z.strictObject({
   votes: sourced(z.number().nonnegative()),
 });
 export type ElectionPartyResult = z.infer<typeof ElectionPartyResult>;
+
+/**
+ * 候補者ごとの選挙の結果（{院}/candidate-results.json。docs/plan.md の決定事項16）。
+ * 記録するのは、届出の名前・党派・得票数・当落・新前元と、重複立候補の有無だけ。
+ * 本名（通称を使う人の本名）・年齢・職業・惜敗率は記録しない。
+ * 小選挙区は候補者全員、比例代表は当選人だけ（名簿の順位は記録しない）
+ */
+export const CandidateResult = z.strictObject({
+  electionId: EntityId,
+  /** 小選挙区、または比例代表のブロック */
+  districtId: EntityId,
+  kind: DistrictKind,
+  /** 届出の名前（資料の表記。姓と名の間は空白1つ） */
+  name: z.string().min(1),
+  /** 届出政党等・党派（資料の表記。括弧書きは、本人届出などの候補者の所属を証明した政治団体） */
+  party: z.string().min(1),
+  /** 新・前・元。資料に書かれていないとき（比例代表の当選人の表）は null */
+  status: z.enum(["new", "incumbent", "former"]).nullable(),
+  /** 得票数（小選挙区。按分による小数を含む）。比例代表は政党の得票なので null */
+  votes: z.number().nonnegative().nullable(),
+  /** この区分（小選挙区・比例代表）で当選したか */
+  elected: z.boolean(),
+  /** 小選挙区と比例代表に重複して立候補したか（比例代表の当選人では、小選挙区で落選した人＝比例復活） */
+  dualCandidacy: z.boolean(),
+  /** 議員として載せている人なら、その人（届出の名前・読み・選挙区で突き合わせた） */
+  personId: PersonId.nullable(),
+  ...SourceRef.shape,
+});
+export type CandidateResult = z.infer<typeof CandidateResult>;

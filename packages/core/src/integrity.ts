@@ -1,5 +1,6 @@
 import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
+import { unexpectedCandidateChars } from "./elections.ts";
 
 /** オブジェクトの中の sourceId をすべて集める */
 function collectSourceIds(value: unknown, out: Set<string>): void {
@@ -79,6 +80,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.parties,
       ds.elections,
       ds.electionResults,
+      ds.candidateResults,
       ds.districts,
       ds.factions,
       ds.committees,
@@ -217,6 +219,54 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     const key = `${r.electionId}|${r.party}|${r.kind}`;
     if (seenResult.has(key)) err(`${where}: 重複`);
     seenResult.add(key);
+  }
+
+  // --- 候補者ごとの結果 ---
+  const winners = new Map<string, number>();
+  const seenCandidate = new Set<string>();
+  const linked = new Set<string>();
+  for (const r of ds.candidateResults) {
+    const e = electionById.get(r.electionId);
+    const d = districtById.get(r.districtId);
+    const where = `candidate-results ${r.electionId} ${r.districtId} ${r.name}`;
+    if (!e) err(`${where}: 選挙がない`);
+    if (!d) err(`${where}: 選挙区がない`);
+    else {
+      if (e && d.chamberId !== e.chamberId) err(`${where}: 選挙区が選挙と別の院`);
+      if (d.kind !== r.kind) err(`${where}: 選挙区の種類（${d.kind}）と違う`);
+    }
+    if ((r.kind === "single-member") !== (r.votes !== null))
+      err(`${where}: 得票数は小選挙区だけに書く`);
+    if (r.kind === "pr-block" && !r.elected) err(`${where}: 比例代表は当選人だけを記録する`);
+    const odd = [
+      ...unexpectedCandidateChars(r.name, "name"),
+      ...unexpectedCandidateChars(r.party, "party"),
+    ];
+    if (odd.length > 0)
+      err(
+        `${r.electionId} ${r.districtId}: 候補者の名前か党派に入るはずのない字（${odd.join("・")}）がある（本名の括弧書きや年齢が混ざったか、読めなかった字がある）`,
+      );
+    const key = `${r.electionId}|${r.districtId}|${r.name}|${r.party}`;
+    if (seenCandidate.has(key)) err(`${where}: 重複`);
+    seenCandidate.add(key);
+    if (r.personId !== null) {
+      if (!personIds.has(r.personId)) err(`${where}: 人 ${r.personId} がない`);
+      const lk = `${r.electionId}|${r.kind}|${r.personId}`;
+      if (linked.has(lk))
+        err(`${where}: ${r.personId} が同じ選挙・区分で2人の候補者にひも付いている`);
+      linked.add(lk);
+    }
+    if (r.elected)
+      winners.set(
+        `${r.electionId}|${r.districtId}`,
+        (winners.get(`${r.electionId}|${r.districtId}`) ?? 0) + 1,
+      );
+  }
+  for (const [key, n] of winners) {
+    const d = districtById.get(key.split("|")[1] ?? "");
+    const seats = d?.seats.value ?? null;
+    if (d && seats !== null && n > seats)
+      err(`candidate-results ${key}: 当選 ${n}人が定数 ${seats} を超える`);
   }
 
   // --- 定数との整合 ---

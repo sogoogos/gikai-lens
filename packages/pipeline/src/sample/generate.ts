@@ -26,6 +26,7 @@ import {
   type SpeechStats,
 } from "@gikai-lens/schema";
 import { kokkaiLenses } from "../normalize/lenses.ts";
+import { sampleCandidateResults } from "./candidates.ts";
 import {
   sampleElectionCount,
   sampleElectionDate,
@@ -56,6 +57,7 @@ const SRC = {
   parties: "src-sample-parties",
   elections: "src-sample-elections",
   electionResults: "src-sample-election-results",
+  candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
   profiles: "src-sample-profiles",
@@ -71,6 +73,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   parties: "政党",
   elections: "選挙",
   electionResults: "選挙の党派別の結果（当選人数・得票数）",
+  candidates: "選挙の候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
   districts: "選挙区・区割り",
   members: "議員一覧（会派・選挙区・当選回数）",
   profiles: "議員の経歴・生年月日・性別",
@@ -882,6 +885,15 @@ export function generateSampleDataset(): Dataset {
     elections,
     // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
     electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),
+    // 候補者ごとの結果も別の乱数列で作る（直近の総選挙だけ）
+    candidateResults: sampleCandidateResults(new Rng(SEED + 3), {
+      electionId: sampleElectionId("shugiin", SHUGIIN_LAST),
+      sourceId: SRC.candidates,
+      districts: districts.filter((d) => d.chamberId === shugiin.id),
+      memberships,
+      people,
+      parties,
+    }),
     lenses,
     factions,
     districts,
