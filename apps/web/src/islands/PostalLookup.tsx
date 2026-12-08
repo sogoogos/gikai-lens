@@ -171,7 +171,11 @@ function Found({
                   <a href={d.url}>{d.name}</a>
                   {g.ambiguous && <span class="pill">候補</span>}
                 </p>
-                <MemberList ids={d.members} payload={payload} collapse={d.members.length > 6} />
+                {d.pending ? (
+                  <p class="small sub">{d.chamber}の議員のデータは準備中です</p>
+                ) : (
+                  <MemberList ids={d.members} payload={payload} collapse={d.members.length > 6} />
+                )}
               </div>
             );
           })}

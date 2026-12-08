@@ -90,15 +90,17 @@ const Wrapper = embedded ? "div" : "section";
                   {href ? <a href={href}>{r.name}</a> : r.name}
                   {r.transcribed && <span class="mark" title="資料の外字などを、字形を見て書き起こした名前">＊</span>}
                 </th>
-                <td>{r.party}</td>
+                <td class="party">{r.party}</td>
                 {single ? (
                   <>
                     <td>{r.status ? STATUS[r.status] : "—"}</td>
                     <td class="r votes">
                       <span class="v">{r.votes === null ? "—" : fmtVotes(r.votes)}</span>
-                      <span class="bar" aria-hidden="true">
-                        <span style={`width:${(((r.votes ?? 0) / max) * 100).toFixed(1)}%`} />
-                      </span>
+                      {/* 幅は SVG の図形で指定する（style 属性は、サイトの CSP で止められるため） */}
+                      <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+                        <rect x="0" y="0" width="100" height="6" class="track" />
+                        <rect x="0" y="0" width={(((r.votes ?? 0) / max) * 100).toFixed(1)} height="6" class="fill" />
+                      </svg>
                     </td>
                     <td>{r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}</td>
                     <td>{r.dualCandidacy ? "あり" : "なし"}</td>
@@ -151,6 +153,10 @@ const Wrapper = embedded ? "div" : "section";
   .cand .r {
     text-align: right;
   }
+  /* スマホで党派の名前が1字ずつ折り返さないように */
+  .cand .party {
+    min-width: 6.5em;
+  }
   .votes {
     min-width: 9em;
     font-variant-numeric: tabular-nums;
@@ -161,16 +167,17 @@ const Wrapper = embedded ? "div" : "section";
   }
   .bar {
     display: block;
+    width: 100%;
     height: 6px;
     margin-top: 4px;
     border-radius: 3px;
-    background: var(--accent-soft);
+    overflow: hidden;
   }
-  .bar span {
-    display: block;
-    height: 100%;
-    border-radius: 3px;
-    background: var(--accent);
+  .bar .track {
+    fill: var(--accent-soft);
+  }
+  .bar .fill {
+    fill: var(--accent);
   }
   .notes {
     margin: 12px 0 0;

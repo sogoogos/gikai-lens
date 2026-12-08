@@ -20,6 +20,8 @@ export type PostalPayload = {
     url: string;
     /** members の添字 */
     members: number[];
+    /** 議員のデータがない院の区（参議院。#20）。現職の議員を「欠員」とせず「準備中」と書く */
+    pending?: true;
   }[];
   members: { name: string; kana: string; faction: string; color: string; url: string }[];
   /** 市区町村（都道府県名つき） */

@@ -48,6 +48,16 @@ export const personById = by(ds.people, (p) => p.id);
 export const partyById = by(ds.parties, (p) => p.id);
 export const factionById = by(ds.factions, (f) => f.id);
 export const districtById = by(ds.districts, (d) => d.id);
+/**
+ * 議員のデータを載せている院か。参議院は、ウェブサイトの利用条件を確かめるまで議員のデータを載せていない（#20）。
+ * 議員のデータがない院は、議席を「欠員」とせず「準備中」と書く
+ */
+export const hasMemberData = (c: Chamber): boolean =>
+  ds.memberships.some((m) => m.chamberId === c.id);
+/** 議員のデータがない院の説明 */
+export const memberDataPending = (c: Chamber) =>
+  `${c.name}の議員のデータは準備中です（まだ載せていません）`;
+
 /** いまの区割りの選挙区（廃止された区は、過去の選挙の結果のためだけにあるので除く。決定事項25） */
 export const currentDistricts = ds.districts.filter((d) => !d.abolished);
 export const committeeById = by(ds.committees, (c) => c.id);

@@ -4,7 +4,14 @@ import { ratio } from "@gikai-lens/core";
 import type { Chamber, Lens } from "@gikai-lens/schema";
 import Base from "../layouts/Base.astro";
 import { buildChamberView } from "../lib/chamber-view.ts";
-import { assemblyById, get, lastmodOf } from "../lib/data.ts";
+import {
+  assemblyById,
+  currentDistricts,
+  get,
+  hasMemberData,
+  lastmodOf,
+  memberDataPending,
+} from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatPercent } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
@@ -24,6 +31,9 @@ const assembly = get(assemblyById, chamber.assemblyId);
 const isAll = lens.predicate === "all";
 const pct = formatPercent(ratio(view.tally));
 const hasElections = electionsOf(chamber).length > 0;
+// 議員のデータがない院（参議院。#20）は、議席を「欠員」とせず「準備中」と書き、議席図とレンズは出さない
+const pending = !hasMemberData(chamber);
+const hasDistricts = currentDistricts.some((d) => d.chamberId === chamber.id);
 
 const title = isAll
   ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
@@ -33,9 +43,11 @@ const summary = view.official
   : view.positiveOnly
     ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし）`
     : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
-const description = isAll
-  ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
-  : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
+const description = pending
+  ? `${chamber.name}（定数${view.seatTotal}）。${memberDataPending(chamber)}。`
+  : isAll
+    ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
+    : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
@@ -49,9 +61,34 @@ const breadcrumbs = [
   title={title}
   description={description}
   breadcrumbs={breadcrumbs}
-  ogImage={`/og/lens/${chamber.slug}-${lens.slug ?? "all"}.png`}
+  ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
+  noindex={pending}
 >
+  {pending ? (
+  <div class="container page">
+    <header class="head">
+      <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
+      <p class="sub">定数{view.seatTotal}。{memberDataPending(chamber)}。</p>
+    </header>
+    <section class="card">
+      <h2 class="card-title">準備中</h2>
+      <p>議員のデータを載せるまで、議席図と議場レンズは出していません。選挙の結果と選挙区は見られます。</p>
+      <p class="actions">
+        {hasElections && (
+          <a class="btn" href={urls.elections(chamber)}>
+            選挙の結果（党派別の当選者数の変遷）
+          </a>
+        )}
+        {hasDistricts && (
+          <a class="btn" href={urls.districts(chamber)}>
+            選挙区の一覧
+          </a>
+        )}
+      </p>
+    </section>
+  </div>
+  ) : (
   <div class="container page">
     <header class="head">
       <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
@@ -128,6 +165,7 @@ const breadcrumbs = [
       }
     </section>
   </div>
+  )}
 </Base>
 
 <style>

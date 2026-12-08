@@ -3,7 +3,15 @@ import { orderFactionsBySize } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import EntityPage from "../../../../components/EntityPage.astro";
-import { assemblyById, currentMembers, ds, factionOf, get } from "../../../../lib/data.ts";
+import {
+  assemblyById,
+  currentMembers,
+  ds,
+  factionOf,
+  get,
+  hasMemberData,
+  memberDataPending,
+} from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -25,6 +33,8 @@ const factions = orderFactionsBySize(
   ds.factions.filter((f) => f.chamberId === chamber.id),
   counts,
 );
+// 議員のデータがない院（参議院。#20）は「準備中」と書く
+const pending = !hasMemberData(chamber);
 ---
 
 <EntityPage
@@ -37,8 +47,14 @@ const factions = orderFactionsBySize(
     { name: "会派", href: urls.factions(chamber) },
   ]}
   heading={`${chamber.name}の会派`}
-  lead="所属議員の多い順"
+  lead={pending ? memberDataPending(chamber) : "所属議員の多い順"}
+  noindex={pending}
 >
+  {pending ? (
+  <section class="card">
+    <p>会派のデータも、議員のデータと一緒に載せます。</p>
+  </section>
+  ) : (
   <section class="card">
     <table class="data">
       <caption class="visually-hidden">{chamber.name}の会派</caption>
@@ -58,4 +74,5 @@ const factions = orderFactionsBySize(
       </tbody>
     </table>
   </section>
+  )}
 </EntityPage>

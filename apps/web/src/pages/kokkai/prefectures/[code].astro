@@ -9,6 +9,7 @@ import {
   ds,
   factionOf,
   get,
+  hasMemberData,
   lastmodOf,
   personById,
 } from "../../../lib/data.ts";
@@ -95,7 +96,9 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
                         {d.prefCodes.length > 1 && <span class="sub small">（合区）</span>}
                       </th>
                       <td>
-                        {ms.length === 0 ? (
+                        {!hasMemberData(chamber) ? (
+                          <span class="sub">準備中</span>
+                        ) : ms.length === 0 ? (
                           <span class="sub">{NO_DATA}</span>
                         ) : (
                           <ul class="names">
@@ -118,9 +121,10 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
         {blocks.map((b) => (
           <p class="block">
             比例代表：{prefecture.name}は<a href={urls.district(b)}>{b.name}</a>
-            （定数 {b.seats.value ?? NO_DATA}、現職 {membersOf(b).length}人）に含まれます。
+            （定数 {b.seats.value ?? NO_DATA}{hasMemberData(chamber) ? `、現職 ${membersOf(b).length}人` : ""}）に含まれます。
           </p>
         ))}
+        {!hasMemberData(chamber) && <p class="small sub">{chamber.name}の議員のデータは準備中です。</p>}
         {chamber.slug === "sangiin" && (
           <p class="small sub">参議院の比例代表は全国で1つの区域です。</p>
         )}
