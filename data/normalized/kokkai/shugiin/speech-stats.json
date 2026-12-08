@@ -18777,15 +18777,29 @@
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-08"
     },
     "counts": {
-      "value": null,
+      "value": {
+        "total": 4,
+        "asMember": 4,
+        "asGovernment": 0,
+        "presiding": 0,
+        "meetings": 1
+      },
       "sourceId": "src-ndl-speech-m440",
-      "note": "会議録の読み「やまもとじょじ」が、衆議院のサイトのふりがなと違うため、確かめるまで数えていない"
+      "locator": "発言者の読み「やまもと じょーじ」と会議録での読み「やまもとじょじ」、2026-02-08以降",
+      "note": "会議録での読みの書き方が衆議院のサイトのふりがなと違うため、会議録での読み「やまもとじょじ」の発言も、運営者が会議録で本人のものと確かめて（2026-12-08）数えている"
     },
-    "recent": [],
-    "checkedOn": "2026-12-07"
+    "recent": [
+      {
+        "date": "2026-06-03",
+        "house": "衆議院",
+        "meeting": "決算行政監視委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122104127X00220260603/90"
+      }
+    ],
+    "checkedOn": "2026-12-08"
   },
   {
     "personId": "m441",

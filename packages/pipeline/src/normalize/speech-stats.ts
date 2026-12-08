@@ -5,8 +5,11 @@
  * - 読みが同じで氏名が違う発言（同じ読みの別の議員など）は数えず、その件数を注記に書く
  * - 会議録の冒頭（発言番号 0。出席者などの情報）は数えない。同じ発言（speechID）は1回だけ数える
  * - 数える期間は、いまの任期の始まり（在職の始まりの日）から、数えた日まで
+ * - 会議録での読みの書き方がふりがなと違う議員は、運営者が会議録で確かめて登録した読み（data/curated/speech-speaker/）と
+ *   氏名の表記が同じ発言も数え、そのことを注記と数えた条件に書く
  */
 import type { Membership, Person, RecentMeeting, Source, SpeechStats } from "@gikai-lens/schema";
+import type { SpeakerAlias } from "../curated/speech-speaker.ts";
 import { NDL, NDL_TOP_URL, type SpeechRecord, stanceOf } from "../sources/ndl-speech.ts";
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
@@ -20,6 +23,8 @@ export interface MemberSpeeches {
   records: SpeechRecord[];
   /** 数えた日（期間の終わり） */
   until: string;
+  /** 運営者が登録した、会議録での読みと氏名の表記 */
+  alias?: SpeakerAlias;
 }
 
 export interface MemberSpeechStats {
@@ -31,7 +36,7 @@ export interface MemberSpeechStats {
 
 /** 件数を確かめられないときの記録（件数は null） */
 export function unknownSpeechStats(
-  m: Pick<MemberSpeeches, "person" | "membership" | "until">,
+  m: Pick<MemberSpeeches, "person" | "membership" | "until" | "alias">,
   note: string,
 ): MemberSpeechStats {
   const id = speechSourceId(m.person.id);
@@ -44,17 +49,22 @@ export function unknownSpeechStats(
       recent: [],
       checkedOn: m.until,
     },
-    source: sourceOf(m.person, m.membership, m.until),
+    source: sourceOf(m.person, m.membership, m.until, m.alias),
     nameMismatches: 0,
   };
 }
 
-function sourceOf(person: Person, membership: Membership, until: string): Source {
+function sourceOf(
+  person: Person,
+  membership: Membership,
+  until: string,
+  alias?: SpeakerAlias,
+): Source {
   // 応答の原本は保存しない（発言の本文を含むため）。出典のリンクは、人が読めるシステムのトップにする
   return {
     id: speechSourceId(person.id),
     url: NDL_TOP_URL,
-    title: `国会会議録検索システム（発言者「${person.name.value ?? ""}」、${membership.from}以降の会議録で検索）`,
+    title: `国会会議録検索システム（発言者「${person.name.value ?? ""}」${alias ? `・会議録での読み「${alias.yomi}」` : ""}、${membership.from}以降の会議録で検索）`,
     publisher: NDL.publisher,
     retrievedAt: until,
     licenseId: NDL.licenseId,
@@ -62,8 +72,11 @@ function sourceOf(person: Person, membership: Membership, until: string): Source
 }
 
 export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
-  const kana = noSpace(m.person.nameKana.value ?? "");
-  const name = noSpace(m.person.name.value ?? "");
+  // 読み → その読みでの氏名の表記（ふりがなと、登録した会議録での読み）
+  const expected = new Map([
+    [noSpace(m.person.nameKana.value ?? ""), noSpace(m.person.name.value ?? "")],
+  ]);
+  if (m.alias) expected.set(m.alias.yomi, noSpace(m.alias.name));
   const seen = new Set<string>();
   let nameMismatches = 0;
   const mine: SpeechRecord[] = [];
@@ -71,7 +84,8 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     if (seen.has(r.speechID)) continue;
     seen.add(r.speechID);
     if (r.speechOrder === 0 || r.date < m.membership.from || r.date > m.until) continue;
-    if (noSpace(r.speakerYomi ?? "") !== kana) continue;
+    const name = expected.get(noSpace(r.speakerYomi ?? ""));
+    if (name === undefined) continue;
     if (noSpace(r.speaker) !== name) {
       nameMismatches++;
       continue;
@@ -116,10 +130,17 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     };
   const value = { ...counts };
   // 別の人の発言かどうかは確かめていないので、言い切らない
-  const note =
-    nameMismatches > 0
-      ? `読みが同じで氏名の表記が違う発言（${nameMismatches}件）は数えていない`
-      : undefined;
+  const notes = [
+    ...(m.alias
+      ? [
+          `会議録での読みの書き方が衆議院のサイトのふりがなと違うため、会議録での読み「${m.alias.yomi}」の発言も、運営者が会議録で本人のものと確かめて（${m.alias.checkedAt}）数えている`,
+        ]
+      : []),
+    ...(nameMismatches > 0
+      ? [`読みが同じで氏名の表記が違う発言（${nameMismatches}件）は数えていない`]
+      : []),
+  ];
+  const note = notes.length > 0 ? notes.join("。") : undefined;
   return {
     stats: {
       personId: m.person.id,
@@ -129,13 +150,13 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
         value,
         sourceId: id,
         // 数えた日は入れない（数え直すたびに変わり、件数が同じでもページの更新日が進んでしまう）
-        locator: `発言者の読み「${m.person.nameKana.value ?? ""}」、${m.membership.from}以降`,
+        locator: `発言者の読み「${m.person.nameKana.value ?? ""}」${m.alias ? `と会議録での読み「${m.alias.yomi}」` : ""}、${m.membership.from}以降`,
         ...(note ? { note } : {}),
       },
       recent,
       checkedOn: m.until,
     },
-    source: sourceOf(m.person, m.membership, m.until),
+    source: sourceOf(m.person, m.membership, m.until, m.alias),
     nameMismatches,
   };
 }

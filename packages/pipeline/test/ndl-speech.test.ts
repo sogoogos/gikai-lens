@@ -6,6 +6,7 @@ import {
   MAX_MEMBERS_PER_RUN,
   RUN_BUDGET,
 } from "../src/build/speech-stats.ts";
+import { speakerAliases } from "../src/curated/speech-speaker.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildSpeechStats } from "../src/normalize/speech-stats.ts";
 import { parseSpeechPage, speechQueryUrl, stanceOf } from "../src/sources/ndl-speech.ts";
@@ -323,6 +324,94 @@ describe("発言件数の取得の手順", () => {
       sourceId: "src-ndl-speech-m1",
       note: "会議録の読み「かくういちろお」が、衆議院のサイトのふりがなと違うため、確かめるまで数えていない",
     });
+  });
+
+  it("会議録での読みを登録した議員は、その読みでも検索し、読みと氏名が登録と同じ発言も数える。登録した読みでまだ数えていなければ、7日たっていなくても数え直す", async () => {
+    const alias = { yomi: "かくういちろお", name: "架空一郎", checkedAt: "2026-12-08" };
+    const { fetcher, calls } = fakeFetcher((speaker) =>
+      speaker === "かくういちろお"
+        ? {
+            numberOfRecords: 2,
+            nextRecordPosition: null,
+            speechRecord: [
+              rec({ issueID: "A", speakerYomi: "かくういちろお" }),
+              // 読みは同じで氏名の表記が違う発言は数えない
+              rec({ issueID: "B", speakerYomi: "かくういちろお", speaker: "架空壱郎" }),
+            ],
+          }
+        : { numberOfRecords: 0, speechRecord: [] },
+    );
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people: [M1],
+      memberships: [membership("m1")],
+      // 前回は「データなし」で、2日前に数えたばかり
+      prev: {
+        speechStats: [
+          {
+            ...stats("m1", "2026-12-05", 0),
+            counts: { value: null, sourceId: "src-ndl-speech-m1" },
+          },
+        ],
+        sources: [src("m1")],
+      },
+      today: "2026-12-07",
+      aliases: new Map([["m1", alias]]),
+    });
+    expect(calls).toEqual(["かくういちろう", "かくういちろお"]);
+    expect(r.speechStats[0]?.counts.value?.total).toBe(1);
+    expect(r.speechStats[0]?.counts.locator).toBe(
+      "発言者の読み「かくう いちろう」と会議録での読み「かくういちろお」、2026-02-08以降",
+    );
+    expect(r.speechStats[0]?.counts.note).toBe(
+      "会議録での読みの書き方が衆議院のサイトのふりがなと違うため、会議録での読み「かくういちろお」の発言も、運営者が会議録で本人のものと確かめて（2026-12-08）数えている。読みが同じで氏名の表記が違う発言（1件）は数えていない",
+    );
+    expect(r.sources[0]?.title).toBe(
+      "国会会議録検索システム（発言者「架空 一郎」・会議録での読み「かくういちろお」、2026-02-08以降の会議録で検索）",
+    );
+
+    // 登録した読みで数えたあとは、7日たつまで数え直さない
+    const again = fakeFetcher(() => ({ numberOfRecords: 0, speechRecord: [] }));
+    await buildSpeechStatsFromApi(again.fetcher, {
+      people: [M1],
+      memberships: [membership("m1")],
+      prev: { speechStats: r.speechStats, sources: r.sources },
+      today: "2026-12-08",
+      aliases: new Map([["m1", alias]]),
+    });
+    expect(again.calls).toEqual([]);
+  });
+
+  it("会議録での読みの登録は、氏名がデータと違う・人がいない・ふりがなと同じなら止める", () => {
+    const entry = (o: Record<string, unknown>) =>
+      ({
+        personId: "m1",
+        name: "架空 一郎",
+        speakerYomi: "かくういちろお",
+        evidence: [],
+        checkedAt: "2026-12-08",
+        ...o,
+      }) as Parameters<typeof speakerAliases>[0][number];
+    const ok = speakerAliases([entry({})], [M1]);
+    expect(ok.problems).toEqual([]);
+    expect(ok.aliases.get("m1")).toEqual({
+      yomi: "かくういちろお",
+      name: "架空 一郎",
+      checkedAt: "2026-12-08",
+    });
+    expect(
+      speakerAliases(
+        [
+          entry({ name: "架空 二郎" }),
+          entry({ personId: "m9" }),
+          entry({ speakerYomi: "かくういちろう" }),
+        ],
+        [M1],
+      ).problems,
+    ).toEqual([
+      expect.stringContaining("氏名「架空 二郎」がデータの氏名「架空 一郎」と違う"),
+      expect.stringContaining("人 m9 がいない"),
+      expect.stringContaining("ふりがなと同じ"),
+    ]);
   });
 
   it("API の件数と集めた件数が合わなければ1回取り直し、それでも合わなければ前回のまま", async () => {

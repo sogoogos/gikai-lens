@@ -37,6 +37,7 @@ import {
 import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { readCuratedPdfText } from "../curated/pdf-text.ts";
+import { readCuratedSpeechSpeakers, speakerAliases } from "../curated/speech-speaker.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -537,8 +538,15 @@ console.log(
 
 // 10a. 衆議院議員の発言件数（国会会議録検索システム）
 console.log("\n衆議院議員の発言件数（国会会議録検索システム）：");
+// 会議録での読み：運営者が会議録で本人の発言と確かめて登録したもの（data/curated/speech-speaker/。決定事項24）
+const speakers = speakerAliases(
+  await readCuratedSpeechSpeakers(join(repoRoot, "data/curated/speech-speaker")),
+  shu.people,
+);
+for (const p of speakers.problems) problems.push(`会議録での読みの登録：${p}`);
 // ここまでで問題があれば書き出さないので、取得を省いて前回の記録だけを使う
 const sp = await buildSpeechStatsFromApi(fetcher, {
+  aliases: speakers.aliases,
   people: shu.people,
   memberships: shu.memberships,
   prev: { speechStats: prevDs?.speechStats ?? [], sources: prevDs?.sources ?? [] },
