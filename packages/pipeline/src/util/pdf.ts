@@ -606,7 +606,6 @@ function parseToUnicode(
   room: (n: number) => void,
 ): { map: Map<number, string>; bytes: number } {
   const map = new Map<number, string>();
-  const lx = new Lexer(body);
   const toStr = (b: Uint8Array) => {
     let s = "";
     for (let i = 0; i + 1 < b.length; i += 2)
@@ -616,32 +615,48 @@ function parseToUnicode(
   };
   const code = (b: Uint8Array) => b.reduce((a, x) => a * 256 + x, 0);
   let bytes = 1;
-  const stack: (PdfValue | PdfOp)[] = [];
-  for (;;) {
-    const t = lx.next();
-    if (t === undefined) break;
-    if (typeof t === "object" && t !== null && "end" in t) continue;
-    if (!(t instanceof PdfOp)) {
-      stack.push(t);
+  // CMap は PostScript で、見出しの辞書が閉じていないものもある（第45回の速報結果の PDF など）。
+  // 対応の部分（begin…end の間）だけを字句に分けて読む
+  // 前から1回だけ読む（終わりのない begin が多い壊れた CMap でも、長さに比例した時間で終わるように）
+  const text = latin1.decode(body);
+  let pos = 0;
+  const noEnd = new Set<string>();
+  for (const m of text.matchAll(/begin(codespacerange|bfchar|bfrange)\b/g)) {
+    const kind = m[1] as string;
+    const start = (m.index as number) + m[0].length;
+    if ((m.index as number) < pos || noEnd.has(kind)) continue;
+    const end = text.indexOf(`end${kind}`, start);
+    if (end < 0) {
+      // これより後ろにも、この種類の終わりはない
+      noEnd.add(kind);
       continue;
     }
-    if (t.op === "endcodespacerange") {
-      const lo = stack[0];
+    pos = end;
+    const lx = new Lexer(body.subarray(start, end));
+    const items: PdfValue[] = [];
+    for (;;) {
+      const t = lx.next();
+      if (t === undefined) break;
+      if (t instanceof PdfOp || (typeof t === "object" && t !== null && "end" in t)) continue;
+      items.push(t);
+    }
+    if (kind === "codespacerange") {
+      const lo = items[0];
       if (lo instanceof PdfString) bytes = lo.bytes.length;
-    } else if (t.op === "endbfchar") {
-      for (let i = 0; i + 1 < stack.length; i += 2) {
-        const src = stack[i];
-        const dst = stack[i + 1];
+    } else if (kind === "bfchar") {
+      for (let i = 0; i + 1 < items.length; i += 2) {
+        const src = items[i];
+        const dst = items[i + 1];
         if (src instanceof PdfString && dst instanceof PdfString) {
           room(1);
           map.set(code(src.bytes), toStr(dst.bytes));
         }
       }
-    } else if (t.op === "endbfrange") {
-      for (let i = 0; i + 2 < stack.length; i += 3) {
-        const lo = stack[i];
-        const hi = stack[i + 1];
-        const dst = stack[i + 2];
+    } else {
+      for (let i = 0; i + 2 < items.length; i += 3) {
+        const lo = items[i];
+        const hi = items[i + 1];
+        const dst = items[i + 2];
         if (!(lo instanceof PdfString) || !(hi instanceof PdfString)) continue;
         const a = code(lo.bytes);
         const z = code(hi.bytes);
@@ -659,7 +674,6 @@ function parseToUnicode(
         }
       }
     }
-    if (t.op.startsWith("end") || t.op.startsWith("begin")) stack.length = 0;
   }
   return { map, bytes };
 }
@@ -776,7 +790,17 @@ function pageGlyphs(
     return f;
   };
   let ctm: Matrix = ctm0;
-  const gstack: Matrix[] = [];
+  // q・Q で保存・復元する状態（変換行列と、文字の状態。PDF では文字の状態もグラフィックスの状態に含まれる）
+  const gstack: {
+    ctm: Matrix;
+    tf: Font | null;
+    tfs: number;
+    tc: number;
+    tw: number;
+    th: number;
+    tl: number;
+    rise: number;
+  }[] = [];
   let tm: Matrix = ID;
   let tlm: Matrix = ID;
   let tf: Font | null = null;
@@ -820,11 +844,14 @@ function pageGlyphs(
     const n = (i: number) => Number(args[i]);
     switch (t.op) {
       case "q":
-        gstack.push(ctm);
+        gstack.push({ ctm, tf, tfs, tc, tw, th, tl, rise });
         break;
-      case "Q":
-        ctm = gstack.pop() ?? ctm0;
+      case "Q": {
+        const g = gstack.pop();
+        if (g) ({ ctm, tf, tfs, tc, tw, th, tl, rise } = g);
+        else ctm = ctm0;
         break;
+      }
       case "cm":
         ctm = mul([n(0), n(1), n(2), n(3), n(4), n(5)], ctm);
         break;

@@ -103,9 +103,16 @@ export const District = z.strictObject({
   /** 小選挙区が属する比例ブロック */
   parentId: EntityId.nullable(),
   seats: sourced(z.int().positive()),
+  /** 区域（廃止された区は、分からないので null） */
   municipalities: sourced(z.array(DistrictMunicipality)),
-  validFrom: IsoDate,
+  /** この区割りがいつからか（廃止された区は、分からないので null） */
+  validFrom: IsoDate.nullable(),
   validTo: IsoDate.nullable(),
+  /**
+   * いまの区割りにない（廃止された）区。過去の選挙の結果を載せるためだけに置く（docs/plan.md の決定事項25）。
+   * いつまで使われたかは、取り込める法令の版から分からないことがあるので、validTo は null のことがある
+   */
+  abolished: z.literal(true).optional(),
 });
 export type District = z.infer<typeof District>;
 
@@ -191,8 +198,17 @@ export const CandidateResult = z.strictObject({
   elected: z.boolean(),
   /** 小選挙区と比例代表に重複して立候補したか（比例代表の当選人では、小選挙区で落選した人＝比例復活） */
   dualCandidacy: z.boolean(),
+  /** 比例代表の当選人が比例復活のとき、落選した小選挙区（資料で突き合わせた） */
+  lostInDistrictId: EntityId.optional(),
+  /** 小選挙区の落選者が、比例代表で当選した（比例復活。資料で突き合わせた） */
+  prWinner: z.literal(true).optional(),
   /** 議員として載せている人なら、その人（届出の名前・読み・選挙区で突き合わせた） */
   personId: PersonId.nullable(),
+  /**
+   * 名前の一部か全部を、原本の字形を見て書き起こした（資料で外字や図形として書かれた字。
+   * data/curated/pdf-text/。docs/plan.md の決定事項27）
+   */
+  transcribed: z.literal(true).optional(),
   ...SourceRef.shape,
 });
 export type CandidateResult = z.infer<typeof CandidateResult>;

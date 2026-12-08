@@ -3,11 +3,11 @@
 import type { Prefecture } from "@gikai-lens/schema";
 import EntityPage from "../../../components/EntityPage.astro";
 import PrefTileMap from "../../../components/PrefTileMap.astro";
-import { ds, lastmodOf, shugiin } from "../../../lib/data.ts";
+import { currentDistricts, ds, lastmodOf, shugiin } from "../../../lib/data.ts";
 import { urls } from "../../../lib/urls.ts";
 
 const smdCount = (p: Prefecture) =>
-  ds.districts.filter(
+  currentDistricts.filter(
     (d) => d.chamberId === shugiin.id && d.kind === "single-member" && d.prefCodes.includes(p.code),
   ).length;
 const prefectures = [...ds.prefectures].sort((a, b) => a.code.localeCompare(b.code));

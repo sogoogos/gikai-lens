@@ -1,6 +1,6 @@
 ---
 import { evaluateLens } from "@gikai-lens/core";
-import type { ElectedVia, Person } from "@gikai-lens/schema";
+import type { CandidateResult, ElectedVia, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import SourceList from "../../../../components/SourceList.astro";
@@ -75,6 +75,28 @@ const candidateRows = election
   : [];
 const fmtVotes = (n: number) =>
   new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
+const resultLabel = (r: CandidateResult) =>
+  r.kind === "single-member"
+    ? `${r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
+    : r.dualCandidacy
+      ? "比例代表で当選（比例復活）"
+      : "比例代表で当選";
+// これまでの総選挙の結果（決定事項26）：取り込んでいる回のうち、本人と確かめて結んだもの。当選した選挙の回は上に出すので除く
+const chamberElections = ds.elections
+  .filter(
+    (e) =>
+      e.chamberId === membership.chamberId &&
+      ds.candidateResults.some((r) => r.electionId === e.id),
+  )
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const pastResults = chamberElections
+  .filter((e) => e.id !== election?.id)
+  .map((e) => ({
+    e,
+    rows: ds.candidateResults.filter((r) => r.personId === person.id && r.electionId === e.id),
+  }))
+  .filter((x) => x.rows.length > 0);
+const firstElection = chamberElections.at(-1);
 
 const name = person.name.value ?? NO_DATA;
 const kana = person.nameKana.value ?? "";
@@ -90,7 +112,8 @@ const c = new Citations()
   .addFrom(person.exBureaucrat)
   .addFrom(person.gender)
   .addFrom(speech?.counts)
-  .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId);
+  .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId)
+  .add(...pastResults.flatMap((x) => x.rows.map((r) => r.sourceId)));
 
 const electedViaLabel: Record<ElectedVia, string> = {
   district: "選挙区",
@@ -273,12 +296,7 @@ const breadcrumbs = [
                       const d = get(districtById, r.districtId);
                       return (
                         <li>
-                          <a href={urls.district(d)}>{d.name}</a>：
-                          {r.kind === "single-member"
-                            ? `${r.elected ? "当選" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
-                            : r.dualCandidacy
-                              ? "比例代表で当選（比例復活）"
-                              : "比例代表で当選"}
+                          <a href={urls.district(d)}>{d.name}</a>：{resultLabel(r)}
                           <Cite c={c} sourceId={r.sourceId} />
                         </li>
                       );
@@ -312,6 +330,39 @@ const breadcrumbs = [
           )
         }
       </section>
+
+      {
+        chamberElections.length > 0 && (
+          <section class="card" aria-labelledby="h-past-elections">
+            <h2 id="h-past-elections" class="card-title">これまでの総選挙の結果</h2>
+            {pastResults.length > 0 ? (
+              <ul class="past-results">
+                {pastResults.map(({ e, rows }) => (
+                  <li>
+                    <span class="small sub">{e.name}（{formatDate(e.date)}）</span>
+                    <ul class="results">
+                      {rows.map((r) => {
+                        const d = get(districtById, r.districtId);
+                        return (
+                          <li>
+                            <a href={urls.district(d)}>{d.name}</a>：{resultLabel(r)}
+                            <Cite c={c} sourceId={r.sourceId} />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="sub">{NO_DATA}</p>
+            )}
+            <p class="small sub">
+              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと当選回数で本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。
+            </p>
+          </section>
+        )
+      }
 
       <section class="card" aria-labelledby="h-profile">
         <h2 id="h-profile" class="card-title">プロフィール</h2>
@@ -704,6 +755,13 @@ const breadcrumbs = [
   }
   .kv dd {
     margin: 0;
+  }
+  .past-results {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
   }
   .results {
     margin: 0;

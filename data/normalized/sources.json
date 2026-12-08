@@ -157,6 +157,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-shugiin-50-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000979134.pdf",
+    "title": "第50回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000979134.pdf",
+      "sha256": "661f256e2b61efc55a1e3310e733d8d6153c0ebd6510ad3194235e115348bdaa"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-50-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000979132.pdf",
+    "title": "第50回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000979132.pdf",
+      "sha256": "6c4684bd1862cf5d6d42861a47fc8fa825e710ff67afc23f9dd690a06ab5f6ec"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-shugiin-49",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin49/index.html",
     "title": "第49回衆議院議員総選挙 速報結果",
@@ -201,6 +225,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000776971.xlsx",
       "sha256": "9470f386a2ae0b86fa851c075806f60771dc0c08193f3a8a580c8e9397f096e7"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000777792.pdf",
+    "title": "第49回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000777792.pdf",
+      "sha256": "bd49ecf048664f3c93a49f40a2b96bf2d7edb2698717287d395aefe1f7c68fe3"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-49-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000776977.pdf",
+    "title": "第49回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000776977.pdf",
+      "sha256": "2fe924cb95359cb079be8ccec20dae38c51224bb5aededa9d79f4ad7d5d9e08f"
     },
     "licenseId": "pdl-1.0"
   },
@@ -253,6 +301,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-shugiin-48-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000516731.xls",
+    "title": "第48回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000516731.xls",
+      "sha256": "5d7a6b262e092500ba1ac40c68a1692b91a63486a4aeec00b2c3f3d8022daf6a"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-48-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000516729.xls",
+    "title": "第48回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000516729.xls",
+      "sha256": "a890d4e234e99f882e57f93c7ba9701797a6aa7d7e186d47772e988c96f2a1fa"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-shugiin-47",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin47/index.html",
     "title": "第47回衆議院議員総選挙 速報結果",
@@ -297,6 +369,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000328947.xls",
       "sha256": "4e52ef1862bca802c56e2b4429d97a8f87c86fa87e7d595f78469e58ec9fe3ca"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000328955.pdf",
+    "title": "第47回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000328955.pdf",
+      "sha256": "a5f2ccfdef8d02a6ea550250920f129a57684577f017e9876aa27a4d74399d42"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-47-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000328953.pdf",
+    "title": "第47回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000328953.pdf",
+      "sha256": "413a4d6f3e57cb0f38b59a5f1f5a68cbb82d953a065bb54d871cbbc1309f98d6"
     },
     "licenseId": "pdl-1.0"
   },
@@ -349,6 +445,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-shugiin-46-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000194197.pdf",
+    "title": "第46回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000194197.pdf",
+      "sha256": "bca440cc7569031f7e6f44e160ddd66aa1377fed46d1611877b90924c7742885"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-46-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000194203.pdf",
+    "title": "第46回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000194203.pdf",
+      "sha256": "8b86d31d7e73e38a4520a9a151fee4c8a994c689c68ee95aa329e79e0e7f18d2"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-shugiin-45",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin45/index.html",
     "title": "第45回衆議院議員総選挙 速報結果",
@@ -393,6 +513,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-06/main_content/000037629.xls",
       "sha256": "375c255ab86dd0ce6f02bd0a0843517179c72473fdd9c1788aac4a2e4635ec10"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45-candidates-single",
+    "url": "https://www.soumu.go.jp/main_content/000037488.pdf",
+    "title": "第45回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000037488.pdf",
+      "sha256": "f0e0bb344a0e48f5d3f12b5974fe9d9d13e252bacbad2bc3c7748e01a73a2b26"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-shugiin-45-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000037486.pdf",
+    "title": "第45回衆議院議員総選挙 速報結果：党派別当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-08",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-08/main_content/000037486.pdf",
+      "sha256": "2c48c275b51dccdf82220d230f5409d658d70e5c9728789f36f5f2d34f116567"
     },
     "licenseId": "pdl-1.0"
   },

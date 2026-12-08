@@ -15,6 +15,8 @@ export function makePdf(opts: {
   width?: number;
   compress?: boolean;
   xrefStream?: boolean;
+  /** ToUnicode の CMap の見出しに足す行（閉じていない辞書など。第45回の速報結果の PDF の形） */
+  cmapHeader?: string;
   /** ToUnicode に足す対応（「<0063> <>」など。壊れた PDF を作るため） */
   extraBfchar?: string[];
   /** ページの木の Kids を書き換える（壊れた PDF を作るため） */
@@ -33,6 +35,7 @@ export function makePdf(opts: {
       .join("");
   const cmap = [
     "/CIDInit /ProcSet findresource begin 12 dict begin begincmap",
+    ...(opts.cmapHeader ? [opts.cmapHeader] : []),
     "1 begincodespacerange <0000> <FFFF> endcodespacerange",
     `${opts.chars.length} beginbfchar`,
     ...opts.chars.map((ch, i) => `<${hex4(i + 1)}> <${utf16(ch)}>`),

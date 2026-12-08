@@ -94,6 +94,41 @@ describe("PDF の文字と位置", () => {
   });
 });
 
+describe("PDF の書き方の違い（第45〜50回の速報結果）", () => {
+  it("CMap の見出しの辞書が閉じていなくても、対応の部分（bfchar など）を読む", () => {
+    const pdf = makePdf({
+      ...simple([`BT /F1 10 Tf 50 700 Td ${code("架空")} Tj ET`]),
+      cmapHeader:
+        "CIDSystemInfo <</Registry (Kakuu) /Ordering (Kakuu) /Supplement 0\n/CMapName /Kakuu def",
+    });
+    expect(readPdf(pdf)[0]?.glyphs.map((g) => g.text)).toEqual(["架", "空"]);
+  });
+
+  it("CMap に終わりのない begin がたくさんあっても、長さに比例した時間で読む", () => {
+    const pdf = makePdf({
+      ...simple([`BT /F1 10 Tf 50 700 Td ${code("架")} Tj ET`]),
+      cmapHeader: "1 beginbfrange\n".repeat(50_000),
+    });
+    const t = Date.now();
+    expect(readPdf(pdf)[0]?.glyphs.map((g) => g.text)).toEqual(["架"]);
+    expect(Date.now() - t).toBeLessThan(2000);
+  });
+
+  it("q・Q で、変換行列だけでなくフォントなどの文字の状態も戻す", () => {
+    const pdf = makePdf(
+      simple([
+        [
+          "BT /F2 10 Tf 50 700 Td (A) Tj ET",
+          `q BT /F1 10 Tf 50 650 Td ${code("架")} Tj ET Q`,
+          // Q のあとは F2（1バイト）に戻る
+          "BT 50 600 Td (B) Tj ET",
+        ].join("\n"),
+      ]),
+    );
+    expect(readPdf(pdf)[0]?.glyphs.map((g) => g.text)).toEqual(["A", "架", "B"]);
+  });
+});
+
 const latin1 = (pdf: Uint8Array) => Buffer.from(pdf).toString("latin1");
 
 /** バイト列のまま文字列を置き換える。置き換えた位置より後ろにある相互参照（startxref）の位置をずらす */

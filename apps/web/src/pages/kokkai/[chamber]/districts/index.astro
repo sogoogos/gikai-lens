@@ -15,7 +15,19 @@ export const getStaticPaths = (() =>
 
 const { chamber } = Astro.props as { chamber: Chamber };
 const assembly = get(assemblyById, chamber.assemblyId);
-const districts = ds.districts.filter((d) => d.chamberId === chamber.id);
+const districts = ds.districts.filter((d) => d.chamberId === chamber.id && !d.abolished);
+// 廃止された区（過去の選挙の結果だけ。決定事項25）と、その区の最後の選挙
+const abolished = ds.districts
+  .filter((d) => d.chamberId === chamber.id && d.abolished)
+  .map((d) => {
+    const last = ds.elections
+      .filter((e) =>
+        ds.candidateResults.some((r) => r.electionId === e.id && r.districtId === d.id),
+      )
+      .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+    return { d, last };
+  })
+  .sort((a, b) => a.d.id.localeCompare(b.d.id));
 
 // 都道府県ごとにまとめる（複数県・全国の区域は「広域」へ）
 const groups = new Map<string, District[]>();
@@ -56,6 +68,24 @@ for (const d of districts) {
         </ul>
       </section>
     ))
+  }
+  {
+    abolished.length > 0 && (
+      <section class="card">
+        <h2 class="card-title">廃止された区（{abolished.length}）</h2>
+        <p class="small sub">いまの区割りにはない区です。過去の総選挙の結果だけを載せています（区域は載せていません）。</p>
+        <ul class="list">
+          {abolished.map(({ d, last }) => (
+            <li>
+              <a class="pill" href={urls.district(d)}>
+                {d.name}
+                {last && <span class="sub">（{last.name.replace(/衆議院議員総選挙$/, "")}・{last.date.slice(0, 4)}年まで）</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
   }
 </EntityPage>
 

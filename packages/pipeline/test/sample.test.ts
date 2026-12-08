@@ -40,6 +40,43 @@ describe("サンプルデータ生成器", () => {
     ).toEqual([]);
   });
 
+  it("廃止された区と、比例復活の対応（落選した区・比例代表で当選した印）を確かめる", () => {
+    const abolished = ds.districts.find((d) => d.abolished);
+    if (!abolished) throw new Error("サンプルに廃止された区がない");
+    // 廃止された区は区域を持たない
+    const withMunis = ds.districts.map((d) =>
+      d === abolished ? { ...d, municipalities: { ...d.municipalities, value: [] } } : d,
+    );
+    expect(checkIntegrity({ ...ds, districts: withMunis }, SAMPLE_DATE).join("\n")).toContain(
+      "廃止された区に区域がある",
+    );
+    // 比例代表の当選人の「落選した小選挙区」に、比例代表で当選した落選者がいなければエラー
+    const revival = ds.candidateResults.find((r) => r.lostInDistrictId);
+    if (!revival) throw new Error("サンプルに比例復活がない");
+    const other = ds.districts.find(
+      (d) => d.parentId === revival.districtId && d.id !== revival.lostInDistrictId && !d.abolished,
+    );
+    const moved = ds.candidateResults.map((r) =>
+      r === revival ? { ...r, lostInDistrictId: other?.id } : r,
+    );
+    expect(checkIntegrity({ ...ds, candidateResults: moved }, SAMPLE_DATE).join("\n")).toContain(
+      "落選した小選挙区に、比例代表で当選した落選者がいない",
+    );
+  });
+
+  it("党派の名前の数字はよいが、届出の名前の数字はエラーにする", () => {
+    const [first, ...rest] = ds.candidateResults;
+    if (!first) throw new Error("サンプルに候補者がない");
+    const digitParty = { ...first, party: "架空７２党" };
+    expect(checkIntegrity({ ...ds, candidateResults: [digitParty, ...rest] }, SAMPLE_DATE)).toEqual(
+      [],
+    );
+    const digitName = { ...first, name: `${first.name}50` };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [digitName, ...rest] }, SAMPLE_DATE).join("\n"),
+    ).toContain("「5」");
+  });
+
   it("毎回同じ結果になる", () => {
     expect(generateSampleDataset()).toEqual(ds);
   });

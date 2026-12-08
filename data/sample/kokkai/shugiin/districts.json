@@ -9224,5 +9224,29 @@
     },
     "validFrom": "2025-01-01",
     "validTo": null
+  },
+  {
+    "id": "shugiin-01-41",
+    "chamberId": "kokkai-shugiin",
+    "slug": "a-41",
+    "kind": "single-member",
+    "name": "A県第41区",
+    "prefCodes": [
+      "01"
+    ],
+    "number": 41,
+    "parentId": "shugiin-block-1",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-sample-candidates"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-sample-candidates",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
   }
 ]

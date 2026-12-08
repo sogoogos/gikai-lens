@@ -3,7 +3,15 @@
 import type { District, Membership, Prefecture } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import EntityPage from "../../../components/EntityPage.astro";
-import { currentMembers, ds, factionOf, get, lastmodOf, personById } from "../../../lib/data.ts";
+import {
+  currentDistricts,
+  currentMembers,
+  ds,
+  factionOf,
+  get,
+  lastmodOf,
+  personById,
+} from "../../../lib/data.ts";
 import { urls } from "../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -34,7 +42,7 @@ const membersOf = (d: District) =>
   }));
 
 const sections = kokkai.map((chamber) => {
-  const ds_ = ds.districts.filter((d) => d.chamberId === chamber.id && inPref(d));
+  const ds_ = currentDistricts.filter((d) => d.chamberId === chamber.id && inPref(d));
   return {
     chamber,
     local: ds_

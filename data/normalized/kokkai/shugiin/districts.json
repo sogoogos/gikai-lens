@@ -17830,5 +17830,530 @@
     },
     "validFrom": "2022-12-28",
     "validTo": null
+  },
+  {
+    "id": "shugiin-04-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "miyagi-6",
+    "kind": "single-member",
+    "name": "宮城県第6区",
+    "prefCodes": [
+      "04"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-tohoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "3ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-07-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "fukushima-5",
+    "kind": "single-member",
+    "name": "福島県第5区",
+    "prefCodes": [
+      "07"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-tohoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "4ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-15-6",
+    "chamberId": "kokkai-shugiin",
+    "slug": "niigata-6",
+    "kind": "single-member",
+    "name": "新潟県第6区",
+    "prefCodes": [
+      "15"
+    ],
+    "number": 6,
+    "parentId": "shugiin-block-hokuriku-shinetsu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "16ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-25-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "shiga-4",
+    "kind": "single-member",
+    "name": "滋賀県第4区",
+    "prefCodes": [
+      "25"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-kinki",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "22ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-30-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "wakayama-3",
+    "kind": "single-member",
+    "name": "和歌山県第3区",
+    "prefCodes": [
+      "30"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-kinki",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "28ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-33-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "okayama-5",
+    "kind": "single-member",
+    "name": "岡山県第5区",
+    "prefCodes": [
+      "33"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-chugoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "29ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-34-7",
+    "chamberId": "kokkai-shugiin",
+    "slug": "hiroshima-7",
+    "kind": "single-member",
+    "name": "広島県第7区",
+    "prefCodes": [
+      "34"
+    ],
+    "number": 7,
+    "parentId": "shugiin-block-chugoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "30ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-35-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "yamaguchi-4",
+    "kind": "single-member",
+    "name": "山口県第4区",
+    "prefCodes": [
+      "35"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-chugoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "31ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-38-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "ehime-4",
+    "kind": "single-member",
+    "name": "愛媛県第4区",
+    "prefCodes": [
+      "38"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-shikoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "32ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-42-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "nagasaki-4",
+    "kind": "single-member",
+    "name": "長崎県第4区",
+    "prefCodes": [
+      "42"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-kyushu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "locator": "34ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-49-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-02-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "aomori-4",
+    "kind": "single-member",
+    "name": "青森県第4区",
+    "prefCodes": [
+      "02"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-tohoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "3ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-03-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "iwate-4",
+    "kind": "single-member",
+    "name": "岩手県第4区",
+    "prefCodes": [
+      "03"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-tohoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "3ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-24-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "mie-5",
+    "kind": "single-member",
+    "name": "三重県第5区",
+    "prefCodes": [
+      "24"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-tokai",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "25ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-29-4",
+    "chamberId": "kokkai-shugiin",
+    "slug": "nara-4",
+    "kind": "single-member",
+    "name": "奈良県第4区",
+    "prefCodes": [
+      "29"
+    ],
+    "number": 4,
+    "parentId": "shugiin-block-kinki",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "31ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-43-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kumamoto-5",
+    "kind": "single-member",
+    "name": "熊本県第5区",
+    "prefCodes": [
+      "43"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-kyushu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "38ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-46-5",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kagoshima-5",
+    "kind": "single-member",
+    "name": "鹿児島県第5区",
+    "prefCodes": [
+      "46"
+    ],
+    "number": 5,
+    "parentId": "shugiin-block-kyushu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "locator": "39ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-47-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-18-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "fukui-3",
+    "kind": "single-member",
+    "name": "福井県第3区",
+    "prefCodes": [
+      "18"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-hokuriku-shinetsu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "locator": "25ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-19-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "yamanashi-3",
+    "kind": "single-member",
+    "name": "山梨県第3区",
+    "prefCodes": [
+      "19"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-minami-kanto",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "locator": "25ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-36-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "tokushima-3",
+    "kind": "single-member",
+    "name": "徳島県第3区",
+    "prefCodes": [
+      "36"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-shikoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "locator": "43ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-39-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "kochi-3",
+    "kind": "single-member",
+    "name": "高知県第3区",
+    "prefCodes": [
+      "39"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-shikoku",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "locator": "44ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "shugiin-41-3",
+    "chamberId": "kokkai-shugiin",
+    "slug": "saga-3",
+    "kind": "single-member",
+    "name": "佐賀県第3区",
+    "prefCodes": [
+      "41"
+    ],
+    "number": 3,
+    "parentId": "shugiin-block-kyushu",
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "locator": "46ページ"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-shugiin-46-candidates-single",
+      "note": "いまの区割りにない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
   }
 ]

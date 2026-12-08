@@ -1,5 +1,5 @@
 ---
-import type { District } from "@gikai-lens/schema";
+import type { CandidateResult, District, Election } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import CandidateResults from "../../../../components/CandidateResults.astro";
 import Cite from "../../../../components/Cite.astro";
@@ -10,14 +10,16 @@ import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
   chamberById,
+  currentDistricts,
   currentMembers,
   districtById,
   ds,
   get,
   lastmodOf,
+  personById,
   prefByCode,
 } from "../../../../lib/data.ts";
-import { NO_DATA } from "../../../../lib/format.ts";
+import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -32,26 +34,49 @@ const chamber = get(chamberById, district.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
 const members = currentMembers(chamber).filter((m) => m.districtId.value === district.id);
 const parent = district.parentId ? get(districtById, district.parentId) : null;
-const children = ds.districts.filter((d) => d.parentId === district.id);
+const children = ds.districts.filter((d) => d.parentId === district.id && !d.abolished);
 const prefs = district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code);
 const munis = district.municipalities.value ?? [];
-// 候補者ごとの結果（取り込んでいる選挙のうち、いちばん新しい回）
-const candidateElection = ds.elections
-  .filter((e) =>
-    ds.candidateResults.some((r) => r.electionId === e.id && r.districtId === district.id),
+// 候補者ごとの結果がある回（新しい順）。いちばん新しい回は表を開いて、ほかの回は開いて見る形で出す
+const resultsOf = (e: Election): CandidateResult[] =>
+  ds.candidateResults.filter((r) => r.electionId === e.id && r.districtId === district.id);
+const resultElections = ds.elections
+  .filter((e) => resultsOf(e).length > 0)
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const candidateElection = resultElections[0];
+const candidates = candidateElection ? resultsOf(candidateElection) : [];
+const pastElections = resultElections.slice(1);
+// 候補者全員を記録しているのは、院の直近の回だけ。過去の回の小選挙区は一部の候補者だけ（決定事項25）
+const latestWithResults = ds.elections
+  .filter(
+    (e) =>
+      e.chamberId === district.chamberId && ds.candidateResults.some((r) => r.electionId === e.id),
   )
   .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-const candidates = candidateElection
-  ? ds.candidateResults.filter(
-      (r) => r.electionId === candidateElection.id && r.districtId === district.id,
-    )
-  : [];
+const partialOf = (e: Election) => isSingle && e.id !== latestWithResults?.id;
+// いまの区割りの始まり。これより前の回は、同じ名前の区でも区域が違うことがある（決定事項25）
+const mapFrom =
+  currentDistricts.find((d) => d.chamberId === district.chamberId && d.kind === district.kind)
+    ?.validFrom ?? null;
+const beforeMap = (e: Election) => district.abolished || (mapFrom !== null && e.date < mapFrom);
+// 歴代当選者：回ごとの当選人と、比例代表で当選した落選者（比例復活）
+const history = resultElections.map((e) => {
+  const rs = resultsOf(e);
+  return { e, winners: rs.filter((r) => r.elected), revived: rs.filter((r) => r.prWinner) };
+});
+const lastElection = resultElections[0];
 
-// 出典番号は画面に出る順（現職議員 → 候補者ごとの結果 → 区域）
+// 出典番号は画面に出る順（現職議員 → 候補者ごとの結果 → 歴代当選者・過去の回 → 区域）
 const c = new Citations()
   .addFrom(members.map((m) => m.districtId))
   .add(...candidates.map((r) => r.sourceId))
+  .add(...pastElections.flatMap((e) => resultsOf(e).map((r) => r.sourceId)))
   .add(district.seats.sourceId, district.municipalities.sourceId);
+const personLink = (r: CandidateResult) => {
+  const p = r.personId ? personById.get(r.personId) : undefined;
+  return p ? urls.member(p) : null;
+};
+const shortName = (e: Election) => e.name.replace(/衆議院議員総選挙$|参議院議員通常選挙$/, "");
 
 const kindLabel = {
   "single-member": "小選挙区",
@@ -62,16 +87,20 @@ const kindLabel = {
 } as const;
 
 const isSingle = district.kind === "single-member";
-const title = isSingle
-  ? `${district.name}の${chamber.name}議員・区割り｜議会レンズ`
-  : `${district.name}の${chamber.name}議員｜議会レンズ`;
-// 現職も区割りもないページは中身が乏しいので検索に載せない
+const title = district.abolished
+  ? `${district.name}（廃止）の歴代当選者｜議会レンズ`
+  : isSingle
+    ? `${district.name}の${chamber.name}議員・区割り${history.length > 1 ? "・歴代当選者" : ""}｜議会レンズ`
+    : `${district.name}の${chamber.name}議員｜議会レンズ`;
+// 現職も区割りもないページ（廃止された区など）は中身が乏しいので検索に載せない
 const thin = members.length === 0 && munis.length === 0;
 ---
 
 <EntityPage
   title={title}
-  description={`${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}を出典付きで掲載。`}
+  description={district.abolished
+    ? `${chamber.name}の${district.name}（廃止された区）。${lastElection ? `${lastElection.name}まで` : ""}の歴代当選者と候補者ごとの得票数を出典付きで掲載。`
+    : `${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -80,17 +109,116 @@ const thin = members.length === 0 && munis.length === 0;
     { name: district.name, href: urls.district(district) },
   ]}
   heading={district.name}
-  lead={`${chamber.name}・${kindLabel[district.kind]}`}
-  noindex={thin}
+  lead={`${chamber.name}・${kindLabel[district.kind]}${district.abolished ? "（廃止された区）" : ""}`}
+  noindex={thin || district.abolished === true}
   searchable={!thin}
   updatedAt={lastmodOf(`district:${district.id}`)}
 >
-  <section class="card">
-    <h2 class="card-title">現職議員（{members.length}人）</h2>
-    {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
-  </section>
+  {
+    district.abolished ? (
+      <section class="card">
+        <h2 class="card-title">廃止された区</h2>
+        <p class="small">
+          この区は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}にはありません。
+          {lastElection && `取り込んでいる総選挙のうち、${lastElection.name}（${formatDate(lastElection.date)}）まで、この名前の区がありました。`}
+          区域は載せていません。
+        </p>
+      </section>
+    ) : (
+      <section class="card">
+        <h2 class="card-title">現職議員（{members.length}人）</h2>
+        {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
+      </section>
+    )
+  }
 
-  {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} />}
+  {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} partial={partialOf(candidateElection)} />}
+
+  {
+    isSingle && history.length > 1 && (
+      <section class="card" aria-labelledby="history">
+        <h2 id="history" class="card-title">歴代当選者</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label={`${district.name}の歴代当選者`}>
+          <table class="data hist">
+            <caption class="visually-hidden">{district.name}の歴代当選者（総選挙ごと）</caption>
+            <thead>
+              <tr>
+                <th scope="col">選挙</th>
+                <th scope="col">当選人</th>
+                <th scope="col">党派</th>
+                <th scope="col">比例代表で当選した落選者</th>
+              </tr>
+            </thead>
+            <tbody>
+              {history.map(({ e, winners, revived }) => (
+                <tr>
+                  <th scope="row">
+                    {shortName(e)}
+                    {beforeMap(e) && !district.abolished && <span class="mark" title="いまの区割りより前の区割りで行われた回">＊</span>}
+                    <span class="sub small d">{formatDate(e.date)}</span>
+                  </th>
+                  <td>
+                    {winners.map((r) => {
+                      const href = personLink(r);
+                      return (
+                        <span class="nm">
+                          {href ? <a href={href}>{r.name}</a> : r.name}
+                          {r.transcribed && <span class="mark">＊＊</span>}
+                        </span>
+                      );
+                    })}
+                  </td>
+                  <td>{winners.map((r) => r.party).join("・")}</td>
+                  <td>
+                    {revived.length > 0
+                      ? revived.map((r) => {
+                          const href = personLink(r);
+                          return (
+                            <span class="nm">
+                              {href ? <a href={href}>{r.name}</a> : r.name}
+                              <span class="sub">（{r.party}）</span>
+                            </span>
+                          );
+                        })
+                      : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul class="small sub notes">
+          {district.abolished ? (
+            <li>この区は、いまの区割りにはありません。</li>
+          ) : (
+            history.some(({ e }) => beforeMap(e)) && (
+              <li>＊は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}より前の区割りで行われた回です。同じ名前の区でも、区域が今と違う場合があります。</li>
+            )
+          )}
+          <li>取り込んでいる総選挙（{shortName(resultElections.at(-1) as Election)}から）のうち、この名前の区があった回です。補欠選挙は含みません。</li>
+          {history.some(({ winners }) => winners.some((r) => r.transcribed)) && <li>＊＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。</li>}
+          <li>当選人の名前は、議員として載せている人のうち、名前・読み・ブロックなどで本人と確かめられた人だけ、議員のページにつなげています。</li>
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    pastElections.length > 0 && (
+      <section class="card" aria-labelledby="past">
+        <h2 id="past" class="card-title">過去の総選挙の結果（{pastElections.length}回）</h2>
+        {pastElections.map((e) => (
+          <details class="past">
+            <summary>
+              {e.name}（{formatDate(e.date)}）{beforeMap(e) && !district.abolished && "＊"}
+            </summary>
+            <CandidateResults district={district} election={e} results={resultsOf(e)} c={c} embedded partial={partialOf(e)} />
+          </details>
+        ))}
+        {!district.abolished && pastElections.some((e) => beforeMap(e)) && <p class="small sub">＊は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p>}
+      </section>
+    )
+  }
 
   <section class="card">
     <h2 class="card-title">区域</h2>
@@ -183,5 +311,36 @@ const thin = members.length === 0 && munis.length === 0;
     text-decoration: none;
     color: var(--link);
     min-height: 32px;
+  }
+  .hist th[scope="row"] {
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .hist .d {
+    display: block;
+    font-weight: normal;
+  }
+  .hist .nm {
+    display: block;
+  }
+  .mark {
+    margin-left: 2px;
+    color: var(--text-sub);
+    font-weight: normal;
+  }
+  .notes {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+  }
+  .past {
+    border-top: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  .past summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--link);
   }
 </style>
