@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *
  * node scripts/postbuild.ts
@@ -20,6 +20,7 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
 const { ratio } = await import("@gikai-lens/core");
+const { urls } = await import("../src/lib/urls.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -190,12 +191,32 @@ const jobs: Job[] = [];
 
 // レンズごと（院のトップ＝「すべて」を含む）
 for (const chamber of data.chambers) {
+  // 議員のデータがない院（参議院。#20）は、ページと同じく議席図と人数を出さない（「現員0人」と描かない）
+  if (!data.hasMemberData(chamber)) {
+    jobs.push({
+      file: urls.ogPending(chamber).slice(1),
+      element: frame(
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 18 },
+          h("div", { fontSize: 32, color: C.sub }, chamber.name),
+          h("div", { fontSize: 64, fontWeight: 700 }, "議員のデータは準備中"),
+          h(
+            "div",
+            { fontSize: 26, color: C.sub },
+            "議席図と議場レンズは、議員のデータを載せてから出します。",
+          ),
+        ),
+      ),
+    });
+    continue;
+  }
   for (const lens of lensesFor(chamber)) {
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);
     jobs.push({
-      file: `og/lens/${chamber.slug}-${lens.slug ?? "all"}.png`,
+      file: urls.ogLens(chamber, lens).slice(1),
       element: frame(
         h(
           "div",

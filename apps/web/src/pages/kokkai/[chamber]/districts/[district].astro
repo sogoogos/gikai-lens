@@ -211,7 +211,7 @@ const thin = members.length === 0 && munis.length === 0;
             )
           )}
           <li>取り込んでいる総選挙（{shortName(resultElections.at(-1) as Election)}から）のうち、この名前の区があった回です。補欠選挙は含みません。</li>
-          {history.some(({ winners }) => winners.some((r) => r.transcribed)) && <li>＊＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。</li>}
+          {history.some(({ winners, revived }) => [...winners, ...revived].some((r) => r.transcribed)) && <li>＊＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。</li>}
           <li>当選人の名前は、議員として載せている人のうち、名前・読み・ブロックなどで本人と確かめられた人だけ、議員のページにつなげています。</li>
         </ul>
       </section>

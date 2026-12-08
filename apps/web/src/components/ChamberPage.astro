@@ -61,7 +61,7 @@ const breadcrumbs = [
   title={title}
   description={description}
   breadcrumbs={breadcrumbs}
-  ogImage={`/og/lens/${chamber.slug}-${lens.slug ?? "all"}.png`}
+  ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
   noindex={pending}
 >

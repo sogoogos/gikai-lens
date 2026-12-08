@@ -2,7 +2,7 @@
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import EntityPage from "../../../../components/EntityPage.astro";
-import { assemblyById, ds, get } from "../../../../lib/data.ts";
+import { assemblyById, ds, get, hasMemberData, memberDataPending } from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -16,6 +16,11 @@ export const getStaticPaths = (() =>
 const { chamber } = Astro.props as { chamber: Chamber };
 const assembly = get(assemblyById, chamber.assemblyId);
 const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
+// 委員会のデータがない院（参議院。#20）は、見出しだけのページにせず「準備中」と書く
+const pending = committees.length === 0;
+const pendingNote = hasMemberData(chamber)
+  ? `${chamber.name}の委員会のデータは準備中です（まだ載せていません）`
+  : memberDataPending(chamber);
 const kinds = [
   { kind: "standing", label: "常任委員会" },
   { kind: "special", label: "特別委員会" },
@@ -26,7 +31,7 @@ const kinds = [
 
 <EntityPage
   title={`${chamber.name}の委員会一覧｜議会レンズ`}
-  description={`${chamber.name}の常任委員会・特別委員会の一覧と所属議員。`}
+  description={pending ? `${chamber.name}の委員会。${pendingNote}。` : `${chamber.name}の常任委員会・特別委員会の一覧と所属議員。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -34,8 +39,14 @@ const kinds = [
     { name: "委員会", href: urls.committees(chamber) },
   ]}
   heading={`${chamber.name}の委員会`}
+  lead={pending ? pendingNote : undefined}
+  noindex={pending}
 >
-  {
+  {pending ? (
+  <section class="card">
+    <p>委員会と所属議員のデータを載せるまで、委員会の一覧は出していません。</p>
+  </section>
+  ) : (
     kinds.map(({ kind, label }) => {
       const list = committees.filter((c) => c.kind === kind);
       return (
@@ -53,7 +64,7 @@ const kinds = [
         )
       );
     })
-  }
+  )}
 </EntityPage>
 
 <style>
