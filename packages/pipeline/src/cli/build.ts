@@ -29,7 +29,11 @@ import { z } from "zod";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
-import { buildShugiinMembersFromSite, SHUGIIN_HOST_INTERVAL } from "../build/shugiin-members.ts";
+import {
+  buildShugiinMembersFromSite,
+  readPendingNightly,
+  SHUGIIN_HOST_INTERVAL,
+} from "../build/shugiin-members.ts";
 import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { obtain } from "../fetch/cached.ts";
@@ -399,15 +403,16 @@ for (const s of el.skipped) console.log(`  取り込まない：${s}`);
 // 8. 衆議院の議員と会派（衆議院のウェブサイト）
 console.log("\n衆議院の議員と会派（衆議院のウェブサイト）：");
 const prevDs = await loadDataset(outDir).catch(() => null);
-// マージ前の夜間のデータ（--pending）。読めなければ使わない（スキーマが変わった直後など）
-const pendingDs = args.pending
-  ? await loadDataset(resolve(repoRoot, args.pending)).catch((e: unknown) => {
+// マージ前の夜間のデータ（--pending）。取得し直す議員を決めるための出典と役職だけを読む。
+// 読めなければ使わない（ほかのファイルのスキーマの変更には影響されない）
+const pending = args.pending
+  ? await readPendingNightly(resolve(repoRoot, args.pending)).catch((e: unknown) => {
       console.log(
         `  ！ マージ前の夜間のデータが読めないので使わない（${e instanceof Error ? e.message.split("\n")[0] : String(e)}）`,
       );
-      return null;
+      return undefined;
     })
-  : null;
+  : undefined;
 const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
@@ -420,11 +425,11 @@ const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   },
   today: new Date().toISOString().slice(0, 10),
   allProfiles: args["all-profiles"],
-  pendingSources: pendingDs?.sources ?? [],
+  pending,
 });
 for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
-  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていたので取り直し）`,
+  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`,
 );
 
 // 8a. 直近の衆議院議員総選挙の候補者ごとの結果と、比例代表の議員の比例復活の区別（総務省の速報結果の PDF）

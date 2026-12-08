@@ -1,6 +1,13 @@
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { District, Election, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { pendingProfileChanges, profileDue } from "../src/build/shugiin-members.ts";
+import {
+  pendingProfileChanges,
+  profileDue,
+  readPendingNightly,
+} from "../src/build/shugiin-members.ts";
 import {
   buildShugiinMembers,
   type Fetched,
@@ -505,30 +512,47 @@ describe("議員プロフィールを取得し直す日", () => {
     }
   });
 
-  it("マージ前の夜間のデータで、プロフィールの原本が main と違う議員（と、main にいない議員）は、毎晩取り直す", () => {
-    const src = (id: string, sha: string) => ({
+  it("マージ前の夜間のデータで取得し直してプロフィールが変わった議員、main にいない議員、議長・副議長は、毎晩取り直す", () => {
+    const src = (id: string, sha: string, retrievedAt = "2026-12-08") => ({
       id: `src-shugiin-profile-${id}`,
       url: `https://www.shugiin.go.jp/profile/${id}.html`,
       title: "議員プロフィール",
       publisher: "衆議院",
-      retrievedAt: "2026-12-08",
+      retrievedAt,
       raw: { path: `data/raw/${id}.html`, sha256: sha.repeat(64) },
       licenseId: "shugiin" as const,
     });
     const main = [
       src("m1", "a"),
       src("m2", "b"),
-      src("m3", "c"),
+      src("m3", "c", "2026-12-10"),
+      src("m5", "h"),
       { ...src("m9", "d"), id: "src-other" },
     ];
-    const pending = [
-      src("m1", "a"), // 同じ
-      { ...src("m2", "e"), retrievedAt: "2026-12-09" }, // 原本が変わった（議長の肩書など）
-      src("m4", "f"), // main にいない
-      { ...src("m9", "g"), id: "src-other" }, // プロフィールでない出典は見ない
-    ];
-    expect([...pendingProfileChanges(main, pending)].sort()).toEqual(["m2", "m4"]);
-    expect(pendingProfileChanges(main, []).size).toBe(0);
+    const chamberRole = (personId: string, to: string | null) =>
+      ({ personId, kind: "chamber", to }) as Role;
+    const pending = {
+      sources: [
+        src("m1", "a"), // 同じ
+        src("m2", "e", "2026-12-09"), // マージ前のデータの側で取得し直して、生年などが変わった
+        src("m3", "x", "2026-12-09"), // main の側が新しい（別の PR をマージした）ので数えない
+        src("m4", "f"), // main にいない
+        src("m5", "h"), // 出典は同じだが、議長になった（肩書は出典のハッシュに入らない）
+        { ...src("m9", "g"), id: "src-other" }, // プロフィールでない出典は見ない
+      ],
+      roles: [chamberRole("m5", null), chamberRole("m6", "2026-12-01")],
+    };
+    expect([...pendingProfileChanges(main, pending)].sort()).toEqual(["m2", "m4", "m5"]);
+    expect(pendingProfileChanges(main, { sources: [], roles: [] }).size).toBe(0);
+  });
+
+  it("マージ前の夜間のデータは、出典と役職のファイルだけを読む（ほかのファイルがなくても読める）", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "pending-"));
+    await writeFile(join(dir, "sources.json"), "[]");
+    await writeFile(join(dir, "roles.json"), "[]");
+    await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });
+    await writeFile(join(dir, "roles.json"), '[{"kind":1}]');
+    await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
   });
 
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {
