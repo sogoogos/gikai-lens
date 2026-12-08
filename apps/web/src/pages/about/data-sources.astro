@@ -1,21 +1,30 @@
 ---
 import * as doc from "../../../../../docs/data-sources.md";
 import DocPage from "../../components/DocPage.astro";
-import { ds, isSample } from "../../lib/data.ts";
+import { lensPending } from "../../lib/chamber-view.ts";
+import { chamberById, ds, get, isSample, primaryMembership } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
+import { listedSources } from "../../lib/listed-sources.ts";
 
 const { title, description, draft } = doc.frontmatter as {
   title: string;
   description: string;
   draft?: boolean;
 };
+// 準備中の項目（世襲。決定事項28）だけが使う出典は並べない
+const hereditaryHidden = new Set(
+  ds.people
+    .filter((p) => lensPending(get(chamberById, primaryMembership(p.id).chamberId), "hereditary"))
+    .map((p) => p.id),
+);
+const sources = listedSources(ds, hereditaryHidden);
 ---
 
 <DocPage title={title} description={description} path="/about/data-sources/" draft={draft}>
   <doc.Content />
   <section class="card" slot="after" aria-labelledby="current-sources">
     <h2 id="current-sources" class="card-title">
-      いま表示しているデータの出典（{ds.sources.length}件）{isSample && "：サンプル"}
+      いま表示しているデータの出典（{sources.length}件）{isSample && "：サンプル"}
     </h2>
     <div class="table-wrap">
       <table class="data">
@@ -24,7 +33,7 @@ const { title, description, draft } = doc.frontmatter as {
         </thead>
         <tbody>
           {
-            ds.sources.map((s) => (
+            sources.map((s) => (
               <tr>
                 <td><a href={s.url} rel="noopener">{s.title}</a></td>
                 <td>{s.publisher}</td>
