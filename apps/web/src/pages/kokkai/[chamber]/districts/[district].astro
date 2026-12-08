@@ -46,6 +46,14 @@ const resultElections = ds.elections
 const candidateElection = resultElections[0];
 const candidates = candidateElection ? resultsOf(candidateElection) : [];
 const pastElections = resultElections.slice(1);
+// 候補者全員を記録しているのは、院の直近の回だけ。過去の回の小選挙区は一部の候補者だけ（決定事項25）
+const latestWithResults = ds.elections
+  .filter(
+    (e) =>
+      e.chamberId === district.chamberId && ds.candidateResults.some((r) => r.electionId === e.id),
+  )
+  .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+const partialOf = (e: Election) => isSingle && e.id !== latestWithResults?.id;
 // いまの区割りの始まり。これより前の回は、同じ名前の区でも区域が違うことがある（決定事項25）
 const mapFrom =
   currentDistricts.find((d) => d.chamberId === district.chamberId && d.kind === district.kind)
@@ -124,7 +132,7 @@ const thin = members.length === 0 && munis.length === 0;
     )
   }
 
-  {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} />}
+  {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} partial={partialOf(candidateElection)} />}
 
   {
     isSingle && history.length > 1 && (
@@ -204,7 +212,7 @@ const thin = members.length === 0 && munis.length === 0;
             <summary>
               {e.name}（{formatDate(e.date)}）{beforeMap(e) && !district.abolished && "＊"}
             </summary>
-            <CandidateResults district={district} election={e} results={resultsOf(e)} c={c} embedded />
+            <CandidateResults district={district} election={e} results={resultsOf(e)} c={c} embedded partial={partialOf(e)} />
           </details>
         ))}
         {!district.abolished && pastElections.some((e) => beforeMap(e)) && <p class="small sub">＊は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p>}

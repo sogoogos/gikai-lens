@@ -25,6 +25,7 @@ import {
   type Source,
   type SpeechStats,
 } from "@gikai-lens/schema";
+import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
 import { sampleCandidateResults } from "./candidates.ts";
 import {
@@ -897,7 +898,11 @@ export function generateSampleDataset(): Dataset {
     elections,
     // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
     electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),
-    candidateResults: candidates.candidateResults,
+    // 過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけ（決定事項25）
+    candidateResults: recordedCandidateResults(
+      candidates.candidateResults,
+      sampleElectionId("shugiin", SHUGIIN_LAST),
+    ),
     lenses,
     factions,
     districts: [...districts, ...candidates.abolished],

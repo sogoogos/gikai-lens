@@ -563,6 +563,24 @@ export function linkPastResults(input: LinkPastInput): {
       );
   });
 
+  // 比例復活の比例代表の行は、比例代表の名簿にルビがなく、届出の名前の書き方が小選挙区と違うことがあるので、
+  // 落選した小選挙区の行（取り込みで突き合わせたもの）と同じ議員に合わせる
+  const proposedTo = new Map<number, string>();
+  for (const [id, idx] of proposals) for (const i of idx) proposedTo.set(i, id);
+  input.candidateResults.forEach((r, i) => {
+    if (r.electionId === input.latestElectionId || !r.lostInDistrictId || proposedTo.has(i)) return;
+    const losers = input.candidateResults.flatMap((x, j) =>
+      x.electionId === r.electionId &&
+      x.districtId === r.lostInDistrictId &&
+      x.prWinner === true &&
+      x.party === r.party
+        ? [j]
+        : [],
+    );
+    const owner = losers.length === 1 ? proposedTo.get(losers[0] as number) : undefined;
+    if (owner) proposals.set(owner, [...(proposals.get(owner) ?? []), i]);
+  });
+
   // 議員ごとに、矛盾がないか確かめる
   const out = [...input.candidateResults];
   let linkedPeople = 0;
@@ -620,4 +638,18 @@ export function linkPastResults(input: LinkPastInput): {
     linkedPeople++;
   }
   return { candidateResults: out, linkedPeople, warnings };
+}
+
+/**
+ * 記録する行：直近の回は候補者全員（決定事項16）。過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけ。
+ * ほかの落選者（多くはいまは私人）は、取り込みの照らし合わせにだけ使い、記録しない（決定事項25）
+ */
+export function recordedCandidateResults(
+  rows: CandidateResult[],
+  latestElectionId: string,
+): CandidateResult[] {
+  return rows.filter(
+    (r) =>
+      r.electionId === latestElectionId || r.elected || r.prWinner === true || r.personId !== null,
+  );
 }

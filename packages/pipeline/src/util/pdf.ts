@@ -617,10 +617,22 @@ function parseToUnicode(
   let bytes = 1;
   // CMap は PostScript で、見出しの辞書が閉じていないものもある（第45回の速報結果の PDF など）。
   // 対応の部分（begin…end の間）だけを字句に分けて読む
+  // 前から1回だけ読む（終わりのない begin が多い壊れた CMap でも、長さに比例した時間で終わるように）
   const text = latin1.decode(body);
-  for (const m of text.matchAll(/begin(codespacerange|bfchar|bfrange)\b([\s\S]*?)end\1\b/g)) {
-    const start = (m.index as number) + 5 + (m[1] as string).length;
-    const lx = new Lexer(body.subarray(start, start + (m[2] as string).length));
+  let pos = 0;
+  const noEnd = new Set<string>();
+  for (const m of text.matchAll(/begin(codespacerange|bfchar|bfrange)\b/g)) {
+    const kind = m[1] as string;
+    const start = (m.index as number) + m[0].length;
+    if ((m.index as number) < pos || noEnd.has(kind)) continue;
+    const end = text.indexOf(`end${kind}`, start);
+    if (end < 0) {
+      // これより後ろにも、この種類の終わりはない
+      noEnd.add(kind);
+      continue;
+    }
+    pos = end;
+    const lx = new Lexer(body.subarray(start, end));
     const items: PdfValue[] = [];
     for (;;) {
       const t = lx.next();
@@ -628,10 +640,10 @@ function parseToUnicode(
       if (t instanceof PdfOp || (typeof t === "object" && t !== null && "end" in t)) continue;
       items.push(t);
     }
-    if (m[1] === "codespacerange") {
+    if (kind === "codespacerange") {
       const lo = items[0];
       if (lo instanceof PdfString) bytes = lo.bytes.length;
-    } else if (m[1] === "bfchar") {
+    } else if (kind === "bfchar") {
       for (let i = 0; i + 1 < items.length; i += 2) {
         const src = items[i];
         const dst = items[i + 1];

@@ -3,7 +3,8 @@
  * 選挙区ページの、1回の選挙の候補者ごとの結果（docs/plan.md の決定事項16）。
  * 小選挙区は候補者全員を得票の多い順に（得票数の棒はすべて同じ色）、
  * 比例代表のブロックは当選人を資料の順に出す。
- * embedded のときは、カードと見出しを付けない（過去の回を開いて見る形で使う）
+ * embedded のときは、カードと見出しを付けない（過去の回を開いて見る形で使う）。
+ * 過去の回の小選挙区は、当選人・比例代表で当選した落選者・いまの議員だけを記録している（決定事項25）ので、partial で注記する
  */
 import type { CandidateResult, District, Election } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
@@ -18,8 +19,9 @@ interface Props {
   results: CandidateResult[];
   c: Citations;
   embedded?: boolean;
+  partial?: boolean;
 }
-const { district, election, results, c, embedded = false } = Astro.props;
+const { district, election, results, c, embedded = false, partial = false } = Astro.props;
 const single = district.kind === "single-member";
 const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
 const fmtVotes = (n: number) =>
@@ -51,7 +53,7 @@ const Wrapper = embedded ? "div" : "section";
     )
   }
   <p class="small sub lead">
-    {formatDate(election.date)}執行。{single ? "候補者を得票の多い順に並べています。" : "資料の順に並べています。"}
+    {formatDate(election.date)}執行。{single ? (partial ? "当選人・比例代表で当選した落選者と、いまの議員を、得票の多い順に並べています。" : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>
@@ -125,6 +127,7 @@ const Wrapper = embedded ? "div" : "section";
   </div>
   <ul class="small sub notes">
     <li>届出の名前は、立候補の届出のとおりです（ひらがなの通称を含みます）。年齢・職業は載せていません。</li>
+    {single && partial && <li>過去の回は、当選人・比例代表で当選した落選者と、いまの議員として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
     {single && <li>新前元は、総務省の資料の区分（新人・前職・元職）です。</li>}
     {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
     {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}

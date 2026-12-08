@@ -38,6 +38,7 @@ import {
   buildPastCandidateResults,
   linkPastResults,
   pastKey,
+  recordedCandidateResults,
 } from "../normalize/candidates.ts";
 import {
   assembleKokkaiDataset,
@@ -472,7 +473,11 @@ const linked = cand
     })
   : null;
 out.districts.push(...past.abolishedDistricts);
-const candidateResults = linked?.candidateResults ?? [];
+// 過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけを記録する（決定事項25）
+const candidateResults = recordedCandidateResults(
+  linked?.candidateResults ?? [],
+  sc?.electionId ?? "",
+);
 if (cand) {
   const rs = cand.candidateResults;
   const revival = cand.memberships.filter((m) => m.electedVia.value === "pr-revival").length;

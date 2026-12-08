@@ -104,6 +104,16 @@ describe("PDF の書き方の違い（第45〜50回の速報結果）", () => {
     expect(readPdf(pdf)[0]?.glyphs.map((g) => g.text)).toEqual(["架", "空"]);
   });
 
+  it("CMap に終わりのない begin がたくさんあっても、長さに比例した時間で読む", () => {
+    const pdf = makePdf({
+      ...simple([`BT /F1 10 Tf 50 700 Td ${code("架")} Tj ET`]),
+      cmapHeader: "1 beginbfrange\n".repeat(50_000),
+    });
+    const t = Date.now();
+    expect(readPdf(pdf)[0]?.glyphs.map((g) => g.text)).toEqual(["架"]);
+    expect(Date.now() - t).toBeLessThan(2000);
+  });
+
   it("q・Q で、変換行列だけでなくフォントなどの文字の状態も戻す", () => {
     const pdf = makePdf(
       simple([

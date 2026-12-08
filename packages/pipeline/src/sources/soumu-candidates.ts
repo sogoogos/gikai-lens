@@ -82,6 +82,34 @@ function replaceGaiji(s: string, fixes: PdfTextFixes): { text: string; replaced:
 const isSpace = (t: string) => t === " " || t === "　";
 const isKana = (t: string) => t !== "" && [...t].every(isKanaChar);
 
+/**
+ * 名前の欄の文字。ふつうは字の間を空白の文字（「　」）であけているが、第47回の資料は空白の文字を使わず、
+ * 字の位置で間をあけている。空白の文字がないときは、字の間のあき（字の幅の何個分か）を「　」に置き換える
+ * （字1つ分は字の間、2つ分は姓と名の間。candidateName で整える）。
+ * 2つ分のあきがない名前で、かなを詰めて書いた部分（2字以上）の前後に1つ分のあきがあれば、そこを姓と名の間とみる
+ * （「しのはら豪」は「しのはら 豪」。名の中の「ゆ う 子」のように、かなを1字ずつあけて書いた部分は区切らない）
+ */
+function nameText(gs: PdfGlyph[]): string {
+  const sorted = [...gs].sort((a, b) => a.x - b.x);
+  if (sorted.some((g) => isSpace(g.text))) return text(sorted);
+  const gaps = sorted.map((g, i) => {
+    const prev = sorted[i - 1];
+    return prev ? Math.max(0, Math.floor((g.x - (prev.x + prev.width)) / prev.size + 0.25)) : 0;
+  });
+  if (!gaps.some((n) => n >= 2)) {
+    const kana = sorted.map((g) => isKana(g.text));
+    // i 番目の字の前のあきが1つ分で、その前か後ろが、詰めて書いたかな（2字以上）
+    const tightBefore = (i: number) => i >= 2 && kana[i - 1] && kana[i - 2] && gaps[i - 1] === 0;
+    const tightAfter = (i: number) =>
+      i + 1 < sorted.length && kana[i] && kana[i + 1] && gaps[i + 1] === 0;
+    const at = gaps.findIndex(
+      (n, i) => n === 1 && kana[i - 1] !== kana[i] && (tightBefore(i) || tightAfter(i)),
+    );
+    if (at > 0) gaps[at] = 2;
+  }
+  return sorted.map((g, i) => "　".repeat(gaps[i] ?? 0) + g.text).join("");
+}
+
 const text = (gs: PdfGlyph[]) =>
   [...gs]
     .sort((a, b) => a.x - b.x)
@@ -324,7 +352,7 @@ export function parseSingleMemberCandidates(
             : "";
         const where = `${current.prefName}第${current.number}区`;
         const votes = Number(votesText.replace(/,/g, ""));
-        const read = replaceGaiji(candidateName(text(nameGlyphs)), fixes);
+        const read = replaceGaiji(candidateName(nameText(nameGlyphs)), fixes);
         const partyRead = replaceGaiji((ap[2] as string) + wrapped, fixes);
         let name = read.text;
         let reading = readingOf(nameGlyphs, ruby);
@@ -469,7 +497,7 @@ export function parsePrWinners(
         const zone = (a: number, b: number) => gs.filter((g) => g.x >= a && g.x < b);
         const rank = text(zone(x0 - 2, nameAt)).trim();
         if (!/^\d+$/.test(rank)) continue; // 注記など
-        const read = replaceGaiji(candidateName(text(zone(nameAt, oh.x - 3))), fixes);
+        const read = replaceGaiji(candidateName(nameText(zone(nameAt, oh.x - 3))), fixes);
         const name = read.text;
         const transcribed = read.replaced;
         const order = text(zone(oh.x - 3, sh.x - 1)).replace(/[ 　]/g, "");

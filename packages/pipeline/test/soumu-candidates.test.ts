@@ -307,6 +307,22 @@ describe("候補者別得票数（小選挙区）", () => {
     ]);
   });
 
+  it("名前の欄に空白の文字がなければ、字の位置のあきを空白として読む（第47回）", () => {
+    // かなは詰めて、漢字は字1つ分あけて、姓と名の間は字2つ分あける
+    const at = (s: string, x: number) =>
+      [...s].map((t, i) => ({ text: t, x: x + i * 8.5, y: 630, width: 8.5, size: 8.5 }));
+    const page = {
+      ...singlePage,
+      glyphs: [
+        ...singlePage.glyphs.filter((g) => !(g.y === 630 && g.x >= 68 && g.x < 190)),
+        ...at("かくう", 68.5),
+        { text: "一", x: 68.5 + 8.5 * 5, y: 630, width: 8.5, size: 8.5 },
+        { text: "郎", x: 68.5 + 8.5 * 7, y: 630, width: 8.5, size: 8.5 },
+      ],
+    };
+    expect(parseSingleMemberCandidates([page])[0]?.name).toBe("かくう 一郎");
+  });
+
   it("名前が文字になっていない行は止め、字形を見て登録した書き起こしがあれば使う", () => {
     const noName = {
       ...singlePage,

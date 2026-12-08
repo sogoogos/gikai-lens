@@ -14,6 +14,7 @@ import {
   linkPastResults,
   partyInSummary,
   pastKey,
+  recordedCandidateResults,
 } from "../src/normalize/candidates.ts";
 import {
   parsePrWinnersSheet,
@@ -324,6 +325,47 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
       memberships: [membership("m1", "d1", 5)],
     });
     expect(newAfterWin.candidateResults.map((x) => x.personId)).toEqual([null, null, "m1"]);
+  });
+
+  it("比例復活の比例代表の行は、名前の書き方が違っても、落選した小選挙区の行と同じ議員に結ぶ", () => {
+    const rows = [
+      result({ electionId: "e1", elected: false, dualCandidacy: true, prWinner: true }),
+      result({
+        electionId: "e1",
+        districtId: "blk",
+        kind: "pr-block",
+        name: "かくう 一郎",
+        status: null,
+        votes: null,
+        dualCandidacy: true,
+        lostInDistrictId: "d1",
+        sourceId: "src-pr",
+      }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 2)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual(["m1", "m1", "m1"]);
+  });
+
+  it("過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけを記録する", () => {
+    const rows = [
+      result({ electionId: "e1", name: "架空 当選" }),
+      result({ electionId: "e1", name: "架空 復活", elected: false, prWinner: true }),
+      result({ electionId: "e1", name: "架空 議員", elected: false, personId: "m1" }),
+      result({ electionId: "e1", name: "架空 落選", elected: false }),
+      result({ electionId: "e3", name: "見本 落選", elected: false }),
+    ];
+    expect(recordedCandidateResults(rows, "e3").map((x) => x.name)).toEqual([
+      "架空 当選",
+      "架空 復活",
+      "架空 議員",
+      "見本 落選",
+    ]);
   });
 
   it("同じ回に同じ名前の候補者が2人いれば、その回だけ結ばない", () => {
