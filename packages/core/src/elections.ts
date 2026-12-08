@@ -5,6 +5,38 @@
 import type { ColorToken, DistrictKind, ElectionPartyResult } from "@gikai-lens/schema";
 import { compareKana } from "./dataset-helpers.ts";
 
+/** 候補者の届出の名前・党派に入るはずのない字か（本名の括弧書き・年齢や得票の数字・読めなかった字・外字） */
+function isUnexpectedCandidateChar(cp: number): boolean {
+  return (
+    cp === 0x28 || // (
+    cp === 0x29 || // )
+    cp === 0xff08 || // （
+    cp === 0xff09 || // ）
+    (cp >= 0x30 && cp <= 0x39) || // 0-9
+    (cp >= 0xff10 && cp <= 0xff19) || // ０-９
+    cp === 0xfffd || // PDF で Unicode に対応づけられなかった字
+    (cp >= 0xe000 && cp <= 0xf8ff) || // 私用領域（外字）
+    cp >= 0xf0000 // 補助私用領域
+  );
+}
+
+/**
+ * 候補者の届出の名前・党派に、入るはずのない字があれば、その字の一覧（「（」や U+FFFD の形）を返す。
+ * 本名の括弧書きは記録しない（docs/plan.md の決定事項16）。本人届出の党派は全体が括弧書き（「（無所属）」）なので、
+ * 党派は外側の括弧を除いて調べる
+ */
+export function unexpectedCandidateChars(text: string, kind: "name" | "party"): string[] {
+  const body = kind === "party" ? text.replace(/^（(.+)）$/, "$1") : text;
+  const found = new Set<string>();
+  for (const ch of body) {
+    const cp = ch.codePointAt(0) as number;
+    if (!isUnexpectedCandidateChar(cp)) continue;
+    const printable = cp < 0xe000 || (cp > 0xf8ff && cp !== 0xfffd && cp < 0xf0000);
+    found.add(printable ? `「${ch}」` : `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`);
+  }
+  return [...found];
+}
+
 /** 政党・政治団体ではない区分（色を割り当てず、灰色で表示する） */
 export const NON_PARTY_LABELS: ReadonlySet<string> = new Set(["無所属", "諸派", "政党等所属"]);
 

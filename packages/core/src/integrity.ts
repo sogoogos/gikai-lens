@@ -1,5 +1,6 @@
 import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
+import { unexpectedCandidateChars } from "./elections.ts";
 
 /** オブジェクトの中の sourceId をすべて集める */
 function collectSourceIds(value: unknown, out: Set<string>): void {
@@ -237,6 +238,14 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if ((r.kind === "single-member") !== (r.votes !== null))
       err(`${where}: 得票数は小選挙区だけに書く`);
     if (r.kind === "pr-block" && !r.elected) err(`${where}: 比例代表は当選人だけを記録する`);
+    const odd = [
+      ...unexpectedCandidateChars(r.name, "name"),
+      ...unexpectedCandidateChars(r.party, "party"),
+    ];
+    if (odd.length > 0)
+      err(
+        `${r.electionId} ${r.districtId}: 候補者の名前か党派に入るはずのない字（${odd.join("・")}）がある（本名の括弧書きや年齢が混ざったか、読めなかった字がある）`,
+      );
     const key = `${r.electionId}|${r.districtId}|${r.name}|${r.party}`;
     if (seenCandidate.has(key)) err(`${where}: 重複`);
     seenCandidate.add(key);

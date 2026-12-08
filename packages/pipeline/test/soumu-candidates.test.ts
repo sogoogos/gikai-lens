@@ -6,7 +6,7 @@ import {
   parsePrWinners,
   parseSingleMemberCandidates,
 } from "../src/sources/soumu-candidates.ts";
-import type { PdfGlyph, PdfPage } from "../src/util/pdf.ts";
+import { type PdfGlyph, type PdfPage, UNREADABLE } from "../src/util/pdf.ts";
 
 // 総務省の PDF と同じ並びの、架空の文字の配置
 const put = (s: string, x: number, y: number, pitch = 8.5): PdfGlyph[] =>
@@ -204,6 +204,23 @@ describe("候補者別得票数（小選挙区）", () => {
     expect(() => parseSingleMemberCandidates([noDistrict])).toThrow("区の見出しより前");
   });
 
+  it("行の間がつまって本名の括弧書きが名前に混ざったとき、読めない字・外字があるときは止める", () => {
+    // 本名の行（「みほん 花子」の 12pt 下）を、名前の行の 2.5pt 下に寄せる
+    const tight = {
+      ...singlePage,
+      glyphs: singlePage.glyphs.map((g) => (g.y === 578 && g.x < 200 ? { ...g, y: 587.5 } : g)),
+    };
+    expect(() => parseSingleMemberCandidates([tight])).toThrow("入るはずのない字（「(」・「)」）");
+    const replace = (from: string, to: string) => ({
+      ...singlePage,
+      glyphs: singlePage.glyphs.map((g) => (g.text === from ? { ...g, text: to } : g)),
+    });
+    expect(() => parseSingleMemberCandidates([replace("郎", UNREADABLE)])).toThrow("U+FFFD");
+    expect(() =>
+      parseSingleMemberCandidates([replace("郎", String.fromCodePoint(0xe001))]),
+    ).toThrow("U+E001");
+  });
+
   it("名前の字の間の空白をつめ、姓と名の間は空白1つにする", () => {
     expect(candidateName("架　空　　一　郎")).toBe("架空 一郎");
     expect(candidateName("かくう　　いちろう")).toBe("かくう いちろう");
@@ -260,6 +277,14 @@ describe("党派別当選人数（比例代表）", () => {
       { block: "架空", party: "Ｂ党", seats: 1 },
     ]);
   });
+
+  it("当選人の名前に読めない字があれば止める", () => {
+    const broken = {
+      ...prPage,
+      glyphs: prPage.glyphs.map((g) => (g.text === "四" ? { ...g, text: UNREADABLE } : g)),
+    };
+    expect(() => parsePrWinners([broken])).toThrow("U+FFFD");
+  });
 });
 
 // ---------------------------------------------------------------- 議員との突き合わせ
@@ -280,6 +305,23 @@ describe("届出の名前と議員の突き合わせ", () => {
     expect(nameMatches({ name: "見本 一郎" }, p)).toBe(false);
     expect(nameMatches({ name: "架空 じろう" }, p)).toBe(false);
     expect(nameMatches({ name: "架空 壱郎", reading: "かくういちろう" }, p)).toBe(true);
+  });
+
+  it("姓・名ごとに比べ、短い名前が長い氏名の一部にだけ合うものは合うとしない", () => {
+    const p = person("m1", "架空 健二", "かくう けんじ");
+    expect(nameMatches({ name: "架空 健" }, p)).toBe(false);
+    expect(nameMatches({ name: "かくう 健" }, p)).toBe(false);
+    expect(nameMatches({ name: "架空 けん" }, p)).toBe(false);
+    expect(nameMatches({ name: "空 健二" }, p)).toBe(false);
+    expect(nameMatches({ name: "架空 健二" }, p)).toBe(true);
+    expect(nameMatches({ name: "かくう 健二" }, p)).toBe(true);
+    // 氏名が姓と名に分かれていないときは、名前全体で、先頭から末尾まで合うかを見る
+    const q = person("m2", "かくう健二", "かくう けんじ");
+    expect(nameMatches({ name: "かくう 健二" }, q)).toBe(true);
+    expect(nameMatches({ name: "かくう 健" }, q)).toBe(false);
+    expect(nameMatches({ name: "架空 けんじ" }, person("m3", "架空けんじ", "かくう けんじ"))).toBe(
+      true,
+    );
   });
 
   it("字体の違い（﨑と崎など）は同じとみる。漢字の名前の中の「ッ」は、かなとみない", () => {

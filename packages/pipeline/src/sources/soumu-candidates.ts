@@ -6,6 +6,7 @@
  * 名前のふりがな（ルビ）は、議員との突き合わせにだけ使う（記録しない）。
  * 表の形が想定と違えば、取り違えないように止める。
  */
+import { unexpectedCandidateChars } from "@gikai-lens/core";
 import { isKanaChar, toHiragana, withoutVariationSelectors } from "../util/japanese-name.ts";
 import type { PdfGlyph, PdfPage } from "../util/pdf.ts";
 
@@ -15,6 +16,21 @@ export function candidateName(raw: string): string {
     .replace(/[ 　]{2,}/g, " ")
     .replace(/　/g, "")
     .trim();
+}
+
+/**
+ * 届出の名前・党派に、入るはずのない字（本名の括弧書き・年齢の数字・PDF で読めなかった字・外字）があれば止める。
+ * 行の間がつまって下の行の本名が混ざったときや、字が欠けたときに、そのまま載せないため（決定事項16）
+ */
+function checkCandidateText(where: string, name: string, party: string): void {
+  const odd = [
+    ...unexpectedCandidateChars(name, "name"),
+    ...unexpectedCandidateChars(party, "party"),
+  ];
+  if (odd.length > 0)
+    throw new Error(
+      `${where}：候補者の名前か党派に入るはずのない字（${odd.join("・")}）がある（本名の括弧書きや年齢が混ざったか、読めない字がある）`,
+    );
 }
 
 const isSpace = (t: string) => t === " " || t === "　";
@@ -216,11 +232,18 @@ export function parseSingleMemberCandidates(pages: PdfPage[]): SingleMemberCandi
           above && above.y - row.y < 16 && !/^[当落]/.test(text(above.glyphs).trim())
             ? above.glyphs.filter((g) => g.x >= col.name && g.x < col.age)
             : [];
+        const name = candidateName(text(nameGlyphs));
+        const party = ap[2] as string;
+        checkCandidateText(
+          `候補者別得票数（${pageIndex + 1}ページ）：${current.prefName}第${current.number}区`,
+          name,
+          party,
+        );
         out.push({
           ...current,
-          name: candidateName(text(nameGlyphs)),
+          name,
           reading: readingOf(nameGlyphs, ruby),
-          party: ap[2] as string,
+          party,
           status,
           votes: Number(votesText.replace(/,/g, "")),
           elected: mark === "当",
@@ -328,6 +351,11 @@ export function parsePrWinners(pages: PdfPage[]): {
           throw new Error(
             `比例代表の当選人数（${block}・${party}）：小選挙区で当選した人に当選の順位がある（${name}）`,
           );
+        checkCandidateText(
+          `比例代表の当選人数（${pageIndex + 1}ページ）：${block}・${party}`,
+          name,
+          party,
+        );
         winners.push({
           block,
           party,

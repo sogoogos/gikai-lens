@@ -4,7 +4,7 @@
  * - 小選挙区は候補者全員、比例代表は当選人だけを記録する（届出の名前・党派・得票数・当落・新前元・重複立候補）
  * - 議員との突き合わせ：小選挙区の当選人は、その区の議員（同じ選挙で当選）と、比例代表の当選人は、
  *   そのブロックの議員（同じ選挙で当選）のうち名前の合う人と。名前は、届出の名前と議員の氏名・ふりがなで比べる
- *   （届出の名前は、ひらがなの通称を含むことがあるので、漢字の部分は氏名に、かなの部分はふりがなに含まれるかを見る）。
+ *   （届出の名前は、ひらがなの通称を含むことがあるので、姓・名ごとに、漢字の部分は氏名に、かなの部分はふりがなに合うかを見る）。
  *   合う人がちょうど1人でなければ止める
  * - 比例代表の議員が比例復活（小選挙区で落選した重複立候補者）かどうかを、比例代表の当選人の表から決める
  * - 党派ごとの得票数・当選人数を、党派別の表と照らし合わせる
@@ -21,22 +21,18 @@ import { comparableName, isKanaChar, toHiragana } from "../util/japanese-name.ts
 
 const strip = comparableName;
 
+/** 姓と名（空白で分かれていれば） */
+const partsOf = (s: string) => s.trim().split(/[ 　]+/);
+
 /**
- * 届出の名前（と、読めればその読み）が、議員の氏名・ふりがなと合うか。
- * 氏名と同じ、読みがふりがなと同じ、または届出の名前の漢字などの部分が氏名に、かなの部分がふりがなに、順に含まれる
+ * 届出の名前の一部（姓・名、または全体）が、氏名・ふりがなの同じ部分と合うか。
+ * 漢字などの部分は氏名に、かなの部分はふりがなに、順に含まれ、最初の部分はその先頭から、最後の部分はその末尾まで
+ * （「架空 健」が「架空 健二」に合わないように）
  */
-export function nameMatches(
-  candidate: { name: string; reading?: string | null },
-  person: Pick<Person, "name" | "nameKana">,
-): boolean {
-  const n = strip(candidate.name);
-  const pn = strip(person.name.value ?? "");
-  const pk = toHiragana(strip(person.nameKana.value ?? ""));
-  if (!pn || !pk) return false;
-  if (n === pn) return true;
-  if (candidate.reading && toHiragana(strip(candidate.reading)) === pk) return true;
+function partMatches(c: string, pn: string, pk: string): boolean {
+  if (c === pn) return true;
   const runs: { kana: boolean; text: string }[] = [];
-  for (const ch of n) {
+  for (const ch of c) {
     const kana = isKanaChar(ch);
     const last = runs.at(-1);
     if (last && last.kana === kana) last.text += ch;
@@ -44,18 +40,44 @@ export function nameMatches(
   }
   let inName = 0;
   let inKana = 0;
-  for (const r of runs) {
-    if (r.kana) {
-      const at = pk.indexOf(toHiragana(r.text), inKana);
-      if (at < 0) return false;
-      inKana = at + r.text.length;
-    } else {
-      const at = pn.indexOf(r.text, inName);
-      if (at < 0) return false;
-      inName = at + r.text.length;
-    }
+  for (const [i, r] of runs.entries()) {
+    const target = r.kana ? pk : pn;
+    const t = r.kana ? toHiragana(r.text) : r.text;
+    const at =
+      i === 0 ? (target.startsWith(t) ? 0 : -1) : target.indexOf(t, r.kana ? inKana : inName);
+    if (at < 0) return false;
+    if (i === runs.length - 1 && at + t.length !== target.length) return false;
+    if (r.kana) inKana = at + t.length;
+    else inName = at + t.length;
   }
   return true;
+}
+
+/**
+ * 届出の名前（と、読めればその読み）が、議員の氏名・ふりがなと合うか。
+ * 氏名と同じ、読みがふりがなと同じ、または姓・名ごとに、届出の漢字などの部分が氏名に、かなの部分がふりがなに合う
+ * （どちらかが姓と名に分かれていなければ、名前全体で比べる）
+ */
+export function nameMatches(
+  candidate: { name: string; reading?: string | null },
+  person: Pick<Person, "name" | "nameKana">,
+): boolean {
+  const name = person.name.value ?? "";
+  const kana = person.nameKana.value ?? "";
+  const n = strip(candidate.name);
+  const pn = strip(name);
+  const pk = toHiragana(strip(kana));
+  if (!pn || !pk) return false;
+  if (n === pn) return true;
+  if (candidate.reading && toHiragana(strip(candidate.reading)) === pk) return true;
+  const cParts = partsOf(candidate.name);
+  const nParts = partsOf(name);
+  const kParts = partsOf(kana);
+  if (cParts.length === 2 && nParts.length === 2 && kParts.length === 2)
+    return cParts.every((c, i) =>
+      partMatches(strip(c), strip(nParts[i] as string), toHiragana(strip(kParts[i] as string))),
+    );
+  return partMatches(n, pn, pk);
 }
 
 /** 党派別の表での名前（候補者の表の括弧書きは、無所属は「無所属」、ほかは「諸派」にまとめて集計されている） */

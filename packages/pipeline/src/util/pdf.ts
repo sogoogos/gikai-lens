@@ -4,8 +4,37 @@
  * 相互参照表（表・ストリーム）、オブジェクトストリーム、FlateDecode（PNG の予測子を含む）、
  * ページのテキスト（Tj・TJ など）と ToUnicode による文字の対応、フォーム XObject。
  * 暗号化や、ほかの圧縮方式の PDF は読まずに止める（取り違えを避けるため）。
+ * Unicode に対応づけられない字は捨てずに U+FFFD として返す（名前の字が欠けたまま載らないように）。
+ * 壊れた PDF で取り込みが止まらなくなったりメモリを使い切ったりしないように、展開の大きさと繰り返しの回数に上限を置く。
  */
 import { inflateSync } from "node:zlib";
+
+/** 読み取りの上限（総務省の速報結果の PDF は、どれもこの数十分の一以下） */
+export const PDF_LIMITS = {
+  /** 1つのストリームを展開したあとの大きさ */
+  streamBytes: 64 * 1024 * 1024,
+  /** 文書全体で展開したあとの大きさ */
+  totalBytes: 256 * 1024 * 1024,
+  /** 文書全体で読むページの内容の字句（演算子と値）の数 */
+  contentTokens: 20_000_000,
+  /** 文書全体の文字の数 */
+  glyphs: 5_000_000,
+  /** 文書全体のフォントの文字の対応（ToUnicode）と幅（W）の数 */
+  fontCodes: 4_000_000,
+  /** 相互参照の数（増分更新の回数） */
+  xrefSections: 256,
+} as const;
+export type PdfLimits = { readonly [K in keyof typeof PDF_LIMITS]: number };
+
+const SPENT_NAMES = {
+  contentTokens: "ページの内容",
+  glyphs: "文字",
+  fontCodes: "フォントの文字の対応・幅",
+} as const;
+type Spent = keyof typeof SPENT_NAMES;
+
+/** Unicode に対応づけられない字 */
+export const UNREADABLE = String.fromCodePoint(0xfffd);
 
 // ---------------------------------------------------------------- 値の型
 
@@ -292,11 +321,19 @@ export class PdfDocument {
     number,
     { nums: number[]; offs: number[]; body: Uint8Array }
   >();
+  private readonly decoded = new WeakMap<PdfStream, Uint8Array>();
+  /** これまでに展開した大きさの合計 */
+  private inflated = 0;
+  private readonly spent: Record<Spent, number> = { contentTokens: 0, glyphs: 0, fontCodes: 0 };
+  /** フォント（同じフォントは1回だけ読む） */
+  readonly fonts = new WeakMap<PdfDict, Font>();
   readonly trailer: PdfDict;
   readonly buf: Uint8Array;
+  readonly limits: PdfLimits;
 
-  constructor(buf: Uint8Array) {
+  constructor(buf: Uint8Array, limits: Partial<PdfLimits> = {}) {
     this.buf = buf;
+    this.limits = { ...PDF_LIMITS, ...limits };
     const tail = latin1.decode(buf.subarray(Math.max(0, buf.length - 2048)));
     const m = /startxref\s+(\d+)\s+%%EOF\s*$/.exec(tail) ?? /startxref\s+(\d+)/.exec(tail);
     if (!m?.[1]) throw new Error("PDF：startxref が見つからない");
@@ -307,6 +344,7 @@ export class PdfDocument {
       const at = queue.shift() as number;
       if (seen.has(at)) continue;
       seen.add(at);
+      if (seen.size > this.limits.xrefSections) throw new Error("PDF：相互参照が多すぎる");
       const t = this.readXref(at);
       trailer ??= t;
       const stm = t.get("XRefStm");
@@ -331,10 +369,14 @@ export class PdfDocument {
         const count = lx.next();
         if (typeof first !== "number" || typeof count !== "number")
           throw new Error("PDF：相互参照表が読めない");
+        // 1件は20バイト（改行が1字の書き手もあるので、少しゆるく見る）。残りのバイトより多い件数は壊れている
+        if (!Number.isInteger(count) || count < 0 || count * 18 > this.buf.length - lx.pos)
+          throw new Error("PDF：相互参照表の件数がおかしい");
         for (let i = 0; i < count; i++) {
           const off = lx.next();
           lx.next();
           const kind = lx.next();
+          if (kind === undefined) throw new Error("PDF：相互参照表が途中で終わった");
           const num = first + i;
           if (kind instanceof PdfOp && kind.op === "n" && typeof off === "number") {
             if (!this.offsets.has(num) && !this.inStream.has(num)) this.offsets.set(num, off);
@@ -355,6 +397,9 @@ export class PdfDocument {
     const size = Number(d.get("Size"));
     const index = (d.get("Index") as number[] | undefined)?.map(Number) ?? [0, size];
     const entry = w.reduce((a, b) => a + b, 0);
+    if (w.length < 3 || w.some((n) => !Number.isInteger(n) || n < 0 || n > 8) || entry === 0)
+      throw new Error("PDF：相互参照ストリームの W が読めない");
+    // 1件が1バイト以上なので、下の繰り返しはストリームの終わりで止まる
     let p = 0;
     const field = (n: number, dflt: number) => {
       if (n === 0) return dflt;
@@ -400,11 +445,14 @@ export class PdfDocument {
       let end: number;
       if (typeof len === "number" && s + len <= this.buf.length) end = s + len;
       else {
-        // 長さが分からないときは endstream を探す
-        const tail = latin1.decode(this.buf.subarray(s));
-        const e = tail.indexOf("endstream");
+        // 長さが分からないときは endstream を探す（見つかったところまでしか見ない）
+        const e = Buffer.from(this.buf.buffer, this.buf.byteOffset, this.buf.length).indexOf(
+          "endstream",
+          s,
+          "latin1",
+        );
         if (e < 0) throw new Error("PDF：endstream がない");
-        end = s + e;
+        end = e;
       }
       return { num, value: new PdfStream(value, this.buf.subarray(s, end)) };
     }
@@ -436,12 +484,19 @@ export class PdfDocument {
     const body = this.decode(s);
     const n = Number(s.dict.get("N"));
     const first = Number(s.dict.get("First"));
+    // 1件は「番号 位置 」で4バイト以上
+    if (!Number.isInteger(n) || n < 0 || n * 4 > body.length)
+      throw new Error("PDF：オブジェクトストリームの件数がおかしい");
     const lx = new Lexer(body);
     const nums: number[] = [];
     const offs: number[] = [];
     for (let i = 0; i < n; i++) {
-      nums.push(Number(lx.next()));
-      offs.push(first + Number(lx.next()));
+      const a = lx.next();
+      const b = lx.next();
+      if (typeof a !== "number" || typeof b !== "number")
+        throw new Error("PDF：オブジェクトストリームの目次が読めない");
+      nums.push(a);
+      offs.push(first + b);
     }
     os = { nums, offs, body };
     this.objStreams.set(num, os);
@@ -461,16 +516,43 @@ export class PdfDocument {
     return undefined;
   }
 
+  /** 文書全体の上限（limits）に数える。超えたら止める */
+  spend(kind: Spent, n: number): void {
+    this.spent[kind] += n;
+    if (this.spent[kind] > this.limits[kind])
+      throw new Error(`PDF：${SPENT_NAMES[kind]}が多すぎる`);
+  }
+
+  /** ストリームを展開する（同じストリームは1回だけ展開する） */
   decode(s: PdfStream): Uint8Array {
+    const done = this.decoded.get(s);
+    if (done) return done;
+    const data = this.inflate(s);
+    this.decoded.set(s, data);
+    return data;
+  }
+
+  private inflate(s: PdfStream): Uint8Array {
     let filters = this.resolve(s.dict.get("Filter"));
-    let parms = this.resolve(s.dict.get("DecodeParms"));
+    const parms = this.resolve(s.dict.get("DecodeParms"));
     if (filters === undefined || filters === null) return s.raw;
     if (!Array.isArray(filters)) filters = [filters];
     const parmList = Array.isArray(parms) ? parms : [parms];
     let data = s.raw;
     filters.forEach((f, i) => {
       if (f !== "FlateDecode") throw new Error(`PDF：圧縮方式 ${String(f)} は扱わない`);
-      data = new Uint8Array(inflateSync(data));
+      const { streamBytes, totalBytes } = this.limits;
+      const room = Math.min(streamBytes, totalBytes - this.inflated);
+      try {
+        data = new Uint8Array(inflateSync(data, { maxOutputLength: Math.max(1, room) }));
+      } catch (e) {
+        if (e instanceof RangeError)
+          throw new Error(
+            `PDF：展開すると大きすぎるストリームがある（1つで${streamBytes} バイト、全体で${totalBytes} バイトまで）`,
+          );
+        throw e;
+      }
+      this.inflated += data.length;
       const p = this.dict(parmList[i] ?? undefined);
       const predictor = Number(p?.get("Predictor") ?? 1);
       if (predictor >= 10)
@@ -482,7 +564,6 @@ export class PdfDocument {
         );
       else if (predictor !== 1) throw new Error(`PDF：予測子 ${predictor} は扱わない`);
     });
-    parms = undefined;
     return data;
   }
 
@@ -490,8 +571,12 @@ export class PdfDocument {
   pages(): { dict: PdfDict; resources: PdfDict | undefined; mediaBox: number[] }[] {
     const root = this.dict(this.trailer.get("Root"));
     const out: { dict: PdfDict; resources: PdfDict | undefined; mediaBox: number[] }[] = [];
+    const visited = new Set<PdfDict>();
     const walk = (node: PdfDict, res: PdfDict | undefined, box: number[], depth: number) => {
       if (depth > 64) throw new Error("PDF：ページの木が深すぎる");
+      // 同じ節を何度も指す木（壊れた PDF）で、ページが際限なく増えないように
+      if (visited.has(node)) throw new Error("PDF：ページの木に同じ節が2度ある");
+      visited.add(node);
       const r = this.dict(node.get("Resources")) ?? res;
       const mb = this.resolve(node.get("MediaBox"));
       const b = Array.isArray(mb) ? mb.map((x) => Number(this.resolve(x))) : box;
@@ -516,7 +601,10 @@ export class PdfDocument {
 // ---------------------------------------------------------------- フォント
 
 /** 文字コード → Unicode（ToUnicode の CMap） */
-function parseToUnicode(body: Uint8Array): { map: Map<number, string>; bytes: number } {
+function parseToUnicode(
+  body: Uint8Array,
+  room: (n: number) => void,
+): { map: Map<number, string>; bytes: number } {
   const map = new Map<number, string>();
   const lx = new Lexer(body);
   const toStr = (b: Uint8Array) => {
@@ -544,8 +632,10 @@ function parseToUnicode(body: Uint8Array): { map: Map<number, string>; bytes: nu
       for (let i = 0; i + 1 < stack.length; i += 2) {
         const src = stack[i];
         const dst = stack[i + 1];
-        if (src instanceof PdfString && dst instanceof PdfString)
+        if (src instanceof PdfString && dst instanceof PdfString) {
+          room(1);
           map.set(code(src.bytes), toStr(dst.bytes));
+        }
       }
     } else if (t.op === "endbfrange") {
       for (let i = 0; i + 2 < stack.length; i += 3) {
@@ -556,6 +646,7 @@ function parseToUnicode(body: Uint8Array): { map: Map<number, string>; bytes: nu
         const a = code(lo.bytes);
         const z = code(hi.bytes);
         if (z - a > 0xffff) continue;
+        room(Math.max(0, z - a + 1));
         if (Array.isArray(dst)) {
           dst.forEach((d, k) => {
             if (d instanceof PdfString) map.set(a + k, toStr(d.bytes));
@@ -580,9 +671,19 @@ interface Font {
 }
 
 function loadFont(doc: PdfDocument, fd: PdfDict): Font {
+  let f = doc.fonts.get(fd);
+  if (!f) {
+    f = readFont(doc, fd);
+    doc.fonts.set(fd, f);
+  }
+  return f;
+}
+
+function readFont(doc: PdfDocument, fd: PdfDict): Font {
+  const room = (n: number) => doc.spend("fontCodes", n);
   const subtype = fd.get("Subtype");
   const tu = doc.resolve(fd.get("ToUnicode"));
-  const cmap = tu instanceof PdfStream ? parseToUnicode(doc.decode(tu)) : null;
+  const cmap = tu instanceof PdfStream ? parseToUnicode(doc.decode(tu), room) : null;
   if (subtype === "Type0") {
     const enc = doc.resolve(fd.get("Encoding"));
     if (enc !== "Identity-H" && enc !== "Identity-V")
@@ -597,6 +698,7 @@ function loadFont(doc: PdfDocument, fd: PdfDict): Font {
         const first = Number(doc.resolve(w[i]));
         const second = doc.resolve(w[i + 1]);
         if (Array.isArray(second)) {
+          room(second.length);
           second.forEach((x, k) => {
             widths.set(first + k, Number(doc.resolve(x)));
           });
@@ -604,6 +706,8 @@ function loadFont(doc: PdfDocument, fd: PdfDict): Font {
         } else {
           const last = Number(second);
           const v = Number(doc.resolve(w[i + 2]));
+          if (!(last - first <= 0xffff)) throw new Error("PDF：フォントの幅の範囲が広すぎる");
+          room(Math.max(0, last - first + 1));
           for (let c = first; c <= last; c++) widths.set(c, v);
           i += 3;
         }
@@ -691,9 +795,10 @@ function pageGlyphs(
         f.bytes === 2 ? ((b[i] as number) << 8) | (b[i + 1] as number) : (b[i] as number);
       const w0 = f.width(code) / 1000;
       const trm = mul([tfs * th, 0, 0, tfs, 0, rise], mul(tm, ctm));
+      doc.spend("glyphs", 1);
       const text =
         f.toUnicode?.get(code) ??
-        (f.bytes === 1 && code >= 0x20 && code < 0x7f ? String.fromCharCode(code) : "");
+        (f.bytes === 1 && code >= 0x20 && code < 0x7f ? String.fromCharCode(code) : UNREADABLE);
       const adv = (w0 * tfs + tc + (f.bytes === 1 && code === 0x20 ? tw : 0)) * th;
       const size = Math.hypot(trm[2], trm[3]);
       if (text !== "")
@@ -706,6 +811,7 @@ function pageGlyphs(
   for (;;) {
     const t = lx.next();
     if (t === undefined) break;
+    doc.spend("contentTokens", 1);
     if (typeof t === "object" && t !== null && "end" in t) continue;
     if (!(t instanceof PdfOp)) {
       args.push(t as PdfValue);
@@ -799,10 +905,16 @@ function pageGlyphs(
         break;
       }
       case "BI": {
-        // インライン画像は読み飛ばす
-        const s = latin1.decode(contents.subarray(lx.pos));
-        const e = s.search(/\sEI(\s|$)/);
-        lx.pos += e < 0 ? s.length : e + 3;
+        // インライン画像は読み飛ばす（空白・EI・空白か終わり、のところまで）
+        const b = contents;
+        const isWs = (i: number) => WS.has(b[i] as number);
+        let e = lx.pos;
+        while (
+          e + 2 < b.length &&
+          !(isWs(e) && b[e + 1] === 0x45 && b[e + 2] === 0x49 && (e + 3 >= b.length || isWs(e + 3)))
+        )
+          e++;
+        lx.pos = e + 2 < b.length ? e + 3 : b.length;
         break;
       }
       default:
@@ -813,9 +925,9 @@ function pageGlyphs(
 }
 
 /** PDF の全ページの文字を読む */
-export function readPdf(body: Uint8Array): PdfPage[] {
+export function readPdf(body: Uint8Array, limits: Partial<PdfLimits> = {}): PdfPage[] {
   if (latin1.decode(body.subarray(0, 5)) !== "%PDF-") throw new Error("PDF ではない");
-  const doc = new PdfDocument(body);
+  const doc = new PdfDocument(body, limits);
   return doc.pages().map(({ dict, resources, mediaBox }) => {
     const c = doc.resolve(dict.get("Contents"));
     const parts = Array.isArray(c) ? c.map((x) => doc.resolve(x)) : [c];

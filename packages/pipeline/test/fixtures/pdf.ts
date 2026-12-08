@@ -15,6 +15,8 @@ export function makePdf(opts: {
   width?: number;
   compress?: boolean;
   xrefStream?: boolean;
+  /** ページの木の Kids を書き換える（壊れた PDF を作るため） */
+  kids?: (pageIds: number[]) => number[];
 }): Uint8Array {
   const enc = new TextEncoder();
   const hex4 = (n: number) => n.toString(16).toUpperCase().padStart(4, "0");
@@ -48,7 +50,7 @@ export function makePdf(opts: {
   const pageIds = opts.pages.map((_, i) => 7 + i * 2);
   objs.push({ body: "<< /Type /Catalog /Pages 2 0 R >>" });
   objs.push({
-    body: `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} /MediaBox [0 0 600 800] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> >>`,
+    body: `<< /Type /Pages /Kids [${(opts.kids?.(pageIds) ?? pageIds).map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} /MediaBox [0 0 600 800] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> >>`,
   });
   objs.push({
     body: "<< /Type /Font /Subtype /Type0 /BaseFont /Kaku /Encoding /Identity-H /DescendantFonts [4 0 R] /ToUnicode 5 0 R >>",

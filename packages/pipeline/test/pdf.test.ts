@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readPdf } from "../src/util/pdf.ts";
+import { readPdf, UNREADABLE } from "../src/util/pdf.ts";
 import { makePdf } from "./fixtures/pdf.ts";
 
 // 架空の文字列だけの PDF
@@ -71,5 +71,76 @@ describe("PDF の文字と位置", () => {
       .replace("/Root 1 0 R", "/Root 1 0 R /Encrypt 99 0 R");
     const enc = Uint8Array.from(text, (c) => c.charCodeAt(0));
     expect(() => readPdf(enc)).toThrow("暗号化");
+  });
+
+  it("Unicode に対応づけられない字は捨てずに U+FFFD として返す", () => {
+    const pdf = makePdf(
+      simple([
+        // 0063 は ToUnicode にない文字コード
+        "BT /F1 10 Tf 50 700 Td <00010063> Tj ET",
+        // 1バイトのフォントで ToUnicode がなく、ASCII でない文字コード
+        "BT /F2 10 Tf 50 600 Td <41C0> Tj ET",
+      ]),
+    );
+    const pages = readPdf(pdf);
+    expect(pages.map((p) => p.glyphs.map((g) => g.text))).toEqual([
+      ["架", UNREADABLE],
+      ["A", UNREADABLE],
+    ]);
+  });
+});
+
+const latin1 = (pdf: Uint8Array) => Buffer.from(pdf).toString("latin1");
+
+/** バイト列のまま文字列を置き換える。置き換えた位置より後ろにある相互参照（startxref）の位置をずらす */
+function patch(pdf: Uint8Array, from: string, to: string): Uint8Array {
+  const text = latin1(pdf);
+  expect(text).toContain(from);
+  const at = text.indexOf(from);
+  const shift = to.length - from.length;
+  const out = text
+    .replace(from, to)
+    .replace(/startxref\n(\d+)/, (m, n: string) =>
+      Number(n) > at ? `startxref\n${Number(n) + shift}` : m,
+    );
+  return new Uint8Array(Buffer.from(out, "latin1"));
+}
+
+describe("壊れた PDF で止まらなくならない（上限）", () => {
+  const page = `BT /F1 10 Tf 50 700 Td ${code("架空県")} Tj ET`;
+
+  it("相互参照表の件数が残りのバイトより多ければ、すぐ止める", () => {
+    const pdf = makePdf(simple([page]));
+    const m = /xref\n0 (\d+)\n/.exec(latin1(pdf));
+    expect(m).not.toBeNull();
+    const broken = patch(pdf, m?.[0] ?? "", "xref\n0 999999999999\n");
+    expect(() => readPdf(broken)).toThrow("相互参照表の件数");
+  });
+
+  it("相互参照ストリームの W がすべて 0、オブジェクトストリームの件数が大きすぎるときは止める", () => {
+    const pdf = makePdf({ ...simple([page]), compress: true, xrefStream: true });
+    expect(() => readPdf(patch(pdf, "/W [1 4 2]", "/W [0 0 0]"))).toThrow("W が読めない");
+    const n = /\/N (\d+) /.exec(latin1(pdf))?.[0] ?? "";
+    expect(() => readPdf(patch(pdf, n, "/N 999999999 "))).toThrow("オブジェクトストリームの件数");
+  });
+
+  it("展開したあとの大きさ・文字の数・内容の字句の数が上限を超えたら止める", () => {
+    const pdf = makePdf({ ...simple([page]), compress: true });
+    expect(readPdf(pdf)[0]?.glyphs).toHaveLength(3);
+    expect(() => readPdf(pdf, { streamBytes: 20 })).toThrow("大きすぎる");
+    expect(() => readPdf(pdf, { totalBytes: 100 })).toThrow("大きすぎる");
+    expect(() => readPdf(pdf, { glyphs: 2 })).toThrow("文字が多すぎる");
+    expect(() => readPdf(pdf, { contentTokens: 5 })).toThrow("ページの内容が多すぎる");
+    expect(() => readPdf(pdf, { fontCodes: 3 })).toThrow("フォントの文字の対応・幅が多すぎる");
+    // 小さな PDF が大きく展開される（1MB の空白を含む内容が、数KB に縮む）
+    const bomb = makePdf({ ...simple([`${page}${" ".repeat(2 ** 20)}`]), compress: true });
+    expect(bomb.length).toBeLessThan(8192);
+    expect(readPdf(bomb)[0]?.glyphs).toHaveLength(3);
+    expect(() => readPdf(bomb, { streamBytes: 2 ** 19 })).toThrow("大きすぎる");
+  });
+
+  it("ページの木が同じ節を何度も指していれば止める", () => {
+    const pdf = makePdf({ ...simple([page]), kids: (ids) => [...ids, ...ids] });
+    expect(() => readPdf(pdf)).toThrow("同じ節が2度");
   });
 });
