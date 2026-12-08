@@ -29,7 +29,7 @@ description: 議会レンズを閲覧したときに、閲覧者の情報がど�
 | 保存 | 送られた計測値は、7日間はそのまま保存され、その後は約10%に間引いて集計されます。運営者が見られるのは過去6か月分の集計です |
 | 相手方のプライバシーポリシー | https://www.cloudflare.com/privacypolicy/ |
 
-上の内容は、Cloudflare の資料（[Web Analytics について](https://developers.cloudflare.com/web-analytics/about/)・[データの集め方](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)・[よくある質問](https://developers.cloudflare.com/web-analytics/faq/)・[製品の説明](https://www.cloudflare.com/web-analytics/)）で確かめたものです（2026年12月8日）。解析で見るのはページ単位の閲覧数だけで、議場レンズの切り替えなどの操作は計測していません。
+上の内容は、Cloudflare の資料（[Web Analytics について](https://developers.cloudflare.com/web-analytics/about/)・[データの集め方](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)・[集計の項目](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/)・[よくある質問](https://developers.cloudflare.com/web-analytics/faq/)・[製品の説明](https://www.cloudflare.com/web-analytics/)）で確かめたものです（2026年12月8日）。解析で見るのはページ単位の閲覧数だけで、議場レンズの切り替えなどの操作は計測していません。
 
 ### サイトの配信
 
