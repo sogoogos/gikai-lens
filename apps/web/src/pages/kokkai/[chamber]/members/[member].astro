@@ -22,7 +22,9 @@ import {
   get,
   isCurrent,
   lastmodOf,
+  PARTY_PENDING_NOTE,
   partyById,
+  partyDataPending,
   partyOf,
   primaryMembership,
   refDate,
@@ -276,7 +278,17 @@ const breadcrumbs = [
           <dt>会派</dt>
           <dd>{faction ? <a href={urls.faction(faction)}>{faction.name}</a> : NO_DATA}</dd>
           <dt>政党</dt>
-          <dd>{party ? <a href={urls.party(party)}>{party.name}</a> : affiliation?.partyId === null ? "無所属" : NO_DATA}</dd>
+          <dd>
+            {party ? (
+              <a href={urls.party(party)}>{party.name}</a>
+            ) : partyDataPending ? (
+              <>準備中<span class="sub small">（{PARTY_PENDING_NOTE}。会派は上のとおりです）</span></>
+            ) : affiliation?.partyId === null ? (
+              "無所属"
+            ) : (
+              NO_DATA
+            )}
+          </dd>
           {
             election && (
               <>
@@ -480,7 +492,7 @@ const breadcrumbs = [
         {
           missingRoleKinds.length > 0 && (
             <p class="sub small">
-              {missingRoleKinds.map((k) => ROLE_KIND_LABEL[k]).join("・")}：{NO_DATA}（まだ取り込んでいません）
+              {missingRoleKinds.map((k) => ROLE_KIND_LABEL[k]).join("・")}：準備中（まだ取り込んでいません）
             </p>
           )
         }
