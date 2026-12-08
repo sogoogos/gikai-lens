@@ -222,9 +222,16 @@ export function parseSingleMemberCandidates(pages: PdfPage[]): SingleMemberCandi
           k--;
         const votesText = text(jobVotes.slice(k));
         const dual = text(zone(col.dual, col.rate)).trim();
-        if (!ap || !status || !NUMBER.test(votesText) || (dual !== "" && dual !== "重"))
+        // 行の文字は文言に入れない（年齢・職業や、行がつまれば本名が入り、公開のログに出るため）
+        const unread = [
+          ...(ap ? [] : ["年齢・党派"]),
+          ...(status ? [] : ["新前元"]),
+          ...(NUMBER.test(votesText) ? [] : ["得票数"]),
+          ...(dual === "" || dual === "重" ? [] : ["重複"]),
+        ];
+        if (!ap || !status || unread.length > 0)
           throw new Error(
-            `候補者別得票数：${current.prefName}第${current.number}区の候補者の行が読めない（${line}）`,
+            `候補者別得票数（${pageIndex + 1}ページ）：${current.prefName}第${current.number}区の候補者の行の欄（${unread.join("・")}）が読めない`,
           );
         // ルビは名前の上の行（ほかの候補者の行ではないもの）
         const above = rows[i - 1];
@@ -342,15 +349,17 @@ export function parsePrWinners(pages: PdfPage[]): {
         const name = candidateName(text(zone(12, 108)));
         const order = text(zone(108, 125)).replace(/[ 　]/g, "");
         const single = text(zone(125, 150)).replace(/[ 　]/g, "");
-        if (!name || !/^\d*$/.test(order) || !/^[当落]?$/.test(single))
-          throw new Error(
-            `比例代表の当選人数（${block}・${party}）：名簿の行が読めない（${text(gs)}）`,
-          );
+        // 行の文字は文言に入れず、名簿の順位で示す（公開のログに出るため）
+        const where = `比例代表の当選人数（${pageIndex + 1}ページ）：${block}・${party}の名簿${rank}位`;
+        const unread = [
+          ...(name ? [] : ["氏名"]),
+          ...(/^\d*$/.test(order) ? [] : ["当選順位"]),
+          ...(/^[当落]?$/.test(single) ? [] : ["小選挙区"]),
+        ];
+        if (unread.length > 0)
+          throw new Error(`${where}の行の欄（${unread.join("・")}）が読めない`);
         if (order === "") continue;
-        if (single === "当")
-          throw new Error(
-            `比例代表の当選人数（${block}・${party}）：小選挙区で当選した人に当選の順位がある（${name}）`,
-          );
+        if (single === "当") throw new Error(`${where}：小選挙区で当選した人に当選の順位がある`);
         checkCandidateText(
           `比例代表の当選人数（${pageIndex + 1}ページ）：${block}・${party}`,
           name,

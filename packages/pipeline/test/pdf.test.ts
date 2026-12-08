@@ -73,19 +73,23 @@ describe("PDF の文字と位置", () => {
     expect(() => readPdf(enc)).toThrow("暗号化");
   });
 
-  it("Unicode に対応づけられない字は捨てずに U+FFFD として返す", () => {
-    const pdf = makePdf(
-      simple([
+  it("Unicode に対応づけられない字・対応先が空の字は、捨てずに U+FFFD として返す", () => {
+    const pdf = makePdf({
+      ...simple([
         // 0063 は ToUnicode にない文字コード
         "BT /F1 10 Tf 50 700 Td <00010063> Tj ET",
         // 1バイトのフォントで ToUnicode がなく、ASCII でない文字コード
         "BT /F2 10 Tf 50 600 Td <41C0> Tj ET",
+        // 0064 は ToUnicode の対応先が空
+        "BT /F1 10 Tf 50 500 Td <00640002> Tj ET",
       ]),
-    );
+      extraBfchar: ["<0064> <>"],
+    });
     const pages = readPdf(pdf);
     expect(pages.map((p) => p.glyphs.map((g) => g.text))).toEqual([
       ["架", UNREADABLE],
       ["A", UNREADABLE],
+      [UNREADABLE, "空"],
     ]);
   });
 });

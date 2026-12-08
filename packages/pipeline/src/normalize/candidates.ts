@@ -43,10 +43,15 @@ function partMatches(c: string, pn: string, pk: string): boolean {
   for (const [i, r] of runs.entries()) {
     const target = r.kana ? pk : pn;
     const t = r.kana ? toHiragana(r.text) : r.text;
-    const at =
-      i === 0 ? (target.startsWith(t) ? 0 : -1) : target.indexOf(t, r.kana ? inKana : inName);
+    const from = r.kana ? inKana : inName;
+    // 最初の部分は先頭で、最後の部分は末尾で比べる（同じ字が前にもある「美奈美」の「美」など）。間の部分は前から探す
+    let at: number;
+    if (i === 0 && i === runs.length - 1) at = target === t ? 0 : -1;
+    else if (i === 0) at = target.startsWith(t) ? 0 : -1;
+    else if (i === runs.length - 1)
+      at = target.endsWith(t) && target.length - t.length >= from ? target.length - t.length : -1;
+    else at = target.indexOf(t, from);
     if (at < 0) return false;
-    if (i === runs.length - 1 && at + t.length !== target.length) return false;
     if (r.kana) inKana = at + t.length;
     else inName = at + t.length;
   }

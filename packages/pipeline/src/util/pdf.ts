@@ -4,7 +4,7 @@
  * 相互参照表（表・ストリーム）、オブジェクトストリーム、FlateDecode（PNG の予測子を含む）、
  * ページのテキスト（Tj・TJ など）と ToUnicode による文字の対応、フォーム XObject。
  * 暗号化や、ほかの圧縮方式の PDF は読まずに止める（取り違えを避けるため）。
- * Unicode に対応づけられない字は捨てずに U+FFFD として返す（名前の字が欠けたまま載らないように）。
+ * Unicode に対応づけられない字（対応先が空の字を含む）は捨てずに U+FFFD として返す（名前の字が欠けたまま載らないように）。
  * 壊れた PDF で取り込みが止まらなくなったりメモリを使い切ったりしないように、展開の大きさと繰り返しの回数に上限を置く。
  */
 import { inflateSync } from "node:zlib";
@@ -796,13 +796,13 @@ function pageGlyphs(
       const w0 = f.width(code) / 1000;
       const trm = mul([tfs * th, 0, 0, tfs, 0, rise], mul(tm, ctm));
       doc.spend("glyphs", 1);
+      // ToUnicode に対応がない字・対応先が空の字は、読めない字として残す（捨てると名前の字が欠けるため）
       const text =
-        f.toUnicode?.get(code) ??
+        f.toUnicode?.get(code) ||
         (f.bytes === 1 && code >= 0x20 && code < 0x7f ? String.fromCharCode(code) : UNREADABLE);
       const adv = (w0 * tfs + tc + (f.bytes === 1 && code === 0x20 ? tw : 0)) * th;
       const size = Math.hypot(trm[2], trm[3]);
-      if (text !== "")
-        out.push({ text, x: trm[4], y: trm[5], width: w0 * Math.hypot(trm[0], trm[1]), size });
+      out.push({ text, x: trm[4], y: trm[5], width: w0 * Math.hypot(trm[0], trm[1]), size });
       tm = mul([1, 0, 0, 1, adv, 0], tm);
     }
   };

@@ -5,9 +5,11 @@
 import type { ColorToken, DistrictKind, ElectionPartyResult } from "@gikai-lens/schema";
 import { compareKana } from "./dataset-helpers.ts";
 
-/** 候補者の届出の名前・党派に入るはずのない字か（本名の括弧書き・年齢や得票の数字・読めなかった字・外字） */
+/** 候補者の届出の名前・党派に入るはずのない字か（本名の括弧書き・年齢や得票の数字・読めなかった字・外字・制御文字） */
 function isUnexpectedCandidateChar(cp: number): boolean {
   return (
+    cp < 0x20 || // 制御文字
+    (cp >= 0x7f && cp <= 0x9f) || // 制御文字
     cp === 0x28 || // (
     cp === 0x29 || // )
     cp === 0xff08 || // （
@@ -31,7 +33,12 @@ export function unexpectedCandidateChars(text: string, kind: "name" | "party"): 
   for (const ch of body) {
     const cp = ch.codePointAt(0) as number;
     if (!isUnexpectedCandidateChar(cp)) continue;
-    const printable = cp < 0xe000 || (cp > 0xf8ff && cp !== 0xfffd && cp < 0xf0000);
+    const printable =
+      cp >= 0x20 &&
+      !(cp >= 0x7f && cp <= 0x9f) &&
+      !(cp >= 0xe000 && cp <= 0xf8ff) &&
+      cp !== 0xfffd &&
+      cp < 0xf0000;
     found.add(printable ? `「${ch}」` : `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`);
   }
   return [...found];

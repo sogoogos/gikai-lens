@@ -29,6 +29,10 @@ describe("サンプルデータ生成器", () => {
     expect(
       checkIntegrity({ ...ds, candidateResults: [unreadable, ...rest] }, SAMPLE_DATE).join("\n"),
     ).toContain("U+FFFD");
+    const control = { ...first, name: `${first.name}${String.fromCodePoint(0)}` };
+    expect(
+      checkIntegrity({ ...ds, candidateResults: [control, ...rest] }, SAMPLE_DATE).join("\n"),
+    ).toContain("U+0000");
     // 本人届出の党派の外側の括弧はよい
     const bracketParty = { ...first, party: "（無所属）" };
     expect(

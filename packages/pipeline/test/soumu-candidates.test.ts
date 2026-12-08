@@ -221,6 +221,29 @@ describe("候補者別得票数（小選挙区）", () => {
     ).toThrow("U+E001");
   });
 
+  it("行が読めないときの文言に、行の文字（年齢・職業・本名）を入れない", () => {
+    const broken = {
+      ...singlePage,
+      glyphs: singlePage.glyphs.map((g) =>
+        g.y === 590 && g.text === "4" ? { ...g, text: "?" } : g,
+      ),
+    };
+    expect(() => parseSingleMemberCandidates([broken])).toThrow(
+      "候補者別得票数（1ページ）：架空県第1区の候補者の行の欄（得票数）が読めない",
+    );
+    const tight = {
+      ...broken,
+      glyphs: broken.glyphs.map((g) => (g.y === 578 && g.x < 200 ? { ...g, y: 587.5 } : g)),
+    };
+    let message = "";
+    try {
+      parseSingleMemberCandidates([tight]);
+    } catch (e) {
+      message = String(e);
+    }
+    for (const s of ["みほん", "見本", "50", "団体職員"]) expect(message).not.toContain(s);
+  });
+
   it("名前の字の間の空白をつめ、姓と名の間は空白1つにする", () => {
     expect(candidateName("架　空　　一　郎")).toBe("架空 一郎");
     expect(candidateName("かくう　　いちろう")).toBe("かくう いちろう");
@@ -285,6 +308,23 @@ describe("党派別当選人数（比例代表）", () => {
     };
     expect(() => parsePrWinners([broken])).toThrow("U+FFFD");
   });
+
+  it("行が読めないときの文言は、名簿の順位で示し、名前を入れない", () => {
+    const broken = {
+      ...prPage,
+      glyphs: prPage.glyphs.map((g) =>
+        g.text === "2" && Math.abs(g.x - (45.8 + 119.4)) < 1 ? { ...g, text: "？" } : g,
+      ),
+    };
+    let message = "";
+    try {
+      parsePrWinners([broken]);
+    } catch (e) {
+      message = String(e);
+    }
+    expect(message).toContain("架空・Ａ党の名簿2位の行の欄（当選順位）が読めない");
+    expect(message).not.toContain("見本");
+  });
 });
 
 // ---------------------------------------------------------------- 議員との突き合わせ
@@ -322,6 +362,11 @@ describe("届出の名前と議員の突き合わせ", () => {
     expect(nameMatches({ name: "架空 けんじ" }, person("m3", "架空けんじ", "かくう けんじ"))).toBe(
       true,
     );
+    // 最後の部分は末尾で比べる（同じ字が前にもあっても合う）
+    const r = person("m4", "架空 美奈美", "かくう みなみ");
+    expect(nameMatches({ name: "架空 みな美" }, r)).toBe(true);
+    expect(nameMatches({ name: "架空 み奈美" }, r)).toBe(true);
+    expect(nameMatches({ name: "架空 みな奈" }, r)).toBe(false);
   });
 
   it("字体の違い（﨑と崎など）は同じとみる。漢字の名前の中の「ッ」は、かなとみない", () => {

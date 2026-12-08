@@ -15,6 +15,8 @@ export function makePdf(opts: {
   width?: number;
   compress?: boolean;
   xrefStream?: boolean;
+  /** ToUnicode に足す対応（「<0063> <>」など。壊れた PDF を作るため） */
+  extraBfchar?: string[];
   /** ページの木の Kids を書き換える（壊れた PDF を作るため） */
   kids?: (pageIds: number[]) => number[];
 }): Uint8Array {
@@ -34,6 +36,7 @@ export function makePdf(opts: {
     "1 begincodespacerange <0000> <FFFF> endcodespacerange",
     `${opts.chars.length} beginbfchar`,
     ...opts.chars.map((ch, i) => `<${hex4(i + 1)}> <${utf16(ch)}>`),
+    ...(opts.extraBfchar ?? []),
     "endbfchar endcmap CMapName currentdict /CMap defineresource pop end end",
   ].join("\n");
 
