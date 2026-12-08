@@ -3,14 +3,23 @@ import { describe, expect, it } from "vitest";
 import { buildCandidateResults, nameMatches, partyInSummary } from "../src/normalize/candidates.ts";
 import {
   candidateName,
+  nameFixKey,
+  noFixes,
   parsePrWinners,
   parseSingleMemberCandidates,
 } from "../src/sources/soumu-candidates.ts";
 import { type PdfGlyph, type PdfPage, UNREADABLE } from "../src/util/pdf.ts";
 
 // 総務省の PDF と同じ並びの、架空の文字の配置
+// 文字の大きさは字の送りと同じ（右寄せの数の 5.3 は、表の文字と同じ 8.5）
 const put = (s: string, x: number, y: number, pitch = 8.5): PdfGlyph[] =>
-  [...s].map((text, i) => ({ text, x: x + i * pitch, y, width: 1, size: 8.5 }));
+  [...s].map((text, i) => ({
+    text,
+    x: x + i * pitch,
+    y,
+    width: 1,
+    size: pitch === 5.3 ? 8.5 : pitch,
+  }));
 /** 右寄せの数（右端が end） */
 const right = (s: string, end: number, y: number) => put(s, end - s.length * 5.3, y, 5.3);
 
@@ -148,7 +157,8 @@ describe("候補者別得票数（小選挙区）", () => {
         votes: 98765,
         elected: true,
         dualCandidacy: true,
-        page: 1,
+        transcribed: false,
+        locator: "1ページ",
       },
       {
         prefName: "架空県",
@@ -159,7 +169,8 @@ describe("候補者別得票数（小選挙区）", () => {
         votes: 54321,
         elected: false,
         dualCandidacy: true,
-        page: 1,
+        transcribed: false,
+        locator: "1ページ",
       },
       {
         prefName: "架空県",
@@ -170,7 +181,8 @@ describe("候補者別得票数（小選挙区）", () => {
         votes: 1234.5,
         elected: false,
         dualCandidacy: false,
-        page: 1,
+        transcribed: false,
+        locator: "1ページ",
       },
       {
         prefName: "架空県",
@@ -181,7 +193,8 @@ describe("候補者別得票数（小選挙区）", () => {
         votes: 77777,
         elected: true,
         dualCandidacy: false,
-        page: 1,
+        transcribed: false,
+        locator: "1ページ",
       },
     ]);
     // 読み（ルビ）は突き合わせだけに使う。漢字のまとまりの上のルビを当て、かなはそのまま
@@ -244,6 +257,81 @@ describe("候補者別得票数（小選挙区）", () => {
     for (const s of ["みほん", "見本", "50", "団体職員"]) expect(message).not.toContain(s);
   });
 
+  it("回ごとの表の違い：「当」の行の「落合」さん、性別の欄、党派名の折り返し", () => {
+    const page: PdfPage = {
+      width: 1066,
+      height: 754,
+      glyphs: [
+        ...header(0),
+        ...put("性別", 180, 685),
+        ...header(483),
+        ...put("性別", 663, 685),
+        ...footnote,
+        ...districtHead("架空県　第1区", 0, 655),
+        ...candidate(
+          {
+            mark: "当",
+            name: "落　合　　一　郎",
+            age: "45",
+            party: "Ａ党",
+            status: "前",
+            job: "会社員",
+            votes: "98,765",
+          },
+          0,
+          630,
+        ),
+        ...put("男", 183, 630),
+        ...candidate(
+          {
+            mark: "落",
+            name: "見　本　　花　子",
+            age: "50",
+            party: "（Ｃの",
+            status: "新",
+            job: "団体職員",
+            votes: "1,234",
+          },
+          0,
+          590,
+        ),
+        ...put("女", 183, 590),
+        // 党派名の続きは、下の行（本名の行）
+        ...put("会）", 215, 578),
+      ],
+    };
+    const rows = parseSingleMemberCandidates([page]);
+    expect(rows.map((r) => [r.name, r.party])).toEqual([
+      ["落合 一郎", "Ａ党"],
+      ["見本 花子", "（Ｃの会）"],
+    ]);
+  });
+
+  it("名前が文字になっていない行は止め、字形を見て登録した書き起こしがあれば使う", () => {
+    const noName = {
+      ...singlePage,
+      glyphs: singlePage.glyphs.filter((g) => !(g.y === 585 && g.x >= 483 + 68 && g.x < 483 + 190)),
+    };
+    expect(() => parseSingleMemberCandidates([noName])).toThrow(
+      "架空県第2区の、得票数 77777 の候補者の名前が文字になっていない",
+    );
+    const fixes = noFixes();
+    const key = nameFixKey(1, "架空県第2区", 77777);
+    const rows = parseSingleMemberCandidates([noName], {
+      ...fixes,
+      names: new Map([[key, { name: "見本 三郎", reading: "みほんさぶろう" }]]),
+    });
+    expect(rows.at(-1)).toMatchObject({ name: "見本 三郎", transcribed: true });
+    expect(fixes.used.names.has(key)).toBe(true);
+    // 文字で読める名前に書き起こしが登録されていたら止める
+    expect(() =>
+      parseSingleMemberCandidates([singlePage], {
+        ...noFixes(),
+        names: new Map([[key, { name: "見本 三郎", reading: null }]]),
+      }),
+    ).toThrow("書き起こしが登録されている");
+  });
+
   it("名前の字の間の空白をつめ、姓と名の間は空白1つにする", () => {
     expect(candidateName("架　空　　一　郎")).toBe("架空 一郎");
     expect(candidateName("かくう　　いちろう")).toBe("かくう いちろう");
@@ -251,13 +339,14 @@ describe("候補者別得票数（小選挙区）", () => {
 });
 
 /** 党派別当選人数（比例代表）：1ページに1ブロック、横に党派が並ぶ */
-const prGroup = (x0: number, party: string, seats: number, rows: string[][]) => [
-  ...put(`党派名${party}`, x0, 514, 6.6),
+const prGroup = (x0: number, party: string, seats: number, rows: string[][], label = "党派名") => [
+  ...put(`${label}${party}`, x0, 514, 6.6),
   ...put(`当選人数${seats}人`, x0, 488, 6.6),
   ...put("名簿", x0, 472, 6.6),
   ...put("氏名", x0 + 56, 472, 6.6),
   ...put("順位", x0 + 111, 472, 6.6),
   ...put("小選挙区", x0 + 126, 472, 6.6),
+  ...put("惜敗率", x0 + 152, 472, 6.6),
   ...rows.flatMap(([rank, name, order, single], i) => {
     const y = 464 - i * 8.2;
     return [
@@ -291,13 +380,50 @@ describe("党派別当選人数（比例代表）", () => {
   it("当選の順位が書かれた人だけを当選人として読み、小選挙区で落選していれば比例復活とする", () => {
     const r = parsePrWinners([prPage]);
     expect(r.winners).toEqual([
-      { block: "架空", party: "Ａ党", name: "みほん 花子", order: 1, lostSingle: true, page: 1 },
-      { block: "架空", party: "Ａ党", name: "見本 四郎", order: 2, lostSingle: false, page: 1 },
-      { block: "架空", party: "Ｂ党", name: "例題 六郎", order: 1, lostSingle: false, page: 1 },
+      {
+        block: "架空",
+        party: "Ａ党",
+        name: "みほん 花子",
+        order: 1,
+        lostSingle: true,
+        transcribed: false,
+        locator: "1ページ",
+      },
+      {
+        block: "架空",
+        party: "Ａ党",
+        name: "見本 四郎",
+        order: 2,
+        lostSingle: false,
+        transcribed: false,
+        locator: "1ページ",
+      },
+      {
+        block: "架空",
+        party: "Ｂ党",
+        name: "例題 六郎",
+        order: 1,
+        lostSingle: false,
+        transcribed: false,
+        locator: "1ページ",
+      },
     ]);
     expect(r.seats).toEqual([
       { block: "架空", party: "Ａ党", seats: 2 },
       { block: "架空", party: "Ｂ党", seats: 1 },
+    ]);
+  });
+
+  it("党派の見出しが「政党等名」（第45〜50回）でも読む", () => {
+    const old: PdfPage = {
+      ...prPage,
+      glyphs: [
+        ...put("架空選挙区", 46, 531, 6.6),
+        ...prGroup(45.8, "Ａ党", 1, [["1", "見　本　　四　郎", "1", ""]], "政党等名"),
+      ],
+    };
+    expect(parsePrWinners([old]).winners.map((w) => [w.party, w.name])).toEqual([
+      ["Ａ党", "見本 四郎"],
     ]);
   });
 
@@ -376,6 +502,11 @@ describe("届出の名前と議員の突き合わせ", () => {
     expect(
       nameMatches({ name: "見ッ本 はなこ" }, person("m2", "見ッ本 花子", "みつもと はなこ")),
     ).toBe(true);
+    // 互換漢字（U+FA1B の「福」など）は、正規化してから比べる
+    const compat = String.fromCodePoint(0xfa1b);
+    expect(
+      nameMatches({ name: `架空 ${compat}一` }, person("m3", "架空 福一", "かくう ふくいち")),
+    ).toBe(true);
   });
 
   it("党派別の表では、括弧書きの党派は無所属・諸派にまとめられている", () => {
@@ -433,18 +564,42 @@ describe("候補者ごとの結果を作る", () => {
     votes: 0,
     elected: false,
     dualCandidacy: false,
-    page: 1,
+    transcribed: false,
+    locator: "1ページ",
     ...o,
   });
   const single = [
     row({ name: "架空 一郎", reading: "かくういちろう", votes: 1000, elected: true }),
-    row({ name: "みほん 花子", reading: "みほんはなこ", votes: 800, dualCandidacy: true, page: 2 }),
+    row({
+      name: "みほん 花子",
+      reading: "みほんはなこ",
+      votes: 800,
+      dualCandidacy: true,
+      transcribed: false,
+      locator: "2ページ",
+    }),
     row({ number: 2, name: "例題 六郎", party: "Ｂ党", votes: 900, elected: true }),
   ];
   const pr = {
     winners: [
-      { block: "架空", party: "Ａ党", name: "みほん 花子", order: 1, lostSingle: true, page: 3 },
-      { block: "架空", party: "Ａ党", name: "見本 四郎", order: 2, lostSingle: false, page: 3 },
+      {
+        block: "架空",
+        party: "Ａ党",
+        name: "みほん 花子",
+        order: 1,
+        lostSingle: true,
+        transcribed: false,
+        locator: "3ページ",
+      },
+      {
+        block: "架空",
+        party: "Ａ党",
+        name: "見本 四郎",
+        order: 2,
+        lostSingle: false,
+        transcribed: false,
+        locator: "3ページ",
+      },
     ],
     seats: [{ block: "架空", party: "Ａ党", seats: 2 }],
   };
@@ -486,9 +641,15 @@ describe("候補者ごとの結果を作る", () => {
       votes: null,
       status: null,
       dualCandidacy: true,
+      lostInDistrictId: "d1",
       sourceId: "src-pr",
       locator: "3ページ",
     });
+    // 比例復活の対応（小選挙区の落選者に印、比例代表の当選人に落選した区）
+    expect(r.candidateResults.filter((x) => x.prWinner).map((x) => x.name)).toEqual([
+      "みほん 花子",
+    ]);
+    expect(r.candidateResults[4]?.lostInDistrictId).toBeUndefined();
     expect(r.memberships.map((m) => [m.personId, m.electedVia])).toEqual([
       ["m1", { value: "district", sourceId: "src-profile" }],
       ["m2", { value: "pr-revival", sourceId: "src-pr", locator: "3ページ" }],
@@ -509,9 +670,9 @@ describe("候補者ごとの結果を作る", () => {
       people: [person("m1", "架空 二郎", "かくう じろう"), ...people.slice(1)],
     });
     expect(r.problems).toEqual([
-      "架空県第1区：当選人「架空 一郎」と、この区の議員「架空 二郎」の名前が合わない",
       "小選挙区の得票数：Ａ党 の候補者の合計 1800 が党派別の表の 1801 と違う",
       "比例代表の当選人：Ａ党 が 2人で、党派別の表の 3人と違う",
+      "架空県第1区：当選人「架空 一郎」と、この区の議員「架空 二郎」の名前が合わない",
     ]);
   });
 });

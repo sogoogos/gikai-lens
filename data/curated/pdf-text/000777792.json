@@ -1,0 +1,37 @@
+{
+  "url": "https://www.soumu.go.jp/main_content/000777792.pdf",
+  "sha256": "bd49ecf048664f3c93a49f40a2b96bf2d7edb2698717287d395aefe1f7c68fe3",
+  "title": "第49回衆議院議員総選挙 速報結果：候補者別得票数（小選挙区）",
+  "gaiji": [],
+  "names": [
+    {
+      "page": 10,
+      "where": "東京都第2区",
+      "row": 119281,
+      "name": "辻 清人",
+      "reading": "つじ きよと"
+    },
+    {
+      "page": 23,
+      "where": "大阪府第2区",
+      "row": 47487,
+      "name": "尾辻 かな子",
+      "reading": "おつじ かなこ"
+    },
+    {
+      "page": 25,
+      "where": "大阪府第10区",
+      "row": 66943,
+      "name": "辻元 清美",
+      "reading": "つじもと きよみ"
+    },
+    {
+      "page": 29,
+      "where": "島根県第1区",
+      "row": 4318.908,
+      "name": "龜井 彰子",
+      "reading": "かめい あきこ"
+    }
+  ],
+  "checkedAt": "2026-12-08"
+}

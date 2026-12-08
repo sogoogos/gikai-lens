@@ -63,6 +63,14 @@
       "dualCandidacy": {
         "type": "boolean"
       },
+      "lostInDistrictId": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "prWinner": {
+        "type": "boolean",
+        "const": true
+      },
       "personId": {
         "anyOf": [
           {
@@ -73,6 +81,10 @@
             "type": "null"
           }
         ]
+      },
+      "transcribed": {
+        "type": "boolean",
+        "const": true
       },
       "sourceId": {
         "type": "string",

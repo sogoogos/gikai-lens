@@ -121,6 +121,10 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.parentId !== null && !districtById.has(d.parentId)) {
       err(`district ${d.id}: 親 ${d.parentId} がない`);
     }
+    // 廃止された区（過去の選挙の結果のためだけに置く）は、区域を持たない
+    if (d.abolished && d.municipalities.value !== null)
+      err(`district ${d.id}: 廃止された区に区域がある`);
+    if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
   }
   for (const c of ds.committees) {
     if (!chamberIds.has(c.chamberId)) err(`committee ${c.id}: 院 ${c.chamberId} がない`);
@@ -137,6 +141,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     }
     const d = m.districtId.value ? districtById.get(m.districtId.value) : undefined;
     if (m.districtId.value && !d) err(`${where}: 選挙区 ${m.districtId.value} がない`);
+    if (d?.abolished && m.to === null) err(`${where}: 在職中なのに選挙区 ${d.id} が廃止された区`);
     if (d && d.chamberId !== m.chamberId) err(`${where}: 選挙区 ${d.id} が別の院`);
     for (const a of m.affiliations) {
       if (!a.value) continue;
@@ -192,6 +197,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       for (const d of a.districtIds) {
         const district = districtById.get(d);
         if (!district) err(`${where}: 選挙区 ${d} がない`);
+        else if (district.abolished) err(`${where}: 選挙区 ${d} が廃止された区`);
         else kinds.set(district.kind, (kinds.get(district.kind) ?? 0) + 1);
       }
       // 候補が複数（同じ種類の選挙区が2つ以上）なら理由を書く。1つなら書かない
@@ -238,6 +244,25 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if ((r.kind === "single-member") !== (r.votes !== null))
       err(`${where}: 得票数は小選挙区だけに書く`);
     if (r.kind === "pr-block" && !r.elected) err(`${where}: 比例代表は当選人だけを記録する`);
+    // 比例復活の対応：比例代表の当選人の落選した小選挙区と、小選挙区の落選者の印
+    if (r.lostInDistrictId !== undefined) {
+      const ld = districtById.get(r.lostInDistrictId);
+      if (r.kind !== "pr-block" || !r.dualCandidacy)
+        err(`${where}: 落選した小選挙区は、比例復活の当選人だけに書く`);
+      if (ld?.kind !== "single-member" || ld.parentId !== r.districtId)
+        err(`${where}: 落選した小選挙区 ${r.lostInDistrictId} が、このブロックの小選挙区でない`);
+      const losers = ds.candidateResults.filter(
+        (x) =>
+          x.electionId === r.electionId &&
+          x.districtId === r.lostInDistrictId &&
+          x.prWinner === true &&
+          x.party === r.party,
+      );
+      if (losers.length === 0)
+        err(`${where}: 落選した小選挙区に、比例代表で当選した落選者がいない`);
+    }
+    if (r.prWinner && (r.kind !== "single-member" || r.elected || !r.dualCandidacy))
+      err(`${where}: 比例代表で当選した印は、重複立候補した小選挙区の落選者だけに付ける`);
     const odd = [
       ...unexpectedCandidateChars(r.name, "name"),
       ...unexpectedCandidateChars(r.party, "party"),
@@ -262,10 +287,16 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         (winners.get(`${r.electionId}|${r.districtId}`) ?? 0) + 1,
       );
   }
+  // 定数は、いまの区割りで行われた回だけと比べる（比例代表のブロックの定数は変わってきた）
+  const electionDate = new Map(ds.elections.map((e) => [e.id, e.date]));
   for (const [key, n] of winners) {
-    const d = districtById.get(key.split("|")[1] ?? "");
+    const [eid = "", did = ""] = key.split("|");
+    const d = districtById.get(did);
     const seats = d?.seats.value ?? null;
-    if (d && seats !== null && n > seats)
+    const date = electionDate.get(eid) ?? "";
+    const sameMap =
+      d?.abolished || (d?.validFrom !== null && d?.validFrom !== undefined && date >= d.validFrom);
+    if (d && seats !== null && sameMap && n > seats)
       err(`candidate-results ${key}: 当選 ${n}人が定数 ${seats} を超える`);
   }
 

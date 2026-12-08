@@ -42,9 +42,13 @@ const VARIANTS: Record<string, string> = {
 /** 異体字セレクタを除く（記録する名前にも使う） */
 export const withoutVariationSelectors = (s: string) => s.replace(VARIATION, "");
 
-/** 比べるための形：異体字セレクタと空白を除き、字体をそろえる */
+/** 比べるための形：異体字セレクタと空白を除き、互換漢字（U+F900 など）を正規化（NFC）し、字体をそろえる */
 export function comparableName(s: string): string {
-  return [...withoutVariationSelectors(s).replace(/[\s　]/g, "")]
+  return [
+    ...withoutVariationSelectors(s)
+      .normalize("NFC")
+      .replace(/[\s　]/g, ""),
+  ]
     .map((c) => VARIANTS[c] ?? c)
     .join("");
 }

@@ -132,7 +132,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`prefecture:${pref.code}`, {
       prefecture: pref,
       districts: ds.districts
-        .filter((d) => d.prefCodes.includes(pref.code))
+        .filter((d) => d.prefCodes.includes(pref.code) && !d.abolished)
         .map((d) => ({
           id: d.id,
           name: d.name,
@@ -147,7 +147,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     ds.prefectures.map((p) => ({
       code: p.code,
       name: p.name,
-      districts: ds.districts.filter((d) => d.prefCodes.includes(p.code)).map((d) => d.id),
+      districts: ds.districts
+        .filter((d) => d.prefCodes.includes(p.code) && !d.abolished)
+        .map((d) => d.id),
     })),
   );
 

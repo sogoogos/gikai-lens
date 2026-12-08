@@ -4,7 +4,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { CuratedHereditary, FILE_SCHEMAS } from "@gikai-lens/schema";
+import { CuratedHereditary, CuratedPdfText, FILE_SCHEMAS } from "@gikai-lens/schema";
 import { z } from "zod";
 
 const outDir = resolve(import.meta.dirname, "../../../../data/schema");
@@ -14,6 +14,7 @@ await mkdir(outDir, { recursive: true });
 const schemas: Record<string, z.ZodType> = {
   ...FILE_SCHEMAS,
   "curated/hereditary/{id}.json": CuratedHereditary,
+  "curated/pdf-text/{file}.json": CuratedPdfText,
 };
 
 for (const [file, schema] of Object.entries(schemas)) {

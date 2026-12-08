@@ -48,6 +48,8 @@ export const personById = by(ds.people, (p) => p.id);
 export const partyById = by(ds.parties, (p) => p.id);
 export const factionById = by(ds.factions, (f) => f.id);
 export const districtById = by(ds.districts, (d) => d.id);
+/** いまの区割りの選挙区（廃止された区は、過去の選挙の結果のためだけにあるので除く。決定事項25） */
+export const currentDistricts = ds.districts.filter((d) => !d.abolished);
 export const committeeById = by(ds.committees, (c) => c.id);
 export const prefByCode = by(ds.prefectures, (p) => p.code);
 

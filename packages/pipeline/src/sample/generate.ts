@@ -870,6 +870,18 @@ export function generateSampleDataset(): Dataset {
   // ---- レンズ ----
   const lenses = kokkaiLenses([shugiin.id, sangiin.id]);
 
+  // 候補者ごとの結果は別の乱数列で作る（議員のデータに影響させない）。衆議院の総選挙のすべての回
+  const candidates = sampleCandidateResults(new Rng(SEED + 3), {
+    elections: Array.from({ length: SHUGIIN_LAST }, (_, i) => ({
+      id: sampleElectionId("shugiin", i + 1),
+    })),
+    sourceId: SRC.candidates,
+    districts: districts.filter((d) => d.chamberId === shugiin.id),
+    memberships,
+    people,
+    parties,
+  });
+
   return {
     manifest: {
       mode: "sample",
@@ -885,18 +897,10 @@ export function generateSampleDataset(): Dataset {
     elections,
     // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
     electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),
-    // 候補者ごとの結果も別の乱数列で作る（直近の総選挙だけ）
-    candidateResults: sampleCandidateResults(new Rng(SEED + 3), {
-      electionId: sampleElectionId("shugiin", SHUGIIN_LAST),
-      sourceId: SRC.candidates,
-      districts: districts.filter((d) => d.chamberId === shugiin.id),
-      memberships,
-      people,
-      parties,
-    }),
+    candidateResults: candidates.candidateResults,
     lenses,
     factions,
-    districts,
+    districts: [...districts, ...candidates.abolished],
     committees,
     memberships,
     people,

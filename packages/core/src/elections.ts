@@ -5,8 +5,12 @@
 import type { ColorToken, DistrictKind, ElectionPartyResult } from "@gikai-lens/schema";
 import { compareKana } from "./dataset-helpers.ts";
 
-/** 候補者の届出の名前・党派に入るはずのない字か（本名の括弧書き・年齢や得票の数字・読めなかった字・外字・制御文字） */
-function isUnexpectedCandidateChar(cp: number): boolean {
+/** 候補者の届出の名前・党派に入るはずのない字か（本名の括弧書き・年齢の数字・読めなかった字・外字・制御文字） */
+function isUnexpectedCandidateChar(cp: number, kind: "name" | "party"): boolean {
+  const digit = (cp >= 0x30 && cp <= 0x39) || (cp >= 0xff10 && cp <= 0xff19);
+  // 党派の名前には数字が入りうる（第49回の「ＮＨＫと裁判してる党弁護士法７２条違反で」など）。
+  // 党派は党派別の表の名前と照らし合わせるので、年齢の数字が混ざれば、そこで止まる
+  if (digit) return kind === "name";
   return (
     cp < 0x20 || // 制御文字
     (cp >= 0x7f && cp <= 0x9f) || // 制御文字
@@ -14,8 +18,6 @@ function isUnexpectedCandidateChar(cp: number): boolean {
     cp === 0x29 || // )
     cp === 0xff08 || // （
     cp === 0xff09 || // ）
-    (cp >= 0x30 && cp <= 0x39) || // 0-9
-    (cp >= 0xff10 && cp <= 0xff19) || // ０-９
     cp === 0xfffd || // PDF で Unicode に対応づけられなかった字
     (cp >= 0xe000 && cp <= 0xf8ff) || // 私用領域（外字）
     cp >= 0xf0000 // 補助私用領域
@@ -25,14 +27,14 @@ function isUnexpectedCandidateChar(cp: number): boolean {
 /**
  * 候補者の届出の名前・党派に、入るはずのない字があれば、その字の一覧（「（」や U+FFFD の形）を返す。
  * 本名の括弧書きは記録しない（docs/plan.md の決定事項16）。本人届出の党派は全体が括弧書き（「（無所属）」）なので、
- * 党派は外側の括弧を除いて調べる
+ * 党派は外側の括弧を除いて調べる。数字は名前だけで止める
  */
 export function unexpectedCandidateChars(text: string, kind: "name" | "party"): string[] {
   const body = kind === "party" ? text.replace(/^（(.+)）$/, "$1") : text;
   const found = new Set<string>();
   for (const ch of body) {
     const cp = ch.codePointAt(0) as number;
-    if (!isUnexpectedCandidateChar(cp)) continue;
+    if (!isUnexpectedCandidateChar(cp, kind)) continue;
     const printable =
       cp >= 0x20 &&
       !(cp >= 0x7f && cp <= 0x9f) &&
