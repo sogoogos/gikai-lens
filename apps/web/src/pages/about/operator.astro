@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import ContactEmail from "../../components/ContactEmail.astro";
 import EntityPage from "../../components/EntityPage.astro";
 ---
 
@@ -23,7 +24,7 @@ import EntityPage from "../../components/EntityPage.astro";
       <dd>
         {
           siteConfig.operator.contactEmail ? (
-            <a href={`mailto:${siteConfig.operator.contactEmail}`}>{siteConfig.operator.contactEmail}</a>
+            <ContactEmail email={siteConfig.operator.contactEmail} />
           ) : (
             <>
               準備中です。それまでは <a href={siteConfig.repository.issuesUrl}>GitHub の Issue</a> でご連絡ください。
