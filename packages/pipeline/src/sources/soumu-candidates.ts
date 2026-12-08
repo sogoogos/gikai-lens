@@ -196,7 +196,7 @@ function singleColumns(page: PdfPage): Columns[] {
   const votes = near("得票数");
   const duals = near("重複");
   const rates = near("惜敗率");
-  // 性別の欄（第45・47回などにある。読まない）
+  // 性別の欄（第45〜48回の小選挙区の表にある。読まない。決定事項21）
   const sexes = near("性別");
   const n = marks.length;
   if (n === 0 || [ages, statuses, votes, duals, rates].some((xs) => xs.length !== n))

@@ -137,7 +137,7 @@ const breadcrumbs = [
           </p>
         ) : view.official ? (
           <p class="sub">
-            議員ごとの{lens.predicate === "female" ? "性別" : "データ"}を載せた公的資料がないため、該当する議員の一覧は出していません。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
+            議員全員の{lens.predicate === "female" ? "性別" : "データ"}をそろえて載せた公的資料がないため、該当する議員の一覧は出していません。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
             <br />
             <span class="small"><OfficialCountSource official={view.official} /></span>
           </p>
