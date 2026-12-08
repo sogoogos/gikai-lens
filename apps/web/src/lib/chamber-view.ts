@@ -72,10 +72,21 @@ export type ChamberView = {
   positiveOnly: boolean;
 };
 
+/** 院のレンズ（準備中のものを含む。レンズのページは準備中でも URL を変えずに作る） */
 export function lensesFor(chamber: Chamber): Lens[] {
   return ds.lenses
     .filter((l) => l.chamberIds.includes(chamber.id))
     .sort((a, b) => a.order - b.order);
+}
+
+/** 議場やトップのレンズの一覧に出すレンズ（準備中のものを外す。決定事項28） */
+export function shownLensesFor(chamber: Chamber): Lens[] {
+  return lensesFor(chamber).filter((l) => !l.pending);
+}
+
+/** その院で、この条件のレンズが準備中なら理由を返す（議員ページの欄も「準備中」と出す） */
+export function lensPending(chamber: Chamber, predicate: Lens["predicate"]): string | null {
+  return lensesFor(chamber).find((l) => l.predicate === predicate)?.pending ?? null;
 }
 
 export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
@@ -174,7 +185,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
   return {
     chamber,
     lens,
-    lenses: lensesFor(chamber),
+    lenses: shownLensesFor(chamber),
     seats,
     seatRadius: layout.seatRadius * VIEW.radius,
     seatTotal: total,

@@ -180,6 +180,9 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   }
   for (const l of ds.lenses) {
     for (const c of l.chamberIds) if (!chamberIds.has(c)) err(`lens ${l.id}: 院 ${c} がない`);
+    // 「すべて」は院のトップ（議場ビュー）なので、準備中にできない
+    if (l.predicate === "all" && l.pending)
+      err(`lens ${l.id}: 「すべて」のレンズは準備中にできない`);
   }
   for (const c of ds.chambers) {
     const all = ds.lenses.filter((l) => l.predicate === "all" && l.chamberIds.includes(c.id));

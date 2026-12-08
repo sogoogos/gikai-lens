@@ -5,7 +5,7 @@ import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
-import { lensesFor } from "../../../../lib/chamber-view.ts";
+import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   ageOf,
@@ -44,6 +44,8 @@ const membership = primaryMembership(person.id);
 const chamber = get(chamberById, membership.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
 const current = isCurrent(membership);
+// 世襲は議員ごとに調べている途中のあいだ「準備中」にし、登録した親族と出典も出さない（決定事項28）
+const hereditaryPending = lensPending(chamber, "hereditary");
 const faction = factionOf(membership);
 const party = partyOf(membership);
 const district = districtOf(membership);
@@ -108,7 +110,7 @@ const c = new Citations()
   .addFrom(person.birthDate)
   .addFrom(person.career)
   .add(...roles.map((r) => r.sourceId))
-  .addFrom(person.hereditary)
+  .addFrom(hereditaryPending ? undefined : person.hereditary)
   .addFrom(person.exBureaucrat)
   .addFrom(person.gender)
   .addFrom(speech?.counts)
@@ -542,7 +544,9 @@ const breadcrumbs = [
           本人の3親等以内の血族・姻族のうち、国会議員・首長・閣僚の経験者だけを掲載します。私人である親族の情報は扱いません。
         </p>
         {
-          person.hereditary.value === null ? (
+          hereditaryPending ? (
+            <p>準備中<span class="sub small">（議員ごとに出典を調べている途中のため、調べ終えるまで全員「準備中」としています）</span></p>
+          ) : person.hereditary.value === null ? (
             <p>{NO_DATA}<span class="sub small">{noteOf(person.hereditary)}</span><Cite c={c} sourceId={person.hereditary.sourceId} /></p>
           ) : person.hereditary.value.relatives.length === 0 ? (
             <p>
@@ -575,7 +579,7 @@ const breadcrumbs = [
               {lensResults.map(({ lens, result }) => (
                 <li>
                   <a href={urls.lens(chamber, lens)}>{lens.label}</a>
-                  <span class="pill">{result === null ? NO_DATA : result ? "該当" : "非該当"}</span>
+                  <span class="pill">{lens.pending ? "準備中" : result === null ? NO_DATA : result ? "該当" : "非該当"}</span>
                 </li>
               ))}
             </ul>
