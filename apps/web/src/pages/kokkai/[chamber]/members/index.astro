@@ -9,7 +9,9 @@ import {
   currentMembers,
   ds,
   get,
+  hasMemberData,
   lastmodOf,
+  memberDataPending,
   personById,
 } from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
@@ -27,11 +29,13 @@ const assembly = get(assemblyById, chamber.assemblyId);
 const members = currentMembers(chamber).sort((a, b) =>
   byKana(get(personById, a.personId), get(personById, b.personId)),
 );
+// 議員のデータがない院（参議院。#20）は「準備中」と書く
+const pending = !hasMemberData(chamber);
 ---
 
 <EntityPage
-  title={`${chamber.name}議員の一覧（${members.length}人）｜議会レンズ`}
-  description={`${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
+  title={pending ? `${chamber.name}議員の一覧（準備中）｜議会レンズ` : `${chamber.name}議員の一覧（${members.length}人）｜議会レンズ`}
+  description={pending ? `${memberDataPending(chamber)}。` : `${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -39,9 +43,17 @@ const members = currentMembers(chamber).sort((a, b) =>
     { name: "議員一覧", href: urls.members(chamber) },
   ]}
   heading={`${chamber.name}議員の一覧`}
-  lead={`現職 ${members.length}人（五十音順）`}
+  lead={pending ? memberDataPending(chamber) : `現職 ${members.length}人（五十音順）`}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
+  noindex={pending}
+  searchable={!pending}
 >
+  {pending ? (
+  <section class="card">
+    <p>議員のデータを載せるまで、議員の一覧は出していません。<a href={urls.districts(chamber)}>選挙区</a>と選挙の結果は見られます。</p>
+  </section>
+  ) : (
+  <>
   <nav class="related small" aria-label="関連">
     <a href={urls.chamber(chamber)}>議席図で見る</a>
     <a href={urls.factions(chamber)}>会派から探す</a>
@@ -56,6 +68,8 @@ const members = currentMembers(chamber).sort((a, b) =>
     </div>
     <MemberTable members={members} caption={`${chamber.name}議員の一覧`} captionHidden />
   </section>
+  </>
+  )}
 </EntityPage>
 
 <script>

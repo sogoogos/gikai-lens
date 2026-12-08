@@ -9,6 +9,7 @@ import {
   ds,
   factionOf,
   get,
+  hasMemberData,
   personById,
   prefByCode,
   primaryMembership,
@@ -64,6 +65,7 @@ export const GET: APIRoute = () => {
         .map((pid) => get(personById, pid))
         .sort(byKana)
         .map((p) => memberIdx(p.id)),
+      ...(chamber && !hasMemberData(chamber) ? { pending: true as const } : {}),
     });
     districtIndex.set(id, districts.length - 1);
     return districts.length - 1;

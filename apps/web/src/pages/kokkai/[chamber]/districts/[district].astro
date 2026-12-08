@@ -15,7 +15,9 @@ import {
   districtById,
   ds,
   get,
+  hasMemberData,
   lastmodOf,
+  memberDataPending,
   personById,
   prefByCode,
 } from "../../../../lib/data.ts";
@@ -126,8 +128,17 @@ const thin = members.length === 0 && munis.length === 0;
       </section>
     ) : (
       <section class="card">
-        <h2 class="card-title">現職議員（{members.length}人）</h2>
-        {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
+        {hasMemberData(chamber) ? (
+          <>
+            <h2 class="card-title">現職議員（{members.length}人）</h2>
+            {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
+          </>
+        ) : (
+          <>
+            <h2 class="card-title">現職議員</h2>
+            <p class="sub">{memberDataPending(chamber)}。</p>
+          </>
+        )}
       </section>
     )
   }
@@ -144,9 +155,8 @@ const thin = members.length === 0 && munis.length === 0;
             <thead>
               <tr>
                 <th scope="col">選挙</th>
-                <th scope="col">当選人</th>
-                <th scope="col">党派</th>
-                <th scope="col">比例代表で当選した落選者</th>
+                <th scope="col">当選人（党派）</th>
+                <th scope="col">比例代表で当選した落選者（党派）</th>
               </tr>
             </thead>
             <tbody>
@@ -162,21 +172,26 @@ const thin = members.length === 0 && munis.length === 0;
                       const href = personLink(r);
                       return (
                         <span class="nm">
-                          {href ? <a href={href}>{r.name}</a> : r.name}
-                          {r.transcribed && <span class="mark">＊＊</span>}
+                          <span class="who">
+                            {href ? <a href={href}>{r.name}</a> : r.name}
+                            {r.transcribed && <span class="mark">＊＊</span>}
+                          </span>
+                          <span class="sub small party">（{r.party}）</span>
                         </span>
                       );
                     })}
                   </td>
-                  <td>{winners.map((r) => r.party).join("・")}</td>
                   <td>
                     {revived.length > 0
                       ? revived.map((r) => {
                           const href = personLink(r);
                           return (
                             <span class="nm">
-                              {href ? <a href={href}>{r.name}</a> : r.name}
-                              <span class="sub">（{r.party}）</span>
+                              <span class="who">
+                                {href ? <a href={href}>{r.name}</a> : r.name}
+                                {r.transcribed && <span class="mark">＊＊</span>}
+                              </span>
+                              <span class="sub small party">（{r.party}）</span>
                             </span>
                           );
                         })
@@ -322,6 +337,20 @@ const thin = members.length === 0 && munis.length === 0;
   }
   .hist .nm {
     display: block;
+  }
+  .hist .nm + .nm {
+    margin-top: 6px;
+  }
+  /* 名前は折り返さない（スマホで1字ずつ折り返さないように）。党派は名前の下に */
+  .hist .who {
+    display: block;
+    white-space: nowrap;
+  }
+  .hist .party {
+    display: block;
+  }
+  .hist th[scope="row"] .d {
+    white-space: nowrap;
   }
   .mark {
     margin-left: 2px;
