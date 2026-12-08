@@ -2,10 +2,23 @@
  * 議場レンズの定義（サンプルデータと実データで共通）。
  * 定義の文章は編集方針で決めたもの（docs/plan.md の決定事項4）で、出典から取ったデータではない。
  */
-import type { Lens } from "@gikai-lens/schema";
+import type { Lens, LensPredicate } from "@gikai-lens/schema";
 
-export function kokkaiLenses(chamberIds: string[]): Lens[] {
-  return [
+/**
+ * 実データで「準備中」にするレンズと、その理由（決定事項28）。
+ * 世襲は議員ごとに出典を調べている途中で、登録した人数が世襲の議員の数に見えるため、
+ * 調べ方を決めて、いまの議員全員を調べ終えるまで出さない。調べ終えたらここから外す
+ */
+export const PENDING_LENSES: Partial<Record<LensPredicate, string>> = {
+  hereditary:
+    "議員ごとに出典を調べている途中です。調べ終えるまで、該当する議員と人数は出していません。",
+};
+
+export function kokkaiLenses(
+  chamberIds: string[],
+  pending: Partial<Record<LensPredicate, string>> = {},
+): Lens[] {
+  return withPending(pending, [
     {
       id: "lens-all",
       slug: null,
@@ -62,5 +75,12 @@ export function kokkaiLenses(chamberIds: string[]): Lens[] {
       definition: "基準日時点で満70歳以上の議員。",
       order: 5,
     },
-  ];
+  ]);
+}
+
+function withPending(pending: Partial<Record<LensPredicate, string>>, lenses: Lens[]): Lens[] {
+  return lenses.map((l) => {
+    const reason = pending[l.predicate];
+    return reason ? { ...l, pending: reason } : l;
+  });
 }

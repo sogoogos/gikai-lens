@@ -18,7 +18,7 @@ import type {
 } from "@gikai-lens/schema";
 import type { ChamberSeats } from "../sources/koshoku/tables.ts";
 import { CHAMBER_IDS, type KokkaiDistricts, type Since } from "./kokkai-districts.ts";
-import { kokkaiLenses } from "./lenses.ts";
+import { kokkaiLenses, PENDING_LENSES } from "./lenses.ts";
 
 export const KOKKAI: Assembly = {
   id: "kokkai",
@@ -145,7 +145,12 @@ export function assembleKokkaiDataset(args: {
     elections: args.elections?.elections ?? [],
     electionResults: args.elections?.electionResults ?? [],
     candidateResults: args.elections?.candidateResults ?? [],
-    lenses: args.members ? kokkaiLenses(chambers.map((c) => c.id)) : [],
+    lenses: args.members
+      ? kokkaiLenses(
+          chambers.map((c) => c.id),
+          PENDING_LENSES,
+        )
+      : [],
     factions: args.members?.factions ?? [],
     districts: districts.districts,
     committees: args.members?.committees ?? [],

@@ -189,29 +189,42 @@ const jobs: Job[] = [];
   });
 }
 
+/** 準備中のページの画像（議席図と人数を描かない） */
+function pendingImage(kicker: string, heading: string, text: string): El {
+  return frame(
+    h(
+      "div",
+      { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 18 },
+      h("div", { fontSize: 32, color: C.sub }, kicker),
+      h("div", { fontSize: 64, fontWeight: 700 }, heading),
+      h("div", { fontSize: 26, color: C.sub, lineHeight: 1.5 }, text),
+    ),
+  );
+}
+
 // レンズごと（院のトップ＝「すべて」を含む）
 for (const chamber of data.chambers) {
   // 議員のデータがない院（参議院。#20）は、ページと同じく議席図と人数を出さない（「現員0人」と描かない）
   if (!data.hasMemberData(chamber)) {
     jobs.push({
       file: urls.ogPending(chamber).slice(1),
-      element: frame(
-        h(
-          "div",
-          { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 18 },
-          h("div", { fontSize: 32, color: C.sub }, chamber.name),
-          h("div", { fontSize: 64, fontWeight: 700 }, "議員のデータは準備中"),
-          h(
-            "div",
-            { fontSize: 26, color: C.sub },
-            "議席図と議場レンズは、議員のデータを載せてから出します。",
-          ),
-        ),
+      element: pendingImage(
+        chamber.name,
+        "議員のデータは準備中",
+        "議席図と議場レンズは、議員のデータを載せてから出します。",
       ),
     });
     continue;
   }
   for (const lens of lensesFor(chamber)) {
+    // 準備中のレンズ（世襲。決定事項28）も、ページと同じく人数と議席図を描かない
+    if (lens.pending) {
+      jobs.push({
+        file: urls.ogLens(chamber, lens).slice(1),
+        element: pendingImage(`${chamber.name}のレンズ`, `「${lens.label}」は準備中`, lens.pending),
+      });
+      continue;
+    }
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);

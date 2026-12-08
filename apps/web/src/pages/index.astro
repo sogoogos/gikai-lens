@@ -1,7 +1,7 @@
 ---
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
-import { buildChamberView, lensesFor } from "../lib/chamber-view.ts";
+import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
 import { currentMembers, ds, hasMemberData, seatTotal, shugiin } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
@@ -104,9 +104,9 @@ const entrances = [
       <p class="small sub">条件ごとに、当てはまる議員と議席図を見られます。</p>
       <ul class="pills">
         {
-          // 議員のデータがない院（参議院。#20）のレンズは出さない
+          // 議員のデータがない院（参議院。#20）のレンズと、準備中のレンズ（世襲。決定事項28）は出さない
           chambers.filter(hasMemberData).map((c) =>
-            lensesFor(c)
+            shownLensesFor(c)
               .filter((l) => l.slug)
               .map((l) => (
                 <li>

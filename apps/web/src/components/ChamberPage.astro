@@ -33,11 +33,21 @@ const pct = formatPercent(ratio(view.tally));
 const hasElections = electionsOf(chamber).length > 0;
 // 議員のデータがない院（参議院。#20）は、議席を「欠員」とせず「準備中」と書き、議席図とレンズは出さない
 const pending = !hasMemberData(chamber);
+// 準備中のレンズ（世襲。決定事項28）は、議席図・人数・一覧を出さず、定義と準備中の理由だけを書く
+const lensPending = lens.pending ?? null;
+// 説明文に挙げるレンズの例（準備中のレンズは挙げない）
+const lensExamples = view.lenses
+  .filter((l) => l.slug)
+  .slice(0, 3)
+  .map((l) => l.label)
+  .join("・");
 const hasDistricts = currentDistricts.some((d) => d.chamberId === chamber.id);
 
 const title = isAll
   ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
-  : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
+  : lensPending
+    ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
+    : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
@@ -45,9 +55,11 @@ const summary = view.official
     : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
 const description = pending
   ? `${chamber.name}（定数${view.seatTotal}）。${memberDataPending(chamber)}。`
-  : isAll
-    ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、世襲・当選1回・女性などの条件で議員を見るレンズ。`
-    : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
+  : lensPending
+    ? `${lens.definition} ${chamber.name}のこのレンズは準備中です。${lensPending}`
+    : isAll
+      ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。`
+      : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
@@ -63,7 +75,7 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
   ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
-  noindex={pending}
+  noindex={pending || lensPending !== null}
 >
   {pending ? (
   <div class="container page">
@@ -85,6 +97,27 @@ const breadcrumbs = [
             選挙区の一覧
           </a>
         )}
+      </p>
+    </section>
+  </div>
+  ) : lensPending ? (
+  <div class="container page">
+    <header class="head">
+      <h1>{`${chamber.name}：${lens.label}`}</h1>
+      <p class="sub">このレンズは準備中です。</p>
+    </header>
+
+    <LensNav chamber={chamber} lenses={view.lenses} current={lens} />
+
+    <section class="card">
+      <h2 class="card-title">準備中</h2>
+      <p class="definition small">
+        <strong>「{lens.label}」の定義</strong>
+        <span>{lens.definition}</span>
+      </p>
+      <p>{lensPending}議員ページでも「準備中」と出しています。</p>
+      <p class="actions">
+        <a class="btn" href={urls.chamber(chamber)}>議席図と会派別の人数を見る</a>
       </p>
     </section>
   </div>
