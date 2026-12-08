@@ -3,6 +3,7 @@ import { Assembly, Chamber } from "./assembly.ts";
 import { Lens } from "./lens.ts";
 import { Membership } from "./membership.ts";
 import {
+  CandidateResult,
   Committee,
   District,
   Election,
@@ -49,6 +50,8 @@ export type Dataset = {
   elections: Election[];
   /** 選挙の党派別の結果（院ごとのファイル） */
   electionResults: ElectionPartyResult[];
+  /** 候補者ごとの選挙の結果（院ごとのファイル。ないときは空） */
+  candidateResults: CandidateResult[];
   lenses: Lens[];
   factions: Faction[];
   districts: District[];
@@ -82,6 +85,7 @@ export const FILE_SCHEMAS = {
   "{chamber}/committees.json": z.array(Committee),
   "{chamber}/memberships.json": z.array(Membership),
   "{chamber}/election-results.json": z.array(ElectionPartyResult),
+  "{chamber}/candidate-results.json": z.array(CandidateResult),
   "{chamber}/speech-stats.json": z.array(SpeechStats),
   "people/{id}.json": Person,
 } as const;

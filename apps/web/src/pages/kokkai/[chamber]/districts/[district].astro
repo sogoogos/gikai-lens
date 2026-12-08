@@ -1,6 +1,7 @@
 ---
 import type { District } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import CandidateResults from "../../../../components/CandidateResults.astro";
 import Cite from "../../../../components/Cite.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
@@ -34,10 +35,23 @@ const parent = district.parentId ? get(districtById, district.parentId) : null;
 const children = ds.districts.filter((d) => d.parentId === district.id);
 const prefs = district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code);
 const munis = district.municipalities.value ?? [];
+// 候補者ごとの結果（取り込んでいる選挙のうち、いちばん新しい回）
+const candidateElection = ds.elections
+  .filter((e) =>
+    ds.candidateResults.some((r) => r.electionId === e.id && r.districtId === district.id),
+  )
+  .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+const candidates = candidateElection
+  ? ds.candidateResults.filter(
+      (r) => r.electionId === candidateElection.id && r.districtId === district.id,
+    )
+  : [];
 
+// 出典番号は画面に出る順（現職議員 → 候補者ごとの結果 → 区域）
 const c = new Citations()
-  .add(district.seats.sourceId, district.municipalities.sourceId)
-  .addFrom(members.map((m) => m.districtId));
+  .addFrom(members.map((m) => m.districtId))
+  .add(...candidates.map((r) => r.sourceId))
+  .add(district.seats.sourceId, district.municipalities.sourceId);
 
 const kindLabel = {
   "single-member": "小選挙区",
@@ -57,7 +71,7 @@ const thin = members.length === 0 && munis.length === 0;
 
 <EntityPage
   title={title}
-  description={`${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員と区割りを出典付きで掲載。`}
+  description={`${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}を出典付きで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -75,6 +89,8 @@ const thin = members.length === 0 && munis.length === 0;
     <h2 class="card-title">現職議員（{members.length}人）</h2>
     {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
   </section>
+
+  {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} />}
 
   <section class="card">
     <h2 class="card-title">区域</h2>

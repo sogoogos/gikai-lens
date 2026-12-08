@@ -1,0 +1,105 @@
+{
+  "title": "{chamber}/candidate-results.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "electionId": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "districtId": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "single-member",
+          "pr-block",
+          "councillor-prefectural",
+          "councillor-national-pr",
+          "local"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "party": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "new",
+              "incumbent",
+              "former"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "votes": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "elected": {
+        "type": "boolean"
+      },
+      "dualCandidacy": {
+        "type": "boolean"
+      },
+      "personId": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^m[1-9]\\d*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sourceId": {
+        "type": "string",
+        "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "locator": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "electionId",
+      "districtId",
+      "kind",
+      "name",
+      "party",
+      "status",
+      "votes",
+      "elected",
+      "dualCandidacy",
+      "personId",
+      "sourceId"
+    ],
+    "additionalProperties": false
+  }
+}

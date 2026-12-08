@@ -110,7 +110,8 @@ export function assembleKokkaiDataset(args: {
   sources: Source[];
   chambers: Chamber[];
   districts: KokkaiDistricts;
-  elections?: Pick<Dataset, "elections" | "electionResults">;
+  elections?: Pick<Dataset, "elections" | "electionResults"> &
+    Partial<Pick<Dataset, "candidateResults">>;
   members?: {
     people: Person[];
     memberships: Membership[];
@@ -134,7 +135,7 @@ export function assembleKokkaiDataset(args: {
       schemaVersion: 1,
       generatedAt,
       description:
-        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。",
+        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。",
     },
     sources,
     assemblies: [KOKKAI],
@@ -143,6 +144,7 @@ export function assembleKokkaiDataset(args: {
     parties: [],
     elections: args.elections?.elections ?? [],
     electionResults: args.elections?.electionResults ?? [],
+    candidateResults: args.elections?.candidateResults ?? [],
     lenses: args.members ? kokkaiLenses(chambers.map((c) => c.id)) : [],
     factions: args.members?.factions ?? [],
     districts: districts.districts,

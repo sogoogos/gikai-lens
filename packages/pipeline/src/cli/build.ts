@@ -1,7 +1,7 @@
 /**
  * 実データ（data/normalized/）を組み立てて確かめる。
  *   選挙区と「郵便番号 → 選挙区」：公職選挙法の別表・郵便番号データ・北海道の振興局の所管区域の表
- *   選挙と党派別の結果：総務省の速報結果
+ *   選挙と党派別の結果：総務省の速報結果（直近の衆議院議員総選挙は、候補者ごとの結果も）
  *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
  *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
@@ -32,6 +32,7 @@ import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stat
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
+import { buildCandidateResults } from "../normalize/candidates.ts";
 import {
   assembleKokkaiDataset,
   keepUnchangedSources,
@@ -413,6 +414,33 @@ console.log(
   `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
 );
 
+// 8a. 直近の衆議院議員総選挙の候補者ごとの結果と、比例代表の議員の比例復活の区別（総務省の速報結果の PDF）
+console.log("\n候補者ごとの結果（直近の衆議院議員総選挙）：");
+const sc = el.shugiinCandidates;
+const cand = sc
+  ? buildCandidateResults({
+      electionId: sc.electionId,
+      single: sc.single,
+      pr: sc.pr,
+      sourceIds: sc.sourceIds,
+      districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
+      partyResults: el.electionResults.filter((r) => r.electionId === sc.electionId),
+      people: shu.people,
+      memberships: shu.memberships,
+    })
+  : null;
+if (!sc) problems.push("直近の衆議院議員総選挙の候補者ごとの PDF が読めない");
+for (const p of cand?.problems ?? []) problems.push(`候補者ごとの結果：${p}`);
+if (cand) {
+  const rs = cand.candidateResults;
+  const revival = cand.memberships.filter((m) => m.electedVia.value === "pr-revival").length;
+  console.log(
+    `  小選挙区の候補者 ${rs.filter((r) => r.kind === "single-member").length}人・比例代表の当選人 ${rs.filter((r) => r.kind === "pr-block").length}人、議員とひも付けた ${new Set(rs.flatMap((r) => (r.personId ? [r.personId] : []))).size}人（比例復活 ${revival}人）`,
+  );
+  for (const w of cand.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+}
+const shugiinMemberships = cand?.memberships ?? shu.memberships;
+
 // 9. 衆議院の委員会と役職（衆議院のウェブサイトの委員名簿）
 console.log("\n衆議院の委員会と役職（委員名簿）：");
 const iin = await buildShugiinCommitteesFromSite(fetcher, repoRoot, {
@@ -494,10 +522,14 @@ const draft = assembleKokkaiDataset({
     "src-egov-koshoku",
   ),
   districts: out,
-  elections: { elections: el.elections, electionResults: el.electionResults },
+  elections: {
+    elections: el.elections,
+    electionResults: el.electionResults,
+    candidateResults: cand?.candidateResults ?? [],
+  },
   members: {
     people: hered.people,
-    memberships: shu.memberships,
+    memberships: shugiinMemberships,
     factions: shu.factions,
     committees: iin.committees,
     roles: [...shu.roles, ...cab.roles, ...iin.roles],
@@ -530,7 +562,7 @@ const changed = ds.sources.filter(
   (s) => !prevSources.some((p) => p.id === s.id && sameContent(p, s)),
 );
 console.log(
-  `\n書き出し：${relative(repoRoot, outDir)}/（議員 ${ds.people.length}人、会派 ${ds.factions.length}、委員会 ${ds.committees.length}・役職 ${ds.roles.length}、選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}、データの日付 ${refDate}）`,
+  `\n書き出し：${relative(repoRoot, outDir)}/（議員 ${ds.people.length}人、会派 ${ds.factions.length}、委員会 ${ds.committees.length}・役職 ${ds.roles.length}、選挙区 ${ds.districts.length}、郵便番号の行 ${ds.postal.reduce((n, t) => n + t.areas.length, 0)}、選挙 ${ds.elections.length}・党派別の結果 ${ds.electionResults.length}・候補者ごとの結果 ${ds.candidateResults.length}、データの日付 ${refDate}）`,
 );
 const ids = changed.map((s) => s.id);
 console.log(

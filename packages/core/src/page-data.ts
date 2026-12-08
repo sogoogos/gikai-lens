@@ -39,6 +39,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         members: current
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
+        candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
       });
     }
     for (const f of ds.factions.filter((x) => x.chamberId === chamber.id)) {
@@ -99,6 +100,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       speechStats: ds.speechStats
         .filter((s) => s.personId === person.id)
         .map(({ checkedOn: _, ...rest }) => rest),
+      candidates: ds.candidateResults.filter((r) => r.personId === person.id),
       districts: ds.districts.filter((d) => districtIds.has(d.id)).map((d) => d.name),
       factions: ds.factions.filter((f) => factionIds.has(f.id)).map((f) => f.name),
       committees: ds.committees
