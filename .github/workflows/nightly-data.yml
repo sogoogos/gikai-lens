@@ -52,9 +52,33 @@ jobs:
       - name: 前回のデータを控える
         run: cp -R data/normalized "$RUNNER_TEMP/prev"
 
+      # マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが main と違う議員を、
+      # 週1回の日でなくても今夜取り直すためだけに使う（週1回しか取得しない議員の変更が、翌晩の Pull Request から消えないように）
+      - name: マージ前の夜間のデータがあるか確かめる
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/branches/data/nightly" --silent 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: マージ前の夜間のデータを受け取る
+        if: steps.pending.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data/nightly
+          path: pending
+          persist-credentials: false
+          sparse-checkout: data/normalized
+
       # 取得した原本（data/raw/）はこの実行の中だけで使い、どこにも残さない
       - name: 公式の出典から取り込む
-        run: pnpm data:build
+        env:
+          PENDING: ${{ steps.pending.outputs.exists == 'true' && 'pending/data/normalized' || '' }}
+        run: pnpm data:build ${PENDING:+--pending "$PENDING"}
 
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |

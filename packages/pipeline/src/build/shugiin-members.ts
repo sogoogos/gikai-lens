@@ -13,6 +13,7 @@ import type {
 } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { sameContent } from "../normalize/kokkai-dataset.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildShugiinMembers,
@@ -59,6 +60,26 @@ export function profileDue(personId: string, today: string): boolean {
   return Number(personId.slice(1)) % 7 === day % 7;
 }
 
+/**
+ * マージ前の夜間のデータ（data/nightly）で、議員プロフィール（出典の原本）が main と違う議員。
+ * 週1回の日でなくても、マージされるまで毎晩取り直す。値はマージ前のデータからは使わず、取り直したものを使う
+ * （週1回しか取得しない議員の変更が、翌晩の Pull Request から消えないように。#45）
+ */
+export function pendingProfileChanges(
+  prevSources: Source[],
+  pendingSources: Source[],
+): Set<string> {
+  const prev = new Map(prevSources.map((s) => [s.id, s]));
+  const prefix = SHUGIIN_SOURCE_IDS.profile("");
+  const out = new Set<string>();
+  for (const s of pendingSources) {
+    if (!s.id.startsWith(prefix)) continue;
+    const p = prev.get(s.id);
+    if (!p || !sameContent(p, s)) out.add(s.id.slice(prefix.length));
+  }
+  return out;
+}
+
 /** fetcher に設定する、衆議院のサイトへの間隔 */
 export const SHUGIIN_HOST_INTERVAL = { [SHUGIIN_SITE.host]: SHUGIIN_SITE.minIntervalMs };
 
@@ -79,8 +100,10 @@ export async function buildShugiinMembersFromSite(
     today: string;
     /** 議員プロフィールを全員分読み直す（読み取りのルールを変えたときなど。同じ日に取得済みの原本があればそれを使う） */
     allProfiles?: boolean;
+    /** マージ前の夜間のデータの出典（議員プロフィールが main と違う議員を、今夜も取り直すため。#45） */
+    pendingSources?: Source[];
   },
-): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number }> {
+): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number; pendingProfiles: number }> {
   if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
     throw new Error(`衆議院のサイトへの間隔が ${SHUGIIN_SITE.minIntervalMs} ミリ秒より短い`);
   let fetched = 0;
@@ -132,9 +155,18 @@ export async function buildShugiinMembersFromSite(
   const chamberRoleHolders = new Set(
     prev.roles.filter((r) => r.kind === "chamber" && r.to === null).map((r) => r.personId),
   );
+  const pending = pendingProfileChanges(prev.sources, ctx.pendingSources ?? []);
+  let pendingProfiles = 0;
   const fromPrevious = (m: ListedMember): Fetched<ProfileFacts> | null => {
     const p = prevByName.get(`${m.name}|${m.nameKana}`);
-    if (ctx.allProfiles || !p || chamberRoleHolders.has(p.id) || profileDue(p.id, ctx.today))
+    if (p && pending.has(p.id) && !profileDue(p.id, ctx.today)) pendingProfiles++;
+    if (
+      ctx.allProfiles ||
+      !p ||
+      chamberRoleHolders.has(p.id) ||
+      pending.has(p.id) ||
+      profileDue(p.id, ctx.today)
+    )
       return null;
     const ms = prevCurrent.get(p.id);
     const src = prevSources.get(SHUGIIN_SOURCE_IDS.profile(p.id));
@@ -193,5 +225,5 @@ export async function buildShugiinMembersFromSite(
     prev: ctx.prev,
     factionSlugs: SHUGIIN_FACTION_SLUGS,
   });
-  return { ...built, fetched, reusedProfiles };
+  return { ...built, fetched, reusedProfiles, pendingProfiles };
 }

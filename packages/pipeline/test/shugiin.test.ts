@@ -1,6 +1,6 @@
 import type { District, Election, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { profileDue } from "../src/build/shugiin-members.ts";
+import { pendingProfileChanges, profileDue } from "../src/build/shugiin-members.ts";
 import {
   buildShugiinMembers,
   type Fetched,
@@ -503,6 +503,32 @@ describe("議員プロフィールを取得し直す日", () => {
     for (const id of ["m1", "m2", "m465"]) {
       expect(days.filter((d) => profileDue(id, d))).toHaveLength(1);
     }
+  });
+
+  it("マージ前の夜間のデータで、プロフィールの原本が main と違う議員（と、main にいない議員）は、毎晩取り直す", () => {
+    const src = (id: string, sha: string) => ({
+      id: `src-shugiin-profile-${id}`,
+      url: `https://www.shugiin.go.jp/profile/${id}.html`,
+      title: "議員プロフィール",
+      publisher: "衆議院",
+      retrievedAt: "2026-12-08",
+      raw: { path: `data/raw/${id}.html`, sha256: sha.repeat(64) },
+      licenseId: "shugiin" as const,
+    });
+    const main = [
+      src("m1", "a"),
+      src("m2", "b"),
+      src("m3", "c"),
+      { ...src("m9", "d"), id: "src-other" },
+    ];
+    const pending = [
+      src("m1", "a"), // 同じ
+      { ...src("m2", "e"), retrievedAt: "2026-12-09" }, // 原本が変わった（議長の肩書など）
+      src("m4", "f"), // main にいない
+      { ...src("m9", "g"), id: "src-other" }, // プロフィールでない出典は見ない
+    ];
+    expect([...pendingProfileChanges(main, pending)].sort()).toEqual(["m2", "m4"]);
+    expect(pendingProfileChanges(main, []).size).toBe(0);
   });
 
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {
