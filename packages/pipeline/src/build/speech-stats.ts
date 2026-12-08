@@ -14,9 +14,12 @@
  * - API が止まっている夜に再試行を重ねないよう、取得の失敗が続いたら、その晩の残りは取りにいかない。
  *   まだ1人も数え直せていないうちの失敗が続くときも、種類によらず止める（断られている・API が変わったなど）。
  *   1回の実行で使うリクエストの数と時間にも上限がある（夜間の実行の制限時間の中に収める）。残りは次の日以降に回す
+ * - 会議録での読みの書き方がふりがなと違う議員は、運営者が登録した読み（data/curated/speech-speaker/）でも検索する。
+ *   登録した読みでまだ数えていない議員は、7日たっていなくても数え直す
  */
 import { canonicalJson } from "@gikai-lens/core";
 import { type Membership, type Person, type Source, SpeechStats } from "@gikai-lens/schema";
+import type { SpeakerAlias } from "../curated/speech-speaker.ts";
 import { FetchError, type PoliteFetcher } from "../fetch/http.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
@@ -145,6 +148,8 @@ export async function buildSpeechStatsFromApi(
     skip?: boolean;
     /** 時計（テスト用） */
     now?: () => number;
+    /** 運営者が登録した、会議録での読み（人の ID ごと） */
+    aliases?: ReadonlyMap<string, SpeakerAlias>;
   },
 ): Promise<SpeechStatsBuild> {
   if (fetcher.intervalFor(NDL.host) < NDL.minIntervalMs)
@@ -160,9 +165,12 @@ export async function buildSpeechStatsFromApi(
       return person ? [{ person, membership }] : [];
     });
 
-  // 数え直す順番：まだ数えていない議員（任期が変わった議員を含む）→ 最後に数えた日が古い議員
+  // 数え直す順番：まだ数えていない議員（任期が変わった議員・登録した読みでまだ数えていない議員を含む）→ 最後に数えた日が古い議員
   const ageOf = (personId: string, from: string) => {
     const p = prevStats.get(personId);
+    const alias = ctx.aliases?.get(personId);
+    if (alias && !p?.counts.locator?.includes(`会議録での読み「${alias.yomi}」`))
+      return Number.POSITIVE_INFINITY;
     return p && p.period.from === from
       ? daysBetween(p.checkedOn, ctx.today)
       : Number.POSITIVE_INFINITY;
@@ -220,17 +228,32 @@ export async function buildSpeechStatsFromApi(
       continue;
     }
     let built: MemberSpeechStats;
+    const alias = ctx.aliases?.get(person.id);
     try {
-      const q = { speaker: kana, from: membership.from, until: ctx.today };
-      let got: Awaited<ReturnType<typeof fetchAll>>;
-      try {
-        got = await fetchAll(fetcher, q);
-      } catch (e) {
-        if (!(e instanceof Error) || !e.message.includes("合わない")) throw e;
-        got = await fetchAll(fetcher, q); // 取得の途中で会議録が公開されたときは、1回だけ取り直す
-      }
+      const fetchWithRetry = async (speaker: string) => {
+        const q = { speaker, from: membership.from, until: ctx.today };
+        try {
+          return await fetchAll(fetcher, q);
+        } catch (e) {
+          if (!(e instanceof Error) || !e.message.includes("合わない")) throw e;
+          return await fetchAll(fetcher, q); // 取得の途中で会議録が公開されたときは、1回だけ取り直す
+        }
+      };
+      const got = await fetchWithRetry(kana);
       requests += got.requests;
-      built = buildSpeechStats({ person, membership, records: got.records, until: ctx.today });
+      // 登録した会議録での読みでも検索する
+      if (alias) {
+        const more = await fetchWithRetry(alias.yomi);
+        requests += more.requests;
+        got.records.push(...more.records);
+      }
+      built = buildSpeechStats({
+        person,
+        membership,
+        records: got.records,
+        until: ctx.today,
+        ...(alias ? { alias } : {}),
+      });
       // 0件のときは、会議録の読みの書き方が議員のふりがなと違って数え漏れていないか、氏名で確かめる
       if (built.stats.counts.value?.total === 0) {
         const url = speechQueryUrl({ speaker: name, from: membership.from, until: ctx.today });
@@ -240,7 +263,8 @@ export async function buildSpeechStatsFromApi(
           (r) =>
             r.speechOrder > 0 &&
             noSpace(r.speaker) === noSpace(name) &&
-            noSpace(r.speakerYomi ?? "") !== noSpace(kana),
+            noSpace(r.speakerYomi ?? "") !== noSpace(kana) &&
+            noSpace(r.speakerYomi ?? "") !== alias?.yomi,
         );
         if (other) {
           built = unknownSpeechStats(

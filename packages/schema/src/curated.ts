@@ -90,3 +90,34 @@ export const CuratedPdfText = z.strictObject({
   checkedAt: IsoDate,
 });
 export type CuratedPdfText = z.infer<typeof CuratedPdfText>;
+
+/** 本人の発言と確かめた会議録の発言1つ */
+export const CuratedSpeechEvidence = z.strictObject({
+  /** 会議録の発言の URL（国会会議録検索システム） */
+  url: HttpUrl,
+  date: IsoDate,
+  /** 院と会議の名前（「衆議院 決算行政監視委員会」） */
+  meeting: z.string().min(1),
+  /** 本人の発言と確かめた理由（会派・委員会の名簿・発言者の書き方など） */
+  reason: z.string().min(1),
+});
+export type CuratedSpeechEvidence = z.infer<typeof CuratedSpeechEvidence>;
+
+/**
+ * 国会会議録での読み（docs/plan.md の決定事項24。data/curated/speech-speaker/{人のID}.json）。
+ * 会議録での読みの書き方が、衆議院のサイトのふりがなと違う議員について、運営者が会議録で本人の発言と確かめて登録する
+ */
+export const CuratedSpeechSpeaker = z.strictObject({
+  personId: PersonId,
+  /** 取り違えを防ぐための氏名（データの氏名と空白を除いて同じでなければ止める） */
+  name: z.string().min(1),
+  /** 会議録での読み（ひらがな。空白なし） */
+  speakerYomi: z.string().regex(/^[\p{Script=Hiragana}ー]+$/u),
+  /** 会議録での氏名の表記（データの氏名と違うときだけ） */
+  speakerName: z.string().min(1).optional(),
+  /** 本人の発言と確かめた会議録の発言 */
+  evidence: z.array(CuratedSpeechEvidence).min(1),
+  /** 運営者が確かめた日 */
+  checkedAt: IsoDate,
+});
+export type CuratedSpeechSpeaker = z.infer<typeof CuratedSpeechSpeaker>;
