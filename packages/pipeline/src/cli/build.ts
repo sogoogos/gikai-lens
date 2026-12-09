@@ -102,6 +102,7 @@ import {
   parseSeatsArticle,
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
+import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
@@ -494,7 +495,7 @@ const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
     sources: prevDs?.sources ?? [],
     roles: prevDs?.roles ?? [],
   },
-  today: new Date().toISOString().slice(0, 10),
+  today: jstDate(),
   allProfiles: args["all-profiles"],
   pending,
 });
@@ -611,7 +612,7 @@ const sp = await buildSpeechStatsFromApi(fetcher, {
   people: shu.people,
   memberships: shu.memberships,
   prev: { speechStats: prevDs?.speechStats ?? [], sources: prevDs?.sources ?? [] },
-  today: new Date().toISOString().slice(0, 10),
+  today: jstDate(),
   all: args["all-speeches"],
   skip: problems.length > 0,
 });
@@ -667,7 +668,7 @@ const draft = assembleKokkaiDataset({
   pageLastmod: {},
 });
 const refDate = draft.manifest.generatedAt;
-const today = new Date().toISOString().slice(0, 10);
+const today = jstDate();
 const ds = { ...draft, pageLastmod: updatePageLastmod(prevLastmod, draft, refDate, today) };
 for (const p of checkIntegrity(ds, refDate)) problems.push(`整合性：${p}`);
 for (const p of checkPageLastmod(ds, refDate)) problems.push(`ページ更新日：${p}`);

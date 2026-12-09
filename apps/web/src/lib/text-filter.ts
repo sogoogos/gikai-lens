@@ -12,3 +12,15 @@ export function normalizeForFilter(s: string): string {
     .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
     .toLowerCase();
 }
+
+/**
+ * 絞り込みの照合先の文字列。項目ごとに文字の種類をそろえ、項目のあいだは空白でつなぐ。
+ * 入力は normalizeForFilter で空白を除くので、項目の境目をまたいでは当たらない
+ * （読みが「…ひろ」の議員の会派「みらい」が、「ひろみ」に当たらない）
+ */
+export function filterHaystack(...values: (string | null | undefined)[]): string {
+  return values
+    .filter((v): v is string => Boolean(v))
+    .map(normalizeForFilter)
+    .join(" ");
+}

@@ -7,10 +7,11 @@ import { resolve } from "node:path";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { readRawIfExists, saveRaw } from "../fetch/raw-store.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
+import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
-const today = new Date().toISOString().slice(0, 10);
+const today = jstDate();
 
 let body: Uint8Array;
 let snapshot: { path: string; sha256: string };
