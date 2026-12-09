@@ -8,6 +8,7 @@ import { Citations } from "../lib/citations.ts";
 import {
   assemblyById,
   currentDistricts,
+  currentMembers,
   factionSourceIds,
   get,
   hasMemberData,
@@ -67,12 +68,18 @@ const description = pending
       ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。`
       : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
 
-// 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、表の行、院の公表数
+// 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、議席図の席の議員、表の行、院の公表数
 const seatSourceId = seatTotalSourceId(chamber);
 const factionIds = pending ? [] : factionSourceIds(chamber);
 const showTable = !pending && lensPending === null && !isAll && view.official === null;
 // 定数を出すのは、院のトップと準備中の院だけ
 const c = new Citations().add(isAll || pending ? seatSourceId : null, ...factionIds);
+// 議席図の席にふれると出る氏名・会派・選挙区・当選回数の出典（衆議院の議員一覧など）
+const seatMemberIds =
+  pending || lensPending !== null
+    ? []
+    : [...new Set(currentMembers(chamber).flatMap((m) => memberRowSourceIds(m, null)))];
+c.add(...seatMemberIds);
 if (showTable) {
   for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
   // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）
@@ -176,6 +183,14 @@ const breadcrumbs = [
           {!isAll && <span>{lens.definition}</span>}
         </p>
         <SeatChart view={view} />
+        {seatMemberIds.length > 0 && (
+          <p class="small sub seat-source">
+            席の議員（氏名・会派・選挙区・当選回数）の出典
+            {seatMemberIds.map((id) => (
+              <Cite c={c} sourceId={id} />
+            ))}
+          </p>
+        )}
         <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>
       </section>
 
@@ -278,7 +293,8 @@ const breadcrumbs = [
   .skip {
     margin-top: 8px;
   }
-  .faction-source {
+  .faction-source,
+  .seat-source {
     margin-top: 12px;
   }
   .actions {

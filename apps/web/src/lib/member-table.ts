@@ -6,10 +6,30 @@ import type { LensPredicate, Membership } from "@gikai-lens/schema";
 import { sourceIdsOf } from "./citations.ts";
 import { currentAffiliation, get, personById } from "./data.ts";
 
-/** 氏名・会派・選挙区・当選回数と、レンズの列（親族の公職経験・勤務した府省庁・年齢）の出典ID */
-export function memberRowSourceIds(m: Membership, extra: LensPredicate | null): string[] {
+/** レンズに応じて表に足す列の見出し（列のないレンズもある） */
+export const LENS_COLUMN: Partial<Record<LensPredicate, string>> = {
+  hereditary: "親族の公職経験",
+  "ex-bureaucrat": "勤務した府省庁",
+  "age-70-plus": "年齢",
+};
+
+export interface MemberRowSources {
+  /** 氏名の横に出す番号：氏名・会派・選挙区・当選回数（列のないレンズは、判定に使った値も） */
+  base: string[];
+  /** レンズの列の値の横に出す番号 */
+  lens: string[];
+}
+
+export function memberRowSources(m: Membership, extra: LensPredicate | null): MemberRowSources {
   const p = get(personById, m.personId);
   const affiliation = currentAffiliation(m);
+  const base = sourceIdsOf([
+    p.name,
+    m.affiliations.find((a) => a.value === affiliation),
+    m.districtId,
+    m.timesElected,
+  ]);
+  // レンズの判定に使った値（当選1回は、表の当選回数の列そのもの）
   const lensValue =
     extra === "hereditary"
       ? p.hereditary
@@ -17,12 +37,16 @@ export function memberRowSourceIds(m: Membership, extra: LensPredicate | null): 
         ? p.exBureaucrat
         : extra === "age-70-plus"
           ? p.birthDate
-          : null;
-  return sourceIdsOf([
-    p.name,
-    m.affiliations.find((a) => a.value === affiliation),
-    m.districtId,
-    m.timesElected,
-    lensValue,
-  ]);
+          : extra === "female"
+            ? p.gender
+            : null;
+  const lens = sourceIdsOf(lensValue);
+  if (extra && LENS_COLUMN[extra]) return { base, lens };
+  return { base: [...new Set([...base, ...lens])], lens: [] };
+}
+
+/** 行の出典をすべて（登録用） */
+export function memberRowSourceIds(m: Membership, extra: LensPredicate | null): string[] {
+  const { base, lens } = memberRowSources(m, extra);
+  return [...base, ...lens];
 }
