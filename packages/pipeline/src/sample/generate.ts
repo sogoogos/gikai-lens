@@ -913,6 +913,8 @@ export function generateSampleDataset(): Dataset {
     roles,
     // 発言件数も別の乱数列で作る
     speechStats: sampleSpeechStats(new Rng(SEED + 2), memberships, roles),
+    // 政治資金は準備中（決定事項31）。サンプルにも議員の政治団体はまだ作らない
+    politicalOrganizations: [],
     postal: prefectures.map((p) => ({
       prefCode: p.code,
       sourceId: SRC.postal,

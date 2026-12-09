@@ -86,14 +86,15 @@ jobs:
       - name: 公式の出典から取り込む
         env:
           PENDING: ${{ steps.pending.outputs.exists == 'true' && 'pending/data/normalized' || '' }}
-        run: pnpm data:build ${PENDING:+--pending "$PENDING"}
+        run: pnpm data:build --notes "$RUNNER_TEMP/notes.md" --fallbacks "$RUNNER_TEMP/fallbacks.txt" ${PENDING:+--pending "$PENDING"}
 
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/out"
-          node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized > "$RUNNER_TEMP/out/report.md"
+          node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized --notes "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/out/report.md"
           cp -R data/normalized "$RUNNER_TEMP/out/normalized"
+          cp "$RUNNER_TEMP/fallbacks.txt" "$RUNNER_TEMP/out/fallbacks.txt"
 
       # 渡すのは data/normalized/（公開するデータ）と差分の報告だけ。取得した原本は含めない
       - name: 取り込んだデータと報告を次のジョブへ渡す
@@ -171,3 +172,16 @@ jobs:
           fi
           # Actions が作った Pull Request では CI が自動で動かないので、明示的に起動する
           gh workflow run ci.yml --ref "$BRANCH"
+
+      # 取り込みの一部が失敗して前回のデータのまま進んだときは、Pull Request を作ったあとで実行を失敗にする。
+      # 前回のデータのままだとその部分からは差分が出ず、ほかに差分のない晩は Pull Request ができないので、
+      # 失敗に気づかないまま日がたたないようにする（中身は取り込みのログと、Pull Request の差分の報告にもある）
+      - name: 取り込みの一部が前回のデータのままなら、実行を失敗にする
+        run: |
+          set -euo pipefail
+          if [ -s "$RUNNER_TEMP/out/fallbacks.txt" ]; then
+            echo "::error::取り込みの一部に失敗し、前回のデータのまま進みました。次の内容を確かめてください"
+            # 行の頭をずらして、中身がワークフローのコマンド（:: で始まる行）として読まれないようにする
+            sed 's/^/  /' "$RUNNER_TEMP/out/fallbacks.txt"
+            exit 1
+          fi
