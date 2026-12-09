@@ -1,6 +1,7 @@
 ---
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
 import {
@@ -48,6 +49,7 @@ const pending = !hasMemberData(chamber);
   noindex={pending}
   searchable={!pending}
 >
+  <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.members} />
   {pending ? (
   <section class="card">
     <p>議員のデータを載せるまで、議員の一覧は出していません。<a href={urls.districts(chamber)}>選挙区</a>と選挙の結果は見られます。</p>

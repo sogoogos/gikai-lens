@@ -1,0 +1,61 @@
+---
+/**
+ * 衆議院・参議院の切り替え（院ごとの一覧型のページの上に置く）。
+ * もう一方の院の、同じ種類のページへ移る。行き先のページが準備中なら「準備中」と添える
+ */
+import type { Chamber } from "@gikai-lens/schema";
+import { ds, hasMemberData } from "../lib/data.ts";
+
+interface Props {
+  /** いま開いている院 */
+  chamber: Chamber;
+  /** 院ごとの行き先（同じ種類のページ） */
+  hrefFor: (c: Chamber) => string;
+  /**
+   * 行き先のページが準備中か。既定は、議員のデータがない院（参議院。#20）。
+   * 選挙の結果と選挙区は、議員のデータがなくても見られる
+   */
+  pendingFor?: (c: Chamber) => boolean;
+}
+const { chamber, hrefFor, pendingFor = (c: Chamber) => !hasMemberData(c) } = Astro.props;
+const chambers = ds.chambers.filter((c) => c.assemblyId === chamber.assemblyId);
+---
+
+{
+  chambers.length > 1 && (
+    <nav class="chamber-tabs" aria-label="院の切り替え">
+      {chambers.map((c) => (
+        <a href={hrefFor(c)} aria-current={c.id === chamber.id ? "page" : undefined}>
+          {c.name}
+          {pendingFor(c) && <span class="small">（準備中）</span>}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .chamber-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chamber-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .chamber-tabs a:hover {
+    color: var(--text);
+  }
+  .chamber-tabs a[aria-current="page"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+</style>
