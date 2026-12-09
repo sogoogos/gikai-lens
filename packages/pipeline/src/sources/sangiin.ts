@@ -133,7 +133,8 @@ const profileHref = (cell: string) =>
 /** 氏名の欄：「姓　　名[本名]」→「姓 名」（本名は読まない） */
 export function listedName(cell: string): string {
   const t = cellText(cell).replace(/\[[^\]]*\]$/, "");
-  if (/[[\]]/.test(t)) throw new Error(`氏名を読めません: ${cellText(cell)}`);
+  // 氏名の欄は文に入れない（本名が書かれていることがあり、取り込みのログは公開されるため）
+  if (/[[\]]/.test(t)) throw new Error("氏名の欄を読めません（本名の「[…]」の書き方が違う）");
   return squeeze(t);
 }
 
@@ -141,14 +142,27 @@ export function parseCouncillorList(html: string, pageUrl: string): CouncillorLi
   const where = "議員一覧";
   const asOf = asOfDate(html, where);
   const members: ListedCouncillor[] = [];
+  let rowNumber = 0;
   for (const row of rowsOf(tableBySummary(html, /^議員一覧/, where))) {
     const cells = cellsOf(row);
     if (cells.length === 0) continue;
+    rowNumber++;
     const href = profileHref(cells[0] ?? "");
+    // 行の中身（氏名の欄には本名が書かれていることがある）は文に入れず、何行目か・紹介ページで示す
+    const at = `${where}の${rowNumber}行目${href ? `（${href}）` : ""}`;
     if (cells.length !== 6 || !href)
-      throw new Error(`${where}：行を読めません「${cells.map(cellText).join(" | ")}」`);
+      throw new Error(
+        `${at}を読めません（欄が ${cells.length} 個${href ? "" : "、紹介ページのリンクがない"}）`,
+      );
+    const name = (() => {
+      try {
+        return listedName(cells[0] ?? "");
+      } catch (e) {
+        throw new Error(`${at}：${e instanceof Error ? e.message : String(e)}`);
+      }
+    })();
     members.push({
-      name: listedName(cells[0] ?? ""),
+      name,
       nameKana: squeeze(cellText(cells[1] ?? "")),
       factionShort: squeeze(cellText(cells[2] ?? "")),
       district: squeeze(cellText(cells[3] ?? "")),
@@ -511,11 +525,21 @@ export function parseCouncillorRoster(html: string, url: string): CouncillorRost
     const href = profileHref(cells[1] ?? "");
     const faction = /^（(.+)）$/.exec(squeeze(cellText(cells[2] ?? "")));
     if (cells.length !== 4 || !href || !faction?.[1])
-      throw new Error(`委員名簿：行を読めません「${cells.map(cellText).join(" | ")}」: ${url}`);
+      throw new Error(
+        `委員名簿：${members.length + 1}行目を読めません（欄が ${cells.length} 個${href ? `、${href}` : "、紹介ページのリンクがない"}）: ${url}`,
+      );
     members.push({
       title: squeeze(cellText(cells[0] ?? "")) || "委員",
       profileUrl: onSite(href, url),
-      name: listedName(cells[1] ?? ""),
+      name: (() => {
+        try {
+          return listedName(cells[1] ?? "");
+        } catch (e) {
+          throw new Error(
+            `委員名簿：${href}：${e instanceof Error ? e.message : String(e)}: ${url}`,
+          );
+        }
+      })(),
       factionShort: faction[1],
     });
   }

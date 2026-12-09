@@ -1,11 +1,22 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { District, Election } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { jstHour, previousSangiin, sangiinFetchAllowed } from "../src/build/sangiin.ts";
+import {
+  buildSangiinFromSite,
+  jstHour,
+  previousSangiin,
+  SANGIIN_HOST_INTERVAL,
+  sangiinFetchAllowed,
+} from "../src/build/sangiin.ts";
+import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildSangiinCommittees } from "../src/normalize/sangiin-committees.ts";
 import {
   buildSangiinMembers,
   councillorDistrictKey,
   SANGIIN_SOURCE_IDS,
+  termStart,
 } from "../src/normalize/sangiin-members.ts";
 import type { Fetched } from "../src/normalize/shugiin-members.ts";
 import {
@@ -137,6 +148,16 @@ describe("参議院のサイトのページを読む", () => {
       profileUrl: `${O}/japanese/joho1/kousei/giin/profile/9000002.htm`,
     });
     expect(listedName("見本　はなこ[見本　　花子]")).toBe("見本 はなこ");
+    // 読めないときの文に、氏名の欄（本名）を入れない（取り込みのログは公開される）
+    const broken = list.replace("見本　はなこ[見本　　花子]", "見本　はなこ[見本　　花子");
+    expect(() => parseCouncillorList(broken, GIIN)).toThrow(
+      /議員一覧の2行目（\.\.\/profile\/9000002\.htm）：氏名の欄を読めません/,
+    );
+    try {
+      parseCouncillorList(broken, GIIN);
+    } catch (e) {
+      expect(String(e)).not.toMatch(/花子/);
+    }
   });
 
   it("会派名一覧：コメントに残された古い会派は読まない", () => {
@@ -305,6 +326,9 @@ describe("参議院の議員を組み立てる", () => {
       ["election-sangiin-27", "sangiin-31-32", "district"],
       ["election-sangiin-27", "sangiin-13", "district"],
     ]);
+    // 通常選挙の議員の在職の始まりは、任期満了の日の6年前の翌日（選挙の日ではない）
+    expect(b.memberships.map((m) => m.from)).toEqual(["2022-07-26", "2025-07-29", "2025-07-29"]);
+    expect(termStart("2028-07-25")).toBe("2022-07-26");
     expect(b.factions.map((f) => [f.id, f.shortName, f.colorToken])).toEqual([
       ["sangiin-kaku", "架空", "c1"],
       ["sangiin-independent", "無所属", "neutral"],
@@ -384,6 +408,9 @@ describe("参議院の議員を組み立てる", () => {
     expect(councillorDistrictKey("鳥取県・島根県選挙区")).toBe("鳥取・島根");
     expect(councillorDistrictKey("北海道選挙区")).toBe("北海道");
     expect(councillorDistrictKey("東京都")).toBe("東京");
+    // 「京都」の「都」は除かない（都道府県の正式な名前のときだけ除く）
+    expect(councillorDistrictKey("京都")).toBe("京都");
+    expect(councillorDistrictKey("京都府選挙区")).toBe("京都");
   });
 });
 
@@ -476,5 +503,44 @@ describe("参議院のサイトは日本時間の夜間（0時〜6時）にだ�
     expect(kept.members.sources.length + kept.committees.sources.length).toBe(
       b.sources.length + c.sources.length,
     );
+  });
+});
+
+describe("参議院のサイトへの取得そのものも、夜間だけにする", () => {
+  it("時間帯の外は、取得する（ネットにつなぐ）前に止める。取得済みの原本を読むだけなら、いつでもよい", async () => {
+    const root = mkdtempSync(join(tmpdir(), "sangiin-"));
+    let calls = 0;
+    const fetcher = new PoliteFetcher({
+      hostIntervalsMs: SANGIIN_HOST_INTERVAL,
+      sleepImpl: async () => {},
+      retries: 0,
+      fetchImpl: (async () => {
+        calls++;
+        return new Response(index, { status: 200 });
+      }) as typeof fetch,
+    });
+    const ctx = {
+      districts,
+      elections,
+      prev: {
+        lastPersonNumber: 0,
+        people: [],
+        memberships: [],
+        factions: [],
+        sources: [],
+        roles: [],
+      },
+      today: "2026-12-10",
+    };
+    // 日本時間 12時44分（遅れて始まった実行）：取得しない
+    await expect(
+      buildSangiinFromSite(fetcher, root, { ...ctx, now: () => new Date("2026-12-10T03:44:00Z") }),
+    ).rejects.toThrow(/日本時間 0時〜6時にだけ取得する/);
+    expect(calls).toBe(0);
+    // 日本時間 3時17分：取得する（このテストでは議員情報のページだけを返すので、その次で止まる）
+    await expect(
+      buildSangiinFromSite(fetcher, root, { ...ctx, now: () => new Date("2026-12-09T18:17:00Z") }),
+    ).rejects.toThrow();
+    expect(calls).toBeGreaterThan(0);
   });
 });

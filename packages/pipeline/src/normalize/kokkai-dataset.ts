@@ -136,8 +136,12 @@ export function assembleKokkaiDataset(args: {
       mode: "real",
       schemaVersion: 1,
       generatedAt,
-      description:
-        "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。政党、政党の役職は準備中（空）。",
+      // 参議院の議員のデータは、日本時間の夜間に始まった取り込みで初めて入る（決定事項32）。入るまでは準備中と書く
+      description: `公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、${
+        (args.members?.memberships ?? []).some((m) => m.chamberId === CHAMBER_IDS.sangiin)
+          ? "衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。政党、政党の役職は準備中（空）。"
+          : "衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。"
+      }`,
       lastPersonNumber: args.members?.lastPersonNumber ?? 0,
     },
     sources,

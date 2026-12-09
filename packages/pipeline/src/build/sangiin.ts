@@ -144,6 +144,8 @@ export async function buildSangiinFromSite(
     today: string;
     allProfiles?: boolean;
     pending?: PendingNightly;
+    /** いまの時刻（取得してよい時間帯の確かめに使う。テスト用） */
+    now?: () => Date;
   },
 ): Promise<{
   members: SangiinMembers;
@@ -154,8 +156,16 @@ export async function buildSangiinFromSite(
   if (fetcher.intervalFor(SANGIIN_SITE.host) < SANGIIN_SITE.minIntervalMs)
     throw new Error(`参議院のサイトへの間隔が ${SANGIIN_SITE.minIntervalMs} ミリ秒より短い`);
   let fetched = 0;
+  // 取得する（ネットにつなぐ）ときは、そのつど日本時間の夜間か確かめる。取得済みの原本を読むだけなら、いつでもよい（決定事項32）
+  const now = ctx.now ?? (() => new Date());
+  const nightOnly = (url: string) => {
+    if (!sangiinFetchAllowed(now()))
+      throw new Error(
+        `参議院のサイトは日本時間 ${SANGIIN_FETCH_HOURS.from}時〜${SANGIIN_FETCH_HOURS.to}時にだけ取得する（決定事項32）: ${url}`,
+      );
+  };
   const get = async (url: string) => {
-    const o = await obtain(fetcher, repoRoot, url);
+    const o = await obtain(fetcher, repoRoot, url, undefined, nightOnly);
     if (!o.reused) fetched++;
     return o;
   };

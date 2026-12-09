@@ -77,8 +77,32 @@ export const SANGIIN_SOURCE_IDS = {
   profile: (personId: string) => `src-sangiin-profile-${personId}`,
 };
 
-const PALETTE: ColorToken[] = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10"];
+const PALETTE: ColorToken[] = [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+];
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+/**
+ * 任期の始まりの日。参議院議員の任期は6年（憲法46条）なので、任期満了の日の6年前の翌日
+ * （令和10年7月25日満了 → 2022-07-26）。通常選挙の日ではない
+ */
+export function termStart(termEnds: string): string {
+  const d = new Date(`${termEnds}T00:00:00Z`);
+  d.setUTCFullYear(d.getUTCFullYear() - 6);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
 
 function dayBefore(date: string): string {
   const d = new Date(`${date}T00:00:00Z`);
@@ -411,7 +435,8 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
               }
             : {
                 electionId: election?.id ?? null,
-                from: election?.date ?? asOf,
+                // 通常選挙で当選した議員の在職の始まりは、任期の始まりの日（任期満了の日から決まる）
+                from: election ? termStart(m.termEnds) : asOf,
                 electedVia: {
                   value: m.district === "比例" ? "pr" : "district",
                   sourceId: SANGIIN_SOURCE_IDS.list,

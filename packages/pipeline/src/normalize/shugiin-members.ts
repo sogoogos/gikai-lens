@@ -80,7 +80,20 @@ export interface ShugiinMembers {
 }
 
 const GYO = ["あ行", "か行", "さ行", "た行", "な行", "は行", "ま行", "や行", "ら行", "わ行"];
-const PALETTE: ColorToken[] = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10"];
+const PALETTE: ColorToken[] = [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+];
 /** 会派別の議員数の表で、会派に属さない議員の行 */
 const INDEPENDENT = "無所属";
 /** 議員一覧の会派の欄での無所属の書き方（会派別の議員数の表では略称が空） */
