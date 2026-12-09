@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
+import { jstDate } from "../util/date.ts";
 import type { FetchedResource } from "./http.ts";
 
 export function sha256Hex(data: Uint8Array): string {
@@ -23,7 +24,7 @@ function decodeSegment(s: string): string | null {
 const shortHash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 12);
 
 /**
- * URL と取得日から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
+ * URL と取得日（日本時間の YYYY-MM-DD。先頭10文字を使う）から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
  * 例：data/raw/www.post.japanpost.jp/2026-12-06/service/search/zipcode/download/utf/zip/utf_ken_all.zip
  */
 export function rawPathFor(url: string, retrievedAt: string): string {
@@ -53,7 +54,8 @@ export interface RawSnapshot {
 }
 
 export async function saveRaw(repoRoot: string, res: FetchedResource): Promise<RawSnapshot> {
-  const path = rawPathFor(res.url, res.retrievedAt);
+  // 保存先の日付は日本時間（同じ日の2回目に readRawIfExists で見つけられるよう、取り込みの「今日」とそろえる）
+  const path = rawPathFor(res.url, jstDate(res.retrievedAt));
   const abs = join(repoRoot, path);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, res.body);
@@ -66,7 +68,7 @@ export async function readRawIfExists(
   url: string,
   date: string,
 ): Promise<{ body: Uint8Array; snapshot: RawSnapshot } | null> {
-  const path = rawPathFor(url, `${date}T00:00:00Z`);
+  const path = rawPathFor(url, date);
   const abs = join(repoRoot, path);
   try {
     await stat(abs);

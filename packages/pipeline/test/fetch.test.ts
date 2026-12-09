@@ -1,3 +1,6 @@
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   backoffMs,
@@ -7,7 +10,7 @@ import {
   PoliteFetcher,
   retryAfterMs,
 } from "../src/fetch/http.ts";
-import { rawPathFor } from "../src/fetch/raw-store.ts";
+import { rawPathFor, readRawIfExists, saveRaw } from "../src/fetch/raw-store.ts";
 
 /** 時計を進める偽の sleep と、呼ばれた URL・時刻・ヘッダーを記録する偽の fetch */
 function harness(
@@ -287,6 +290,27 @@ describe("再試行の待ち時間", () => {
     expect(retryAfterMs(new Date(60_000).toUTCString(), 0)).toBe(60000);
     expect(retryAfterMs("not a date", 0)).toBeNull();
     expect(retryAfterMs(null, 0)).toBeNull();
+  });
+});
+
+describe("原本の保存先の日付", () => {
+  it("日本時間の日付で保存し、同じ日本時間の日付で見つける（夜間の取り込みは UTC では前日）", async () => {
+    const root = await mkdtemp(join(tmpdir(), "gikai-raw-"));
+    try {
+      const url = "https://www.example.go.jp/a/data.zip";
+      const saved = await saveRaw(root, {
+        url,
+        status: 200,
+        contentType: "application/zip",
+        body: new Uint8Array([1, 2, 3]),
+        retrievedAt: "2026-12-09T18:17:00.000Z",
+      });
+      expect(saved.path).toBe("data/raw/www.example.go.jp/2026-12-10/a/data.zip");
+      expect((await readRawIfExists(root, url, "2026-12-10"))?.snapshot).toEqual(saved);
+      expect(await readRawIfExists(root, url, "2026-12-09")).toBeNull();
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });
 

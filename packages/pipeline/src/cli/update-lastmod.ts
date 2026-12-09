@@ -8,6 +8,7 @@ import { writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { checkIntegrity } from "@gikai-lens/core";
 import { DatasetError, loadDataset, updatePageLastmod } from "@gikai-lens/core/node";
+import { jstDate } from "../util/date.ts";
 
 const dir = process.argv[2];
 if (!dir) {
@@ -15,8 +16,8 @@ if (!dir) {
   process.exit(2);
 }
 
-// 日本時間の今日（YYYY-MM-DD）。取り込み（build.ts）の「今日」はまだ UTC で、0時〜9時は1日ずれる（#52 で日本時間にそろえる）
-const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
+// 日本時間の今日（取り込みの「今日」と同じ）
+const today = jstDate();
 
 try {
   const ds = await loadDataset(resolve(dir));
