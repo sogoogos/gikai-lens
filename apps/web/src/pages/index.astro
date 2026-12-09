@@ -23,7 +23,11 @@ const entrances: Entrance[] = [
   {
     href: urls.chamber(shugiin),
     title: "議場から",
-    text: `${chambers.map((c) => c.name).join("・")}の議席を議席図で。条件を選ぶと当てはまる議員の席が浮かび上がります。`,
+    // 議席図を出しているのは、議員のデータがある院だけ（参議院は準備中。下のボタンに「準備中」と出す）
+    text: `${chambers
+      .filter(hasMemberData)
+      .map((c) => c.name)
+      .join("・")}の議席を議席図で。条件を選ぶと当てはまる議員の席が浮かび上がります。`,
     links: chambers.map((c) => ({
       href: urls.chamber(c),
       label: c.name,
@@ -101,7 +105,7 @@ const entrances: Entrance[] = [
       <ul class="entrances">
         {
           entrances.map((e) => (
-            <li>
+            <li class={e.links ? "wide" : undefined}>
               {e.links ? (
                 <div class="card entrance">
                   <span class="e-title">{e.title}</span>
@@ -243,6 +247,12 @@ const entrances: Entrance[] = [
   }
   .e-links .btn {
     white-space: nowrap;
+  }
+  /* 入口が複数ある「議場から」は、列が3つ以上並ぶ幅では2列分にして、ボタンを横に並べる */
+  @media (min-width: 900px) {
+    .entrances .wide {
+      grid-column: span 2;
+    }
   }
   .e-title {
     font-weight: 700;

@@ -4,23 +4,30 @@ import { ratio } from "@gikai-lens/core";
 import type { Chamber, Lens } from "@gikai-lens/schema";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor } from "../lib/chamber-view.ts";
+import { Citations } from "../lib/citations.ts";
 import {
   assemblyById,
   currentDistricts,
+  currentMembers,
+  factionSourceIds,
   get,
   hasMemberData,
   lastmodOf,
   memberDataPending,
+  seatTotalSourceId,
 } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatPercent } from "../lib/format.ts";
+import { memberRowSourceIds } from "../lib/member-table.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
+import Cite from "./Cite.astro";
 import FactionBars from "./FactionBars.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
 import OfficialCountSource from "./OfficialCountSource.astro";
 import SeatChart from "./SeatChart.astro";
+import SourceList from "./SourceList.astro";
 
 interface Props {
   chamber: Chamber;
@@ -70,6 +77,28 @@ const description = pending
       ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。`
       : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
 
+// 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、議席図の席の議員、表の行、院の公表数
+const seatSourceId = seatTotalSourceId(chamber);
+const factionIds = pending ? [] : factionSourceIds(chamber);
+const showTable = !pending && lensPending === null && !isAll && view.official === null;
+// 定数を出すのは、院のトップと準備中の院だけ
+// 議席図の席にふれると出る氏名・会派・選挙区・当選回数の出典（衆議院の議員一覧など）
+const seatMemberIds =
+  pending || lensPending !== null
+    ? []
+    : [...new Set(currentMembers(chamber).flatMap((m) => memberRowSourceIds(m, null)))];
+// 画面に出てくる順に番号を付ける。院のトップは冒頭の文（定数・会派）が先、レンズのページは議席図が会派別の人数より上
+const c =
+  isAll || pending
+    ? new Citations().add(seatSourceId, ...factionIds, ...seatMemberIds)
+    : new Citations().add(...seatMemberIds, ...factionIds);
+if (showTable) {
+  for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
+  // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）
+  for (const m of view.unknown) c.add(...memberRowSourceIds(m, null));
+}
+if (!pending && lensPending === null && view.official) c.add(...view.official.sourceIds);
+
 // 衆議院・参議院の切り替え：もう一方の院の、同じレンズのページへ（なければ議場）
 const tabHref = (c: Chamber) => {
   const same = lensesFor(c).find((l) => l.slug === lens.slug);
@@ -97,7 +126,9 @@ const breadcrumbs = [
     <ChamberTabs chamber={chamber} hrefFor={tabHref} />
     <header class="head">
       <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
-      <p class="sub">定数{view.seatTotal}。{memberDataPending(chamber)}。</p>
+      <p class="sub">
+        定数{view.seatTotal}{seatSourceId && <Cite c={c} sourceId={seatSourceId} />}。{memberDataPending(chamber)}。
+      </p>
     </header>
     <section class="card">
       <h2 class="card-title">準備中</h2>
@@ -115,6 +146,7 @@ const breadcrumbs = [
         )}
       </p>
     </section>
+    {c.size > 0 && <SourceList c={c} />}
   </div>
   ) : lensPending ? (
   <div class="container page">
@@ -145,9 +177,19 @@ const breadcrumbs = [
       <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
       <p class="sub">
         {
-          isAll
-            ? `定数${view.seatTotal}・現員${view.memberCount}人${view.vacancies > 0 ? `（欠員${view.vacancies}）` : ""}。レンズを選ぶと、条件に当てはまる議員の席が強調されます。`
-            : `該当 ${summary}`
+          isAll ? (
+            <>
+              定数{view.seatTotal}
+              {seatSourceId && <Cite c={c} sourceId={seatSourceId} />}・現員{view.memberCount}人
+              {view.vacancies > 0 && `（欠員${view.vacancies}）`}
+              {factionIds.map((id) => (
+                <Cite c={c} sourceId={id} />
+              ))}
+              。レンズを選ぶと、条件に当てはまる議員の席が強調されます。
+            </>
+          ) : (
+            `該当 ${summary}`
+          )
         }
       </p>
     </header>
@@ -162,11 +204,27 @@ const breadcrumbs = [
           {!isAll && <span>{lens.definition}</span>}
         </p>
         <SeatChart view={view} />
+        {seatMemberIds.length > 0 && (
+          <p class="small sub seat-source">
+            席の議員（氏名・会派・選挙区・当選回数）の出典
+            {seatMemberIds.map((id) => (
+              <Cite c={c} sourceId={id} />
+            ))}
+          </p>
+        )}
         <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>
       </section>
 
       <section class="card">
         <FactionBars view={view} />
+        {factionIds.length > 0 && (
+          <p class="small sub faction-source">
+            会派の出典
+            {factionIds.map((id) => (
+              <Cite c={c} sourceId={id} />
+            ))}
+          </p>
+        )}
       </section>
     </div>
 
@@ -199,6 +257,7 @@ const breadcrumbs = [
               extra={lens.predicate}
               caption={`「${lens.label}」に該当する${chamber.name}議員`}
               captionHidden
+              c={c}
             />
             {view.unknown.length > 0 && (
               <details class="unknown">
@@ -208,6 +267,7 @@ const breadcrumbs = [
                   members={view.unknown}
                   caption={`「${lens.label}」の判定に必要なデータがない${chamber.name}議員`}
                   captionHidden
+                  c={c}
                 />
               </details>
             )}
@@ -215,6 +275,7 @@ const breadcrumbs = [
         )
       }
     </section>
+    {c.size > 0 && <SourceList c={c} />}
   </div>
   )}
 </Base>
@@ -252,6 +313,10 @@ const breadcrumbs = [
   }
   .skip {
     margin-top: 8px;
+  }
+  .faction-source,
+  .seat-source {
+    margin-top: 12px;
   }
   .actions {
     display: flex;
