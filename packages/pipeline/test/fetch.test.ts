@@ -315,20 +315,25 @@ describe("原本の保存先の日付", () => {
 });
 
 describe("rawPathFor", () => {
+  it("日付は YYYY-MM-DD で受け取り、日時を渡すと止める（先頭を切り出すと UTC の日付になるため）", () => {
+    expect(() => rawPathFor("https://www.example.go.jp/a.zip", "2026-12-09T18:17:00.000Z")).toThrow(
+      "YYYY-MM-DD",
+    );
+  });
   it("ホスト・取得日・パスから保存先を決める", () => {
-    expect(rawPathFor("https://www.example.go.jp/a/b/data.zip", "2026-12-06T03:00:00.000Z")).toBe(
+    expect(rawPathFor("https://www.example.go.jp/a/b/data.zip", "2026-12-06")).toBe(
       "data/raw/www.example.go.jp/2026-12-06/a/b/data.zip",
     );
-    expect(rawPathFor("https://www.example.go.jp/dir/", "2026-12-06T03:00:00.000Z")).toBe(
+    expect(rawPathFor("https://www.example.go.jp/dir/", "2026-12-06")).toBe(
       "data/raw/www.example.go.jp/2026-12-06/dir/index.html",
     );
   });
   it("クエリは短いハッシュにし、パスの外へ出る .. は捨てる", () => {
-    const p = rawPathFor("https://api.example.jp/../api/x?q=1&r=2", "2026-12-06T00:00:00Z");
+    const p = rawPathFor("https://api.example.jp/../api/x?q=1&r=2", "2026-12-06");
     expect(p).toMatch(/^data\/raw\/api\.example\.jp\/2026-12-06\/api\/x__q[0-9a-f]{12}$/);
   });
   it("UTF-8 でない % の符号（Shift_JIS など）や壊れた % があっても失敗しない。保存先はほかの URL とぶつからない", () => {
-    const at = "2026-12-06T00:00:00Z";
+    const at = "2026-12-06";
     const sjis = rawPathFor("https://www.example.go.jp/a/%82%A0.html", at);
     expect(sjis).toMatch(
       /^data\/raw\/www\.example\.go\.jp\/2026-12-06\/a\/_82_A0\.html__p[0-9a-f]{12}$/,

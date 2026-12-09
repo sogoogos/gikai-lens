@@ -24,12 +24,14 @@ function decodeSegment(s: string): string | null {
 const shortHash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 12);
 
 /**
- * URL と取得日（日本時間の YYYY-MM-DD。先頭10文字を使う）から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
+ * URL と取得日（日本時間の YYYY-MM-DD）から保存先を決める（リポジトリ直下からの相対パス、区切りは /）。
  * 例：data/raw/www.post.japanpost.jp/2026-12-06/service/search/zipcode/download/utf/zip/utf_ken_all.zip
+ * 日時（2026-12-09T18:17:00Z など）を渡すと止める（先頭を切り出すと UTC の日付になるため。日時は jstDate で日付にする）
  */
-export function rawPathFor(url: string, retrievedAt: string): string {
+export function rawPathFor(url: string, date: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
+    throw new Error(`原本の保存先の日付は YYYY-MM-DD で渡す（日本時間。jstDate を使う）：${date}`);
   const u = new URL(url);
-  const date = retrievedAt.slice(0, 10);
   const segments = u.pathname
     .split("/")
     .filter((s) => s !== "" && s !== "." && s !== "..")
