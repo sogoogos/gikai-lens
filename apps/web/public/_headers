@@ -1,7 +1,10 @@
 # Cloudflare Pages のレスポンスヘッダー
 # CSP の本体は各ページの <meta http-equiv="content-security-policy">（astro.config.mjs）。
 # meta では指定できない frame-ancestors などをここで補う。
+# HSTS は1年。ブラウザが期間中ずっと覚えて取り消しにくいため、サブドメイン（includeSubDomains）と
+# ブラウザへの事前登録（preload）は付けない。http から https への転送は Cloudflare 側で行っている。
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
