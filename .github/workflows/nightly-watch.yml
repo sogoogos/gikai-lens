@@ -1,0 +1,38 @@
+name: 夜間の起動の見張り
+
+# 夜間のデータ更新（nightly-data.yml）は、Cloudflare の Worker（tools/nightly-trigger/）が毎日 3時17分（日本時間）に起動する。
+# 起動できなかった晩（トークンの期限切れ、Worker の配置の失敗、GitHub の API の不調など）は、実行が始まらないので、
+# GitHub からの失敗の通知も、夜間の Pull Request も来ない。
+# この見張りは、日本時間のその日の 3時より後に「夜間のデータ更新」の実行がなければ失敗にする（GitHub から運営者に通知が届く）。
+# 出典のサイトには取りにいかない（GitHub の API で実行の一覧を見るだけ）ので、GitHub の予定実行が何時間遅れても構わない。
+on:
+  schedule:
+    # 毎日 12時（日本時間）= 3時（UTC）。GitHub の側で遅れても、翌日の起動（3時17分）までに始まればよい
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: 今日の夜間のデータ更新が起動されたか
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: 日本時間の今日 3時より後に起動された実行があるか確かめる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%s)
+          # いちばん近い過去の 18時（UTC）= 3時（日本時間）。起動の時刻（18時17分 UTC）の前後1時間なら、前の日の分を見る
+          since=$(date -u -d "$(date -u +%F) 18:00" +%s)
+          if [ "$since" -gt $((now - 3600)) ]; then since=$((since - 86400)); fi
+          iso=$(date -u -d "@$since" +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow nightly-data.yml --created ">=$iso" --limit 20 --json databaseId --jq length)
+          if [ "$n" -eq 0 ]; then
+            echo "::error::${iso}（UTC）より後に「夜間のデータ更新」が起動されていません。Cloudflare の Worker を確かめてください（tools/nightly-trigger/README.md）"
+            exit 1
+          fi
+          echo "${iso}（UTC）より後に起動された「夜間のデータ更新」：${n}件"

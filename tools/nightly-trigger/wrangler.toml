@@ -10,6 +10,10 @@ preview_urls = false
 # 毎日 3時17分（日本時間）= 18時17分（UTC）。参議院のサイトは日本時間の0時〜6時にだけ取得する（決定事項32）
 crons = ["17 18 * * *"]
 
+# 起動の成否と失敗の理由（HTTP 401 など）を Workers Logs に残す（ダッシュボードの Observability で見られる。7日分）
+[observability]
+enabled = true
+
 [vars]
 REPO = "sogoogos/gikai-lens"
 WORKFLOW = "nightly-data.yml"
