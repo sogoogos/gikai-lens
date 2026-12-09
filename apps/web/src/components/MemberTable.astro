@@ -5,6 +5,7 @@ import type { Citations } from "../lib/citations.ts";
 import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
 import { NO_DATA } from "../lib/format.ts";
 import { LENS_COLUMN, memberRowSources } from "../lib/member-table.ts";
+import { filterHaystack } from "../lib/text-filter.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 
@@ -21,6 +22,8 @@ interface Props {
   c?: Citations;
 }
 const { members, extra = null, caption, captionHidden = false, c } = Astro.props;
+// 行の data-q（議員一覧の絞り込み）：表に出ている文字（氏名・ふりがな・会派・選挙区）。会派は、表に出す略称と、
+// 正式名の「・」より前（自由民主党 など。「…・無所属の会」の「無所属」では当てない）
 
 const header = extra ? LENS_COLUMN[extra] : undefined;
 
@@ -66,7 +69,7 @@ function extraCell(m: Membership): string {
           const d = districtOf(m);
           const sources = c ? memberRowSources(m, extra) : { base: [], lens: [] };
           return (
-            <tr data-q={[p.name.value, p.nameKana.value, f?.name, d?.name].filter(Boolean).join(" ")}>
+            <tr data-q={filterHaystack(p.name.value, p.nameKana.value, f?.shortName, f?.name.split("・")[0], d?.name)}>
               <th scope="row" class="name">
                 <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
                 <span class="kana sub">

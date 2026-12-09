@@ -162,11 +162,14 @@ export type LookupResult =
   | { status: "not-found"; postal: string }
   | { status: "found"; postal: string; places: string[]; groups: LookupGroup[] };
 
-/** 全角数字・ハイフン・〒・空白を許して7桁に正規化する */
+/**
+ * 全角数字・ハイフン・〒・空白を許して7桁に正規化する。
+ * ハイフンに見える文字（‐ ‑ ‒ – — ― − － ー ｰ ﹣、罫線の ─ ━）は、どれも区切りとして除く
+ */
 export function normalizePostal(input: string): string | null {
   const digits = input
     .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
-    .replace(/[-－ー‐―\s〒]/g, "");
+    .replace(/[-－ーｰ‐‑‒–—―−﹣─━\s〒]/g, "");
   return /^\d{7}$/.test(digits) ? digits : null;
 }
 
