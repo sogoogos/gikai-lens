@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "data:sample": "node packages/pipeline/src/cli/generate-sample.ts",
     "data:validate": "node packages/pipeline/src/cli/validate.ts",
+    "data:lastmod": "node packages/pipeline/src/cli/update-lastmod.ts",
     "data:json-schema": "node packages/pipeline/src/cli/export-json-schema.ts",
     "data:fetch:japanpost": "node packages/pipeline/src/cli/fetch-japanpost.ts",
     "data:fetch:shugiin": "node packages/pipeline/src/cli/fetch-shugiin.ts",

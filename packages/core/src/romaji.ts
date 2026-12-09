@@ -1,8 +1,13 @@
 /**
  * かな → ローマ字（外務省ヘボン式：パスポートの表記方式）。URL の slug 用。
- * - 長音は表記しない（おう・おお → o、うう → u）。ただし語末以外の「お＋う」を一律に o とする簡易版
+ * - 長音は表記しない（おう・おお → o、うう → u）。ただし、かなだけでは語の切れ目が分からないので、
+ *   次の形はまとめない：「o＋う＋え」（いのうえ → inoue）、語末の「o＋お」（ひろお → hiroo）。
+ *   長音が取り込むのは1音まで（おおおか → ooka）
  * - ん は常に n
  * - っ は次の子音を重ねる（ch の前は t）
+ *
+ * 長音の判断が読みの区切りに左右される語（長音のあとに母音が続く・「o＋お」・「u＋う」・「o＋う＋ち」）は
+ * uncertainRomajiWords で返す。取り込みの差分の報告に出して、人が確かめる。
  *
  * slug は初回付与時にだけ使い、以後はデータに保存した値を使う（改名や規則変更で URL を変えない）。
  */
@@ -48,8 +53,10 @@ function katakanaToHiragana(s: string): string {
   return s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 }
 
-/** 1語（空白を含まない）をローマ字にする */
-function wordToRomaji(word: string): string {
+const VOWELS = new Set(["a", "i", "u", "e", "o"]);
+
+/** 1語（空白を含まない）を音節のローマ字に分ける */
+function syllablesOf(word: string): string[] {
   const chars = [...katakanaToHiragana(word)];
   const syllables: string[] = [];
   let geminate = false;
@@ -71,29 +78,66 @@ function wordToRomaji(word: string): string {
     }
     syllables.push(roma);
   }
-  // 長音の省略：o+u, o+o → o、u+u → u（直前の音節が該当母音で終わり、次が単独の母音）
+  return syllables;
+}
+
+/** 1語をローマ字にする。uncertain は、長音の判断が読みの区切りに左右される形があったか */
+function convertWord(word: string): { romaji: string; uncertain: boolean } {
+  const syllables = syllablesOf(word);
   const out: string[] = [];
-  for (const s of syllables) {
+  let uncertain = false;
+  // 直前の音節が、すでに長音を1つ取り込んだか（おおおか の3つめの お は取り込まない）
+  let absorbed = false;
+  for (let i = 0; i < syllables.length; i++) {
+    const s = syllables[i] ?? "";
     const prev = out[out.length - 1];
-    if (
-      prev &&
-      ((prev.endsWith("o") && (s === "u" || s === "o")) || (prev.endsWith("u") && s === "u"))
-    ) {
-      continue;
+    const next = syllables[i + 1];
+    // 長音の省略：o+u, o+o → o、u+u → u（直前の音節が該当母音で終わり、次が単独の母音）
+    const longVowel =
+      prev !== undefined &&
+      !absorbed &&
+      ((prev.endsWith("o") && (s === "u" || s === "o")) || (prev.endsWith("u") && s === "u"));
+    if (longVowel) {
+      const wordEndOo = next === undefined && s === "o"; // ひろお
+      // 語の切れ目でも同じ形になるもの（人が確かめる）：長音のあとに母音が続く（こう＋いち／いの＋うえ）、
+      // 「o＋お」（おお＋の／とよ＋おか）、「u＋う」（ゆう＋き／まつ＋うら）、「o＋う＋ち」（こう＋ち／ほりの＋うち）
+      if (
+        (next !== undefined && VOWELS.has(next)) ||
+        s === "o" ||
+        prev.endsWith("u") ||
+        next === "chi"
+      )
+        uncertain = true;
+      const keep = wordEndOo || (s === "u" && next === "e"); // いのうえ
+      if (!keep) {
+        absorbed = true;
+        continue;
+      }
     }
     out.push(s);
+    absorbed = false;
   }
-  return out.join("");
+  return { romaji: out.join(""), uncertain };
+}
+
+function words(kana: string): string[] {
+  return kana.trim().split(/[\s　・]+/);
 }
 
 /** かな（空白区切り可）→ ハイフン区切りの小文字ローマ字 */
 export function kanaToRomajiSlug(kana: string): string {
-  return kana
-    .trim()
-    .split(/[\s　・]+/)
-    .map(wordToRomaji)
+  return words(kana)
+    .map((w) => convertWord(w).romaji)
     .filter((w) => w.length > 0)
     .join("-");
+}
+
+/**
+ * 長音の判断が読みの区切りに左右される語（かな）を返す。
+ * 例：こういち（こう＋いち → koichi）といのうえ（いの＋うえ → inoue）は、かなの形だけでは見分けられない
+ */
+export function uncertainRomajiWords(kana: string): string[] {
+  return words(kana).filter((w) => convertWord(w).uncertain);
 }
 
 /** 人の slug（m123-kaku-ichiro） */

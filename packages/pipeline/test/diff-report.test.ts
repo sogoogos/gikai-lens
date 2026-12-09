@@ -124,7 +124,7 @@ describe("差分", () => {
       id,
       slug: id,
       name: { value: name, sourceId: "src-a" },
-      nameKana: { value: "かくう", sourceId: "src-a" },
+      nameKana: { value: "みほん", sourceId: "src-a" },
       birthDate: { value: null, sourceId: "src-a" },
       gender: { value: null, sourceId: "src-a" },
       career: [],
@@ -169,8 +169,42 @@ describe("差分", () => {
     });
     const md = diffReport(prev, next);
     expect(md).toContain("人：追加 1・削除 0・変更 0、在職：追加 1・削除 0・変更 1");
-    expect(md).toContain("- 新しい議員：見本 花子（m2、架空県第1区）");
+    expect(md).toContain("- 新しい議員：見本 花子（m2、架空県第1区）URL `m2`");
     expect(md).toContain("- 架空 一郎：在職の affiliations が変わった（会派 甲 → 乙）");
+    // 長音を読みの区切りで決めた URL はない（みほん）
+    expect(md).not.toContain("かなの形だけで決めたもの");
+  });
+
+  it("新しい議員の URL のうち、長音を読みの区切りで決めたものを並べる。URL が変わったら転送を促す", () => {
+    const person = (id: string, slug: string, kana: string): Person => ({
+      id,
+      slug,
+      name: { value: `架空 ${id}`, sourceId: "src-a" },
+      nameKana: { value: kana, sourceId: "src-a" },
+      birthDate: { value: null, sourceId: "src-a" },
+      gender: { value: null, sourceId: "src-a" },
+      career: [],
+      hereditary: { value: null, sourceId: "src-a" },
+      exBureaucrat: { value: null, sourceId: "src-a" },
+      photo: null,
+      selfReportedTags: [],
+    });
+    const prev = data({ people: [person("m1", "m1-kaku-ichiro", "かくう いちろう")] });
+    const next = data({
+      people: [
+        person("m1", "m1-kakuu-ichiro", "かくう いちろう"),
+        person("m2", "m2-mihon-koichi", "みほん こういち"),
+        person("m3", "m3-mihon-hanako", "みほん はなこ"),
+      ],
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("- 新しい議員：架空 m2（m2）URL `m2-mihon-koichi`");
+    expect(md).toContain("かなの形だけで決めたもの");
+    expect(md).toContain("- `m2-mihon-koichi`（こういち）");
+    expect(md).not.toContain("- `m3-mihon-hanako`（");
+    expect(md).toContain(
+      "URL が `m1-kaku-ichiro` → `m1-kakuu-ichiro`。apps/web/public/_redirects に 301 の転送を足す",
+    );
   });
 
   it("委員会と役職の変化（役職の変更・委員の入れ替え）をまとめる", () => {

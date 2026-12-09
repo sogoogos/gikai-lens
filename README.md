@@ -40,6 +40,7 @@ pnpm dev                       # 開発サーバー（http://localhost:4321）
 pnpm build                     # 静的サイトを apps/web/dist に出力
 pnpm test                      # テスト
 pnpm data:validate data/sample # データの検証
+pnpm data:lastmod data/normalized # データを手で直したあと、ページの更新日（page-lastmod.json）をそろえる
 pnpm data:build                # 公式の出典から実データ（data/normalized）を取り込む
 pnpm data:diff <前回> <今回>     # 2つのデータの差分を Markdown で出す
 pnpm check                     # lint・型チェック・テスト・データ検証・ビルドをまとめて実行
