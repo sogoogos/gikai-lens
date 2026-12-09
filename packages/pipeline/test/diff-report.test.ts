@@ -50,7 +50,13 @@ const postal = (areas: [string, string, string[]][]): PostalTable[] => [
   },
 ];
 const data = (over: Partial<DiffInput>): DiffInput => ({
-  manifest: { mode: "real", schemaVersion: 1, generatedAt: "2026-01-01", description: "架空" },
+  manifest: {
+    mode: "real",
+    schemaVersion: 1,
+    generatedAt: "2026-01-01",
+    description: "架空",
+    lastPersonNumber: 0,
+  },
   sources: [source("src-a", "a", "2026-01-01")],
   chambers: [],
   districts: [district("shugiin-01-1", "架空県第1区"), district("shugiin-01-2", "架空県第2区")],

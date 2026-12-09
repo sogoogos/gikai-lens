@@ -8,24 +8,26 @@
  *   衆議院議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに7日ごと。決定事項24）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
+ * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
+ *   manifest.json がないときだけ初回として扱い、あるのに読めない・サンプルデータのときは止める（#44）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
  *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
  * --all-speeches：発言件数を、数え直す期限や1回の上限によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
-import { readFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity } from "@gikai-lens/core";
 import {
   checkPageLastmod,
+  DatasetError,
   loadDataset,
+  loadPreviousDataset,
   updatePageLastmod,
   writeDataset,
 } from "@gikai-lens/core/node";
-import { PageLastmod, Source } from "@gikai-lens/schema";
-import { z } from "zod";
+import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
@@ -103,12 +105,34 @@ const repoRoot = resolve(import.meta.dirname, "../../../..");
 const { values: args } = parseArgs({
   options: {
     out: { type: "string", default: "data/normalized" },
+    prev: { type: "string", default: "data/normalized" },
     "all-profiles": { type: "boolean", default: false },
     pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
   },
 });
 const outDir = resolve(repoRoot, args.out);
+
+// 前回のデータ（人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ）。取得を始める前に読む
+const prevDir = resolve(repoRoot, args.prev);
+const prevDs = await loadPreviousDataset(prevDir).catch((e: unknown) => {
+  console.error(
+    `前回のデータ（${relative(repoRoot, prevDir)}）が読めないので止めます。前回なしとして進めると、人の ID と URL が初めから付け直されます`,
+  );
+  console.error(e instanceof DatasetError ? e.message : e);
+  process.exit(1);
+});
+if (prevDs && prevDs.manifest.mode !== "real") {
+  console.error(
+    `前回のデータ（${relative(repoRoot, prevDir)}）が実データではない（mode=${prevDs.manifest.mode}）`,
+  );
+  process.exit(1);
+}
+console.log(
+  prevDs
+    ? `前回のデータ：${relative(repoRoot, prevDir)}/（議員 ${prevDs.people.length}人、発番済みの人の ID m${prevDs.manifest.lastPersonNumber} まで）`
+    : `前回のデータなし（${relative(repoRoot, prevDir)}/manifest.json がない。初回として作る）`,
+);
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL, ...NDL_HOST_INTERVAL },
   // 取得するのは出典のサイトだけ（sources/hosts.ts）。ページの中のリンクや転送の行き先がほかのサイトなら、取りにいかずに止める
@@ -412,7 +436,6 @@ for (const s of el.skipped) console.log(`  取り込まない：${s}`);
 
 // 8. 衆議院の議員と会派（衆議院のウェブサイト）
 console.log("\n衆議院の議員と会派（衆議院のウェブサイト）：");
-const prevDs = await loadDataset(outDir).catch(() => null);
 // マージ前の夜間のデータ（--pending）。取得し直す議員を決めるための出典と役職だけを読む。
 // 読めなければ使わない（ほかのファイルのスキーマの変更には影響されない）
 const pending = args.pending
@@ -427,6 +450,7 @@ const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
   prev: {
+    lastPersonNumber: prevDs?.manifest.lastPersonNumber ?? 0,
     people: prevDs?.people ?? [],
     memberships: prevDs?.memberships ?? [],
     factions: prevDs?.factions ?? [],
@@ -568,18 +592,8 @@ for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
-const readPrev = async <T extends z.ZodType>(
-  file: string,
-  schema: T,
-): Promise<z.infer<T> | null> => {
-  try {
-    return schema.parse(JSON.parse(await readFile(join(outDir, file), "utf8")));
-  } catch {
-    return null;
-  }
-};
-const prevSources = (await readPrev("sources.json", z.array(Source))) ?? [];
-const prevLastmod = (await readPrev("page-lastmod.json", PageLastmod)) ?? {};
+const prevSources = prevDs?.sources ?? [];
+const prevLastmod = prevDs?.pageLastmod ?? {};
 const draft = assembleKokkaiDataset({
   sources: keepUnchangedSources(
     [
@@ -605,6 +619,7 @@ const draft = assembleKokkaiDataset({
     candidateResults,
   },
   members: {
+    lastPersonNumber: shu.lastPersonNumber,
     people: hered.people,
     memberships: shugiinMemberships,
     factions: shu.factions,

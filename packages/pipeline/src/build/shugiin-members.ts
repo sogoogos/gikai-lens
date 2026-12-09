@@ -115,6 +115,8 @@ export async function buildShugiinMembersFromSite(
     districts: District[];
     elections: Election[];
     prev: {
+      /** 発番済みの人の ID の最大の番号（manifest。前回のデータがなければ 0） */
+      lastPersonNumber: number;
       people: Person[];
       memberships: Membership[];
       factions: Faction[];

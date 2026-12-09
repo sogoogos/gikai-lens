@@ -113,6 +113,8 @@ export function assembleKokkaiDataset(args: {
   elections?: Pick<Dataset, "elections" | "electionResults"> &
     Partial<Pick<Dataset, "candidateResults">>;
   members?: {
+    /** 発番済みの人の ID の最大の番号 */
+    lastPersonNumber: number;
     people: Person[];
     memberships: Membership[];
     factions: Faction[];
@@ -136,6 +138,7 @@ export function assembleKokkaiDataset(args: {
       generatedAt,
       description:
         "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。",
+      lastPersonNumber: args.members?.lastPersonNumber ?? 0,
     },
     sources,
     assemblies: [KOKKAI],
