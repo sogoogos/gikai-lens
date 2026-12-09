@@ -1,2 +1,14 @@
 # URL は恒久的に変えない方針。変更が避けられない場合だけ、ここに 301 リダイレクトを追加する。
 # 例: /kokkai/shugiin/members/m123-old-name/ /kokkai/shugiin/members/m123-new-name/ 301
+
+# 2026-12-09：URL のローマ字の長音の誤りを直した5人（#39。docs/plan.md の決定事項12）
+/kokkai/shugiin/members/m53-inoe-shinji/ /kokkai/shugiin/members/m53-inoue-shinji/ 301
+/kokkai/shugiin/members/m53-inoe-shinji /kokkai/shugiin/members/m53-inoue-shinji/ 301
+/kokkai/shugiin/members/m54-inoe-takahiro/ /kokkai/shugiin/members/m54-inoue-takahiro/ 301
+/kokkai/shugiin/members/m54-inoe-takahiro /kokkai/shugiin/members/m54-inoue-takahiro/ 301
+/kokkai/shugiin/members/m55-inoe-hidetaka/ /kokkai/shugiin/members/m55-inoue-hidetaka/ 301
+/kokkai/shugiin/members/m55-inoe-hidetaka /kokkai/shugiin/members/m55-inoue-hidetaka/ 301
+/kokkai/shugiin/members/m83-oka-toshitaka/ /kokkai/shugiin/members/m83-ooka-toshitaka/ 301
+/kokkai/shugiin/members/m83-oka-toshitaka /kokkai/shugiin/members/m83-ooka-toshitaka/ 301
+/kokkai/shugiin/members/m169-kotera-hiro/ /kokkai/shugiin/members/m169-kotera-hiroo/ 301
+/kokkai/shugiin/members/m169-kotera-hiro /kokkai/shugiin/members/m169-kotera-hiroo/ 301

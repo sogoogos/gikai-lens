@@ -2,7 +2,7 @@
  * 前回と今回のデータセットの差分を、Pull Request に載せる Markdown にまとめる（夜間の取り込み用）。
  * 何が変わったかを人が確かめられるように、件数と代表的な例を出す。
  */
-import { canonicalJson } from "@gikai-lens/core";
+import { canonicalJson, uncertainRomajiWords } from "@gikai-lens/core";
 import type { Dataset } from "@gikai-lens/schema";
 
 export type DiffInput = Pick<
@@ -271,6 +271,11 @@ export function diffReport(
   };
   const lastFaction = (m: (typeof next.memberships)[number]) =>
     m.affiliations.at(-1)?.value?.factionId ?? "";
+  // 新しい議員の URL のうち、ローマ字の長音を読みの区切りで決めたもの（人が確かめる。件数で切らない）
+  const uncertainSlugs = pe.added.flatMap((x) => {
+    const words = uncertainRomajiWords(x.nameKana.value ?? "");
+    return words.length > 0 ? [`- \`${x.slug}\`（${words.join("・")}）`] : [];
+  });
   section(
     "議員",
     empty(pe) && empty(ms)
@@ -279,11 +284,17 @@ export function diffReport(
           `人：${count(pe)}、在職：${count(ms)}`,
           "",
           ...[
-            ...pe.added.map((x) => `- 新しい議員：${x.name.value}（${x.id}${where(x.id)}）`),
+            ...pe.added.map(
+              (x) => `- 新しい議員：${x.name.value}（${x.id}${where(x.id)}）URL \`${x.slug}\``,
+            ),
             ...pe.removed.map((x) => `- 削除：${x.name.value}（${x.id}）`),
             ...pe.changed.map(
               ([a, b]) =>
-                `- ${b.name.value}（${b.id}）：${changedFields(a, b).join("・")} が変わった`,
+                `- ${b.name.value}（${b.id}）：${changedFields(a, b).join("・")} が変わった${
+                  a.slug !== b.slug
+                    ? `（URL が \`${a.slug}\` → \`${b.slug}\`。apps/web/public/_redirects に 301 の転送を足す）`
+                    : ""
+                }`,
             ),
             ...ms.changed.map(([a, b]) => {
               const fields = changedFields(a, b);
@@ -306,6 +317,13 @@ export function diffReport(
               ms.changed.length +
               ms.removed.length,
           ),
+          ...(uncertainSlugs.length > 0
+            ? [
+                "",
+                "新しい議員の URL のうち、ローマ字の長音（こう＋いち → koichi、いの＋うえ → inoue など）を、かなの形だけで決めたもの。URL はあとから変えないので、マージの前に確かめる。違っていたら `data/normalized/people/{ID}.json` の `slug` を直し、`pnpm data:lastmod data/normalized` を実行する：",
+                ...uncertainSlugs,
+              ]
+            : []),
         ],
   );
   section(

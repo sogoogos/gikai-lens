@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ageRange, ageText, exactAge } from "../src/age.ts";
-import { kanaToRomajiSlug, personSlug } from "../src/romaji.ts";
+import { kanaToRomajiSlug, personSlug, uncertainRomajiWords } from "../src/romaji.ts";
 
 describe("ageText", () => {
   it("満年齢が決まれば1つ、生年だけ・生年月だけで決まらなければ幅、分からなければ null", () => {
@@ -53,11 +53,34 @@ describe("kanaToRomajiSlug（外務省ヘボン式）", () => {
     ["じゅんいち", "junichi"],
     ["カタカナ タロウ", "katakana-taro"],
     ["ちゅうじょう", "chujo"],
+    // 長音のあとに母音が続く形は、まとめる（こう＋いち）
+    ["こういち", "koichi"],
+    ["ゆういちろう", "yuichiro"],
+    // 「o＋う＋え」はまとめない（いの＋うえ）
+    ["いのうえ", "inoue"],
+    // 長音が取り込むのは1音まで（おお＋おか）
+    ["おおおか", "ooka"],
+    // 語末の「o＋お」はまとめない（ひろ＋お）。語末の「o＋う」はまとめる
+    ["ひろお", "hiroo"],
+    ["たろう", "taro"],
   ])("%s → %s", (kana, romaji) => {
     expect(kanaToRomajiSlug(kana)).toBe(romaji);
   });
 
   it("slug は id で始まる", () => {
     expect(personSlug("m123", "かくう いちろう")).toBe("m123-kaku-ichiro");
+  });
+});
+
+describe("uncertainRomajiWords（長音の判断が読みの区切りに左右される語）", () => {
+  it.each([
+    ["こういち", ["こういち"]],
+    ["かくう いのうえ", ["いのうえ"]],
+    ["おおおか ひろお", ["おおおか", "ひろお"]],
+    ["さとう たろう", []],
+    ["おおの しょうへい", []],
+    ["いいだ はなこ", []],
+  ])("%s → %j", (kana, expected) => {
+    expect(uncertainRomajiWords(kana)).toEqual(expected);
   });
 });
