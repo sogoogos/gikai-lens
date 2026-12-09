@@ -93,6 +93,12 @@ export function diffReport(
     "",
     `データの日付：${prev ? p.manifest.generatedAt : prevNote} → ${next.manifest.generatedAt}`,
   ];
+  // 発番済みの人の ID の番号は、取り込みでは減らない。減ったのは手で直したときで、消えた人の ID が使い回されるおそれがある
+  if (prev && next.manifest.lastPersonNumber < p.manifest.lastPersonNumber)
+    lines.push(
+      "",
+      `**注意：発番済みの人の ID の番号が m${p.manifest.lastPersonNumber} から m${next.manifest.lastPersonNumber} に減りました。**データから消えた人の ID が別の人に使い回されるおそれがあります。\`data/normalized/manifest.json\` の \`lastPersonNumber\` を前の値に戻してください。`,
+    );
   const section = (title: string, body: string[]) => {
     if (body.length > 0) lines.push("", `## ${title}`, "", ...body);
   };

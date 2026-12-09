@@ -9,7 +9,8 @@
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
- *   manifest.json がないときだけ初回として扱い、あるのに読めない・サンプルデータのときは止める（#44）。
+ *   ない（manifest.json がない）・読めない・サンプルデータのときは止める（#44）。
+ * --first-run：前回のデータがない状態から初めて作る（人の ID を m1 から付ける）。前回のデータがあるときは使えない。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
  *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
@@ -106,6 +107,7 @@ const { values: args } = parseArgs({
   options: {
     out: { type: "string", default: "data/normalized" },
     prev: { type: "string", default: "data/normalized" },
+    "first-run": { type: "boolean", default: false },
     "all-profiles": { type: "boolean", default: false },
     pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
@@ -122,6 +124,20 @@ const prevDs = await loadPreviousDataset(prevDir).catch((e: unknown) => {
   console.error(e instanceof DatasetError ? e.message : e);
   process.exit(1);
 });
+// 前回のデータがないのを「初回」として進めると、打ち間違いなどで全員の ID と URL が付け直される。
+// 初めて作るときだけ --first-run で明示する
+if (!prevDs && !args["first-run"]) {
+  console.error(
+    `前回のデータ（${relative(repoRoot, prevDir)}/manifest.json）がないので止めます。--prev の場所を確かめてください。前回のデータがない状態から初めて作るときだけ、--first-run を付けて実行します`,
+  );
+  process.exit(1);
+}
+if (prevDs && args["first-run"]) {
+  console.error(
+    `前回のデータ（${relative(repoRoot, prevDir)}）があるので、--first-run は使えません（人の ID が付け直されるため）`,
+  );
+  process.exit(1);
+}
 if (prevDs && prevDs.manifest.mode !== "real") {
   console.error(
     `前回のデータ（${relative(repoRoot, prevDir)}）が実データではない（mode=${prevDs.manifest.mode}）`,
@@ -131,7 +147,7 @@ if (prevDs && prevDs.manifest.mode !== "real") {
 console.log(
   prevDs
     ? `前回のデータ：${relative(repoRoot, prevDir)}/（議員 ${prevDs.people.length}人、発番済みの人の ID m${prevDs.manifest.lastPersonNumber} まで）`
-    : `前回のデータなし（${relative(repoRoot, prevDir)}/manifest.json がない。初回として作る）`,
+    : `前回のデータなし（--first-run。初めて作る）`,
 );
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL, ...NDL_HOST_INTERVAL },

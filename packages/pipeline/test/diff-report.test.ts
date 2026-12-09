@@ -125,6 +125,18 @@ describe("差分", () => {
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");
   });
 
+  it("発番済みの人の ID の番号が減ったら、注意を出す（手で直したときだけ起きる）", () => {
+    const withNumber = (n: number) => {
+      const d = data({});
+      return { ...d, manifest: { ...d.manifest, lastPersonNumber: n } };
+    };
+    expect(diffReport(withNumber(5), withNumber(3))).toContain(
+      "注意：発番済みの人の ID の番号が m5 から m3 に減りました。",
+    );
+    expect(diffReport(withNumber(5), withNumber(6))).not.toContain("注意：発番済み");
+    expect(diffReport(null, withNumber(3))).not.toContain("注意：発番済み");
+  });
+
   it("議員と会派の変化（新しい議員・会派の移動）をまとめる", () => {
     const person = (id: string, name: string): Person => ({
       id,
