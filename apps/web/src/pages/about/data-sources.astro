@@ -44,5 +44,14 @@ const sources = listedSources(ds, hereditaryHidden);
         </tbody>
       </table>
     </div>
+    {
+      sources.some((s) => s.licenseId === "sangiin") && (
+        <p class="small sub">
+          発行者が「参議院ホームページ」のものは、<a href="https://www.sangiin.go.jp/" rel="noopener">参議院ホームページ</a
+          >の情報をもとに、議会レンズが整理・整形して載せています。参議院ホームページのページの URL
+          は、予告なく変わることがあります。
+        </p>
+      )
+    }
   </section>
 </DocPage>

@@ -8,6 +8,13 @@ interface Props {
   c: Citations;
 }
 const { c } = Astro.props;
+// 院のウェブサイトの情報は、整理・整形したことを示す（参議院の回答。決定事項32）
+const houseSites = [
+  ["衆議院", "衆議院のウェブサイト"],
+  ["参議院ホームページ", "参議院ホームページ"],
+]
+  .filter(([publisher]) => c.list().some(({ source }) => source.publisher === publisher))
+  .map(([, site]) => site);
 ---
 
 <section class="card sources" id="sources" aria-labelledby="sources-h" data-pagefind-ignore>
@@ -27,6 +34,13 @@ const { c } = Astro.props;
       ))
     }
   </ol>
+  {
+    houseSites.length > 0 && (
+      <p class="small sub">
+        {houseSites.join("・")}の情報は、それをもとに議会レンズが整理・整形して載せています。所属委員会や役職は日々変わることがあるので、取得日の時点の情報です。
+      </p>
+    )
+  }
   <p class="small sub">
     誤りを見つけた場合は<a href={urls.about("report")}>誤りの報告</a>からお知らせください。<a
       href={siteConfig.repository.newIssueUrl}>GitHub の Issue</a

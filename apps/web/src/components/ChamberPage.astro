@@ -22,6 +22,7 @@ import { memberRowSourceIds } from "../lib/member-table.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
+import CiteList from "./CiteList.astro";
 import FactionBars from "./FactionBars.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
@@ -207,9 +208,7 @@ const breadcrumbs = [
         {seatMemberIds.length > 0 && (
           <p class="small sub seat-source">
             席の議員（氏名・会派・選挙区・当選回数）の出典
-            {seatMemberIds.map((id) => (
-              <Cite c={c} sourceId={id} />
-            ))}
+            <CiteList c={c} sourceIds={seatMemberIds} />
           </p>
         )}
         <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>

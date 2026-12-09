@@ -267,6 +267,7 @@ const breadcrumbs = [
           <dt>当選の方法</dt>
           <dd>
             {membership.electedVia.value ? electedViaLabel[membership.electedVia.value] : NO_DATA}
+            {membership.electedVia.note && <span class="sub small">{noteOf(membership.electedVia)}</span>}
             <Cite c={c} sourceId={membership.electedVia.sourceId} />
           </dd>
           <dt>当選回数</dt>

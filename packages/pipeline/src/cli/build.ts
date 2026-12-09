@@ -5,7 +5,7 @@
  *   衆議院の議員と会派：衆議院のウェブサイト（議員一覧・会派別の議員数・議員プロフィール。docs/plan.md の決定事項19）
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
  *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
- *   衆議院議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに7日ごと。決定事項24）
+ *   国会議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに7日ごと。決定事項24）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
@@ -28,9 +28,16 @@ import {
   updatePageLastmod,
   writeDataset,
 } from "@gikai-lens/core/node";
-import { Source } from "@gikai-lens/schema";
+import { type Membership, Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
+import {
+  buildSangiinFromSite,
+  previousSangiin,
+  SANGIIN_FETCH_HOURS,
+  SANGIIN_HOST_INTERVAL,
+  sangiinFetchAllowed,
+} from "../build/sangiin.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import {
   buildShugiinMembersFromSite,
@@ -153,7 +160,12 @@ console.log(
     : `前回のデータなし（--first-run。初めて作る）`,
 );
 const fetcher = new PoliteFetcher({
-  hostIntervalsMs: { ...SHUGIIN_HOST_INTERVAL, ...KANTEI_HOST_INTERVAL, ...NDL_HOST_INTERVAL },
+  hostIntervalsMs: {
+    ...SHUGIIN_HOST_INTERVAL,
+    ...SANGIIN_HOST_INTERVAL,
+    ...KANTEI_HOST_INTERVAL,
+    ...NDL_HOST_INTERVAL,
+  },
   // 取得するのは出典のサイトだけ（sources/hosts.ts）。ページの中のリンクや転送の行き先がほかのサイトなら、取りにいかずに止める
   allowedHosts: SOURCE_HOSTS,
 });
@@ -484,12 +496,16 @@ const pending = args.pending
       return undefined;
     })
   : undefined;
+// 人の突き合わせ（ふりがな＋生年月）は、前回のもう一方の院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
+const currentIn = (chamberId: string, ms: Membership[]) =>
+  new Set(ms.filter((m) => m.chamberId === chamberId && m.to === null).map((m) => m.personId));
+const prevSangiin = currentIn(CHAMBER_IDS.sangiin, prevDs?.memberships ?? []);
 const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
   prev: {
     lastPersonNumber: prevDs?.manifest.lastPersonNumber ?? 0,
-    people: prevDs?.people ?? [],
+    people: (prevDs?.people ?? []).filter((p) => !prevSangiin.has(p.id)),
     memberships: prevDs?.memberships ?? [],
     factions: prevDs?.factions ?? [],
     sources: prevDs?.sources ?? [],
@@ -503,6 +519,51 @@ for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
   `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`,
 );
+
+// 8b. 参議院の議員・会派と、委員会・調査会・審査会（参議院のウェブサイト。決定事項32）
+console.log("\n参議院の議員・会派と委員会（参議院のウェブサイト）：");
+const shuIds = new Set(shu.people.map((p) => p.id));
+// 参議院のサイトは、日本時間の夜間（0時〜6時）にだけ取得する。予定の時刻が遅れて時間帯の外になったら、前回のデータのまま進む（決定事項32）
+const sangiinNow = sangiinFetchAllowed(new Date());
+if (!sangiinNow)
+  console.log(
+    `  ！ いまは参議院のサイトを取得する時間帯（日本時間 ${SANGIIN_FETCH_HOURS.from}時〜${SANGIIN_FETCH_HOURS.to}時）の外なので、取得せず前回のデータのまま進む`,
+  );
+const san = !sangiinNow
+  ? previousSangiin({
+      people: (prevDs?.people ?? []).filter((p) => !shuIds.has(p.id)),
+      memberships: prevDs?.memberships ?? [],
+      factions: prevDs?.factions ?? [],
+      committees: prevDs?.committees ?? [],
+      roles: prevDs?.roles ?? [],
+      sources: prevDs?.sources ?? [],
+    })
+  : await buildSangiinFromSite(fetcher, repoRoot, {
+      districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.sangiin),
+      elections: el.elections,
+      prev: {
+        // 衆議院の議員に付けた ID の続きから付ける
+        lastPersonNumber: shu.lastPersonNumber,
+        people: (prevDs?.people ?? []).filter((p) => !shuIds.has(p.id)),
+        memberships: prevDs?.memberships ?? [],
+        factions: prevDs?.factions ?? [],
+        sources: prevDs?.sources ?? [],
+        roles: prevDs?.roles ?? [],
+      },
+      today: jstDate(),
+      allProfiles: args["all-profiles"],
+      pending,
+    });
+for (const p of san.members.problems) problems.push(`参議院：${p}`);
+for (const p of san.committees.problems) problems.push(`参議院の委員会：${p}`);
+{
+  const kinds = (k: string) => san.committees.committees.filter((c) => c.kind === k).length;
+  console.log(
+    `  議員 ${san.members.people.length}人・会派 ${san.members.factions.length}（${san.members.factions.map((f) => f.shortName).join("、")}）、委員会 ${san.committees.committees.length}（常任 ${kinds("standing")}・特別 ${kinds("special")}・調査会 ${kinds("research")}・審査会 ${kinds("council")}）、委員会の役職 ${san.committees.roles.length}、院の役職 ${san.members.roles.map((r) => r.title).join("・") || "なし"}、新たに取得 ${san.fetched}件（紹介ページのうち ${san.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
+  );
+}
+/** 両院の議員（候補者ごとの結果は衆議院だけ。ほかの手順は両院） */
+const kokkaiPeople = [...shu.people, ...san.members.people];
 
 // 8a. 衆議院議員総選挙の候補者ごとの結果（総務省の速報結果の PDF・Excel）。直近の回は議員と結び、
 //     比例代表の議員の比例復活を区別する。過去の回は、廃止された区を置き、議員とは確かなときだけ結ぶ（決定事項25・26）
@@ -589,28 +650,28 @@ console.log(
 // 10. 内閣の役職（首相官邸の名簿）
 console.log("\n内閣の役職（首相官邸の名簿）：");
 const cab = await buildCabinetRolesFromSite(fetcher, repoRoot, {
-  people: shu.people,
-  memberships: shu.memberships,
+  people: kokkaiPeople,
+  memberships: [...shu.memberships, ...san.members.memberships],
   prevRoles: prevDs?.roles ?? [],
 });
 for (const p of cab.problems) problems.push(`内閣の役職：${p}`);
 console.log(
-  `  衆議院議員の役職 ${cab.roles.length}（名簿の参議院議員 ${cab.skippedCouncillors}人は、議員のデータがないので取り込まない）、新たに取得 ${cab.fetched}件`,
+  `  国会議員の役職 ${cab.roles.length}${cab.skippedCouncillors > 0 ? `（名簿の参議院議員 ${cab.skippedCouncillors}人は、参議院の議員のデータがないので取り込まない）` : ""}、新たに取得 ${cab.fetched}件`,
 );
 
-// 10a. 衆議院議員の発言件数（国会会議録検索システム）
-console.log("\n衆議院議員の発言件数（国会会議録検索システム）：");
+// 10a. 国会議員の発言件数（国会会議録検索システム）
+console.log("\n国会議員の発言件数（国会会議録検索システム）：");
 // 会議録での読み：運営者が会議録で本人の発言と確かめて登録したもの（data/curated/speech-speaker/。決定事項24）
 const speakers = speakerAliases(
   await readCuratedSpeechSpeakers(join(repoRoot, "data/curated/speech-speaker")),
-  shu.people,
+  kokkaiPeople,
 );
 for (const p of speakers.problems) problems.push(`会議録での読みの登録：${p}`);
 // ここまでで問題があれば書き出さないので、取得を省いて前回の記録だけを使う
 const sp = await buildSpeechStatsFromApi(fetcher, {
   aliases: speakers.aliases,
-  people: shu.people,
-  memberships: shu.memberships,
+  people: kokkaiPeople,
+  memberships: [...shu.memberships, ...san.members.memberships],
   prev: { speechStats: prevDs?.speechStats ?? [], sources: prevDs?.sources ?? [] },
   today: jstDate(),
   all: args["all-speeches"],
@@ -623,7 +684,7 @@ for (const w of sp.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
 
 // 10b. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
 const hered = applyCuratedHereditary(
-  shu.people,
+  kokkaiPeople,
   await readCuratedHereditary(join(repoRoot, "data/curated/hereditary")),
 );
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
@@ -639,6 +700,8 @@ const draft = assembleKokkaiDataset({
       ...el.sources,
       ...shu.sources,
       ...iin.sources,
+      ...san.members.sources,
+      ...san.committees.sources,
       ...cab.sources,
       ...sp.sources,
       ...hered.sources,
@@ -657,12 +720,18 @@ const draft = assembleKokkaiDataset({
     candidateResults,
   },
   members: {
-    lastPersonNumber: shu.lastPersonNumber,
+    lastPersonNumber: Math.max(shu.lastPersonNumber, san.members.lastPersonNumber),
     people: hered.people,
-    memberships: shugiinMemberships,
-    factions: shu.factions,
-    committees: iin.committees,
-    roles: [...shu.roles, ...cab.roles, ...iin.roles],
+    memberships: [...shugiinMemberships, ...san.members.memberships],
+    factions: [...shu.factions, ...san.members.factions],
+    committees: [...iin.committees, ...san.committees.committees],
+    roles: [
+      ...shu.roles,
+      ...san.members.roles,
+      ...cab.roles,
+      ...iin.roles,
+      ...san.committees.roles,
+    ],
     speechStats: sp.speechStats,
   },
   pageLastmod: {},

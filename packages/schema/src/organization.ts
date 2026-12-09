@@ -46,13 +46,14 @@ export const Faction = z.strictObject({
 });
 export type Faction = z.infer<typeof Faction>;
 
-/** 委員会・審査会など */
+/** 委員会・調査会・審査会など */
 export const Committee = z.strictObject({
   id: EntityId,
   chamberId: EntityId,
   slug: Slug,
   name: z.string().min(1),
-  kind: z.enum(["standing", "special", "council", "other"]),
+  /** 常任委員会・特別委員会・調査会（参議院）・審査会・そのほか */
+  kind: z.enum(["standing", "special", "research", "council", "other"]),
   /** 委員会の名前・種類の出典（委員名簿の一覧など） */
   sourceId: SourceId.optional(),
 });

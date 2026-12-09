@@ -1,8 +1,8 @@
 /**
  * 首相官邸の名簿（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官）から、内閣の役職（Role kind=cabinet）を作る。
  *
- * - 名簿の「衆議院」の人を、衆議院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める
- * - 「参議院」の人は、参議院の議員のデータがまだないので数えるだけ。議員でない人（院の欄が空）は取り込まない
+ * - 名簿の「衆議院」「参議院」の人を、その院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める
+ * - その院の議員のデータがないとき（サンプルなど）は、数えるだけ。議員でない人（院の欄が空）は取り込まない
  * - 退任した人（名簿に在任期間とともに残っている人）は取り込まない（いまの名簿の写しとして持つ）
  * - 始まりの日は就任日ではなく、名簿で確かめた日（前回からある同じ役職はその日のまま）
  */
@@ -23,7 +23,7 @@ export interface CabinetRoles {
   roles: Role[];
   sources: Source[];
   problems: string[];
-  /** 名簿の参議院議員（データがないので取り込んでいない）の人数 */
+  /** 名簿の参議院議員のうち、参議院の議員のデータがないので取り込んでいない人数 */
   skippedCouncillors: number;
 }
 
@@ -42,12 +42,18 @@ export function joinTitles(titles: string[]): string {
 
 export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
   const problems: string[] = [];
-  const current = new Set(
-    input.memberships
-      .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
-      .map((m) => m.personId),
-  );
-  const shugiin = input.people.filter((p) => current.has(p.id));
+  const membersOf = (chamberId: string) => {
+    const current = new Set(
+      input.memberships
+        .filter((m) => m.chamberId === chamberId && m.to === null)
+        .map((m) => m.personId),
+    );
+    return input.people.filter((p) => current.has(p.id));
+  };
+  const byHouse = new Map([
+    ["衆議院", membersOf(CHAMBER_IDS.shugiin)],
+    ["参議院", membersOf(CHAMBER_IDS.sangiin)],
+  ]);
   const prevRoles = new Map(input.prevRoles.map((r) => [r.id, r]));
 
   const sources: Source[] = [];
@@ -64,17 +70,22 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
       raw: { ...page.raw, contentSha256: digest(page.parsed) },
       licenseId: KANTEI.licenseId,
     });
-    const shuEntries = page.parsed.entries.filter((e) => !e.retired && e.house === "衆議院");
-    if (shuEntries.length === 0)
+    if (!page.parsed.entries.some((e) => !e.retired && e.house === "衆議院"))
       problems.push(
         `${page.parsed.title}：衆議院の議員が1人もいない（ページの作りが変わったかもしれない）`,
       );
-    skippedCouncillors += page.parsed.entries.filter(
-      (e) => !e.retired && e.house === "参議院",
-    ).length;
+    // 参議院の議員のデータがなければ、名簿の参議院議員は数えるだけ
+    if ((byHouse.get("参議院") ?? []).length === 0)
+      skippedCouncillors += page.parsed.entries.filter(
+        (e) => !e.retired && e.house === "参議院",
+      ).length;
+    const entries = page.parsed.entries.filter(
+      (e) => !e.retired && (byHouse.get(e.house ?? "") ?? []).length > 0,
+    );
 
-    for (const e of shuEntries) {
-      const candidates = shugiin.filter(
+    for (const e of entries) {
+      const pool = byHouse.get(e.house ?? "") ?? [];
+      const candidates = pool.filter(
         (p) =>
           p.nameKana.value === e.nameKana &&
           (e.name === null || noSpace(p.name.value ?? "") === noSpace(e.name)),
@@ -83,8 +94,8 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
       if (candidates.length !== 1) {
         problems.push(
           candidates.length === 0
-            ? `${who}が衆議院の議員一覧にいない`
-            : `${who}に当たる衆議院の議員が${candidates.length}人いて決められない`,
+            ? `${who}が${e.house}の議員一覧にいない`
+            : `${who}に当たる${e.house}の議員が${candidates.length}人いて決められない`,
         );
         continue;
       }

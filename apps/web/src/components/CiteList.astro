@@ -1,0 +1,57 @@
+---
+/**
+ * 値の横に付ける出典番号の並び。3つ以上続く番号は「[15]〜[249]」とまとめる
+ * （参議院の議席図のように、議員ごとの出典が何百も並ぶのを避ける）
+ */
+import type { Citations } from "../lib/citations.ts";
+import { numberRuns } from "../lib/number-runs.ts";
+
+interface Props {
+  c: Citations;
+  sourceIds: string[];
+}
+const { c, sourceIds } = Astro.props;
+const runs = numberRuns(sourceIds.map((id) => c.number(id)));
+---
+
+{
+  runs.map(([a, b]) => (
+    <sup class="cite" data-pagefind-ignore>
+      {a === b ? (
+        <a href={`#source-${a}`} aria-label={`出典${a}`}>[{a}]</a>
+      ) : (
+        <>
+          <a href={`#source-${a}`} aria-label={`出典${a}から`}>[{a}]</a>〜<a
+            href={`#source-${b}`}
+            aria-label={`出典${b}まで`}>[{b}]</a
+          >
+        </>
+      )}
+    </sup>
+  ))
+}
+
+<style>
+  .cite {
+    font-size: 10px;
+    line-height: 0;
+    margin-left: 2px;
+    font-weight: 400;
+    color: var(--text-sub);
+  }
+  /* 押しやすさのため、見た目より広い 24px 四方を押せる範囲にする（Cite.astro と同じ） */
+  .cite a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    vertical-align: middle;
+    color: var(--text-sub);
+    text-decoration: none;
+  }
+  .cite a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+</style>

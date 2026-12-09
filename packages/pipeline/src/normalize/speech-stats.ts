@@ -11,10 +11,15 @@
 import type { Membership, Person, RecentMeeting, Source, SpeechStats } from "@gikai-lens/schema";
 import type { SpeakerAlias } from "../curated/speech-speaker.ts";
 import { NDL, NDL_TOP_URL, type SpeechRecord, stanceOf } from "../sources/ndl-speech.ts";
+import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
 
 export const speechSourceId = (personId: string) => `src-ndl-speech-${personId}`;
+
+/** 在職の院の名前（注記で「〇〇院のサイトのふりがな」と書くため） */
+export const houseOf = (chamberId: string) =>
+  chamberId === CHAMBER_IDS.sangiin ? "参議院" : "衆議院";
 
 export interface MemberSpeeches {
   person: Person;
@@ -133,7 +138,7 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
   const notes = [
     ...(m.alias
       ? [
-          `会議録での読みの書き方が衆議院のサイトのふりがなと違うため、会議録での読み「${m.alias.yomi}」の発言も、運営者が会議録で本人のものと確かめて（${m.alias.checkedAt}）数えている`,
+          `会議録での読みの書き方が${houseOf(m.membership.chamberId)}のサイトのふりがなと違うため、会議録での読み「${m.alias.yomi}」の発言も、運営者が会議録で本人のものと確かめて（${m.alias.checkedAt}）数えている`,
         ]
       : []),
     ...(nameMismatches > 0
