@@ -62,6 +62,7 @@ const GAP = 6;
   /* 狭い画面では地図を横にスクロールさせ、文字を読める大きさに保つ */
   .map-scroll {
     overflow-x: auto;
+    position: relative; /* 中の position: absolute の要素を、この枠で切る（#80） */
   }
   .scroll-hint {
     display: none;

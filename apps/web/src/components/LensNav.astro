@@ -36,6 +36,7 @@ const { chamber, lenses, current } = Astro.props;
     margin: 0;
     padding: 2px;
     overflow-x: auto;
+    position: relative; /* 中の position: absolute の要素を、この枠で切る（#80） */
     scrollbar-width: thin;
   }
   .lens-nav a {
