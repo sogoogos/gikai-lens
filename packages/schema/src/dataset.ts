@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
+import { PoliticalOrganization } from "./finance.ts";
 import { Lens } from "./lens.ts";
 import { Membership } from "./membership.ts";
 import {
@@ -66,6 +67,8 @@ export type Dataset = {
   roles: Role[];
   /** 国会での発言件数（院ごとのファイル。ないときは空） */
   speechStats: SpeechStats[];
+  /** 議員の政治団体（いまは資金管理団体だけ。ファイルがないときは空） */
+  politicalOrganizations: PoliticalOrganization[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
   postal: PostalTable[];
   pageLastmod: PageLastmod;
@@ -82,6 +85,7 @@ export const FILE_SCHEMAS = {
   "elections.json": z.array(Election),
   "lenses.json": z.array(Lens),
   "roles.json": z.array(Role),
+  "political-organizations.json": z.array(PoliticalOrganization),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,
   // 院ごとのディレクトリ（kokkai/shugiin/ など。一院制の地方議会は pref/13/ など）

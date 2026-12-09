@@ -31,6 +31,7 @@ import {
 import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
+import { buildFundOrgsFromSite } from "../build/fund-orgs.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import {
   buildShugiinMembersFromSite,
@@ -629,6 +630,18 @@ const hered = applyCuratedHereditary(
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
+// 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）
+const fo = await buildFundOrgsFromSite(fetcher, repoRoot, {
+  people: hered.people,
+  memberships: shugiinMemberships,
+  districts: out.districts,
+});
+for (const p of fo.problems) problems.push(`資金管理団体：${p}`);
+console.log(
+  `\n議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${fo.orgs.filter((o) => o.filedWith.kind === "minister").length}・都道府県届出 ${fo.orgs.filter((o) => o.filedWith.kind === "prefecture").length}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（参議院の議員のデータを取り込むまで使わない）`,
+);
+for (const w of fo.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const prevSources = prevDs?.sources ?? [];
 const prevLastmod = prevDs?.pageLastmod ?? {};
@@ -642,6 +655,7 @@ const draft = assembleKokkaiDataset({
       ...cab.sources,
       ...sp.sources,
       ...hered.sources,
+      ...fo.sources,
     ],
     prevSources,
   ),
@@ -658,6 +672,7 @@ const draft = assembleKokkaiDataset({
   },
   members: {
     lastPersonNumber: shu.lastPersonNumber,
+    politicalOrganizations: fo.orgs,
     people: hered.people,
     memberships: shugiinMemberships,
     factions: shu.factions,

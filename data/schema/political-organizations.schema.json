@@ -1,0 +1,76 @@
+{
+  "title": "political-organizations.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "personId": {
+        "type": "string",
+        "pattern": "^m[1-9]\\d*$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "fund-management"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "filedWith": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "minister"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "prefecture"
+              },
+              "prefCode": {
+                "type": "string",
+                "pattern": "^(0[1-9]|[1-3]\\d|4[0-7])$"
+              }
+            },
+            "required": [
+              "kind",
+              "prefCode"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "sourceId": {
+        "type": "string",
+        "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "required": [
+      "id",
+      "personId",
+      "kind",
+      "name",
+      "filedWith",
+      "sourceId"
+    ],
+    "additionalProperties": false
+  }
+}

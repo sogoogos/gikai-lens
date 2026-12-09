@@ -73,6 +73,7 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   committees: [],
   roles: [],
   speechStats: [],
+  politicalOrganizations: [],
   ...over,
 });
 
@@ -123,6 +124,55 @@ describe("差分", () => {
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");
+  });
+
+  it("議員の資金管理団体の追加・変更・削除をまとめる", () => {
+    const person = (id: string, name: string): Person => ({
+      id,
+      slug: id,
+      name: { value: name, sourceId: "src-a" },
+      nameKana: { value: "みほん", sourceId: "src-a" },
+      birthDate: { value: null, sourceId: "src-a" },
+      gender: { value: null, sourceId: "src-a" },
+      career: [],
+      hereditary: { value: null, sourceId: "src-a" },
+      exBureaucrat: { value: null, sourceId: "src-a" },
+      photo: null,
+      selfReportedTags: [],
+    });
+    const org = (personId: string, name: string, prefCode: string | null) => ({
+      id: `fund-org-${personId}`,
+      personId,
+      kind: "fund-management" as const,
+      name,
+      filedWith: prefCode
+        ? { kind: "prefecture" as const, prefCode }
+        : { kind: "minister" as const },
+      sourceId: "src-a",
+    });
+    const people = [
+      person("m1", "架空 一郎"),
+      person("m2", "見本 花子"),
+      person("m3", "例題 太郎"),
+    ];
+    const prev = data({
+      people,
+      politicalOrganizations: [org("m1", "甲会", null), org("m2", "乙会", "01")],
+    });
+    const next = data({
+      people,
+      politicalOrganizations: [
+        org("m1", "甲会", null),
+        org("m2", "丙会", "01"),
+        org("m3", "丁会", null),
+      ],
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("## 議員の資金管理団体");
+    expect(md).toContain("- 追加：例題 太郎：丁会（総務大臣届出）");
+    expect(md).toContain(
+      "- 見本 花子：乙会（北海道選挙管理委員会届出） → 丙会（北海道選挙管理委員会届出）",
+    );
   });
 
   it("発番済みの人の ID の番号が減ったら、注意を出す（手で直したときだけ起きる）", () => {

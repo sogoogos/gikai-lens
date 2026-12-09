@@ -51,6 +51,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ["people", ds.people.map((x) => x.id)],
     ["people.slug", ds.people.map((x) => x.slug)],
     ["roles", ds.roles.map((x) => x.id)],
+    ["politicalOrganizations", ds.politicalOrganizations.map((x) => x.id)],
   ];
   for (const [name, ids] of idSets) {
     for (const d of duplicates(ids)) err(`${name}: ID が重複 ${d}`);
@@ -88,6 +89,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.people,
       ds.roles,
       ds.speechStats,
+      ds.politicalOrganizations,
       ds.postal,
     ],
     used,
@@ -176,6 +178,17 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (!chamberIds.has(s.chamberId)) err(`speech-stats ${s.personId}: 院 ${s.chamberId} がない`);
     if (s.period.from > s.period.to) err(`speech-stats ${s.personId}: 期間の始まりが終わりより後`);
   }
+  // 議員の政治団体：人がいること、資金管理団体は1人に1つ、届出先の都道府県があること
+  const fundOrgsOf = new Map<string, number>();
+  for (const o of ds.politicalOrganizations) {
+    if (!personIds.has(o.personId)) err(`politicalOrganization ${o.id}: 人 ${o.personId} がない`);
+    if (o.kind === "fund-management")
+      fundOrgsOf.set(o.personId, (fundOrgsOf.get(o.personId) ?? 0) + 1);
+    if (o.filedWith.kind === "prefecture" && !prefCodes.has(o.filedWith.prefCode))
+      err(`politicalOrganization ${o.id}: 届出先の都道府県 ${o.filedWith.prefCode} がない`);
+  }
+  for (const [personId, n] of fundOrgsOf)
+    if (n > 1) err(`人 ${personId} の資金管理団体が ${n} つある（1人に1つ）`);
   for (const r of ds.roles) {
     if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);
     if (r.kind === "committee" && (r.orgId === null || !committeeIds.has(r.orgId))) {

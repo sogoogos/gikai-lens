@@ -58,6 +58,7 @@ assemblies.json  chambers.json  parties.json  elections.json  lenses.json
 kokkai/{shugiin,sangiin}/  factions.json  districts.json  committees.json  memberships.json
 people/m123.json     1人1ファイル
 roles.json
+political-organizations.json  議員の政治団体（いまは資金管理団体。総務省の政治団体名簿から。画面には政治資金の数値と一緒に出す）
 postal/              郵便番号 → 選挙区（ブラウザに丸ごと配信して手元で引く）
 ```
 

@@ -4,6 +4,7 @@
  */
 import { canonicalJson, uncertainRomajiWords } from "@gikai-lens/core";
 import type { Dataset } from "@gikai-lens/schema";
+import { PREFECTURES } from "../sources/koshoku/tables.ts";
 
 export type DiffInput = Pick<
   Dataset,
@@ -21,6 +22,7 @@ export type DiffInput = Pick<
   | "committees"
   | "roles"
   | "speechStats"
+  | "politicalOrganizations"
 >;
 
 export interface KeyedDiff<T> {
@@ -86,6 +88,7 @@ export function diffReport(
     committees: [],
     roles: [],
     speechStats: [],
+    politicalOrganizations: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -383,6 +386,34 @@ export function diffReport(
               ro.changed.length +
               ro.removed.length,
           ),
+        ],
+  );
+
+  // 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面にはまだ出さない）
+  const po = keyedDiff(p.politicalOrganizations, next.politicalOrganizations, (x) => x.id);
+  const prefName = (code: string) => PREFECTURES.find((x) => x.code === code)?.name ?? code;
+  const orgText = (o: (typeof next.politicalOrganizations)[number]) =>
+    `${o.name}（${o.filedWith.kind === "minister" ? "総務大臣届出" : `${prefName(o.filedWith.prefCode)}選挙管理委員会届出`}）`;
+  section(
+    "議員の資金管理団体",
+    empty(po)
+      ? []
+      : [
+          count(po),
+          "",
+          ...[
+            ...po.added.map(
+              (o) => `- 追加：${personName.get(o.personId) ?? o.personId}：${orgText(o)}`,
+            ),
+            ...po.changed.map(
+              ([a, b]) =>
+                `- ${personName.get(b.personId) ?? b.personId}：${orgText(a)} → ${orgText(b)}`,
+            ),
+            ...po.removed.map(
+              (o) => `- 削除：${personName.get(o.personId) ?? o.personId}：${orgText(o)}`,
+            ),
+          ].slice(0, LIMIT),
+          ...more(po.added.length + po.changed.length + po.removed.length),
         ],
   );
 
