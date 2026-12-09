@@ -1,0 +1,18 @@
+# 夜間のデータ更新を起動する Cloudflare Worker（README.md を参照）
+name = "gikai-lens-nightly-trigger"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+# HTTP の入口は使わない（workers.dev のアドレスも、ほかのルートも持たない）
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# 毎日 3時17分（日本時間）= 18時17分（UTC）。参議院のサイトは日本時間の0時〜6時にだけ取得する（決定事項32）
+crons = ["17 18 * * *"]
+
+[vars]
+REPO = "sogoogos/gikai-lens"
+WORKFLOW = "nightly-data.yml"
+REF = "main"
+
+# GITHUB_TOKEN は秘密情報として置く（npx wrangler secret put GITHUB_TOKEN）。このファイルには書かない

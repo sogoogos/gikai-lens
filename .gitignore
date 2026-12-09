@@ -22,3 +22,6 @@ data/raw/*
 
 # パイプラインの途中結果（確認用。公開しない）
 data/work/
+
+# wrangler の作業用（tools/nightly-trigger など）
+.wrangler/

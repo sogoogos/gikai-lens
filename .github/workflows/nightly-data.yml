@@ -7,9 +7,11 @@ name: 夜間のデータ更新
 #   build        … 依存パッケージを入れて取り込みを動かす。リポジトリを読むだけで、書き込めるトークンを持たない
 #   pull-request … 取り込んだデータを受け取り、ブランチへの push と Pull Request の作成だけをする。
 #                  依存パッケージもプロジェクトのスクリプトも動かさない
+#
+# 起動は、Cloudflare Workers の Cron Triggers から毎日 3時17分（日本時間）に workflow_dispatch で行う（tools/nightly-trigger/）。
+# GitHub の予定実行（schedule）は6〜12時間遅れて日中に始まっていたため使わない。参議院のサイトは日本時間の0時〜6時にだけ
+# 取得する（docs/plan.md の決定事項32。取り込みの側でも時刻を確かめる）
 on:
-  schedule:
-    - cron: "17 18 * * *" # 毎日 3時17分（日本時間）
   workflow_dispatch:
 
 # 権限はジョブごとに、必要なものだけを与える
