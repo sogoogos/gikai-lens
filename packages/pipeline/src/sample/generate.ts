@@ -889,6 +889,7 @@ export function generateSampleDataset(): Dataset {
       schemaVersion: SCHEMA_VERSION,
       generatedAt: SAMPLE_DATE,
       description: "開発用の架空のサンプルデータ。実在の議員・政党・地名・金額とは関係ありません。",
+      lastPersonNumber: Math.max(0, ...people.map((p) => Number(p.id.slice(1)))),
     },
     sources,
     assemblies,

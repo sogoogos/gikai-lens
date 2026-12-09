@@ -2,7 +2,7 @@
  * data/{normalized|sample}/ の読み書き（Node 専用。ブラウザ用の index.ts からは読み込まない）
  */
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   Assembly,
@@ -222,6 +222,21 @@ export function postalTableJson(t: PostalTable): string {
   const headJson = JSON.stringify(head, null, 2).replace(/\n}$/, "");
   const lines = areas.map((a) => `    ${JSON.stringify(a)}`);
   return `${headJson},\n  "areas": [\n${lines.join(",\n")}\n  ]\n}\n`;
+}
+
+/**
+ * 前回のデータセットを読む（取り込みで、人の ID・出典の取得日・ページの更新日を引き継ぐため）。
+ * manifest.json がないときだけ「前回なし」（初回）として null を返す。
+ * あるのに読めないときは DatasetError（黙って「前回なし」にすると、人の ID と URL が初めから付け直される）
+ */
+export async function loadPreviousDataset(dir: string): Promise<Dataset | null> {
+  try {
+    await access(join(dir, "manifest.json"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
+  return loadDataset(dir);
 }
 
 /** データセットを書き出す（people/ は作り直す） */

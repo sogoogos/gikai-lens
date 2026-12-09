@@ -101,6 +101,13 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   const chamberIds = new Set(ds.chambers.map((x) => x.id));
   const partyIds = new Set(ds.parties.map((x) => x.id));
   const personIds = new Set(ds.people.map((x) => x.id));
+  // 発番済みの最大の番号より大きい ID があると、次に付ける ID が重なる
+  for (const p of ds.people) {
+    if (Number(p.id.slice(1)) > ds.manifest.lastPersonNumber)
+      err(
+        `person ${p.id}: manifest の lastPersonNumber（${ds.manifest.lastPersonNumber}）より大きい`,
+      );
+  }
   const factionById = new Map(ds.factions.map((x) => [x.id, x]));
   const districtById = new Map(ds.districts.map((x) => [x.id, x]));
   const committeeIds = new Set(ds.committees.map((x) => x.id));

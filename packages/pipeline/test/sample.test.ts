@@ -18,6 +18,14 @@ describe("サンプルデータ生成器", () => {
     expect(checkIntegrity(ds, SAMPLE_DATE)).toEqual([]);
   });
 
+  it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {
+    expect(ds.manifest.lastPersonNumber).toBe(ds.people.length);
+    const short = { ...ds, manifest: { ...ds.manifest, lastPersonNumber: ds.people.length - 1 } };
+    expect(checkIntegrity(short, SAMPLE_DATE).join("\n")).toContain(
+      `person m${ds.people.length}: manifest の lastPersonNumber`,
+    );
+  });
+
   it("候補者の名前・党派に本名の括弧書きや読めない字があれば、参照整合性のエラーにする", () => {
     const [first, ...rest] = ds.candidateResults;
     if (!first) throw new Error("サンプルに候補者がない");

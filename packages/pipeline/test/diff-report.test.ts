@@ -50,7 +50,13 @@ const postal = (areas: [string, string, string[]][]): PostalTable[] => [
   },
 ];
 const data = (over: Partial<DiffInput>): DiffInput => ({
-  manifest: { mode: "real", schemaVersion: 1, generatedAt: "2026-01-01", description: "架空" },
+  manifest: {
+    mode: "real",
+    schemaVersion: 1,
+    generatedAt: "2026-01-01",
+    description: "架空",
+    lastPersonNumber: 0,
+  },
   sources: [source("src-a", "a", "2026-01-01")],
   chambers: [],
   districts: [district("shugiin-01-1", "架空県第1区"), district("shugiin-01-2", "架空県第2区")],
@@ -117,6 +123,18 @@ describe("差分", () => {
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");
+  });
+
+  it("発番済みの人の ID の番号が減ったら、注意を出す（手で直したときだけ起きる）", () => {
+    const withNumber = (n: number) => {
+      const d = data({});
+      return { ...d, manifest: { ...d.manifest, lastPersonNumber: n } };
+    };
+    expect(diffReport(withNumber(5), withNumber(3))).toContain(
+      "注意：発番済みの人の ID の番号が m5 から m3 に減りました。",
+    );
+    expect(diffReport(withNumber(5), withNumber(6))).not.toContain("注意：発番済み");
+    expect(diffReport(null, withNumber(3))).not.toContain("注意：発番済み");
   });
 
   it("議員と会派の変化（新しい議員・会派の移動）をまとめる", () => {

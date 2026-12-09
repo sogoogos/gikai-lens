@@ -54,6 +54,8 @@ export interface ShugiinMembersInput {
   elections: Election[];
   /** 前回のデータ */
   prev: {
+    /** 発番済みの人の ID の最大の番号（manifest。前回のデータがなければ 0） */
+    lastPersonNumber: number;
     people: Person[];
     memberships: Membership[];
     factions: Faction[];
@@ -71,6 +73,8 @@ export interface ShugiinMembers {
   /** 院の役職（議長・副議長。議員プロフィールの見出しの肩書から） */
   roles: Role[];
   sources: Source[];
+  /** 発番済みの人の ID の最大の番号（今回付けた ID を含む） */
+  lastPersonNumber: number;
   /** これがあれば書き出さない */
   problems: string[];
 }
@@ -296,7 +300,11 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
   );
 
   // ---- 人の ID の引き継ぎ ----
-  let nextId = Math.max(0, ...input.prev.people.map((p) => Number(p.id.slice(1)))) + 1;
+  // 次の ID は、発番済みの最大の番号の次から（データから消えた人の ID を使い回さない）
+  let lastPersonNumber = Math.max(
+    input.prev.lastPersonNumber,
+    ...input.prev.people.map((p) => Number(p.id.slice(1))),
+  );
   const matchedIds = new Set<string>();
 
   const people: Person[] = [];
@@ -321,7 +329,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     if (prev && matchedIds.has(prev.id))
       problems.push(`前回の同じ人（${prev.id}）に、今回の議員が2人当たった：${m.name}`);
     if (prev) matchedIds.add(prev.id);
-    const id = prev?.id ?? `m${nextId++}`;
+    const id = prev?.id ?? `m${++lastPersonNumber}`;
     const where = `${m.name}（${id}）`;
 
     const faction = factionByShort.get(m.factionShort);
@@ -497,5 +505,5 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       );
   }
 
-  return { people, memberships, factions, roles, sources, problems };
+  return { people, memberships, factions, roles, sources, lastPersonNumber, problems };
 }

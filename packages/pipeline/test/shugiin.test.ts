@@ -376,7 +376,7 @@ function input(over: Partial<ShugiinMembersInput> = {}): ShugiinMembersInput {
       district("shugiin-block-tohoku", "pr-block", "東北ブロック", [], null),
     ],
     elections: [ELECTION],
-    prev: { people: [], memberships: [], factions: [] },
+    prev: { lastPersonNumber: 0, people: [], memberships: [], factions: [] },
     factionSlugs: { "甲党・無所属の会": "ko", 乙党: "otsu" },
     ...over,
   };
@@ -435,7 +435,12 @@ describe("衆議院の議員と会派を組み立てる", () => {
       f.id === "shugiin-otsu" ? { ...f, colorToken: "c5" as const } : f,
     );
     const next = input({
-      prev: { people: first.people, memberships: first.memberships, factions: prevFactions },
+      prev: {
+        lastPersonNumber: first.lastPersonNumber,
+        people: first.people,
+        memberships: first.memberships,
+        factions: prevFactions,
+      },
     });
     const list = next.lists[0];
     const m = list?.parsed.members[0];
@@ -465,6 +470,24 @@ describe("衆議院の議員と会派を組み立てる", () => {
     ]);
   });
 
+  it("新しい人の ID は、発番済みの最大の番号の次から付ける（データから消えた人の ID を使い回さない）", () => {
+    const first = buildShugiinMembers(input());
+    expect(first.lastPersonNumber).toBe(2);
+    // m2 がデータから消えたあと（前回のデータに m1 だけ）、同じ一覧を読むと、2人目は新しい人として m3 になる
+    const r = buildShugiinMembers(
+      input({
+        prev: {
+          lastPersonNumber: first.lastPersonNumber,
+          people: first.people.filter((p) => p.id === "m1"),
+          memberships: first.memberships.filter((m) => m.personId === "m1"),
+          factions: first.factions,
+        },
+      }),
+    );
+    expect(r.people.map((p) => p.id)).toEqual(["m1", "m3"]);
+    expect(r.lastPersonNumber).toBe(3);
+  });
+
   it("人数・会派・選挙区・選挙が合わないときは問題として返す", () => {
     const bad = input({ factionSlugs: { "甲党・無所属の会": "ko" }, elections: [] });
     const fc = bad.factionCounts.parsed;
@@ -485,7 +508,12 @@ describe("衆議院の議員と会派を組み立てる", () => {
   it("前回の議員が一覧にいなければ止める", () => {
     const first = buildShugiinMembers(input());
     const next = input({
-      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+      prev: {
+        lastPersonNumber: first.lastPersonNumber,
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+      },
     });
     const list = next.lists[0];
     if (list) list.parsed = { ...list.parsed, members: list.parsed.members.slice(0, 1) };
@@ -558,7 +586,12 @@ describe("議員プロフィールを取得し直す日", () => {
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {
     const first = buildShugiinMembers(input());
     const next = input({
-      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+      prev: {
+        lastPersonNumber: first.lastPersonNumber,
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+      },
     });
     const p1 = next.profiles.get(P1);
     if (!p1) throw new Error("fixture");
@@ -685,7 +718,12 @@ describe("取得しなかった日の議員プロフィール", () => {
     if (p1) p1.parsed = { ...p1.parsed, birth: { date: "1960", wording: "origin" } };
     const first = buildShugiinMembers(i);
     const next = input({
-      prev: { people: first.people, memberships: first.memberships, factions: first.factions },
+      prev: {
+        lastPersonNumber: first.lastPersonNumber,
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+      },
     });
     const q1 = next.profiles.get(P1);
     if (!q1) throw new Error("fixture");
@@ -730,6 +768,7 @@ describe("議長・副議長", () => {
     ]);
     const next = input({
       prev: {
+        lastPersonNumber: first.lastPersonNumber,
         people: first.people,
         memberships: first.memberships,
         factions: first.factions,

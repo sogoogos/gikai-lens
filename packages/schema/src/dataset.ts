@@ -26,6 +26,11 @@ export const Manifest = z.strictObject({
   schemaVersion: z.literal(SCHEMA_VERSION),
   generatedAt: IsoDate,
   description: z.string().min(1),
+  /**
+   * 発番済みの人の ID（m123）の最大の番号。人の ID は議員ページの URL に入るので、
+   * データから消えた人の ID を別の人に使い回さないよう、次の ID はこの番号の次から付ける
+   */
+  lastPersonNumber: z.number().int().nonnegative(),
 });
 export type Manifest = z.infer<typeof Manifest>;
 
