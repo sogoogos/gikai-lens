@@ -1,9 +1,12 @@
 ---
 /** 議員の一覧表（議席図の代替・レンズの該当者一覧・議員一覧で共用） */
 import type { LensPredicate, Membership } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
 import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
 import { NO_DATA } from "../lib/format.ts";
+import { LENS_COLUMN, memberRowSources } from "../lib/member-table.ts";
 import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
 
 interface Props {
   members: Membership[];
@@ -11,15 +14,15 @@ interface Props {
   extra?: LensPredicate | null;
   caption: string;
   captionHidden?: boolean;
+  /**
+   * ページの出典番号。渡すと、氏名の下（氏名・会派・選挙区・当選回数）とレンズの列の値の横に出典番号を出す。
+   * 列は増やさない（スマホの幅で表がはみ出さないように）。表を描く前に、memberRowSourceIds で行の出典を登録しておく
+   */
+  c?: Citations;
 }
-const { members, extra = null, caption, captionHidden = false } = Astro.props;
+const { members, extra = null, caption, captionHidden = false, c } = Astro.props;
 
-const extraHeader: Partial<Record<LensPredicate, string>> = {
-  hereditary: "親族の公職経験",
-  "ex-bureaucrat": "勤務した府省庁",
-  "age-70-plus": "年齢",
-};
-const header = extra ? extraHeader[extra] : undefined;
+const header = extra ? LENS_COLUMN[extra] : undefined;
 
 function extraCell(m: Membership): string {
   const p = get(personById, m.personId);
@@ -61,11 +64,18 @@ function extraCell(m: Membership): string {
           const p = get(personById, m.personId);
           const f = factionOf(m);
           const d = districtOf(m);
+          const sources = c ? memberRowSources(m, extra) : { base: [], lens: [] };
           return (
             <tr data-q={[p.name.value, p.nameKana.value, f?.name, d?.name].filter(Boolean).join(" ")}>
               <th scope="row" class="name">
                 <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
-                <span class="kana sub">{p.nameKana.value ?? ""}</span>
+                <span class="kana sub">
+                  <span class="kana-text">{p.nameKana.value ?? ""}</span>
+                  {c &&
+                    sources.base.map((id) => (
+                      <Cite c={c} sourceId={id} />
+                    ))}
+                </span>
               </th>
               <td>
                 {f ? (
@@ -79,7 +89,15 @@ function extraCell(m: Membership): string {
               </td>
               <td>{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
               <td class="num">{m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}</td>
-              {header && <td>{extraCell(m)}</td>}
+              {header && (
+                <td>
+                  {extraCell(m)}
+                  {c &&
+                    sources.lens.map((id) => (
+                      <Cite c={c} sourceId={id} />
+                    ))}
+                </td>
+              )}
             </tr>
           );
         })
@@ -106,6 +124,15 @@ function extraCell(m: Membership): string {
     display: block;
     font-size: 11px;
     font-weight: 400;
+    /* 出典番号は、ふりがなの横に収まらなければ次の行に回す（氏名の列を広げない） */
+    white-space: normal;
+  }
+  .kana-text {
+    white-space: nowrap;
+  }
+  /* 番号の押せる範囲（24px）は保ったまま、ふりがなの行の高さは広げない */
+  .kana :global(.cite a) {
+    margin-block: -4px;
   }
   .faction {
     display: inline-flex;
