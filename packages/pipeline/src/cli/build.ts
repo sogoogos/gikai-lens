@@ -88,7 +88,9 @@ import {
   bureauShortName,
   muniKey,
   resolvePostal,
+  unmatchedTownRefs,
 } from "../sources/koshoku/resolve.ts";
+import { REVIEWED_UNMATCHED_TOWNS, TOWN_ALIASES } from "../sources/koshoku/reviewed-towns.ts";
 import {
   KOSHOKU_LAW_ID,
   PREFECTURES,
@@ -204,7 +206,26 @@ for (const t of towns) {
   s.add(t.municipalityName);
   munisByPref.set(t.prefCode, s);
 }
-const index = buildCoverage(singles, munisByPref, bureauAreas);
+const index = buildCoverage(singles, munisByPref, bureauAreas, TOWN_ALIASES);
+// 別表の町名が郵便番号データに当たらないもの：確かめた一覧（reviewed-towns.ts）にないものがあれば止める
+const unmatched = unmatchedTownRefs(index, towns);
+const reviewedUnmatched = new Set(REVIEWED_UNMATCHED_TOWNS.map((r) => `${r.muni} ${r.raw}`));
+for (const u of unmatched) {
+  check(
+    reviewedUnmatched.has(`${u.muni} ${u.raw}`),
+    `別表の町名「${u.raw}」（${u.muni}、${u.district}）に当たる町域が郵便番号データにない。表記の違いなら TOWN_ALIASES に、同じ名前の町域がないと確かめたら REVIEWED_UNMATCHED_TOWNS に登録する（packages/pipeline/src/sources/koshoku/reviewed-towns.ts）`,
+  );
+}
+const stillUnmatched = new Set(unmatched.map((u) => `${u.muni} ${u.raw}`));
+for (const r of REVIEWED_UNMATCHED_TOWNS) {
+  if (!stillUnmatched.has(`${r.muni} ${r.raw}`))
+    console.log(
+      `  ！ 確かめた一覧の「${r.raw}」（${r.muni}）は、いまは郵便番号データの町域に当たる。一覧から外してよいか確かめる`,
+    );
+}
+console.log(
+  `別表の町名で郵便番号データに当たらないもの：${unmatched.length}件（確かめた一覧 ${REVIEWED_UNMATCHED_TOWNS.length}件）`,
+);
 const covered = new Set([...index.byMuni.values()].flatMap((es) => es.map((e) => e.district)));
 for (const s of singles) {
   const p = PREFECTURES.find((x) => x.name === s.prefName);
