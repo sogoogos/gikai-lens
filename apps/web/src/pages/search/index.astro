@@ -1,7 +1,16 @@
 ---
 import EntityPage from "../../components/EntityPage.astro";
-import { shugiin } from "../../lib/data.ts";
+import { currentDistricts, ds, isSample, shugiin } from "../../lib/data.ts";
 import { urls } from "../../lib/urls.ts";
+
+// 入力例は、いまのデータにある選挙区・委員会の名前から作る（そのとおり入れて見つかるもの）。
+// 特定の議員や会派の名前は例に使わない
+const examples = [
+  isSample ? "架空" : null,
+  currentDistricts.find((d) => d.chamberId === shugiin.id && d.kind === "single-member")?.name,
+  ds.committees.find((c) => c.chamberId === shugiin.id)?.name,
+].filter((x): x is string => Boolean(x));
+const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : undefined;
 ---
 
 <EntityPage
@@ -18,7 +27,7 @@ import { urls } from "../../lib/urls.ts";
     <form class="form" data-search-form>
       <label for="q" class="visually-hidden">検索語</label>
       <div class="row">
-        <input id="q" type="search" autocomplete="off" placeholder="例：架空、A県第3区、第2常任委員会" />
+        <input id="q" type="search" autocomplete="off" placeholder={placeholder} />
         <button type="submit" class="btn btn-primary">検索</button>
       </div>
       <p class="small sub">
