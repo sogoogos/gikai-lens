@@ -150,8 +150,8 @@ function Found({
           {g.ambiguous && (
             <div class="small note">
               <p>
-                この郵便番号の区域は複数の選挙区にまたがっていて、郵便番号だけでは1つに決まりません。候補は次の
-                {g.districts.length}つです。
+                この郵便番号からは、選挙区を1つに決められません。候補は次の{g.districts.length}
+                つです。
               </p>
               {g.reasons.length > 0 && (
                 <ul class="reasons">
