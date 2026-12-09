@@ -43,14 +43,19 @@ const lensExamples = view.lenses
   .join("・");
 const hasDistricts = currentDistricts.some((d) => d.chamberId === chamber.id);
 
-const title = isAll
-  ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
-  : lensPending
-    ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
-    : view.official
-      ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
-        `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）｜議会レンズ`
-      : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
+// 議員のデータがない院（参議院。#20）は、人数や議席図を題名に書かない（「該当0人」は、該当者が0人と読める）
+const title = pending
+  ? isAll
+    ? `${chamber.name}（議員のデータは準備中）｜議会レンズ`
+    : `${chamber.name}のレンズ「${lens.label}」（議員のデータは準備中）｜議会レンズ`
+  : isAll
+    ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
+    : lensPending
+      ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
+      : view.official
+        ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
+          `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）｜議会レンズ`
+        : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
