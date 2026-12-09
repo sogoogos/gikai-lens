@@ -1,6 +1,29 @@
 import { z } from "zod";
-import { EntityId, HttpUrl, IsoDate, PersonId } from "./primitives.ts";
+import { EntityId, HttpUrl, IsoDate, PersonId, PrefCode, SourceId } from "./primitives.ts";
 import { sourced } from "./source.ts";
+
+/** 政治団体の届出先（総務大臣か、都道府県の選挙管理委員会か） */
+export const FiledWith = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("minister") }),
+  z.strictObject({ kind: z.literal("prefecture"), prefCode: PrefCode }),
+]);
+export type FiledWith = z.infer<typeof FiledWith>;
+
+/**
+ * 議員の政治団体。いまは資金管理団体（議員1人に1つ）だけ（docs/plan.md の決定事項31）。
+ * 出典は総務省の政治団体名簿（現職国会議員の資金管理団体一覧）。画面には、政治資金の数値と一緒に出す（それまでは出さない）
+ */
+export const PoliticalOrganization = z.strictObject({
+  id: EntityId,
+  personId: PersonId,
+  kind: z.enum(["fund-management"]),
+  name: z.string().min(1),
+  filedWith: FiledWith,
+  sourceId: SourceId,
+  /** 名簿の団体名の外字を、議員の氏名の字で補ったときなど（決定事項27の例外） */
+  note: z.string().min(1).optional(),
+});
+export type PoliticalOrganization = z.infer<typeof PoliticalOrganization>;
 
 /**
  * 相手方。個人には名前のフィールド自体がない（strictObject なので name を付けると検証で落ちる）。

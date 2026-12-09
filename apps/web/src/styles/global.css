@@ -207,6 +207,9 @@ button {
 /* 表 */
 .table-wrap {
   overflow-x: auto;
+  /* 中の画面読み上げ用の文字（.visually-hidden は position: absolute）を、この枠で切る。
+     基準がないと枠の外に置かれ、スマホの幅でページ全体が横に広がる（#80） */
+  position: relative;
 }
 
 table.data {

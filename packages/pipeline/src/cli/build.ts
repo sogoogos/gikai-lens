@@ -11,12 +11,16 @@
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
  *   ない（manifest.json がない）・読めない・サンプルデータのときは止める（#44）。
  * --first-run：前回のデータがない状態から初めて作る（人の ID を m1 から付ける）。前回のデータがあるときは使えない。
+ * --notes <file>：人が確かめてほしい注意を Markdown で書き出す（夜間の取り込みの Pull Request の差分の報告に足す）。
+ * --fallbacks <file>：取り込みに失敗して前回のデータのまま進んだ部分を書き出す（なければ空）。
+ *   夜間の取り込みは、これが空でなければ最後に実行を失敗にする（差分がなく Pull Request ができない晩にも気づけるように）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
  *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
  * --all-speeches：発言件数を、数え直す期限や1回の上限によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
+import { writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity } from "@gikai-lens/core";
@@ -31,6 +35,7 @@ import {
 import { type Membership, Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
+import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
 import {
   buildSangiinFromSite,
   previousSangiin,
@@ -118,6 +123,8 @@ const { values: args } = parseArgs({
     out: { type: "string", default: "data/normalized" },
     prev: { type: "string", default: "data/normalized" },
     "first-run": { type: "boolean", default: false },
+    notes: { type: "string" },
+    fallbacks: { type: "string" },
     "all-profiles": { type: "boolean", default: false },
     pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
@@ -170,6 +177,10 @@ const fetcher = new PoliteFetcher({
   allowedHosts: SOURCE_HOSTS,
 });
 const problems: string[] = [];
+/** 人が確かめてほしい注意（取り込みは止めない。--notes で書き出し、差分の報告に足す） */
+const reviewNotes: string[] = [];
+/** 取り込みに失敗して前回のデータのまま進んだ部分（--fallbacks で書き出す。夜間の取り込みは最後に失敗にする） */
+const fallbacks: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
 };
@@ -690,6 +701,19 @@ const hered = applyCuratedHereditary(
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
+// 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）。
+// 失敗しても止めず、前回のデータのまま進む（buildFundOrgsOrKeepPrevious）
+const fund = await buildFundOrgsOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  prevDs ? { orgs: prevDs.politicalOrganizations, sources: prevDs.sources } : null,
+);
+if (fund.summary) console.log(`\n${fund.summary}`);
+reviewNotes.push(...fund.notes);
+if (fund.fallback) fallbacks.push(fund.fallback);
+for (const n of reviewNotes) console.log(`  ！ ${n}`);
+
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const prevSources = prevDs?.sources ?? [];
 const prevLastmod = prevDs?.pageLastmod ?? {};
@@ -705,6 +729,7 @@ const draft = assembleKokkaiDataset({
       ...cab.sources,
       ...sp.sources,
       ...hered.sources,
+      ...fund.sources,
     ],
     prevSources,
   ),
@@ -721,6 +746,7 @@ const draft = assembleKokkaiDataset({
   },
   members: {
     lastPersonNumber: Math.max(shu.lastPersonNumber, san.members.lastPersonNumber),
+    politicalOrganizations: fund.orgs,
     people: hered.people,
     memberships: [...shugiinMemberships, ...san.members.memberships],
     factions: [...shu.factions, ...san.members.factions],
@@ -750,6 +776,16 @@ if (problems.length > 0) {
 
 // 12. 書き出して、読み直して確かめる
 await writeDataset(outDir, ds);
+if (args.notes)
+  await writeFile(
+    resolve(repoRoot, args.notes),
+    reviewNotes.length > 0 ? `${reviewNotes.map((n) => `- ${n}`).join("\n")}\n` : "",
+  );
+if (args.fallbacks)
+  await writeFile(
+    resolve(repoRoot, args.fallbacks),
+    fallbacks.length > 0 ? `${fallbacks.join("\n")}\n` : "",
+  );
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];
 if (again.length > 0) {

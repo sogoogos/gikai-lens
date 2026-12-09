@@ -67,6 +67,7 @@ const { title, description, path, draft = false } = Astro.props;
     margin: 8px 0 16px;
     display: block;
     overflow-x: auto;
+    position: relative; /* 中の position: absolute の要素を、この枠で切る（#80） */
   }
   .prose :global(th),
   .prose :global(td) {

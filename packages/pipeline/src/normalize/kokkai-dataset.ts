@@ -12,6 +12,7 @@ import type {
   Membership,
   PageLastmod,
   Person,
+  PoliticalOrganization,
   Role,
   Source,
   SpeechStats,
@@ -121,6 +122,8 @@ export function assembleKokkaiDataset(args: {
     committees: Committee[];
     roles: Role[];
     speechStats?: SpeechStats[];
+    /** 議員の政治団体（資金管理団体。決定事項31） */
+    politicalOrganizations?: PoliticalOrganization[];
   };
   pageLastmod: PageLastmod;
 }): Dataset {
@@ -165,6 +168,7 @@ export function assembleKokkaiDataset(args: {
     people: args.members?.people ?? [],
     roles: args.members?.roles ?? [],
     speechStats: args.members?.speechStats ?? [],
+    politicalOrganizations: args.members?.politicalOrganizations ?? [],
     postal: districts.postal,
     pageLastmod,
   };
