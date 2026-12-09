@@ -18,6 +18,32 @@ describe("サンプルデータ生成器", () => {
     expect(checkIntegrity(ds, SAMPLE_DATE)).toEqual([]);
   });
 
+  it("議員の資金管理団体：人がいること、1人に1つ、届出先の都道府県があることを確かめる", () => {
+    const org = (id: string, personId: string, prefCode: string | null) => ({
+      id,
+      personId,
+      kind: "fund-management" as const,
+      name: "架空会",
+      filedWith: prefCode
+        ? { kind: "prefecture" as const, prefCode }
+        : { kind: "minister" as const },
+      sourceId: ds.sources[0]?.id ?? "",
+    });
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        politicalOrganizations: [
+          org("fund-org-m1", "m1", null),
+          org("fund-org-m1-b", "m1", "01"),
+          org("fund-org-m99999", "m99999", null),
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain("人 m1 の資金管理団体が 2 つある");
+    expect(errors).toContain("politicalOrganization fund-org-m99999: 人 m99999 がない");
+  });
+
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {
     expect(ds.manifest.lastPersonNumber).toBe(ds.people.length);
     const short = { ...ds, manifest: { ...ds.manifest, lastPersonNumber: ds.people.length - 1 } };

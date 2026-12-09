@@ -4,6 +4,7 @@
  */
 import { canonicalJson, uncertainRomajiWords } from "@gikai-lens/core";
 import type { Dataset } from "@gikai-lens/schema";
+import { PREFECTURES } from "../sources/koshoku/tables.ts";
 
 export type DiffInput = Pick<
   Dataset,
@@ -21,6 +22,7 @@ export type DiffInput = Pick<
   | "committees"
   | "roles"
   | "speechStats"
+  | "politicalOrganizations"
 >;
 
 export interface KeyedDiff<T> {
@@ -70,6 +72,8 @@ export function diffReport(
   next: DiffInput,
   prevNote = "（前回のデータなし）",
   runDate?: string,
+  /** 取り込みが書き出した、人が確かめてほしい注意（Markdown の行） */
+  reviewNotes: string[] = [],
 ): string {
   const p: DiffInput = prev ?? {
     manifest: next.manifest,
@@ -86,6 +90,7 @@ export function diffReport(
     committees: [],
     roles: [],
     speechStats: [],
+    politicalOrganizations: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -386,6 +391,34 @@ export function diffReport(
         ],
   );
 
+  // 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面にはまだ出さない）
+  const po = keyedDiff(p.politicalOrganizations, next.politicalOrganizations, (x) => x.id);
+  const prefName = (code: string) => PREFECTURES.find((x) => x.code === code)?.name ?? code;
+  const orgText = (o: (typeof next.politicalOrganizations)[number]) =>
+    `${o.name}（${o.filedWith.kind === "minister" ? "総務大臣届出" : `${prefName(o.filedWith.prefCode)}選挙管理委員会届出`}）`;
+  section(
+    "議員の資金管理団体",
+    empty(po)
+      ? []
+      : [
+          count(po),
+          "",
+          ...[
+            ...po.added.map(
+              (o) => `- 追加：${personName.get(o.personId) ?? o.personId}：${orgText(o)}`,
+            ),
+            ...po.changed.map(
+              ([a, b]) =>
+                `- ${personName.get(b.personId) ?? b.personId}：${orgText(a)} → ${orgText(b)}`,
+            ),
+            ...po.removed.map(
+              (o) => `- 削除：${personName.get(o.personId) ?? o.personId}：${orgText(o)}`,
+            ),
+          ].slice(0, LIMIT),
+          ...more(po.added.length + po.changed.length + po.removed.length),
+        ],
+  );
+
   // 発言件数（議員ごとに7日ごとに数え直す）。数え直した日（checkedOn）だけの違いは、変わったものに数えない
   const withoutChecked = (xs: Dataset["speechStats"]) =>
     xs.map(({ checkedOn: _, ...rest }) => rest);
@@ -445,6 +478,7 @@ export function diffReport(
     ...more(unknown.length),
   ];
   section("発言件数で確かめてほしいこと", statusLines);
+  section("取り込みで確かめてほしいこと", reviewNotes);
   lines.push(
     "",
     "---",

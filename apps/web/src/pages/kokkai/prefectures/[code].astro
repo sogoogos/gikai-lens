@@ -143,6 +143,7 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
 <style>
   .table-wrap {
     overflow-x: auto;
+    position: relative; /* 中の画面読み上げ用の文字を、この枠で切る（#80） */
   }
   table {
     width: 100%;

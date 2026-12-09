@@ -20,6 +20,7 @@ import {
   PageLastmod,
   Party,
   Person,
+  PoliticalOrganization,
   PostalTable,
   Prefecture,
   Role,
@@ -96,6 +97,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     r("roles.json", z.array(Role)),
     r("page-lastmod.json", PageLastmod),
   ]);
+
+  // 議員の政治団体（なくてもよい：政治資金を取り込む前のデータ）
+  const politicalOrganizations = (await readFile(join(dir, "political-organizations.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("political-organizations.json", z.array(PoliticalOrganization))) ?? [])
+    : [];
 
   // 郵便番号の表は都道府県ごと（postal/{都道府県コード}.json）
   const postal: PostalTable[] = [];
@@ -205,6 +214,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     people,
     roles,
     speechStats,
+    politicalOrganizations,
     postal,
     pageLastmod,
   };
@@ -251,6 +261,7 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     ["elections.json", ds.elections],
     ["lenses.json", ds.lenses],
     ["roles.json", ds.roles],
+    ["political-organizations.json", ds.politicalOrganizations],
     ["page-lastmod.json", ds.pageLastmod],
   ];
   for (const chamber of ds.chambers) {
