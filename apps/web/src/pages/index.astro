@@ -2,7 +2,7 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
-import { currentMembers, ds, hasMemberData, seatTotal, shugiin } from "../lib/data.ts";
+import { currentMembers, ds, hasMemberData, shugiin } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
 
@@ -11,11 +11,28 @@ if (!all) throw new Error("「すべて」レンズがない");
 const view = buildChamberView(shugiin, all);
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 
-const entrances = [
+interface Entrance {
+  href: string;
+  title: string;
+  text: string;
+  /** 行き先が複数ある入口（議場：衆議院・参議院）。あれば、カード全体ではなくこれをリンクにする */
+  links?: { href: string; label: string; note?: string }[];
+}
+
+const entrances: Entrance[] = [
   {
     href: urls.chamber(shugiin),
     title: "議場から",
-    text: `${shugiin.name}の${seatTotal(shugiin)}議席を議席図で。条件を選ぶと当てはまる議員の席が浮かび上がります。`,
+    // 議席図を出しているのは、議員のデータがある院だけ（参議院は準備中。下のボタンに「準備中」と出す）
+    text: `${chambers
+      .filter(hasMemberData)
+      .map((c) => c.name)
+      .join("・")}の議席を議席図で。条件を選ぶと当てはまる議員の席が浮かび上がります。`,
+    links: chambers.map((c) => ({
+      href: urls.chamber(c),
+      label: c.name,
+      note: hasMemberData(c) ? undefined : "準備中",
+    })),
   },
   {
     href: urls.members(shugiin),
@@ -88,11 +105,26 @@ const entrances = [
       <ul class="entrances">
         {
           entrances.map((e) => (
-            <li>
-              <a class="card entrance" href={e.href}>
-                <span class="e-title">{e.title}</span>
-                <span class="small sub">{e.text}</span>
-              </a>
+            <li class={e.links ? "wide" : undefined}>
+              {e.links ? (
+                <div class="card entrance">
+                  <span class="e-title">{e.title}</span>
+                  <span class="small sub">{e.text}</span>
+                  <span class="e-links">
+                    {e.links.map((l) => (
+                      <a class="btn" href={l.href}>
+                        {l.label}
+                        {l.note && <span class="small sub">（{l.note}）</span>}
+                      </a>
+                    ))}
+                  </span>
+                </div>
+              ) : (
+                <a class="card entrance" href={e.href}>
+                  <span class="e-title">{e.title}</span>
+                  <span class="small sub">{e.text}</span>
+                </a>
+              )}
             </li>
           ))
         }
@@ -198,13 +230,29 @@ const entrances = [
   }
   .entrance {
     display: grid;
+    align-content: start;
     gap: 6px;
     height: 100%;
     text-decoration: none;
     color: var(--text);
   }
-  .entrance:hover {
+  a.entrance:hover {
     border-color: var(--text-sub);
+  }
+  .e-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .e-links .btn {
+    white-space: nowrap;
+  }
+  /* 入口が複数ある「議場から」は、列が3つ以上並ぶ幅では2列分にして、ボタンを横に並べる */
+  @media (min-width: 900px) {
+    .entrances .wide {
+      grid-column: span 2;
+    }
   }
   .e-title {
     font-weight: 700;

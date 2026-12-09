@@ -1,6 +1,7 @@
 ---
 import type { Chamber, District } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import { assemblyById, ds, get, prefByCode } from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
@@ -52,6 +53,7 @@ for (const d of districts) {
   heading={`${chamber.name}の選挙区`}
   lead={`${districts.length}の区域`}
 >
+  <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.districts} pendingFor={() => false} />
   <p class="to-map"><a href={urls.map()}>地図から都道府県を選ぶ</a></p>
   {
     [...groups].map(([name, ds]) => (

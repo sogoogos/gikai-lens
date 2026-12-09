@@ -2,6 +2,7 @@
 import { orderFactionsBySize } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import {
   assemblyById,
@@ -50,6 +51,7 @@ const pending = !hasMemberData(chamber);
   lead={pending ? memberDataPending(chamber) : "所属議員の多い順"}
   noindex={pending}
 >
+  <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.factions} />
   {pending ? (
   <section class="card">
     <p>会派のデータも、議員のデータと一緒に載せます。</p>

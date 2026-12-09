@@ -1,6 +1,7 @@
 ---
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import Cite from "../../../../components/Cite.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
@@ -70,6 +71,7 @@ const cell = (party: string, i: number) => {
   updatedAt={lastmodOf(`elections:${chamber.id}`)}
   searchable
 >
+  <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.elections} pendingFor={() => false} />
   <section class="card" aria-labelledby="chart-h">
     <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
     <ElectionBars views={views} max={max} />

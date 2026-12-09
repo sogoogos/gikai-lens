@@ -3,7 +3,7 @@
 import { ratio } from "@gikai-lens/core";
 import type { Chamber, Lens } from "@gikai-lens/schema";
 import Base from "../layouts/Base.astro";
-import { buildChamberView } from "../lib/chamber-view.ts";
+import { buildChamberView, lensesFor } from "../lib/chamber-view.ts";
 import { Citations } from "../lib/citations.ts";
 import {
   assemblyById,
@@ -20,6 +20,7 @@ import { electionsOf } from "../lib/elections.ts";
 import { formatPercent } from "../lib/format.ts";
 import { memberRowSourceIds } from "../lib/member-table.ts";
 import { urls } from "../lib/urls.ts";
+import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
 import FactionBars from "./FactionBars.astro";
 import LensNav from "./LensNav.astro";
@@ -98,6 +99,12 @@ if (showTable) {
 }
 if (!pending && lensPending === null && view.official) c.add(...view.official.sourceIds);
 
+// 衆議院・参議院の切り替え：もう一方の院の、同じレンズのページへ（なければ議場）
+const tabHref = (c: Chamber) => {
+  const same = lensesFor(c).find((l) => l.slug === lens.slug);
+  return same ? urls.lens(c, same) : urls.chamber(c);
+};
+
 const breadcrumbs = [
   { name: "トップ", href: "/" },
   { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -116,6 +123,7 @@ const breadcrumbs = [
 >
   {pending ? (
   <div class="container page">
+    <ChamberTabs chamber={chamber} hrefFor={tabHref} />
     <header class="head">
       <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
       <p class="sub">
@@ -142,6 +150,7 @@ const breadcrumbs = [
   </div>
   ) : lensPending ? (
   <div class="container page">
+    <ChamberTabs chamber={chamber} hrefFor={tabHref} />
     <header class="head">
       <h1>{`${chamber.name}：${lens.label}`}</h1>
       <p class="sub">このレンズは準備中です。</p>
@@ -163,6 +172,7 @@ const breadcrumbs = [
   </div>
   ) : (
   <div class="container page">
+    <ChamberTabs chamber={chamber} hrefFor={tabHref} />
     <header class="head">
       <h1>{isAll ? `${chamber.name}の議席` : `${chamber.name}：${lens.label}`}</h1>
       <p class="sub">

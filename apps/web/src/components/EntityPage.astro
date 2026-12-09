@@ -18,6 +18,8 @@ const { heading, lead, ...base } = Astro.props;
 
 <Base {...base}>
   <div class="container page">
+    <!-- 見出しの上に置くもの（衆議院・参議院の切り替えなど） -->
+    <slot name="top" />
     <header class="head">
       <h1 data-pagefind-weight="10">{heading}</h1>
       {lead && <p class="sub">{lead}</p>}
