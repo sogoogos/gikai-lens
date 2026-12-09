@@ -50,9 +50,9 @@ describe("夜間のデータ更新を起動する Worker", () => {
       return new Response("Bad credentials", { status: 401 });
     }) as typeof fetch;
     try {
-      await expect(
-        worker.scheduled({ noRetry: () => calls.push("noRetry") }, env),
-      ).rejects.toThrow(/HTTP 401/);
+      await expect(worker.scheduled({ noRetry: () => calls.push("noRetry") }, env)).rejects.toThrow(
+        /HTTP 401/,
+      );
     } finally {
       globalThis.fetch = realFetch;
     }
