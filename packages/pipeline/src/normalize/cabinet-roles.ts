@@ -1,7 +1,8 @@
 /**
  * 首相官邸の名簿（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官）から、内閣の役職（Role kind=cabinet）を作る。
  *
- * - 名簿の「衆議院」「参議院」の人を、その院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める
+ * - 名簿の「衆議院」「参議院」の人を、その院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める。
+ *   氏名は字体の違い（名簿の「𠮷」と議員一覧の「吉」など）をそろえて比べる
  * - その院の議員のデータがないとき（サンプルなど）は、数えるだけ。議員でない人（院の欄が空）は取り込まない
  * - 退任した人（名簿に在任期間とともに残っている人）は取り込まない（いまの名簿の写しとして持つ）
  * - 始まりの日は就任日ではなく、名簿で確かめた日（前回からある同じ役職はその日のまま）
@@ -9,6 +10,7 @@
 import { createHash } from "node:crypto";
 import type { Membership, Person, Role, Source } from "@gikai-lens/schema";
 import { type CabinetRoster, KANTEI, type RosterKind } from "../sources/kantei.ts";
+import { comparableName } from "../util/japanese-name.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 import type { Fetched } from "./shugiin-members.ts";
 
@@ -27,7 +29,6 @@ export interface CabinetRoles {
   skippedCouncillors: number;
 }
 
-const noSpace = (s: string) => s.replace(/[\s　]/g, "");
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 /** 名簿の役職の行をつなぐ。「（〇〇担当）」のような括弧の行は前の行に続ける */
@@ -88,7 +89,7 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
       const candidates = pool.filter(
         (p) =>
           p.nameKana.value === e.nameKana &&
-          (e.name === null || noSpace(p.name.value ?? "") === noSpace(e.name)),
+          (e.name === null || comparableName(p.name.value ?? "") === comparableName(e.name)),
       );
       const who = `${page.parsed.title}「${e.name ?? "（氏名は画像）"}（${e.nameKana}）」`;
       if (candidates.length !== 1) {

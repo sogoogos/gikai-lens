@@ -199,6 +199,43 @@ describe("内閣の役職を組み立てる", () => {
     ]);
   });
 
+  it("参議院の議員のデータがあれば参議院の人も照合する。氏名は字体の違い（𠮷と吉）をそろえて比べる", () => {
+    const roster = parseCabinetRoster(
+      page(
+        "架空内閣 大臣政務官名簿",
+        item("甲大臣政務官", "架空 一郎", "かくう いちろう", "衆議院") +
+          item("乙大臣政務官", "\u{20BB7}見 次子", "よしみ つぎこ", "参議院"),
+      ),
+      "x",
+    );
+    const councillor = person("m9", "吉見 次子", "よしみ つぎこ");
+    const r = buildCabinetRoles({
+      rosters: [
+        {
+          kind: "seimukan",
+          page: {
+            url: "https://www.kantei.go.jp/jp/1/meibo/seimukan.html",
+            parsed: roster,
+            raw: RAW,
+            retrievedOn: "2026-12-07",
+          },
+        },
+      ],
+      people: [...PEOPLE, councillor],
+      memberships: [
+        ...PEOPLE.map((p) => membership(p.id)),
+        { ...membership("m9"), id: "ms-m9-sangiin", chamberId: "kokkai-sangiin" },
+      ],
+      prevRoles: [],
+    });
+    expect(r.problems).toEqual([]);
+    expect(r.skippedCouncillors).toBe(0);
+    expect(r.roles.map((x) => [x.personId, x.title])).toEqual([
+      ["m1", "甲大臣政務官"],
+      ["m9", "乙大臣政務官"],
+    ]);
+  });
+
   it("括弧の行は前の行に続けてつなぐ", () => {
     expect(joinTitles(["内閣総理大臣補佐官", "（甲担当）"])).toBe("内閣総理大臣補佐官（甲担当）");
     expect(joinTitles(["甲副大臣", "兼内閣府副大臣"])).toBe("甲副大臣、兼内閣府副大臣");
