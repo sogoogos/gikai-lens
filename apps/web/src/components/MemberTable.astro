@@ -130,6 +130,10 @@ function extraCell(m: Membership): string {
   .kana-text {
     white-space: nowrap;
   }
+  /* 番号の押せる範囲（24px）は保ったまま、ふりがなの行の高さは広げない */
+  .kana :global(.cite a) {
+    margin-block: -4px;
+  }
   .faction {
     display: inline-flex;
     align-items: center;

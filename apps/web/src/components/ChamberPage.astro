@@ -73,13 +73,16 @@ const seatSourceId = seatTotalSourceId(chamber);
 const factionIds = pending ? [] : factionSourceIds(chamber);
 const showTable = !pending && lensPending === null && !isAll && view.official === null;
 // 定数を出すのは、院のトップと準備中の院だけ
-const c = new Citations().add(isAll || pending ? seatSourceId : null, ...factionIds);
 // 議席図の席にふれると出る氏名・会派・選挙区・当選回数の出典（衆議院の議員一覧など）
 const seatMemberIds =
   pending || lensPending !== null
     ? []
     : [...new Set(currentMembers(chamber).flatMap((m) => memberRowSourceIds(m, null)))];
-c.add(...seatMemberIds);
+// 画面に出てくる順に番号を付ける。院のトップは冒頭の文（定数・会派）が先、レンズのページは議席図が会派別の人数より上
+const c =
+  isAll || pending
+    ? new Citations().add(seatSourceId, ...factionIds, ...seatMemberIds)
+    : new Citations().add(...seatMemberIds, ...factionIds);
 if (showTable) {
   for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
   // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）
