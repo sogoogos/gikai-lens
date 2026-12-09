@@ -55,3 +55,37 @@ describe("「データの出典」のページに並べる出典（決定事項2
     expect(ids(others)).toContain(ownSite.id);
   });
 });
+
+describe("「データの出典」のページに並べる出典（決定事項31）", () => {
+  const base = generateSampleDataset();
+  const [first] = base.people;
+  if (!first) throw new Error("サンプルに議員がいない");
+  const roster = {
+    id: "src-test-fund-org-list",
+    url: "https://example.go.jp/meibo.pdf",
+    title: "架空の政治団体名簿",
+    publisher: "架空の省",
+    retrievedAt: "2026-12-09",
+    licenseId: "pdl-1.0",
+  };
+  const ds = {
+    ...base,
+    sources: [...base.sources, roster] as typeof base.sources,
+    politicalOrganizations: [
+      {
+        id: `fund-org-${first.id}`,
+        personId: first.id,
+        kind: "fund-management" as const,
+        name: "架空会",
+        filedWith: { kind: "minister" as const },
+        sourceId: roster.id,
+      },
+    ],
+  };
+
+  it("まだ画面に出していない議員の政治団体だけが使う出典（政治団体名簿）は並べない", () => {
+    const listed = listedSources(ds, new Set()).map((s) => s.id);
+    expect(listed).not.toContain(roster.id);
+    expect(listed).toContain("src-sample-elections");
+  });
+});

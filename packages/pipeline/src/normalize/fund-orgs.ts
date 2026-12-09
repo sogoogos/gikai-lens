@@ -120,6 +120,9 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
       name: filled,
       filedWith,
       sourceId: input.sourceId,
+      ...(filled !== name
+        ? { note: "名簿では団体名の一部が外字。議員の氏名（衆議院のサイトの表記）の字で補った" }
+        : {}),
     });
   }
   const withoutOrg = current

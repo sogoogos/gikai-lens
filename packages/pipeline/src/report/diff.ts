@@ -72,6 +72,8 @@ export function diffReport(
   next: DiffInput,
   prevNote = "（前回のデータなし）",
   runDate?: string,
+  /** 取り込みが書き出した、人が確かめてほしい注意（Markdown の行） */
+  reviewNotes: string[] = [],
 ): string {
   const p: DiffInput = prev ?? {
     manifest: next.manifest,
@@ -476,6 +478,7 @@ export function diffReport(
     ...more(unknown.length),
   ];
   section("発言件数で確かめてほしいこと", statusLines);
+  section("取り込みで確かめてほしいこと", reviewNotes);
   lines.push(
     "",
     "---",

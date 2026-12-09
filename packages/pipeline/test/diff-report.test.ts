@@ -175,6 +175,15 @@ describe("差分", () => {
     );
   });
 
+  it("取り込みが書き出した注意を、結びの文の前の節に出す", () => {
+    const md = diffReport(data({}), data({}), undefined, undefined, ["- 架空の注意"]);
+    expect(md).toContain("## 取り込みで確かめてほしいこと\n\n- 架空の注意");
+    expect(md.indexOf("取り込みで確かめてほしいこと")).toBeLessThan(
+      md.indexOf("この Pull Request は"),
+    );
+    expect(diffReport(data({}), data({}))).not.toContain("取り込みで確かめてほしいこと");
+  });
+
   it("発番済みの人の ID の番号が減ったら、注意を出す（手で直したときだけ起きる）", () => {
     const withNumber = (n: number) => {
       const d = data({});

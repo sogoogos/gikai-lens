@@ -86,13 +86,13 @@ jobs:
       - name: 公式の出典から取り込む
         env:
           PENDING: ${{ steps.pending.outputs.exists == 'true' && 'pending/data/normalized' || '' }}
-        run: pnpm data:build ${PENDING:+--pending "$PENDING"}
+        run: pnpm data:build --notes "$RUNNER_TEMP/notes.md" ${PENDING:+--pending "$PENDING"}
 
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/out"
-          node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized > "$RUNNER_TEMP/out/report.md"
+          node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized --notes "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/out/report.md"
           cp -R data/normalized "$RUNNER_TEMP/out/normalized"
 
       # 渡すのは data/normalized/（公開するデータ）と差分の報告だけ。取得した原本は含めない

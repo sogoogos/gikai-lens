@@ -11,12 +11,14 @@
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
  *   ない（manifest.json がない）・読めない・サンプルデータのときは止める（#44）。
  * --first-run：前回のデータがない状態から初めて作る（人の ID を m1 から付ける）。前回のデータがあるときは使えない。
+ * --notes <file>：人が確かめてほしい注意を Markdown で書き出す（夜間の取り込みの Pull Request の差分の報告に足す）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
  *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
  * --all-speeches：発言件数を、数え直す期限や1回の上限によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
+import { writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity } from "@gikai-lens/core";
@@ -31,7 +33,7 @@ import {
 import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
-import { buildFundOrgsFromSite } from "../build/fund-orgs.ts";
+import { buildFundOrgsFromSite, FUND_ORG_SOURCE_ID } from "../build/fund-orgs.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import {
   buildShugiinMembersFromSite,
@@ -112,6 +114,7 @@ const { values: args } = parseArgs({
     out: { type: "string", default: "data/normalized" },
     prev: { type: "string", default: "data/normalized" },
     "first-run": { type: "boolean", default: false },
+    notes: { type: "string" },
     "all-profiles": { type: "boolean", default: false },
     pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
@@ -159,6 +162,8 @@ const fetcher = new PoliteFetcher({
   allowedHosts: SOURCE_HOSTS,
 });
 const problems: string[] = [];
+/** 人が確かめてほしい注意（取り込みは止めない。--notes で書き出し、差分の報告に足す） */
+const reviewNotes: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
 };
@@ -630,17 +635,36 @@ const hered = applyCuratedHereditary(
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
-// 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）
-const fo = await buildFundOrgsFromSite(fetcher, repoRoot, {
-  people: hered.people,
-  memberships: shugiinMemberships,
-  districts: out.districts,
-});
-for (const p of fo.problems) problems.push(`資金管理団体：${p}`);
-console.log(
-  `\n議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${fo.orgs.filter((o) => o.filedWith.kind === "minister").length}・都道府県届出 ${fo.orgs.filter((o) => o.filedWith.kind === "prefecture").length}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（参議院の議員のデータを取り込むまで使わない）`,
-);
-for (const w of fo.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+// 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）。
+// まだ画面に出していないので、取り込みに失敗しても止めず、前回のデータのまま進む（議員や役職の更新を止めない）
+const fund = await (async () => {
+  const fallback = (reason: string) => {
+    const currentIds = new Set(hered.people.map((p) => p.id));
+    const orgs = (prevDs?.politicalOrganizations ?? []).filter((o) => currentIds.has(o.personId));
+    reviewNotes.push(
+      `議員の資金管理団体の取り込みに失敗したので、前回のデータのまま（${orgs.length}人）にした。名簿のページや PDF の形が変わっていないか確かめる：${reason}`,
+    );
+    const sources =
+      orgs.length > 0 ? (prevDs?.sources ?? []).filter((s) => s.id === FUND_ORG_SOURCE_ID) : [];
+    return { orgs, sources };
+  };
+  try {
+    const fo = await buildFundOrgsFromSite(fetcher, repoRoot, {
+      people: hered.people,
+      memberships: shugiinMemberships,
+      districts: out.districts,
+    });
+    if (fo.problems.length > 0) return fallback(fo.problems.slice(0, 5).join(" / "));
+    console.log(
+      `\n議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${fo.orgs.filter((o) => o.filedWith.kind === "minister").length}・都道府県届出 ${fo.orgs.filter((o) => o.filedWith.kind === "prefecture").length}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（参議院の議員のデータを取り込むまで使わない）`,
+    );
+    for (const w of fo.warnings) reviewNotes.push(`議員の資金管理団体：${w}`);
+    return { orgs: fo.orgs, sources: fo.sources };
+  } catch (e) {
+    return fallback(e instanceof Error ? (e.message.split("\n")[0] ?? "") : String(e));
+  }
+})();
+for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const prevSources = prevDs?.sources ?? [];
@@ -655,7 +679,7 @@ const draft = assembleKokkaiDataset({
       ...cab.sources,
       ...sp.sources,
       ...hered.sources,
-      ...fo.sources,
+      ...fund.sources,
     ],
     prevSources,
   ),
@@ -672,7 +696,7 @@ const draft = assembleKokkaiDataset({
   },
   members: {
     lastPersonNumber: shu.lastPersonNumber,
-    politicalOrganizations: fo.orgs,
+    politicalOrganizations: fund.orgs,
     people: hered.people,
     memberships: shugiinMemberships,
     factions: shu.factions,
@@ -696,6 +720,11 @@ if (problems.length > 0) {
 
 // 12. 書き出して、読み直して確かめる
 await writeDataset(outDir, ds);
+if (args.notes)
+  await writeFile(
+    resolve(repoRoot, args.notes),
+    reviewNotes.length > 0 ? `${reviewNotes.map((n) => `- ${n}`).join("\n")}\n` : "",
+  );
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];
 if (again.length > 0) {

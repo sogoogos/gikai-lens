@@ -225,6 +225,8 @@ describe("名簿の行を、いまの衆議院議員に結び付ける", () => {
         name: "架花子後援会",
         filedWith: { kind: "minister" },
         sourceId: "src-soumu-fund-org-list",
+        // 外字を補ったことを注記する（決定事項27の例外）
+        note: "名簿では団体名の一部が外字。議員の氏名（衆議院のサイトの表記）の字で補った",
       },
     ]);
     expect(r.withoutOrg).toEqual(["m3"]);

@@ -20,6 +20,8 @@ export const PoliticalOrganization = z.strictObject({
   name: z.string().min(1),
   filedWith: FiledWith,
   sourceId: SourceId,
+  /** 名簿の団体名の外字を、議員の氏名の字で補ったときなど（決定事項27の例外） */
+  note: z.string().min(1).optional(),
 });
 export type PoliticalOrganization = z.infer<typeof PoliticalOrganization>;
 
