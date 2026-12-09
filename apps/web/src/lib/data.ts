@@ -169,6 +169,18 @@ export function seatTotal(chamber: Chamber): number {
   return seatCountAt(chamber, refDate)?.total ?? 0;
 }
 
+/** いまの定数の出典ID（公職選挙法など）。なければ null */
+export function seatTotalSourceId(chamber: Chamber): string | null {
+  const v = seatCountAt(chamber, refDate);
+  return chamber.seatCounts.find((s) => s.value === v)?.sourceId ?? null;
+}
+
+/** 院の会派（名前・人数）の出典ID（衆議院の「会派名及び会派別所属議員数」など） */
+export function factionSourceIds(chamber: Chamber): string[] {
+  const ids = ds.factions.filter((f) => f.chamberId === chamber.id).map((f) => f.sourceId);
+  return [...new Set(ids.filter((id): id is string => id !== undefined))];
+}
+
 export function byKana(a: Person, b: Person): number {
   return compareKana(a.nameKana.value ?? "", b.nameKana.value ?? "");
 }

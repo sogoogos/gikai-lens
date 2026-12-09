@@ -1,9 +1,12 @@
 ---
 /** 議員の一覧表（議席図の代替・レンズの該当者一覧・議員一覧で共用） */
 import type { LensPredicate, Membership } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
 import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
 import { NO_DATA } from "../lib/format.ts";
+import { memberRowSourceIds } from "../lib/member-table.ts";
 import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
 
 interface Props {
   members: Membership[];
@@ -11,8 +14,13 @@ interface Props {
   extra?: LensPredicate | null;
   caption: string;
   captionHidden?: boolean;
+  /**
+   * ページの出典番号。渡すと「出典」の列に、その行の値の出典番号を出す。
+   * 表を描く前に、memberRowSourceIds で行の出典を登録しておく
+   */
+  c?: Citations;
 }
-const { members, extra = null, caption, captionHidden = false } = Astro.props;
+const { members, extra = null, caption, captionHidden = false, c } = Astro.props;
 
 const extraHeader: Partial<Record<LensPredicate, string>> = {
   hereditary: "親族の公職経験",
@@ -53,6 +61,7 @@ function extraCell(m: Membership): string {
         <th scope="col">選挙区</th>
         <th scope="col">当選回数</th>
         {header && <th scope="col">{header}</th>}
+        {c && <th scope="col">出典</th>}
       </tr>
     </thead>
     <tbody>
@@ -80,6 +89,13 @@ function extraCell(m: Membership): string {
               <td>{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
               <td class="num">{m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}</td>
               {header && <td>{extraCell(m)}</td>}
+              {c && (
+                <td class="cites">
+                  {memberRowSourceIds(m, extra).map((id) => (
+                    <Cite c={c} sourceId={id} />
+                  ))}
+                </td>
+              )}
             </tr>
           );
         })
@@ -106,6 +122,9 @@ function extraCell(m: Membership): string {
     display: block;
     font-size: 11px;
     font-weight: 400;
+  }
+  .cites {
+    white-space: nowrap;
   }
   .faction {
     display: inline-flex;

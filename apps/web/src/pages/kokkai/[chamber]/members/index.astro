@@ -3,6 +3,8 @@ import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
   byKana,
@@ -14,6 +16,7 @@ import {
   memberDataPending,
   personById,
 } from "../../../../lib/data.ts";
+import { memberRowSourceIds } from "../../../../lib/member-table.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -31,6 +34,9 @@ const members = currentMembers(chamber).sort((a, b) =>
 );
 // 議員のデータがない院（参議院。#20）は「準備中」と書く
 const pending = !hasMemberData(chamber);
+// 表の行の値の出典（表を描く前に登録して番号を決める）
+const c = new Citations();
+for (const m of members) c.add(...memberRowSourceIds(m, null));
 ---
 
 <EntityPage
@@ -66,8 +72,9 @@ const pending = !hasMemberData(chamber);
       <input id="member-filter" type="search" autocomplete="off" data-member-filter />
       <p class="small sub" aria-live="polite" data-filter-status></p>
     </div>
-    <MemberTable members={members} caption={`${chamber.name}議員の一覧`} captionHidden />
+    <MemberTable members={members} caption={`${chamber.name}議員の一覧`} captionHidden c={c} />
   </section>
+  {c.size > 0 && <SourceList c={c} />}
   </>
   )}
 </EntityPage>

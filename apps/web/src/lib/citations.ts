@@ -4,6 +4,25 @@
 import type { Source } from "@gikai-lens/schema";
 import { resolveSource } from "./data.ts";
 
+/** 値から出典IDを再帰的に集める（sourceId と sourceIds。重複は除き、出てきた順） */
+export function sourceIdsOf(value: unknown): string[] {
+  const out: string[] = [];
+  const walk = (v: unknown) => {
+    if (Array.isArray(v)) {
+      for (const x of v) walk(x);
+    } else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "sourceId" && typeof x === "string") out.push(x);
+        else if (k === "sourceIds" && Array.isArray(x)) {
+          for (const id of x) if (typeof id === "string") out.push(id);
+        } else walk(x);
+      }
+    }
+  };
+  walk(value);
+  return [...new Set(out)];
+}
+
 export class Citations {
   private readonly order: string[] = [];
 
@@ -17,17 +36,11 @@ export class Citations {
 
   /** 値から出典IDを再帰的に集めて登録する */
   addFrom(value: unknown): this {
-    if (Array.isArray(value)) {
-      for (const v of value) this.addFrom(v);
-    } else if (value && typeof value === "object") {
-      for (const [k, v] of Object.entries(value)) {
-        if (k === "sourceId" && typeof v === "string") this.add(v);
-        else if (k === "sourceIds" && Array.isArray(v)) {
-          for (const id of v) if (typeof id === "string") this.add(id);
-        } else this.addFrom(v);
-      }
-    }
-    return this;
+    return this.add(...sourceIdsOf(value));
+  }
+
+  get size(): number {
+    return this.order.length;
   }
 
   number(sourceId: string): number {
