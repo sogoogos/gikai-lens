@@ -3,9 +3,12 @@ import {
   buildCoverage,
   bureauShortName,
   matchListedMunicipality,
+  muniKey,
+  normalizeTown,
   parseTownRef,
   resolvePostal,
   splitTopLevel,
+  unmatchedTownRefs,
 } from "../src/sources/koshoku/resolve.ts";
 import {
   kanjiNumber,
@@ -14,7 +17,7 @@ import {
   parseSingleMemberDistricts,
 } from "../src/sources/koshoku/tables.ts";
 
-import { row, TABLE1, table, town } from "./fixtures/koshoku.ts";
+import { item, row, sub, TABLE1, table, town } from "./fixtures/koshoku.ts";
 
 describe("漢数字", () => {
   it("一〜九千九百九十九を読む", () => {
@@ -50,6 +53,11 @@ describe("別表第一", () => {
       base: "松町",
       qualified: true,
     });
+    // 丁目のあとに方角が付くもの（郵便番号データでは「柳通（南）」）
+    expect(parseTownRef("柳通十一丁目南")).toMatchObject({ base: "柳通", chome: 11 });
+    // ッ/ツ・ヶ/ケ の表記ゆれをそろえる
+    expect(normalizeTown("二ッ谷")).toBe(normalizeTown("二ツ谷"));
+    expect(normalizeTown("見本ヶ丘")).toBe("見本ケ丘");
   });
 });
 
@@ -116,10 +124,13 @@ describe("郵便番号との突き合わせ", () => {
     expect(c("0000001")).toEqual(["01-1"]);
     expect(c("0000008")).toEqual(["01-2"]); // 郡の全域
   });
-  it("町名で判別できれば決まる（大字は除いて照合、載っていない町名は「属しない区域」へ）", () => {
+  it("町名で判別できれば決まる（大字は除いて照合）", () => {
     expect(c("0000002")).toEqual(["01-1"]);
-    expect(c("0000005")).toEqual(["01-2"]);
-    expect(r("0000005")).toEqual(["remainder"]);
+  });
+  it("別表に名前のない町名は「属しない区域」の区に決めず、その市区町村を含む区をすべて候補にする", () => {
+    // 別表のあとにできた町名や表記の違いもあり、別表に名前がないことからは区を決められない
+    expect(c("0000005")).toEqual(["01-1", "01-2"]);
+    expect(r("0000005")).toEqual(["unlisted-town"]);
   });
   it("丁目・番地で分かれる町名は候補を複数にする", () => {
     expect(c("0000003")).toEqual(["01-1", "01-2"]);
@@ -138,6 +149,57 @@ describe("郵便番号との突き合わせ", () => {
   it("振興局の管内が複数の区にあると、管内の市町村の一覧がない限り決めない", () => {
     expect(c("0000010")).toEqual(["01-1", "01-2"]);
     expect(r("0000010")).toEqual(["bureau-unresolved"]);
+  });
+});
+
+describe("別表と郵便番号データの表記の違い", () => {
+  const rows = parseSingleMemberDistricts(
+    table("別表第一", [
+      item("北海道"),
+      item("第一区"),
+      item("模擬市", sub(1, "西区", sub(2, "柳通一丁目南、柳通二丁目北、二ッ谷、甲埇、架空町"))),
+      item("例題市", sub(1, "甲支所管内（乙町一番地に限る。）")),
+      item("第二区"),
+      item("模擬市", sub(1, "西区", sub(2, "第一区に属しない区域"))),
+      item("例題市", sub(1, "第一区に属しない区域")),
+    ]),
+  );
+  const munis = new Map([["01", new Set(["模擬市西区", "例題市"])]]);
+  const aliases = new Map([[muniKey("01", "模擬市西区"), new Map([["甲埇", "甲そね"]])]]);
+  const index = buildCoverage(rows, munis, new Map(), aliases);
+  const towns = [
+    town("模擬市西区", "柳通", "0000101"),
+    town("模擬市西区", "二ツ谷", "0000102"),
+    town("模擬市西区", "甲そね", "0000103"),
+    town("模擬市西区", "架空町", "0000104"),
+    town("例題市", "乙町", "0000105"),
+  ];
+  const got = new Map(resolvePostal(towns, index).map((p) => [p.postalCode, p]));
+
+  it("丁目と方角で挙げた町は、丁目で分かれる町として候補を複数にする", () => {
+    expect(got.get("0000101")).toMatchObject({
+      candidates: ["01-1", "01-2"],
+      reasons: ["split-by-chome"],
+    });
+  });
+  it("ッ/ツ の違いと、確かめた表記の対応（甲埇 → 甲そね）で照合する", () => {
+    expect(got.get("0000102")).toMatchObject({ candidates: ["01-1"], reasons: ["town"] });
+    expect(got.get("0000103")).toMatchObject({ candidates: ["01-1"], reasons: ["town"] });
+  });
+  it("番地で限った支所の管内は、町名では判別できない", () => {
+    expect(got.get("0000105")).toMatchObject({
+      candidates: ["01-1", "01-2"],
+      reasons: ["split-by-office"],
+    });
+  });
+  it("別表の町名が郵便番号データに当たらないものを返す", () => {
+    expect(unmatchedTownRefs(index, towns)).toEqual([]);
+    expect(
+      unmatchedTownRefs(
+        index,
+        towns.filter((t) => t.town !== "架空町"),
+      ),
+    ).toEqual([{ muni: "01:模擬市西区", district: "01-1", raw: "架空町" }]);
   });
 });
 
