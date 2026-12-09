@@ -1,0 +1,13 @@
+---
+/**
+ * 連絡先のメールアドレスへのリンク。
+ * 配信の途中で Cloudflare の「メールアドレスの難読化」に書き換えられないよう、<!--email_off--> で囲む
+ * （書き換えられると、JavaScript なしではアドレスが読めず、Cloudflare のスクリプトがページに足される）
+ */
+interface Props {
+  email: string;
+}
+const { email } = Astro.props;
+---
+
+<Fragment set:html="<!--email_off-->" /><a href={`mailto:${email}`}>{email}</a><Fragment set:html="<!--/email_off-->" />
