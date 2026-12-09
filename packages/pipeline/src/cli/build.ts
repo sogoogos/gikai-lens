@@ -12,6 +12,8 @@
  *   ない（manifest.json がない）・読めない・サンプルデータのときは止める（#44）。
  * --first-run：前回のデータがない状態から初めて作る（人の ID を m1 から付ける）。前回のデータがあるときは使えない。
  * --notes <file>：人が確かめてほしい注意を Markdown で書き出す（夜間の取り込みの Pull Request の差分の報告に足す）。
+ * --fallbacks <file>：取り込みに失敗して前回のデータのまま進んだ部分を書き出す（なければ空）。
+ *   夜間の取り込みは、これが空でなければ最後に実行を失敗にする（差分がなく Pull Request ができない晩にも気づけるように）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
  * --pending <dir>：マージ前の夜間のデータ（data/nightly の data/normalized）。値は使わず、議員プロフィールが
  *   main と違う議員を、週1回の日でなくても取り直すためだけに使う（夜間の更新で、変更が翌晩に消えないように。#45）。
@@ -33,7 +35,7 @@ import {
 import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
-import { buildFundOrgsFromSite, FUND_ORG_SOURCE_ID } from "../build/fund-orgs.ts";
+import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
 import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
 import {
   buildShugiinMembersFromSite,
@@ -115,6 +117,7 @@ const { values: args } = parseArgs({
     prev: { type: "string", default: "data/normalized" },
     "first-run": { type: "boolean", default: false },
     notes: { type: "string" },
+    fallbacks: { type: "string" },
     "all-profiles": { type: "boolean", default: false },
     pending: { type: "string" },
     "all-speeches": { type: "boolean", default: false },
@@ -164,6 +167,8 @@ const fetcher = new PoliteFetcher({
 const problems: string[] = [];
 /** 人が確かめてほしい注意（取り込みは止めない。--notes で書き出し、差分の報告に足す） */
 const reviewNotes: string[] = [];
+/** 取り込みに失敗して前回のデータのまま進んだ部分（--fallbacks で書き出す。夜間の取り込みは最後に失敗にする） */
+const fallbacks: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
 };
@@ -636,34 +641,16 @@ for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
 // 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）。
-// まだ画面に出していないので、取り込みに失敗しても止めず、前回のデータのまま進む（議員や役職の更新を止めない）
-const fund = await (async () => {
-  const fallback = (reason: string) => {
-    const currentIds = new Set(hered.people.map((p) => p.id));
-    const orgs = (prevDs?.politicalOrganizations ?? []).filter((o) => currentIds.has(o.personId));
-    reviewNotes.push(
-      `議員の資金管理団体の取り込みに失敗したので、前回のデータのまま（${orgs.length}人）にした。名簿のページや PDF の形が変わっていないか確かめる：${reason}`,
-    );
-    const sources =
-      orgs.length > 0 ? (prevDs?.sources ?? []).filter((s) => s.id === FUND_ORG_SOURCE_ID) : [];
-    return { orgs, sources };
-  };
-  try {
-    const fo = await buildFundOrgsFromSite(fetcher, repoRoot, {
-      people: hered.people,
-      memberships: shugiinMemberships,
-      districts: out.districts,
-    });
-    if (fo.problems.length > 0) return fallback(fo.problems.slice(0, 5).join(" / "));
-    console.log(
-      `\n議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${fo.orgs.filter((o) => o.filedWith.kind === "minister").length}・都道府県届出 ${fo.orgs.filter((o) => o.filedWith.kind === "prefecture").length}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（参議院の議員のデータを取り込むまで使わない）`,
-    );
-    for (const w of fo.warnings) reviewNotes.push(`議員の資金管理団体：${w}`);
-    return { orgs: fo.orgs, sources: fo.sources };
-  } catch (e) {
-    return fallback(e instanceof Error ? (e.message.split("\n")[0] ?? "") : String(e));
-  }
-})();
+// 失敗しても止めず、前回のデータのまま進む（buildFundOrgsOrKeepPrevious）
+const fund = await buildFundOrgsOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  prevDs ? { orgs: prevDs.politicalOrganizations, sources: prevDs.sources } : null,
+);
+if (fund.summary) console.log(`\n${fund.summary}`);
+reviewNotes.push(...fund.notes);
+if (fund.fallback) fallbacks.push(fund.fallback);
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
@@ -724,6 +711,11 @@ if (args.notes)
   await writeFile(
     resolve(repoRoot, args.notes),
     reviewNotes.length > 0 ? `${reviewNotes.map((n) => `- ${n}`).join("\n")}\n` : "",
+  );
+if (args.fallbacks)
+  await writeFile(
+    resolve(repoRoot, args.fallbacks),
+    fallbacks.length > 0 ? `${fallbacks.join("\n")}\n` : "",
   );
 const reloaded = await loadDataset(outDir);
 const again = [...checkIntegrity(reloaded, refDate), ...checkPageLastmod(reloaded, refDate)];

@@ -1,6 +1,12 @@
-import type { District, Membership, Person } from "@gikai-lens/schema";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { District, Membership, Person, PoliticalOrganization } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
+import { buildFundOrgsOrKeepPrevious, FUND_ORG_SOURCE_ID } from "../src/build/fund-orgs.ts";
+import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildFundOrgs, districtMatches } from "../src/normalize/fund-orgs.ts";
+import { generateSampleDataset } from "../src/sample/generate.ts";
 import {
   fillUnreadable,
   findFundOrgListLink,
@@ -250,5 +256,65 @@ describe("名簿の行を、いまの衆議院議員に結び付ける", () => {
     });
     expect(r.warnings.join("\n")).toContain("m1 の選挙区（架空県第1区）と合わない");
     expect(r.problems.join("\n")).toContain("届出先「架空州」が都道府県名でない");
+  });
+});
+
+describe("取り込みに失敗したら、前回のデータのまま進む", () => {
+  const sample = generateSampleDataset();
+  const [first] = sample.people;
+  if (!first) throw new Error("サンプルに議員がいない");
+  const roster = {
+    id: FUND_ORG_SOURCE_ID,
+    url: "https://example.go.jp/meibo.pdf",
+    title: "架空の政治団体名簿",
+    publisher: "架空の省",
+    retrievedAt: "2026-12-01",
+    licenseId: "pdl-1.0" as const,
+  };
+  const org = (personId: string): PoliticalOrganization => ({
+    id: `fund-org-${personId}`,
+    personId,
+    kind: "fund-management",
+    name: "架空会",
+    filedWith: { kind: "minister" },
+    sourceId: FUND_ORG_SOURCE_ID,
+  });
+  // 名簿のページの取得が 404 で失敗する。取得した原本の置き場所は一時ディレクトリ
+  const failing = () =>
+    new PoliteFetcher({
+      sleepImpl: async () => {},
+      retries: 0,
+      fetchImpl: (async () => new Response("x", { status: 404 })) as typeof fetch,
+    });
+  const ctx = {
+    people: sample.people,
+    memberships: sample.memberships,
+    districts: sample.districts,
+  };
+
+  it("前回の団体（いまの議員の分だけ）と前回の名簿の出典を残し、失敗の理由を返す", async () => {
+    const out = await buildFundOrgsOrKeepPrevious(
+      failing(),
+      mkdtempSync(join(tmpdir(), "fund-orgs-")),
+      ctx,
+      { orgs: [org(first.id), org("m99999")], sources: [roster, ...sample.sources.slice(0, 1)] },
+    );
+    expect(out.orgs.map((o) => o.personId)).toEqual([first.id]);
+    expect(out.sources.map((s) => s.id)).toEqual([FUND_ORG_SOURCE_ID]);
+    expect(out.fallback).toMatch(/取り込みに失敗したので、前回のデータのまま（1人）/);
+    expect(out.notes).toEqual([out.fallback]);
+    expect(out.summary).toBeNull();
+  });
+
+  it("前回のデータがなければ、団体も出典もなしで進む", async () => {
+    const out = await buildFundOrgsOrKeepPrevious(
+      failing(),
+      mkdtempSync(join(tmpdir(), "fund-orgs-")),
+      ctx,
+      null,
+    );
+    expect(out.orgs).toEqual([]);
+    expect(out.sources).toEqual([]);
+    expect(out.fallback).toMatch(/前回のデータのまま（0人）/);
   });
 });
