@@ -6,7 +6,7 @@
  * - ん は常に n
  * - っ は次の子音を重ねる（ch の前は t）
  *
- * 長音の判断が読みの区切りに左右される語（長音のあとに母音が続く・語末の「o＋お」）は
+ * 長音の判断が読みの区切りに左右される語（長音のあとに母音が続く・「o＋お」・「u＋う」・「o＋う＋ち」）は
  * uncertainRomajiWords で返す。取り込みの差分の報告に出して、人が確かめる。
  *
  * slug は初回付与時にだけ使い、以後はデータに保存した値を使う（改名や規則変更で URL を変えない）。
@@ -99,7 +99,15 @@ function convertWord(word: string): { romaji: string; uncertain: boolean } {
       ((prev.endsWith("o") && (s === "u" || s === "o")) || (prev.endsWith("u") && s === "u"));
     if (longVowel) {
       const wordEndOo = next === undefined && s === "o"; // ひろお
-      if (wordEndOo || (next !== undefined && VOWELS.has(next))) uncertain = true;
+      // 語の切れ目でも同じ形になるもの（人が確かめる）：長音のあとに母音が続く（こう＋いち／いの＋うえ）、
+      // 「o＋お」（おお＋の／とよ＋おか）、「u＋う」（ゆう＋き／まつ＋うら）、「o＋う＋ち」（こう＋ち／ほりの＋うち）
+      if (
+        (next !== undefined && VOWELS.has(next)) ||
+        s === "o" ||
+        prev.endsWith("u") ||
+        next === "chi"
+      )
+        uncertain = true;
       const keep = wordEndOo || (s === "u" && next === "e"); // いのうえ
       if (!keep) {
         absorbed = true;

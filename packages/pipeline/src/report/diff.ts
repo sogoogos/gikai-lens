@@ -320,7 +320,7 @@ export function diffReport(
           ...(uncertainSlugs.length > 0
             ? [
                 "",
-                "新しい議員の URL のうち、ローマ字の長音（こう＋いち → koichi、いの＋うえ → inoue など）を、かなの形だけで決めたもの。URL はあとから変えないので、マージの前に確かめる。違っていたら `data/normalized/people/{ID}.json` の `slug` を直し、`pnpm data:lastmod data/normalized` を実行する：",
+                "新しい議員の URL のうち、ローマ字の長音（こう＋いち → koichi、いの＋うえ → inoue など）を、かなの形だけで決めたもの。URL はあとから変えないので、マージの前に確かめる。違っていたら `data/normalized/people/{ID}.json` の `slug` を直し、`pnpm data:lastmod data/normalized` を実行して、その日のうちにマージする（夜間の取り込みは毎晩このブランチを作り直すので、マージの前に次の晩が来ると直した URL が元に戻る）：",
                 ...uncertainSlugs,
               ]
             : []),

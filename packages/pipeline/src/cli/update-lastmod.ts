@@ -15,7 +15,7 @@ if (!dir) {
   process.exit(2);
 }
 
-// 日本時間の今日（YYYY-MM-DD）
+// 日本時間の今日（YYYY-MM-DD）。取り込み（build.ts）の「今日」はまだ UTC で、0時〜9時は1日ずれる（#52 で日本時間にそろえる）
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
 
 try {
