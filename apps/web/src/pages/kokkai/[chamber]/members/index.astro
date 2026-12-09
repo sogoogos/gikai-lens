@@ -73,12 +73,15 @@ const pending = !hasMemberData(chamber);
 </EntityPage>
 
 <script>
+  import { normalizeForFilter } from "../../../../lib/text-filter.ts";
+
   // 入力はこのページの中だけで使い、どこにも送信しない
   const input = document.querySelector<HTMLInputElement>("[data-member-filter]");
   const status = document.querySelector<HTMLElement>("[data-filter-status]");
   const rows = [...document.querySelectorAll<HTMLTableRowElement>("tr[data-q]")];
   input?.addEventListener("input", () => {
-    const q = input.value.trim();
+    // 表の data-q と同じように、文字の種類をそろえてから照合する（全角・半角、空白、カタカナとひらがな）
+    const q = normalizeForFilter(input.value);
     let shown = 0;
     for (const row of rows) {
       const hit = q === "" || (row.dataset.q ?? "").includes(q);

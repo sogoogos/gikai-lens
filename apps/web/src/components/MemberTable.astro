@@ -3,6 +3,7 @@
 import type { LensPredicate, Membership } from "@gikai-lens/schema";
 import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
 import { NO_DATA } from "../lib/format.ts";
+import { normalizeForFilter } from "../lib/text-filter.ts";
 import { urls } from "../lib/urls.ts";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
   captionHidden?: boolean;
 }
 const { members, extra = null, caption, captionHidden = false } = Astro.props;
+// 行の data-q（議員一覧の絞り込み）は、表に出ている文字（氏名・ふりがな・会派の略称・選挙区）を、文字の種類をそろえて入れる
 
 const extraHeader: Partial<Record<LensPredicate, string>> = {
   hereditary: "親族の公職経験",
@@ -62,7 +64,7 @@ function extraCell(m: Membership): string {
           const f = factionOf(m);
           const d = districtOf(m);
           return (
-            <tr data-q={[p.name.value, p.nameKana.value, f?.name, d?.name].filter(Boolean).join(" ")}>
+            <tr data-q={normalizeForFilter([p.name.value, p.nameKana.value, f?.shortName, d?.name].filter(Boolean).join(" "))}>
               <th scope="row" class="name">
                 <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
                 <span class="kana sub">{p.nameKana.value ?? ""}</span>
