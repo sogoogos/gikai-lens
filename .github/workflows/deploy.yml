@@ -2,11 +2,15 @@ name: サイトの公開
 
 # CI が通った main を、Cloudflare Pages に公開する。
 # 実データ（data/normalized）のビルド（検索エンジンに載せる。決定事項17）。
-# 必要な設定（Settings → Secrets and variables → Actions）：
-#   Secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
-#   Variables：SITE_URL（公開アドレス。https://gikai-lens.org）
-#              OPERATOR_NAME・CONTACT_EMAIL（運営者情報の屋号と連絡先。ないときは公開しない）
-#              CF_WEB_ANALYTICS_TOKEN（Cloudflare Web Analytics のトークン。ないときは解析のビーコンを入れない）
+# 必要な設定：
+#   Environment「production」（Settings → Environments）：
+#     Deployment branches and tags を main だけにする（ほかのブランチから起動した実行は、このトークンを使えない）
+#     Environment secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
+#     リポジトリの Secrets には置かない（置くと、このファイルの古い版を持つブランチから使えてしまう）
+#   Variables（Settings → Secrets and variables → Actions）：
+#     SITE_URL（公開アドレス。https://gikai-lens.org）
+#     OPERATOR_NAME・CONTACT_EMAIL（運営者情報の屋号と連絡先。ないときは公開しない）
+#     CF_WEB_ANALYTICS_TOKEN（Cloudflare Web Analytics のトークン。ないときは解析のビーコンを入れない）
 #
 # 2つのジョブに分けている。サイトのビルドで動くコード（依存パッケージを含む）に、Cloudflare のトークンを渡さないため：
 #   build  … 依存パッケージを入れてサイトをビルドする。Secrets は使わない
@@ -32,9 +36,10 @@ env:
 jobs:
   build:
     name: ビルド
-    # 自分のリポジトリの main への push で CI が通ったときだけ（Pull Request では公開しない）
+    # 自分のリポジトリの main への push で CI が通ったときだけ（Pull Request では公開しない）。
+    # 手動の起動も main からだけ（ほかのブランチの中身を公開しない）
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
@@ -91,6 +96,8 @@ jobs:
   deploy:
     name: Cloudflare Pages に送る
     needs: build
+    # Cloudflare のトークンは Environment「production」にだけ置く。main から起動した実行だけが使える
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -103,7 +110,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定してください"
+            echo "::error::Environment「production」の Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定してください"
             exit 1
           fi
 
