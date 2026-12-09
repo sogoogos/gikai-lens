@@ -1,19 +1,25 @@
 ---
 import EntityPage from "../../components/EntityPage.astro";
-import { ds } from "../../lib/data.ts";
+import { ds, PARTY_PENDING_NOTE, partyDataPending, shugiin } from "../../lib/data.ts";
 import { urls } from "../../lib/urls.ts";
 ---
 
 <EntityPage
   title="政党の一覧｜議会レンズ"
-  description="国会に議席を持つ政党の一覧。"
+  description={partyDataPending ? `国会に議席を持つ政党の一覧（準備中）。${PARTY_PENDING_NOTE}。` : "国会に議席を持つ政党の一覧。"}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "政党", href: urls.parties() },
   ]}
   heading="政党"
-  lead="掲載順は名前の五十音順です"
+  lead={partyDataPending ? `準備中です。${PARTY_PENDING_NOTE}。` : "掲載順は名前の五十音順です"}
+  noindex={partyDataPending}
 >
+  {partyDataPending ? (
+  <section class="card">
+    <p>議員の所属は、衆議院が公表している会派で示しています。会派の一覧は<a href={urls.factions(shugiin)}>衆議院の会派</a>から見られます。</p>
+  </section>
+  ) : (
   <section class="card">
     <ul class="list">
       {
@@ -28,6 +34,7 @@ import { urls } from "../../lib/urls.ts";
       }
     </ul>
   </section>
+  )}
 </EntityPage>
 
 <style>

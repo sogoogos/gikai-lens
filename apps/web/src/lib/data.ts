@@ -139,6 +139,14 @@ export function factionOf(m: Membership): Faction | null {
   return a ? (factionById.get(a.factionId) ?? null) : null;
 }
 
+/**
+ * 政党のデータを載せていない（実データ。政党の所属の出典を決めるまで）。
+ * このあいだは、議員ページの政党と政党の役職、政党の一覧を「準備中」と出す（決定事項29）
+ */
+export const partyDataPending = ds.parties.length === 0;
+/** 政党のデータが準備中のときの説明 */
+export const PARTY_PENDING_NOTE = "政党の所属は、出典を決めてから載せます";
+
 export function partyOf(m: Membership): Party | null {
   const a = currentAffiliation(m);
   return a?.partyId ? (partyById.get(a.partyId) ?? null) : null;
