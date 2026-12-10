@@ -22,6 +22,7 @@ import {
   classifyPage,
   findTotalBand,
   incomeHeading,
+  pageMarker,
   rowsOf,
 } from "../src/funds/pages.ts";
 import { publicationIngested } from "../src/funds/publications.ts";
@@ -242,6 +243,55 @@ describe("ページの見分け", () => {
     expect(classifyPage(page([line(40, "(その13)"), line(90, "(1)支出の総括衣")]), 12).kind).toBe(
       "other",
     );
+  });
+
+  it("見出しが読み違えられても、ページの上の印（その3〜その6）で収入の項目を見分ける", () => {
+    // 見出しの1字の読み違い（「収入」の「入」・「機関紙誌」の「機」・「借入金」の「金」）
+    expect(
+      classifyPage(
+        page([line(40, "(その3)"), line(90, "(3)機関紙誌の発行その他の事業による収＊")]),
+      ),
+    ).toEqual({ kind: "income", section: 3 });
+    expect(classifyPage(page([line(40, "(その4)"), line(90, "借入")]))).toEqual({
+      kind: "income",
+      section: 4,
+    });
+    // 見出しが読めず、印だけ（全角の数字も）
+    expect(classifyPage(page([line(40, "（その６）")]))).toEqual({ kind: "income", section: 6 });
+    // 印が その3〜その6 でなければ、見出しがなくても収入の項目にしない
+    for (const m of ["(その2)", "(その7)", "(その10)", "(その13)", "(その1)"])
+      expect(classifyPage(page([line(40, m)])).kind).not.toBe("income");
+    expect(pageMarker("(その13)")).toBe(13);
+    expect(pageMarker("その他の収入")).toBeNull();
+  });
+
+  it("見出しが読めても、印が その3〜その6 でない番号なら使わない（その2 の続きのページの「(4)借入金」の行など）", () => {
+    expect(classifyPage(page([line(40, "(その2)"), line(90, "(4)借入金")])).kind).toBe("other");
+    expect(classifyPage(page([line(40, "(その7)"), line(90, "(6)その他の収入")])).kind).toBe(
+      "other",
+    );
+    // 印が その3〜その6 で番号だけ違うときは、見出しを使う（印の数字の読み違い）
+    expect(classifyPage(page([line(40, "(その5)"), line(90, "(6)その他の収入")]))).toEqual({
+      kind: "income",
+      section: 6,
+    });
+    // 印がなければ、これまでどおり見出しで見分ける
+    expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
+  });
+
+  it("印だけで収入の項目とみなしたページも、ページ全体の読みにその項目の見出しがなければ、帯を作らない（何も送らない）", () => {
+    // 寄附の明細のページ（その8）の印を「その3」と読み違えた：上の部分は印だけで、収入の項目になる
+    const top = page([line(40, "(その3)"), line(90, "(8)寄附の内訳")]);
+    expect(classifyPage(top)).toEqual({ kind: "income", section: 3 });
+    // ページ全体の読みには (3) の見出しがないので、小計・合計の行があっても帯を作らない
+    const full = page([
+      line(40, "(その3)"),
+      line(90, "(8)寄附の内訳"),
+      line(200, "見本商事株式会社100,000"),
+      line(820, "この頁の小計100,000"),
+      line(900, "合計100,000"),
+    ]);
+    expect(findTotalBand(full, 3)).toBeNull();
   });
 
   it("その10（…収入のうち特定パーティー…）・資産等・明細のページは、収入の項目にしない", () => {

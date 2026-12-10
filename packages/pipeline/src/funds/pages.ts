@@ -60,6 +60,20 @@ const INCOME_HEADINGS: [RegExp, IncomeSection][] = [
 ];
 
 /**
+ * ページの上の様式の番号の印（「(その6)」「（その６）」）の番号。なければ null。
+ * 「(その13)」「(その10)」のような2けたの番号も読む（収入の項目のページと取り違えないため）
+ */
+export function pageMarker(text: string): number | null {
+  const m = /その\s*([0-9０-９]{1,2})\s*[)）]/.exec(text);
+  if (!m?.[1]) return null;
+  return Number(m[1].replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)));
+}
+
+const INCOME_SECTIONS: readonly IncomeSection[] = [3, 4, 5, 6];
+const asIncomeSection = (n: number | null): IncomeSection | null =>
+  INCOME_SECTIONS.find((s) => s === n) ?? null;
+
+/**
  * 収入の項目の見出しの行（「(3)機関紙誌の発行その他の事業による収入」）なら、その番号。
  * 番号の括弧は読み違えることがある（「(13)」「(@6)」）ので、見出しの前に5字までの文字を許す。
  * 「…による収入のうち特定パーティーの…」（その10）のように続くものは当たらない
@@ -103,11 +117,23 @@ export function classifyPage(top: OcrPage, page?: number): PageKind {
     return { kind: "summary" };
   // 資産等の総括表（その18）にも「借入金」の行がある
   if (all.includes("資産等")) return { kind: "other" };
+  // 収入の項目（その3〜その6）は、ページの上の部分の、項目の見出しと様式の番号の印（「(その6)」）で見分ける（#78 の読み直し）：
+  //   - 見出しが読めれば、その項目。印が その3〜その6 で番号だけ違うときも、見出しを使う（印の数字の読み違い）
+  //   - 見出しが読めても、印が その3〜その6 でない番号なら使わない（例：その2 の続きのページにある「(4)借入金」の行。
+  //     送るページが減る側なので安全）
+  //   - 上の部分で見出しが読めなくても（1字の読み違い・見出しが読めない）、印が その3〜その6 なら、その項目のページとして
+  //     ページ全体を読む。帯を作るのは、ページ全体の読みでその項目の見出しが読めたときだけ（findTotalBand）なので、
+  //     印の読み違いで ほかのページ（寄附の明細など）を取り違えても、見出しがなく、何も送らない
+  const marker = top.lines.map((l) => pageMarker(l.text)).find((n) => n !== null) ?? null;
   for (const l of top.lines) {
     const section = incomeHeading(l.text);
-    if (section) return { kind: "income", section };
+    if (section)
+      return marker === null || asIncomeSection(marker) !== null
+        ? { kind: "income", section }
+        : { kind: "other" };
   }
-  return { kind: "other" };
+  const bySection = asIncomeSection(marker);
+  return bySection ? { kind: "income", section: bySection } : { kind: "other" };
 }
 
 /** 切り出す帯（ページ全体を読んだときのピクセル。y から h の高さ、幅はページ全体） */
