@@ -21,6 +21,7 @@ const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
+const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -278,7 +279,9 @@ for (const chamber of data.chambers) {
 for (const person of data.ds.people) {
   const m = data.primaryMembership(person.id);
   const chamber = data.get(data.chamberById, m.chamberId);
-  const faction = data.factionOf(m);
+  // 議員ページと同じく、元議員は在職の最後の日の会派・「元{院}議員」と書く
+  const affiliation = shownAffiliation(m, data.refDate);
+  const faction = affiliation ? (data.factionById.get(affiliation.factionId) ?? null) : null;
   const district = data.districtOf(m);
   const times = m.timesElected.value;
   jobs.push({
@@ -296,7 +299,7 @@ for (const person of data.ds.people) {
         h(
           "div",
           { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 18 },
-          pill(`${chamber.name}議員${data.isCurrent(m) ? "" : "（前職）"}`),
+          pill(memberLabel(chamber.name, data.isCurrent(m))),
           faction && pill(faction.shortName, PALETTE[faction.colorToken]),
           district && pill(district.name),
           times !== null && pill(`当選${times}回`),
