@@ -4,7 +4,7 @@
  *
  *   pnpm data:funds-latest [--data data/normalized] [--out 結果.json]
  *
- * 結果：{ publication, title, year, publishedOn, indexUrl, ingested }。ingested はその回の一覧をもう読んだか
+ * 結果：{ publication, title, year, publishedOn, indexUrl, ingested }。ingested はその年分の結果がもうあるか
  */
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -32,7 +32,7 @@ const latest = await latestFundsPublication(fetcher, repoRoot);
 const result = {
   ...latest,
   indexUrl: SOUMU_FUNDS.indexUrl(latest.publication),
-  ingested: publicationIngested(ds.sources, latest.publication),
+  ingested: publicationIngested(ds.fundReports, latest),
 };
 console.log(
   `いちばん新しい定期公表：${latest.publication}（${latest.title}）。${result.ingested ? "読み取り済み" : "まだ読んでいない"}`,

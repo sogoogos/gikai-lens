@@ -92,12 +92,18 @@ jobs:
 
       # 総務省の政治資金のページに、まだ読んでいない定期公表の回が出ていないかを確かめる（年に1回、11月ごろに出る）。
       # 読み取り（Claude の API を使う）は、知らせを見た運営者が「政治資金の取り込み」で起動する。
-      # 確かめられなくても、夜間の取り込みは止めない
+      # 確かめられなくても取り込みは続け、前回のデータのまま進んだ部分と同じく、Pull Request を作ったあとで実行を失敗にする
+      # （ページの作りが変わったまま、11月の公表に気づかずに日がたたないように）
       - name: 政治資金の新しい定期公表を確かめる
         run: |
-          if ! pnpm data:funds-latest --out "$RUNNER_TEMP/funds-latest.json"; then
-            echo "::warning::政治資金の定期公表を確かめられませんでした（夜間の取り込みは続けます）"
+          if ! out=$(pnpm --silent data:funds-latest --out "$RUNNER_TEMP/funds-latest.json" 2>&1); then
+            printf '%s\n' "$out" | tail -n 5 | sed 's/^/  /'
             rm -f "$RUNNER_TEMP/funds-latest.json"
+            # 理由は例外の行（Error: …）。なければ最後の行
+            msg=$(printf '%s\n' "$out" | grep -m 1 -E '^[A-Za-z]*Error: ' || printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 1)
+            echo "政治資金の新しい定期公表を確かめられなかった：${msg}" >> "$RUNNER_TEMP/fallbacks.txt"
+          else
+            printf '%s\n' "$out"
           fi
 
       - name: 差分の報告を作り、取り込んだデータと並べて置く
@@ -167,6 +173,10 @@ jobs:
           [ "$(jq -r '.ingested' "$f")" = "false" ] || exit 0
           publication=$(jq -r '.publication' "$f")
           [[ "$publication" =~ ^SS[0-9]{8}$ ]] || { echo "::warning::定期公表の回の書き方が違います"; exit 0; }
+          # 本文に入れる題名は形を確かめ、一覧の URL は回からここで作る（取り込みのジョブの結果をそのまま書かない）
+          published=$(jq -r '.title' "$f")
+          [[ "$published" =~ ^令和[0-9元]+年[0-9]+月[0-9]+日公表\(令和[0-9元]+年分\ 定期公表\)$ ]] || published="（題名の形が違うので省きました）"
+          index_url="https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/${publication}/SG/index.html"
           title="政治資金の定期公表（${publication}）を読み取る"
           if ! existing=$(gh issue list --state all --limit 20 --search "${publication} in:title" --json title --jq '.[].title'); then
             echo "::warning::Issue を探せなかったので、今夜は知らせません"
@@ -180,8 +190,8 @@ jobs:
             echo "総務省の政治資金のページに、まだ読み取っていない定期公表の回が出ました（夜間の取り込みで見つけました）。"
             echo
             echo "- 回：${publication}"
-            echo "- 題名：$(jq -r '.title' "$f")"
-            echo "- 一覧：$(jq -r '.indexUrl' "$f")"
+            echo "- 題名：${published}"
+            echo "- 一覧：${index_url}"
             echo
             echo "読み取るには、Actions の「政治資金の取り込み」を起動してください。定期公表の回を空にすると、この回を読みます。"
             echo "全件でおよそ 0.3 ドルかかります（Claude Haiku 5.5）。はじめは limit を 10 ほどにして試すと安心です。"
@@ -229,7 +239,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -s "$RUNNER_TEMP/out/fallbacks.txt" ]; then
-            echo "::error::取り込みの一部に失敗し、前回のデータのまま進みました。次の内容を確かめてください"
+            echo "::error::取り込みの一部に失敗しました（前回のデータのまま進んだ部分や、確かめられなかったこと）。次の内容を確かめてください"
             # 行の頭をずらして、中身がワークフローのコマンド（:: で始まる行）として読まれないようにする
             sed 's/^/  /' "$RUNNER_TEMP/out/fallbacks.txt"
             exit 1

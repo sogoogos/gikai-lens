@@ -1,5 +1,4 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import type { Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
 import {
@@ -144,13 +143,39 @@ describe("定期公表の回", () => {
     ).toThrow(/公表日が違います/);
   });
 
-  it("その回の一覧の出典があれば、読み取り済みとみなす", () => {
-    const source = {
-      id: "src-soumu-fund-reports-2025",
-      url: "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
-    } as Source;
-    expect(publicationIngested([source], "SS20261127")).toBe(true);
-    expect(publicationIngested([source], "SS20271126")).toBe(false);
+  it("リンクの形が違う新しい回があれば、黙って古い回を選ばずに止める", () => {
+    const old = link(
+      "/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+      "令和8年11月27日公表（令和7年分 定期公表）",
+    );
+    expect(
+      parseFundsPublications(
+        page(
+          old +
+            link(
+              "/senkyo/seiji_s/seijishikin/reports/SS20271126/index.html",
+              "令和9年11月26日公表（令和8年分 定期公表）",
+            ),
+        ),
+      )[0]?.publication,
+    ).toBe("SS20271126");
+    expect(() =>
+      parseFundsPublications(
+        page(
+          old +
+            link(
+              "/senkyo/seiji_s/seijishikin/reports/SS20271126/SG/",
+              "令和9年11月26日公表（令和8年分 定期公表）",
+            ),
+        ),
+      ),
+    ).toThrow(/読めない定期公表のリンク.*SS20271126/);
+  });
+
+  it("その年分の結果が1件でもあれば、読み取り済みとみなす（報告書が見つからない議員がいなくても）", () => {
+    expect(publicationIngested([{ year: 2025 }], { year: 2025 })).toBe(true);
+    expect(publicationIngested([{ year: 2025 }], { year: 2026 })).toBe(false);
+    expect(publicationIngested([], { year: 2025 })).toBe(false);
   });
 });
 

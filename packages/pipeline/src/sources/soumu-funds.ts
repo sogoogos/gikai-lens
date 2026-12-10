@@ -64,11 +64,15 @@ export interface FundsPublication {
   publishedOn: string;
 }
 
-/** 政治資金のページから、定期公表の回を新しい順に読む。1つもなければ止める（ページの作りが変わったとき） */
+/**
+ * 政治資金のページから、定期公表の回を新しい順に読む。
+ * 1つもないとき、読めない題名があるとき、読めなかった定期公表（SS）のリンクがあるときは止める（ページの作りが変わったとき。
+ * 新しい回のリンクの形だけが違って、黙って古い回をいちばん新しいとみなさないように）
+ */
 export function parseFundsPublications(html: string): FundsPublication[] {
   const found = new Map<string, FundsPublication>();
   for (const a of html.matchAll(
-    /<a\s[^>]*href="(?:[^"]*\/)?reports\/(SS\d{8})\/"[^>]*>([\s\S]*?)<\/a>/gi,
+    /<a\s[^>]*href="(?:[^"]*\/)?reports\/(SS\d{8})(?:\/(?:index\.html?)?|\.html?)?"[^>]*>([\s\S]*?)<\/a>/gi,
   )) {
     const publication = a[1] ?? "";
     const title = text(a[2] ?? "").normalize("NFKC");
@@ -83,6 +87,13 @@ export function parseFundsPublications(html: string): FundsPublication[] {
     found.set(publication, { publication, title, year: era(t[4]), publishedOn });
   }
   if (found.size === 0) throw new Error("政治資金のページに定期公表の回がありません");
+  const unread = [...html.matchAll(/href="[^"]*\b(SS\d{8})\b[^"]*"/gi)]
+    .map((m) => m[1] ?? "")
+    .filter((p) => !found.has(p));
+  if (unread.length > 0)
+    throw new Error(
+      `政治資金のページに読めない定期公表のリンクがあります：${[...new Set(unread)].join("、")}`,
+    );
   return [...found.values()].sort((a, b) => (a.publication < b.publication ? 1 : -1));
 }
 

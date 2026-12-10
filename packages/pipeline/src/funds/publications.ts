@@ -2,7 +2,7 @@
  * 総務省の政治資金のページから、いちばん新しい定期公表の回を見つける（#78）。
  * 「政治資金の取り込み」で回を指定しないときと、夜間の取り込みで新しい回が出たかを確かめるときに使う。
  */
-import type { Source } from "@gikai-lens/schema";
+import type { FundReport } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { decodePage } from "../sources/soumu-election.ts";
@@ -22,8 +22,13 @@ export async function latestFundsPublication(
   return latest;
 }
 
-/** その回の一覧をもう読んだか（読んだ回の一覧の出典が sources.json にある） */
-export function publicationIngested(sources: readonly Source[], publication: string): boolean {
-  const url = SOUMU_FUNDS.indexUrl(publication);
-  return sources.some((s) => s.id.startsWith("src-soumu-fund-reports-") && s.url === url);
+/**
+ * その回をもう読んだか（その年分の結果が fund-reports.json に1件でもある）。
+ * 定期公表は年分ごとに1回なので、年分で決める（一覧の出典は「報告書が見つからない」議員がいるときしか残らないので使わない）
+ */
+export function publicationIngested(
+  fundReports: readonly Pick<FundReport, "year">[],
+  publication: Pick<FundsPublication, "year">,
+): boolean {
+  return fundReports.some((r) => r.year === publication.year);
 }
