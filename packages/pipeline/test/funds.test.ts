@@ -1,7 +1,12 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
-import { federationFromEnv, githubIdentityToken } from "../src/funds/client.ts";
+import {
+  createFundsClient,
+  federationFromEnv,
+  githubIdentityToken,
+  isAuthError,
+} from "../src/funds/client.ts";
 import {
   type FundsClient,
   readIncomeBands,
@@ -380,8 +385,40 @@ describe("Claude の API の client（ID 連携）", () => {
       organizationId: "org-1",
       serviceAccountId: "svac_x",
     });
-    expect(federationFromEnv({ ...gha, ACTIONS_ID_TOKEN_REQUEST_URL: undefined })).toBeNull();
     expect(federationFromEnv({ ...gha, ANTHROPIC_FEDERATION_RULE_ID: "" })).toBeNull();
+  });
+
+  it("ルールの ID があるのに組織の ID か GitHub のトークンの取り口がなければ、黙って既定の認証にしない", () => {
+    expect(() => federationFromEnv({ ...gha, ACTIONS_ID_TOKEN_REQUEST_URL: undefined })).toThrow(
+      /id-token: write/,
+    );
+    expect(() => federationFromEnv({ ...gha, ANTHROPIC_ORGANIZATION_ID: "" })).toThrow(
+      /ANTHROPIC_ORGANIZATION_ID/,
+    );
+  });
+
+  it("作るときに1回交換してみて、断られれば読み始める前に止める", async () => {
+    const calls: string[] = [];
+    const fake = (exchange: Response) =>
+      (async (u: URL | string) => {
+        const url = String(u);
+        calls.push(url.startsWith("https://token.example/") ? "github" : url);
+        return url.startsWith("https://token.example/")
+          ? Response.json({ value: `jwt-${calls.length}` })
+          : exchange.clone();
+      }) as unknown as typeof fetch;
+    const denied = new Response(JSON.stringify({ error: "invalid_grant" }), { status: 401 });
+    const e = await createFundsClient(gha, fake(denied)).catch((x: unknown) => x);
+    expect(isAuthError(e)).toBe(true);
+    expect(calls).toEqual(["github", "https://api.anthropic.com/v1/oauth/token"]);
+    calls.length = 0;
+    const ok = Response.json({ access_token: "at", expires_in: 600 });
+    await expect(createFundsClient(gha, fake(ok))).resolves.toBeDefined();
+    expect(calls).toEqual(["github", "https://api.anthropic.com/v1/oauth/token"]);
+  });
+
+  it("認証の誤りだけを、取り込みを止めるものとみなす", () => {
+    expect(isAuthError(new Error("PDF を取れません"))).toBe(false);
   });
 
   it("呼ぶたびに、GitHub から audience を付けて新しい OIDC トークンをもらう", async () => {

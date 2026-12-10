@@ -16,6 +16,7 @@ import { join } from "node:path";
 import type { Dataset, FundReport, FundReportValues, Source } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { isAuthError } from "../funds/client.ts";
 import {
   type FundsClient,
   type IncomeBand,
@@ -353,6 +354,8 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         });
       }
     } catch (e) {
+      // 認証の誤りは、どの団体でも同じく失敗するので止める（総務省から取得し続けない）
+      if (isAuthError(e)) throw e;
       // 取得や読み取りに失敗したものは書かない（次に動かしたときに読み直す）
       log({ status: "error", detail: e instanceof Error ? e.message : String(e) });
     } finally {

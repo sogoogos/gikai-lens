@@ -53,7 +53,7 @@ const result = await buildFundReports(ds, {
   repoRoot,
   publication: args.publication,
   today,
-  client: args["dry-run"] ? null : createFundsClient(),
+  client: args["dry-run"] ? null : await createFundsClient(),
   ...(args.limit ? { limit: Number(args.limit) } : {}),
   ...(args.only ? { only: new Set(args.only.split(",")) } : {}),
   redo: args.redo,
@@ -63,6 +63,11 @@ const report = reportMarkdown(result);
 console.log(report);
 if (args.report) await writeFile(resolve(args.report), report);
 if (args["dry-run"]) process.exit(0);
+// どの団体も読めずに失敗だけなら、成功の扱いで終わらせない（Pull Request ができないまま緑になるのを防ぐ）
+if (result.reports.length === 0 && result.logs.some((l) => l.status === "error")) {
+  console.error("どの団体も読めませんでした（上の error を見てください）");
+  process.exit(1);
+}
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
 const replaced = new Set(result.reports.map((r) => r.id));

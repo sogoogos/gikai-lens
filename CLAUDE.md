@@ -117,7 +117,7 @@ type Sourced<T> = {
 3. **差分レポート**：前回からの変更点を Markdown で出力。
 4. **人の確認**：GitHub Actions の夜間ジョブは **Pull Request を作るだけ**。自動マージしない。私がレビューしてからマージする。
 5. **政治資金PDFのLLM抽出**：
-   - Anthropic API（Claude Haiku 5.5、モデルID `claude-haiku-5-5`）で構造化出力。APIキーは GitHub Actions の Secrets に置く。
+   - Anthropic API（Claude Haiku 5.5、モデルID `claude-haiku-5-5`）で構造化出力。GitHub Actions からは ID 連携（Workload Identity Federation）でつなぎ、APIキーを保管しない（決定事項31。2026-12-10 に Secrets のAPIキーから変更）。
    - 抽出後に **合計値の照合**（内訳の合計＝報告書記載の合計）を必ず行い、一致しないものはフラグを立てて公開しない。
    - 個人寄附者名は抽出段階で破棄する（保存もしない）。
    - 抽出結果には「原本PDFの該当ページ」へのリンクを残す。
