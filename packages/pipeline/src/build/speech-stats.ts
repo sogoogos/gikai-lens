@@ -1,5 +1,5 @@
 /**
- * 国会会議録の API から、衆議院議員の発言件数を作る（取得・集計）。docs/plan.md の決定事項24。
+ * 国会会議録の API から、国会議員（衆議院・参議院）の発言件数を作る（取得・集計）。docs/plan.md の決定事項24。
  *
  * - 議員ごとに、いまの任期の始まりから今日までの発言を、新しい順に100件ずつ取得し、すべて数え直す
  *   （会議録は数週間遅れて公開されるので、前回より後の日付だけを足していく方法では取りこぼす）
@@ -21,9 +21,9 @@ import { canonicalJson } from "@gikai-lens/core";
 import { type Membership, type Person, type Source, SpeechStats } from "@gikai-lens/schema";
 import type { SpeakerAlias } from "../curated/speech-speaker.ts";
 import { FetchError, type PoliteFetcher } from "../fetch/http.ts";
-import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import {
   buildSpeechStats,
+  houseOf,
   type MemberSpeechStats,
   speechSourceId,
   unknownSpeechStats,
@@ -159,7 +159,7 @@ export async function buildSpeechStatsFromApi(
   const prevSources = new Map(ctx.prev.sources.map((s) => [s.id, s]));
   const personById = new Map(ctx.people.map((p) => [p.id, p]));
   const members = ctx.memberships
-    .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
+    .filter((m) => m.to === null)
     .flatMap((membership) => {
       const person = personById.get(membership.personId);
       return person ? [{ person, membership }] : [];
@@ -269,7 +269,7 @@ export async function buildSpeechStatsFromApi(
         if (other) {
           built = unknownSpeechStats(
             { person, membership, until: ctx.today },
-            `会議録の読み「${other.speakerYomi ?? "なし"}」が、衆議院のサイトのふりがなと違うため、確かめるまで数えていない`,
+            `会議録の読み「${other.speakerYomi ?? "なし"}」が、${houseOf(membership.chamberId)}のサイトのふりがなと違うため、確かめるまで数えていない`,
           );
           warnings.push(
             `${who}：会議録の読み「${other.speakerYomi}」がふりがなと違う（件数はデータなし）`,

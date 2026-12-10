@@ -267,6 +267,7 @@ const breadcrumbs = [
           <dt>当選の方法</dt>
           <dd>
             {membership.electedVia.value ? electedViaLabel[membership.electedVia.value] : NO_DATA}
+            {membership.electedVia.note && <span class="sub small">{noteOf(membership.electedVia)}</span>}
             <Cite c={c} sourceId={membership.electedVia.sourceId} />
           </dd>
           <dt>当選回数</dt>
@@ -289,17 +290,20 @@ const breadcrumbs = [
               NO_DATA
             )}
           </dd>
-          {
-            election && (
-              <>
-                <dt>当選した選挙</dt>
-                <dd>
+          <dt>当選した選挙</dt>
+          <dd>
+            {
+              election ? (
+                <>
                   {election.name}（{formatDate(election.date)}）
                   <Cite c={c} sourceId={election.sourceId} />
-                </dd>
-              </>
-            )
-          }
+                </>
+              ) : (
+                // 補欠選挙で当選した議員など（補欠選挙は、選挙のデータとして取り込んでいない）。項目は出して「データなし」と書く
+                NO_DATA
+              )
+            }
+          </dd>
           {
             candidateRows.length > 0 && (
               <>

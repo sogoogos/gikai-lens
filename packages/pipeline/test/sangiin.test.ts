@@ -1,0 +1,546 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { District, Election } from "@gikai-lens/schema";
+import { describe, expect, it } from "vitest";
+import {
+  buildSangiinFromSite,
+  jstHour,
+  previousSangiin,
+  SANGIIN_HOST_INTERVAL,
+  sangiinFetchAllowed,
+} from "../src/build/sangiin.ts";
+import { PoliteFetcher } from "../src/fetch/http.ts";
+import { buildSangiinCommittees } from "../src/normalize/sangiin-committees.ts";
+import {
+  buildSangiinMembers,
+  councillorDistrictKey,
+  SANGIIN_SOURCE_IDS,
+  termStart,
+} from "../src/normalize/sangiin-members.ts";
+import type { Fetched } from "../src/normalize/shugiin-members.ts";
+import {
+  findMemberPages,
+  listedName,
+  parseCommitteeIndex,
+  parseCouncilIndex,
+  parseCouncillorFactionCounts,
+  parseCouncillorList,
+  parseCouncillorProfile,
+  parseCouncillorRoster,
+  parseElectedYears,
+  parseFactionNames,
+  parseOfficers,
+  parseResearchIndex,
+} from "../src/sources/sangiin.ts";
+import { birthFromCareer } from "../src/sources/shugiin.ts";
+
+// 参議院のサイトと同じ作りの、架空の議員・会派のページ
+const O = "https://www.sangiin.go.jp";
+const GIIN = `${O}/japanese/joho1/kousei/giin/222/giin.htm`;
+
+const index = `<ul>
+<li><a href="/japanese/joho1/kousei/giin/222/yakuin.htm">参議院役員等一覧</a></li>
+<li><a href="/japanese/joho1/kousei/giin/222/giin.htm">議員一覧（５０音順）</a></li>
+<li><a href="/japanese/joho1/kousei/giin/222/giinsu.htm">会派別所属議員数一覧</a></li>
+<li><a href="/japanese/joho1/kousei/giin/kaiha/kaiha222.htm">参議院会派名一覧</a></li>
+</ul>`;
+
+const listRow = (href: string, name: string, kana: string, f: string, d: string, term: string) =>
+  `<tr><td><a href="../profile/${href}.htm" class="Graylink">${name}</a></td><td>${kana}</td><td>${f}</td><td>${d}</td><td>${term}</td><td>&nbsp;</td></tr>`;
+const list = `<p>令和8年12月8日現在&nbsp;</p>
+<table class="list" summary="議員一覧（50音順）">
+<tr><th scope="col">&nbsp;</th><th scope="col">議員氏名</th><th scope="col">読み方</th><th scope="col">会派</th><th scope="col">選挙区</th><th scope="col">任期満了</th><th scope="col">&nbsp;</th></tr>
+<tr><th scope="row" rowspan="3"><b>あ</b></th>
+${listRow("9000001", "架空　　一郎", "かくう　いちろう", "架空", "比例", "令和10年7月25日")}
+${listRow("9000002", "見本　はなこ[見本　　花子]", "みほん　はなこ", "架空", "鳥取・島根", "令和13年7月28日")}
+${listRow("9000003", "試験　　次郎", "しけん　じろう", "無所属", "東京", "令和13年7月28日")}
+</table>`;
+
+const factionNames = `<table><tr><th>会派名</th><th>略称</th></tr>
+<tr><td>架空党・無所属の会</td><td>架空</td></tr>
+<tr><td>各派に属しない議員</td><td>無所属</td></tr>
+<!-- <tr><td>昔の会派</td><td>昔</td></tr> -->
+</table>`;
+
+const countRow = (label: string, cells: string[]) =>
+  `<tr><th id="b0">${label}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+const factionCounts = `<p>令和8年12月8日現在&nbsp;</p>
+<table class="list" summary="会派別所属議員数">
+<tr><th colspan="2">&nbsp;</th><th colspan="3">令和10年7月25日任期満了</th><th colspan="3">令和13年7月28日任期満了</th></tr>
+${countRow("架空党・無所属の会", ["2(1)", "1(0)", "0(0)", "1(0)", "0(0)", "1(1)", "1(1)"])}
+${countRow("各派に属しない議員", ["1(0)", "0(0)", "0(0)", "0(0)", "0(0)", "1(0)", "1(0)"])}
+${countRow("合計", ["3(1)", "1(0)", "0(0)", "1(0)", "0(0)", "2(1)", "2(1)"])}
+${countRow("欠員", ["1", "0", "1", "1", "0", "0", "0"])}
+${countRow("総定数", ["4", "1", "1", "2", "0", "2", "2"])}
+</table>`;
+
+const officers = `<p>令和8年12月8日現在</p><table summary="参議院役員等一覧">
+<tr><th id="a01" colspan="2">議長</th><td><a href="../profile/9000003.htm">試験　　次郎</a></td><td>無所属</td><td>&nbsp;</td></tr>
+<tr><th id="b03" rowspan="1">常任委員長</th><th id="a03">内閣委員長</th><td><a href="../profile/9000001.htm">架空　　一郎</a></td><td>架　空</td><td>&nbsp;</td></tr>
+</table>`;
+
+const profile = (o: {
+  name: string;
+  faction: string;
+  kind?: string;
+  from: string;
+  years: string;
+  times: number;
+  term: string;
+  career: string;
+}) => `<div id="contents"><div id="profile-data">
+<h1 class="profile-name">${o.name}</h1>
+<dl class="profile-detail"><dt>所属会派</dt><dd>${o.faction}</dd></dl>
+<dl class="profile-detail"><dt>選挙種類／選挙区・比例区／当選年／当選回数／任期満了</dt><dd>${o.kind ?? "通常選挙"}／${o.from}／${o.years}／当選 ${o.times} 回／${o.term}</dd></dl>
+<dl class="profile-detail"><dt>参議院における役職等一覧</dt><dd>令和8年12月8日現在<br>内閣委員会<br></dd></dl>
+</div><p class="profile2">${o.career}</p></div>`;
+const profiles: Record<string, string> = {
+  "9000001": profile({
+    name: "架空　一郎（かくう　いちろう）",
+    faction: "架空党・無所属の会",
+    from: "比例代表選出",
+    years: "令和4年",
+    times: 1,
+    term: "令和10年7月25日",
+    career: "　昭和５０年９月架空県生まれ。架空大学卒業、通商産業省入省。",
+  }),
+  "9000002": profile({
+    name: "見本　はなこ（みほん　はなこ）",
+    faction: "架空党・無所属の会",
+    from: "選挙区（鳥取県・島根県）選出",
+    years: "平成31年、令和7年",
+    times: 2,
+    term: "令和13年7月28日",
+    career: "　見本県出身。会社員。",
+  }),
+  "9000003": profile({
+    name: "試験　次郎（しけん　じろう）",
+    faction: "各派に属しない議員",
+    from: "選挙区（東京都）選出",
+    years: "令和7年",
+    times: 1,
+    term: "令和13年7月28日",
+    career: "　１９６０年１月２日架空市に生まれる。",
+  }),
+};
+
+describe("参議院のサイトのページを読む", () => {
+  it("議員情報のページから、議員一覧などのページをリンクの名前で探す", () => {
+    const pages = findMemberPages(index, `${O}/jpn/gikai/giin_index.html`);
+    expect(pages.list).toBe(GIIN);
+    expect(pages.factionNames).toBe(`${O}/japanese/joho1/kousei/giin/kaiha/kaiha222.htm`);
+    expect(() => findMemberPages(index.replace("参議院会派名一覧", "会派"), GIIN)).toThrow(
+      /参議院会派名一覧/,
+    );
+  });
+
+  it("議員一覧：氏名は通称（本名「[…]」は読まない）、選挙区・任期満了・紹介ページ", () => {
+    const l = parseCouncillorList(list, GIIN);
+    expect(l.asOf).toBe("2026-12-08");
+    expect(l.members).toHaveLength(3);
+    expect(l.members[1]).toEqual({
+      name: "見本 はなこ",
+      nameKana: "みほん はなこ",
+      factionShort: "架空",
+      district: "鳥取・島根",
+      termEnds: "2031-07-28",
+      profileUrl: `${O}/japanese/joho1/kousei/giin/profile/9000002.htm`,
+    });
+    expect(listedName("見本　はなこ[見本　　花子]")).toBe("見本 はなこ");
+    // 読めないときの文に、氏名の欄（本名）を入れない（取り込みのログは公開される）
+    const broken = list.replace("見本　はなこ[見本　　花子]", "見本　はなこ[見本　　花子");
+    expect(() => parseCouncillorList(broken, GIIN)).toThrow(
+      /議員一覧の2行目（\.\.\/profile\/9000002\.htm）：氏名の欄を読めません/,
+    );
+    try {
+      parseCouncillorList(broken, GIIN);
+    } catch (e) {
+      expect(String(e)).not.toMatch(/花子/);
+    }
+  });
+
+  it("会派名一覧：コメントに残された古い会派は読まない", () => {
+    expect(parseFactionNames(factionNames).map((f) => f.shortName)).toEqual(["架空", "無所属"]);
+  });
+
+  it("会派別所属議員数一覧：任期満了ごとの比例・選挙区の人数。合計・欠員・総定数と合わなければ止める", () => {
+    const fc = parseCouncillorFactionCounts(factionCounts);
+    expect(fc).toMatchObject({
+      asOf: "2026-12-08",
+      total: 3,
+      totalWomen: 1,
+      vacancies: 1,
+      seats: 4,
+    });
+    expect(fc.factions[0]?.byTerm["2031-07-28"]).toEqual({ pr: 0, district: 1, total: 1 });
+    expect(() => parseCouncillorFactionCounts(factionCounts.replace("3(1)", "4(1)"))).toThrow(
+      /合いません/,
+    );
+  });
+
+  it("役員等一覧：議長・副議長だけを読む", () => {
+    const o = parseOfficers(officers, `${O}/japanese/joho1/kousei/giin/222/yakuin.htm`);
+    expect(o.officers).toEqual([
+      { title: "議長", profileUrl: `${O}/japanese/joho1/kousei/giin/profile/9000003.htm` },
+    ]);
+  });
+
+  it("紹介ページ：選挙の欄と、経歴の文章の生年・府省庁（文章そのものは返さない）", () => {
+    const p = parseCouncillorProfile(profiles["9000001"] ?? "", "x");
+    expect(p).toEqual({
+      name: "架空 一郎",
+      nameKana: "かくう いちろう",
+      factionName: "架空党・無所属の会",
+      electionKind: "通常選挙",
+      electedFrom: "比例代表選出",
+      electedYears: [2022],
+      timesElected: 1,
+      termEnds: "2028-07-25",
+      birth: { date: "1975-09", wording: "born" },
+      ministries: ["通商産業省"],
+    });
+    expect(parseCouncillorProfile(profiles["9000002"] ?? "", "x").birth).toBeNull();
+    expect(parseElectedYears("平成31年、令和元年")).toEqual([2019, 2019]);
+    // 元号は前と同じなら書かれない
+    expect(parseElectedYears("平成19年、28年、令和4年")).toEqual([2007, 2016, 2022]);
+    expect(() => parseElectedYears("28年")).toThrow(/当選年/);
+  });
+
+  it("生年は、漢数字（衆議院）でも算用数字（参議院）でも同じに読む", () => {
+    expect(birthFromCareer("昭和五十年九月架空県生まれ")).toEqual({
+      date: "1975-09",
+      wording: "born",
+    });
+    expect(birthFromCareer("昭和50年9月架空県生まれ")).toEqual({
+      date: "1975-09",
+      wording: "born",
+    });
+    expect(birthFromCareer("1960年1月2日架空市に生まれる")).toEqual({
+      date: "1960-01-02",
+      wording: "born",
+    });
+  });
+
+  it("委員会・調査会・審査会のページから、委員名簿のページを読む（小委員会は読まない）", () => {
+    const iin = `<h2>常任委員会</h2>
+<details><summary><div>内閣委員会</div></summary><ul>
+<li><a href="/japanese/joho1/kousei/konkokkai/current/list/l0063.htm">委員名簿</a></li>
+<li><a href="/japanese/joho1/kousei/gian/222/iinkai/i0063.htm">議案情報</a></li></ul></details>
+<details><summary><div>議院運営委員会</div></summary><ul>
+<li><a href="/japanese/joho1/kousei/konkokkai/current/list/l0029.htm">委員名簿</a></li>
+<li><a href="/jpn/gikai/kon_kokkai/giun-shomusho.html">庶務関係小委員会 委員名簿</a></li></ul></details>
+<h2>特別委員会</h2>
+<details><summary><div>架空問題に関する特別委員会</div></summary><ul>
+<li><a href="/japanese/joho1/kousei/konkokkai/current/list/l0999.htm">委員名簿</a></li></ul></details>`;
+    const base = `${O}/jpn/gikai/kon_kokkai/iin.html`;
+    expect(parseCommitteeIndex(iin, base).map((c) => [c.name, c.kind])).toEqual([
+      ["内閣委員会", "standing"],
+      ["議院運営委員会", "standing"],
+      ["架空問題に関する特別委員会", "special"],
+    ]);
+    const cho = `<details><summary>架空に関する調査会</summary><a href="/japanese/joho1/kousei/konkokkai/current/list/l0804.htm">委員名簿</a></details><h2>調査会について</h2>`;
+    expect(parseResearchIndex(cho, base)).toEqual([
+      {
+        name: "架空に関する調査会",
+        kind: "research",
+        url: `${O}/japanese/joho1/kousei/konkokkai/current/list/l0804.htm`,
+      },
+    ]);
+    expect(
+      parseCouncilIndex(
+        `<a href="/japanese/joho1/kousei/konkokkai/current/list/l0905.htm">委員名簿</a>`,
+        base,
+      ).name,
+    ).toBeNull();
+  });
+
+  it("委員名簿：役職（空欄は委員）・紹介ページ・会派の略称", () => {
+    const roster = `<h3 class="ta_l">参議院内閣委員会</h3><p class="ta_r">令和8年12月8日現在&nbsp;</p>
+<table summary="参議院内閣委員会名簿"><table summary="参議院内閣委員会名簿">
+<tr><th>役職</th><th>氏名</th><th>会派（略称）</th><th>&nbsp;</th></tr>
+<tr><td>委員長</td><td><a href="../../../giin/profile/9000001.htm">架空　　一郎</a></td><td>（架空）</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td><a href="../../../giin/profile/9000002.htm">見本　はなこ</a></td><td>（架空）</td><td>&nbsp;</td></tr>
+</table>`;
+    const url = `${O}/japanese/joho1/kousei/konkokkai/current/list/l0063.htm`;
+    const r = parseCouncillorRoster(roster, url);
+    expect(r.name).toBe("内閣委員会");
+    expect(r.members.map((m) => [m.title, m.profileUrl.slice(-12), m.factionShort])).toEqual([
+      ["委員長", "/9000001.htm", "架空"],
+      ["委員", "/9000002.htm", "架空"],
+    ]);
+  });
+});
+
+// ---- 組み立て ----
+const fetched = <T>(url: string, parsed: T): Fetched<T> => ({
+  url,
+  parsed,
+  raw: { path: "data/raw/x", sha256: "0".repeat(64) },
+  retrievedOn: "2026-12-09",
+});
+const districts = [
+  { id: "sangiin-13", kind: "councillor-prefectural", name: "東京都選挙区" },
+  { id: "sangiin-31-32", kind: "councillor-prefectural", name: "鳥取県・島根県選挙区" },
+  { id: "sangiin-national", kind: "councillor-national-pr", name: "比例代表（全国）" },
+] as District[];
+const elections = [
+  { id: "election-sangiin-26", chamberId: "kokkai-sangiin", kind: "regular", date: "2022-07-10" },
+  { id: "election-sangiin-27", chamberId: "kokkai-sangiin", kind: "regular", date: "2025-07-20" },
+] as Election[];
+
+function input(over: { profiles?: Record<string, string> } = {}) {
+  const l = parseCouncillorList(list, GIIN);
+  const ps = { ...profiles, ...over.profiles };
+  return {
+    list: fetched(GIIN, l),
+    factionNames: fetched("fn", parseFactionNames(factionNames)),
+    factionCounts: fetched("fc", parseCouncillorFactionCounts(factionCounts)),
+    officers: fetched("of", parseOfficers(officers, GIIN)),
+    profiles: new Map(
+      l.members.map((m) => [
+        m.profileUrl,
+        fetched(
+          m.profileUrl,
+          parseCouncillorProfile(ps[m.profileUrl.slice(-11, -4)] ?? "", m.profileUrl),
+        ),
+      ]),
+    ),
+    districts,
+    elections,
+    prev: { lastPersonNumber: 465, people: [], memberships: [], factions: [], roles: [] },
+    factionSlugs: { "架空党・無所属の会": "kaku" },
+  };
+}
+
+describe("参議院の議員を組み立てる", () => {
+  it("人・在職・会派・議長を作り、ID は衆議院の続きから付ける", () => {
+    const b = buildSangiinMembers(input());
+    expect(b.problems).toEqual([]);
+    expect(b.people.map((p) => p.id)).toEqual(["m466", "m467", "m468"]);
+    expect(b.lastPersonNumber).toBe(468);
+    expect(
+      b.memberships.map((m) => [m.electionId, m.districtId.value, m.electedVia.value]),
+    ).toEqual([
+      ["election-sangiin-26", "sangiin-national", "pr"],
+      ["election-sangiin-27", "sangiin-31-32", "district"],
+      ["election-sangiin-27", "sangiin-13", "district"],
+    ]);
+    // 通常選挙の議員の在職の始まりは、任期満了の日の6年前の翌日（選挙の日ではない）
+    expect(b.memberships.map((m) => m.from)).toEqual(["2022-07-26", "2025-07-29", "2025-07-29"]);
+    expect(termStart("2028-07-25")).toBe("2022-07-26");
+    expect(b.factions.map((f) => [f.id, f.shortName, f.colorToken])).toEqual([
+      ["sangiin-kaku", "架空", "c1"],
+      ["sangiin-independent", "無所属", "neutral"],
+    ]);
+    expect(b.roles.map((r) => [r.title, r.personId])).toEqual([["議長", "m468"]]);
+    // 出典は参議院ホームページのコンテンツだと分かる発行者（決定事項32）
+    expect(new Set(b.sources.map((s) => s.publisher))).toEqual(new Set(["参議院ホームページ"]));
+    expect(b.people[0]?.exBureaucrat.value?.organizations).toEqual(["通商産業省"]);
+    expect(b.people[1]?.birthDate).toMatchObject({ value: null, note: "生年の記載がない" });
+    expect(b.people[2]?.birthDate.value).toBe("1960-01-02");
+    expect(b.personIdByProfileUrl.get(`${O}/japanese/joho1/kousei/giin/profile/9000002.htm`)).toBe(
+      "m467",
+    );
+    expect(b.sources.some((s) => s.id === SANGIIN_SOURCE_IDS.profile("m466"))).toBe(true);
+  });
+
+  it("比例の繰上補充・選挙区の補欠選挙は、在職の始まりを一覧で確かめた日にして注記する（2026-12-09 の決定）", () => {
+    const b = buildSangiinMembers(
+      input({
+        profiles: {
+          "9000001": (profiles["9000001"] ?? "")
+            .replace("通常選挙", "繰上補充")
+            .replace("令和4年", "令和6年"),
+          "9000003": (profiles["9000003"] ?? "").replace("通常選挙", "補欠選挙"),
+        },
+      }),
+    );
+    expect(b.problems).toEqual([]);
+    const [pr, , by] = b.memberships;
+    expect(pr).toMatchObject({
+      electionId: "election-sangiin-26",
+      from: "2026-12-08",
+      electedVia: { value: "pr-replacement" },
+    });
+    expect(pr?.electedVia.note).toMatch(
+      /^繰上補充（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-08現在）で確かめた日$/,
+    );
+    expect(by).toMatchObject({
+      electionId: null,
+      from: "2026-12-08",
+      electedVia: { value: "district" },
+    });
+    expect(by?.electedVia.note).toMatch(/^補欠選挙で当選（2025年）/);
+  });
+
+  it("ほかの選挙種類、プロフィールと一覧の食い違いは止める", () => {
+    const b = buildSangiinMembers(
+      input({
+        profiles: {
+          "9000002": (profiles["9000002"] ?? "").replace("通常選挙", "繰上補充"),
+          "9000003": (profiles["9000003"] ?? "").replace("東京都", "神奈川県"),
+        },
+      }),
+    );
+    expect(b.problems.join("\n")).toMatch(/選挙種類が「繰上補充」：見本 はなこ/);
+    expect(b.problems.join("\n")).toMatch(/選出が一覧の選挙区と合わない/);
+  });
+
+  it("前回の人とふりがな＋生年月で突き合わせて ID を引き継ぐ", () => {
+    const first = buildSangiinMembers(input());
+    const again = buildSangiinMembers({
+      ...input(),
+      prev: {
+        lastPersonNumber: 500,
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+        roles: first.roles,
+      },
+    });
+    expect(again.problems).toEqual([]);
+    expect(again.people.map((p) => p.id)).toEqual(["m466", "m467", "m468"]);
+    expect(again.lastPersonNumber).toBe(500);
+  });
+
+  it("選挙区の名前をそろえる", () => {
+    expect(councillorDistrictKey("鳥取県・島根県選挙区")).toBe("鳥取・島根");
+    expect(councillorDistrictKey("北海道選挙区")).toBe("北海道");
+    expect(councillorDistrictKey("東京都")).toBe("東京");
+    // 「京都」の「都」は除かない（都道府県の正式な名前のときだけ除く）
+    expect(councillorDistrictKey("京都")).toBe("京都");
+    expect(councillorDistrictKey("京都府選挙区")).toBe("京都");
+  });
+});
+
+describe("参議院の委員会を組み立てる", () => {
+  const url = `${O}/japanese/joho1/kousei/konkokkai/current/list/l0063.htm`;
+  const roster = fetched(url, {
+    name: "内閣委員会",
+    asOf: "2026-12-08",
+    members: [
+      { title: "委員長", profileUrl: "p1", name: "架空 一郎", factionShort: "架空" },
+      { title: "委員", profileUrl: "p9", name: "名簿 だけ", factionShort: "架空" },
+    ],
+  });
+  const build = (readings: Record<string, string>) =>
+    buildSangiinCommittees({
+      indexes: [fetched("i", [{ name: "内閣委員会", kind: "standing" as const, url }])],
+      rosters: new Map([[url, roster]]),
+      personIdByProfileUrl: new Map([["p1", "m466"]]),
+      prevRoles: [],
+      readings,
+    });
+
+  it("委員会と役職を作り、議員一覧にいない名簿の議員は止める", () => {
+    const b = build({ 内閣委員会: "ないかく" });
+    expect(b.committees).toMatchObject([{ id: "sangiin-naikaku", kind: "standing" }]);
+    expect(b.roles.map((r) => [r.id, r.title])).toEqual([["role-sangiin-naikaku-m466", "委員長"]]);
+    expect(b.problems).toEqual([
+      expect.stringMatching(/参議院の議員一覧にいない：内閣委員会「名簿 だけ」/),
+    ]);
+  });
+
+  it("読みがなの決まっていない委員会は止める", () => {
+    expect(build({}).problems[0]).toMatch(/読みがなが決まっていない/);
+  });
+});
+
+describe("参議院のサイトは日本時間の夜間（0時〜6時）にだけ取得する（決定事項32）", () => {
+  it("日本時間で時刻を判断する", () => {
+    expect(jstHour(new Date("2026-12-09T18:17:00Z"))).toBe(3);
+    expect(sangiinFetchAllowed(new Date("2026-12-09T18:17:00Z"))).toBe(true); // 3時17分
+    expect(sangiinFetchAllowed(new Date("2026-12-09T15:00:00Z"))).toBe(true); // 0時
+    expect(sangiinFetchAllowed(new Date("2026-12-09T20:59:59Z"))).toBe(true); // 5時59分
+    expect(sangiinFetchAllowed(new Date("2026-12-09T21:00:00Z"))).toBe(false); // 6時
+    expect(sangiinFetchAllowed(new Date("2026-12-10T03:44:00Z"))).toBe(false); // 12時44分（遅れて始まった実行）
+  });
+
+  it("時間帯の外では、前回の参議院のデータのまま進む", () => {
+    const b = buildSangiinMembers(input());
+    const c = buildSangiinCommittees({
+      indexes: [fetched("i", [{ name: "内閣委員会", kind: "standing" as const, url: "r" }])],
+      rosters: new Map([
+        [
+          "r",
+          fetched("r", {
+            name: "内閣委員会",
+            asOf: "2026-12-08",
+            members: [
+              {
+                title: "委員長",
+                profileUrl: [...b.personIdByProfileUrl.keys()][0] ?? "",
+                name: "架空 一郎",
+                factionShort: "架空",
+              },
+            ],
+          }),
+        ],
+      ]),
+      personIdByProfileUrl: b.personIdByProfileUrl,
+      prevRoles: [],
+      readings: { 内閣委員会: "ないかく" },
+    });
+    const shugiinMember = {
+      ...b.memberships[0],
+      id: "ms-m1-shugiin",
+      personId: "m1",
+      chamberId: "kokkai-shugiin",
+    };
+    const kept = previousSangiin({
+      people: b.people,
+      memberships: [...b.memberships, shugiinMember] as typeof b.memberships,
+      factions: b.factions,
+      committees: c.committees,
+      roles: [...b.roles, ...c.roles],
+      sources: [...b.sources, ...c.sources],
+    });
+    expect(kept.fetched).toBe(0);
+    expect(kept.members.memberships.map((m) => m.personId)).toEqual(["m466", "m467", "m468"]);
+    expect(kept.members.roles.map((r) => r.title)).toEqual(["議長"]);
+    expect(kept.committees.roles.map((r) => r.title)).toEqual(["委員長"]);
+    expect(kept.members.sources.length + kept.committees.sources.length).toBe(
+      b.sources.length + c.sources.length,
+    );
+  });
+});
+
+describe("参議院のサイトへの取得そのものも、夜間だけにする", () => {
+  it("時間帯の外は、取得する（ネットにつなぐ）前に止める。取得済みの原本を読むだけなら、いつでもよい", async () => {
+    const root = mkdtempSync(join(tmpdir(), "sangiin-"));
+    let calls = 0;
+    const fetcher = new PoliteFetcher({
+      hostIntervalsMs: SANGIIN_HOST_INTERVAL,
+      sleepImpl: async () => {},
+      retries: 0,
+      fetchImpl: (async () => {
+        calls++;
+        return new Response(index, { status: 200 });
+      }) as typeof fetch,
+    });
+    const ctx = {
+      districts,
+      elections,
+      prev: {
+        lastPersonNumber: 0,
+        people: [],
+        memberships: [],
+        factions: [],
+        sources: [],
+        roles: [],
+      },
+      today: "2026-12-10",
+    };
+    // 日本時間 12時44分（遅れて始まった実行）：取得しない
+    await expect(
+      buildSangiinFromSite(fetcher, root, { ...ctx, now: () => new Date("2026-12-10T03:44:00Z") }),
+    ).rejects.toThrow(/日本時間 0時〜6時にだけ取得する/);
+    expect(calls).toBe(0);
+    // 日本時間 3時17分：取得する（このテストでは議員情報のページだけを返すので、その次で止まる）
+    await expect(
+      buildSangiinFromSite(fetcher, root, { ...ctx, now: () => new Date("2026-12-09T18:17:00Z") }),
+    ).rejects.toThrow();
+    expect(calls).toBeGreaterThan(0);
+  });
+});

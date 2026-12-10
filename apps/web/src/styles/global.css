@@ -32,6 +32,9 @@
   --c8: #b5c99a;
   --c9: #a9a3c9;
   --c10: #cdb7a0;
+  /* 参議院は会派が12（＋会派に属しない議員）あるので2色を足す（明度にも差をつける） */
+  --c11: #b48ead;
+  --c12: #9c9a7e;
   --neutral: #c5ccd6;
 
   --radius-card: 16px;
@@ -296,6 +299,12 @@ table.data th {
 .fill-c10 {
   fill: var(--c10);
 }
+.fill-c11 {
+  fill: var(--c11);
+}
+.fill-c12 {
+  fill: var(--c12);
+}
 .fill-neutral {
   fill: var(--neutral);
 }
@@ -328,6 +337,12 @@ table.data th {
 }
 .bg-c10 {
   background: var(--c10);
+}
+.bg-c11 {
+  background: var(--c11);
+}
+.bg-c12 {
+  background: var(--c12);
 }
 .bg-neutral {
   background: var(--neutral);

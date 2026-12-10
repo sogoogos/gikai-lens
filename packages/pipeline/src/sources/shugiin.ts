@@ -227,6 +227,9 @@ export function parseElectedTerms(s: string): ElectedTerm[] {
   }));
 }
 
+/** 漢数字か算用数字の数 */
+const numberOf = (s: string) => (/^\d+$/.test(s) ? Number(s) : kanjiNumber(s));
+
 /** 経歴の冒頭の生年（月日）の読み取り */
 export interface BirthReading {
   /** YYYY / YYYY-MM / YYYY-MM-DD */
@@ -242,22 +245,25 @@ export interface BirthReading {
  *     「一九六二年（昭和三十七年）四月三十日、…に生まれる」「昭和三十五年…出身」（wording: origin）
  */
 export function birthFromCareer(career: string): BirthReading | null {
-  const k = `[${KANJI}]+`;
+  // 数字は漢数字（衆議院）でも算用数字（参議院。全角は半角にしてから渡す）でもよい
+  const k = `(?:[${KANJI}]+|\\d{1,2})`;
   const m = new RegExp(
-    `^(?:(明治|大正|昭和|平成)([元${KANJI}]+)|([〇一二三四五六七八九]{4}))年(?:（[^）]*）)?(?:(${k})月)?(?:(${k})日)?`,
+    `^(?:(明治|大正|昭和|平成)([元${KANJI}]+|\\d{1,2})|([〇一二三四五六七八九]{4}|\\d{4}))年(?:（[^）]*）)?(?:(${k})月)?(?:(${k})日)?`,
   ).exec(career);
   if (!m) return null;
   const [, era, eraYear, westernDigits, month, day] = m;
   const year =
     era && eraYear
-      ? westernYear(era, kanjiNumber(eraYear))
-      : Number([...(westernDigits ?? "")].map((c) => KANJI.indexOf(c)).join(""));
+      ? westernYear(era, numberOf(eraYear))
+      : /^\d{4}$/.test(westernDigits ?? "")
+        ? Number(westernDigits)
+        : Number([...(westernDigits ?? "")].map((c) => KANJI.indexOf(c)).join(""));
   const segments = (career.slice(m[0].length).split(/[。○]/)[0] ?? "").split("、").slice(0, 2);
   // 「学生」「先生」の「生」は除く
   const born = segments.some((x) => /(^|[^学先])生(まれ|れ|$)/.test(x));
   const origin = segments.some((x) => x.includes("出身"));
   if (!born && !origin) return null;
-  const pad = (x: string) => String(kanjiNumber(x)).padStart(2, "0");
+  const pad = (x: string) => String(numberOf(x)).padStart(2, "0");
   const date = !month
     ? String(year)
     : day
@@ -369,7 +375,7 @@ export function ministriesFromCareer(career: string): string[] {
   for (const m of career.matchAll(new RegExp(`(?:旧)?(${names})[^、。○]{0,30}`, "g"))) {
     if (SERVICE.test(m[0]) && !NOT_SERVICE.test(m[0])) add(m[1] ?? "");
   }
-  const date = `(?:(?:明治|大正|昭和|平成|令和)[元${KANJI}]+年(?:[${KANJI}]+月)?)?`;
+  const date = `(?:(?:明治|大正|昭和|平成|令和)(?:[元${KANJI}]+|\\d{1,2})年(?:(?:[${KANJI}]+|\\d{1,2})月)?)?`;
   const bare = new RegExp(`^${date}(?:旧)?(${names})(?:（[^）]*）?|で.*)?$`);
   for (const item of career.split("○")) {
     const parts = item.split("、");

@@ -1,7 +1,7 @@
 /**
  * 総務省の名簿（現職国会議員の資金管理団体一覧）の行を、いまの衆議院議員に結び付ける（docs/plan.md の決定事項31）。
  * 氏名で照合し（外字はどの1字にも当たる）、選挙区が名簿と合うかを確かめる。
- * 参議院議員の行は、参議院の議員のデータを取り込むまで使わない（#20）
+ * 参議院議員の行は、まだ使わない（政治資金は、まず衆議院議員の資金管理団体から。決定事項31）
  */
 import type { District, Membership, Person, PoliticalOrganization } from "@gikai-lens/schema";
 import { prefByName } from "../sources/koshoku/tables.ts";

@@ -97,7 +97,7 @@ export async function buildFundOrgsOrKeepPrevious(
       sources: fo.sources,
       notes: fo.warnings.map((w) => `議員の資金管理団体：${w}`),
       fallback: null,
-      summary: `議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${minister}・都道府県届出 ${fo.orgs.length - minister}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（参議院の議員のデータを取り込むまで使わない）`,
+      summary: `議員の資金管理団体（${fo.listTitle}）：衆議院議員 ${fo.orgs.length}人（総務大臣届出 ${minister}・都道府県届出 ${fo.orgs.length - minister}）、名簿にない衆議院議員 ${fo.withoutOrg.length}人、参議院議員の行 ${fo.skippedSangiin}（まだ使わない。政治資金は、まず衆議院議員の資金管理団体から）`,
     };
   } catch (e) {
     return keepPrevious(e instanceof Error ? (e.message.split("\n")[0] ?? "") : String(e));

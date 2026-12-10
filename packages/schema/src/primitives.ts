@@ -80,6 +80,8 @@ export const ColorToken = z.enum([
   "c8",
   "c9",
   "c10",
+  "c11",
+  "c12",
   "neutral",
 ]);
 export type ColorToken = z.infer<typeof ColorToken>;

@@ -52,6 +52,8 @@ const PALETTE: Record<string, string> = {
   c8: "#b5c99a",
   c9: "#a9a3c9",
   c10: "#cdb7a0",
+  c11: "#b48ead",
+  c12: "#9c9a7e",
   neutral: "#c5ccd6",
 };
 
