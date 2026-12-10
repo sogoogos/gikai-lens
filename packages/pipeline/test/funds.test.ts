@@ -150,15 +150,31 @@ describe("その3〜その6 の合計の帯", () => {
     line(910, "合計103,000"),
   ]);
 
-  it("小計の行のすぐ上から下まで。前の行が近ければ、そのあいだのまん中", () => {
-    // 小計の行は 820〜842（高さ 22）。前の行（780〜800）とのまん中は 810、行の高さの半分なら 809
-    expect(findTotalBand(income, 6)).toEqual({ y: 810, h: 190 });
-    expect(bandIsClean(income, { y: 810, h: 190 })).toBe(true);
+  it("小計の行のすぐ上から、合計の行のすぐ下まで。前の行が近ければ、そのあいだのまん中", () => {
+    // 小計の行は 820〜842（高さ 22）。前の行（780〜800）とのまん中は 810、行の高さの半分なら 809。
+    // 合計の行（910〜930）の下に、余白 11 を足して 941 まで
+    expect(findTotalBand(income, 6)).toEqual({ y: 810, h: 131 });
+    expect(bandIsClean(income, { y: 810, h: 131 })).toBe(true);
   });
 
   it("前の明細の行を OCR が読み落としても、帯の端は小計の行の高さの半分までしか上がらない", () => {
     const missed = page(income.lines.filter((l) => l.top !== 780 && l.top !== 220));
-    expect(findTotalBand(missed, 6)).toEqual({ y: 809, h: 191 });
+    expect(findTotalBand(missed, 6)).toEqual({ y: 809, h: 132 });
+  });
+
+  it("小計の行が罫線などの縦長の箱と重なって異常に高いときは、帯を作らない", () => {
+    const tall = page([...income.lines, line(600, "|", 50, 245)]);
+    expect(findTotalBand(tall, 6)).toBeNull();
+  });
+
+  it("合計の行より下の字は帯に入れない。合計の行が読めなければ、小計の行から決まった範囲まで", () => {
+    const below = page([...income.lines, line(960, "見本花子")]);
+    const b = findTotalBand(below, 6);
+    expect(b).toEqual({ y: 810, h: 131 });
+    if (b) expect(bandIsClean(below, b)).toBe(true);
+    // 合計の行が読めなかった：小計の行の上の端（820）から、ページの高さの 12%（120）まで
+    const noTotal = page(income.lines.filter((l) => l.top !== 910));
+    expect(findTotalBand(noTotal, 6)).toEqual({ y: 810, h: 130 });
   });
 
   it("その項目の見出しか小計の行がなければ帯を作らない", () => {
@@ -167,7 +183,7 @@ describe("その3〜その6 の合計の帯", () => {
   });
 
   it("帯に明細の行がかかれば送らない（帯の端にまたがる行も見る）", () => {
-    expect(bandIsClean(income, { y: 790, h: 210 })).toBe(false);
+    expect(bandIsClean(income, { y: 790, h: 151 })).toBe(false);
   });
 
   it("解像度を変えた読み：通らなかった行が、通った読みの目印の行の読み違いなら使う。明細の行が見えたら使わない", () => {

@@ -96,27 +96,50 @@ export interface Band {
   h: number;
 }
 
+/** 帯の端に足す余白の上限（ページの高さに対する割合。行の高さの半分ほど。表の1行はページの高さの 2% ほど） */
+const PAD_MAX = 0.012;
+/** 1行の高さの上限（ページの高さに対する割合）。これより高い行は、罫線や印を字として読んだ縦長の箱と重なっている */
+const ROW_MAX = 0.04;
+/** 小計の行の上の端から、合計の行の下の端までの範囲の上限（ページの高さに対する割合。小計・10万円未満・合計の3行） */
+const TOTAL_SPAN = 0.12;
+
 /**
- * 収入のページ（その3〜その6）の合計の帯：「この頁の小計」の行のすぐ上から、ページの下まで（小計・1件10万円未満・合計）。
- * 上の端は、小計の行の上の端から行の高さの半分までに限る（前の行が読めていて、もっと近ければ、そのあいだのまん中）。
- * OCR が前の明細の行を読み落としても、端が上へずれて明細の行が入らないようにするため（#93 のレビュー）。
+ * 収入のページ（その3〜その6）の合計の帯（小計・1件10万円未満・合計の行）。
+ *   上の端：小計の行の上の端から、行の高さの半分（ページの高さの 1.2% まで）だけ上。前の行が読めていて、もっと近ければ、そのあいだのまん中。
+ *           OCR が前の明細の行を読み落としても、端が上へずれて明細の行が入らないようにするため（#93 のレビュー）
+ *   下の端：合計の行の下の端から、同じ余白だけ下（次の行が近ければ、そのあいだのまん中）。合計の行が読めなければ、
+ *           小計の行から決まった範囲（ページの高さの 12%）の下まで。合計の行より下にある字が入らないようにするため
+ * 小計の行が異常に高いとき（罫線や印を字として読んだ縦長の箱と重なったとき）は、端を決められないので null（送らない）。
  * 項目の見出しは送らない（どの項目かは、ページを見分けた OCR で分かっている）。
  * 見出しの行（その項目のもの）か「この頁の小計」の行が見つからなければ null（送らない）
  */
 export function findTotalBand(page: OcrPage, section: IncomeSection): Band | null {
+  const H = page.height;
   const rows = rowsOf(page.lines);
-  if (!rows.some((r) => r.top < page.height * 0.4 && incomeHeading(r.text) === section))
-    return null;
-  const si = rows.findIndex((r) => r.top > page.height * 0.5 && SUBTOTAL.test(r.text));
+  if (!rows.some((r) => r.top < H * 0.4 && incomeHeading(r.text) === section)) return null;
+  const si = rows.findIndex((r) => r.top > H * 0.5 && SUBTOTAL.test(r.text));
   const subtotal = rows[si];
   if (!subtotal) return null;
-  const half = Math.ceil((subtotal.bottom - subtotal.top) / 2);
+  const tall = (r: { top: number; bottom: number }) => r.bottom - r.top > H * ROW_MAX;
+  if (tall(subtotal)) return null;
+  const pad = Math.min(Math.ceil((subtotal.bottom - subtotal.top) / 2), Math.floor(H * PAD_MAX));
   const prev = rows
     .slice(0, si)
     .filter((r) => r.bottom < subtotal.top)
     .at(-1);
-  const top = Math.max(subtotal.top - half, prev ? Math.ceil((prev.bottom + subtotal.top) / 2) : 0);
-  return { y: top, h: page.height - top };
+  const top = Math.max(subtotal.top - pad, prev ? Math.ceil((prev.bottom + subtotal.top) / 2) : 0);
+
+  const limit = Math.min(H, Math.floor(subtotal.top + H * TOTAL_SPAN));
+  const total = rows
+    .slice(si + 1)
+    .filter((r) => r.bottom <= limit && /合計/.test(r.text) && !tall(r))
+    .at(-1);
+  let bottom = limit;
+  if (total) {
+    const next = rows.find((r) => r.top > total.bottom);
+    bottom = Math.min(total.bottom + pad, next ? Math.floor((total.bottom + next.top) / 2) : H, H);
+  }
+  return { y: top, h: bottom - top };
 }
 
 const JAPANESE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
@@ -142,7 +165,7 @@ export interface BandRow {
  */
 export function bandRows(page: OcrPage, band: Band): BandRow[] {
   return rowsOf(page.lines)
-    .filter((r) => r.bottom > band.y)
+    .filter((r) => r.bottom > band.y && r.top < band.y + band.h)
     .map((r) => {
       const anchor = TOTAL_ANCHOR.test(r.text);
       const outliers = (r.text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length;
