@@ -29,6 +29,7 @@ import {
 } from "../../../../lib/data.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
+import { confirmedBy, withFormattedDates } from "../../../../lib/notes.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -131,6 +132,16 @@ const electedViaLabel: Record<ElectedVia, string> = {
 const genderLabel = { female: "女性", male: "男性" } as const;
 /** 出典付きの値の注記（「経歴の冒頭に…と書かれた年」など）。なければ空 */
 const noteOf = (x: { note?: string | undefined }) => (x.note ? `（${x.note}）` : "");
+/**
+ * 始まりの日が、就任した日・会派に入った日ではなく、資料で確かめた日のときの書き方（#105）。
+ * 「〇日〜」と書くと、その日に就いたように読めるので、「〇日に〇〇で確認」と書く。確かめた日でなければ null
+ */
+const confirmedText = (from: string, note: string | undefined, notStart: string) => {
+  const by = confirmedBy(note);
+  return by
+    ? `${formatDate(from)}に${withFormattedDates(by, formatDate)}で確認。${notStart}`
+    : null;
+};
 
 const careerSorted = [...person.career]
   .filter((x) => x.value)
@@ -338,10 +349,17 @@ const breadcrumbs = [
                   if (!v) return null;
                   const f = factionById.get(v.factionId);
                   const p = v.partyId ? partyById.get(v.partyId) : null;
+                  // いまの所属で、始まりの日が資料で確かめた日のものは、期間（〇日〜現在）の形にしない
+                  const confirmed =
+                    v.to === null ? confirmedText(v.from, a.note, "会派に入った日ではありません") : null;
                   return (
                     <li class="small">
-                      {formatDate(v.from)}〜{v.to ? formatDate(v.to) : "現在"}：{f?.name ?? NO_DATA}
+                      {confirmed ? "" : `${formatDate(v.from)}〜${v.to ? formatDate(v.to) : "現在"}：`}
+                      {f?.name ?? NO_DATA}
                       {p ? `（${p.name}）` : ""}
+                      {confirmed
+                        ? `（${confirmed}）`
+                        : a.note && `（${withFormattedDates(a.note, formatDate)}）`}
                       <Cite c={c} sourceId={a.sourceId} />
                     </li>
                   );
@@ -488,7 +506,10 @@ const breadcrumbs = [
                   <li>
                     {org ? `${org} ` : ""}
                     {r.title}
-                    <span class="sub small">（{formatDate(r.from)}〜{r.note ? `。${r.note}` : ""}）</span>
+                    <span class="sub small">
+                      （{confirmedText(r.from, r.note, "就任した日ではありません") ??
+                        `${formatDate(r.from)}〜${r.note ? `。${r.note}` : ""}`}）
+                    </span>
                     <Cite c={c} sourceId={r.sourceId} />
                   </li>
                 );

@@ -19,6 +19,8 @@ type Props = {
   dataUrl: string;
   /** サンプルデータのときの入力例 */
   examples: { postal: string; note: string }[];
+  /** 入力欄に薄く出す例（「例：100-0014」）。データにある番号を渡す */
+  placeholder?: string | undefined;
 };
 
 let payloadPromise: Promise<PostalPayload> | null = null;
@@ -30,7 +32,7 @@ function loadPayload(url: string): Promise<PostalPayload> {
   return payloadPromise;
 }
 
-export default function PostalLookup({ dataUrl, examples }: Props) {
+export default function PostalLookup({ dataUrl, examples, placeholder }: Props) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<LookupResult | null>(null);
   const [payload, setPayload] = useState<PostalPayload | null>(null);
@@ -81,7 +83,7 @@ export default function PostalLookup({ dataUrl, examples }: Props) {
             type="text"
             inputMode="numeric"
             autoComplete="postal-code"
-            placeholder="例：000-0001"
+            placeholder={placeholder}
             value={input}
             onInput={(e) => setInput((e.target as HTMLInputElement).value)}
             onFocus={() => void loadPayload(dataUrl).catch(() => {})}

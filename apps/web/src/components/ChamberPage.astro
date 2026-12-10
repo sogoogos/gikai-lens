@@ -9,16 +9,20 @@ import {
   assemblyById,
   currentDistricts,
   currentMembers,
+  currentRolesOf,
+  factionOf,
   factionSourceIds,
   get,
   hasMemberData,
   lastmodOf,
   memberDataPending,
+  refDate,
   seatTotalSourceId,
 } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
-import { formatPercent } from "../lib/format.ts";
+import { formatDate, formatPercent } from "../lib/format.ts";
 import { memberRowSourceIds } from "../lib/member-table.ts";
+import { asOfDate } from "../lib/notes.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
@@ -51,6 +55,43 @@ const lensExamples = view.lenses
   .map((l) => l.label)
   .join("・");
 const hasDistricts = currentDistricts.some((d) => d.chamberId === chamber.id);
+
+// 定義の文に添える説明（#107）：年齢の基準日（決定事項4）、ほかの院での当選
+const lensNote =
+  lens.predicate === "age-70-plus"
+    ? `基準日は${formatDate(refDate)}（データの作成日）です。`
+    : lens.predicate === "first-term" && view.matched.some((m) => m.timesElected.note)
+      ? "ほかの院で当選したことのある議員も含みます（下の表の当選回数の欄に書いています）。"
+      : null;
+// 議員一覧・会派別の議員数の資料の時点（#107）。会派ごとの注記（「2026-09-28現在」）がそろっているときだけ出す
+const asOfs = new Set(view.factions.map(({ faction }) => asOfDate(faction.womenCount?.note)));
+const listAsOf = asOfs.size === 1 ? ([...asOfs][0] ?? null) : null;
+const asOfText = listAsOf ? `（${formatDate(listAsOf)}現在の資料）` : "";
+// 会派に属さない議員に数えている、議長・副議長（#107）。院の役職がほかにできても、この2つだけを文に入れる
+const OFFICER_TITLES = ["議長", "副議長"];
+const officers = pending
+  ? []
+  : currentMembers(chamber).flatMap((m) => {
+      const faction = factionOf(m);
+      if (faction?.slug !== "independent") return [];
+      return currentRolesOf(m.personId)
+        .filter(
+          (r) => r.kind === "chamber" && r.orgId === chamber.id && OFFICER_TITLES.includes(r.title),
+        )
+        .map((role) => ({ role, faction }));
+    });
+const officerNote =
+  officers.length > 0 && officers[0]
+    ? {
+        // 議長・副議長の順に並べる（議員の五十音順のままにしない）
+        text: `${officers[0].faction.shortName}には、${[
+          ...new Set(officers.map((o) => o.role.title)),
+        ]
+          .sort((x, y) => OFFICER_TITLES.indexOf(x) - OFFICER_TITLES.indexOf(y))
+          .join("・")}を含みます。`,
+        sourceIds: [...new Set(officers.map((o) => o.role.sourceId))],
+      }
+    : null;
 
 // 議員のデータがない院（参議院。#20）は、人数や議席図を題名に書かない（「該当0人」は、該当者が0人と読める）
 const title = pending
@@ -93,6 +134,7 @@ const c =
   isAll || pending
     ? new Citations().add(seatSourceId, ...factionIds, ...seatMemberIds)
     : new Citations().add(...seatMemberIds, ...factionIds);
+if (lensPending === null && officerNote) c.add(...officerNote.sourceIds);
 if (showTable) {
   for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
   // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）
@@ -203,12 +245,14 @@ const breadcrumbs = [
         <p class="definition small">
           <strong>{isAll ? "すべての議員" : `「${lens.label}」の定義`}</strong>
           {!isAll && <span>{lens.definition}</span>}
+          {lensNote && <span>{lensNote}</span>}
         </p>
         <SeatChart view={view} />
         {seatMemberIds.length > 0 && (
           <p class="small sub seat-source">
             席の議員（氏名・会派・選挙区・当選回数）の出典
             <CiteList c={c} sourceIds={seatMemberIds} />
+            {asOfText}
           </p>
         )}
         <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>
@@ -220,6 +264,15 @@ const breadcrumbs = [
           <p class="small sub faction-source">
             会派の出典
             {factionIds.map((id) => (
+              <Cite c={c} sourceId={id} />
+            ))}
+            {asOfText}
+          </p>
+        )}
+        {officerNote && (
+          <p class="small sub faction-source">
+            {officerNote.text}
+            {officerNote.sourceIds.map((id) => (
               <Cite c={c} sourceId={id} />
             ))}
           </p>

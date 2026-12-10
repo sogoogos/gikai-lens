@@ -2,6 +2,7 @@
 import EntityPage from "../../components/EntityPage.astro";
 import PostalLookup from "../../islands/PostalLookup.tsx";
 import { districtById, ds, get, isSample, shugiin } from "../../lib/data.ts";
+import { formatPostal } from "../../lib/postal-lookup.ts";
 import { urls } from "../../lib/urls.ts";
 
 // サンプルデータのときだけ入力例を出す（1つに決まる例・候補が複数の例・町域で決まる例）
@@ -25,6 +26,13 @@ const examples = isSample
       byTown && { postal: byTown.postalCode, note: "町名で決まる" },
     ].filter((x): x is { postal: string; note: string } => Boolean(x))
   : [];
+// 入力欄に薄く出す例は、データにある番号にする（#108）。サンプルデータでは架空の番号、
+// 実データでは国会議事堂のある町域（千代田区永田町）の番号。データになければ例を出さない
+const EXAMPLE_POSTAL = "1000014";
+const placeholderPostal = isSample
+  ? single?.postalCode
+  : allAreas.find((a) => a.postalCode === EXAMPLE_POSTAL)?.postalCode;
+const placeholder = placeholderPostal ? `例：${formatPostal(placeholderPostal)}` : undefined;
 ---
 
 <EntityPage
@@ -38,7 +46,7 @@ const examples = isSample
   lead="郵便番号から、衆議院の小選挙区・比例代表ブロックと参議院の選挙区、その現職議員を表示します。"
 >
   <section class="card">
-    <PostalLookup client:load dataUrl="/lookup/postal.json" examples={examples} />
+    <PostalLookup client:load dataUrl="/lookup/postal.json" examples={examples} placeholder={placeholder} />
     <noscript>
       <p class="small">
         郵便番号検索には JavaScript が必要です。<a href={urls.districts(shugiin)}>選挙区の一覧</a>からも探せます。
