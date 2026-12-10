@@ -13,6 +13,7 @@ import {
   type Fetched,
   factionMatches,
   matchPerson,
+  profileDigest,
   type ShugiinMembersInput,
 } from "../src/normalize/shugiin-members.ts";
 import {
@@ -213,6 +214,27 @@ describe("衆議院の議員プロフィール", () => {
     expect(f.electedTerms).toBeNull();
     expect(f.timesElected).toBeNull();
     expect(f.asOf).toBeNull();
+    // 経歴の文章はあるが、府省庁での勤務は書かれていない
+    expect(f.ministries).toEqual([]);
+  });
+
+  it("経歴の文章がないページは、府省庁での勤務を null にする（記載がないのではなく、確かめられない）", () => {
+    const line = "比例代表（近畿）選出、乙党";
+    // 選出・会派の行と「現在」の行だけ。選出・会派の行を経歴として読まない
+    const noCareer = parseProfile(profilePage("見本　花子（みほん　はなこ）", line, ""), "x");
+    expect(noCareer.ministries).toBeNull();
+    expect(noCareer.asOf).toBe("2026-04");
+    // 選出・会派の行だけ
+    expect(
+      parseProfile(profilePage("見本　花子（みほん　はなこ）", line, "", ""), "x").ministries,
+    ).toBeNull();
+    // 経歴に府省庁の名前があれば、これまでどおり読む
+    expect(
+      parseProfile(
+        profilePage("見本　花子（みほん　はなこ）", line, "架空大学卒業、大蔵省入省"),
+        "x",
+      ).ministries,
+    ).toEqual(["大蔵省"]);
   });
 
   it("作りが違うページでは止まる", () => {
@@ -818,6 +840,25 @@ describe("元官僚（経歴に書かれた府省庁での勤務）", () => {
       sourceId: "src-shugiin-profile-m2",
       note: "経歴に、府省庁で職員として勤務した記載がない",
     });
+  });
+
+  it("経歴の文章がないプロフィールは、元官僚を「非該当」ではなく「データなし」にする", () => {
+    const i = input();
+    const p1 = i.profiles.get(P1);
+    if (p1) p1.parsed = { ...p1.parsed, ministries: null };
+    const r = buildShugiinMembers(i);
+    expect(r.people[0]?.exBureaucrat).toEqual({
+      value: null,
+      sourceId: "src-shugiin-profile-m1",
+      note: "議員プロフィールに経歴の記載がない",
+    });
+    // 中身のハッシュは「記載なし」（空）と「経歴がない」（null）で変わり、同じ値どうしなら変わらない
+    expect(profileDigest(profileOf({ ministries: null }))).not.toBe(
+      profileDigest(profileOf({ ministries: [] })),
+    );
+    expect(profileDigest(profileOf({ ministries: null }))).toBe(
+      profileDigest(profileOf({ ministries: null })),
+    );
   });
 });
 

@@ -362,8 +362,8 @@ export interface CouncillorProfile {
   termEnds: string;
   /** 経歴の冒頭の生年（月日）。書かれていなければ null（読み方は衆議院と同じ。決定事項20） */
   birth: ReturnType<typeof birthFromCareer>;
-  /** 経歴に書かれた、職員として勤務した府省庁（決定事項23） */
-  ministries: string[];
+  /** 経歴に書かれた、職員として勤務した府省庁（決定事項23）。経歴の文章そのものがなければ null（#103） */
+  ministries: string[] | null;
 }
 
 /** 「平成28年、令和4年」→ [2016, 2022]。元号は前と同じなら書かれない（「平成19年、28年、令和4年」） */
@@ -418,7 +418,7 @@ export function parseCouncillorProfile(html: string, url: string): CouncillorPro
     timesElected: Number(t[1]),
     termEnds: warekiDate(termEnds),
     birth: birthFromCareer(career),
-    ministries: ministriesFromCareer(career),
+    ministries: career === "" ? null : ministriesFromCareer(career),
   };
 }
 

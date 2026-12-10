@@ -230,7 +230,7 @@ export async function buildSangiinFromSite(
         timesElected: times,
         termEnds: m.termEnds,
         birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
-        ministries: p.exBureaucrat.value?.organizations ?? [],
+        ministries: p.exBureaucrat.value?.organizations ?? null,
       },
       raw: { path: src.raw.path, sha256: src.raw.sha256 },
       retrievedOn: src.retrievedAt,

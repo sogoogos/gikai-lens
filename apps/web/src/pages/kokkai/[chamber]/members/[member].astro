@@ -114,9 +114,9 @@ const c = new Citations()
   .addFrom(membership)
   .addFrom(person.birthDate)
   .addFrom(person.career)
+  .addFrom(person.exBureaucrat)
   .add(...roles.map((r) => r.sourceId))
   .addFrom(hereditaryPending ? undefined : person.hereditary)
-  .addFrom(person.exBureaucrat)
   .addFrom(person.gender)
   .addFrom(speech?.counts)
   .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId)
@@ -414,9 +414,23 @@ const breadcrumbs = [
 
       <section class="card wide" aria-labelledby="h-career">
         <h2 id="h-career" class="card-title">経歴・活動</h2>
+        {/* 元官僚のレンズの判定に使う値（#103）。レンズのページの表と同じ府省庁を、ここにも出典つきで出す */}
+        <dl class="kv career-facts">
+          <dt>府省庁での勤務</dt>
+          <dd>
+            {person.exBureaucrat.value === null ? (
+              <>{NO_DATA}<span class="sub small">{noteOf(person.exBureaucrat)}</span></>
+            ) : person.exBureaucrat.value.isExBureaucrat ? (
+              person.exBureaucrat.value.organizations.join("、")
+            ) : (
+              (person.exBureaucrat.note ?? "記載なし")
+            )}
+            <Cite c={c} sourceId={person.exBureaucrat.sourceId} />
+          </dd>
+        </dl>
         {
           careerSorted.length === 0 ? (
-            <p class="sub">{NO_DATA}</p>
+            <p class="sub">経歴の項目（年と所属・役職）：{NO_DATA}</p>
           ) : (
             <ol class="timeline">
               {careerSorted.map((e) => (
@@ -754,6 +768,9 @@ const breadcrumbs = [
     gap: 8px 12px;
     margin: 0;
     font-size: 14px;
+  }
+  .kv.career-facts {
+    margin-bottom: 10px;
   }
   .kv.speech {
     grid-template-columns: 11em minmax(0, 1fr);

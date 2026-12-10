@@ -30,7 +30,7 @@ import {
   SANGIIN_SITE,
 } from "../sources/sangiin.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
-import { type Fetched, matchPerson } from "./shugiin-members.ts";
+import { exBureaucratOf, type Fetched, matchPerson } from "./shugiin-members.ts";
 
 export interface SangiinMembersInput {
   list: Fetched<CouncillorList>;
@@ -388,13 +388,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       exBureaucrat:
         prof.fromPrevious && prev
           ? { ...prev.exBureaucrat, sourceId: profileSourceId }
-          : {
-              value: { isExBureaucrat: f.ministries.length > 0, organizations: f.ministries },
-              sourceId: profileSourceId,
-              ...(f.ministries.length === 0
-                ? { note: "経歴に、府省庁で職員として勤務した記載がない" }
-                : {}),
-            },
+          : exBureaucratOf(f.ministries, profileSourceId, "議員の紹介ページ"),
       photo: null,
       selfReportedTags: prev?.selfReportedTags ?? [],
     });

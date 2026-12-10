@@ -201,6 +201,17 @@ describe("参議院のサイトのページを読む", () => {
       ministries: ["通商産業省"],
     });
     expect(parseCouncillorProfile(profiles["9000002"] ?? "", "x").birth).toBeNull();
+    // 経歴の文章はあるが府省庁の記載がない（空）／経歴の文章がない（null。確かめられない）
+    expect(parseCouncillorProfile(profiles["9000002"] ?? "", "x").ministries).toEqual([]);
+    const noCareer = (profiles["9000002"] ?? "").replace(/<p class="profile2">[^<]*<\/p>/, "");
+    expect(noCareer).not.toContain("profile2");
+    expect(parseCouncillorProfile(noCareer, "x").ministries).toBeNull();
+    expect(
+      parseCouncillorProfile(
+        (profiles["9000002"] ?? "").replace("　見本県出身。会社員。", "　"),
+        "x",
+      ).ministries,
+    ).toBeNull();
     expect(parseElectedYears("平成31年、令和元年")).toEqual([2019, 2019]);
     // 元号は前と同じなら書かれない
     expect(parseElectedYears("平成19年、28年、令和4年")).toEqual([2007, 2016, 2022]);
@@ -314,6 +325,17 @@ function input(over: { profiles?: Record<string, string> } = {}) {
 }
 
 describe("参議院の議員を組み立てる", () => {
+  it("経歴の文章がない紹介ページは、元官僚を「非該当」ではなく「データなし」にする", () => {
+    const noCareer = (profiles["9000002"] ?? "").replace("　見本県出身。会社員。", "");
+    const b = buildSangiinMembers(input({ profiles: { ...profiles, "9000002": noCareer } }));
+    expect(b.problems).toEqual([]);
+    expect(b.people[1]?.exBureaucrat).toEqual({
+      value: null,
+      sourceId: SANGIIN_SOURCE_IDS.profile("m467"),
+      note: "議員の紹介ページに経歴の記載がない",
+    });
+  });
+
   it("人・在職・会派・議長を作り、ID は衆議院の続きから付ける", () => {
     const b = buildSangiinMembers(input());
     expect(b.problems).toEqual([]);
@@ -337,6 +359,10 @@ describe("参議院の議員を組み立てる", () => {
     // 出典は参議院ホームページのコンテンツだと分かる発行者（決定事項32）
     expect(new Set(b.sources.map((s) => s.publisher))).toEqual(new Set(["参議院ホームページ"]));
     expect(b.people[0]?.exBureaucrat.value?.organizations).toEqual(["通商産業省"]);
+    expect(b.people[1]?.exBureaucrat).toMatchObject({
+      value: { isExBureaucrat: false, organizations: [] },
+      note: "経歴に、府省庁で職員として勤務した記載がない",
+    });
     expect(b.people[1]?.birthDate).toMatchObject({ value: null, note: "生年の記載がない" });
     expect(b.people[2]?.birthDate.value).toBe("1960-01-02");
     expect(b.personIdByProfileUrl.get(`${O}/japanese/joho1/kousei/giin/profile/9000002.htm`)).toBe(

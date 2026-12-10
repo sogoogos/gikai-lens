@@ -201,9 +201,10 @@ export interface ProfileFacts {
   birth: BirthReading | null;
   /**
    * 経歴に書かれた、職員として勤務した府省庁（書かれたとおりの名前。旧省庁を含む）。なければ空。
+   * 経歴の文章そのものがなければ null（勤務の記載がないのではなく、確かめられない。#103）。
    * 読み方は ministriesFromCareer（docs/plan.md の決定事項23）
    */
-  ministries: string[];
+  ministries: string[] | null;
   /** 当選した回。書かれていなければ null */
   electedTerms: ElectedTerm[] | null;
   /** 当選回数（文章中の「当選〇回」） */
@@ -426,8 +427,9 @@ export function parseProfile(html: string, url: string): ProfileFacts {
     const ym = `${y}-${(asOfMatch[3] ?? "").padStart(2, "0")}`;
     asOf = asOfMatch[4] ? `${ym}-${asOfMatch[4].padStart(2, "0")}` : ym;
   }
-  // 経歴の文章は「現在」の行の前の行（今の役職の行は、その前にある）
-  const career = lines.length > 1 ? (lines.at(asOf ? -2 : -1) ?? "") : "";
+  // 経歴の文章は「現在」の行の前の行（今の役職の行は、その前にある）。1行目（選出・会派の行）は経歴ではない
+  const careerAt = lines.length - (asOf ? 2 : 1);
+  const career = careerAt >= 1 ? (lines[careerAt] ?? "") : "";
 
   const terms = new RegExp(`当選([${KANJI}]+)回（([^）]*)）`).exec(career);
   return {
@@ -437,7 +439,7 @@ export function parseProfile(html: string, url: string): ProfileFacts {
     electedFrom: elected[1],
     factionName: squeeze(elected[2]),
     birth: birthFromCareer(career),
-    ministries: ministriesFromCareer(career),
+    ministries: career === "" ? null : ministriesFromCareer(career),
     electedTerms: terms?.[2] ? parseElectedTerms(terms[2]) : null,
     timesElected: terms?.[1] ? kanjiNumber(terms[1]) : null,
     asOf,
