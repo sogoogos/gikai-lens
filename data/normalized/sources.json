@@ -11214,5 +11214,89 @@
     "publisher": "総務省",
     "retrievedAt": "2026-12-10",
     "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m15",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103250_0069.pdf",
+    "title": "素淮会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m20",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100250_0013.pdf",
+    "title": "有田芳生後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m21",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100270_0022.pdf",
+    "title": "安藤たかお後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m24",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103450_0018.pdf",
+    "title": "卓燭会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m27",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101490_0043.pdf",
+    "title": "啓友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m32",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102650_0031.pdf",
+    "title": "真政会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m33",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100400_0024.pdf",
+    "title": "石破茂政経懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m34",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100420_0026.pdf",
+    "title": "石橋林太郎後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m44",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100500_0018.pdf",
+    "title": "いとう会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-reports-2025",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+    "title": "令和8年11月27日公表(令和7年分 定期公表) 総務大臣届出の国会議員関係政治団体の収支報告書",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-10/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+      "sha256": "8839918541ea8e8d88729a6b5a5e7ee5169f1d7bedda9f4e3d86c95a0ea34c0f"
+    },
+    "licenseId": "pdl-1.0"
   }
 ]
