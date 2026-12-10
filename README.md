@@ -52,10 +52,14 @@ pnpm check                     # lint・型チェック・テスト・データ�
 
 CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Pages に公開します。公開するのは実データ（`data/normalized`）のビルドです。
 
-必要な設定（GitHub の Settings → Secrets and variables → Actions）：
+必要な設定（GitHub の Settings）：
 
-- Secrets：`CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集権限を持つ API トークン）、`CLOUDFLARE_ACCOUNT_ID`
-- Variables：
+- Environments → `production`：
+  - Deployment branches and tags：Selected branches and tags で `main` だけにする（ほかのブランチから起動した実行は、Cloudflare のトークンを使えません）
+  - Environment secrets：`CF_PAGES_API_TOKEN`（Cloudflare Pages の編集権限を持つ API トークン）、`CF_PAGES_ACCOUNT_ID`（Cloudflare のアカウント ID）
+  - Cloudflare のトークンは、リポジトリの Secrets（Secrets and variables → Actions → Repository secrets）には置きません。置くと、`environment` を指定していない古い版のワークフローを持つブランチから使えてしまいます（以前の名前 `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID` も消します）
+  - 「Allow administrators to bypass configured protection rules」は外します
+- Secrets and variables → Actions → Variables：
   - `SITE_URL`（公開アドレス。`https://gikai-lens.org`）
   - `OPERATOR_NAME`・`CONTACT_EMAIL`（運営者情報の屋号と連絡先。ないときは公開の処理を止める）
   - `CF_WEB_ANALYTICS_TOKEN`（Cloudflare Web Analytics のトークン。ないときは解析のビーコンを入れず、「外部送信について」のページに使っていないと書く）
