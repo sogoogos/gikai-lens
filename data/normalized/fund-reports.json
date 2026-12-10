@@ -4,7 +4,6 @@
     "orgId": "fund-org-m104",
     "personId": "m104",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m104",
     "pdf": {
@@ -67,7 +66,8 @@
         },
         "total": 21717386
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m106",
@@ -390,8 +390,8 @@
     "orgId": "fund-org-m113",
     "personId": "m113",
     "year": 2025,
-    "checkedOn": "2026-12-10",
-    "status": "mismatch",
+    "checkedOn": "2026-12-11",
+    "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m113",
     "pdf": {
       "sha256": "f5e66f3a14c3cff09f179f4c2c90e3820704366d8d35b66bc45830e3452617ec",
@@ -400,18 +400,66 @@
         "summary": 2,
         "expenditure": 15,
         "income": [
+          3,
           4
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "values": {
+      "summary": {
+        "incomeTotal": 45347244,
+        "carriedFromLastYear": 6836756,
+        "incomeThisYear": 38510488,
+        "expenditureTotal": 32827032,
+        "carriedToNextYear": 12520212
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 12833158,
+          "corporate": 0,
+          "politicalOrg": 4560000,
+          "subtotal": 17393158,
+          "partyAnonymous": 0,
+          "total": 17393158
+        },
+        "business": 20598000,
+        "loans": 0,
+        "grants": 0,
+        "other": 519330
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4914470,
+          "utilities": 196578,
+          "supplies": 703754,
+          "office": 4258682,
+          "subtotal": 10073484
+        },
+        "political": {
+          "organization": 1258861,
+          "election": 0,
+          "business": {
+            "total": 7690687,
+            "publication": 0,
+            "advertising": 262957,
+            "fundraisingParty": 4521477,
+            "other": 2906253
+          },
+          "research": 0,
+          "donationsGrants": 13804000,
+          "other": 0,
+          "subtotal": 22753548
+        },
+        "total": 32827032
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m116",
     "orgId": "fund-org-m116",
     "personId": "m116",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m116",
     "pdf": {
@@ -475,7 +523,8 @@
         },
         "total": 67828582
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m119",
@@ -616,7 +665,7 @@
     "orgId": "fund-org-m123",
     "personId": "m123",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m123",
     "pdf": {
@@ -626,11 +675,12 @@
         "summary": 2,
         "expenditure": 10,
         "income": [
-          3
+          3,
+          4
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：事業費 = ア〜エの和、政治活動費の小計 = 6項目の和、(6) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)"
   },
   {
     "id": "fund-report-2025-fund-org-m124",
@@ -1454,7 +1504,7 @@
     "orgId": "fund-org-m164",
     "personId": "m164",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m164",
     "pdf": {
@@ -1464,18 +1514,18 @@
         "summary": 2,
         "expenditure": 15,
         "income": [
-          3
+          3,
+          4
         ]
       }
     },
-    "note": "合わない式：事業費 = ア〜エの和、政治活動費の小計 = 6項目の和、本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
   },
   {
     "id": "fund-report-2025-fund-org-m168",
     "orgId": "fund-org-m168",
     "personId": "m168",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m168",
     "pdf": {
@@ -1538,15 +1588,16 @@
         },
         "total": 5148847
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m170",
     "orgId": "fund-org-m170",
     "personId": "m170",
     "year": 2025,
-    "checkedOn": "2026-12-10",
-    "status": "mismatch",
+    "checkedOn": "2026-12-11",
+    "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m170",
     "pdf": {
       "sha256": "70d44ef4f995ee1e975de8b38552227f217962dc5edd3fd030ea6959e47b3ba5",
@@ -1554,10 +1605,60 @@
       "read": {
         "summary": 2,
         "expenditure": 12,
-        "income": []
+        "income": [
+          3
+        ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "values": {
+      "summary": {
+        "incomeTotal": 60127818,
+        "carriedFromLastYear": 15480952,
+        "incomeThisYear": 44646866,
+        "expenditureTotal": 57820818,
+        "carriedToNextYear": 2307000
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1146866,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1146866,
+          "partyAnonymous": 0,
+          "total": 1146866
+        },
+        "business": 43500000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 3611408,
+          "office": 11275803,
+          "subtotal": 14887211
+        },
+        "political": {
+          "organization": 5442927,
+          "election": 0,
+          "business": {
+            "total": 14853400,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 14853400,
+            "other": 0
+          },
+          "research": 72400,
+          "donationsGrants": 17564880,
+          "other": 5000000,
+          "subtotal": 42933607
+        },
+        "total": 57820818
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m174",
@@ -1881,7 +1982,6 @@
     "orgId": "fund-org-m192",
     "personId": "m192",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m192",
     "pdf": {
@@ -1944,14 +2044,14 @@
         },
         "total": 26250621
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m197",
     "orgId": "fund-org-m197",
     "personId": "m197",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m197",
     "pdf": {
@@ -2014,7 +2114,8 @@
         },
         "total": 52519184
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m198",
@@ -2326,7 +2427,6 @@
     "orgId": "fund-org-m212",
     "personId": "m212",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m212",
     "pdf": {
@@ -2389,7 +2489,8 @@
         },
         "total": 45538947
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m213",
@@ -2625,7 +2726,6 @@
     "orgId": "fund-org-m223",
     "personId": "m223",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m223",
     "pdf": {
@@ -2688,14 +2788,15 @@
         },
         "total": 911190
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m226",
     "orgId": "fund-org-m226",
     "personId": "m226",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m226",
     "pdf": {
@@ -2705,7 +2806,8 @@
         "summary": 2,
         "expenditure": 37,
         "income": [
-          3
+          3,
+          4
         ]
       }
     },
@@ -3285,7 +3387,6 @@
     "orgId": "fund-org-m248",
     "personId": "m248",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m248",
     "pdf": {
@@ -3348,7 +3449,8 @@
         },
         "total": 22304527
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m251",
@@ -3573,7 +3675,6 @@
     "orgId": "fund-org-m258",
     "personId": "m258",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m258",
     "pdf": {
@@ -3635,7 +3736,8 @@
         },
         "total": 533495
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m261",
@@ -3711,7 +3813,6 @@
     "orgId": "fund-org-m27",
     "personId": "m27",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m27",
     "pdf": {
@@ -3774,14 +3875,14 @@
         },
         "total": 12173457
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m270",
     "orgId": "fund-org-m270",
     "personId": "m270",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m270",
     "pdf": {
@@ -3843,7 +3944,8 @@
         },
         "total": 1766220
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m271",
@@ -3892,7 +3994,6 @@
     "orgId": "fund-org-m274",
     "personId": "m274",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m274",
     "pdf": {
@@ -3954,7 +4055,8 @@
         },
         "total": 26719698
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m281",
@@ -4235,7 +4337,6 @@
     "orgId": "fund-org-m294",
     "personId": "m294",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m294",
     "pdf": {
@@ -4298,7 +4399,8 @@
         },
         "total": 13950470
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m296",
@@ -4657,7 +4759,6 @@
     "orgId": "fund-org-m311",
     "personId": "m311",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m311",
     "pdf": {
@@ -4720,7 +4821,8 @@
         },
         "total": 44399550
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m312",
@@ -4796,7 +4898,6 @@
     "orgId": "fund-org-m314",
     "personId": "m314",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m314",
     "pdf": {
@@ -4860,7 +4961,8 @@
         },
         "total": 125394129
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m315",
@@ -5143,7 +5245,7 @@
     "orgId": "fund-org-m321",
     "personId": "m321",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m321",
     "pdf": {
@@ -5650,7 +5752,6 @@
     "orgId": "fund-org-m338",
     "personId": "m338",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m338",
     "pdf": {
@@ -5713,7 +5814,8 @@
         },
         "total": 8523763
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m34",
@@ -5886,7 +5988,6 @@
     "orgId": "fund-org-m347",
     "personId": "m347",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m347",
     "pdf": {
@@ -5948,7 +6049,8 @@
         },
         "total": 13484832
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m349",
@@ -6131,7 +6233,6 @@
     "orgId": "fund-org-m367",
     "personId": "m367",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m367",
     "pdf": {
@@ -6194,7 +6295,8 @@
         },
         "total": 9770287
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m371",
@@ -6223,7 +6325,6 @@
     "orgId": "fund-org-m372",
     "personId": "m372",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m372",
     "pdf": {
@@ -6288,14 +6389,14 @@
         },
         "total": 16865189
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m373",
     "orgId": "fund-org-m373",
     "personId": "m373",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m373",
     "pdf": {
@@ -6310,7 +6411,8 @@
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m374",
@@ -6626,7 +6728,6 @@
     "orgId": "fund-org-m396",
     "personId": "m396",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m396",
     "pdf": {
@@ -6689,14 +6790,14 @@
         },
         "total": 8295621
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m398",
     "orgId": "fund-org-m398",
     "personId": "m398",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m398",
     "pdf": {
@@ -6763,7 +6864,8 @@
       "summary.incomeTotal",
       "summary.carriedFromLastYear",
       "summary.carriedToNextYear"
-    ]
+    ],
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m405",
@@ -7555,8 +7657,8 @@
     "orgId": "fund-org-m428",
     "personId": "m428",
     "year": 2025,
-    "checkedOn": "2026-12-10",
-    "status": "mismatch",
+    "checkedOn": "2026-12-11",
+    "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m428",
     "pdf": {
       "sha256": "4b604444ff21d54f7040740e60907d415f8f51f64525c4a2af0df0558161c254",
@@ -7565,18 +7667,66 @@
         "summary": 2,
         "expenditure": 8,
         "income": [
+          3,
           4
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "values": {
+      "summary": {
+        "incomeTotal": 42414614,
+        "carriedFromLastYear": 9913366,
+        "incomeThisYear": 32501248,
+        "expenditureTotal": 26078500,
+        "carriedToNextYear": 16336114
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 5524043,
+          "corporate": 0,
+          "politicalOrg": 2000000,
+          "subtotal": 7524043,
+          "partyAnonymous": 0,
+          "total": 7524043
+        },
+        "business": 24969670,
+        "loans": 0,
+        "grants": 0,
+        "other": 7535
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3906231,
+          "utilities": 0,
+          "supplies": 2163476,
+          "office": 2455282,
+          "subtotal": 8524989
+        },
+        "political": {
+          "organization": 9437936,
+          "election": 0,
+          "business": {
+            "total": 6180245,
+            "publication": 0,
+            "advertising": 52800,
+            "fundraisingParty": 6127445,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 670000,
+          "other": 1265330,
+          "subtotal": 17553511
+        },
+        "total": 26078500
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m430",
     "orgId": "fund-org-m430",
     "personId": "m430",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m430",
     "pdf": {
@@ -7643,14 +7793,15 @@
         },
         "total": 10714521
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m431",
     "orgId": "fund-org-m431",
     "personId": "m431",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m431",
     "pdf": {
@@ -7659,10 +7810,12 @@
       "read": {
         "summary": 2,
         "expenditure": 6,
-        "income": []
+        "income": [
+          3
+        ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：(6) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)"
   },
   {
     "id": "fund-report-2025-fund-org-m439",
@@ -7877,7 +8030,6 @@
     "orgId": "fund-org-m445",
     "personId": "m445",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m445",
     "pdf": {
@@ -7889,7 +8041,8 @@
         "income": []
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m446",
@@ -8151,7 +8304,6 @@
     "orgId": "fund-org-m458",
     "personId": "m458",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m458",
     "pdf": {
@@ -8215,7 +8367,8 @@
         },
         "total": 33264687
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m459",
@@ -8544,7 +8697,7 @@
     "orgId": "fund-org-m62",
     "personId": "m62",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m62",
     "pdf": {
@@ -8656,7 +8809,7 @@
     "orgId": "fund-org-m67",
     "personId": "m67",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m67",
     "pdf": {
@@ -8891,7 +9044,6 @@
     "orgId": "fund-org-m77",
     "personId": "m77",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m77",
     "pdf": {
@@ -8905,15 +9057,16 @@
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m78",
     "orgId": "fund-org-m78",
     "personId": "m78",
     "year": 2025,
-    "checkedOn": "2026-12-10",
-    "status": "mismatch",
+    "checkedOn": "2026-12-11",
+    "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m78",
     "pdf": {
       "sha256": "49c78fba991949ec3e379e7fd8965f4b28540fedda8b5939e7479819637f8d7c",
@@ -8922,11 +9075,60 @@
         "summary": 2,
         "expenditure": 8,
         "income": [
-          3
+          3,
+          4
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "values": {
+      "summary": {
+        "incomeTotal": 88652819,
+        "carriedFromLastYear": 77186464,
+        "incomeThisYear": 11466355,
+        "expenditureTotal": 24288163,
+        "carriedToNextYear": 64364656
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 6065363,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 6065363,
+          "partyAnonymous": 0,
+          "total": 6065363
+        },
+        "business": 5320000,
+        "loans": 0,
+        "grants": 0,
+        "other": 80992
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4588148,
+          "utilities": 277942,
+          "supplies": 2814994,
+          "office": 3964801,
+          "subtotal": 11645885
+        },
+        "political": {
+          "organization": 6284405,
+          "election": 0,
+          "business": {
+            "total": 4710367,
+            "publication": 0,
+            "advertising": 866464,
+            "fundraisingParty": 0,
+            "other": 3843903
+          },
+          "research": 647506,
+          "donationsGrants": 1000000,
+          "other": 0,
+          "subtotal": 12642278
+        },
+        "total": 24288163
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m80",
@@ -9275,7 +9477,7 @@
     "orgId": "fund-org-m96",
     "personId": "m96",
     "year": 2025,
-    "checkedOn": "2026-12-10",
+    "checkedOn": "2026-12-11",
     "status": "mismatch",
     "sourceId": "src-soumu-fund-report-2025-m96",
     "pdf": {
@@ -9291,14 +9493,17 @@
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "corrections": [
+      "donations.subtotal",
+      "donations.total"
+    ]
   },
   {
     "id": "fund-report-2025-fund-org-m97",
     "orgId": "fund-org-m97",
     "personId": "m97",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m97",
     "pdf": {
@@ -9369,14 +9574,14 @@
       "donations.individual",
       "donations.subtotal",
       "donations.total"
-    ]
+    ],
+    "checkedOn": "2026-12-10"
   },
   {
     "id": "fund-report-2025-fund-org-m99",
     "orgId": "fund-org-m99",
     "personId": "m99",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m99",
     "pdf": {
@@ -9438,6 +9643,7 @@
         },
         "total": 2601124
       }
-    }
+    },
+    "checkedOn": "2026-12-10"
   }
 ]
