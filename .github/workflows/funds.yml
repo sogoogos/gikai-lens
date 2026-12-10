@@ -33,7 +33,15 @@ on:
         required: false
         default: ""
       redo:
-        description: 同じ年分の結果があっても読み直す
+        description: 同じ年分の結果があっても、すべて読み直す
+        type: boolean
+        default: false
+      retry_mismatch:
+        description: 同じ年分の結果が「合わない」ものだけ読み直す
+        type: boolean
+        default: false
+      dry_run:
+        description: Claude に送らず、ページの見分けと帯の確かめだけを行う（費用がかからない。何も書かず、結果は実行の Summary に出す）
         type: boolean
         default: false
 
@@ -90,6 +98,8 @@ jobs:
           LIMIT: ${{ inputs.limit }}
           ONLY: ${{ inputs.only }}
           REDO: ${{ inputs.redo }}
+          RETRY_MISMATCH: ${{ inputs.retry_mismatch }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
           if [ -z "$ANTHROPIC_FEDERATION_RULE_ID" ] || [ -z "$ANTHROPIC_ORGANIZATION_ID" ]; then
@@ -103,9 +113,17 @@ jobs:
           if [ -n "$PUBLICATION" ]; then args+=(--publication "$PUBLICATION"); fi
           if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$REDO" = "true" ] && [ "$RETRY_MISMATCH" = "true" ]; then
+            echo "::error::「すべて読み直す」と「合わないものだけ読み直す」は、どちらか一方だけを選んでください"
+            exit 1
+          fi
           if [ "$REDO" = "true" ]; then args+=(--redo); fi
+          if [ "$RETRY_MISMATCH" = "true" ]; then args+=(--retry-mismatch); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           mkdir -p "$RUNNER_TEMP/out"
           pnpm data:funds "${args[@]}"
+          # 報告を実行の Summary にも出す（Claude に送らずに確かめたときは、Pull Request ができないので、ここで見る）
+          cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY"
           cp -R data/normalized "$RUNNER_TEMP/out/normalized"
 
       - name: 読み取ったデータと報告を次のジョブへ渡す

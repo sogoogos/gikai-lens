@@ -66,6 +66,8 @@ export interface FundsContext {
   only?: ReadonlySet<string>;
   /** 同じ年分の結果があっても読み直す */
   redo?: boolean;
+  /** 同じ年分の結果が「合わない」（mismatch）のものだけ読み直す */
+  retryMismatch?: boolean;
 }
 
 /** 1団体の処理の記録（Pull Request の説明に使う。OCR の文字は入れない） */
@@ -79,6 +81,8 @@ export interface FundLog {
   corrections?: string[];
   failedChecks?: { label: string; stated: number | null; computed: number | null }[];
   usage?: Usage;
+  /** Claude に送らずに確かめたとき、収入のページの帯をすべて送れるか */
+  sendable?: boolean;
 }
 
 export interface FundsResult {
@@ -101,7 +105,11 @@ function targets(ds: Dataset, ctx: FundsContext, year: number) {
       .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
       .map((m) => m.personId),
   );
-  const done = new Set(ds.fundReports.filter((r) => r.year === year).map((r) => r.orgId));
+  const done = new Set(
+    ds.fundReports
+      .filter((r) => r.year === year && !(ctx.retryMismatch && r.status === "mismatch"))
+      .map((r) => r.orgId),
+  );
   const num = (id: string) => Number(id.replace(/\D/g, ""));
   return ds.politicalOrganizations
     .filter(
@@ -152,7 +160,7 @@ async function preparePages(pdf: string, dir: string) {
   const income: { page: number; section: IncomeSection }[] = [];
   for (let p = 1; p <= pages; p++) {
     const top = await ocr(await renderPage(pdf, p, 150, join(dir, `top-${p}`), TOP_CROP));
-    const k = classifyPage(top);
+    const k = classifyPage(top, p);
     if (k.kind === "summary" && summary === 0) summary = p;
     else if (k.kind === "income") income.push({ page: p, section: k.section });
     else if (k.kind === "expenditure") {
@@ -166,7 +174,7 @@ async function preparePages(pdf: string, dir: string) {
       const top = await ocr(
         await renderPage(pdf, p, TOP_RETRY.dpi, join(dir, `retry-${p}`), TOP_RETRY.crop),
       );
-      if (classifyPage(top).kind === "expenditure") expenditure = p;
+      if (classifyPage(top, p).kind === "expenditure") expenditure = p;
     }
   const bands: IncomeBand[] = [];
   const skipped: number[] = [];
@@ -297,7 +305,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         continue;
       }
       if (!ctx.client) {
-        log({ status: "dry-run", detail: where });
+        log({ status: "dry-run", detail: where, sendable: prepared.skipped.length === 0 });
         continue;
       }
       const sono2 = await readFile(

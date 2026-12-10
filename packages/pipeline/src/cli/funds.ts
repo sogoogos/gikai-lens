@@ -2,12 +2,13 @@
  * 資金管理団体の収支報告書を読み取り、data/normalized の fund-reports.json に書く（#78・決定事項31）。
  * 夜間の取り込みとは別に、総務省の定期公表のあとに動かす（GitHub Actions の「政治資金の取り込み」、または手元）。
  *
- *   pnpm data:funds [--publication SS20261127] [--limit 3] [--only m1,m5] [--redo] [--dry-run] [--report 報告.md]
+ *   pnpm data:funds [--publication SS20261127] [--limit 3] [--only m1,m5] [--redo | --retry-mismatch] [--dry-run] [--report 報告.md]
  *                   [--publication-out 回.txt]
  *
  * --publication を書かなければ、総務省の政治資金のページでいちばん新しい定期公表の回を読む
  * （読んだ回は --publication-out のファイルに書く。ワークフローが Pull Request の題に使う）
  * --dry-run：Claude に送らず、ページの見分けと帯の確かめだけを行う（何も書かない）
+ * --retry-mismatch：同じ年分の結果が「合わない」ものだけ読み直す（--redo は、結果があるものをすべて読み直す）
  * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
  */
@@ -35,6 +36,7 @@ const { values: args } = parseArgs({
     limit: { type: "string" },
     only: { type: "string" },
     redo: { type: "boolean", default: false },
+    "retry-mismatch": { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
     report: { type: "string" },
   },
@@ -43,6 +45,8 @@ if (args.publication !== undefined && !/^SS\d{8}$/.test(args.publication))
   throw new Error(`公表の回の書き方が違います：${args.publication}`);
 if (args.limit !== undefined && !/^\d+$/.test(args.limit))
   throw new Error(`上限は数で書いてください：${args.limit}`);
+if (args.redo && args["retry-mismatch"])
+  throw new Error("--redo と --retry-mismatch は、どちらか一方だけを使ってください");
 if (args.only !== undefined && !/^m\d+(,m\d+)*$/.test(args.only))
   throw new Error(`--only は議員の ID をコンマでつないで書いてください（m1,m5）：${args.only}`);
 
@@ -68,6 +72,7 @@ const result = await buildFundReports(ds, {
   ...(args.limit ? { limit: Number(args.limit) } : {}),
   ...(args.only ? { only: new Set(args.only.split(",")) } : {}),
   redo: args.redo,
+  retryMismatch: args["retry-mismatch"],
 });
 
 const report = reportMarkdown(result);
@@ -131,7 +136,11 @@ function reportMarkdown(r: FundsResult): string {
     `- 一覧に報告書がない：${by("not-found").length}`,
     `- 前回の結果があるので読まなかった：${by("skipped").length}`,
     `- 取得や読み取りに失敗（次に動かしたときに読み直す）：${by("error").length}`,
-    ...(by("dry-run").length > 0 ? [`- Claude に送らずに確かめた：${by("dry-run").length}`] : []),
+    ...(by("dry-run").length > 0
+      ? [
+          `- Claude に送らずに確かめた：${by("dry-run").length}（収入のページの帯をすべて送れる：${by("dry-run").filter((l) => l.sendable).length}）`,
+        ]
+      : []),
     `- Claude の使用量：入力 ${r.usage.inputTokens.toLocaleString("ja-JP")}・出力 ${r.usage.outputTokens.toLocaleString("ja-JP")} トークン（およそ $${cost.toFixed(4)}）`,
     "",
   ];
