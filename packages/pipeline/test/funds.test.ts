@@ -1,9 +1,21 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
-import { type FundsClient, readSummary, type SummaryRead } from "../src/funds/extract.ts";
+import {
+  type FundsClient,
+  readIncomeBands,
+  readSummary,
+  type SummaryRead,
+} from "../src/funds/extract.ts";
 import { type OcrLine, type OcrPage, parseTesseractTsv } from "../src/funds/ocr.ts";
-import { bandIsClean, classifyPage, findBands, incomeHeading, rowsOf } from "../src/funds/pages.ts";
+import {
+  bandIsClean,
+  chooseBandRead,
+  classifyPage,
+  findTotalBand,
+  incomeHeading,
+  rowsOf,
+} from "../src/funds/pages.ts";
 import { reconcile } from "../src/funds/reconcile.ts";
 import { parseFundsIndex } from "../src/sources/soumu-funds.ts";
 
@@ -41,8 +53,13 @@ describe("総務省の定期公表の一覧", () => {
     });
     // 衆議院の議員一覧の通称（かな書き）で、一覧の氏名と違う
     expect(findIndexRow(idx.rows, "みほん 花子", "花の会")).toMatchObject({ nameDiffers: true });
-    // 参議院議員の行は使わない。団体名が一覧にない
-    expect(findIndexRow(idx.rows, "参院 太郎", "架空会")).toBeNull();
+    // 公職の種類では絞らない（一覧はその年分の公職で載せる。前の年に参議院議員だった人）
+    expect(findIndexRow(idx.rows, "参院 太郎", "架空会")).toMatchObject({
+      row: { office: "参議院議員", pdfUrl: "https://www.soumu.go.jp/c/004_0040.pdf" },
+      nameDiffers: false,
+    });
+    // 同じ名前の団体（「(議員の名前)」の印つき）は、氏名が合わなければ使わない。団体名が一覧にない
+    expect(findIndexRow(idx.rows, "別人 次郎", "架空会")).toBeNull();
     expect(findIndexRow(idx.rows, "架空 一郎", "ない会")).toBeNull();
   });
 
@@ -118,13 +135,14 @@ describe("ページの見分け", () => {
   });
 });
 
-describe("その3〜その6 の帯", () => {
+describe("その3〜その6 の合計の帯", () => {
   // 見出し・列の名前・明細の行（架空の人名）・小計（欄ごとに分かれて読まれた）・合計
   const income = page([
     line(100, "(その6)"),
     line(140, "(6)その他の収入"),
     line(180, "行番号摘要金額備考"),
     line(220, "1架空一郎への貸付の返済100,000"),
+    line(780, "2見本花子からの返済50,000"),
     line(820, "の頁の", 100),
     line(821, "小", 300),
     line(822, "計100,000", 400),
@@ -132,31 +150,57 @@ describe("その3〜その6 の帯", () => {
     line(910, "合計103,000"),
   ]);
 
-  it("見出しの行と次の行のあいだまで、「この頁の小計」の行と前の行のあいだから下まで", () => {
-    const b = findBands(income, 6);
-    expect(b).toEqual({ head: { y: 0, h: 170 }, total: { y: 530, h: 470 } });
-    if (!b) return;
-    expect(bandIsClean(income, b.head, "head")).toBe(true);
-    expect(bandIsClean(income, b.total, "total")).toBe(true);
+  it("小計の行のすぐ上から下まで。前の行が近ければ、そのあいだのまん中", () => {
+    // 小計の行は 820〜842（高さ 22）。前の行（780〜800）とのまん中は 810、行の高さの半分なら 809
+    expect(findTotalBand(income, 6)).toEqual({ y: 810, h: 190 });
+    expect(bandIsClean(income, { y: 810, h: 190 })).toBe(true);
   });
 
-  it("見出しか小計の行がなければ帯を作らない", () => {
-    expect(findBands(income, 3)).toBeNull();
-    expect(findBands(page(income.lines.filter((l) => l.top < 800)), 6)).toBeNull();
+  it("前の明細の行を OCR が読み落としても、帯の端は小計の行の高さの半分までしか上がらない", () => {
+    const missed = page(income.lines.filter((l) => l.top !== 780 && l.top !== 220));
+    expect(findTotalBand(missed, 6)).toEqual({ y: 809, h: 191 });
+  });
+
+  it("その項目の見出しか小計の行がなければ帯を作らない", () => {
+    expect(findTotalBand(income, 3)).toBeNull();
+    expect(findTotalBand(page(income.lines.filter((l) => l.top < 800)), 6)).toBeNull();
   });
 
   it("帯に明細の行がかかれば送らない（帯の端にまたがる行も見る）", () => {
-    // 合計の帯の始まりを明細の行の高さまで上げた場合
-    expect(bandIsClean(income, { y: 225, h: 775 }, "total")).toBe(false);
-    // 見出しの帯を列の名前と明細の行まで広げた場合
-    expect(bandIsClean(income, { y: 0, h: 230 }, "head")).toBe(false);
+    expect(bandIsClean(income, { y: 790, h: 210 })).toBe(false);
+  });
+
+  it("解像度を変えた読み：通らなかった行が、通った読みの目印の行の読み違いなら使う。明細の行が見えたら使わない", () => {
+    const row = (top: number, ok: boolean, anchor: boolean) => ({
+      top,
+      bottom: top + 0.02,
+      ok,
+      anchor,
+    });
+    const clean = {
+      top: 0.8,
+      rows: [row(0.81, true, true), row(0.85, true, true), row(0.89, true, true)],
+    };
+    // 「合計」を字に読み違えた（同じ高さの目印の行がある）
+    const misread = {
+      top: 0.8,
+      rows: [row(0.81, true, true), row(0.85, true, true), row(0.89, false, false)],
+    };
+    expect(chooseBandRead([misread, clean])).toBe(1);
+    // 目印の行のない高さに、通らない行がある（明細の行が見えた）
+    const extra = { top: 0.8, rows: [...clean.rows, row(0.93, false, false)] };
+    expect(chooseBandRead([extra, clean])).toBeNull();
+    // 帯の位置が食い違う
+    expect(chooseBandRead([{ ...misread, top: 0.7 }, clean])).toBeNull();
+    // どれも通らない
+    expect(chooseBandRead([misread])).toBeNull();
   });
 
   it("小計・合計の行は、金額を字に読み違えた3字まで許す。目印のない行は1字まで", () => {
     const noisy = page([line(820, "この頁の小計1了0乙0"), line(900, "合計1了乙丁")]);
-    expect(bandIsClean(noisy, { y: 800, h: 200 }, "total")).toBe(true);
+    expect(bandIsClean(noisy, { y: 800, h: 200 })).toBe(true);
     const name = page([line(820, "この頁の小計"), line(860, "田中100")]);
-    expect(bandIsClean(name, { y: 800, h: 200 }, "total")).toBe(false);
+    expect(bandIsClean(name, { y: 800, h: 200 })).toBe(false);
   });
 });
 
@@ -208,12 +252,10 @@ const READ: SummaryRead = {
 };
 
 describe("照合", () => {
-  const bands = {
-    pages: [
-      { section: "3" as const, pageSubtotal: 450_000, under100k: 30_000, total: 480_000 },
-      { section: "6" as const, pageSubtotal: 20_000, under100k: -1, total: 20_000 },
-    ],
-  };
+  const bands = [
+    { section: 3 as const, pageSubtotal: 450_000, under100k: 30_000, total: 480_000 },
+    { section: 6 as const, pageSubtotal: 20_000, under100k: -1, total: 20_000 },
+  ];
 
   it("総括表・寄附・支出・(3)〜(6)・本年の収入の式がすべて合えば ok", () => {
     const r = reconcile(READ, bands);
@@ -222,7 +264,7 @@ describe("照合", () => {
     expect(r.sections).toEqual({ 3: 480_000, 4: 0, 5: 0, 6: 20_000 });
   });
 
-  it("合わない式・読めない欄・送らなかった項目があれば ok にしない", () => {
+  it("合わない式・読めない欄・送らなかった項目、「うち」の数が元の数を超えるときは ok にしない", () => {
     const wrong = { ...READ, summary: { ...READ.summary, carriedToNextYear: 800_000 } };
     expect(
       reconcile(wrong, bands)
@@ -235,7 +277,13 @@ describe("照合", () => {
       unreadable: ["membershipFees.amount"],
     });
     // その3 の帯を送らなかった（本年の収入が合わない）
-    expect(reconcile(READ, { pages: bands.pages.slice(1) }).ok).toBe(false);
+    expect(reconcile(READ, bands.slice(1)).ok).toBe(false);
+    const over = { ...READ, donations: { ...READ.donations, specifiedOfIndividual: 400_000 } };
+    expect(
+      reconcile(over, bands)
+        .checks.filter((c) => !c.ok)
+        .map((c) => c.label),
+    ).toEqual(["個人の寄附のうち特定寄附 ≦ 個人からの寄附"]);
   });
 });
 
@@ -267,6 +315,27 @@ describe("Claude への送り方と応答", () => {
     expect(p?.output_config?.format?.type).toBe("json_schema");
     const content = p?.messages[0]?.content as Anthropic.ContentBlockParam[];
     expect(content.filter((c) => c.type === "image")).toHaveLength(2);
+  });
+
+  it("合計の帯は、OCR で見分けた項目を書いて送り、返ってきた数が送った数と違えば止める", async () => {
+    const one = { pages: [{ pageSubtotal: 1, under100k: -1, total: 1 }] };
+    const { client, calls } = fake(JSON.stringify(one));
+    const r = await readIncomeBands(client, [{ page: 4, section: 4, total: new Uint8Array([1]) }]);
+    expect(r.value).toEqual([{ pageSubtotal: 1, under100k: -1, total: 1, section: 4 }]);
+    const content = calls[0]?.messages[0]?.content as Anthropic.ContentBlockParam[];
+    expect(content[0]).toEqual({ type: "text", text: "ページ 4・(4) 借入金・合計の帯" });
+    await expect(
+      readIncomeBands(fake(JSON.stringify({ pages: [] })).client, [
+        { page: 4, section: 4, total: new Uint8Array([1]) },
+      ]),
+    ).rejects.toThrow(/1 送ったのに、0 件/);
+  });
+
+  it("訂正の欄・読めない欄は、決まった欄の名前だけを受け付ける", async () => {
+    const free = { ...READ, corrections: ["収入総額の欄"] };
+    await expect(
+      readSummary(fake(JSON.stringify(free)).client, new Uint8Array(), new Uint8Array()),
+    ).rejects.toThrow();
   });
 
   it("途中で終わった応答・形の違う応答は止める", async () => {

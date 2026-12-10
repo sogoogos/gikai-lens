@@ -128,34 +128,14 @@
             "type": "object",
             "properties": {
               "membershipFees": {
-                "type": "object",
-                "properties": {
-                  "amount": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "members": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  }
-                },
-                "required": [
-                  "amount",
-                  "members"
-                ],
-                "additionalProperties": false
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               },
               "donations": {
                 "type": "object",
                 "properties": {
                   "individual": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "specifiedOfIndividual": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 9007199254740991
@@ -175,11 +155,6 @@
                     "minimum": 0,
                     "maximum": 9007199254740991
                   },
-                  "viaMediation": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
                   "partyAnonymous": {
                     "type": "integer",
                     "minimum": 0,
@@ -193,11 +168,9 @@
                 },
                 "required": [
                   "individual",
-                  "specifiedOfIndividual",
                   "corporate",
                   "politicalOrg",
                   "subtotal",
-                  "viaMediation",
                   "partyAnonymous",
                   "total"
                 ],

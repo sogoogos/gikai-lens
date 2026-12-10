@@ -23,6 +23,14 @@ on:
         description: 読む団体の数の上限（試すとき。空なら全部）
         required: false
         default: ""
+      only:
+        description: この議員の団体だけ読む（議員の ID をコンマでつなぐ。例 m1,m5。空なら全部）
+        required: false
+        default: ""
+      redo:
+        description: 同じ年分の結果があっても読み直す
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -71,6 +79,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PUBLICATION: ${{ inputs.publication }}
           LIMIT: ${{ inputs.limit }}
+          ONLY: ${{ inputs.only }}
+          REDO: ${{ inputs.redo }}
         run: |
           set -euo pipefail
           if [ -z "$ANTHROPIC_API_KEY" ]; then
@@ -79,8 +89,13 @@ jobs:
           fi
           [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }
           [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::上限は数で書いてください"; exit 1; }
+          [[ "$ONLY" =~ ^(m[0-9]+(,m[0-9]+)*)?$ ]] || { echo "::error::議員の ID をコンマでつないで書いてください"; exit 1; }
+          args=(--publication "$PUBLICATION" --report "$RUNNER_TEMP/out/report.md")
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$REDO" = "true" ]; then args+=(--redo); fi
           mkdir -p "$RUNNER_TEMP/out"
-          pnpm data:funds --publication "$PUBLICATION" ${LIMIT:+--limit "$LIMIT"} --report "$RUNNER_TEMP/out/report.md"
+          pnpm data:funds "${args[@]}"
           cp -R data/normalized "$RUNNER_TEMP/out/normalized"
 
       - name: 読み取ったデータと報告を次のジョブへ渡す

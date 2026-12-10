@@ -89,6 +89,7 @@ const yen = z.int().nonnegative();
  * 収支報告書から読んだ金額（資金管理団体の1年分。docs/plan.md の決定事項31）。
  * 様式の区分ごとの合計だけで、明細（寄附した人・支出の相手先）は持たない。
  * 内訳の合計と報告書に書かれた合計の照合がすべて合ったものだけ（status が ok）。
+ * 照合の式にかからない欄（党費・会費の員数、個人の寄附のうち特定寄附、寄附のうちあっせんによるもの）は持たない
  */
 export const FundReportValues = z.strictObject({
   /** 収支の総括表 */
@@ -101,18 +102,14 @@ export const FundReportValues = z.strictObject({
   }),
   /** 収入項目別の内訳 */
   income: z.strictObject({
-    /** (1) 個人の負担する党費又は会費（金額と員数） */
-    membershipFees: z.strictObject({ amount: yen, members: yen }),
+    /** (1) 個人の負担する党費又は会費 */
+    membershipFees: yen,
     /** (2) 寄附 */
     donations: z.strictObject({
       individual: yen,
-      /** 個人からの寄附のうち特定寄附 */
-      specifiedOfIndividual: yen,
       corporate: yen,
       politicalOrg: yen,
       subtotal: yen,
-      /** 寄附のうち寄附のあっせんによるもの */
-      viaMediation: yen,
       partyAnonymous: yen,
       total: yen,
     }),

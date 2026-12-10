@@ -2,7 +2,7 @@
  * 読み取った金額の照合（#78・決定事項31）。内訳の合計が報告書に書かれた合計と一致するものだけを載せる。
  * 1つでも合わない式、読めない欄があれば、数値は載せず「合計が合わない」として人が確かめる。
  */
-import type { IncomeBandsRead, SummaryRead } from "./extract.ts";
+import type { SummaryRead } from "./extract.ts";
 import type { IncomeSection } from "./pages.ts";
 
 export interface Check {
@@ -35,7 +35,15 @@ function negatives(x: unknown, path: string[] = []): string[] {
   return [];
 }
 
-export function reconcile(s: SummaryRead, income: IncomeBandsRead | null): Reconciled {
+/** その3〜その6 の合計の帯の読み取り（どの項目かは、ページを見分けた OCR で決めたもの） */
+export interface IncomeBandRead {
+  section: IncomeSection;
+  pageSubtotal: number;
+  under100k: number;
+  total: number;
+}
+
+export function reconcile(s: SummaryRead, income: readonly IncomeBandRead[]): Reconciled {
   const checks: Check[] = [];
   const eq = (label: string, stated: number, computed: number | null) =>
     checks.push({
@@ -63,6 +71,20 @@ export function reconcile(s: SummaryRead, income: IncomeBandsRead | null): Recon
     sum(d.individual, d.corporate, d.politicalOrg),
   );
   eq("寄附の合計 = 小計 + 政党匿名寄附", d.total, sum(d.subtotal, d.partyAnonymous));
+  // 「うち」の数は元の数を超えない（式にかからない欄なので、ここで確かめる。数値としては載せない）
+  checks.push({
+    label: "個人の寄附のうち特定寄附 ≦ 個人からの寄附",
+    ok:
+      d.specifiedOfIndividual >= 0 && d.individual >= 0 && d.specifiedOfIndividual <= d.individual,
+    stated: d.specifiedOfIndividual,
+    computed: d.individual,
+  });
+  checks.push({
+    label: "寄附のうちあっせんによるもの ≦ 寄附の小計",
+    ok: d.viaMediation >= 0 && d.subtotal >= 0 && d.viaMediation <= d.subtotal,
+    stated: d.viaMediation,
+    computed: d.subtotal,
+  });
   const o = s.ordinary;
   eq("経常経費の小計 = 4項目の和", o.subtotal, sum(o.personnel, o.utilities, o.supplies, o.office));
   const p = s.political;
@@ -87,7 +109,7 @@ export function reconcile(s: SummaryRead, income: IncomeBandsRead | null): Recon
   // 収入の (3)〜(6)：項目ごとに、合計 = ページの小計の和 + 1件10万円未満のもの
   let sections: Record<IncomeSection, number> | null = { 3: 0, 4: 0, 5: 0, 6: 0 };
   for (const n of [3, 4, 5, 6] as const) {
-    const pages = (income?.pages ?? []).filter((x) => Number(x.section) === n);
+    const pages = income.filter((x) => x.section === n);
     if (pages.length === 0) continue;
     const totals = pages.filter((x) => x.total !== -1);
     const total = totals.at(-1)?.total ?? -2;

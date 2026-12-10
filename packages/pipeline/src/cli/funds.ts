@@ -36,6 +36,10 @@ const { values: args } = parseArgs({
 });
 if (!/^SS\d{8}$/.test(args.publication))
   throw new Error(`公表の回の書き方が違います：${args.publication}`);
+if (args.limit !== undefined && !/^\d+$/.test(args.limit))
+  throw new Error(`上限は数で書いてください：${args.limit}`);
+if (args.only !== undefined && !/^m\d+(,m\d+)*$/.test(args.only))
+  throw new Error(`--only は議員の ID をコンマでつないで書いてください（m1,m5）：${args.only}`);
 
 const dir = resolve(repoRoot, args.data);
 const ds = await loadDataset(dir);

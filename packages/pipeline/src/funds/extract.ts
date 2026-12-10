@@ -1,11 +1,12 @@
 /**
  * 収支報告書の合計のページを Claude（Haiku 5.5）に送り、様式の決まった欄の金額を構造化出力で読む（#78・決定事項31）。
- * 送るのは、その2・その13 のページと、その3〜その6 から切り出した見出しと合計の帯だけ（pages.ts）。
+ * 送るのは、その2・その13 のページと、その3〜その6 から切り出した合計の帯だけ（pages.ts）。
  * 計算で埋めたり推測したりさせず、読めない欄は決まった値（-1・-2）で返させて、照合で落とす（reconcile.ts）。
  * 構造化出力の JSON Schema は null を許す項目の数に上限があるので、金額は整数にし、ないときは負の値にする。
  */
 import type Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
+import type { IncomeSection } from "./pages.ts";
 
 export const FUNDS_MODEL = "claude-haiku-5-5";
 
@@ -23,6 +24,43 @@ const obj = (props: Record<string, JsonSchema>): JsonSchema => ({
   required: Object.keys(props),
   properties: props,
 });
+
+/** 欄の名前（訂正の欄・読めない欄を返させるとき。決まった名前だけを返させる） */
+export const FIELD_PATHS = [
+  "summary.incomeTotal",
+  "summary.carriedFromLastYear",
+  "summary.incomeThisYear",
+  "summary.expenditureTotal",
+  "summary.carriedToNextYear",
+  "membershipFees.amount",
+  "membershipFees.members",
+  "donations.individual",
+  "donations.specifiedOfIndividual",
+  "donations.corporate",
+  "donations.politicalOrg",
+  "donations.subtotal",
+  "donations.viaMediation",
+  "donations.partyAnonymous",
+  "donations.total",
+  "ordinary.personnel",
+  "ordinary.utilities",
+  "ordinary.supplies",
+  "ordinary.office",
+  "ordinary.subtotal",
+  "political.organization",
+  "political.election",
+  "political.business.total",
+  "political.business.publication",
+  "political.business.advertising",
+  "political.business.fundraisingParty",
+  "political.business.other",
+  "political.research",
+  "political.donationsGrants",
+  "political.other",
+  "political.subtotal",
+  "expenditureTotal",
+] as const;
+const FieldPath = z.enum(FIELD_PATHS);
 
 /** その2・その13 の欄（読めない欄は -1） */
 export const SummaryRead = z.strictObject({
@@ -67,8 +105,8 @@ export const SummaryRead = z.strictObject({
     subtotal: z.int(),
   }),
   expenditureTotal: z.int(),
-  corrections: z.array(z.string()),
-  unreadable: z.array(z.string()),
+  corrections: z.array(FieldPath),
+  unreadable: z.array(FieldPath),
 });
 export type SummaryRead = z.infer<typeof SummaryRead>;
 
@@ -108,8 +146,8 @@ const SUMMARY_SCHEMA = obj({
     subtotal: yen,
   }),
   expenditureTotal: yen,
-  corrections: { type: "array", items: { type: "string" } },
-  unreadable: { type: "array", items: { type: "string" } },
+  corrections: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
+  unreadable: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
 });
 
 const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の2ページの画像です。
@@ -123,15 +161,14 @@ const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様�
 - ordinary：1 経常経費の (1)人件費・(2)光熱水費・(3)備品・消耗品費・(4)事務所費・小計
 - political：2 政治活動費の (1)組織活動費・(2)選挙関係費・(3)機関紙誌の発行その他の事業費（business.total。ア 機関紙誌の発行事業費・イ 宣伝事業費・ウ 政治資金パーティー開催事業費・エ その他の事業費）・(4)調査研究費・(5)寄附・交付金・(6)その他の経費・小計
 - expenditureTotal：その13 の 合計（1+2）
-金額の欄が空欄・「0」・横線のときは 0。読めない欄は -1 にして、その欄の名前を unreadable に入れる。
-印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前を corrections に入れる。
+金額の欄が空欄・「0」・横線のときは 0。読めない欄は -1 にして、その欄の名前（summary.incomeTotal のような、返す JSON の項目の名前）を unreadable に入れる。
+印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前（同じ書き方）を corrections に入れる。
 金額と欄の名前のほかは出さないでください。`;
 
-/** その3〜その6 の帯（ないときは -1、読めないときは -2） */
+/** その3〜その6 の合計の帯（送った順。行がないときは -1、読めないときは -2） */
 export const IncomeBandsRead = z.strictObject({
   pages: z.array(
     z.strictObject({
-      section: z.enum(["3", "4", "5", "6"]),
       pageSubtotal: z.int(),
       under100k: z.int(),
       total: z.int(),
@@ -143,18 +180,26 @@ export type IncomeBandsRead = z.infer<typeof IncomeBandsRead>;
 const INCOME_SCHEMA = obj({
   pages: {
     type: "array",
-    items: obj({
-      section: { type: "string", enum: ["3", "4", "5", "6"] },
-      pageSubtotal: yen,
-      under100k: yen,
-      total: yen,
-    }),
+    items: obj({ pageSubtotal: yen, under100k: yen, total: yen }),
   },
 });
 
-const INCOME_PROMPT = `添付は、日本の政治資金収支報告書の収入のページ（その3〜その6）から切り出した帯の画像です。
-ページごとに「見出しの帯」（(3) 機関紙誌の発行その他の事業による収入／(4) 借入金／(5) 本部又は支部から供与された交付金に係る収入／(6) その他の収入 のどれか）と「合計の帯」（この頁の小計・1件10万円未満のもの・合計）を、この順に並べています。
-ページごとに、section（見出しの (3)〜(6) の番号）・pageSubtotal（この頁の小計）・under100k（1件10万円未満のもの。その行がなければ -1）・total（合計。その行がなければ -1）を、書かれているとおりに読み取ってください。読めない金額は -2。`;
+const INCOME_PROMPT = `添付は、日本の政治資金収支報告書の収入のページ（その3〜その6）から切り出した「合計の帯」（この頁の小計・1件10万円未満のもの・合計の行）の画像です。どのページの、どの項目の帯かは、画像の前に書いてあります。
+帯ごとに、送った順に、pageSubtotal（この頁の小計）・under100k（1件10万円未満のもの。その行がなければ -1）・total（合計。その行がなければ -1）を、書かれているとおりに読み取ってください。読めない金額は -2。帯の数と同じ数だけ返してください。`;
+
+/** その3〜その6 の合計の帯（どの項目かは、ページを見分けた OCR で決めたもの） */
+export interface IncomeBand {
+  page: number;
+  section: IncomeSection;
+  total: Uint8Array;
+}
+
+const SECTION_NAME: Record<IncomeSection, string> = {
+  3: "(3) 機関紙誌の発行その他の事業による収入",
+  4: "(4) 借入金",
+  5: "(5) 本部又は支部から供与された交付金に係る収入",
+  6: "(6) その他の収入",
+};
 
 /** Messages API のうち使うところ（テストで差し替える） */
 export interface FundsClient {
@@ -221,20 +266,25 @@ export function readSummary(client: FundsClient, sono2: Uint8Array, sono13: Uint
   );
 }
 
-/** その3〜その6 の帯を読む（ページごとに見出しの帯と合計の帯） */
-export function readIncomeBands(
-  client: FundsClient,
-  pages: { page: number; head: Uint8Array; total: Uint8Array }[],
-) {
-  return ask(
+/** その3〜その6 の合計の帯を読む。返ってきた数が送った帯の数と違えば止める */
+export async function readIncomeBands(client: FundsClient, bands: IncomeBand[]) {
+  const r = await ask(
     client,
-    pages.flatMap((p) => [
-      { label: `ページ ${p.page}・見出しの帯`, data: p.head },
-      { label: `ページ ${p.page}・合計の帯`, data: p.total },
-    ]),
+    bands.map((b) => ({
+      label: `ページ ${b.page}・${SECTION_NAME[b.section]}・合計の帯`,
+      data: b.total,
+    })),
     INCOME_PROMPT,
     INCOME_SCHEMA,
     IncomeBandsRead,
-    4000,
+    16000,
   );
+  if (r.value.pages.length !== bands.length)
+    throw new Error(
+      `帯を ${bands.length} 送ったのに、${r.value.pages.length} 件の読み取りが返った`,
+    );
+  return {
+    usage: r.usage,
+    value: r.value.pages.map((p, i) => ({ ...p, section: (bands[i] as IncomeBand).section })),
+  };
 }

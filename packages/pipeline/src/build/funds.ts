@@ -3,7 +3,7 @@
  *
  * 1. 総務省の定期公表の一覧（総務大臣届出の国会議員関係政治団体）から、衆議院議員の資金管理団体の報告書の PDF を探す
  *    （議員の氏名と団体名で照合。都道府県届出の団体は、まだ扱わない）
- * 2. PDF を取得し（data/raw には保存しない）、手元の OCR でページを見分け、その2・その13 と、その3〜その6 の帯を作る
+ * 2. PDF を取得し（data/raw には保存しない）、手元の OCR でページを見分け、その2・その13 と、その3〜その6 の合計の帯を作る
  * 3. Claude に送って読み、照合する。照合がすべて合ったものだけ数値を載せる
  * 4. PDF と画像は、読んだらすぐ消す。出典には URL とハッシュだけを残す
  *
@@ -18,15 +18,22 @@ import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import {
   type FundsClient,
-  type IncomeBandsRead,
+  type IncomeBand,
   readIncomeBands,
   readSummary,
   type SummaryRead,
   type Usage,
 } from "../funds/extract.ts";
 import { ocr, pageCount, renderPage } from "../funds/ocr.ts";
-import { bandIsClean, classifyPage, findBands, type IncomeSection } from "../funds/pages.ts";
-import { reconcile } from "../funds/reconcile.ts";
+import {
+  type BandRead,
+  bandRows,
+  chooseBandRead,
+  classifyPage,
+  findTotalBand,
+  type IncomeSection,
+} from "../funds/pages.ts";
+import { type IncomeBandRead, reconcile } from "../funds/reconcile.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import { decodePage } from "../sources/soumu-election.ts";
 import { normalizeName } from "../sources/soumu-fund-orgs.ts";
@@ -122,9 +129,8 @@ export function findIndexRow(
   personName: string,
   orgName: string,
 ): { row: FundsIndexRow; nameDiffers: boolean } | null {
-  const sameOrg = rows.filter(
-    (r) => r.office === "衆議院議員" && normalizeName(indexOrgName(r)) === normalizeName(orgName),
-  );
+  // 公職の種類では絞らない（一覧はその年分の公職で載せる。前の年に参議院議員だった人は「参議院議員」）
+  const sameOrg = rows.filter((r) => normalizeName(indexOrgName(r)) === normalizeName(orgName));
   const both = sameOrg.filter((r) => comparableName(r.name) === comparableName(personName));
   if (both.length === 1 && both[0]) return { row: both[0], nameDiffers: false };
   // 団体名だけで照合するのは、一覧でその団体名が1つだけのとき（同じ名前の団体があると、一覧は団体名に
@@ -159,41 +165,34 @@ async function preparePages(pdf: string, dir: string) {
       );
       if (classifyPage(top).kind === "expenditure") expenditure = p;
     }
-  const bands: { page: number; head: Uint8Array; total: Uint8Array }[] = [];
+  const bands: IncomeBand[] = [];
   const skipped: number[] = [];
   for (const { page, section } of income.filter((x) => x.page > summary)) {
-    let ok = false;
+    // 最初に帯が見つかった解像度で確かめを通れば、それを送る。通らなければ、ほかの解像度でも読み、
+    // 帯の位置が同じで、通らなかった行がどれも目印の行の読み違いと分かるときだけ送る（chooseBandRead）
+    const reads: (BandRead & { dpi: number; band: { y: number; h: number }; width: number })[] = [];
     for (const dpi of BAND_DPIS) {
       const full = await ocr(await renderPage(pdf, page, dpi, join(dir, `full-${page}-${dpi}`)));
-      const b = findBands(full, section);
-      if (!b) continue;
-      // 帯にかかる行を、ページ全体を読んだ結果で確かめてから切り出す
-      if (!bandIsClean(full, b.head, "head") || !bandIsClean(full, b.total, "total")) continue;
-      const crop = (band: { y: number; h: number }) => ({
-        x: 0,
-        y: band.y,
-        w: full.width,
-        h: band.h,
-      });
-      const headPng = await renderPage(
-        pdf,
-        page,
-        dpi,
-        join(dir, `head-${page}-${dpi}`),
-        crop(b.head),
-      );
-      const totalPng = await renderPage(
-        pdf,
-        page,
-        dpi,
-        join(dir, `total-${page}-${dpi}`),
-        crop(b.total),
-      );
-      bands.push({ page, head: await readFile(headPng), total: await readFile(totalPng) });
-      ok = true;
-      break;
+      const band = findTotalBand(full, section);
+      if (!band) continue;
+      const rows = bandRows(full, band);
+      reads.push({ dpi, band, width: full.width, top: band.y / full.height, rows });
+      if (reads.length === 1 && rows.every((r) => r.ok)) break;
     }
-    if (!ok) skipped.push(page);
+    const chosen = reads[chooseBandRead(reads) ?? -1];
+    if (!chosen) {
+      skipped.push(page);
+      continue;
+    }
+    const crop = { x: 0, y: chosen.band.y, w: chosen.width, h: chosen.band.h };
+    const png = await renderPage(
+      pdf,
+      page,
+      chosen.dpi,
+      join(dir, `total-${page}-${chosen.dpi}`),
+      crop,
+    );
+    bands.push({ page, section, total: await readFile(png) });
   }
   return { pages, summary, expenditure, income: income.map((x) => x.page), bands, skipped };
 }
@@ -202,8 +201,16 @@ function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): Fund
   return {
     summary: s.summary,
     income: {
-      membershipFees: s.membershipFees,
-      donations: s.donations,
+      // 照合の式にかからない欄（員数・特定寄附・あっせん）は載せない
+      membershipFees: s.membershipFees.amount,
+      donations: {
+        individual: s.donations.individual,
+        corporate: s.donations.corporate,
+        politicalOrg: s.donations.politicalOrg,
+        subtotal: s.donations.subtotal,
+        partyAnonymous: s.donations.partyAnonymous,
+        total: s.donations.total,
+      },
       business: sections[3],
       loans: sections[4],
       grants: sections[5],
@@ -277,7 +284,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         retrievedAt: ctx.today,
         licenseId: SOUMU_FUNDS.licenseId,
       };
-      const where = `${nameDiffers ? `一覧の氏名は「${row.name}」（団体名で照合）。` : ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れず送らない ${prepared.skipped.join(",")}）` : ""}`;
+      const where = `${nameDiffers ? `一覧の氏名は「${row.name}」（団体名で照合）。` : ""}${row.office !== "衆議院議員" ? `一覧の公職の種類は「${row.office}」（${index.year}年分の時点）。` : ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れないか、帯に明細の行がかかるので送らない ${prepared.skipped.join(",")}）` : ""}`;
       if (prepared.summary === 0 || prepared.expenditure === 0) {
         const note = "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない";
         reports.push({ ...base, status: "mismatch", sourceId, note });
@@ -296,7 +303,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         await renderPage(pdf, prepared.expenditure, 150, join(dir, "sono13")),
       );
       const s = await readSummary(ctx.client, sono2, sono13);
-      let incomeRead: IncomeBandsRead | null = null;
+      let incomeRead: IncomeBandRead[] = [];
       let u: Usage = s.usage;
       if (prepared.bands.length > 0) {
         const b = await readIncomeBands(ctx.client, prepared.bands);
