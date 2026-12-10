@@ -265,14 +265,33 @@ describe("ページの見分け", () => {
     expect(pageMarker("その他の収入")).toBeNull();
   });
 
-  it("見出しと印が食い違うページは使わない（その2 の続きのページの「(4)借入金」の行など）", () => {
+  it("見出しが読めても、印が その3〜その6 でない番号なら使わない（その2 の続きのページの「(4)借入金」の行など）", () => {
     expect(classifyPage(page([line(40, "(その2)"), line(90, "(4)借入金")])).kind).toBe("other");
-    expect(
-      classifyPage(page([line(40, "(その6)"), line(90, "(3)機関紙誌の発行その他の事業による収入")]))
-        .kind,
-    ).toBe("other");
+    expect(classifyPage(page([line(40, "(その7)"), line(90, "(6)その他の収入")])).kind).toBe(
+      "other",
+    );
+    // 印が その3〜その6 で番号だけ違うときは、見出しを使う（印の数字の読み違い）
+    expect(classifyPage(page([line(40, "(その5)"), line(90, "(6)その他の収入")]))).toEqual({
+      kind: "income",
+      section: 6,
+    });
     // 印がなければ、これまでどおり見出しで見分ける
     expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
+  });
+
+  it("印だけで収入の項目とみなしたページも、ページ全体の読みにその項目の見出しがなければ、帯を作らない（何も送らない）", () => {
+    // 寄附の明細のページ（その8）の印を「その3」と読み違えた：上の部分は印だけで、収入の項目になる
+    const top = page([line(40, "(その3)"), line(90, "(8)寄附の内訳")]);
+    expect(classifyPage(top)).toEqual({ kind: "income", section: 3 });
+    // ページ全体の読みには (3) の見出しがないので、小計・合計の行があっても帯を作らない
+    const full = page([
+      line(40, "(その3)"),
+      line(90, "(8)寄附の内訳"),
+      line(200, "見本商事株式会社100,000"),
+      line(820, "この頁の小計100,000"),
+      line(900, "合計100,000"),
+    ]);
+    expect(findTotalBand(full, 3)).toBeNull();
   });
 
   it("その10（…収入のうち特定パーティー…）・資産等・明細のページは、収入の項目にしない", () => {
