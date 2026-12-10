@@ -91,7 +91,13 @@ function extraCell(m: Membership): string {
                 )}
               </td>
               <td>{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
-              <td class="num">{m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}</td>
+              <td class="num">
+                {m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}
+                {/* 当選1回のレンズでは、ほかの院での当選の注記も出す（その院での回数だけでは、初当選と読めるため。#107） */}
+                {extra === "first-term" && m.timesElected.note && (
+                  <span class="times-note sub">{m.timesElected.note}</span>
+                )}
+              </td>
               {header && (
                 <td>
                   {extraCell(m)}
@@ -132,6 +138,10 @@ function extraCell(m: Membership): string {
   }
   .kana-text {
     white-space: nowrap;
+  }
+  .times-note {
+    display: block;
+    font-size: 11px;
   }
   /* 番号の押せる範囲（24px）は保ったまま、ふりがなの行の高さは広げない */
   .kana :global(.cite a) {
