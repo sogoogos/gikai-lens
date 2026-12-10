@@ -50,6 +50,8 @@ describe("データの注記の形", () => {
   it("実データの役職の「確かめた日」の注記は、どれも確かめた資料を読める", () => {
     const roles: { kind: string; note?: string }[] = read("data/normalized/roles.json");
     const confirmed = roles.filter((r) => r.note?.includes("確かめた日"));
+    // 取り込みの言い回しが変わって0件になったら、何も確かめずに通ってしまう
+    expect(confirmed.length).toBeGreaterThan(0);
     expect(confirmed.filter((r) => confirmedBy(r.note) === null)).toEqual([]);
   });
 
