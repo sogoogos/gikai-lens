@@ -8,7 +8,8 @@
  * 必要なもの：ジョブの id-token: write の権限と、Environment「anthropic」の Variables の
  * ANTHROPIC_FEDERATION_RULE_ID・ANTHROPIC_ORGANIZATION_ID（・ANTHROPIC_SERVICE_ACCOUNT_ID・ANTHROPIC_WORKSPACE_ID）。
  *
- * Claude Console のルールは、subject を repo:<持ち主>/<リポジトリ>:environment:anthropic に、追加の条件で
+ * Claude Console のルールは、subject を repo:<持ち主>@<数値の ID>/<リポジトリ>@<数値の ID>:environment:anthropic
+ * （このリポジトリの OIDC の subject は、数値の ID が付く変わらない形）に、追加の条件で
  * ref を refs/heads/main・event_name を workflow_dispatch・持ち主（名前と数値の ID）とリポジトリに絞り、
  * 権限の範囲は workspace:developer（ワークスペースの中の Claude の API だけ。README）。
  * ルールや Variables が違うと交換が断られるので、読み始める前に1回交換して止める（総務省から取得する前に）。

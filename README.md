@@ -74,7 +74,8 @@ Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初�
 
 - Claude Console → Workload identity（ワークロード ID）→ ワークロードを接続 → GitHub Actions：
   - ルール（保管する API キーは作らない）：
-    - サブジェクトパターン `repo:sogoogos/gikai-lens:environment:anthropic`、オーディエンス `https://api.anthropic.com`
+    - サブジェクトパターン `repo:sogoogos@24484961/gikai-lens@1485366278:environment:anthropic`、オーディエンス `https://api.anthropic.com`
+      - このリポジトリは GitHub の OIDC の subject が「変わらない形」（名前のあとに数値の ID が付く。`gh api repos/sogoogos/gikai-lens/actions/oidc/customization/sub` の `sub_claim_prefix`）なので、`repo:sogoogos/gikai-lens:…` では合わない
     - 追加のクレーム条件：`repository_owner` = `sogoogos`、`repository_owner_id` = `24484961`、`repository` = `sogoogos/gikai-lens`、`ref` = `refs/heads/main`、`event_name` = `workflow_dispatch`
     - 権限の範囲（OAuth スコープ）：`workspace:developer`（ワークスペースの中の Claude の API だけ。`org:admin` は選ばない。推論だけの `workspace:inference` は、2026-12 の時点で Console の画面では選べない）
   - サービスアカウント：`gikai-lens-funds`

@@ -5,7 +5,7 @@ name: 政治資金の取り込み
 #
 # Claude の API には ID 連携（Workload Identity Federation）でつなぐ。保管する API キーは持たない。
 # 読み取りのジョブが GitHub の OIDC トークンをもらい、Claude Console のルール（subject
-# repo:<持ち主>/<リポジトリ>:environment:anthropic）に合えば、10分ほどだけ使えるトークンに換える（packages/pipeline/src/funds/client.ts）。
+# repo:<持ち主>@<数値の ID>/<リポジトリ>@<数値の ID>:environment:anthropic）に合えば、10分ほどだけ使えるトークンに換える（packages/pipeline/src/funds/client.ts）。
 #
 # 必要な設定：Environment「anthropic」（Settings → Environments）
 #   Deployment branches and tags を main だけにする（ほかのブランチからは、ルールに合うトークンをもらえない）
