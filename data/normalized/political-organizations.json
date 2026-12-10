@@ -1,0 +1,4012 @@
+[
+  {
+    "id": "fund-org-m1",
+    "personId": "m1",
+    "kind": "fund-management",
+    "name": "二十一世紀・政経懇話会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "33"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m3",
+    "personId": "m3",
+    "kind": "fund-management",
+    "name": "青柳仁士後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m5",
+    "personId": "m5",
+    "kind": "fund-management",
+    "name": "周平懇話会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m6",
+    "personId": "m6",
+    "kind": "fund-management",
+    "name": "涼晴会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "31"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m7",
+    "personId": "m7",
+    "kind": "fund-management",
+    "name": "赤羽かずよし後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m8",
+    "personId": "m8",
+    "kind": "fund-management",
+    "name": "あかま二郎政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m11",
+    "personId": "m11",
+    "kind": "fund-management",
+    "name": "協創政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m12",
+    "personId": "m12",
+    "kind": "fund-management",
+    "name": "東朋会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m13",
+    "personId": "m13",
+    "kind": "fund-management",
+    "name": "大阪副首都研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m15",
+    "personId": "m15",
+    "kind": "fund-management",
+    "name": "素淮会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m16",
+    "personId": "m16",
+    "kind": "fund-management",
+    "name": "阿部けいし後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m17",
+    "personId": "m17",
+    "kind": "fund-management",
+    "name": "阿部司後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m18",
+    "personId": "m18",
+    "kind": "fund-management",
+    "name": "あべ俊子政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m19",
+    "personId": "m19",
+    "kind": "fund-management",
+    "name": "阿部弘樹後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m20",
+    "personId": "m20",
+    "kind": "fund-management",
+    "name": "有田芳生後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m21",
+    "personId": "m21",
+    "kind": "fund-management",
+    "name": "安藤たかお後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m22",
+    "personId": "m22",
+    "kind": "fund-management",
+    "name": "２１世紀あすの徳島を創る会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "36"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m23",
+    "personId": "m23",
+    "kind": "fund-management",
+    "name": "五十嵐清後援会総連合会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m24",
+    "personId": "m24",
+    "kind": "fund-management",
+    "name": "卓燭会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m25",
+    "personId": "m25",
+    "kind": "fund-management",
+    "name": "遙山会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m26",
+    "personId": "m26",
+    "kind": "fund-management",
+    "name": "伊佐進一後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m27",
+    "personId": "m27",
+    "kind": "fund-management",
+    "name": "啓友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m28",
+    "personId": "m28",
+    "kind": "fund-management",
+    "name": "石井拓後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m29",
+    "personId": "m29",
+    "kind": "fund-management",
+    "name": "昭政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m30",
+    "personId": "m30",
+    "kind": "fund-management",
+    "name": "日本改新の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m32",
+    "personId": "m32",
+    "kind": "fund-management",
+    "name": "真政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m33",
+    "personId": "m33",
+    "kind": "fund-management",
+    "name": "石破茂政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m34",
+    "personId": "m34",
+    "kind": "fund-management",
+    "name": "石橋林太郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m35",
+    "personId": "m35",
+    "kind": "fund-management",
+    "name": "石原ひろたかの会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m36",
+    "personId": "m36",
+    "kind": "fund-management",
+    "name": "風雲会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "24"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m37",
+    "personId": "m37",
+    "kind": "fund-management",
+    "name": "市民政策ネットワ－ク",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "26"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m38",
+    "personId": "m38",
+    "kind": "fund-management",
+    "name": "一谷勇一郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m39",
+    "personId": "m39",
+    "kind": "fund-management",
+    "name": "浩龍会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m40",
+    "personId": "m40",
+    "kind": "fund-management",
+    "name": "井出ようせい後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "20"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m44",
+    "personId": "m44",
+    "kind": "fund-management",
+    "name": "いとう会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m45",
+    "personId": "m45",
+    "kind": "fund-management",
+    "name": "伊藤忠彦後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m46",
+    "personId": "m46",
+    "kind": "fund-management",
+    "name": "フォーラム・フロンティア",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m47",
+    "personId": "m47",
+    "kind": "fund-management",
+    "name": "信心会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m48",
+    "personId": "m48",
+    "kind": "fund-management",
+    "name": "北海道政経研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m49",
+    "personId": "m49",
+    "kind": "fund-management",
+    "name": "ともみ組",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m50",
+    "personId": "m50",
+    "kind": "fund-management",
+    "name": "浜松未来創造研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m52",
+    "personId": "m52",
+    "kind": "fund-management",
+    "name": "政俊会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m53",
+    "personId": "m53",
+    "kind": "fund-management",
+    "name": "信政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m54",
+    "personId": "m54",
+    "kind": "fund-management",
+    "name": "井上貴博後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m55",
+    "personId": "m55",
+    "kind": "fund-management",
+    "name": "井水会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m56",
+    "personId": "m56",
+    "kind": "fund-management",
+    "name": "大川会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m57",
+    "personId": "m57",
+    "kind": "fund-management",
+    "name": "井原たくみ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "38"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m59",
+    "personId": "m59",
+    "kind": "fund-management",
+    "name": "新時代政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m60",
+    "personId": "m60",
+    "kind": "fund-management",
+    "name": "今岡うえき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m62",
+    "personId": "m62",
+    "kind": "fund-management",
+    "name": "政和会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m63",
+    "personId": "m63",
+    "kind": "fund-management",
+    "name": "岩谷良平後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m64",
+    "personId": "m64",
+    "kind": "fund-management",
+    "name": "新時代政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m65",
+    "personId": "m65",
+    "kind": "fund-management",
+    "name": "強い福島を創る会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m66",
+    "personId": "m66",
+    "kind": "fund-management",
+    "name": "英俊会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "16"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m67",
+    "personId": "m67",
+    "kind": "fund-management",
+    "name": "うえの賢一郎・政経フォーラム",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m68",
+    "personId": "m68",
+    "kind": "fund-management",
+    "name": "地域活性化研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m70",
+    "personId": "m70",
+    "kind": "fund-management",
+    "name": "浮島とも子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m72",
+    "personId": "m72",
+    "kind": "fund-management",
+    "name": "臼木ひでたけ後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m74",
+    "personId": "m74",
+    "kind": "fund-management",
+    "name": "医療政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m75",
+    "personId": "m75",
+    "kind": "fund-management",
+    "name": "南大阪政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m76",
+    "personId": "m76",
+    "kind": "fund-management",
+    "name": "清賢の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m77",
+    "personId": "m77",
+    "kind": "fund-management",
+    "name": "聡友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m78",
+    "personId": "m78",
+    "kind": "fund-management",
+    "name": "飛雄会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m79",
+    "personId": "m79",
+    "kind": "fund-management",
+    "name": "大衛政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "44"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m80",
+    "personId": "m80",
+    "kind": "fund-management",
+    "name": "えり後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m81",
+    "personId": "m81",
+    "kind": "fund-management",
+    "name": "遠藤たかし後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m82",
+    "personId": "m82",
+    "kind": "fund-management",
+    "name": "遠藤ひろあき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m83",
+    "personId": "m83",
+    "kind": "fund-management",
+    "name": "大岡敏孝後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "25"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m84",
+    "personId": "m84",
+    "kind": "fund-management",
+    "name": "政策創造研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m85",
+    "personId": "m85",
+    "kind": "fund-management",
+    "name": "大島敦後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m86",
+    "personId": "m86",
+    "kind": "fund-management",
+    "name": "星灯会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m87",
+    "personId": "m87",
+    "kind": "fund-management",
+    "name": "世界システム研究所",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m88",
+    "personId": "m88",
+    "kind": "fund-management",
+    "name": "大洋政策フォーラム",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m89",
+    "personId": "m89",
+    "kind": "fund-management",
+    "name": "フォーラムＫ",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m90",
+    "personId": "m90",
+    "kind": "fund-management",
+    "name": "大森江里子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m91",
+    "personId": "m91",
+    "kind": "fund-management",
+    "name": "緒方林太郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m92",
+    "personId": "m92",
+    "kind": "fund-management",
+    "name": "岡野純子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m93",
+    "personId": "m93",
+    "kind": "fund-management",
+    "name": "三成会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m95",
+    "personId": "m95",
+    "kind": "fund-management",
+    "name": "小川淳也後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "37"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m96",
+    "personId": "m96",
+    "kind": "fund-management",
+    "name": "奥下たけみつ後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m97",
+    "personId": "m97",
+    "kind": "fund-management",
+    "name": "令和正直会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m99",
+    "personId": "m99",
+    "kind": "fund-management",
+    "name": "全国泰山会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m100",
+    "personId": "m100",
+    "kind": "fund-management",
+    "name": "凱風会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "17"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m101",
+    "personId": "m101",
+    "kind": "fund-management",
+    "name": "誠潔会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m102",
+    "personId": "m102",
+    "kind": "fund-management",
+    "name": "みんなで日本を良くする会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m103",
+    "personId": "m103",
+    "kind": "fund-management",
+    "name": "鬼木誠後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m104",
+    "personId": "m104",
+    "kind": "fund-management",
+    "name": "事の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m106",
+    "personId": "m106",
+    "kind": "fund-management",
+    "name": "未来産業研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m107",
+    "personId": "m107",
+    "kind": "fund-management",
+    "name": "朝風会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m108",
+    "personId": "m108",
+    "kind": "fund-management",
+    "name": "河西宏一事務所",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m110",
+    "personId": "m110",
+    "kind": "fund-management",
+    "name": "益習会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m112",
+    "personId": "m112",
+    "kind": "fund-management",
+    "name": "かつまた孝明後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m113",
+    "personId": "m113",
+    "kind": "fund-management",
+    "name": "勝風会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m114",
+    "personId": "m114",
+    "kind": "fund-management",
+    "name": "門ひろこを応援する会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m115",
+    "personId": "m115",
+    "kind": "fund-management",
+    "name": "加藤鮎子地域政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m116",
+    "personId": "m116",
+    "kind": "fund-management",
+    "name": "勝会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m119",
+    "personId": "m119",
+    "kind": "fund-management",
+    "name": "千里同風の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m121",
+    "personId": "m121",
+    "kind": "fund-management",
+    "name": "金澤ゆい後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m122",
+    "personId": "m122",
+    "kind": "fund-management",
+    "name": "徳恵会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m123",
+    "personId": "m123",
+    "kind": "fund-management",
+    "name": "恭友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m124",
+    "personId": "m124",
+    "kind": "fund-management",
+    "name": "新たな未来を創る会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m125",
+    "personId": "m125",
+    "kind": "fund-management",
+    "name": "金村りゅうな後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m126",
+    "personId": "m126",
+    "kind": "fund-management",
+    "name": "日本・ビジョンを拓く会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m127",
+    "personId": "m127",
+    "kind": "fund-management",
+    "name": "北裕会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m128",
+    "personId": "m128",
+    "kind": "fund-management",
+    "name": "ＷＩＬＬ石川",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "17"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m130",
+    "personId": "m130",
+    "kind": "fund-management",
+    "name": "河合道雄後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m131",
+    "personId": "m131",
+    "kind": "fund-management",
+    "name": "白鳳会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m132",
+    "personId": "m132",
+    "kind": "fund-management",
+    "name": "正宝会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m133",
+    "personId": "m133",
+    "kind": "fund-management",
+    "name": "かわの義博後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m134",
+    "personId": "m134",
+    "kind": "fund-management",
+    "name": "川松真一朗後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m135",
+    "personId": "m135",
+    "kind": "fund-management",
+    "name": "河村たかし政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m136",
+    "personId": "m136",
+    "kind": "fund-management",
+    "name": "菅家一郎創政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m137",
+    "personId": "m137",
+    "kind": "fund-management",
+    "name": "神田潤一と未来を語る会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m138",
+    "personId": "m138",
+    "kind": "fund-management",
+    "name": "城志会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m139",
+    "personId": "m139",
+    "kind": "fund-management",
+    "name": "黄川田仁志と新しい政治を実践する会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m140",
+    "personId": "m140",
+    "kind": "fund-management",
+    "name": "真和会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m141",
+    "personId": "m141",
+    "kind": "fund-management",
+    "name": "誠信会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m142",
+    "personId": "m142",
+    "kind": "fund-management",
+    "name": "新政治経済研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m144",
+    "personId": "m144",
+    "kind": "fund-management",
+    "name": "日本をあらためる会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "26"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m145",
+    "personId": "m145",
+    "kind": "fund-management",
+    "name": "木下としゆき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m146",
+    "personId": "m146",
+    "kind": "fund-management",
+    "name": "誠心会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m147",
+    "personId": "m147",
+    "kind": "fund-management",
+    "name": "新世代政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "43"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m148",
+    "personId": "m148",
+    "kind": "fund-management",
+    "name": "あすなろ２１懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m149",
+    "personId": "m149",
+    "kind": "fund-management",
+    "name": "金城泰邦後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m150",
+    "personId": "m150",
+    "kind": "fund-management",
+    "name": "くさま剛を育てる会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m151",
+    "personId": "m151",
+    "kind": "fund-management",
+    "name": "彰三会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m153",
+    "personId": "m153",
+    "kind": "fund-management",
+    "name": "国定政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m154",
+    "personId": "m154",
+    "kind": "fund-management",
+    "name": "友光会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m155",
+    "personId": "m155",
+    "kind": "fund-management",
+    "name": "国光会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m156",
+    "personId": "m156",
+    "kind": "fund-management",
+    "name": "熊田裕通後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m157",
+    "personId": "m157",
+    "kind": "fund-management",
+    "name": "くりはら渉後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m158",
+    "personId": "m158",
+    "kind": "fund-management",
+    "name": "黒崎ゆういち後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m159",
+    "personId": "m159",
+    "kind": "fund-management",
+    "name": "黒田まさき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m161",
+    "personId": "m161",
+    "kind": "fund-management",
+    "name": "泉進会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m162",
+    "personId": "m162",
+    "kind": "fund-management",
+    "name": "龍の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m163",
+    "personId": "m163",
+    "kind": "fund-management",
+    "name": "河野太郎事務所",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m164",
+    "personId": "m164",
+    "kind": "fund-management",
+    "name": "大流会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m165",
+    "personId": "m165",
+    "kind": "fund-management",
+    "name": "啓志会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m166",
+    "personId": "m166",
+    "kind": "fund-management",
+    "name": "篤政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m167",
+    "personId": "m167",
+    "kind": "fund-management",
+    "name": "コクバ幸之助後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "47"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m168",
+    "personId": "m168",
+    "kind": "fund-management",
+    "name": "ＮＥＸＴ５０",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m169",
+    "personId": "m169",
+    "kind": "fund-management",
+    "name": "小寺裕雄政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "25"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m170",
+    "personId": "m170",
+    "kind": "fund-management",
+    "name": "藤信会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m171",
+    "personId": "m171",
+    "kind": "fund-management",
+    "name": "実現男の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m172",
+    "personId": "m172",
+    "kind": "fund-management",
+    "name": "このみ亮太郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m173",
+    "personId": "m173",
+    "kind": "fund-management",
+    "name": "奈良政経研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "29"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m174",
+    "personId": "m174",
+    "kind": "fund-management",
+    "name": "小林修平後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m175",
+    "personId": "m175",
+    "kind": "fund-management",
+    "name": "鷹之政経フォーラム",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m176",
+    "personId": "m176",
+    "kind": "fund-management",
+    "name": "小林史明を育てる会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m177",
+    "personId": "m177",
+    "kind": "fund-management",
+    "name": "尾山政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m179",
+    "personId": "m179",
+    "kind": "fund-management",
+    "name": "近藤和也を育てる会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "17"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m180",
+    "personId": "m180",
+    "kind": "fund-management",
+    "name": "近藤まさひこ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m181",
+    "personId": "m181",
+    "kind": "fund-management",
+    "name": "斉木武志後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "18"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m183",
+    "personId": "m183",
+    "kind": "fund-management",
+    "name": "勇和会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "25"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m184",
+    "personId": "m184",
+    "kind": "fund-management",
+    "name": "さいとう健君に夢を託す会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m185",
+    "personId": "m185",
+    "kind": "fund-management",
+    "name": "斉藤鉄夫後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "34"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m186",
+    "personId": "m186",
+    "kind": "fund-management",
+    "name": "斎藤洋明政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m187",
+    "personId": "m187",
+    "kind": "fund-management",
+    "name": "斉藤りえ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m188",
+    "personId": "m188",
+    "kind": "fund-management",
+    "name": "さかい学後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m189",
+    "personId": "m189",
+    "kind": "fund-management",
+    "name": "坂本てつしを支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m190",
+    "personId": "m190",
+    "kind": "fund-management",
+    "name": "磐陽会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m191",
+    "personId": "m191",
+    "kind": "fund-management",
+    "name": "博揚地域未来懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m192",
+    "personId": "m192",
+    "kind": "fund-management",
+    "name": "紀元政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m195",
+    "personId": "m195",
+    "kind": "fund-management",
+    "name": "佐藤まさし政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m197",
+    "personId": "m197",
+    "kind": "fund-management",
+    "name": "新時代政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m198",
+    "personId": "m198",
+    "kind": "fund-management",
+    "name": "三河道州制研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m200",
+    "personId": "m200",
+    "kind": "fund-management",
+    "name": "階誠会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m201",
+    "personId": "m201",
+    "kind": "fund-management",
+    "name": "昌政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m202",
+    "personId": "m202",
+    "kind": "fund-management",
+    "name": "ちゅらの会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "47"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m205",
+    "personId": "m205",
+    "kind": "fund-management",
+    "name": "博文会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m206",
+    "personId": "m206",
+    "kind": "fund-management",
+    "name": "東北フロンティア研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m207",
+    "personId": "m207",
+    "kind": "fund-management",
+    "name": "白坂あき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "44"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m208",
+    "personId": "m208",
+    "kind": "fund-management",
+    "name": "新和会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m209",
+    "personId": "m209",
+    "kind": "fund-management",
+    "name": "政経アクセス",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m211",
+    "personId": "m211",
+    "kind": "fund-management",
+    "name": "ＡＫ未来創造研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "24"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m212",
+    "personId": "m212",
+    "kind": "fund-management",
+    "name": "日本国家戦略フォーラム２０２５",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m213",
+    "personId": "m213",
+    "kind": "fund-management",
+    "name": "清鈴会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m214",
+    "personId": "m214",
+    "kind": "fund-management",
+    "name": "淳政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m215",
+    "personId": "m215",
+    "kind": "fund-management",
+    "name": "大地の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m217",
+    "personId": "m217",
+    "kind": "fund-management",
+    "name": "日本再耕会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m218",
+    "personId": "m218",
+    "kind": "fund-management",
+    "name": "徳人会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m219",
+    "personId": "m219",
+    "kind": "fund-management",
+    "name": "鈴木みか後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m220",
+    "personId": "m220",
+    "kind": "fund-management",
+    "name": "彩ン２１",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m221",
+    "personId": "m221",
+    "kind": "fund-management",
+    "name": "須田英太郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m222",
+    "personId": "m222",
+    "kind": "fund-management",
+    "name": "住吉ひろき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m223",
+    "personId": "m223",
+    "kind": "fund-management",
+    "name": "桜花会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m224",
+    "personId": "m224",
+    "kind": "fund-management",
+    "name": "輝ＳＥＫＩ－ＣＬＵＢ",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m226",
+    "personId": "m226",
+    "kind": "fund-management",
+    "name": "紀成会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m227",
+    "personId": "m227",
+    "kind": "fund-management",
+    "name": "瀬戸隆一後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m228",
+    "personId": "m228",
+    "kind": "fund-management",
+    "name": "弘友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "26"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m229",
+    "personId": "m229",
+    "kind": "fund-management",
+    "name": "平将明後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m230",
+    "personId": "m230",
+    "kind": "fund-management",
+    "name": "新時代政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m231",
+    "personId": "m231",
+    "kind": "fund-management",
+    "name": "たかがい恵美子と未来を創る会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "32"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m232",
+    "personId": "m232",
+    "kind": "fund-management",
+    "name": "高木啓後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m233",
+    "personId": "m233",
+    "kind": "fund-management",
+    "name": "宏友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m235",
+    "personId": "m235",
+    "kind": "fund-management",
+    "name": "東京修友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m236",
+    "personId": "m236",
+    "kind": "fund-management",
+    "name": "祐幌会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m237",
+    "personId": "m237",
+    "kind": "fund-management",
+    "name": "高見康裕政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m239",
+    "personId": "m239",
+    "kind": "fund-management",
+    "name": "高山聡史後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m241",
+    "personId": "m241",
+    "kind": "fund-management",
+    "name": "武田良太政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m242",
+    "personId": "m242",
+    "kind": "fund-management",
+    "name": "日新会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m243",
+    "personId": "m243",
+    "kind": "fund-management",
+    "name": "武村のぶひで政治経済研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "25"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m244",
+    "personId": "m244",
+    "kind": "fund-management",
+    "name": "たじま要後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m245",
+    "personId": "m245",
+    "kind": "fund-management",
+    "name": "慶友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "16"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m247",
+    "personId": "m247",
+    "kind": "fund-management",
+    "name": "かとく会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m248",
+    "personId": "m248",
+    "kind": "fund-management",
+    "name": "新都市構想懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m249",
+    "personId": "m249",
+    "kind": "fund-management",
+    "name": "田中健後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m251",
+    "personId": "m251",
+    "kind": "fund-management",
+    "name": "政経良友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m252",
+    "personId": "m252",
+    "kind": "fund-management",
+    "name": "２１世紀を拓く会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m253",
+    "personId": "m253",
+    "kind": "fund-management",
+    "name": "太陽政治研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m255",
+    "personId": "m255",
+    "kind": "fund-management",
+    "name": "泉秀会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m256",
+    "personId": "m256",
+    "kind": "fund-management",
+    "name": "未創研",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m257",
+    "personId": "m257",
+    "kind": "fund-management",
+    "name": "裕交会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m258",
+    "personId": "m258",
+    "kind": "fund-management",
+    "name": "雄志会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m259",
+    "personId": "m259",
+    "kind": "fund-management",
+    "name": "田宮ひさと後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m261",
+    "personId": "m261",
+    "kind": "fund-management",
+    "name": "憲政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m263",
+    "personId": "m263",
+    "kind": "fund-management",
+    "name": "丹野みどりの翼会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m264",
+    "personId": "m264",
+    "kind": "fund-management",
+    "name": "辻清人後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list",
+    "note": "名簿では団体名の一部が外字。議員の氏名（衆議院のサイトの表記）の字で補った"
+  },
+  {
+    "id": "fund-org-m267",
+    "personId": "m267",
+    "kind": "fund-management",
+    "name": "津島淳後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m268",
+    "personId": "m268",
+    "kind": "fund-management",
+    "name": "土田しん事務所",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m269",
+    "personId": "m269",
+    "kind": "fund-management",
+    "name": "竜の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m270",
+    "personId": "m270",
+    "kind": "fund-management",
+    "name": "角田秀穂後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m271",
+    "personId": "m271",
+    "kind": "fund-management",
+    "name": "みのる会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m272",
+    "personId": "m272",
+    "kind": "fund-management",
+    "name": "政経フォーラム",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m273",
+    "personId": "m273",
+    "kind": "fund-management",
+    "name": "紀政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m274",
+    "personId": "m274",
+    "kind": "fund-management",
+    "name": "とがし政経フォーラム",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m275",
+    "personId": "m275",
+    "kind": "fund-management",
+    "name": "大阪ルネサンス",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m278",
+    "personId": "m278",
+    "kind": "fund-management",
+    "name": "永岡桂子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m279",
+    "personId": "m279",
+    "kind": "fund-management",
+    "name": "紘志会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m281",
+    "personId": "m281",
+    "kind": "fund-management",
+    "name": "宏輝会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m282",
+    "personId": "m282",
+    "kind": "fund-management",
+    "name": "中川康洋後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m283",
+    "personId": "m283",
+    "kind": "fund-management",
+    "name": "長坂会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m285",
+    "personId": "m285",
+    "kind": "fund-management",
+    "name": "長島昭久を育てる会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m286",
+    "personId": "m286",
+    "kind": "fund-management",
+    "name": "康政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m289",
+    "personId": "m289",
+    "kind": "fund-management",
+    "name": "育元会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m290",
+    "personId": "m290",
+    "kind": "fund-management",
+    "name": "未来研究フォーラム",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "19"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m291",
+    "personId": "m291",
+    "kind": "fund-management",
+    "name": "中司宏後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m292",
+    "personId": "m292",
+    "kind": "fund-management",
+    "name": "昭尽会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m293",
+    "personId": "m293",
+    "kind": "fund-management",
+    "name": "長友しんじ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "45"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m294",
+    "personId": "m294",
+    "kind": "fund-management",
+    "name": "中西けんじ政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m296",
+    "personId": "m296",
+    "kind": "fund-management",
+    "name": "英幸会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m297",
+    "personId": "m297",
+    "kind": "fund-management",
+    "name": "中野洋昌政経懇話会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m299",
+    "personId": "m299",
+    "kind": "fund-management",
+    "name": "山王政治経済研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m300",
+    "personId": "m300",
+    "kind": "fund-management",
+    "name": "日本未来開発研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m303",
+    "personId": "m303",
+    "kind": "fund-management",
+    "name": "泰衆会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m305",
+    "personId": "m305",
+    "kind": "fund-management",
+    "name": "仁木博文後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "36"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m306",
+    "personId": "m306",
+    "kind": "fund-management",
+    "name": "長崎政経懇談会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m307",
+    "personId": "m307",
+    "kind": "fund-management",
+    "name": "西岡よしたかサポーターズクラブ",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m308",
+    "personId": "m308",
+    "kind": "fund-management",
+    "name": "西園勝秀政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m309",
+    "personId": "m309",
+    "kind": "fund-management",
+    "name": "薫風会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m310",
+    "personId": "m310",
+    "kind": "fund-management",
+    "name": "昭栄会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "17"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m311",
+    "personId": "m311",
+    "kind": "fund-management",
+    "name": "太翔会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m312",
+    "personId": "m312",
+    "kind": "fund-management",
+    "name": "新政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m313",
+    "personId": "m313",
+    "kind": "fund-management",
+    "name": "西村ちなみと１００人委員会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "15"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m314",
+    "personId": "m314",
+    "kind": "fund-management",
+    "name": "総合政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m315",
+    "personId": "m315",
+    "kind": "fund-management",
+    "name": "西銘恒三郎政治研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m318",
+    "personId": "m318",
+    "kind": "fund-management",
+    "name": "秀望会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m319",
+    "personId": "m319",
+    "kind": "fund-management",
+    "name": "福志政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m320",
+    "personId": "m320",
+    "kind": "fund-management",
+    "name": "沼崎満子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m321",
+    "personId": "m321",
+    "kind": "fund-management",
+    "name": "根本拓の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m322",
+    "personId": "m322",
+    "kind": "fund-management",
+    "name": "日本の未来を考える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m323",
+    "personId": "m323",
+    "kind": "fund-management",
+    "name": "二十一世紀の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m324",
+    "personId": "m324",
+    "kind": "fund-management",
+    "name": "未来クラブ",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m325",
+    "personId": "m325",
+    "kind": "fund-management",
+    "name": "新しい政治と経済を考える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m326",
+    "personId": "m326",
+    "kind": "fund-management",
+    "name": "健政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m328",
+    "personId": "m328",
+    "kind": "fund-management",
+    "name": "はぎうだ光一後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m329",
+    "personId": "m329",
+    "kind": "fund-management",
+    "name": "蒼青会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m330",
+    "personId": "m330",
+    "kind": "fund-management",
+    "name": "情報社会政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m331",
+    "personId": "m331",
+    "kind": "fund-management",
+    "name": "橋本幹彦後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m332",
+    "personId": "m332",
+    "kind": "fund-management",
+    "name": "地域政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m334",
+    "personId": "m334",
+    "kind": "fund-management",
+    "name": "新声会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m335",
+    "personId": "m335",
+    "kind": "fund-management",
+    "name": "信和政経懇話会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m336",
+    "personId": "m336",
+    "kind": "fund-management",
+    "name": "伸幸会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m337",
+    "personId": "m337",
+    "kind": "fund-management",
+    "name": "至幸会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m338",
+    "personId": "m338",
+    "kind": "fund-management",
+    "name": "清風会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m340",
+    "personId": "m340",
+    "kind": "fund-management",
+    "name": "林芳正を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m342",
+    "personId": "m342",
+    "kind": "fund-management",
+    "name": "原山だいすけ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "29"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m343",
+    "personId": "m343",
+    "kind": "fund-management",
+    "name": "東田じゅんぺい後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m344",
+    "personId": "m344",
+    "kind": "fund-management",
+    "name": "日野さりあ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m345",
+    "personId": "m345",
+    "kind": "fund-management",
+    "name": "卓然会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m346",
+    "personId": "m346",
+    "kind": "fund-management",
+    "name": "平口洋政経研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "34"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m347",
+    "personId": "m347",
+    "kind": "fund-management",
+    "name": "勝栄会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m348",
+    "personId": "m348",
+    "kind": "fund-management",
+    "name": "平沼正二郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "33"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m349",
+    "personId": "m349",
+    "kind": "fund-management",
+    "name": "平林晃後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m350",
+    "personId": "m350",
+    "kind": "fund-management",
+    "name": "広友会２１",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "44"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m351",
+    "personId": "m351",
+    "kind": "fund-management",
+    "name": "深作ヘススを応援する会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m352",
+    "personId": "m352",
+    "kind": "fund-management",
+    "name": "富士駿河政経研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m353",
+    "personId": "m353",
+    "kind": "fund-management",
+    "name": "福徳会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m354",
+    "personId": "m354",
+    "kind": "fund-management",
+    "name": "福田とおる後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m355",
+    "personId": "m355",
+    "kind": "fund-management",
+    "name": "福田かおると楽しい日本を創る会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m356",
+    "personId": "m356",
+    "kind": "fund-management",
+    "name": "日本戦略会議",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m357",
+    "personId": "m357",
+    "kind": "fund-management",
+    "name": "福原淳嗣後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m358",
+    "personId": "m358",
+    "kind": "fund-management",
+    "name": "藤井ひさゆき後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m361",
+    "personId": "m361",
+    "kind": "fund-management",
+    "name": "藤田文武後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m362",
+    "personId": "m362",
+    "kind": "fund-management",
+    "name": "藤田誠後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m364",
+    "personId": "m364",
+    "kind": "fund-management",
+    "name": "藤丸至誠会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m365",
+    "personId": "m365",
+    "kind": "fund-management",
+    "name": "日本のかたち研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m367",
+    "personId": "m367",
+    "kind": "fund-management",
+    "name": "元政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m368",
+    "personId": "m368",
+    "kind": "fund-management",
+    "name": "古井康介後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "16"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m370",
+    "personId": "m370",
+    "kind": "fund-management",
+    "name": "古川直季青春の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m371",
+    "personId": "m371",
+    "kind": "fund-management",
+    "name": "ふるげん未来塾",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m372",
+    "personId": "m372",
+    "kind": "fund-management",
+    "name": "東京康友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m373",
+    "personId": "m373",
+    "kind": "fund-management",
+    "name": "日本創造研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m374",
+    "personId": "m374",
+    "kind": "fund-management",
+    "name": "政圭会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m375",
+    "personId": "m375",
+    "kind": "fund-management",
+    "name": "ほさかやすし後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m376",
+    "personId": "m376",
+    "kind": "fund-management",
+    "name": "星野つよし連合後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m377",
+    "personId": "m377",
+    "kind": "fund-management",
+    "name": "２１世紀政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m378",
+    "personId": "m378",
+    "kind": "fund-management",
+    "name": "伊豆政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m379",
+    "personId": "m379",
+    "kind": "fund-management",
+    "name": "クローバーの会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m380",
+    "personId": "m380",
+    "kind": "fund-management",
+    "name": "本田太郎政策研究所",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "26"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m381",
+    "personId": "m381",
+    "kind": "fund-management",
+    "name": "恵政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m382",
+    "personId": "m382",
+    "kind": "fund-management",
+    "name": "新緑会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "26"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m383",
+    "personId": "m383",
+    "kind": "fund-management",
+    "name": "かれんフォーラム",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m385",
+    "personId": "m385",
+    "kind": "fund-management",
+    "name": "松下ひできをそだてる会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m386",
+    "personId": "m386",
+    "kind": "fund-management",
+    "name": "みどり会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m387",
+    "personId": "m387",
+    "kind": "fund-management",
+    "name": "松風会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m388",
+    "personId": "m388",
+    "kind": "fund-management",
+    "name": "松本いずみ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m389",
+    "personId": "m389",
+    "kind": "fund-management",
+    "name": "松本尚政策会議",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m390",
+    "personId": "m390",
+    "kind": "fund-management",
+    "name": "洋々会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m391",
+    "personId": "m391",
+    "kind": "fund-management",
+    "name": "丸尾なつ子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m392",
+    "personId": "m392",
+    "kind": "fund-management",
+    "name": "丸川珠代の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m393",
+    "personId": "m393",
+    "kind": "fund-management",
+    "name": "まるたこう一郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m394",
+    "personId": "m394",
+    "kind": "fund-management",
+    "name": "三木けえ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m395",
+    "personId": "m395",
+    "kind": "fund-management",
+    "name": "癸卯の誓い",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m396",
+    "personId": "m396",
+    "kind": "fund-management",
+    "name": "三訓会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m397",
+    "personId": "m397",
+    "kind": "fund-management",
+    "name": "三谷英弘政経研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m398",
+    "personId": "m398",
+    "kind": "fund-management",
+    "name": "新日本情勢調査会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m400",
+    "personId": "m400",
+    "kind": "fund-management",
+    "name": "ミノベ会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m401",
+    "personId": "m401",
+    "kind": "fund-management",
+    "name": "経済調査会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m402",
+    "personId": "m402",
+    "kind": "fund-management",
+    "name": "北九州の未来をつくる会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m403",
+    "personId": "m403",
+    "kind": "fund-management",
+    "name": "秀明会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m404",
+    "personId": "m404",
+    "kind": "fund-management",
+    "name": "ミヤザキ政久後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "47"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m405",
+    "personId": "m405",
+    "kind": "fund-management",
+    "name": "拓翔会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m406",
+    "personId": "m406",
+    "kind": "fund-management",
+    "name": "創風会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m407",
+    "personId": "m407",
+    "kind": "fund-management",
+    "name": "じゅんの会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m408",
+    "personId": "m408",
+    "kind": "fund-management",
+    "name": "向山こういち後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m410",
+    "personId": "m410",
+    "kind": "fund-management",
+    "name": "武藤容治をはげます会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m411",
+    "personId": "m411",
+    "kind": "fund-management",
+    "name": "未来予想図研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m412",
+    "personId": "m412",
+    "kind": "fund-management",
+    "name": "英友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m413",
+    "personId": "m413",
+    "kind": "fund-management",
+    "name": "村岡敏英後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m414",
+    "personId": "m414",
+    "kind": "fund-management",
+    "name": "信誠会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m415",
+    "personId": "m415",
+    "kind": "fund-management",
+    "name": "村上智信後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m417",
+    "personId": "m417",
+    "kind": "fund-management",
+    "name": "茂木敏充政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m418",
+    "personId": "m418",
+    "kind": "fund-management",
+    "name": "動態政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m419",
+    "personId": "m419",
+    "kind": "fund-management",
+    "name": "森ようすけ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m422",
+    "personId": "m422",
+    "kind": "fund-management",
+    "name": "森山会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m423",
+    "personId": "m423",
+    "kind": "fund-management",
+    "name": "隆盛会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m424",
+    "personId": "m424",
+    "kind": "fund-management",
+    "name": "保岡宏武後援会連合会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m425",
+    "personId": "m425",
+    "kind": "fund-management",
+    "name": "簗和生政経研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m426",
+    "personId": "m426",
+    "kind": "fund-management",
+    "name": "山友会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m427",
+    "personId": "m427",
+    "kind": "fund-management",
+    "name": "２１世紀の政治経済を考える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m428",
+    "personId": "m428",
+    "kind": "fund-management",
+    "name": "政経創造研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m429",
+    "personId": "m429",
+    "kind": "fund-management",
+    "name": "晋山会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m430",
+    "personId": "m430",
+    "kind": "fund-management",
+    "name": "ミッション２１",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m431",
+    "personId": "m431",
+    "kind": "fund-management",
+    "name": "志国前進会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m433",
+    "personId": "m433",
+    "kind": "fund-management",
+    "name": "貴備の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "33"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m435",
+    "personId": "m435",
+    "kind": "fund-management",
+    "name": "賢政会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "28"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m436",
+    "personId": "m436",
+    "kind": "fund-management",
+    "name": "ねんりんの会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m438",
+    "personId": "m438",
+    "kind": "fund-management",
+    "name": "山本かなえ後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "27"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m439",
+    "personId": "m439",
+    "kind": "fund-management",
+    "name": "山本左近政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m440",
+    "personId": "m440",
+    "kind": "fund-management",
+    "name": "山本ジョージの会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m442",
+    "personId": "m442",
+    "kind": "fund-management",
+    "name": "大陽会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m443",
+    "personId": "m443",
+    "kind": "fund-management",
+    "name": "山本ゆうぞう後援会「裕勝会」",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "22"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m445",
+    "personId": "m445",
+    "kind": "fund-management",
+    "name": "吉川りな後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m446",
+    "personId": "m446",
+    "kind": "fund-management",
+    "name": "真政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m447",
+    "personId": "m447",
+    "kind": "fund-management",
+    "name": "吉田宣弘政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m449",
+    "personId": "m449",
+    "kind": "fund-management",
+    "name": "吉村はるか後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "40"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m450",
+    "personId": "m450",
+    "kind": "fund-management",
+    "name": "一緑会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m451",
+    "personId": "m451",
+    "kind": "fund-management",
+    "name": "笠ひろふみ応援団",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m452",
+    "personId": "m452",
+    "kind": "fund-management",
+    "name": "大清会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "20"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m453",
+    "personId": "m453",
+    "kind": "fund-management",
+    "name": "健政会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m454",
+    "personId": "m454",
+    "kind": "fund-management",
+    "name": "若実会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "13"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m455",
+    "personId": "m455",
+    "kind": "fund-management",
+    "name": "慎友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "23"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m456",
+    "personId": "m456",
+    "kind": "fund-management",
+    "name": "イーグル会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "15"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m457",
+    "personId": "m457",
+    "kind": "fund-management",
+    "name": "早稲田夕季後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "14"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m458",
+    "personId": "m458",
+    "kind": "fund-management",
+    "name": "和田政宗後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m459",
+    "personId": "m459",
+    "kind": "fund-management",
+    "name": "信和会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m461",
+    "personId": "m461",
+    "kind": "fund-management",
+    "name": "ふるさと宮城２２",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m463",
+    "personId": "m463",
+    "kind": "fund-management",
+    "name": "創歩会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "45"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  },
+  {
+    "id": "fund-org-m464",
+    "personId": "m464",
+    "kind": "fund-management",
+    "name": "博友会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-soumu-fund-org-list"
+  }
+]

@@ -11194,5 +11194,17 @@
     "publisher": "首相官邸",
     "retrievedAt": "2026-12-07",
     "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-org-list",
+    "url": "https://www.soumu.go.jp/main_content/000718006.pdf",
+    "title": "政治団体名簿「令和8年3月31日時点における現職国会議員に係る資金管理団体」",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-10",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-10/main_content/000718006.pdf",
+      "sha256": "8fb0fb4c1d5e109156d441953c463edac62379bd82a9ec3ddb09e1d75bce5632"
+    },
+    "licenseId": "pdl-1.0"
   }
 ]
