@@ -76,7 +76,7 @@ Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初�
   - ルール（保管する API キーは作らない）：
     - サブジェクトパターン `repo:sogoogos/gikai-lens:environment:anthropic`、オーディエンス `https://api.anthropic.com`
     - 追加のクレーム条件：`repository_owner` = `sogoogos`、`repository_owner_id` = `24484961`、`repository` = `sogoogos/gikai-lens`、`ref` = `refs/heads/main`、`event_name` = `workflow_dispatch`
-    - 権限の範囲（OAuth scope）：`workspace:inference`（Messages などの推論だけ。ファイルなどの管理はできない）
+    - 権限の範囲（OAuth スコープ）：`workspace:developer`（ワークスペースの中の Claude の API だけ。`org:admin` は選ばない。推論だけの `workspace:inference` は、2026-12 の時点で Console の画面では選べない）
   - サービスアカウント：`gikai-lens-funds`
 - Environments → `anthropic`：
   - Deployment branches and tags：Selected branches and tags で `main` だけにする

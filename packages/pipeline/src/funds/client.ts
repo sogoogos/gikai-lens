@@ -10,7 +10,7 @@
  *
  * Claude Console のルールは、subject を repo:<持ち主>/<リポジトリ>:environment:anthropic に、追加の条件で
  * ref を refs/heads/main・event_name を workflow_dispatch・持ち主（名前と数値の ID）とリポジトリに絞り、
- * 権限の範囲は推論だけ（workspace:inference）にする（README）。
+ * 権限の範囲は workspace:developer（ワークスペースの中の Claude の API だけ。README）。
  * ルールや Variables が違うと交換が断られるので、読み始める前に1回交換して止める（総務省から取得する前に）。
  *
  * 手元では、SDK の既定のまま（ant auth login のサインインか、ANTHROPIC_API_KEY）。
