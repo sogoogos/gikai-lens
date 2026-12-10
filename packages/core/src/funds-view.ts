@@ -6,6 +6,8 @@
  *   （届出先によって載る人と載らない人が分かれるのを避けるため。決定事項28と同じ考え方）。
  *   決まっているのは、名簿に資金管理団体がない人と、資金管理団体のその年の読み取り結果（ok・mismatch・not-found）がある人。
  *   都道府県に届け出た団体の報告書をまだ取り込んでいないあいだは、決まっていない。
+ * - 載せる年分は、全員が決まっている年分のうち、いちばん新しい年。次の年分は、全員がそろうまで前の年分を出し続ける
+ *   （総務省と都道府県の公表は時期がそろわないので、次の年分が一部だけ入っても、全員を準備中に戻さない）。
  *
  * 画面（apps/web）と、ページの更新日（page-data.ts）の両方がこれを使う。
  * 準備中のあいだは、読み取り結果が変わっても議員ページの中身は変わらない。
@@ -39,15 +41,16 @@ export type MemberFunds =
   | { kind: "report"; year: number; org: PoliticalOrganization; report: FundReport };
 
 export interface FundsContext {
-  /** 載せる年分（読み取り結果のうちいちばん新しい年）。なければ null */
+  /** 載せる年分（全員が決まっている年分のうち、いちばん新しい年）。載せられなければ null */
   year: number | null;
   /** 全員を準備中にする理由。載せられるなら null */
   pending: Exclude<FundsPendingWhy, "chamber"> | null;
-  /** 決まっていない衆議院議員の数（準備中の理由の説明用） */
+  /** 準備中のとき、いちばん新しい年分で決まっていない衆議院議員の数（準備中の理由の説明用） */
   undetermined: number;
   /** そのうち、都道府県の選挙管理委員会に届け出た団体の人 */
   undeterminedPrefecture: number;
   orgByPerson: Map<string, PoliticalOrganization>;
+  /** 載せる年分の読み取り結果（団体の ID → 結果） */
   reportByOrg: Map<string, FundReport>;
   /** 名簿の出典（名簿にない議員の「データなし」の出典） */
   orgListSourceId: string | null;
@@ -57,36 +60,53 @@ export function fundsContext(
   ds: Pick<Dataset, "memberships" | "politicalOrganizations" | "fundReports">,
   refDate: string,
 ): FundsContext {
-  const years = ds.fundReports.map((r) => r.year);
-  const year = years.length > 0 ? Math.max(...years) : null;
   const orgByPerson = new Map(
     ds.politicalOrganizations
       .filter((o) => o.kind === "fund-management")
       .map((o) => [o.personId, o] as const),
   );
-  const reportByOrg = new Map(
-    ds.fundReports.filter((r) => r.year === year).map((r) => [r.orgId, r] as const),
-  );
   const orgListSourceId = ds.politicalOrganizations[0]?.sourceId ?? null;
-  const base = { year, orgByPerson, reportByOrg, orgListSourceId };
-  if (year === null || ds.politicalOrganizations.length === 0)
-    return { ...base, pending: "none", undetermined: 0, undeterminedPrefecture: 0 };
-  let undetermined = 0;
-  let undeterminedPrefecture = 0;
-  for (const chamberId of FUNDS_CHAMBER_IDS) {
-    for (const m of currentMemberships(ds, chamberId, refDate)) {
+  const base = { orgByPerson, orgListSourceId };
+  const pendingNone = {
+    ...base,
+    year: null,
+    reportByOrg: new Map<string, FundReport>(),
+    pending: "none" as const,
+    undetermined: 0,
+    undeterminedPrefecture: 0,
+  };
+  const years = [...new Set(ds.fundReports.map((r) => r.year))].sort((a, b) => b - a);
+  if (years.length === 0 || ds.politicalOrganizations.length === 0) return pendingNone;
+  const current = FUNDS_CHAMBER_IDS.flatMap((c) => currentMemberships(ds, c, refDate));
+  /** その年分の読み取り結果と、決まっていない人の数 */
+  const tally = (year: number) => {
+    const reportByOrg = new Map(
+      ds.fundReports.filter((r) => r.year === year).map((r) => [r.orgId, r] as const),
+    );
+    let undetermined = 0;
+    let undeterminedPrefecture = 0;
+    for (const m of current) {
       const org = orgByPerson.get(m.personId);
       if (org && !reportByOrg.has(org.id)) {
         undetermined++;
         if (org.filedWith.kind === "prefecture") undeterminedPrefecture++;
       }
     }
+    return { reportByOrg, undetermined, undeterminedPrefecture };
+  };
+  for (const year of years) {
+    const t = tally(year);
+    if (t.undetermined === 0) return { ...base, ...t, year, pending: null };
   }
+  // どの年分もそろっていない：いちばん新しい年分で、決まっていない人を数える
+  const latest = tally(years[0] ?? 0);
   return {
     ...base,
-    pending: undetermined > 0 ? "incomplete" : null,
-    undetermined,
-    undeterminedPrefecture,
+    year: null,
+    reportByOrg: new Map(),
+    pending: "incomplete",
+    undetermined: latest.undetermined,
+    undeterminedPrefecture: latest.undeterminedPrefecture,
   };
 }
 

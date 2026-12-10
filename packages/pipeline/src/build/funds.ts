@@ -335,6 +335,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           summary: prepared.summary,
           expenditure: prepared.expenditure,
           income: prepared.income,
+          incomeBands: prepared.bands.map((b) => b.page),
         },
       };
       const corrections =

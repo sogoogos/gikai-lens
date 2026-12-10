@@ -18,6 +18,7 @@ import {
   fundsPendingText,
   fundsYearLabel,
   incomeRows,
+  noOrgText,
   shareOf,
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
@@ -40,6 +41,9 @@ const org = funds.kind === "report" ? funds.org : null;
 const values = report?.status === "ok" ? (report.values ?? null) : null;
 const pdf = report?.pdf ? { ...report.pdf, url: resolveSource(report.sourceId).url } : null;
 const pageLink = (n: number) => (pdf ? `${pdf.url}#page=${n}` : "");
+// 収入の項目のページは、合計の帯を読んだページだけ（見分けただけのページには、読んでいないページや、印の読み違いで
+// 収入の項目でないページが入ることがある）。記録のない読み取り結果では出さない
+const bandPages = pdf?.read.incomeBands ?? [];
 
 // 色は global.css の c1〜c6（サイトの CSP がインラインの style を許さないので、図は SVG の属性、色見本はクラスで塗る）
 const TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
@@ -64,7 +68,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     ) : funds.kind === "no-org" ? (
       <p>
         {NO_DATA}
-        <span class="sub small">（総務省の政治団体名簿の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません）</span>
+        <span class="sub small">（{noOrgText(resolveSource(funds.sourceId).title)}）</span>
         <Cite c={c} sourceId={funds.sourceId} />
       </p>
     ) : (
@@ -196,9 +200,9 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
           <p class="small sub">
             原本（PDF）：
             <a href={pageLink(pdf.read.summary)}>収支の総括表（{pdf.read.summary}ページ）</a>
-            {pdf.read.income.length > 0 && (
+            {bandPages.length > 0 && (
               <>
-                ・<a href={pageLink(pdf.read.income[0] ?? 1)}>収入の内訳（{pdf.read.income.join("・")}ページ）</a>
+                ・<a href={pageLink(bandPages[0] ?? 1)}>収入の内訳（{bandPages.join("・")}ページ）</a>
               </>
             )}
             ・<a href={pageLink(pdf.read.expenditure)}>支出の総括表（{pdf.read.expenditure}ページ）</a>
@@ -214,7 +218,14 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     )
   }
   {
-    funds.kind !== "pending" && (
+    funds.kind !== "pending" && !values && (
+      <p class="notes small sub" data-pagefind-ignore>
+        資金管理団体は、議員が政治資金を扱う団体として1つ指定するものです。
+      </p>
+    )
+  }
+  {
+    values && (
       <div class="notes small sub" data-pagefind-ignore>
         <p>
           議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません。

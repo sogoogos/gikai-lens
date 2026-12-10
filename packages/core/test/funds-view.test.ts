@@ -182,17 +182,66 @@ describe("政治資金の欄に何を出すか（決定事項31）", () => {
     expect(memberFunds(ctx, "m9", SANGIIN)).toEqual({ kind: "pending", why: "chamber" });
   });
 
-  it("載せるのはいちばん新しい年分。古い年分しかない団体は決まっていない", () => {
+  it("次の年分が一部だけ入っても、全員がそろっている前の年分を出し続ける", () => {
+    const ctx = fundsContext(
+      {
+        memberships,
+        politicalOrganizations: [org("m1"), org("m2", { kind: "prefecture", prefCode: "13" })],
+        fundReports: [
+          report("m1", "ok", 2024),
+          report("m2", "mismatch", 2024),
+          report("m1", "ok", 2025),
+        ],
+      },
+      REF,
+    );
+    expect(ctx.pending).toBeNull();
+    expect(ctx.year).toBe(2024);
+    expect(memberFunds(ctx, "m1", SHUGIIN)).toMatchObject({
+      kind: "report",
+      year: 2024,
+      report: { year: 2024, status: "ok" },
+    });
+    expect(memberFunds(ctx, "m2", SHUGIIN)).toMatchObject({
+      kind: "report",
+      report: { year: 2024 },
+    });
+  });
+
+  it("次の年分で全員がそろえば、その年分に移る", () => {
     const ctx = fundsContext(
       {
         memberships,
         politicalOrganizations: [org("m1"), org("m2")],
-        fundReports: [report("m1", "ok", 2025), report("m2", "ok", 2024)],
+        fundReports: [
+          report("m1", "ok", 2024),
+          report("m2", "ok", 2024),
+          report("m1", "ok", 2025),
+          report("m2", "not-found", 2025),
+        ],
       },
       REF,
     );
     expect(ctx.year).toBe(2025);
+    expect(memberFunds(ctx, "m2", SHUGIIN)).toMatchObject({
+      report: { year: 2025, status: "not-found" },
+    });
+  });
+
+  it("どの年分もそろっていなければ準備中。決まっていない人は、いちばん新しい年分で数える", () => {
+    const ctx = fundsContext(
+      {
+        memberships,
+        politicalOrganizations: [org("m1"), org("m2", { kind: "prefecture", prefCode: "13" })],
+        fundReports: [report("m1", "ok", 2025), report("m2", "ok", 2024)],
+      },
+      REF,
+    );
+    expect(ctx.year).toBeNull();
     expect(ctx.pending).toBe("incomplete");
+    expect(ctx.undetermined).toBe(1);
+    expect(ctx.undeterminedPrefecture).toBe(1);
+    expect(memberFunds(ctx, "m1", SHUGIIN)).toEqual({ kind: "pending", why: "incomplete" });
   });
 
   it("元議員は決まっているかどうかに数えない（元議員で読み取り結果のない人は、その人だけ準備中）", () => {

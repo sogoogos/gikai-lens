@@ -109,8 +109,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       committees: ds.committees
         .filter((c) => roles.some((r) => r.orgId === c.id))
         .map((c) => c.name),
-      // 政治資金の欄に出すもの（準備中のあいだは理由だけ。読み取った日は数値が変わらなくても進むので含めない）
-      funds: chamberId ? fundsPageData(memberFunds(funds, person.id, chamberId)) : null,
+      // 政治資金の欄に出すもの。準備中のあいだは入れない（議員のデータは変わっていないので、更新日を進めない。
+      // 数値か理由つきの「データなし」を出した日に進む）。読み取った日は数値が変わらなくても進むので含めない
+      ...fundsPageData(chamberId ? memberFunds(funds, person.id, chamberId) : null),
     });
   }
 
@@ -172,9 +173,10 @@ export function canonicalJson(value: unknown): string {
   });
 }
 
-/** 議員ページの政治資金の欄の中身（ページの更新日用）。読み取った日（checkedOn）は除く */
-function fundsPageData(f: MemberFunds): unknown {
-  if (f.kind !== "report") return f;
+/** 議員ページの政治資金の欄の中身（ページの更新日用）。準備中なら何も入れない。読み取った日（checkedOn）は除く */
+function fundsPageData(f: MemberFunds | null): { funds?: unknown } {
+  if (f === null || f.kind === "pending") return {};
+  if (f.kind !== "report") return { funds: f };
   const { checkedOn: _, ...report } = f.report;
-  return { ...f, report };
+  return { funds: { ...f, report } };
 }

@@ -13,6 +13,8 @@ import {
   fundsPendingText,
   fundsYearLabel,
   incomeRows,
+  noOrgText,
+  rosterAsOf,
 } from "../src/lib/funds.ts";
 
 const ds = generateSampleDataset();
@@ -161,6 +163,17 @@ describe("議員ページの更新日（決定事項31）", () => {
     expect(pageOf(withChangedValues(pending))).toBe(pageOf(pending));
   });
 
+  it("準備中の欄は、ページの中身に入れない（欄が加わっただけでは更新日を進めない）", () => {
+    const none = { ...ds, politicalOrganizations: [], fundReports: [] };
+    const entry = pageDataEntries(none, SAMPLE_DATE).get(`member:${target.personId}`);
+    expect(entry).not.toHaveProperty("funds");
+    // 参議院議員も同じ
+    const sangiin = ds.memberships.find((m) => m.chamberId === "kokkai-sangiin");
+    expect(pageDataEntries(ds, SAMPLE_DATE).get(`member:${sangiin?.personId}`)).not.toHaveProperty(
+      "funds",
+    );
+  });
+
   it("数値を出しているときは、数値が変われば中身も変わる。読み取った日だけが変わっても変わらない", () => {
     expect(pageOf(withChangedValues(ds))).not.toBe(pageOf(ds));
     const rechecked = {
@@ -168,5 +181,33 @@ describe("議員ページの更新日（決定事項31）", () => {
       fundReports: ds.fundReports.map((r) => ({ ...r, checkedOn: "2026-12-31" })),
     };
     expect(pageOf(rechecked)).toBe(pageOf(ds));
+  });
+});
+
+describe("名簿にない議員の文", () => {
+  it("名簿の時点を出典の題名から読んで入れる", () => {
+    const title = "政治団体名簿「令和8年3月31日時点における現職国会議員に係る資金管理団体」";
+    expect(rosterAsOf(title)).toBe("令和8年3月31日");
+    expect(noOrgText(title)).toContain("総務省の政治団体名簿（令和8年3月31日時点）");
+    expect(noOrgText(title)).toContain(
+      "名簿の時点よりあとに議員になった人や、資金管理団体を指定した人は",
+    );
+  });
+  it("題名から時点を読めなければ、時点を書かない", () => {
+    expect(rosterAsOf("政治団体名簿")).toBeNull();
+    expect(noOrgText("政治団体名簿")).toContain(
+      "総務省の政治団体名簿の「現職国会議員に係る資金管理団体」の一覧に",
+    );
+  });
+});
+
+describe("本年の収入が 0 円の団体（サンプルデータ）", () => {
+  it("サンプルにあり、内訳は 0 円で、円グラフは描かない", () => {
+    const zero = okReports.find((r) => r.values.summary.incomeThisYear === 0);
+    if (!zero) throw new Error("サンプルに本年の収入が 0 円の団体がない");
+    const main = incomeRows(zero.values).filter((x) => !x.sub);
+    expect(main.every((x) => x.amount === 0)).toBe(true);
+    expect(donutSlices(main, ["red"])).toEqual([]);
+    expect(fundValuesProblems(zero.values)).toEqual([]);
   });
 });

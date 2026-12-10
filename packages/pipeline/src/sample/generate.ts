@@ -86,7 +86,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   roles: "役職・委員会",
   postal: "郵便番号と選挙区の対応",
   speeches: "国会での発言件数（会議録）",
-  fundOrgs: "政治団体名簿（議員の資金管理団体）",
+  fundOrgs: "政治団体名簿（令和8年3月31日時点の議員の資金管理団体）",
   fundReports: "政治資金収支報告書",
   fundPublication: "政治資金収支報告書の定期公表の一覧",
 };

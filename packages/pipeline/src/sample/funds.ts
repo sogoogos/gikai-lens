@@ -35,11 +35,13 @@ export interface SampleFundsInput {
 /** たまに 0、それ以外は a〜b 円 */
 const maybe = (rng: Rng, p: number, a: number, b: number) => (rng.chance(p) ? rng.int(a, b) : 0);
 
-function sampleValues(rng: Rng): FundReportValues {
-  const individual = maybe(rng, 0.9, 100_000, 20_000_000);
-  const corporate = maybe(rng, 0.4, 100_000, 5_000_000);
-  const politicalOrg = maybe(rng, 0.6, 500_000, 30_000_000);
-  const partyAnonymous = maybe(rng, 0.03, 10_000, 300_000);
+/** noIncome：本年の収入が 0 円の団体（前年からの繰越だけで支出する。画面の「本年の収入はありません」を確かめるため） */
+function sampleValues(rng: Rng, noIncome = false): FundReportValues {
+  const p = noIncome ? 0 : 1;
+  const individual = maybe(rng, 0.9 * p, 100_000, 20_000_000);
+  const corporate = maybe(rng, 0.4 * p, 100_000, 5_000_000);
+  const politicalOrg = maybe(rng, 0.6 * p, 500_000, 30_000_000);
+  const partyAnonymous = maybe(rng, 0.03 * p, 10_000, 300_000);
   const subtotal = individual + corporate + politicalOrg;
   const donations = {
     individual,
@@ -50,12 +52,12 @@ function sampleValues(rng: Rng): FundReportValues {
     total: subtotal + partyAnonymous,
   };
   const income = {
-    membershipFees: maybe(rng, 0.15, 10_000, 3_000_000),
+    membershipFees: maybe(rng, 0.15 * p, 10_000, 3_000_000),
     donations,
-    business: maybe(rng, 0.5, 1_000_000, 40_000_000),
-    loans: maybe(rng, 0.05, 1_000_000, 10_000_000),
-    grants: maybe(rng, 0.2, 100_000, 10_000_000),
-    other: rng.int(0, 80_000),
+    business: maybe(rng, 0.5 * p, 1_000_000, 40_000_000),
+    loans: maybe(rng, 0.05 * p, 1_000_000, 10_000_000),
+    grants: maybe(rng, 0.2 * p, 100_000, 10_000_000),
+    other: noIncome ? 0 : rng.int(0, 80_000),
   };
   const incomeThisYear =
     income.membershipFees +
@@ -182,6 +184,7 @@ export function sampleFunds(
         summary: 2,
         income: incomePages,
         expenditure: rng.int(incomePages.length + 4, pages),
+        incomeBands: incomePages,
       },
     };
     if (i % 10 === 3) {
@@ -199,7 +202,7 @@ export function sampleFunds(
       status: "ok",
       sourceId: input.sourceIds.reports,
       pdf,
-      values: sampleValues(rng),
+      values: sampleValues(rng, i % 40 === 17),
       ...(i % 40 === 5 ? { corrections: ["summary.incomeTotal", "summary.incomeThisYear"] } : {}),
     });
   });

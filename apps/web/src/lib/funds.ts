@@ -52,6 +52,22 @@ export function fundsPendingText(
     : base;
 }
 
+/**
+ * 名簿の時点（出典の題名の「令和8年3月31日時点」の部分）。読めなければ null。
+ * 名簿にない議員の文に入れる（名簿の時点のあとに議員になった人や、資金管理団体を指定した人は載っていないため）
+ */
+export function rosterAsOf(title: string): string | null {
+  return /((?:令和|平成)(?:元|\d+)年\d+月\d+日)時点/.exec(title)?.[1] ?? null;
+}
+
+/** 名簿に資金管理団体が載っていない議員の文（かっこに入れて出す。最後の句点は付けない） */
+export function noOrgText(rosterTitle: string): string {
+  const asOf = rosterAsOf(rosterTitle);
+  return asOf
+    ? `総務省の政治団体名簿（${asOf}時点）の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません。名簿の時点よりあとに議員になった人や、資金管理団体を指定した人は、この名簿には載りません`
+    : "総務省の政治団体名簿の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません。名簿の時点よりあとに議員になった人や、資金管理団体を指定した人は、この名簿には載りません";
+}
+
 /** 届出先 */
 export function filedWithLabel(
   org: Pick<PoliticalOrganization, "filedWith">,
