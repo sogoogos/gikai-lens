@@ -5,18 +5,18 @@
  *   pnpm data:funds [--publication SS20261127] [--limit 3] [--only m1,m5] [--redo] [--dry-run] [--report 報告.md]
  *
  * --dry-run：Claude に送らず、ページの見分けと帯の確かめだけを行う（何も書かない）
- * Claude の API の認証は、環境変数 ANTHROPIC_API_KEY（GitHub Actions）か、手元の ant auth login。
+ * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
  */
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import Anthropic from "@anthropic-ai/sdk";
 import { checkIntegrity } from "@gikai-lens/core";
 import { loadDataset, updatePageLastmod, writeDataset } from "@gikai-lens/core/node";
 import type { FundReport, Source } from "@gikai-lens/schema";
 import { buildFundReports, type FundLog, type FundsResult } from "../build/funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
+import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODEL } from "../funds/extract.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { SOUMU_FUNDS } from "../sources/soumu-funds.ts";
@@ -53,7 +53,7 @@ const result = await buildFundReports(ds, {
   repoRoot,
   publication: args.publication,
   today,
-  client: args["dry-run"] ? null : new Anthropic(),
+  client: args["dry-run"] ? null : createFundsClient(),
   ...(args.limit ? { limit: Number(args.limit) } : {}),
   ...(args.only ? { only: new Set(args.only.split(",")) } : {}),
   redo: args.redo,

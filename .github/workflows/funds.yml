@@ -3,13 +3,18 @@ name: 政治資金の取り込み
 # 資金管理団体の収支報告書を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31）。
 # 総務省の定期公表（毎年11月ごろ）のあとに、運営者が手動で起動する。夜間のデータ更新とは別。
 #
+# Claude の API には ID 連携（Workload Identity Federation）でつなぐ。保管する API キーは持たない。
+# 読み取りのジョブが GitHub の OIDC トークンをもらい、Claude Console のルール（subject
+# repo:<持ち主>/<リポジトリ>:environment:anthropic）に合えば、10分ほどだけ使えるトークンに換える（packages/pipeline/src/funds/client.ts）。
+#
 # 必要な設定：Environment「anthropic」（Settings → Environments）
-#   Deployment branches and tags を main だけにする
-#   Environment secrets：ANTHROPIC_API_KEY（Claude の API キー。この取り込みにだけ使う）
+#   Deployment branches and tags を main だけにする（ほかのブランチからは、ルールに合うトークンをもらえない）
+#   Environment variables（秘密ではない）：ANTHROPIC_FEDERATION_RULE_ID・ANTHROPIC_ORGANIZATION_ID・
+#     ANTHROPIC_SERVICE_ACCOUNT_ID・ANTHROPIC_WORKSPACE_ID（Claude Console の Workload identity で作ったもの）
 #
 # 2つのジョブに分けている：
-#   build        … 読み取りと照合。API キーを持つ。リポジトリへの書き込みの権限は持たない
-#   pull-request … 結果を受け取って Pull Request を作る。API キーを持たず、pnpm install もしない
+#   build        … 読み取りと照合。OIDC トークンをもらえる（id-token: write）。リポジトリへの書き込みの権限は持たない
+#   pull-request … 結果を受け取って Pull Request を作る。Claude の API にはつながず、pnpm install もしない
 # 報告書の PDF と画像は、読み取りのあとすぐ runner の一時フォルダごと消す（pnpm data:funds）。
 # 次のジョブへ渡すのは、data/normalized/（読み取った金額と出典）と報告だけ
 on:
@@ -46,6 +51,7 @@ jobs:
     environment: anthropic
     permissions:
       contents: read
+      id-token: write # Claude の API への ID 連携（GitHub の OIDC トークン）
     outputs:
       sha: ${{ steps.rev.outputs.sha }}
     steps:
@@ -76,15 +82,18 @@ jobs:
 
       - name: 読み取る
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           PUBLICATION: ${{ inputs.publication }}
           LIMIT: ${{ inputs.limit }}
           ONLY: ${{ inputs.only }}
           REDO: ${{ inputs.redo }}
         run: |
           set -euo pipefail
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::Environment「anthropic」の Secrets に ANTHROPIC_API_KEY を設定してください"
+          if [ -z "$ANTHROPIC_FEDERATION_RULE_ID" ] || [ -z "$ANTHROPIC_ORGANIZATION_ID" ]; then
+            echo "::error::Environment「anthropic」の Variables に ANTHROPIC_FEDERATION_RULE_ID と ANTHROPIC_ORGANIZATION_ID を設定してください"
             exit 1
           fi
           [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }

@@ -72,10 +72,14 @@ Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初�
 
 必要な設定（GitHub の Settings）：
 
+- Claude Console → Workload identity（ワークロード ID）→ ワークロードを接続 → GitHub Actions：
+  - サブジェクト `repo:sogoogos/gikai-lens:environment:anthropic`、オーディエンス `https://api.anthropic.com` のルールを作る（保管する API キーは作らない）
 - Environments → `anthropic`：
   - Deployment branches and tags：Selected branches and tags で `main` だけにする
-  - Environment secrets：`ANTHROPIC_API_KEY`（Claude の API キー。この取り込みにだけ使う）
+  - Environment variables（秘密ではない）：`ANTHROPIC_FEDERATION_RULE_ID`・`ANTHROPIC_ORGANIZATION_ID`・`ANTHROPIC_SERVICE_ACCOUNT_ID`・`ANTHROPIC_WORKSPACE_ID`
   - 「Allow administrators to bypass configured protection rules」は外します
+
+ワークフローは、実行のたびに GitHub の OIDC トークンを、10分ほどだけ使える Claude の API のトークンに換えて使います（ID 連携。`packages/pipeline/src/funds/client.ts`）。
 
 手元で試すとき（`ant auth login` か `ANTHROPIC_API_KEY`。`pdftoppm`・`pdfinfo`（poppler）と `tesseract`（日本語のデータ）が要ります）：
 

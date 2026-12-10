@@ -1,6 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
+import { federationFromEnv, githubIdentityToken } from "../src/funds/client.ts";
 import {
   type FundsClient,
   readIncomeBands,
@@ -361,5 +362,45 @@ describe("Claude への送り方と応答", () => {
     await expect(
       readSummary(fake("{}").client, new Uint8Array(), new Uint8Array()),
     ).rejects.toThrow();
+  });
+});
+
+describe("Claude の API の client（ID 連携）", () => {
+  const gha = {
+    ACTIONS_ID_TOKEN_REQUEST_URL: "https://token.example/?api-version=2.0",
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN: "request-token",
+    ANTHROPIC_FEDERATION_RULE_ID: "fdrl_x",
+    ANTHROPIC_ORGANIZATION_ID: "org-1",
+    ANTHROPIC_SERVICE_ACCOUNT_ID: "svac_x",
+  };
+
+  it("GitHub Actions の中で、ルールと組織の ID があるときだけ ID 連携にする", () => {
+    expect(federationFromEnv(gha)).toEqual({
+      federationRuleId: "fdrl_x",
+      organizationId: "org-1",
+      serviceAccountId: "svac_x",
+    });
+    expect(federationFromEnv({ ...gha, ACTIONS_ID_TOKEN_REQUEST_URL: undefined })).toBeNull();
+    expect(federationFromEnv({ ...gha, ANTHROPIC_FEDERATION_RULE_ID: "" })).toBeNull();
+  });
+
+  it("呼ぶたびに、GitHub から audience を付けて新しい OIDC トークンをもらう", async () => {
+    const urls: string[] = [];
+    let n = 0;
+    const get = githubIdentityToken(gha, (async (u: URL, init: RequestInit) => {
+      urls.push(String(u));
+      expect((init.headers as Record<string, string>).Authorization).toBe("Bearer request-token");
+      n++;
+      return Response.json({ value: `jwt-${n}` });
+    }) as unknown as typeof fetch);
+    expect([await get(), await get()]).toEqual(["jwt-1", "jwt-2"]);
+    expect(urls[0]).toBe(
+      "https://token.example/?api-version=2.0&audience=https%3A%2F%2Fapi.anthropic.com",
+    );
+    const fail = githubIdentityToken(
+      gha,
+      (async () => new Response("no", { status: 403 })) as unknown as typeof fetch,
+    );
+    await expect(fail()).rejects.toThrow(/HTTP 403/);
   });
 });
