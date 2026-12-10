@@ -1,0 +1,240 @@
+/**
+ * 収支報告書の合計のページを Claude（Haiku 5.5）に送り、様式の決まった欄の金額を構造化出力で読む（#78・決定事項31）。
+ * 送るのは、その2・その13 のページと、その3〜その6 から切り出した見出しと合計の帯だけ（pages.ts）。
+ * 計算で埋めたり推測したりさせず、読めない欄は決まった値（-1・-2）で返させて、照合で落とす（reconcile.ts）。
+ * 構造化出力の JSON Schema は null を許す項目の数に上限があるので、金額は整数にし、ないときは負の値にする。
+ */
+import type Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+
+export const FUNDS_MODEL = "claude-haiku-5-5";
+
+/** 送る画像（PNG） */
+export interface PngImage {
+  label: string;
+  data: Uint8Array;
+}
+
+type JsonSchema = Record<string, unknown>;
+const yen: JsonSchema = { type: "integer" };
+const obj = (props: Record<string, JsonSchema>): JsonSchema => ({
+  type: "object",
+  additionalProperties: false,
+  required: Object.keys(props),
+  properties: props,
+});
+
+/** その2・その13 の欄（読めない欄は -1） */
+export const SummaryRead = z.strictObject({
+  summary: z.strictObject({
+    incomeTotal: z.int(),
+    carriedFromLastYear: z.int(),
+    incomeThisYear: z.int(),
+    expenditureTotal: z.int(),
+    carriedToNextYear: z.int(),
+  }),
+  membershipFees: z.strictObject({ amount: z.int(), members: z.int() }),
+  donations: z.strictObject({
+    individual: z.int(),
+    specifiedOfIndividual: z.int(),
+    corporate: z.int(),
+    politicalOrg: z.int(),
+    subtotal: z.int(),
+    viaMediation: z.int(),
+    partyAnonymous: z.int(),
+    total: z.int(),
+  }),
+  ordinary: z.strictObject({
+    personnel: z.int(),
+    utilities: z.int(),
+    supplies: z.int(),
+    office: z.int(),
+    subtotal: z.int(),
+  }),
+  political: z.strictObject({
+    organization: z.int(),
+    election: z.int(),
+    business: z.strictObject({
+      total: z.int(),
+      publication: z.int(),
+      advertising: z.int(),
+      fundraisingParty: z.int(),
+      other: z.int(),
+    }),
+    research: z.int(),
+    donationsGrants: z.int(),
+    other: z.int(),
+    subtotal: z.int(),
+  }),
+  expenditureTotal: z.int(),
+  corrections: z.array(z.string()),
+  unreadable: z.array(z.string()),
+});
+export type SummaryRead = z.infer<typeof SummaryRead>;
+
+const SUMMARY_SCHEMA = obj({
+  summary: obj({
+    incomeTotal: yen,
+    carriedFromLastYear: yen,
+    incomeThisYear: yen,
+    expenditureTotal: yen,
+    carriedToNextYear: yen,
+  }),
+  membershipFees: obj({ amount: yen, members: yen }),
+  donations: obj({
+    individual: yen,
+    specifiedOfIndividual: yen,
+    corporate: yen,
+    politicalOrg: yen,
+    subtotal: yen,
+    viaMediation: yen,
+    partyAnonymous: yen,
+    total: yen,
+  }),
+  ordinary: obj({ personnel: yen, utilities: yen, supplies: yen, office: yen, subtotal: yen }),
+  political: obj({
+    organization: yen,
+    election: yen,
+    business: obj({
+      total: yen,
+      publication: yen,
+      advertising: yen,
+      fundraisingParty: yen,
+      other: yen,
+    }),
+    research: yen,
+    donationsGrants: yen,
+    other: yen,
+    subtotal: yen,
+  }),
+  expenditureTotal: yen,
+  corrections: { type: "array", items: { type: "string" } },
+  unreadable: { type: "array", items: { type: "string" } },
+});
+
+const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の2ページの画像です。
+1枚目：（その2）収支の状況 —「1 収支の総括表」と「2 収入項目別金額の内訳」の (1) 個人の負担する党費又は会費・(2) 寄附
+2枚目：（その13）支出の総括表 —「3 支出項目別金額の内訳」
+
+それぞれの欄の金額（円、整数）を、書かれているとおりに読み取ってください。計算で埋めたり推測したりしないでください。
+- summary：収支の総括表（収入総額・前年からの繰越額・本年の収入額・支出総額・翌年への繰越額）
+- membershipFees：(1) の金額と員数
+- donations：(2) の (ｱ)個人からの寄附・(うち特定寄附)・(ｲ)法人その他の団体からの寄附・(ｳ)政治団体からの寄附・小計・(寄附のうち寄附のあっせんによるもの)・イ 政党匿名寄附・合計
+- ordinary：1 経常経費の (1)人件費・(2)光熱水費・(3)備品・消耗品費・(4)事務所費・小計
+- political：2 政治活動費の (1)組織活動費・(2)選挙関係費・(3)機関紙誌の発行その他の事業費（business.total。ア 機関紙誌の発行事業費・イ 宣伝事業費・ウ 政治資金パーティー開催事業費・エ その他の事業費）・(4)調査研究費・(5)寄附・交付金・(6)その他の経費・小計
+- expenditureTotal：その13 の 合計（1+2）
+金額の欄が空欄・「0」・横線のときは 0。読めない欄は -1 にして、その欄の名前を unreadable に入れる。
+印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前を corrections に入れる。
+金額と欄の名前のほかは出さないでください。`;
+
+/** その3〜その6 の帯（ないときは -1、読めないときは -2） */
+export const IncomeBandsRead = z.strictObject({
+  pages: z.array(
+    z.strictObject({
+      section: z.enum(["3", "4", "5", "6"]),
+      pageSubtotal: z.int(),
+      under100k: z.int(),
+      total: z.int(),
+    }),
+  ),
+});
+export type IncomeBandsRead = z.infer<typeof IncomeBandsRead>;
+
+const INCOME_SCHEMA = obj({
+  pages: {
+    type: "array",
+    items: obj({
+      section: { type: "string", enum: ["3", "4", "5", "6"] },
+      pageSubtotal: yen,
+      under100k: yen,
+      total: yen,
+    }),
+  },
+});
+
+const INCOME_PROMPT = `添付は、日本の政治資金収支報告書の収入のページ（その3〜その6）から切り出した帯の画像です。
+ページごとに「見出しの帯」（(3) 機関紙誌の発行その他の事業による収入／(4) 借入金／(5) 本部又は支部から供与された交付金に係る収入／(6) その他の収入 のどれか）と「合計の帯」（この頁の小計・1件10万円未満のもの・合計）を、この順に並べています。
+ページごとに、section（見出しの (3)〜(6) の番号）・pageSubtotal（この頁の小計）・under100k（1件10万円未満のもの。その行がなければ -1）・total（合計。その行がなければ -1）を、書かれているとおりに読み取ってください。読めない金額は -2。`;
+
+/** Messages API のうち使うところ（テストで差し替える） */
+export interface FundsClient {
+  messages: {
+    create: (params: Anthropic.MessageCreateParamsNonStreaming) => Promise<Anthropic.Message>;
+  };
+}
+
+export interface Usage {
+  inputTokens: number;
+  outputTokens: number;
+}
+
+const image = (img: PngImage): Anthropic.ContentBlockParam[] => [
+  { type: "text", text: img.label },
+  {
+    type: "image",
+    source: {
+      type: "base64",
+      media_type: "image/png",
+      data: Buffer.from(img.data).toString("base64"),
+    },
+  },
+];
+
+async function ask<T>(
+  client: FundsClient,
+  images: PngImage[],
+  prompt: string,
+  schema: JsonSchema,
+  parse: z.ZodType<T>,
+  maxTokens: number,
+): Promise<{ value: T; usage: Usage }> {
+  const res = await client.messages.create({
+    model: FUNDS_MODEL,
+    max_tokens: maxTokens,
+    output_config: { format: { type: "json_schema", schema } },
+    messages: [
+      { role: "user", content: [...images.flatMap(image), { type: "text", text: prompt }] },
+    ],
+  });
+  const usage = { inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+  if (res.stop_reason !== "end_turn")
+    throw new Error(`読み取りが終わりませんでした（stop_reason ${res.stop_reason}）`);
+  const text = res.content
+    .filter((c): c is Anthropic.TextBlock => c.type === "text")
+    .map((c) => c.text)
+    .join("");
+  return { value: parse.parse(JSON.parse(text)), usage };
+}
+
+/** その2 と その13 のページを読む */
+export function readSummary(client: FundsClient, sono2: Uint8Array, sono13: Uint8Array) {
+  return ask(
+    client,
+    [
+      { label: "1枚目（その2）", data: sono2 },
+      { label: "2枚目（その13）", data: sono13 },
+    ],
+    SUMMARY_PROMPT,
+    SUMMARY_SCHEMA,
+    SummaryRead,
+    16000,
+  );
+}
+
+/** その3〜その6 の帯を読む（ページごとに見出しの帯と合計の帯） */
+export function readIncomeBands(
+  client: FundsClient,
+  pages: { page: number; head: Uint8Array; total: Uint8Array }[],
+) {
+  return ask(
+    client,
+    pages.flatMap((p) => [
+      { label: `ページ ${p.page}・見出しの帯`, data: p.head },
+      { label: `ページ ${p.page}・合計の帯`, data: p.total },
+    ]),
+    INCOME_PROMPT,
+    INCOME_SCHEMA,
+    IncomeBandsRead,
+    4000,
+  );
+}

@@ -66,6 +66,25 @@ CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が
 
 Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初の公開のときに作ります。
 
+## 政治資金の取り込み
+
+資金管理団体の収支報告書は、夜間の取り込みとは別に、総務省の定期公表のあとに GitHub Actions の「政治資金の取り込み」（`.github/workflows/funds.yml`）を手動で起動して読み取ります（docs/plan.md の決定事項31）。結果は Pull Request になります。
+
+必要な設定（GitHub の Settings）：
+
+- Environments → `anthropic`：
+  - Deployment branches and tags：Selected branches and tags で `main` だけにする
+  - Environment secrets：`ANTHROPIC_API_KEY`（Claude の API キー。この取り込みにだけ使う）
+  - 「Allow administrators to bypass configured protection rules」は外します
+
+手元で試すとき（`ant auth login` か `ANTHROPIC_API_KEY`。`pdftoppm`・`pdfinfo`（poppler）と `tesseract`（日本語のデータ）が要ります）：
+
+```sh
+pnpm data:funds --dry-run --limit 5
+```
+
+`--dry-run` は Claude に送らず、ページの見分けと帯の確かめだけを行います。
+
 ## 貢献
 
 データの誤りの報告や改善の提案を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。

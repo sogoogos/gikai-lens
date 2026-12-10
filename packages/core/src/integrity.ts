@@ -52,6 +52,8 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ["people.slug", ds.people.map((x) => x.slug)],
     ["roles", ds.roles.map((x) => x.id)],
     ["politicalOrganizations", ds.politicalOrganizations.map((x) => x.id)],
+    ["fundReports", ds.fundReports.map((x) => x.id)],
+    ["fundReports.orgYear", ds.fundReports.map((x) => `${x.orgId}/${x.year}`)],
   ];
   for (const [name, ids] of idSets) {
     for (const d of duplicates(ids)) err(`${name}: ID が重複 ${d}`);
@@ -90,6 +92,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.roles,
       ds.speechStats,
       ds.politicalOrganizations,
+      ds.fundReports,
       ds.postal,
     ],
     used,
@@ -189,6 +192,20 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   }
   for (const [personId, n] of fundOrgsOf)
     if (n > 1) err(`人 ${personId} の資金管理団体が ${n} つある（1人に1つ）`);
+  // 収支報告書の読み取り結果：団体があり、人が団体の人と同じ。数値は照合が合ったもの（ok）だけ、ほかは理由を書く
+  const orgById = new Map(ds.politicalOrganizations.map((o) => [o.id, o]));
+  for (const r of ds.fundReports) {
+    const org = orgById.get(r.orgId);
+    if (!org) err(`fundReport ${r.id}: 団体 ${r.orgId} がない`);
+    else if (org.personId !== r.personId)
+      err(`fundReport ${r.id}: 人 ${r.personId} が団体の人 ${org.personId} と違う`);
+    if (r.status === "ok" && (!r.values || !r.pdf))
+      err(`fundReport ${r.id}: 照合が合ったのに数値か報告書の情報がない`);
+    if (r.status !== "ok" && r.values) err(`fundReport ${r.id}: 照合が合っていないのに数値がある`);
+    if (r.status !== "ok" && !r.note) err(`fundReport ${r.id}: 照合が合っていない理由がない`);
+    if (r.status === "not-found" && r.pdf)
+      err(`fundReport ${r.id}: 報告書がないのに報告書の情報がある`);
+  }
   for (const r of ds.roles) {
     if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);
     if (r.kind === "committee" && (r.orgId === null || !committeeIds.has(r.orgId))) {
