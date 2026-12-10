@@ -83,7 +83,7 @@ Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初�
   - Environment variables（秘密ではない）：`ANTHROPIC_FEDERATION_RULE_ID`・`ANTHROPIC_ORGANIZATION_ID`・`ANTHROPIC_SERVICE_ACCOUNT_ID`・`ANTHROPIC_WORKSPACE_ID`
   - 「Allow administrators to bypass configured protection rules」は外します
 
-ワークフローは、実行のたびに GitHub の OIDC トークンを、10分ほどだけ使える Claude の API のトークンに換えて使います（ID 連携。`packages/pipeline/src/funds/client.ts`）。読み始める前に1回交換してみて、ルールや Variables が違って断られれば、総務省から取得する前に失敗で止まります（理由は Claude Console の「認証イベント」に出ます）。
+ワークフローは、実行のたびに GitHub の OIDC トークンを、10分ほどだけ使える Claude の API のトークンに換えて使います（ID 連携。`packages/pipeline/src/funds/client.ts`）。読み始める前に1回交換してみて、ルールや Variables が違って断られれば、総務省から取得する前に失敗で止まります（理由は Claude Console の「認証イベント」に出ます）。途中で断られたとき（400・401・403）は、それまでに読めた分で Pull Request を作り、説明の先頭に止めた理由を書きます。一時的な失敗（429・5xx など）は、その団体だけ読まずに次へ進みます。
 
 手元で試すとき（`ant auth login` か `ANTHROPIC_API_KEY`。`pdftoppm`・`pdfinfo`（poppler）と `tesseract`（日本語のデータ）が要ります）：
 

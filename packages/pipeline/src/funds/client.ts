@@ -66,7 +66,10 @@ export function githubIdentityToken(env: Env, fetchImpl: typeof fetch = fetch) {
     u.searchParams.set("audience", OIDC_AUDIENCE);
     const res = await fetchImpl(u, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok)
-      throw new WorkloadIdentityError(`GitHub の OIDC トークンを取れません（HTTP ${res.status}）`);
+      throw new WorkloadIdentityError(
+        `GitHub の OIDC トークンを取れません（HTTP ${res.status}）`,
+        res.status,
+      );
     const body = (await res.json()) as { value?: unknown };
     if (typeof body.value !== "string" || body.value === "")
       throw new WorkloadIdentityError("GitHub の OIDC トークンの応答に value がありません");
@@ -74,16 +77,18 @@ export function githubIdentityToken(env: Env, fetchImpl: typeof fetch = fetch) {
   };
 }
 
+/** 断られたとみなす応答（一時的な 429・5xx やつながらないときは含めない） */
+const REJECTED = new Set([400, 401, 403]);
+
 /**
- * 認証の誤り（ID 連携の交換が断られた・GitHub のトークンを取れない・401・403）。
- * どの団体でも同じく失敗するので、次の団体へ進まずに止める。
+ * 認証を断られた（ID 連携の交換や GitHub のトークンの取得が 400・401・403、Claude の API が 401・403）。
+ * どの団体でも同じく失敗するので、次の団体へ進まずに止める。交換し直すときの 503 などの一時的な失敗は、
+ * その団体だけの失敗として次へ進む。
  */
 export function isAuthError(e: unknown): boolean {
-  return (
-    e instanceof WorkloadIdentityError ||
-    e instanceof Anthropic.AuthenticationError ||
-    e instanceof Anthropic.PermissionDeniedError
-  );
+  if (e instanceof WorkloadIdentityError)
+    return e.statusCode !== null && REJECTED.has(e.statusCode);
+  return e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError;
 }
 
 /**

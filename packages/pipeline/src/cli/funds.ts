@@ -68,6 +68,8 @@ if (result.reports.length === 0 && result.logs.some((l) => l.status === "error")
   console.error("どの団体も読めませんでした（上の error を見てください）");
   process.exit(1);
 }
+// 認証を断られて途中で止めたときも、それまでに読めた分は書き出して Pull Request にする（報告の先頭に書く）
+if (result.stopped) console.log(`::warning::認証を断られたので途中で止めました：${result.stopped}`);
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
 const replaced = new Set(result.reports.map((r) => r.id));
@@ -107,6 +109,12 @@ function reportMarkdown(r: FundsResult): string {
     "",
     `総務省の定期公表（総務大臣届出の国会議員関係政治団体）の衆議院議員の資金管理団体を読みました（${FUNDS_MODEL}）。照合がすべて合ったものだけ数値を載せます。画面は、衆議院議員全員がそろうまで準備中のままです（決定事項31）。`,
     "",
+    ...(r.stopped
+      ? [
+          `> **途中で止めました**：Claude の API の認証を断られました（${r.stopped}）。ここまでに読めた分だけです。Claude Console の「認証イベント」で理由を確かめて直し、この Pull Request をマージしてから、もう一度動かしてください（マージした団体は飛ばします。マージせずに動かすと、この Pull Request は新しい結果で置き換わります）。`,
+          "",
+        ]
+      : []),
     `- 照合が合った：${by("ok").length}`,
     `- 合わない・読めない（数値は載せない。人が確かめる）：${by("mismatch").length}`,
     `- 一覧に報告書がない：${by("not-found").length}`,

@@ -88,6 +88,8 @@ export interface FundsResult {
   sources: Source[];
   logs: FundLog[];
   usage: Usage;
+  /** 認証を断られて途中で止めたとき、その理由（それまでに読めた分は reports にある） */
+  stopped?: string;
 }
 
 const sha256 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
@@ -240,6 +242,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
   const logs: FundLog[] = [];
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   let processed = 0;
+  let stopped: string | undefined;
 
   for (const { org, done } of targets(ds, ctx, index.year)) {
     const personName = personById.get(org.personId)?.name.value ?? "";
@@ -354,13 +357,18 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         });
       }
     } catch (e) {
-      // 認証の誤りは、どの団体でも同じく失敗するので止める（総務省から取得し続けない）
-      if (isAuthError(e)) throw e;
       // 取得や読み取りに失敗したものは書かない（次に動かしたときに読み直す）
-      log({ status: "error", detail: e instanceof Error ? e.message : String(e) });
+      const detail = e instanceof Error ? e.message : String(e);
+      log({ status: "error", detail });
+      // 認証を断られたら、どの団体でも同じく失敗するので、ここで止める（総務省から取得し続けない）。
+      // それまでに読めた分は返す
+      if (isAuthError(e)) {
+        stopped = detail;
+        break;
+      }
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
   }
-  return { index, indexSource, reports, sources, logs, usage };
+  return { index, indexSource, reports, sources, logs, usage, ...(stopped ? { stopped } : {}) };
 }

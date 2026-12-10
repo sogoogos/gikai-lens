@@ -417,8 +417,20 @@ describe("Claude の API の client（ID 連携）", () => {
     expect(calls).toEqual(["github", "https://api.anthropic.com/v1/oauth/token"]);
   });
 
-  it("認証の誤りだけを、取り込みを止めるものとみなす", () => {
+  it("断られたとき（400・401・403）だけを止めるものとみなし、一時的な失敗では止めない", async () => {
     expect(isAuthError(new Error("PDF を取れません"))).toBe(false);
+    const exchange = (status: number) =>
+      createFundsClient(gha, (async (u: URL | string) =>
+        String(u).startsWith("https://token.example/")
+          ? Response.json({ value: "jwt" })
+          : new Response("{}", { status })) as unknown as typeof fetch).catch((x: unknown) => x);
+    for (const status of [400, 401, 403]) expect(isAuthError(await exchange(status))).toBe(true);
+    for (const status of [429, 500, 503]) expect(isAuthError(await exchange(status))).toBe(false);
+    const github = githubIdentityToken(
+      gha,
+      (async () => new Response("busy", { status: 503 })) as unknown as typeof fetch,
+    );
+    expect(isAuthError(await github().catch((x: unknown) => x))).toBe(false);
   });
 
   it("呼ぶたびに、GitHub から audience を付けて新しい OIDC トークンをもらう", async () => {
