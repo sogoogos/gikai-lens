@@ -1,5 +1,244 @@
 [
   {
+    "id": "fund-report-2025-fund-org-m104",
+    "orgId": "fund-org-m104",
+    "personId": "m104",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m104",
+    "pdf": {
+      "sha256": "476c499fb381d54034dfbf7dd143cb097547e2e94714fef2215f73219ba17109",
+      "pages": 26,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m106",
+    "orgId": "fund-org-m106",
+    "personId": "m106",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m106",
+    "pdf": {
+      "sha256": "dc1bce5afc942cdaec6b027af258aeaff9b434ce17271c2d1d88f6b98a248e79",
+      "pages": 39,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 129810118,
+        "carriedFromLastYear": 59930379,
+        "incomeThisYear": 69879739,
+        "expenditureTotal": 50374726,
+        "carriedToNextYear": 79435392
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 7049652,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 7049652,
+          "partyAnonymous": 0,
+          "total": 7049652
+        },
+        "business": 62777450,
+        "loans": 0,
+        "grants": 0,
+        "other": 52637
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 13043725,
+          "utilities": 0,
+          "supplies": 4136819,
+          "office": 1308223,
+          "subtotal": 18488767
+        },
+        "political": {
+          "organization": 10214017,
+          "election": 0,
+          "business": {
+            "total": 17770942,
+            "publication": 0,
+            "advertising": 1978088,
+            "fundraisingParty": 15792854,
+            "other": 0
+          },
+          "research": 27000,
+          "donationsGrants": 3874000,
+          "other": 0,
+          "subtotal": 31885959
+        },
+        "total": 50374726
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m107",
+    "orgId": "fund-org-m107",
+    "personId": "m107",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m107",
+    "pdf": {
+      "sha256": "148db4c45b1802f18fced87b4c0dd8b6b556235d0dd2134025a7717ce915c3a3",
+      "pages": 20,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 14701947,
+        "carriedFromLastYear": 382433,
+        "incomeThisYear": 14319514,
+        "expenditureTotal": 14516805,
+        "carriedToNextYear": 185142
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3000000,
+          "corporate": 0,
+          "politicalOrg": 99410,
+          "subtotal": 3099410,
+          "partyAnonymous": 0,
+          "total": 3099410
+        },
+        "business": 11220000,
+        "loans": 0,
+        "grants": 0,
+        "other": 104
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1689921,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 526030,
+          "subtotal": 2215951
+        },
+        "political": {
+          "organization": 20270,
+          "election": 0,
+          "business": {
+            "total": 680584,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 680584,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 8600000,
+          "other": 3000000,
+          "subtotal": 12300854
+        },
+        "total": 14516805
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m108",
+    "orgId": "fund-org-m108",
+    "personId": "m108",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m108",
+    "pdf": {
+      "sha256": "fded9b7aad45b1c703918037f95184a3c5752b22b7243ae0087385aa64c3ad7f",
+      "pages": 22,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5828689,
+        "carriedFromLastYear": 1218685,
+        "incomeThisYear": 4610004,
+        "expenditureTotal": 5116500,
+        "carriedToNextYear": 712189
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4101958,
+          "corporate": 0,
+          "politicalOrg": 500000,
+          "subtotal": 4601958,
+          "partyAnonymous": 0,
+          "total": 4601958
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 8046
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 2117505,
+          "office": 1441395,
+          "subtotal": 3558900
+        },
+        "political": {
+          "organization": 590147,
+          "election": 0,
+          "business": {
+            "total": 21142,
+            "publication": 0,
+            "advertising": 21142,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 946311,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 1557600
+        },
+        "total": 5116500
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.carriedToNextYear",
+      "donations.individual",
+      "donations.subtotal",
+      "donations.total"
+    ]
+  },
+  {
     "id": "fund-report-2025-fund-org-m11",
     "orgId": "fund-org-m11",
     "personId": "m11",
@@ -68,6 +307,789 @@
       }
     },
     "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m110",
+    "orgId": "fund-org-m110",
+    "personId": "m110",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m110",
+    "pdf": {
+      "sha256": "b60a80aff913081bb31d4fdf82b7b9504b2c26eca264e3771839a65c7f62d1a4",
+      "pages": 38,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "political.organization",
+      "political.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m113",
+    "orgId": "fund-org-m113",
+    "personId": "m113",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m113",
+    "pdf": {
+      "sha256": "f5e66f3a14c3cff09f179f4c2c90e3820704366d8d35b66bc45830e3452617ec",
+      "pages": 45,
+      "read": {
+        "summary": 2,
+        "expenditure": 15,
+        "income": [
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m116",
+    "orgId": "fund-org-m116",
+    "personId": "m116",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m116",
+    "pdf": {
+      "sha256": "3d3e808293d4f964504cb2752a68af194e30dbba7e8653a63390c2927ba3379a",
+      "pages": 53,
+      "read": {
+        "summary": 2,
+        "expenditure": 15,
+        "income": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：(3) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m119",
+    "orgId": "fund-org-m119",
+    "personId": "m119",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m119",
+    "pdf": {
+      "sha256": "5f4c5dfad6acee66e112b30f9c75481f19887ebe57cf361544a6775b2c2427e3",
+      "pages": 44,
+      "read": {
+        "summary": 2,
+        "expenditure": 35,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 10334740,
+        "carriedFromLastYear": 24740,
+        "incomeThisYear": 10310000,
+        "expenditureTotal": 9925351,
+        "carriedToNextYear": 409389
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 10310000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 10310000,
+          "partyAnonymous": 0,
+          "total": 10310000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1000464,
+          "utilities": 0,
+          "supplies": 361467,
+          "office": 1269620,
+          "subtotal": 2631551
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 448800,
+            "publication": 0,
+            "advertising": 448800,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 6845000,
+          "other": 0,
+          "subtotal": 7293800
+        },
+        "total": 9925351
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m122",
+    "orgId": "fund-org-m122",
+    "personId": "m122",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m122",
+    "pdf": {
+      "sha256": "6486838e3854101ccd63340bdc9c76c93cc245348ebfdd345cce73422e01250c",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5992106,
+        "carriedFromLastYear": 158936,
+        "incomeThisYear": 5833170,
+        "expenditureTotal": 5891990,
+        "carriedToNextYear": 100116
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 5833170,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 5833170,
+          "partyAnonymous": 0,
+          "total": 5833170
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1890502,
+          "utilities": 739585,
+          "supplies": 170640,
+          "office": 3038023,
+          "subtotal": 5838750
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 53240,
+            "publication": 0,
+            "advertising": 53240,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 53240
+        },
+        "total": 5891990
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m123",
+    "orgId": "fund-org-m123",
+    "personId": "m123",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m123",
+    "pdf": {
+      "sha256": "c5f102e40ec56c46922779aaa5e6a832f8f77f87dc830aaf6a79167c41bfe128",
+      "pages": 39,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：事業費 = ア〜エの和、政治活動費の小計 = 6項目の和、本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m124",
+    "orgId": "fund-org-m124",
+    "personId": "m124",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m124",
+    "pdf": {
+      "sha256": "7b032c0affe574ed0f0e80d45ed567f54c7c616ee9fcb684b126cdfb12163df0",
+      "pages": 10,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 12634166,
+        "carriedFromLastYear": 5628983,
+        "incomeThisYear": 7005183,
+        "expenditureTotal": 7525662,
+        "carriedToNextYear": 5108504
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 7000000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 7000000,
+          "partyAnonymous": 0,
+          "total": 7000000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 5183
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 7222488,
+          "utilities": 0,
+          "supplies": 33454,
+          "office": 269720,
+          "subtotal": 7525662
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 0
+        },
+        "total": 7525662
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m126",
+    "orgId": "fund-org-m126",
+    "personId": "m126",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m126",
+    "pdf": {
+      "sha256": "eb45ebc5d56c43e14948e36a632d429cb9a6663aeab7d177d0624171ce6aa42d",
+      "pages": 31,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 47265774,
+        "carriedFromLastYear": 20955592,
+        "incomeThisYear": 26310182,
+        "expenditureTotal": 14724768,
+        "carriedToNextYear": 32541006
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2454800,
+          "corporate": 0,
+          "politicalOrg": 2000000,
+          "subtotal": 4454800,
+          "partyAnonymous": 0,
+          "total": 4454800
+        },
+        "business": 21828989,
+        "loans": 0,
+        "grants": 0,
+        "other": 26393
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 6591686,
+          "utilities": 0,
+          "supplies": 270199,
+          "office": 823303,
+          "subtotal": 7685188
+        },
+        "political": {
+          "organization": 4139024,
+          "election": 0,
+          "business": {
+            "total": 2004144,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 2004144,
+            "other": 0
+          },
+          "research": 29412,
+          "donationsGrants": 867000,
+          "other": 0,
+          "subtotal": 7039580
+        },
+        "total": 14724768
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m127",
+    "orgId": "fund-org-m127",
+    "personId": "m127",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m127",
+    "pdf": {
+      "sha256": "c53b8034a0223787396f5089d38e87812a8e5190ae80cae6d5e3515adfbc5dcd",
+      "pages": 13,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4955580,
+        "carriedFromLastYear": 38673,
+        "incomeThisYear": 4916907,
+        "expenditureTotal": 4890976,
+        "carriedToNextYear": 64604
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4916907,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4916907,
+          "partyAnonymous": 0,
+          "total": 4916907
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3563865,
+          "utilities": 0,
+          "supplies": 197904,
+          "office": 206002,
+          "subtotal": 3967771
+        },
+        "political": {
+          "organization": 301457,
+          "election": 0,
+          "business": {
+            "total": 33660,
+            "publication": 0,
+            "advertising": 33660,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 588088,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 923205
+        },
+        "total": 4890976
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.carriedFromLastYear",
+      "summary.carriedToNextYear"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m130",
+    "orgId": "fund-org-m130",
+    "personId": "m130",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m130",
+    "pdf": {
+      "sha256": "ce8f21369e362ad31351d2ee7d1e8e905983e422f8a9e2b413af876e14e7d0b6",
+      "pages": 14,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4100963,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 4100963,
+        "expenditureTotal": 3105940,
+        "carriedToNextYear": 995023
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3100000,
+          "corporate": 0,
+          "politicalOrg": 1000660,
+          "subtotal": 4100660,
+          "partyAnonymous": 0,
+          "total": 4100660
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 303
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 6270,
+          "subtotal": 6270
+        },
+        "political": {
+          "organization": 0,
+          "election": 3000000,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 99670,
+          "other": 0,
+          "subtotal": 3099670
+        },
+        "total": 3105940
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m131",
+    "orgId": "fund-org-m131",
+    "personId": "m131",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m131",
+    "pdf": {
+      "sha256": "8ecdfc63bbf70aeb04a9d8e1de3aa9a19a688bcb2cb4a7630327984df8bc9f59",
+      "pages": 38,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 49698052,
+        "carriedFromLastYear": 4140468,
+        "incomeThisYear": 45557584,
+        "expenditureTotal": 36049505,
+        "carriedToNextYear": 13648547
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2634463,
+          "corporate": 0,
+          "politicalOrg": 400000,
+          "subtotal": 3034463,
+          "partyAnonymous": 0,
+          "total": 3034463
+        },
+        "business": 42510000,
+        "loans": 0,
+        "grants": 0,
+        "other": 13121
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 2632123,
+          "office": 1170432,
+          "subtotal": 3802555
+        },
+        "political": {
+          "organization": 3963208,
+          "election": 0,
+          "business": {
+            "total": 8877742,
+            "publication": 0,
+            "advertising": 393306,
+            "fundraisingParty": 8484436,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 15906000,
+          "other": 3500000,
+          "subtotal": 32246950
+        },
+        "total": 36049505
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m140",
+    "orgId": "fund-org-m140",
+    "personId": "m140",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m140",
+    "pdf": {
+      "sha256": "ea232979b8d0bfc1d0edd8ad6873e4611bbe0be8b34e08b7e83bf48601b1c987",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5040023,
+        "carriedFromLastYear": 183429,
+        "incomeThisYear": 4856594,
+        "expenditureTotal": 5040023,
+        "carriedToNextYear": 0
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4685594,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4685594,
+          "partyAnonymous": 0,
+          "total": 4685594
+        },
+        "business": 171000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2671449,
+          "utilities": 0,
+          "supplies": 26763,
+          "office": 1257926,
+          "subtotal": 3956138
+        },
+        "political": {
+          "organization": 330667,
+          "election": 0,
+          "business": {
+            "total": 753218,
+            "publication": 223935,
+            "advertising": 363000,
+            "fundraisingParty": 0,
+            "other": 166283
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 1083885
+        },
+        "total": 5040023
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m141",
+    "orgId": "fund-org-m141",
+    "personId": "m141",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m141",
+    "pdf": {
+      "sha256": "c6ff2c4e180618caaae7b23a4564707b7393e806a0edf1c8fa2a9701e54418fe",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 84323164,
+        "carriedFromLastYear": 36269344,
+        "incomeThisYear": 48053820,
+        "expenditureTotal": 38196378,
+        "carriedToNextYear": 46126786
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 6437440,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 6437440,
+          "partyAnonymous": 0,
+          "total": 6437440
+        },
+        "business": 41580000,
+        "loans": 0,
+        "grants": 0,
+        "other": 36380
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 719400,
+          "utilities": 0,
+          "supplies": 209860,
+          "office": 2264191,
+          "subtotal": 3193451
+        },
+        "political": {
+          "organization": 1209805,
+          "election": 0,
+          "business": {
+            "total": 6729122,
+            "publication": 101750,
+            "advertising": 572000,
+            "fundraisingParty": 6055372,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 24144000,
+          "other": 2920000,
+          "subtotal": 35002927
+        },
+        "total": 38196378
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m142",
+    "orgId": "fund-org-m142",
+    "personId": "m142",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m142",
+    "pdf": {
+      "sha256": "f41125d1984d80b2f5f3537bb14974441ea63b4564018e1acb79ef505475ae13",
+      "pages": 65,
+      "read": {
+        "summary": 2,
+        "expenditure": 17,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m148",
+    "orgId": "fund-org-m148",
+    "personId": "m148",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m148",
+    "pdf": {
+      "sha256": "3c755a5f801abad9352d6654abc05713daad366561ef8a70dcafde4c54d54b87",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m149",
+    "orgId": "fund-org-m149",
+    "personId": "m149",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m149",
+    "pdf": {
+      "sha256": "b80f3221377ed8ff6935935102ade1684d460b2cbed43c8227903276dfa0d3ad",
+      "pages": 21,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
   },
   {
     "id": "fund-report-2025-fund-org-m15",
@@ -140,6 +1162,312 @@
     "checkedOn": "2026-12-10"
   },
   {
+    "id": "fund-report-2025-fund-org-m150",
+    "orgId": "fund-org-m150",
+    "personId": "m150",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m150",
+    "pdf": {
+      "sha256": "30ce7b31f0e98b3fb5164454846ce79baf38fb96ea34453ae64ff29e4f17932e",
+      "pages": 15,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5861207,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 5861207,
+        "expenditureTotal": 5836711,
+        "carriedToNextYear": 24496
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4861207,
+          "corporate": 0,
+          "politicalOrg": 1000000,
+          "subtotal": 5861207,
+          "partyAnonymous": 0,
+          "total": 5861207
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4022331,
+          "utilities": 0,
+          "supplies": 8800,
+          "office": 185411,
+          "subtotal": 4216542
+        },
+        "political": {
+          "organization": 708169,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 912000,
+          "other": 0,
+          "subtotal": 1620169
+        },
+        "total": 5836711
+      }
+    },
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "political.organization",
+      "political.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m151",
+    "orgId": "fund-org-m151",
+    "personId": "m151",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m151",
+    "pdf": {
+      "sha256": "8dc23ac11c689a6f3931e7c21d087636ad122de82dc3d114530af0d6464a3742",
+      "pages": 30,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 35032957,
+        "carriedFromLastYear": 22148042,
+        "incomeThisYear": 12884915,
+        "expenditureTotal": 15971341,
+        "carriedToNextYear": 19061616
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 12880000,
+        "loans": 0,
+        "grants": 0,
+        "other": 4915
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 60000,
+          "utilities": 0,
+          "supplies": 2593775,
+          "office": 1715056,
+          "subtotal": 4368831
+        },
+        "political": {
+          "organization": 6169441,
+          "election": 0,
+          "business": {
+            "total": 5176069,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 5176069,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 257000,
+          "other": 0,
+          "subtotal": 11602510
+        },
+        "total": 15971341
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m153",
+    "orgId": "fund-org-m153",
+    "personId": "m153",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m153",
+    "pdf": {
+      "sha256": "469d366494f98d7dc872bd04cde71759f8cbf63fef3e3b2b681badc7f0c6ba4c",
+      "pages": 13,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m161",
+    "orgId": "fund-org-m161",
+    "personId": "m161",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m161",
+    "pdf": {
+      "sha256": "738ce5762c12a345e8580e55c09453e07836fb62710e7daf5a25ec89aa4c5f1c",
+      "pages": 55,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
+    "corrections": [
+      "political.organization",
+      "political.business.total",
+      "political.business.fundraisingParty"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m164",
+    "orgId": "fund-org-m164",
+    "personId": "m164",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m164",
+    "pdf": {
+      "sha256": "75109202eedd7090f2342e2ba4f2245595c60ef2cc5b5dab8fd36893a24e370c",
+      "pages": 66,
+      "read": {
+        "summary": 2,
+        "expenditure": 15,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：寄附の小計 = 個人 + 法人その他の団体 + 政治団体、経常経費の小計 = 4項目の和、本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m168",
+    "orgId": "fund-org-m168",
+    "personId": "m168",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m168",
+    "pdf": {
+      "sha256": "dff1acdb69fbf71db61c9e8341c18abedbe672d32d89a8edf77c7cb4a5571449",
+      "pages": 26,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m170",
+    "orgId": "fund-org-m170",
+    "personId": "m170",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m170",
+    "pdf": {
+      "sha256": "70d44ef4f995ee1e975de8b38552227f217962dc5edd3fd030ea6959e47b3ba5",
+      "pages": 45,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": []
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m174",
+    "orgId": "fund-org-m174",
+    "personId": "m174",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m174",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m175",
+    "orgId": "fund-org-m175",
+    "personId": "m175",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m175",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m176",
+    "orgId": "fund-org-m176",
+    "personId": "m176",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m176",
+    "pdf": {
+      "sha256": "b7d7461022748124d5a157da1d6197ca5166d8ffdde71199593a998f7b75ef1f",
+      "pages": 33,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m177",
+    "orgId": "fund-org-m177",
+    "personId": "m177",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m177",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
     "id": "fund-report-2025-fund-org-m18",
     "orgId": "fund-org-m18",
     "personId": "m18",
@@ -148,6 +1476,375 @@
     "sourceId": "src-soumu-fund-reports-2025",
     "note": "総務省の定期公表（総務大臣届出の国会議員関係政治団体）の一覧に、この団体の報告書が見つからない",
     "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m184",
+    "orgId": "fund-org-m184",
+    "personId": "m184",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m184",
+    "pdf": {
+      "sha256": "3d111ee6ebc944493a61826f8fdb4557c4095c076d2f07a91c15c2da55d374c7",
+      "pages": 39,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 254370209,
+        "carriedFromLastYear": 185133941,
+        "incomeThisYear": 69236268,
+        "expenditureTotal": 23512663,
+        "carriedToNextYear": 230857546
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 8697300,
+          "corporate": 0,
+          "politicalOrg": 1000000,
+          "subtotal": 9697300,
+          "partyAnonymous": 0,
+          "total": 9697300
+        },
+        "business": 59309846,
+        "loans": 0,
+        "grants": 0,
+        "other": 229122
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 881079,
+          "office": 1052848,
+          "subtotal": 1933927
+        },
+        "political": {
+          "organization": 7583688,
+          "election": 0,
+          "business": {
+            "total": 11755921,
+            "publication": 0,
+            "advertising": 475200,
+            "fundraisingParty": 11280721,
+            "other": 0
+          },
+          "research": 474577,
+          "donationsGrants": 1764550,
+          "other": 0,
+          "subtotal": 21578736
+        },
+        "total": 23512663
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m186",
+    "orgId": "fund-org-m186",
+    "personId": "m186",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m186",
+    "pdf": {
+      "sha256": "53b25e8b44d2d6289e56cb65c3264d9a0f23b0b1ce0bc4bfc3fb8ddfd29ef944",
+      "pages": 42,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.carriedToNextYear"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m188",
+    "orgId": "fund-org-m188",
+    "personId": "m188",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m188",
+    "pdf": {
+      "sha256": "9941c0669f42231aa1e422a953644a89baf91d07ad3f66befcf2c254efa15afb",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m189",
+    "orgId": "fund-org-m189",
+    "personId": "m189",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m189",
+    "pdf": {
+      "sha256": "0c572b4525009320aa6d47a4fba2cd3a746dc456fbf49f7aacee05b72e3156bb",
+      "pages": 41,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 20075440,
+        "carriedFromLastYear": 3421817,
+        "incomeThisYear": 16653623,
+        "expenditureTotal": 16631490,
+        "carriedToNextYear": 3443950
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4649764,
+          "corporate": 0,
+          "politicalOrg": 12000000,
+          "subtotal": 16649764,
+          "partyAnonymous": 0,
+          "total": 16649764
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 3859
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 7136112,
+          "utilities": 252218,
+          "supplies": 1226402,
+          "office": 2372628,
+          "subtotal": 10987360
+        },
+        "political": {
+          "organization": 3585821,
+          "election": 0,
+          "business": {
+            "total": 582084,
+            "publication": 0,
+            "advertising": 410194,
+            "fundraisingParty": 0,
+            "other": 171890
+          },
+          "research": 826225,
+          "donationsGrants": 640000,
+          "other": 10000,
+          "subtotal": 5644130
+        },
+        "total": 16631490
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m191",
+    "orgId": "fund-org-m191",
+    "personId": "m191",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m191",
+    "pdf": {
+      "sha256": "0e345948560373cbee0790ba9727d3ec3f0fac96f255668e6de14560778a3b0d",
+      "pages": 9,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 3300000,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 3300000,
+        "expenditureTotal": 3300000,
+        "carriedToNextYear": 0
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3300000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 3300000,
+          "partyAnonymous": 0,
+          "total": 3300000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3099958,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 70293,
+          "subtotal": 3170251
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 129749,
+          "subtotal": 129749
+        },
+        "total": 3300000
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m192",
+    "orgId": "fund-org-m192",
+    "personId": "m192",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m192",
+    "pdf": {
+      "sha256": "f0b34db9f02356d8fee3587155f152ba95db9c7bd243cd19dc1ded5cc3420e7d",
+      "pages": 160,
+      "read": {
+        "summary": 2,
+        "expenditure": 126,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m197",
+    "orgId": "fund-org-m197",
+    "personId": "m197",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m197",
+    "pdf": {
+      "sha256": "e8e536333144c133fc1ec3a765cfc58298f7ec7959e470480dbc825787b67f3e",
+      "pages": 45,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m198",
+    "orgId": "fund-org-m198",
+    "personId": "m198",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m198",
+    "pdf": {
+      "sha256": "0a17d721f206c2b634f91f3311f50137d4ec06529f1e9071291ee7a5cc917b71",
+      "pages": 33,
+      "read": {
+        "summary": 2,
+        "expenditure": 15,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 38120860,
+        "carriedFromLastYear": 19649362,
+        "incomeThisYear": 18471498,
+        "expenditureTotal": 9507367,
+        "carriedToNextYear": 28613493
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 8562013,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 8562013,
+          "partyAnonymous": 0,
+          "total": 8562013
+        },
+        "business": 9900000,
+        "loans": 0,
+        "grants": 0,
+        "other": 9485
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3496591,
+          "utilities": 0,
+          "supplies": 536337,
+          "office": 507245,
+          "subtotal": 4540173
+        },
+        "political": {
+          "organization": 2767222,
+          "election": 0,
+          "business": {
+            "total": 2199972,
+            "publication": 0,
+            "advertising": 210100,
+            "fundraisingParty": 1989872,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 4967194
+        },
+        "total": 9507367
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m20",
@@ -224,6 +1921,98 @@
     "checkedOn": "2026-12-10"
   },
   {
+    "id": "fund-report-2025-fund-org-m206",
+    "orgId": "fund-org-m206",
+    "personId": "m206",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m206",
+    "pdf": {
+      "sha256": "d33615a1efd4f1302a078e33a4e1125df4d20fbb838087fac35c5939c67eefe1",
+      "pages": 26,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9678842,
+        "carriedFromLastYear": 83232,
+        "incomeThisYear": 9595610,
+        "expenditureTotal": 9426989,
+        "carriedToNextYear": 251853
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3834867,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 3834867,
+          "partyAnonymous": 0,
+          "total": 3834867
+        },
+        "business": 5760000,
+        "loans": 0,
+        "grants": 0,
+        "other": 743
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3448103,
+          "utilities": 0,
+          "supplies": 425382,
+          "office": 598282,
+          "subtotal": 4471767
+        },
+        "political": {
+          "organization": 958594,
+          "election": 0,
+          "business": {
+            "total": 3459362,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 3459362,
+            "other": 0
+          },
+          "research": 36826,
+          "donationsGrants": 500440,
+          "other": 0,
+          "subtotal": 4955222
+        },
+        "total": 9426989
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m208",
+    "orgId": "fund-org-m208",
+    "personId": "m208",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m208",
+    "pdf": {
+      "sha256": "b3e235dc93e760b66251d51b0339d18e4f0281724590658ec36d00e2539ff06c",
+      "pages": 20,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
     "id": "fund-report-2025-fund-org-m21",
     "orgId": "fund-org-m21",
     "personId": "m21",
@@ -293,11 +2082,725 @@
     "checkedOn": "2026-12-10"
   },
   {
+    "id": "fund-report-2025-fund-org-m212",
+    "orgId": "fund-org-m212",
+    "personId": "m212",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m212",
+    "pdf": {
+      "sha256": "340c459455986557afba0c8533d0fccbd0f8c1f52340bd3290bf2796c75169e7",
+      "pages": 50,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m213",
+    "orgId": "fund-org-m213",
+    "personId": "m213",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m213",
+    "pdf": {
+      "sha256": "c36d308381d59fec3c984187c3ff14b36dc29f21dd3cfc9a8b6ce67362e9bb24",
+      "pages": 65,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m215",
+    "orgId": "fund-org-m215",
+    "personId": "m215",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m215",
+    "pdf": {
+      "sha256": "371fc717e33047eb466c92997213bd54764d3a3dc3ce3012110b58ce140cb098",
+      "pages": 22,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 17925851,
+        "carriedFromLastYear": 3906298,
+        "incomeThisYear": 14019553,
+        "expenditureTotal": 16065556,
+        "carriedToNextYear": 1860295
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3629274,
+          "corporate": 0,
+          "politicalOrg": 10388710,
+          "subtotal": 14017984,
+          "partyAnonymous": 0,
+          "total": 14017984
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 1569
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 10120598,
+          "utilities": 0,
+          "supplies": 133283,
+          "office": 643575,
+          "subtotal": 10897456
+        },
+        "political": {
+          "organization": 3967476,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1200624,
+          "other": 0,
+          "subtotal": 5168100
+        },
+        "total": 16065556
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m218",
+    "orgId": "fund-org-m218",
+    "personId": "m218",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m218",
+    "pdf": {
+      "sha256": "4e6b4b958cf2e6d524065a1c9c28758d8f234ab280a28c5b1968e77c9e7d08e2",
+      "pages": 41,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 63571155,
+        "carriedFromLastYear": 11742994,
+        "incomeThisYear": 51828161,
+        "expenditureTotal": 58827015,
+        "carriedToNextYear": 4744140
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 560000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 560000,
+          "partyAnonymous": 0,
+          "total": 560000
+        },
+        "business": 51260000,
+        "loans": 0,
+        "grants": 0,
+        "other": 8161
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3433058,
+          "utilities": 0,
+          "supplies": 9423811,
+          "office": 5660042,
+          "subtotal": 18516911
+        },
+        "political": {
+          "organization": 4025139,
+          "election": 0,
+          "business": {
+            "total": 7455755,
+            "publication": 0,
+            "advertising": 5996257,
+            "fundraisingParty": 1459498,
+            "other": 0
+          },
+          "research": 145210,
+          "donationsGrants": 28684000,
+          "other": 0,
+          "subtotal": 40310104
+        },
+        "total": 58827015
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m221",
+    "orgId": "fund-org-m221",
+    "personId": "m221",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m221",
+    "pdf": {
+      "sha256": "f84ff88797f8b2972f278a60eeb5833fd3266b8bd31139270e1cab1f591a1542",
+      "pages": 10,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9100903,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 9100903,
+        "expenditureTotal": 6105280,
+        "carriedToNextYear": 2995623
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 9100000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 9100000,
+          "partyAnonymous": 0,
+          "total": 9100000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 903
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 5940,
+          "subtotal": 5940
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 6099340,
+          "other": 0,
+          "subtotal": 6099340
+        },
+        "total": 6105280
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m223",
+    "orgId": "fund-org-m223",
+    "personId": "m223",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m223",
+    "pdf": {
+      "sha256": "0c160c807c284ab602709d40565901f7a285a0e11de456c36d3d5ea9daa52305",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：(6) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m226",
+    "orgId": "fund-org-m226",
+    "personId": "m226",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m226",
+    "pdf": {
+      "sha256": "b6d76676bb166a77421c4eac671e02cf85c53ad7200dfb76bdc7288a4b5ac986",
+      "pages": 81,
+      "read": {
+        "summary": 2,
+        "expenditure": 37,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.carriedToNextYear",
+      "donations.individual",
+      "donations.subtotal",
+      "donations.total"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m227",
+    "orgId": "fund-org-m227",
+    "personId": "m227",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m227",
+    "pdf": {
+      "sha256": "e34c38dbf1de4617efa70844ff7d338001a81b949ffca71c384f70b6853a53ef",
+      "pages": 49,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 33417012,
+        "carriedFromLastYear": 3818106,
+        "incomeThisYear": 29598906,
+        "expenditureTotal": 19245168,
+        "carriedToNextYear": 14171844
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2300031,
+          "corporate": 0,
+          "politicalOrg": 100000,
+          "subtotal": 2400031,
+          "partyAnonymous": 0,
+          "total": 2400031
+        },
+        "business": 27172000,
+        "loans": 0,
+        "grants": 0,
+        "other": 26875
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4379934,
+          "utilities": 12000,
+          "supplies": 270619,
+          "office": 2071104,
+          "subtotal": 6733657
+        },
+        "political": {
+          "organization": 4603500,
+          "election": 0,
+          "business": {
+            "total": 7391811,
+            "publication": 0,
+            "advertising": 918102,
+            "fundraisingParty": 6473709,
+            "other": 0
+          },
+          "research": 3200,
+          "donationsGrants": 0,
+          "other": 513000,
+          "subtotal": 12511511
+        },
+        "total": 19245168
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m229",
+    "orgId": "fund-org-m229",
+    "personId": "m229",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m229",
+    "pdf": {
+      "sha256": "d3d5f599482b4113c4d89de1996a126c19c75b8b1ded78811d5ffa173343dc0a",
+      "pages": 37,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 85257992,
+        "carriedFromLastYear": 29141839,
+        "incomeThisYear": 56116153,
+        "expenditureTotal": 24918112,
+        "carriedToNextYear": 60339880
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2152547,
+          "corporate": 0,
+          "politicalOrg": 53960355,
+          "subtotal": 56112902,
+          "partyAnonymous": 0,
+          "total": 56112902
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 3251
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 505250,
+          "utilities": 0,
+          "supplies": 1233058,
+          "office": 6691418,
+          "subtotal": 8429726
+        },
+        "political": {
+          "organization": 13826306,
+          "election": 0,
+          "business": {
+            "total": 2037310,
+            "publication": 0,
+            "advertising": 2037310,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 624770,
+          "other": 0,
+          "subtotal": 16488386
+        },
+        "total": 24918112
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m230",
+    "orgId": "fund-org-m230",
+    "personId": "m230",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m230",
+    "pdf": {
+      "sha256": "38ffd242aa68e9169e95564d7b9f3b786ca84c68582a19462c51615134d3dcc3",
+      "pages": 161,
+      "read": {
+        "summary": 2,
+        "expenditure": 140,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 209080926,
+        "carriedFromLastYear": 87269536,
+        "incomeThisYear": 121811390,
+        "expenditureTotal": 54443215,
+        "carriedToNextYear": 154637711
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 121800248,
+          "corporate": 0,
+          "politicalOrg": 8000,
+          "subtotal": 121808248,
+          "partyAnonymous": 0,
+          "total": 121808248
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 3142
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 3982706,
+          "office": 5184332,
+          "subtotal": 9167038
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 42551457,
+            "publication": 0,
+            "advertising": 42551457,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 2724720,
+          "other": 0,
+          "subtotal": 45276177
+        },
+        "total": 54443215
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m235",
+    "orgId": "fund-org-m235",
+    "personId": "m235",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m235",
+    "pdf": {
+      "sha256": "b57b95c753316bfdb76149cb7f84ccd038ce3b303f64efac9a6399819f0527ca",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 8197325,
+        "carriedFromLastYear": 2207325,
+        "incomeThisYear": 5990000,
+        "expenditureTotal": 5898327,
+        "carriedToNextYear": 2298998
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 500000,
+          "corporate": 0,
+          "politicalOrg": 600000,
+          "subtotal": 1100000,
+          "partyAnonymous": 0,
+          "total": 1100000
+        },
+        "business": 4890000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2740000,
+          "utilities": 0,
+          "supplies": 3450,
+          "office": 233761,
+          "subtotal": 2977211
+        },
+        "political": {
+          "organization": 1276214,
+          "election": 0,
+          "business": {
+            "total": 644902,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 644902,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1000000,
+          "other": 0,
+          "subtotal": 2921116
+        },
+        "total": 5898327
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m237",
+    "orgId": "fund-org-m237",
+    "personId": "m237",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m237",
+    "pdf": {
+      "sha256": "0a46a27501eb513a2c8a4ede5d38fb704ea2c95ddf387ed2e435bfdbd0283843",
+      "pages": 11,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4272702,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 4272702,
+        "expenditureTotal": 4272702,
+        "carriedToNextYear": 0
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4272702,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4272702,
+          "partyAnonymous": 0,
+          "total": 4272702
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3544662,
+          "utilities": 0,
+          "supplies": 28600,
+          "office": 699440,
+          "subtotal": 4272702
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 0
+        },
+        "total": 4272702
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m239",
+    "orgId": "fund-org-m239",
+    "personId": "m239",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m239",
+    "pdf": {
+      "sha256": "896be9b7dc6e9194d74d922029efd026c0b0eb23de0904473e9927155472bb77",
+      "pages": 11,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9000912,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 9000912,
+        "expenditureTotal": 6131340,
+        "carriedToNextYear": 2869572
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 9000000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 9000000,
+          "partyAnonymous": 0,
+          "total": 9000000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 912
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 6600,
+          "subtotal": 6600
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 125400,
+            "publication": 0,
+            "advertising": 125400,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 5999340,
+          "other": 0,
+          "subtotal": 6124740
+        },
+        "total": 6131340
+      }
+    }
+  },
+  {
     "id": "fund-report-2025-fund-org-m24",
     "orgId": "fund-org-m24",
     "personId": "m24",
     "year": 2025,
-    "checkedOn": "2026-12-10",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m24",
     "pdf": {
@@ -359,6 +2862,416 @@
         },
         "total": 1393356
       }
+    },
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m241",
+    "orgId": "fund-org-m241",
+    "personId": "m241",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m241",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m242",
+    "orgId": "fund-org-m242",
+    "personId": "m242",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m242",
+    "pdf": {
+      "sha256": "6c192a0b3ab6cb659fa25f8a471eef9cd8d4dc0c4f8afc841572420bc802d8a5",
+      "pages": 46,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 17855729,
+        "carriedFromLastYear": 3591614,
+        "incomeThisYear": 14264115,
+        "expenditureTotal": 10264741,
+        "carriedToNextYear": 7590988
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1260834,
+          "corporate": 0,
+          "politicalOrg": 13000000,
+          "subtotal": 14260834,
+          "partyAnonymous": 0,
+          "total": 14260834
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 3281
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2523120,
+          "utilities": 0,
+          "supplies": 1020653,
+          "office": 477109,
+          "subtotal": 4020882
+        },
+        "political": {
+          "organization": 6208299,
+          "election": 0,
+          "business": {
+            "total": 9900,
+            "publication": 0,
+            "advertising": 9900,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 15660,
+          "donationsGrants": 10000,
+          "other": 0,
+          "subtotal": 6243859
+        },
+        "total": 10264741
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m248",
+    "orgId": "fund-org-m248",
+    "personId": "m248",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m248",
+    "pdf": {
+      "sha256": "ba91ebd9483b87dbb3f9849cc961c6e409ada14c39a987dc5188532da4598ff4",
+      "pages": 31,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m251",
+    "orgId": "fund-org-m251",
+    "personId": "m251",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m251",
+    "pdf": {
+      "sha256": "4c2efdc746a2907dee1ee87d25f58e89988ca4471f6545f5e89473a25d3eaecd",
+      "pages": 21,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m252",
+    "orgId": "fund-org-m252",
+    "personId": "m252",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m252",
+    "pdf": {
+      "sha256": "242afd27360936f01419a1844c62a61c9c5f944ebf85db58fc57e1be48605d0d",
+      "pages": 30,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 113983801,
+        "carriedFromLastYear": 71971250,
+        "incomeThisYear": 42012551,
+        "expenditureTotal": 10585583,
+        "carriedToNextYear": 103398218
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4377614,
+          "corporate": 0,
+          "politicalOrg": 18000000,
+          "subtotal": 22377614,
+          "partyAnonymous": 0,
+          "total": 22377614
+        },
+        "business": 19610000,
+        "loans": 0,
+        "grants": 0,
+        "other": 24937
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1436373,
+          "utilities": 80162,
+          "supplies": 1333377,
+          "office": 1900898,
+          "subtotal": 4750810
+        },
+        "political": {
+          "organization": 1494200,
+          "election": 0,
+          "business": {
+            "total": 3231573,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 3231573,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1109000,
+          "other": 0,
+          "subtotal": 5834773
+        },
+        "total": 10585583
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m253",
+    "orgId": "fund-org-m253",
+    "personId": "m253",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m253",
+    "pdf": {
+      "sha256": "6053e63d8c7d12ca5e90f9f7b56442373fc0e83e7583cbbf0cb054dbe707771d",
+      "pages": 38,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "political.other",
+      "political.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m256",
+    "orgId": "fund-org-m256",
+    "personId": "m256",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m256",
+    "pdf": {
+      "sha256": "0aed884bad3a523e313cf75b98731424c7b42d7b90cbdb246c57857c1ad9f280",
+      "pages": 46,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m257",
+    "orgId": "fund-org-m257",
+    "personId": "m257",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m257",
+    "pdf": {
+      "sha256": "56b2ce8d0c6aa79191ccffb3c2b0362c7096df14b8fd44b7b93e98f5c73f7476",
+      "pages": 40,
+      "read": {
+        "summary": 2,
+        "expenditure": 13,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 21539550,
+        "carriedFromLastYear": 17429550,
+        "incomeThisYear": 4110000,
+        "expenditureTotal": 18660218,
+        "carriedToNextYear": 2879332
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1870000,
+          "corporate": 0,
+          "politicalOrg": 2240000,
+          "subtotal": 4110000,
+          "partyAnonymous": 0,
+          "total": 4110000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 2565357,
+          "office": 11064460,
+          "subtotal": 13629817
+        },
+        "political": {
+          "organization": 2412601,
+          "election": 0,
+          "business": {
+            "total": 715800,
+            "publication": 0,
+            "advertising": 234040,
+            "fundraisingParty": 481760,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1902000,
+          "other": 0,
+          "subtotal": 5030401
+        },
+        "total": 18660218
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.carriedToNextYear",
+      "donations.individual",
+      "donations.corporate",
+      "donations.subtotal",
+      "donations.total"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m258",
+    "orgId": "fund-org-m258",
+    "personId": "m258",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m258",
+    "pdf": {
+      "sha256": "f0f39d442098aa79cf66ba5f56fc9976d8c0eb47989d2ca4f0c665384e98e4df",
+      "pages": 12,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m261",
+    "orgId": "fund-org-m261",
+    "personId": "m261",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m261",
+    "pdf": {
+      "sha256": "008f87d48aefc60946e062fecb87254c498afd9de417406eeb4b1be692c35cb5",
+      "pages": 23,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 119797040,
+        "carriedFromLastYear": 92355781,
+        "incomeThisYear": 27441259,
+        "expenditureTotal": 13165268,
+        "carriedToNextYear": 106631772
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 9417067,
+          "corporate": 0,
+          "politicalOrg": 18000000,
+          "subtotal": 27417067,
+          "partyAnonymous": 0,
+          "total": 27417067
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 24192
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 6101857,
+          "utilities": 0,
+          "supplies": 462321,
+          "office": 1635475,
+          "subtotal": 8199653
+        },
+        "political": {
+          "organization": 2772129,
+          "election": 0,
+          "business": {
+            "total": 79486,
+            "publication": 79486,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 2114000,
+          "other": 0,
+          "subtotal": 4965615
+        },
+        "total": 13165268
+      }
     }
   },
   {
@@ -382,6 +3295,989 @@
     },
     "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
     "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m270",
+    "orgId": "fund-org-m270",
+    "personId": "m270",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m270",
+    "pdf": {
+      "sha256": "77828105735ce7eeb431df56265a8d78455beaaa7029abd04ef1f0a53d41ea68",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m271",
+    "orgId": "fund-org-m271",
+    "personId": "m271",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m271",
+    "pdf": {
+      "sha256": "f4f5b86e1aa4e32dfa61e7440e1eb294ccd3f60490cad4a60e68e69204f52cfd",
+      "pages": 21,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m273",
+    "orgId": "fund-org-m273",
+    "personId": "m273",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m273",
+    "pdf": {
+      "sha256": "eef18cf3f95362074ab60e2e0952b507a939794f1923637b90f67f6c3950295c",
+      "pages": 20,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m274",
+    "orgId": "fund-org-m274",
+    "personId": "m274",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m274",
+    "pdf": {
+      "sha256": "f5addda05dfbecb81b349deba926e23ad5eda5748883c53902e4e33158bee85c",
+      "pages": 26,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m281",
+    "orgId": "fund-org-m281",
+    "personId": "m281",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m281",
+    "pdf": {
+      "sha256": "a0b26f4f0bed25962153f6fcd5398737df6baac8eeb56b1a74729dc772647b04",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 3396127,
+        "carriedFromLastYear": 1409269,
+        "incomeThisYear": 1986858,
+        "expenditureTotal": 2184577,
+        "carriedToNextYear": 1211550
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1866858,
+          "corporate": 0,
+          "politicalOrg": 120000,
+          "subtotal": 1986858,
+          "partyAnonymous": 0,
+          "total": 1986858
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 877280,
+          "utilities": 16408,
+          "supplies": 459035,
+          "office": 454666,
+          "subtotal": 1807389
+        },
+        "political": {
+          "organization": 257188,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 120000,
+          "subtotal": 377188
+        },
+        "total": 2184577
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m282",
+    "orgId": "fund-org-m282",
+    "personId": "m282",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m282",
+    "pdf": {
+      "sha256": "537b1823acfc03f60ce8313db5376d6c7bc2305c358933a56a7ea7a64fe8f6f6",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 8790119,
+        "carriedFromLastYear": 5755904,
+        "incomeThisYear": 3034215,
+        "expenditureTotal": 3817517,
+        "carriedToNextYear": 4972602
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3027770,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 3027770,
+          "partyAnonymous": 0,
+          "total": 3027770
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 6445
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1394028,
+          "utilities": 0,
+          "supplies": 559141,
+          "office": 894810,
+          "subtotal": 2847979
+        },
+        "political": {
+          "organization": 389498,
+          "election": 0,
+          "business": {
+            "total": 200000,
+            "publication": 0,
+            "advertising": 200000,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 358700,
+          "donationsGrants": 0,
+          "other": 21340,
+          "subtotal": 969538
+        },
+        "total": 3817517
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m286",
+    "orgId": "fund-org-m286",
+    "personId": "m286",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m286",
+    "pdf": {
+      "sha256": "7b07c285268e2f1b49f05c850b3987d6ba5b9a9364736a9c81863ef93aae0302",
+      "pages": 24,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 109695728,
+        "carriedFromLastYear": 88334600,
+        "incomeThisYear": 21361128,
+        "expenditureTotal": 10121470,
+        "carriedToNextYear": 99574258
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3881128,
+          "corporate": 0,
+          "politicalOrg": 200000,
+          "subtotal": 4081128,
+          "partyAnonymous": 0,
+          "total": 4081128
+        },
+        "business": 17280000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1147374,
+          "utilities": 0,
+          "supplies": 1369118,
+          "office": 629376,
+          "subtotal": 3145868
+        },
+        "political": {
+          "organization": 2795313,
+          "election": 0,
+          "business": {
+            "total": 3289070,
+            "publication": 0,
+            "advertising": 1832710,
+            "fundraisingParty": 1456360,
+            "other": 0
+          },
+          "research": 17219,
+          "donationsGrants": 874000,
+          "other": 0,
+          "subtotal": 6975602
+        },
+        "total": 10121470
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m289",
+    "orgId": "fund-org-m289",
+    "personId": "m289",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m289",
+    "pdf": {
+      "sha256": "399fe3699bf5be4dddf7fb46ad23bf2990291bf2fdb78c749bc62c1cf782dbbe",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 28348564,
+        "carriedFromLastYear": 28316192,
+        "incomeThisYear": 32372,
+        "expenditureTotal": 3239680,
+        "carriedToNextYear": 25108884
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 32372
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 311509,
+          "office": 1728719,
+          "subtotal": 2040228
+        },
+        "political": {
+          "organization": 1179587,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 10490,
+          "donationsGrants": 0,
+          "other": 9375,
+          "subtotal": 1199452
+        },
+        "total": 3239680
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m294",
+    "orgId": "fund-org-m294",
+    "personId": "m294",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m294",
+    "pdf": {
+      "sha256": "e51d14d9cc5dc0e702e2ee2619ec6f0ea68f4b8f4bf5eaa1e8e30bc4598b84ec",
+      "pages": 19,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m296",
+    "orgId": "fund-org-m296",
+    "personId": "m296",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m296",
+    "pdf": {
+      "sha256": "d24b6eee0baf391e4bfa4d9e28f0fbabebe8b30fdd6c50af04dd0a5125e39f08",
+      "pages": 13,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4788364,
+        "carriedFromLastYear": 749679,
+        "incomeThisYear": 4038685,
+        "expenditureTotal": 4045775,
+        "carriedToNextYear": 742589
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4027919,
+          "corporate": 0,
+          "politicalOrg": 10000,
+          "subtotal": 4037919,
+          "partyAnonymous": 0,
+          "total": 4037919
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 766
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2212972,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 12200,
+          "subtotal": 2225172
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 1820603,
+            "publication": 1820603,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 1820603
+        },
+        "total": 4045775
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.expenditureTotal",
+      "donations.subtotal",
+      "donations.total",
+      "ordinary.office",
+      "ordinary.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m299",
+    "orgId": "fund-org-m299",
+    "personId": "m299",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m299",
+    "pdf": {
+      "sha256": "6755a757a16a1dafd820ca41fee2c1e4b75a12ebf3dadfff19e535bf28d64792",
+      "pages": 16,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 6382092,
+        "carriedFromLastYear": 4797092,
+        "incomeThisYear": 1585000,
+        "expenditureTotal": 645478,
+        "carriedToNextYear": 5736614
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1585000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1585000,
+          "partyAnonymous": 0,
+          "total": 1585000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 80075,
+          "office": 345060,
+          "subtotal": 425135
+        },
+        "political": {
+          "organization": 220343,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 220343
+        },
+        "total": 645478
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m300",
+    "orgId": "fund-org-m300",
+    "personId": "m300",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m300",
+    "pdf": {
+      "sha256": "d1f869b8404f6d15533814cd305783a9508e7828bcb7b139274ef174e8e5fe39",
+      "pages": 33,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 25464825,
+        "carriedFromLastYear": 12240067,
+        "incomeThisYear": 13224758,
+        "expenditureTotal": 18725523,
+        "carriedToNextYear": 6739302
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 252831,
+          "corporate": 0,
+          "politicalOrg": 100000,
+          "subtotal": 352831,
+          "partyAnonymous": 0,
+          "total": 352831
+        },
+        "business": 12860000,
+        "loans": 0,
+        "grants": 0,
+        "other": 11927
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2330365,
+          "utilities": 0,
+          "supplies": 1082766,
+          "office": 1089632,
+          "subtotal": 4502763
+        },
+        "political": {
+          "organization": 7192739,
+          "election": 0,
+          "business": {
+            "total": 3019031,
+            "publication": 0,
+            "advertising": 9060,
+            "fundraisingParty": 3009971,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 4010990,
+          "other": 0,
+          "subtotal": 14222760
+        },
+        "total": 18725523
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m306",
+    "orgId": "fund-org-m306",
+    "personId": "m306",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m306",
+    "pdf": {
+      "sha256": "93b05e3b2bf2f59380c21d13d7d2edcd88e5d6adcd4512fc35ae53394b5555ea",
+      "pages": 11,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9045662,
+        "carriedFromLastYear": 3307423,
+        "incomeThisYear": 5738239,
+        "expenditureTotal": 6161307,
+        "carriedToNextYear": 2884355
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 5738081,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 5738081,
+          "partyAnonymous": 0,
+          "total": 5738081
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 158
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 5738081,
+          "utilities": 0,
+          "supplies": 98136,
+          "office": 233780,
+          "subtotal": 6069997
+        },
+        "political": {
+          "organization": 91310,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 91310
+        },
+        "total": 6161307
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m308",
+    "orgId": "fund-org-m308",
+    "personId": "m308",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m308",
+    "pdf": {
+      "sha256": "42e09fec61efc3a3fb4e27080c074bd03a69b7e31b6ecb4929088ca17cb72fb7",
+      "pages": 10,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 2485000,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 2485000,
+        "expenditureTotal": 2440755,
+        "carriedToNextYear": 44245
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2485000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 2485000,
+          "partyAnonymous": 0,
+          "total": 2485000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 5315,
+          "office": 1500000,
+          "subtotal": 1505315
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 935440,
+            "publication": 0,
+            "advertising": 935440,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 935440
+        },
+        "total": 2440755
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m311",
+    "orgId": "fund-org-m311",
+    "personId": "m311",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m311",
+    "pdf": {
+      "sha256": "383ba48df0c59198dd169bd15c7b6bc2b5716e94d7849449e60c8b63b3fe239f",
+      "pages": 39,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m312",
+    "orgId": "fund-org-m312",
+    "personId": "m312",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m312",
+    "pdf": {
+      "sha256": "adb30734b9200b2d6def8fc8d67f063987cfc59e7506eeefc2c638845f7d8930",
+      "pages": 30,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 32731921,
+        "carriedFromLastYear": 26031921,
+        "incomeThisYear": 6700000,
+        "expenditureTotal": 16331410,
+        "carriedToNextYear": 16400511
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 420000,
+          "corporate": 0,
+          "politicalOrg": 300000,
+          "subtotal": 720000,
+          "partyAnonymous": 0,
+          "total": 720000
+        },
+        "business": 5980000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 16949,
+          "supplies": 419334,
+          "office": 1860183,
+          "subtotal": 2296466
+        },
+        "political": {
+          "organization": 5541995,
+          "election": 0,
+          "business": {
+            "total": 930768,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 930768,
+            "other": 0
+          },
+          "research": 22181,
+          "donationsGrants": 5540000,
+          "other": 2000000,
+          "subtotal": 14034944
+        },
+        "total": 16331410
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m314",
+    "orgId": "fund-org-m314",
+    "personId": "m314",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m314",
+    "pdf": {
+      "sha256": "381a3b8b70d45769ce59fa30af0e26f9f39b62b4c0ac83d3ff7d8a3174cd136d",
+      "pages": 87,
+      "read": {
+        "summary": 2,
+        "expenditure": 14,
+        "income": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：(3) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m315",
+    "orgId": "fund-org-m315",
+    "personId": "m315",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m315",
+    "pdf": {
+      "sha256": "5ce7ac91e34541a4de97b096007d7bcb771c575c14c4cdabcf2783f37b853844",
+      "pages": 13,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4191198,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 4191198,
+        "expenditureTotal": 4191198,
+        "carriedToNextYear": 0
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4191198,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4191198,
+          "partyAnonymous": 0,
+          "total": 4191198
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3347812,
+          "utilities": 34381,
+          "supplies": 124446,
+          "office": 203494,
+          "subtotal": 3710133
+        },
+        "political": {
+          "organization": 480065,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 1000,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 481065
+        },
+        "total": 4191198
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m319",
+    "orgId": "fund-org-m319",
+    "personId": "m319",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m319",
+    "pdf": {
+      "sha256": "6f08e981e72bf54e3e09325c5db3c1604f01754d5bcddb824b52825b5049b466",
+      "pages": 44,
+      "read": {
+        "summary": 2,
+        "expenditure": 14,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 139181886,
+        "carriedFromLastYear": 86926850,
+        "incomeThisYear": 52255036,
+        "expenditureTotal": 32206115,
+        "carriedToNextYear": 106975771
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 8087576,
+          "corporate": 0,
+          "politicalOrg": 1000000,
+          "subtotal": 9087576,
+          "partyAnonymous": 0,
+          "total": 9087576
+        },
+        "business": 43030000,
+        "loans": 0,
+        "grants": 0,
+        "other": 137460
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 11583744,
+          "utilities": 0,
+          "supplies": 3032709,
+          "office": 1312292,
+          "subtotal": 15928745
+        },
+        "political": {
+          "organization": 10681964,
+          "election": 0,
+          "business": {
+            "total": 5591545,
+            "publication": 0,
+            "advertising": 313500,
+            "fundraisingParty": 5278045,
+            "other": 0
+          },
+          "research": 3861,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 16277370
+        },
+        "total": 32206115
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m32",
@@ -454,6 +4350,259 @@
     "checkedOn": "2026-12-10"
   },
   {
+    "id": "fund-report-2025-fund-org-m320",
+    "orgId": "fund-org-m320",
+    "personId": "m320",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m320",
+    "pdf": {
+      "sha256": "f744d0405fbc9c07f608530042eaec9b94f2053e6a0bf558dca75cdd1d223ec1",
+      "pages": 11,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 644333,
+        "carriedFromLastYear": 39333,
+        "incomeThisYear": 605000,
+        "expenditureTotal": 451465,
+        "carriedToNextYear": 192868
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 585000,
+          "subtotal": 585000,
+          "partyAnonymous": 0,
+          "total": 585000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 20000
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 280869,
+          "subtotal": 280869
+        },
+        "political": {
+          "organization": 85596,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 85000,
+          "subtotal": 170596
+        },
+        "total": 451465
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m321",
+    "orgId": "fund-org-m321",
+    "personId": "m321",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m321",
+    "pdf": {
+      "sha256": "a62c7234cca56cf644fb352a7f041dc2dd780e78e9a97034a3f7f94716fc2ac6",
+      "pages": 30,
+      "read": {
+        "summary": 3,
+        "expenditure": 13,
+        "income": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：6"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m323",
+    "orgId": "fund-org-m323",
+    "personId": "m323",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m323",
+    "pdf": {
+      "sha256": "a9a0f6f321d33e3ed7a0f7027560ef3b824f3fa3748d27ac3dc255f9cfaf8e83",
+      "pages": 49,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4、5"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m326",
+    "orgId": "fund-org-m326",
+    "personId": "m326",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m326",
+    "pdf": {
+      "sha256": "b65c1127f3ecec631de1b6c437560eb91941a7259c698e38991d03c1a2d81bbd",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 15,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 12925291,
+        "carriedFromLastYear": 1696912,
+        "incomeThisYear": 11228379,
+        "expenditureTotal": 12170369,
+        "carriedToNextYear": 754922
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4223187,
+          "corporate": 0,
+          "politicalOrg": 2000000,
+          "subtotal": 6223187,
+          "partyAnonymous": 0,
+          "total": 6223187
+        },
+        "business": 0,
+        "loans": 5000000,
+        "grants": 0,
+        "other": 5192
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 145397,
+          "supplies": 1947,
+          "office": 508635,
+          "subtotal": 655979
+        },
+        "political": {
+          "organization": 514390,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 9000000,
+          "other": 2000000,
+          "subtotal": 11514390
+        },
+        "total": 12170369
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m329",
+    "orgId": "fund-org-m329",
+    "personId": "m329",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m329",
+    "pdf": {
+      "sha256": "7c083f98a328411fb65e41274cd8ba3567d072fec3fd60897c0cdbc8aa309e7a",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4981701,
+        "carriedFromLastYear": 271940,
+        "incomeThisYear": 4709761,
+        "expenditureTotal": 1342631,
+        "carriedToNextYear": 3639070
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 709324,
+          "corporate": 0,
+          "politicalOrg": 4000000,
+          "subtotal": 4709324,
+          "partyAnonymous": 0,
+          "total": 4709324
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 437
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 215527,
+          "office": 108604,
+          "subtotal": 324131
+        },
+        "political": {
+          "organization": 865796,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 33704,
+          "donationsGrants": 0,
+          "other": 119000,
+          "subtotal": 1018500
+        },
+        "total": 1342631
+      }
+    }
+  },
+  {
     "id": "fund-report-2025-fund-org-m33",
     "orgId": "fund-org-m33",
     "personId": "m33",
@@ -521,6 +4670,282 @@
       }
     },
     "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m330",
+    "orgId": "fund-org-m330",
+    "personId": "m330",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m330",
+    "pdf": {
+      "sha256": "06d5944ef36839ce30ac938ece723b4de17685f6518361cfd62639f1b34e0d9f",
+      "pages": 27,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 60838465,
+        "carriedFromLastYear": 43235072,
+        "incomeThisYear": 17603393,
+        "expenditureTotal": 19409686,
+        "carriedToNextYear": 41428779
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 17570000,
+        "loans": 0,
+        "grants": 0,
+        "other": 33393
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 393720,
+          "office": 1179125,
+          "subtotal": 1572845
+        },
+        "political": {
+          "organization": 5238843,
+          "election": 0,
+          "business": {
+            "total": 2431998,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 2431998,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 10100000,
+          "other": 66000,
+          "subtotal": 17836841
+        },
+        "total": 19409686
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m332",
+    "orgId": "fund-org-m332",
+    "personId": "m332",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m332",
+    "pdf": {
+      "sha256": "c6343a9a796a7e7f6fa8ff96c0b940cbdbac3ad90507826af90f6f340a401844",
+      "pages": 33,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 58290798,
+        "carriedFromLastYear": 24452091,
+        "incomeThisYear": 33838707,
+        "expenditureTotal": 24560492,
+        "carriedToNextYear": 33730306
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4000000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4000000,
+          "partyAnonymous": 0,
+          "total": 4000000
+        },
+        "business": 29820000,
+        "loans": 0,
+        "grants": 0,
+        "other": 18707
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4165454,
+          "utilities": 0,
+          "supplies": 120718,
+          "office": 664095,
+          "subtotal": 4950267
+        },
+        "political": {
+          "organization": 9086887,
+          "election": 0,
+          "business": {
+            "total": 3513138,
+            "publication": 0,
+            "advertising": 519570,
+            "fundraisingParty": 2993568,
+            "other": 0
+          },
+          "research": 10200,
+          "donationsGrants": 7000000,
+          "other": 0,
+          "subtotal": 19610225
+        },
+        "total": 24560492
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m334",
+    "orgId": "fund-org-m334",
+    "personId": "m334",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m334",
+    "pdf": {
+      "sha256": "26030bcaaf71beba27b72b947715691950f8bead445b477c181682a7acc4fed8",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m335",
+    "orgId": "fund-org-m335",
+    "personId": "m335",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m335",
+    "pdf": {
+      "sha256": "57d493794831422492d71035b9c5e9df88e6b53041e4781826cbe53a6ef2a07f",
+      "pages": 27,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m337",
+    "orgId": "fund-org-m337",
+    "personId": "m337",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m337",
+    "pdf": {
+      "sha256": "8a85ee7813c0b8b0d1db071a77bc5709ea01b45f48b80643d92f8d8ac42b76ff",
+      "pages": 37,
+      "read": {
+        "summary": 2,
+        "expenditure": 13,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 56323291,
+        "carriedFromLastYear": 28937650,
+        "incomeThisYear": 27385641,
+        "expenditureTotal": 14667048,
+        "carriedToNextYear": 41656243
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 40000,
+          "subtotal": 40000,
+          "partyAnonymous": 0,
+          "total": 40000
+        },
+        "business": 27300000,
+        "loans": 0,
+        "grants": 0,
+        "other": 45641
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4833055,
+          "utilities": 0,
+          "supplies": 1222591,
+          "office": 1121783,
+          "subtotal": 7177429
+        },
+        "political": {
+          "organization": 4629464,
+          "election": 0,
+          "business": {
+            "total": 2054535,
+            "publication": 0,
+            "advertising": 38401,
+            "fundraisingParty": 2016134,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 790550,
+          "other": 15070,
+          "subtotal": 7489619
+        },
+        "total": 14667048
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m338",
+    "orgId": "fund-org-m338",
+    "personId": "m338",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m338",
+    "pdf": {
+      "sha256": "31f77fb8a8c5edbad85a47bdcbc712e5459960026c9ff95bfe9c740ca258e44d",
+      "pages": 27,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
   },
   {
     "id": "fund-report-2025-fund-org-m34",
@@ -593,6 +5018,1664 @@
     "checkedOn": "2026-12-10"
   },
   {
+    "id": "fund-report-2025-fund-org-m340",
+    "orgId": "fund-org-m340",
+    "personId": "m340",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m340",
+    "pdf": {
+      "sha256": "b3ef7a43cd1aea17760cf780e0c31ac8e3d64962724f06fa7f8c95fa585731bb",
+      "pages": 67,
+      "read": {
+        "summary": 2,
+        "expenditure": 16,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：事業費 = ア〜エの和、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4",
+    "corrections": [
+      "political.business.fundraisingParty",
+      "political.business.other"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m345",
+    "orgId": "fund-org-m345",
+    "personId": "m345",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m345",
+    "pdf": {
+      "sha256": "cb7d4091b4409747f63f50d3b3c276d170a30acd9ed360ec7e8c9c8ba529c222",
+      "pages": 32,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 45832877,
+        "carriedFromLastYear": 21377788,
+        "incomeThisYear": 24455089,
+        "expenditureTotal": 19865116,
+        "carriedToNextYear": 25967761
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1196871,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1196871,
+          "partyAnonymous": 0,
+          "total": 1196871
+        },
+        "business": 23240000,
+        "loans": 0,
+        "grants": 0,
+        "other": 18218
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1203209,
+          "utilities": 1010685,
+          "supplies": 619676,
+          "office": 5828827,
+          "subtotal": 8662397
+        },
+        "political": {
+          "organization": 2992840,
+          "election": 0,
+          "business": {
+            "total": 7722569,
+            "publication": 0,
+            "advertising": 59400,
+            "fundraisingParty": 7663169,
+            "other": 0
+          },
+          "research": 2310,
+          "donationsGrants": 485000,
+          "other": 0,
+          "subtotal": 11202719
+        },
+        "total": 19865116
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m347",
+    "orgId": "fund-org-m347",
+    "personId": "m347",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m347",
+    "pdf": {
+      "sha256": "f51e810a663c530892b9286a43bb3493853e341c38ae57fdc59be6bd88498260",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m349",
+    "orgId": "fund-org-m349",
+    "personId": "m349",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m349",
+    "pdf": {
+      "sha256": "9750c6aecd70a8b7a711e05c26555a6bf2e0e8d62047cd99ff91b21a98e69ac0",
+      "pages": 12,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 703052,
+        "carriedFromLastYear": 227040,
+        "incomeThisYear": 476012,
+        "expenditureTotal": 395532,
+        "carriedToNextYear": 307520
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 309592,
+          "corporate": 0,
+          "politicalOrg": 166420,
+          "subtotal": 476012,
+          "partyAnonymous": 0,
+          "total": 476012
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 275162,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 7370,
+          "subtotal": 282532
+        },
+        "political": {
+          "organization": 33000,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 80000,
+          "subtotal": 113000
+        },
+        "total": 395532
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m353",
+    "orgId": "fund-org-m353",
+    "personId": "m353",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m353",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m356",
+    "orgId": "fund-org-m356",
+    "personId": "m356",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m356",
+    "pdf": {
+      "sha256": "6fdd8caa7a580f6792a4d963339740883944b4a7b0af98e3016461a014cf9917",
+      "pages": 38,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 42472934,
+        "carriedFromLastYear": 1270082,
+        "incomeThisYear": 41202852,
+        "expenditureTotal": 28598650,
+        "carriedToNextYear": 13874284
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 6780316,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 6780316,
+          "partyAnonymous": 0,
+          "total": 6780316
+        },
+        "business": 34220000,
+        "loans": 0,
+        "grants": 0,
+        "other": 202536
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 9290833,
+          "utilities": 0,
+          "supplies": 1488300,
+          "office": 1085127,
+          "subtotal": 11864260
+        },
+        "political": {
+          "organization": 4602549,
+          "election": 0,
+          "business": {
+            "total": 8851712,
+            "publication": 0,
+            "advertising": 679102,
+            "fundraisingParty": 8172610,
+            "other": 0
+          },
+          "research": 43719,
+          "donationsGrants": 2367520,
+          "other": 868890,
+          "subtotal": 16734390
+        },
+        "total": 28598650
+      }
+    },
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "political.other",
+      "political.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m362",
+    "orgId": "fund-org-m362",
+    "personId": "m362",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m362",
+    "pdf": {
+      "sha256": "95a80d553567f49f04112a1de3d63bae8f92407dd8ec4f475ba9aadeee420485",
+      "pages": 15,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m367",
+    "orgId": "fund-org-m367",
+    "personId": "m367",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m367",
+    "pdf": {
+      "sha256": "11e7e2b690c22982f619f4f7c81af31bd07d0e477c7fba053a751dff2ad4a2b1",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m371",
+    "orgId": "fund-org-m371",
+    "personId": "m371",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m371",
+    "pdf": {
+      "sha256": "3a7375823f3b352aa2e7894ecb2ab4fdb0bdce16b507e811a1303e3e75da0dd8",
+      "pages": 62,
+      "read": {
+        "summary": 2,
+        "expenditure": 19,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m372",
+    "orgId": "fund-org-m372",
+    "personId": "m372",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m372",
+    "pdf": {
+      "sha256": "f49ab8e928b7e3a4d5e5e07a2235cd71892780a9af98ca56c2ff220882cfa1de",
+      "pages": 35,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "note": "合わない式：(3) の合計 = この頁の小計 + 1件10万円未満のもの、(6) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4、6"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m373",
+    "orgId": "fund-org-m373",
+    "personId": "m373",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m373",
+    "pdf": {
+      "sha256": "300f8de1b10dd2856bcb9cfe581072be3eb1e13070747d6f44485f530b0ff206",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m374",
+    "orgId": "fund-org-m374",
+    "personId": "m374",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m374",
+    "pdf": {
+      "sha256": "9b9d51c387a2504b04da5fd206f312bcb6ef0b1fd071ad97fb16f487adf833cd",
+      "pages": 29,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m377",
+    "orgId": "fund-org-m377",
+    "personId": "m377",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m377",
+    "pdf": {
+      "sha256": "0bcd6955962d17a8ab38109bdaa682b850e63938b5a20c98501b651bf5e0a257",
+      "pages": 11,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 92856,
+        "carriedFromLastYear": 92603,
+        "incomeThisYear": 253,
+        "expenditureTotal": 88505,
+        "carriedToNextYear": 4351
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 253
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 10415,
+          "office": 32150,
+          "subtotal": 42565
+        },
+        "political": {
+          "organization": 39010,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 6930,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 45940
+        },
+        "total": 88505
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m379",
+    "orgId": "fund-org-m379",
+    "personId": "m379",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m379",
+    "pdf": {
+      "sha256": "c0563de3bbf5283fb932741fa8753997ae2ce25b468d8d1318412f3074e3b4b2",
+      "pages": 36,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 56072744,
+        "carriedFromLastYear": 9202251,
+        "incomeThisYear": 46870493,
+        "expenditureTotal": 20172191,
+        "carriedToNextYear": 35900553
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4779153,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4779153,
+          "partyAnonymous": 0,
+          "total": 4779153
+        },
+        "business": 42080000,
+        "loans": 0,
+        "grants": 0,
+        "other": 11340
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4144880,
+          "utilities": 0,
+          "supplies": 3632285,
+          "office": 4485660,
+          "subtotal": 12262825
+        },
+        "political": {
+          "organization": 2633749,
+          "election": 0,
+          "business": {
+            "total": 5206213,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 5206213,
+            "other": 0
+          },
+          "research": 50054,
+          "donationsGrants": 10000,
+          "other": 9350,
+          "subtotal": 7909366
+        },
+        "total": 20172191
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m383",
+    "orgId": "fund-org-m383",
+    "personId": "m383",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m383",
+    "pdf": {
+      "sha256": "0b469f8e24079a0610262b3e583d6319ad223457fc2c822fddc635b645483677",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 23156996,
+        "carriedFromLastYear": 20432916,
+        "incomeThisYear": 2724080,
+        "expenditureTotal": 8578465,
+        "carriedToNextYear": 14578531
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 2200000,
+          "subtotal": 2200000,
+          "partyAnonymous": 0,
+          "total": 2200000
+        },
+        "business": 434000,
+        "loans": 0,
+        "grants": 0,
+        "other": 90080
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2056343,
+          "utilities": 0,
+          "supplies": 334026,
+          "office": 317887,
+          "subtotal": 2708256
+        },
+        "political": {
+          "organization": 72399,
+          "election": 0,
+          "business": {
+            "total": 4797810,
+            "publication": 0,
+            "advertising": 4060310,
+            "fundraisingParty": 0,
+            "other": 737500
+          },
+          "research": 0,
+          "donationsGrants": 1000000,
+          "other": 0,
+          "subtotal": 5870209
+        },
+        "total": 8578465
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m386",
+    "orgId": "fund-org-m386",
+    "personId": "m386",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m386",
+    "pdf": {
+      "sha256": "5747795b842dd5b62a34d221fc1e4506aae259d4d34127f7c0de6f0dab95afe4",
+      "pages": 36,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 39617228,
+        "carriedFromLastYear": 4985678,
+        "incomeThisYear": 34631550,
+        "expenditureTotal": 27051404,
+        "carriedToNextYear": 12565824
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4291550,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4291550,
+          "partyAnonymous": 0,
+          "total": 4291550
+        },
+        "business": 30340000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 6523136,
+          "utilities": 135571,
+          "supplies": 1523972,
+          "office": 3053744,
+          "subtotal": 11236423
+        },
+        "political": {
+          "organization": 4056805,
+          "election": 0,
+          "business": {
+            "total": 5667895,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 5667895,
+            "other": 0
+          },
+          "research": 90281,
+          "donationsGrants": 3000000,
+          "other": 3000000,
+          "subtotal": 15814981
+        },
+        "total": 27051404
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m392",
+    "orgId": "fund-org-m392",
+    "personId": "m392",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m392",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m396",
+    "orgId": "fund-org-m396",
+    "personId": "m396",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m396",
+    "pdf": {
+      "sha256": "62b06a7bac3e40145f07f5f8c35729c8d339120975aa4a02327bbed06bcf7e6d",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：政治活動費の小計 = 6項目の和"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m398",
+    "orgId": "fund-org-m398",
+    "personId": "m398",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m398",
+    "pdf": {
+      "sha256": "5f91ec59e0e3da523d35a433ccc07854a45b3ca52114fb1a94dddaddbf11df4f",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：翌年への繰越 = 収入総額 − 支出総額",
+    "corrections": [
+      "summary.carriedToNextYear"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m405",
+    "orgId": "fund-org-m405",
+    "personId": "m405",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m405",
+    "pdf": {
+      "sha256": "328de30aac4f188934d32b20891b677ea5ea10123a9e4ee8409d0087ec2129de",
+      "pages": 37,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 124284716,
+        "carriedFromLastYear": 100391602,
+        "incomeThisYear": 23893114,
+        "expenditureTotal": 23115848,
+        "carriedToNextYear": 101168868
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 500000,
+          "corporate": 0,
+          "politicalOrg": 104000,
+          "subtotal": 604000,
+          "partyAnonymous": 0,
+          "total": 604000
+        },
+        "business": 23160000,
+        "loans": 0,
+        "grants": 0,
+        "other": 129114
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 386933,
+          "utilities": 0,
+          "supplies": 680625,
+          "office": 1699637,
+          "subtotal": 2767195
+        },
+        "political": {
+          "organization": 10965344,
+          "election": 0,
+          "business": {
+            "total": 8427761,
+            "publication": 0,
+            "advertising": 4549252,
+            "fundraisingParty": 3878509,
+            "other": 0
+          },
+          "research": 275548,
+          "donationsGrants": 680000,
+          "other": 0,
+          "subtotal": 20348653
+        },
+        "total": 23115848
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m406",
+    "orgId": "fund-org-m406",
+    "personId": "m406",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m406",
+    "pdf": {
+      "sha256": "4a7ba9ce0027f3c18d9ad70d2226e3d538828d5d4aad5f297148516dfa431e19",
+      "pages": 38,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m410",
+    "orgId": "fund-org-m410",
+    "personId": "m410",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m410",
+    "pdf": {
+      "sha256": "42299b84ebf14f7855a1b97e4c5eafcd4710710c7ab91238d9b731e257e90c1c",
+      "pages": 30,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 35011398,
+        "carriedFromLastYear": 8672690,
+        "incomeThisYear": 26338708,
+        "expenditureTotal": 29620228,
+        "carriedToNextYear": 5391170
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4976765,
+          "corporate": 0,
+          "politicalOrg": 19000000,
+          "subtotal": 23976765,
+          "partyAnonymous": 0,
+          "total": 23976765
+        },
+        "business": 2360000,
+        "loans": 0,
+        "grants": 0,
+        "other": 1943
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 4367171,
+          "utilities": 0,
+          "supplies": 730958,
+          "office": 693707,
+          "subtotal": 5791836
+        },
+        "political": {
+          "organization": 5262543,
+          "election": 0,
+          "business": {
+            "total": 1118769,
+            "publication": 0,
+            "advertising": 621500,
+            "fundraisingParty": 497269,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 17447080,
+          "other": 0,
+          "subtotal": 23828392
+        },
+        "total": 29620228
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m414",
+    "orgId": "fund-org-m414",
+    "personId": "m414",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m414",
+    "pdf": {
+      "sha256": "fd4d661314dccd69c80097d338fd84031a89d074f9a29503408b59c606c77820",
+      "pages": 43,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 146361289,
+        "carriedFromLastYear": 123984308,
+        "incomeThisYear": 22376981,
+        "expenditureTotal": 73969113,
+        "carriedToNextYear": 72392176
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1090000,
+          "corporate": 0,
+          "politicalOrg": 4000,
+          "subtotal": 1094000,
+          "partyAnonymous": 0,
+          "total": 1094000
+        },
+        "business": 21280000,
+        "loans": 0,
+        "grants": 0,
+        "other": 2981
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1444820,
+          "utilities": 0,
+          "supplies": 356304,
+          "office": 1315936,
+          "subtotal": 3117060
+        },
+        "political": {
+          "organization": 5194851,
+          "election": 0,
+          "business": {
+            "total": 6095778,
+            "publication": 1307020,
+            "advertising": 0,
+            "fundraisingParty": 4788758,
+            "other": 0
+          },
+          "research": 623224,
+          "donationsGrants": 58938200,
+          "other": 0,
+          "subtotal": 70852053
+        },
+        "total": 73969113
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m417",
+    "orgId": "fund-org-m417",
+    "personId": "m417",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m417",
+    "pdf": {
+      "sha256": "3e11dbf7479e48dbe9ea42fe06af975a62e4ad9382db40cf20a0022981b5d5a7",
+      "pages": 116,
+      "read": {
+        "summary": 2,
+        "expenditure": 63,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 276382069,
+        "carriedFromLastYear": 174390355,
+        "incomeThisYear": 101991714,
+        "expenditureTotal": 124323328,
+        "carriedToNextYear": 152058741
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 17474000,
+          "corporate": 0,
+          "politicalOrg": 6290269,
+          "subtotal": 23764269,
+          "partyAnonymous": 0,
+          "total": 23764269
+        },
+        "business": 78150000,
+        "loans": 0,
+        "grants": 0,
+        "other": 77445
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 38895933,
+          "utilities": 260000,
+          "supplies": 13511054,
+          "office": 5603552,
+          "subtotal": 58270539
+        },
+        "political": {
+          "organization": 19450447,
+          "election": 0,
+          "business": {
+            "total": 44888657,
+            "publication": 0,
+            "advertising": 33245047,
+            "fundraisingParty": 11643610,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1160000,
+          "other": 553685,
+          "subtotal": 66052789
+        },
+        "total": 124323328
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m418",
+    "orgId": "fund-org-m418",
+    "personId": "m418",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m418",
+    "pdf": {
+      "sha256": "265c418ab29d580b1821a9602bbb425458bafac29ff0685e705306ac63d88df3",
+      "pages": 35,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 30932917,
+        "carriedFromLastYear": 8945853,
+        "incomeThisYear": 21987064,
+        "expenditureTotal": 25826303,
+        "carriedToNextYear": 5106614
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4000000,
+          "corporate": 0,
+          "politicalOrg": 200000,
+          "subtotal": 4200000,
+          "partyAnonymous": 0,
+          "total": 4200000
+        },
+        "business": 17780000,
+        "loans": 0,
+        "grants": 0,
+        "other": 7064
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3540726,
+          "utilities": 65721,
+          "supplies": 1590546,
+          "office": 3519104,
+          "subtotal": 8716097
+        },
+        "political": {
+          "organization": 2855162,
+          "election": 0,
+          "business": {
+            "total": 7562704,
+            "publication": 0,
+            "advertising": 361760,
+            "fundraisingParty": 7200944,
+            "other": 0
+          },
+          "research": 49810,
+          "donationsGrants": 6642530,
+          "other": 0,
+          "subtotal": 17110206
+        },
+        "total": 25826303
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m422",
+    "orgId": "fund-org-m422",
+    "personId": "m422",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m422",
+    "pdf": {
+      "sha256": "cc1cfc9b4ad1f3e9b98aeaa75c91634ec34eea4be1396b28763ef4be153728b4",
+      "pages": 19,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 13050242,
+        "carriedFromLastYear": 11942118,
+        "incomeThisYear": 1108124,
+        "expenditureTotal": 12903831,
+        "carriedToNextYear": 146411
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 1100000,
+          "subtotal": 1100000,
+          "partyAnonymous": 0,
+          "total": 1100000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 8124
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 5060525,
+          "utilities": 0,
+          "supplies": 986339,
+          "office": 2688088,
+          "subtotal": 8734952
+        },
+        "political": {
+          "organization": 3503400,
+          "election": 0,
+          "business": {
+            "total": 665479,
+            "publication": 665479,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 4168879
+        },
+        "total": 12903831
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m423",
+    "orgId": "fund-org-m423",
+    "personId": "m423",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m423",
+    "pdf": {
+      "sha256": "0598b146e76b1472d3e4476fe0d42104c46fe87f435db3fec2ccb9c8c282019f",
+      "pages": 12,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 45328463,
+        "carriedFromLastYear": 30777866,
+        "incomeThisYear": 14550597,
+        "expenditureTotal": 14468233,
+        "carriedToNextYear": 30860230
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 14550000,
+          "subtotal": 14550000,
+          "partyAnonymous": 0,
+          "total": 14550000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 597
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 12880376,
+          "utilities": 0,
+          "supplies": 431446,
+          "office": 1156411,
+          "subtotal": 14468233
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 0
+        },
+        "total": 14468233
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m424",
+    "orgId": "fund-org-m424",
+    "personId": "m424",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m424",
+    "pdf": {
+      "sha256": "1027c2026359545b2549f5f80cc258bd11a38b2fd40d73ea23cac8380f7d2c81",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 10693240,
+        "carriedFromLastYear": 409809,
+        "incomeThisYear": 10283431,
+        "expenditureTotal": 10139800,
+        "carriedToNextYear": 553440
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 10251036,
+          "subtotal": 10251036,
+          "partyAnonymous": 0,
+          "total": 10251036
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 32395
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2434685,
+          "utilities": 420071,
+          "supplies": 699046,
+          "office": 3251465,
+          "subtotal": 6805267
+        },
+        "political": {
+          "organization": 2411325,
+          "election": 0,
+          "business": {
+            "total": 364800,
+            "publication": 0,
+            "advertising": 364800,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 558408,
+          "subtotal": 3334533
+        },
+        "total": 10139800
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m425",
+    "orgId": "fund-org-m425",
+    "personId": "m425",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m425",
+    "pdf": {
+      "sha256": "1d879ff37f158c8956c7f5a2e191098a3147284b5d0e9020c40ece64addd5474",
+      "pages": 8,
+      "read": {
+        "summary": 2,
+        "expenditure": 3,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5647671,
+        "carriedFromLastYear": 5647671,
+        "incomeThisYear": 0,
+        "expenditureTotal": 6380,
+        "carriedToNextYear": 5641291
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 6380,
+          "subtotal": 6380
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 0
+        },
+        "total": 6380
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m426",
+    "orgId": "fund-org-m426",
+    "personId": "m426",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m426",
+    "pdf": {
+      "sha256": "d04a920456808aefc694bb2c26a6ab9aa8085e07929416d37a41cabd54e69bc2",
+      "pages": 20,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 19061220,
+        "carriedFromLastYear": 1972412,
+        "incomeThisYear": 17088808,
+        "expenditureTotal": 15323740,
+        "carriedToNextYear": 3737480
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4766830,
+          "corporate": 0,
+          "politicalOrg": 200000,
+          "subtotal": 4966830,
+          "partyAnonymous": 0,
+          "total": 4966830
+        },
+        "business": 12120000,
+        "loans": 0,
+        "grants": 0,
+        "other": 1978
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 11125718,
+          "utilities": 0,
+          "supplies": 218724,
+          "office": 113211,
+          "subtotal": 11457653
+        },
+        "political": {
+          "organization": 922669,
+          "election": 0,
+          "business": {
+            "total": 637618,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 637618,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1705800,
+          "other": 600000,
+          "subtotal": 3866087
+        },
+        "total": 15323740
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m427",
+    "orgId": "fund-org-m427",
+    "personId": "m427",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m427",
+    "pdf": {
+      "sha256": "025a1d2f32eb2cd2d0258d208ba27f9803e00d8667b084afa7e385343c85e0fa",
+      "pages": 44,
+      "read": {
+        "summary": 2,
+        "expenditure": 14,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 59726964,
+        "carriedFromLastYear": 26489403,
+        "incomeThisYear": 33237561,
+        "expenditureTotal": 42817122,
+        "carriedToNextYear": 16909842
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 7287002,
+          "corporate": 0,
+          "politicalOrg": 700000,
+          "subtotal": 7987002,
+          "partyAnonymous": 0,
+          "total": 7987002
+        },
+        "business": 25234000,
+        "loans": 0,
+        "grants": 0,
+        "other": 16559
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2199996,
+          "utilities": 0,
+          "supplies": 183012,
+          "office": 5712285,
+          "subtotal": 8095293
+        },
+        "political": {
+          "organization": 8421902,
+          "election": 0,
+          "business": {
+            "total": 7144497,
+            "publication": 0,
+            "advertising": 2035220,
+            "fundraisingParty": 3560796,
+            "other": 1548481
+          },
+          "research": 0,
+          "donationsGrants": 19155430,
+          "other": 0,
+          "subtotal": 34721829
+        },
+        "total": 42817122
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m428",
+    "orgId": "fund-org-m428",
+    "personId": "m428",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m428",
+    "pdf": {
+      "sha256": "4b604444ff21d54f7040740e60907d415f8f51f64525c4a2af0df0558161c254",
+      "pages": 51,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m430",
+    "orgId": "fund-org-m430",
+    "personId": "m430",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m430",
+    "pdf": {
+      "sha256": "4857295b6acdb6c08a93afcb5d3a0df06e9827e55fcfeb70b50831036f61bd72",
+      "pages": 63,
+      "read": {
+        "summary": 2,
+        "expenditure": 32,
+        "income": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "note": "合わない式：(3) の合計 = この頁の小計 + 1件10万円未満のもの、(4) の合計 = この頁の小計 + 1件10万円未満のもの、(6) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4、6、8"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m431",
+    "orgId": "fund-org-m431",
+    "personId": "m431",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m431",
+    "pdf": {
+      "sha256": "361b85d0f08c7f21aabd6316286ce184c54209cdf7498ca9eabe88e5323aa31f",
+      "pages": 22,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": []
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m439",
+    "orgId": "fund-org-m439",
+    "personId": "m439",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m439",
+    "pdf": {
+      "sha256": "47886c8d8fb54fca25966812c56f87745fd5e5f68758083a8bb81e4683bc4d0e",
+      "pages": 30,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 234180072,
+        "carriedFromLastYear": 3790836,
+        "incomeThisYear": 230389236,
+        "expenditureTotal": 23736411,
+        "carriedToNextYear": 210443661
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 5576000,
+          "corporate": 0,
+          "politicalOrg": 224215544,
+          "subtotal": 229791544,
+          "partyAnonymous": 0,
+          "total": 229791544
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 597692
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 10293283,
+          "utilities": 203449,
+          "supplies": 730546,
+          "office": 3478043,
+          "subtotal": 14705321
+        },
+        "political": {
+          "organization": 3058487,
+          "election": 0,
+          "business": {
+            "total": 5552603,
+            "publication": 64864,
+            "advertising": 5447965,
+            "fundraisingParty": 0,
+            "other": 39774
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 420000,
+          "subtotal": 9031090
+        },
+        "total": 23736411
+      }
+    }
+  },
+  {
     "id": "fund-report-2025-fund-org-m44",
     "orgId": "fund-org-m44",
     "personId": "m44",
@@ -661,5 +6744,1467 @@
       }
     },
     "checkedOn": "2026-12-10"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m442",
+    "orgId": "fund-org-m442",
+    "personId": "m442",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m442",
+    "pdf": {
+      "sha256": "19b5d98b9d803b1ff47f888481cce6a693fbca024117e3ae7a3fb971108d0e26",
+      "pages": 20,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4260004,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 4260004,
+        "expenditureTotal": 4227807,
+        "carriedToNextYear": 32197
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4260000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4260000,
+          "partyAnonymous": 0,
+          "total": 4260000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 4
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3330500,
+          "utilities": 5038,
+          "supplies": 75679,
+          "office": 244507,
+          "subtotal": 3655724
+        },
+        "political": {
+          "organization": 435676,
+          "election": 0,
+          "business": {
+            "total": 6000,
+            "publication": 0,
+            "advertising": 6000,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 22000,
+          "donationsGrants": 0,
+          "other": 108407,
+          "subtotal": 572083
+        },
+        "total": 4227807
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m445",
+    "orgId": "fund-org-m445",
+    "personId": "m445",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m445",
+    "pdf": {
+      "sha256": "107a89ea2d73196c8d97365d4f16e6bfd750539f0b43e0ac465821ee8c7c9b29",
+      "pages": 22,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": []
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m446",
+    "orgId": "fund-org-m446",
+    "personId": "m446",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m446",
+    "pdf": {
+      "sha256": "5992ea99910df009eece657e05b6308eba467c5d8b28e4d0b5dc0543363440e9",
+      "pages": 22,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3、4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m447",
+    "orgId": "fund-org-m447",
+    "personId": "m447",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m447",
+    "pdf": {
+      "sha256": "2eeb05cc607c8653838b8d271d860ab8adc0136885a3247e09af7ebd18521260",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4557176,
+        "carriedFromLastYear": 89281,
+        "incomeThisYear": 4467895,
+        "expenditureTotal": 4402580,
+        "carriedToNextYear": 154596
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4228804,
+          "corporate": 0,
+          "politicalOrg": 238850,
+          "subtotal": 4467654,
+          "partyAnonymous": 0,
+          "total": 4467654
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 241
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1622177,
+          "utilities": 0,
+          "supplies": 380624,
+          "office": 1716276,
+          "subtotal": 3719077
+        },
+        "political": {
+          "organization": 378893,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 65760,
+          "donationsGrants": 0,
+          "other": 238850,
+          "subtotal": 683503
+        },
+        "total": 4402580
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m45",
+    "orgId": "fund-org-m45",
+    "personId": "m45",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m45",
+    "pdf": {
+      "sha256": "b591af76d61d2913fb20ac6636bf04e7bc4e82686fa1d244ab36049ceca32a7f",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.carriedToNextYear"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m451",
+    "orgId": "fund-org-m451",
+    "personId": "m451",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m451",
+    "pdf": {
+      "sha256": "fac5d2ed8e50bdc5eba533d2ade6a5e14503e9c3baa4d5192dce827c1f75ec99",
+      "pages": 24,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 65028539,
+        "carriedFromLastYear": 9837720,
+        "incomeThisYear": 55190819,
+        "expenditureTotal": 26157487,
+        "carriedToNextYear": 38871052
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 10290819,
+          "corporate": 0,
+          "politicalOrg": 44900000,
+          "subtotal": 55190819,
+          "partyAnonymous": 0,
+          "total": 55190819
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 16904354,
+          "utilities": 127391,
+          "supplies": 1923653,
+          "office": 2463898,
+          "subtotal": 21419296
+        },
+        "political": {
+          "organization": 2215136,
+          "election": 0,
+          "business": {
+            "total": 2523055,
+            "publication": 0,
+            "advertising": 2523055,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 4738191
+        },
+        "total": 26157487
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m453",
+    "orgId": "fund-org-m453",
+    "personId": "m453",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m453",
+    "pdf": {
+      "sha256": "ab191942ab98212088a05063e6bbeb0def7ddb5d952bc8297d6f62c1347b8c61",
+      "pages": 25,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 23413016,
+        "carriedFromLastYear": 10699866,
+        "incomeThisYear": 12713150,
+        "expenditureTotal": 15573571,
+        "carriedToNextYear": 7839445
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 830000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 830000,
+          "partyAnonymous": 0,
+          "total": 830000
+        },
+        "business": 11870000,
+        "loans": 0,
+        "grants": 0,
+        "other": 13150
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 11426104,
+          "utilities": 27789,
+          "supplies": 205402,
+          "office": 730811,
+          "subtotal": 12390106
+        },
+        "political": {
+          "organization": 612506,
+          "election": 0,
+          "business": {
+            "total": 2019509,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 2019509,
+            "other": 0
+          },
+          "research": 1450,
+          "donationsGrants": 0,
+          "other": 550000,
+          "subtotal": 3183465
+        },
+        "total": 15573571
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m458",
+    "orgId": "fund-org-m458",
+    "personId": "m458",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m458",
+    "pdf": {
+      "sha256": "23f9a1f9c0bfec0d92bb153eed4344ef1c7a8d2e103e3b51fa57de2bacfb2e17",
+      "pages": 37,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：(3) の合計 = この頁の小計 + 1件10万円未満のもの、本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m459",
+    "orgId": "fund-org-m459",
+    "personId": "m459",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m459",
+    "pdf": {
+      "sha256": "99d0fa82557988e16bdcc88df9b4777782a466c83f602620e672198315cfeb5c",
+      "pages": 37,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 53871579,
+        "carriedFromLastYear": 4110049,
+        "incomeThisYear": 49761530,
+        "expenditureTotal": 44988788,
+        "carriedToNextYear": 8882791
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1005000,
+          "corporate": 0,
+          "politicalOrg": 20100000,
+          "subtotal": 21105000,
+          "partyAnonymous": 0,
+          "total": 21105000
+        },
+        "business": 28640000,
+        "loans": 0,
+        "grants": 0,
+        "other": 16530
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 28782671,
+          "utilities": 63640,
+          "supplies": 584854,
+          "office": 3857234,
+          "subtotal": 33288399
+        },
+        "political": {
+          "organization": 4534239,
+          "election": 0,
+          "business": {
+            "total": 5150830,
+            "publication": 0,
+            "advertising": 1386530,
+            "fundraisingParty": 3764300,
+            "other": 0
+          },
+          "research": 15320,
+          "donationsGrants": 0,
+          "other": 2000000,
+          "subtotal": 11700389
+        },
+        "total": 44988788
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m46",
+    "orgId": "fund-org-m46",
+    "personId": "m46",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m46",
+    "pdf": {
+      "sha256": "5cf5e97c89ec77731d2145d03d9e5a648fdb3486397005adb1938c2520841e61",
+      "pages": 62,
+      "read": {
+        "summary": 2,
+        "expenditure": 13,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 84575302,
+        "carriedFromLastYear": 51554567,
+        "incomeThisYear": 33020735,
+        "expenditureTotal": 36624090,
+        "carriedToNextYear": 47951212
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 5277077,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 5277077,
+          "partyAnonymous": 0,
+          "total": 5277077
+        },
+        "business": 27688000,
+        "loans": 0,
+        "grants": 0,
+        "other": 55658
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1488831,
+          "utilities": 186119,
+          "supplies": 907017,
+          "office": 6396993,
+          "subtotal": 8978960
+        },
+        "political": {
+          "organization": 9138781,
+          "election": 30000,
+          "business": {
+            "total": 8585462,
+            "publication": 0,
+            "advertising": 1801248,
+            "fundraisingParty": 5385471,
+            "other": 1398743
+          },
+          "research": 740887,
+          "donationsGrants": 9150000,
+          "other": 0,
+          "subtotal": 27645130
+        },
+        "total": 36624090
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m47",
+    "orgId": "fund-org-m47",
+    "personId": "m47",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m47",
+    "pdf": {
+      "sha256": "cef7468d64ec7cd15fc222d96e7eb58d6333dac297d5c757620472378af7d67e",
+      "pages": 21,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m49",
+    "orgId": "fund-org-m49",
+    "personId": "m49",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m49",
+    "pdf": {
+      "sha256": "0b2b313f2f73306ce4975dd7964b574d7f182f705842d4c2bd0d6338ff73d47b",
+      "pages": 42,
+      "read": {
+        "summary": 2,
+        "expenditure": 13,
+        "income": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m55",
+    "orgId": "fund-org-m55",
+    "personId": "m55",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m55",
+    "pdf": {
+      "sha256": "6b604a8a1c410f185ebedf058ea6c8c2965173ff03db93f111bc5128cade4d20",
+      "pages": 16,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 29513227,
+        "carriedFromLastYear": 25513227,
+        "incomeThisYear": 4000000,
+        "expenditureTotal": 4166341,
+        "carriedToNextYear": 25346886
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 4000000,
+          "subtotal": 4000000,
+          "partyAnonymous": 0,
+          "total": 4000000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 332928,
+          "office": 165768,
+          "subtotal": 498696
+        },
+        "political": {
+          "organization": 1438165,
+          "election": 0,
+          "business": {
+            "total": 29480,
+            "publication": 0,
+            "advertising": 29480,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 2200000,
+          "other": 0,
+          "subtotal": 3667645
+        },
+        "total": 4166341
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m56",
+    "orgId": "fund-org-m56",
+    "personId": "m56",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m56",
+    "pdf": {
+      "sha256": "f0a4b36fc2fc7b16f87bcbbc72679867ad7734154db061a13acaef1953a1aea2",
+      "pages": 34,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 54955283,
+        "carriedFromLastYear": 23370651,
+        "incomeThisYear": 31584632,
+        "expenditureTotal": 31898355,
+        "carriedToNextYear": 23056928
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1810457,
+          "corporate": 0,
+          "politicalOrg": 50000,
+          "subtotal": 1860457,
+          "partyAnonymous": 0,
+          "total": 1860457
+        },
+        "business": 29702000,
+        "loans": 0,
+        "grants": 0,
+        "other": 22175
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 5008806,
+          "utilities": 0,
+          "supplies": 460899,
+          "office": 1049548,
+          "subtotal": 6519253
+        },
+        "political": {
+          "organization": 8753123,
+          "election": 0,
+          "business": {
+            "total": 4948172,
+            "publication": 0,
+            "advertising": 111464,
+            "fundraisingParty": 4534337,
+            "other": 302371
+          },
+          "research": 550000,
+          "donationsGrants": 11100000,
+          "other": 27807,
+          "subtotal": 25379102
+        },
+        "total": 31898355
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m62",
+    "orgId": "fund-org-m62",
+    "personId": "m62",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m62",
+    "pdf": {
+      "sha256": "14ccaec3ab4f74244612c72d61cd22505c274bb6f8ccfa8e942a6ca48ee7ce2c",
+      "pages": 18,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m64",
+    "orgId": "fund-org-m64",
+    "personId": "m64",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m64",
+    "pdf": {
+      "sha256": "17f23f823fb7a989680375f1c74b672a7b569d67e11f2203bcf0a93a062dcb99",
+      "pages": 44,
+      "read": {
+        "summary": 2,
+        "expenditure": 9,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m65",
+    "orgId": "fund-org-m65",
+    "personId": "m65",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m65",
+    "pdf": {
+      "sha256": "d9a325f69b2da4e5b1a3373919f393cfc30d187fae70d6166d1de3a4e0098633",
+      "pages": 17,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9327328,
+        "carriedFromLastYear": 327328,
+        "incomeThisYear": 9000000,
+        "expenditureTotal": 7864091,
+        "carriedToNextYear": 1463237
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 0,
+        "loans": 9000000,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 172415,
+          "utilities": 260789,
+          "supplies": 11554,
+          "office": 1407159,
+          "subtotal": 1851917
+        },
+        "political": {
+          "organization": 1012174,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 5000000,
+          "other": 0,
+          "subtotal": 6012174
+        },
+        "total": 7864091
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m67",
+    "orgId": "fund-org-m67",
+    "personId": "m67",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m67",
+    "pdf": {
+      "sha256": "9f2b19d1bf53d864f0c4a37b5d4b13071a3f06c27591746ca6322076e2f30656",
+      "pages": 42,
+      "read": {
+        "summary": 2,
+        "expenditure": 11,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "note": "合わない式：支出の合計 = 経常経費 + 政治活動費",
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "ordinary.supplies",
+      "ordinary.subtotal",
+      "expenditureTotal"
+    ]
+  },
+  {
+    "id": "fund-report-2025-fund-org-m70",
+    "orgId": "fund-org-m70",
+    "personId": "m70",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m70",
+    "pdf": {
+      "sha256": "21766d16503ce73361e97cd39d89c4e716c6c69856617cbf32793bf685e39bcd",
+      "pages": 23,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 8722928,
+        "carriedFromLastYear": 212454,
+        "incomeThisYear": 8510474,
+        "expenditureTotal": 7956536,
+        "carriedToNextYear": 766392
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4210000,
+          "corporate": 0,
+          "politicalOrg": 1300000,
+          "subtotal": 5510000,
+          "partyAnonymous": 0,
+          "total": 5510000
+        },
+        "business": 3000000,
+        "loans": 0,
+        "grants": 0,
+        "other": 474
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1525110,
+          "utilities": 0,
+          "supplies": 245741,
+          "office": 1259795,
+          "subtotal": 3030646
+        },
+        "political": {
+          "organization": 570150,
+          "election": 0,
+          "business": {
+            "total": 3663440,
+            "publication": 0,
+            "advertising": 1341780,
+            "fundraisingParty": 2321660,
+            "other": 0
+          },
+          "research": 192300,
+          "donationsGrants": 500000,
+          "other": 0,
+          "subtotal": 4925890
+        },
+        "total": 7956536
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m72",
+    "orgId": "fund-org-m72",
+    "personId": "m72",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m72",
+    "pdf": {
+      "sha256": "af55a5702810c6bc4fe92df3c2e623922d38b418c90dcb71b912bc4dad84516f",
+      "pages": 12,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 2093216,
+        "carriedFromLastYear": 344312,
+        "incomeThisYear": 1748904,
+        "expenditureTotal": 546773,
+        "carriedToNextYear": 1546443
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1748176,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1748176,
+          "partyAnonymous": 0,
+          "total": 1748176
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 728
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 7657,
+          "utilities": 0,
+          "supplies": 10437,
+          "office": 67783,
+          "subtotal": 85877
+        },
+        "political": {
+          "organization": 460896,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 460896
+        },
+        "total": 546773
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m75",
+    "orgId": "fund-org-m75",
+    "personId": "m75",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m75",
+    "pdf": {
+      "sha256": "ede5803ccc714385cc9777e6093d88f817b993a2a6134df08ca885d3dba3d8f9",
+      "pages": 19,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5573196,
+        "carriedFromLastYear": 1573196,
+        "incomeThisYear": 4000000,
+        "expenditureTotal": 4202555,
+        "carriedToNextYear": 1370641
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 4000000,
+          "subtotal": 4000000,
+          "partyAnonymous": 0,
+          "total": 4000000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 288451,
+          "office": 168366,
+          "subtotal": 456817
+        },
+        "political": {
+          "organization": 2742328,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 3410,
+          "donationsGrants": 1000000,
+          "other": 0,
+          "subtotal": 3745738
+        },
+        "total": 4202555
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m77",
+    "orgId": "fund-org-m77",
+    "personId": "m77",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m77",
+    "pdf": {
+      "sha256": "74619ef0b7e06b9fa3c0eb07a9c4d01fc888117d84001bef4981e4d7ea6b39ad",
+      "pages": 35,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          4
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：4"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m78",
+    "orgId": "fund-org-m78",
+    "personId": "m78",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m78",
+    "pdf": {
+      "sha256": "49c78fba991949ec3e379e7fd8965f4b28540fedda8b5939e7479819637f8d7c",
+      "pages": 45,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m80",
+    "orgId": "fund-org-m80",
+    "personId": "m80",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m80",
+    "pdf": {
+      "sha256": "c6e9dfde711ea1fdc5c1e396a3b99ce83c20cf067b6e0d6aba86db3dabc3d9f0",
+      "pages": 13,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 6533169,
+        "carriedFromLastYear": 2101909,
+        "incomeThisYear": 4431260,
+        "expenditureTotal": 5729323,
+        "carriedToNextYear": 803846
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4431260,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4431260,
+          "partyAnonymous": 0,
+          "total": 4431260
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1555125,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 136518,
+          "subtotal": 1691643
+        },
+        "political": {
+          "organization": 91030,
+          "election": 0,
+          "business": {
+            "total": 2432650,
+            "publication": 0,
+            "advertising": 2432650,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1514000,
+          "other": 0,
+          "subtotal": 4037680
+        },
+        "total": 5729323
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m81",
+    "orgId": "fund-org-m81",
+    "personId": "m81",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m81",
+    "pdf": {
+      "sha256": "8e05b1ece3f92c48cde43b0d2f8101610feb77cc9f0d4d4b0b9cb4541b7efb91",
+      "pages": 26,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 24667042,
+        "carriedFromLastYear": 17115919,
+        "incomeThisYear": 7551123,
+        "expenditureTotal": 7721718,
+        "carriedToNextYear": 16945324
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1620000,
+          "corporate": 0,
+          "politicalOrg": 4000000,
+          "subtotal": 5620000,
+          "partyAnonymous": 0,
+          "total": 5620000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 1931123
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 18626,
+          "supplies": 683441,
+          "office": 611483,
+          "subtotal": 1313550
+        },
+        "political": {
+          "organization": 5285848,
+          "election": 0,
+          "business": {
+            "total": 122320,
+            "publication": 0,
+            "advertising": 122320,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 1000000,
+          "other": 0,
+          "subtotal": 6408168
+        },
+        "total": 7721718
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m84",
+    "orgId": "fund-org-m84",
+    "personId": "m84",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m84",
+    "pdf": {
+      "sha256": "3f6ed2cbfedc6a738984434a66676736229dc8558a823f58279fb0dac52ae6f4",
+      "pages": 10,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 15687831,
+        "carriedFromLastYear": 14557831,
+        "incomeThisYear": 1130000,
+        "expenditureTotal": 9023200,
+        "carriedToNextYear": 6664631
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 730000,
+          "corporate": 0,
+          "politicalOrg": 400000,
+          "subtotal": 1130000,
+          "partyAnonymous": 0,
+          "total": 1130000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 23200,
+          "subtotal": 23200
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 9000000,
+          "other": 0,
+          "subtotal": 9000000
+        },
+        "total": 9023200
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m89",
+    "orgId": "fund-org-m89",
+    "personId": "m89",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m89",
+    "pdf": {
+      "sha256": "781df85df5f779092be608cbaf78ed6be4c6b3f9118a9468e3b9fa3f224131b6",
+      "pages": 34,
+      "read": {
+        "summary": 2,
+        "expenditure": 10,
+        "income": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 99246552,
+        "carriedFromLastYear": 63005922,
+        "incomeThisYear": 36240630,
+        "expenditureTotal": 35955787,
+        "carriedToNextYear": 63290765
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2048872,
+          "corporate": 0,
+          "politicalOrg": 100000,
+          "subtotal": 2148872,
+          "partyAnonymous": 0,
+          "total": 2148872
+        },
+        "business": 34043680,
+        "loans": 0,
+        "grants": 0,
+        "other": 48078
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 590684,
+          "utilities": 21765,
+          "supplies": 1980633,
+          "office": 870263,
+          "subtotal": 3463345
+        },
+        "political": {
+          "organization": 2645140,
+          "election": 0,
+          "business": {
+            "total": 7025082,
+            "publication": 0,
+            "advertising": 22000,
+            "fundraisingParty": 7003082,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 22500000,
+          "other": 322220,
+          "subtotal": 32492442
+        },
+        "total": 35955787
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m90",
+    "orgId": "fund-org-m90",
+    "personId": "m90",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "ok",
+    "sourceId": "src-soumu-fund-report-2025-m90",
+    "pdf": {
+      "sha256": "8f76c67b5dda39b3a3e560e9a5a1e0a3b17ec71fbb09c20c1d6995d162680460",
+      "pages": 19,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 2562185,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 2562185,
+        "expenditureTotal": 2347469,
+        "carriedToNextYear": 214716
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2562065,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 2562065,
+          "partyAnonymous": 0,
+          "total": 2562065
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 120
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 741272,
+          "utilities": 2225,
+          "supplies": 519565,
+          "office": 652900,
+          "subtotal": 1915962
+        },
+        "political": {
+          "organization": 170925,
+          "election": 0,
+          "business": {
+            "total": 2754,
+            "publication": 0,
+            "advertising": 2754,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 257828,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 431507
+        },
+        "total": 2347469
+      }
+    }
+  },
+  {
+    "id": "fund-report-2025-fund-org-m96",
+    "orgId": "fund-org-m96",
+    "personId": "m96",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m96",
+    "pdf": {
+      "sha256": "f067626868033437560c8fa4053f9781d76b1d3166e1108859687c1de36ac220",
+      "pages": 24,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m97",
+    "orgId": "fund-org-m97",
+    "personId": "m97",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m97",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
+  },
+  {
+    "id": "fund-report-2025-fund-org-m99",
+    "orgId": "fund-org-m99",
+    "personId": "m99",
+    "year": 2025,
+    "checkedOn": "2026-12-10",
+    "status": "mismatch",
+    "sourceId": "src-soumu-fund-report-2025-m99",
+    "note": "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない"
   }
 ]
