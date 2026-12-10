@@ -16,6 +16,14 @@ export const PostalAmbiguity = z.enum([
 ]);
 export type PostalAmbiguity = z.infer<typeof PostalAmbiguity>;
 
+/**
+ * 区を1つに決めたときの決め方のうち、画面で断るもの。
+ * census-town：法律の区域（別表第一）に名前のない町域を、令和2年国勢調査の町丁・字の一覧にある別の町として、
+ * 「第N区に属しない区域」の区にした（別表の町名がすべて国勢調査の一覧にある市区町村だけ。決定事項30）
+ */
+export const PostalBasis = z.enum(["census-town"]);
+export type PostalBasis = z.infer<typeof PostalBasis>;
+
 /** 郵便番号の1区域（町域）と、それを含む選挙区 */
 export const PostalArea = z.strictObject({
   postalCode: PostalCode,
@@ -26,6 +34,8 @@ export const PostalArea = z.strictObject({
   districtIds: z.array(EntityId).min(1),
   /** 同じ種類の選挙区が複数あるときの理由 */
   ambiguity: z.array(PostalAmbiguity).min(1).optional(),
+  /** 小選挙区を1つに決めたときの決め方（画面で断るものだけ） */
+  basis: z.array(PostalBasis).min(1).optional(),
 });
 export type PostalArea = z.infer<typeof PostalArea>;
 

@@ -20,7 +20,7 @@
  * --all-speeches：発言件数を、数え直す期限や1回の上限によらず全員分数え直す（数え方を変えたとき。取得に1時間以上かかる）。
  * 確かめに通らなければ書き出さない。書き出した差分は Pull Request で運営者が確認してから取り込む。
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity } from "@gikai-lens/core";
@@ -89,6 +89,12 @@ import {
   textOf,
 } from "../sources/egov-law.ts";
 import {
+  censusTownBases,
+  ESTAT_TOWNS,
+  ESTAT_TOWNS_FILE,
+  EstatTownsFile,
+} from "../sources/estat-towns.ts";
+import {
   HOKKAIDO_BUREAU,
   pageUpdatedOn,
   parseBureauTable,
@@ -98,6 +104,7 @@ import {
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
 import {
+  alignedCensusTowns,
   type BureauAreas,
   buildCoverage,
   bureauShortName,
@@ -298,7 +305,37 @@ for (const s of singles) {
     `${s.prefName}第${s.number}区に当たる市区町村がない`,
   );
 }
-const postal = resolvePostal(towns, index);
+// 令和2年国勢調査の町丁・字の名前（data/reference/。運営者が取得して置いたもの。#72・決定事項30）。
+// 別表の町名がすべてこの一覧にある市区町村だけ、別表に名前のない町域を「第N区に属しない区域」の区に決めるのに使う
+const estat = EstatTownsFile.parse(
+  JSON.parse(await readFile(join(repoRoot, ESTAT_TOWNS_FILE), "utf8")),
+);
+const muniOfCode = new Map(
+  towns.map((t) => [t.municipalityCode, muniKey(t.prefCode, t.municipalityName)]),
+);
+const censusByMuni = new Map<string, Set<string>>();
+for (const m of estat.municipalities) {
+  const key = muniOfCode.get(m.code);
+  if (key) censusByMuni.set(key, censusTownBases(m.towns));
+  else console.log(`  ！ 国勢調査の町名の一覧の ${m.code}（${m.name}）が、郵便番号データにない`);
+}
+const { aligned: census, misaligned } = alignedCensusTowns(index, censusByMuni);
+const listedMunis = [...index.byMuni]
+  .filter(([, es]) => es.some((e) => e.coverage.kind === "towns"))
+  .map(([k]) => k);
+const noCensus = listedMunis.filter((k) => !censusByMuni.has(k));
+const muniName = (k: string) => k.slice(k.indexOf(":") + 1);
+console.log(
+  `国勢調査の町名の一覧（${estat.retrievedAt} 取得）：別表が町名を挙げる市区町村 ${listedMunis.length} のうち、町名がそろう ${census.size}、そろわない ${misaligned.length}${
+    misaligned.length > 0
+      ? `（${misaligned
+          .slice(0, 10)
+          .map((m) => `${muniName(m.muni)} ${m.missing.length}`)
+          .join("、")}）`
+      : ""
+  }、一覧がない ${noCensus.length}${noCensus.length > 0 ? `（${noCensus.slice(0, 10).map(muniName).join("、")}。一覧を取り直す：pnpm data:fetch:estat-towns）` : ""}`,
+);
+const postal = resolvePostal(towns, index, census);
 
 const unresolvedBureau = postal.filter((p) => p.reasons.includes("bureau-unresolved")).length;
 check(
@@ -476,8 +513,23 @@ const out = buildKokkaiDistricts({
     law: "src-egov-koshoku",
     japanpost: "src-japanpost-ken-all",
     hokkaidoBureau: "src-hokkaido-shicho",
+    census: "src-estat-2020-towns",
   },
+  census,
 });
+// 国勢調査の町名で区を決めた町域があれば、その出典を足す
+if (out.postal.some((t) => t.districtSourceIds.includes("src-estat-2020-towns"))) {
+  const s: Source = {
+    id: "src-estat-2020-towns",
+    url: estat.pageUrl,
+    title: estat.title,
+    publisher: estat.publisher,
+    retrievedAt: estat.retrievedAt,
+    licenseId: ESTAT_TOWNS.licenseId,
+  };
+  check(Source.safeParse(s).success, `出典 ${s.id} がスキーマに合わない`);
+  sources.push(s);
+}
 for (const p of checkKokkaiDistricts(out, seats)) problems.push(p);
 
 // 7. 選挙と党派別の結果（総務省の速報結果）

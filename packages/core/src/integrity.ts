@@ -228,6 +228,8 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       if (multiple !== (a.ambiguity !== undefined)) {
         err(`${where}: 候補が複数${multiple ? "なのに理由がない" : "でないのに理由がある"}`);
       }
+      // 決め方は、1つに決めたときだけ書く
+      if (a.basis !== undefined && multiple) err(`${where}: 候補が複数なのに決め方がある`);
     }
   }
 

@@ -61,7 +61,18 @@ export interface KokkaiDistrictsInput {
   index: CoverageIndex;
   towns: JapanPostTown[];
   since: { singles: Since; blocks: Since; councillor: Since; nationalPr: Since };
-  sourceIds: { law: string; japanpost: string; hokkaidoBureau: string };
+  sourceIds: {
+    law: string;
+    japanpost: string;
+    hokkaidoBureau: string;
+    /** 令和2年国勢調査の町丁・字の名前（census を渡すときだけ） */
+    census?: string;
+  };
+  /**
+   * 別表の町名がすべて国勢調査の一覧にある市区町村の、国勢調査の町名（alignedCensusTowns の aligned）。
+   * 別表に名前のない町域のうち、この一覧にある町を「第N区に属しない区域」の区に決める（#72）
+   */
+  census?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 export interface KokkaiDistricts {
@@ -273,8 +284,10 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
   // 郵便番号（都道府県ごと）
   const areasByPref = new Map<string, PostalArea[]>();
   const seen = new Set<string>();
+  /** 国勢調査の町名で区を決めた町域のある都道府県（その都道府県の表の出典に足す） */
+  const censusPrefs = new Set<string>();
   for (const t of input.towns) {
-    const r = resolveTown(t, input.index);
+    const r = resolveTown(t, input.index, input.census);
     const smd = [...r.candidates].sort(compareDistrictKey).map(singleMemberId);
     if (smd.length === 0) throw new Error(`小選挙区が見つからない郵便番号: ${t.postalCode}`);
     const block = blockOfPref.get(t.prefCode);
@@ -291,6 +304,9 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
       const a = AMBIGUITY[r.reason];
       if (!a) throw new Error(`候補が複数なのに理由が分かりません: ${t.postalCode}（${r.reason}）`);
       area.ambiguity = [a];
+    } else if (r.reason === "census-town") {
+      area.basis = ["census-town"];
+      censusPrefs.add(t.prefCode);
     }
     // まったく同じ行は1つにする
     const dedupe = JSON.stringify(area);
@@ -301,7 +317,11 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
   const postal: PostalTable[] = PREFECTURES.map((p) => ({
     prefCode: p.code,
     sourceId: sourceIds.japanpost,
-    districtSourceIds: p.code === "01" ? [law, sourceIds.hokkaidoBureau] : [law],
+    districtSourceIds: [
+      law,
+      ...(p.code === "01" ? [sourceIds.hokkaidoBureau] : []),
+      ...(censusPrefs.has(p.code) && sourceIds.census ? [sourceIds.census] : []),
+    ],
     areas: (areasByPref.get(p.code) ?? []).sort((a, b) => a.postalCode.localeCompare(b.postalCode)),
   }));
 

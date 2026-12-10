@@ -15,7 +15,8 @@ const area = (
   town: string,
   districts: number[],
   ambiguity?: PostalAreaInput["ambiguity"],
-): PostalAreaInput => ({ postal, place, town, districts, ambiguity });
+  basis?: PostalAreaInput["basis"],
+): PostalAreaInput => ({ postal, place, town, districts, ambiguity, basis });
 
 const AREAS: PostalAreaInput[] = [
   // 郵便番号の順でなくても並べ直す。差が大きくても戻せる
@@ -32,10 +33,12 @@ const AREAS: PostalAreaInput[] = [
   // 丁目で分かれる町域と、決まる町域が同じ郵便番号（町域名に「,」があっても戻せる）
   area("0000005", "A県 A4市", "西町（1,2丁目）", [0, 1, 2, 3], ["split-by-chome"]),
   area("0000005", "A県 A4市", "東町", [1, 2, 3]),
+  // 別表に名前がなく、国勢調査の町名の一覧で区を決めた町域
+  area("0000006", "A県 A4市", "新町", [1, 2, 3], undefined, ["census-town"]),
 ];
 
 const payload: PostalPayload = {
-  v: 3,
+  v: 4,
   sources: [{ title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" }],
   districts: [
     { name: "A県第1区", kind: "single-member", chamber: "衆議院", url: "/a1/", members: [0] },
@@ -59,7 +62,7 @@ const payload: PostalPayload = {
 describe("配る形に詰める", () => {
   it("郵便番号の順に並べ、市区町村と選挙区の組を表にする。展開すると元に戻る", () => {
     expect(payload.places).toEqual(["A県 A1市", "A県 A2市", "A県 A3市", "A県 A4市", "Z県 Z1村"]);
-    expect(payload.sets.length).toBe(4);
+    expect(payload.sets.length).toBe(5);
     expect(payload.rows.split("\n")[0]).toBe("1,0,0");
     const rows = decodePostalRows(payload);
     expect([...rows.keys()]).toEqual([
@@ -68,6 +71,7 @@ describe("配る形に詰める", () => {
       "0000003",
       "0000004",
       "0000005",
+      "0000006",
       "9999999",
     ]);
     expect(rows.get("0000005")).toEqual([
@@ -76,12 +80,15 @@ describe("配る形に詰める", () => {
         town: "西町（1,2丁目）",
         districts: [0, 1, 2, 3],
         ambiguity: ["split-by-chome"],
+        basis: [],
       },
-      { place: "A県 A4市", town: "東町", districts: [1, 2, 3], ambiguity: [] },
+      { place: "A県 A4市", town: "東町", districts: [1, 2, 3], ambiguity: [], basis: [] },
     ]);
+    expect(rows.get("0000006")?.[0]).toMatchObject({ ambiguity: [], basis: ["census-town"] });
   });
-  it("町域名は、1つの郵便番号に町域が複数あるときと、候補が複数のときだけ", () => {
+  it("町域名は、1つの郵便番号に町域が複数あるとき、候補が複数のとき、決め方を断るときだけ", () => {
     const rows = decodePostalRows(payload);
+    expect(rows.get("0000006")?.[0]?.town).toBe("新町");
     expect(rows.get("0000001")?.[0]?.town).toBe("");
     expect(rows.get("0000003")?.[0]?.town).toBe("");
     expect(rows.get("0000004")?.map((r) => r.town)).toEqual(["北町", "南町"]);
@@ -158,6 +165,20 @@ describe("lookupPostal", () => {
     const r = lookupPostal(payload, "0000005");
     if (r.status !== "found") throw new Error(r.status);
     expect(r.groups.find((g) => g.kind === "single-member")?.reasons).toEqual(["split-by-chome"]);
+  });
+
+  it("国勢調査の町名で決めた区は、小選挙区にだけ決め方を添える", () => {
+    const r = lookupPostal(payload, "0000006");
+    if (r.status !== "found") throw new Error(r.status);
+    expect(r.groups.map((g) => [g.kind, g.ambiguous, g.bases])).toEqual([
+      ["single-member", false, ["census-town"]],
+      ["pr-block", false, []],
+      ["councillor-prefectural", false, []],
+    ]);
+    // 決め方のない郵便番号には添えない
+    const plain = lookupPostal(payload, "0000003");
+    if (plain.status !== "found") throw new Error(plain.status);
+    expect(plain.groups.every((g) => g.bases.length === 0)).toBe(true);
   });
 
   it("見つからない・不正な入力", () => {

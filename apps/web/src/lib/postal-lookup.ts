@@ -5,12 +5,12 @@
  *
  * 全国で約12万行あるので、行は短い文字列に詰める：
  *   市区町村名と「選挙区の組」は表にして添字で指し、郵便番号は前の行との差を書く。
- *   町域名は、1つの郵便番号に町域が複数あるときと、候補が複数のときだけ書く（それ以外は市区町村名だけ表示）。
+ *   町域名は、1つの郵便番号に町域が複数あるとき、候補が複数のとき、決め方を断るときだけ書く（それ以外は市区町村名だけ表示）。
  */
-import type { DistrictKind, PostalAmbiguity } from "@gikai-lens/schema";
+import type { DistrictKind, PostalAmbiguity, PostalBasis } from "@gikai-lens/schema";
 
 export type PostalPayload = {
-  v: 3;
+  v: 4;
   /** 出典の表示用（郵便番号データ、選挙区の割り当てに使った資料） */
   sources: { title: string; url: string; retrievedAt: string }[];
   districts: {
@@ -26,8 +26,15 @@ export type PostalPayload = {
   members: { name: string; kana: string; faction: string; color: string; url: string }[];
   /** 市区町村（都道府県名つき） */
   places: string[];
-  /** 選挙区の組：[districts の添字, 候補が複数の理由（候補が複数のときだけ）] */
-  sets: ([number[]] | [number[], PostalAmbiguity[]])[];
+  /**
+   * 選挙区の組：[districts の添字, 候補が複数の理由（候補が複数のときだけ）, 決め方（画面で断るものがあるときだけ）]。
+   * 決め方があって理由がないときは、理由を空の配列にする
+   */
+  sets: (
+    | [number[]]
+    | [number[], PostalAmbiguity[]]
+    | [number[], PostalAmbiguity[], PostalBasis[]]
+  )[];
   /**
    * 1行1区域を改行でつないだもの。郵便番号の順。各行は
    * 「前の行との郵便番号の差,places の添字,sets の添字[,町域名]」（数は36進）
@@ -45,6 +52,7 @@ export type PostalAreaInput = {
   /** districts の添字 */
   districts: number[];
   ambiguity?: PostalAmbiguity[] | undefined;
+  basis?: PostalBasis[] | undefined;
 };
 
 /** 区域の一覧を、配る形（places・sets・rows）に詰める */
@@ -70,13 +78,18 @@ export function encodePostalAreas(
     const n = Number(a.postal);
     const delta = n - prev;
     prev = n;
-    const set: PostalPayload["sets"][number] = a.ambiguity
-      ? [a.districts, a.ambiguity]
-      : [a.districts];
+    const set: PostalPayload["sets"][number] = a.basis
+      ? [a.districts, a.ambiguity ?? [], a.basis]
+      : a.ambiguity
+        ? [a.districts, a.ambiguity]
+        : [a.districts];
     const key = JSON.stringify(set);
     if (!sets.has(key)) setList.push(set);
     const fields = [delta, indexOf(places, a.place), indexOf(sets, key)].map((x) => x.toString(36));
-    const needTown = a.town !== "" && ((count.get(a.postal) ?? 0) > 1 || a.ambiguity !== undefined);
+    // 決め方を断るとき（「この町名は…」）も、町域名を出す
+    const needTown =
+      a.town !== "" &&
+      ((count.get(a.postal) ?? 0) > 1 || a.ambiguity !== undefined || a.basis !== undefined);
     if (needTown) fields.push(a.town.replace(/\n/g, " "));
     return fields.join(",");
   });
@@ -88,6 +101,7 @@ type DecodedRow = {
   town: string;
   districts: number[];
   ambiguity: PostalAmbiguity[];
+  basis: PostalBasis[];
 };
 
 /** rows を郵便番号ごとに戻す */
@@ -99,13 +113,14 @@ export function decodePostalRows(p: PostalPayload): Map<string, DecodedRow[]> {
     const [d = "0", place = "0", set = "0", ...town] = line.split(",");
     n += Number.parseInt(d, 36);
     const postal = String(n).padStart(7, "0");
-    const [districts = [], ambiguity = []] = p.sets[Number.parseInt(set, 36)] ?? [];
+    const [districts = [], ambiguity = [], basis = []] = p.sets[Number.parseInt(set, 36)] ?? [];
     const row: DecodedRow = {
       place: p.places[Number.parseInt(place, 36)] ?? "",
       // 町域名に「,」があっても、4つ目以降をつなぎ直せば元に戻る
       town: town.join(","),
       districts,
       ambiguity,
+      basis,
     };
     out.set(postal, [...(out.get(postal) ?? []), row]);
   }
@@ -139,6 +154,12 @@ export const AMBIGUITY_TEXT: Record<AmbiguityReason, string> = {
   "multiple-towns": "この郵便番号は複数の町域を表していて、町域によって選挙区が違います。",
 };
 
+/** 1つに決めたときの決め方の説明（画面に出す） */
+export const BASIS_TEXT: Record<PostalBasis, string> = {
+  "census-town":
+    "この町名は、法律（公職選挙法 別表第一）の区域に名前が挙がっていません。令和2年国勢調査の町丁・字の一覧（e-Stat）を加工して、別表が名前を挙げる町とは別の町であることを確かめたので、別表で「ほかの区に属しない区域」とされている区としています。",
+};
+
 /** 表示する選挙区の種類と順番 */
 export const LOOKUP_KINDS: { kind: DistrictKind; label: string }[] = [
   { kind: "single-member", label: "衆議院 小選挙区" },
@@ -155,6 +176,8 @@ export type LookupGroup = {
   ambiguous: boolean;
   /** 候補が複数の理由（ambiguous のときだけ） */
   reasons: AmbiguityReason[];
+  /** 1つに決めたときの決め方のうち、画面で断るもの（ambiguous でないときだけ） */
+  bases: PostalBasis[];
 };
 
 export type LookupResult =
@@ -188,6 +211,10 @@ export function lookupPostal(payload: PostalPayload, input: string): LookupResul
     if (districts.length === 0) continue;
     const ambiguous = districts.length > 1;
     const reasons = new Set<AmbiguityReason>();
+    const bases = new Set<PostalBasis>();
+    // 決め方は小選挙区を1つに決めたときのもの（比例代表・参議院の選挙区は都道府県で決まる）
+    if (!ambiguous && kind === "single-member")
+      for (const r of rows) for (const b of r.basis) bases.add(b);
     if (ambiguous) {
       // 町域ごとに候補が複数ならその理由、町域ごとには1つでも町域によって違えば multiple-towns
       for (const r of rows) {
@@ -197,7 +224,7 @@ export function lookupPostal(payload: PostalPayload, input: string): LookupResul
         reasons.add("multiple-towns");
       }
     }
-    groups.push({ kind, label, districts, ambiguous, reasons: [...reasons] });
+    groups.push({ kind, label, districts, ambiguous, reasons: [...reasons], bases: [...bases] });
   }
   return { status: "found", postal, places, groups };
 }

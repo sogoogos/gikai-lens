@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { censusTownBases } from "../src/sources/estat-towns.ts";
 import {
+  alignedCensusTowns,
   buildCoverage,
   bureauShortName,
   matchListedMunicipality,
@@ -149,6 +151,64 @@ describe("郵便番号との突き合わせ", () => {
   it("振興局の管内が複数の区にあると、管内の市町村の一覧がない限り決めない", () => {
     expect(c("0000010")).toEqual(["01-1", "01-2"]);
     expect(r("0000010")).toEqual(["bureau-unresolved"]);
+  });
+});
+
+describe("国勢調査の町丁・字の名前で、別表に名前のない町域を決める（#72）", () => {
+  const rows = parseSingleMemberDistricts(TABLE1);
+  const index = buildCoverage(rows, new Map([["01", new Set(["模擬市西区", "例題市"])]]));
+  const towns = [
+    town("模擬市西区", "梅町", "0000002"),
+    town("模擬市西区", "桜町", "0000003"),
+    town("模擬市西区", "竹町", "0000005"),
+    town("模擬市西区", "以下に掲載がない場合", "0000006"),
+    town("模擬市西区", "新しい町", "0000011"),
+  ];
+  const west = muniKey("01", "模擬市西区");
+  // 別表の第一区の町名（桜町一丁目・桜町二丁目・松町・梅町）がすべてある
+  const full = censusTownBases([
+    "梅町",
+    "桜町一丁目",
+    "桜町二丁目",
+    "桜町三丁目",
+    "松町",
+    "竹町一丁目",
+  ]);
+  const resolve = (census: ReadonlyMap<string, ReadonlySet<string>>) =>
+    new Map(resolvePostal(towns, index, census).map((p) => [p.postalCode, p]));
+
+  it("別表の町名がすべて一覧にあれば、一覧にあって別表に名前のない町は「属しない区域」の区に決める", () => {
+    const { aligned, misaligned } = alignedCensusTowns(index, new Map([[west, full]]));
+    expect([...aligned.keys()]).toEqual([west]);
+    expect(misaligned).toEqual([]);
+    const got = resolve(aligned);
+    expect(got.get("0000005")).toMatchObject({ candidates: ["01-2"], reasons: ["census-town"] });
+    // 別表に名前のある町、丁目で分かれる町、町名のない行は、これまでどおり
+    expect(got.get("0000002")).toMatchObject({ candidates: ["01-1"], reasons: ["town"] });
+    expect(got.get("0000003")?.reasons).toEqual(["split-by-chome"]);
+    expect(got.get("0000006")?.reasons).toEqual(["unnamed-town"]);
+  });
+
+  it("一覧にない町（国勢調査のあとにできた町名など）は、候補が複数のまま", () => {
+    const { aligned } = alignedCensusTowns(index, new Map([[west, full]]));
+    expect(resolve(aligned).get("0000011")).toMatchObject({
+      candidates: ["01-1", "01-2"],
+      reasons: ["unlisted-town"],
+    });
+  });
+
+  it("別表の町名が一覧にない市区町村（町名の書き方や区切り方が違う所）は使わない", () => {
+    const partial = censusTownBases(["桜町一丁目", "桜町二丁目", "松町", "竹町一丁目"]);
+    const { aligned, misaligned } = alignedCensusTowns(index, new Map([[west, partial]]));
+    expect(aligned.size).toBe(0);
+    expect(misaligned).toEqual([{ muni: west, missing: ["梅町"] }]);
+    expect(resolve(aligned).get("0000005")?.reasons).toEqual(["unlisted-town"]);
+  });
+
+  it("町丁・字の名前は、丁目を除き、まとめた区域（「甲町，乙町」）を分けて数える", () => {
+    expect(
+      [...censusTownBases(["甲町，乙町", "丙町一丁目", "丙町二丁目", "大字丁"])].sort(),
+    ).toEqual(["丁", "丙町", "乙町", "甲町"].sort());
   });
 });
 

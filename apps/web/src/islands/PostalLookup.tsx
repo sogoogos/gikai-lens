@@ -7,6 +7,7 @@ import "./PostalLookup.css";
 import { takeHandoff } from "../lib/client/handoff.ts";
 import {
   AMBIGUITY_TEXT,
+  BASIS_TEXT,
   formatPostal,
   type LookupResult,
   lookupPostal,
@@ -160,6 +161,13 @@ function Found({
                   ))}
                 </ul>
               )}
+            </div>
+          )}
+          {g.bases.length > 0 && (
+            <div class="small note">
+              {g.bases.map((b) => (
+                <p key={b}>{BASIS_TEXT[b]}</p>
+              ))}
             </div>
           )}
           {g.districts.map((di) => {

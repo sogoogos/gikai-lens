@@ -79,12 +79,13 @@ export const GET: APIRoute = () => {
       town: a.townName,
       districts: a.districtIds.map(districtIdx),
       ambiguity: a.ambiguity,
+      basis: a.basis,
     }));
   });
 
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
-    v: 3,
+    v: 4,
     sources: sourceIds.map((id) => {
       const s = resolveSource(id);
       return { title: s.title, url: s.url, retrievedAt: s.retrievedAt };
