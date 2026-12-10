@@ -5,7 +5,8 @@
  *   氏名は字体の違い（名簿の「𠮷」と議員一覧の「吉」など）をそろえて比べる
  * - その院の議員のデータがないとき（サンプルなど）は、数えるだけ。議員でない人（院の欄が空）は取り込まない
  * - 退任した人（名簿に在任期間とともに残っている人）は取り込まない（いまの名簿の写しとして持つ）
- * - 始まりの日は就任日ではなく、名簿で確かめた日（前回からある同じ役職はその日のまま）
+ * - 始まりの日は就任日ではなく、名簿で確かめた日。主な役職（名簿の役職の行の先頭）が前回と同じなら、
+ *   兼ねる担当が増えたり減ったりしても前回の日のまま（#48）
  */
 import { createHash } from "node:crypto";
 import type { Membership, Person, Role, Source } from "@gikai-lens/schema";
@@ -30,6 +31,11 @@ export interface CabinetRoles {
 }
 
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+/** 主な役職：つないだ役職の先頭（「甲大臣、内閣府特命担当大臣（乙）、丙担当」なら「甲大臣」） */
+export function primaryTitle(title: string): string {
+  return title.split("、")[0] ?? title;
+}
 
 /** 名簿の役職の行をつなぐ。「（〇〇担当）」のような括弧の行は前の行に続ける */
 export function joinTitles(titles: string[]): string {
@@ -104,7 +110,8 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
       const id = `role-cabinet-${kind}-${person.id}`;
       const title = joinTitles(e.titles);
       const prev = prevRoles.get(id);
-      const same = prev?.title === title;
+      // 主な役職が同じなら続いているとみる（兼ねる担当の増減だけで始まりの日を進めない）
+      const same = prev !== undefined && primaryTitle(prev.title) === primaryTitle(title);
       roles.push({
         id,
         personId: person.id,
