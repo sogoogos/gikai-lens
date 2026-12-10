@@ -3,7 +3,10 @@
  * 夜間の取り込みとは別に、総務省の定期公表のあとに動かす（GitHub Actions の「政治資金の取り込み」、または手元）。
  *
  *   pnpm data:funds [--publication SS20261127] [--limit 3] [--only m1,m5] [--redo] [--dry-run] [--report 報告.md]
+ *                   [--publication-out 回.txt]
  *
+ * --publication を書かなければ、総務省の政治資金のページでいちばん新しい定期公表の回を読む
+ * （読んだ回は --publication-out のファイルに書く。ワークフローが Pull Request の題に使う）
  * --dry-run：Claude に送らず、ページの見分けと帯の確かめだけを行う（何も書かない）
  * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
@@ -18,6 +21,7 @@ import { buildFundReports, type FundLog, type FundsResult } from "../build/funds
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODEL } from "../funds/extract.ts";
+import { latestFundsPublication } from "../funds/publications.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { SOUMU_FUNDS } from "../sources/soumu-funds.ts";
 import { jstDate } from "../util/date.ts";
@@ -26,7 +30,8 @@ const repoRoot = resolve(import.meta.dirname, "../../../..");
 const { values: args } = parseArgs({
   options: {
     data: { type: "string", default: "data/normalized" },
-    publication: { type: "string", default: SOUMU_FUNDS.defaultPublication },
+    publication: { type: "string" },
+    "publication-out": { type: "string" },
     limit: { type: "string" },
     only: { type: "string" },
     redo: { type: "boolean", default: false },
@@ -34,7 +39,7 @@ const { values: args } = parseArgs({
     report: { type: "string" },
   },
 });
-if (!/^SS\d{8}$/.test(args.publication))
+if (args.publication !== undefined && !/^SS\d{8}$/.test(args.publication))
   throw new Error(`公表の回の書き方が違います：${args.publication}`);
 if (args.limit !== undefined && !/^\d+$/.test(args.limit))
   throw new Error(`上限は数で書いてください：${args.limit}`);
@@ -48,12 +53,18 @@ const fetcher = new PoliteFetcher({
   hostIntervalsMs: { "www.soumu.go.jp": SOUMU_FUNDS.minIntervalMs },
   allowedHosts: SOURCE_HOSTS,
 });
+// 認証を先に確かめる（断られれば、総務省から何も取得しないで止める）
+const client = args["dry-run"] ? null : await createFundsClient();
+const publication =
+  args.publication ?? (await latestFundsPublication(fetcher, repoRoot)).publication;
+console.log(`定期公表の回：${publication}`);
+if (args["publication-out"]) await writeFile(resolve(args["publication-out"]), `${publication}\n`);
 const result = await buildFundReports(ds, {
   fetcher,
   repoRoot,
-  publication: args.publication,
+  publication,
   today,
-  client: args["dry-run"] ? null : await createFundsClient(),
+  client,
   ...(args.limit ? { limit: Number(args.limit) } : {}),
   ...(args.only ? { only: new Set(args.only.split(",")) } : {}),
   redo: args.redo,
