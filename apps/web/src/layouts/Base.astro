@@ -18,6 +18,8 @@ interface Props {
   description: string;
   breadcrumbs?: Crumb[];
   noindex?: boolean;
+  /** 存在しない URL に返す 404 のページ（canonical と og:url を出さない） */
+  notFound?: boolean;
   ogImage?: string;
   ogType?: "website" | "article" | "profile";
   jsonLd?: Record<string, unknown>[];

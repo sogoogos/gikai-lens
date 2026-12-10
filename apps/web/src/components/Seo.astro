@@ -12,6 +12,11 @@ interface Props {
   /** サイト内パス（/kokkai/shugiin/ など） */
   path: string;
   noindex?: boolean;
+  /**
+   * このページ自身の URL がない（存在しない URL に返す 404 のページ）。canonical と og:url を出さない。
+   * 404 のページの「/404/」は Cloudflare Pages が「/404」へ転送するので、canonical に書くと転送される URL を指してしまう
+   */
+  notFound?: boolean;
   ogImage?: string;
   ogType?: "website" | "article" | "profile";
   breadcrumbs?: Crumb[];
@@ -25,6 +30,7 @@ const {
   description,
   path,
   noindex = false,
+  notFound = false,
   ogImage = "/og/default.png",
   ogType = "website",
   breadcrumbs = [],
@@ -65,13 +71,13 @@ if (breadcrumbs.length > 0) {
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{!notFound && <link rel="canonical" href={canonical} />}
 <meta name="robots" content={robots} data-page-noindex={noindex ? "" : undefined} />
 {updatedAt && <meta name="dcterms.modified" content={updatedAt} />}
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{!notFound && <meta property="og:url" content={canonical} />}
 <meta property="og:type" content={ogType} />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:image" content={ogImageUrl} />
