@@ -11,6 +11,7 @@ import {
   resolvePostal,
   splitTopLevel,
   unmatchedTownRefs,
+  usesCensusTowns,
 } from "../src/sources/koshoku/resolve.ts";
 import {
   kanjiNumber,
@@ -203,6 +204,34 @@ describe("国勢調査の町丁・字の名前で、別表に名前のない町�
     expect(aligned.size).toBe(0);
     expect(misaligned).toEqual([{ muni: west, missing: ["梅町"] }]);
     expect(resolve(aligned).get("0000005")?.reasons).toEqual(["unlisted-town"]);
+  });
+
+  it("別表が挙げる町の中の字（「梅町字北」）は、一覧にあっても別の町としない", () => {
+    const withAza = censusTownBases([...full, "梅町字北", "竹町字南"]);
+    const { aligned } = alignedCensusTowns(index, new Map([[west, withAza]]));
+    const got = new Map(
+      resolvePostal(
+        [town("模擬市西区", "梅町字北", "0000012"), town("模擬市西区", "竹町字南", "0000013")],
+        index,
+        aligned,
+      ).map((p) => [p.postalCode, p]),
+    );
+    // 梅町は別表が第一区に挙げる町なので、その中の字は決めない
+    expect(got.get("0000012")?.reasons).toEqual(["unlisted-town"]);
+    // 竹町は別表に名前のない町なので、その中の字は残りの区
+    expect(got.get("0000013")).toMatchObject({ candidates: ["01-2"], reasons: ["census-town"] });
+  });
+
+  it("本庁・支所の管内で分かれる市区町村は、国勢調査の町名を使わない", () => {
+    const rei = muniKey("01", "例題市");
+    expect(usesCensusTowns(index.byMuni.get(west) ?? [])).toBe(true);
+    expect(usesCensusTowns(index.byMuni.get(rei) ?? [])).toBe(false);
+    const { aligned, misaligned } = alignedCensusTowns(
+      index,
+      new Map([[rei, censusTownBases(["どこか"])]]),
+    );
+    expect(aligned.size).toBe(0);
+    expect(misaligned).toEqual([]);
   });
 
   it("町丁・字の名前は、丁目を除き、まとめた区域（「甲町，乙町」）を分けて数える", () => {

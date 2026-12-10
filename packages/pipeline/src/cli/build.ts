@@ -111,6 +111,7 @@ import {
   muniKey,
   resolvePostal,
   unmatchedTownRefs,
+  usesCensusTowns,
 } from "../sources/koshoku/resolve.ts";
 import { REVIEWED_UNMATCHED_TOWNS, TOWN_ALIASES } from "../sources/koshoku/reviewed-towns.ts";
 import {
@@ -320,13 +321,12 @@ for (const m of estat.municipalities) {
   else console.log(`  ！ 国勢調査の町名の一覧の ${m.code}（${m.name}）が、郵便番号データにない`);
 }
 const { aligned: census, misaligned } = alignedCensusTowns(index, censusByMuni);
-const listedMunis = [...index.byMuni]
-  .filter(([, es]) => es.some((e) => e.coverage.kind === "towns"))
-  .map(([k]) => k);
+// 国勢調査の町名を使える市区町村（町名を挙げ、残りを「属しない区域」とし、管内では分けていない所）
+const listedMunis = [...index.byMuni].filter(([, es]) => usesCensusTowns(es)).map(([k]) => k);
 const noCensus = listedMunis.filter((k) => !censusByMuni.has(k));
 const muniName = (k: string) => k.slice(k.indexOf(":") + 1);
 console.log(
-  `国勢調査の町名の一覧（${estat.retrievedAt} 取得）：別表が町名を挙げる市区町村 ${listedMunis.length} のうち、町名がそろう ${census.size}、そろわない ${misaligned.length}${
+  `国勢調査の町名の一覧（${estat.retrievedAt} 取得）：別表が町名を挙げて残りを「属しない区域」とする市区町村 ${listedMunis.length} のうち、町名がそろう ${census.size}、そろわない ${misaligned.length}${
     misaligned.length > 0
       ? `（${misaligned
           .slice(0, 10)

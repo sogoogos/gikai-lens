@@ -5,8 +5,8 @@
  * 丁目・番地・出張所の管轄で分かれている所は、郵便番号だけでは決まらないので「候補が複数」にする。
  * 別表に名前のない町域も、「第N区に属しない区域」の区に入るとは限らない（別表のあとにできた町名・
  * 表記の違いなど。公職選挙法第13条第3項により、区域は従前のまま）ので「候補が複数」にする。
- * ただし、別表の町名がすべて令和2年国勢調査の町丁・字の一覧にある市区町村（別表が国勢調査と同じ町名で
- * 書かれている所）では、その一覧にあって別表に名前のない町域は、別表が挙げる町とは別の町なので、
+ * ただし、別表の町名（丁目を除いた町名）がすべて令和2年国勢調査の町丁・字の一覧にある市区町村（別表が国勢調査と
+ * 同じ町名で書かれている所）では、その一覧にあって別表に名前のない町域は、別表が挙げる町とは別の町なので、
  * 「第N区に属しない区域」の区に決める（census-town。#72・決定事項30）。
  * 推測で1つに決めることはしない。
  */
@@ -341,9 +341,19 @@ export interface PostalDistricts {
 }
 
 /**
+ * 国勢調査の町名で、別表に名前のない町域を決められる市区町村か：別表が町名を挙げ、残りを「第N区に属しない区域」とし、
+ * 本庁・支所の管内では分けていない（管内で分かれる所は、町名だけでは決められない）
+ */
+export function usesCensusTowns(entries: readonly MuniCoverage[]): boolean {
+  const kinds = new Set(entries.map((e) => e.coverage.kind));
+  return kinds.has("towns") && kinds.has("remainder") && !kinds.has("office");
+}
+
+/**
  * 国勢調査の町丁・字の名前（市区町村ごと。キーは muniKey、値は別表の町名と同じ形の町名）のうち、
- * 別表の町名がすべてその一覧にある市区町村のものだけを残す（別表が国勢調査と同じ町名で書かれているしるし）。
- * 一覧にない別表の町名がある市区町村は、名前の書き方や区切り方が違うので使わない
+ * 別表の町名（丁目を除いた町名）がすべてその一覧にある市区町村のものだけを残す（別表が国勢調査と同じ町名で書かれているしるし）。
+ * 一覧にない別表の町名がある市区町村は、名前の書き方や区切り方が違うので使わない。
+ * 一覧のうち、別表が挙げる町の中の字（「一庫字北中島」：別表の「一庫」の一部）は、別の町ではないので除く
  */
 export function alignedCensusTowns(
   index: CoverageIndex,
@@ -355,15 +365,25 @@ export function alignedCensusTowns(
   const aligned = new Map<string, ReadonlySet<string>>();
   const misaligned: { muni: string; missing: string[] }[] = [];
   for (const [muni, entries] of index.byMuni) {
-    const listed = entries.flatMap((e) =>
-      e.coverage.kind === "towns" ? e.coverage.towns.map((t) => t.base) : [],
-    );
-    if (listed.length === 0) continue;
+    if (!usesCensusTowns(entries)) continue;
+    const listed = [
+      ...new Set(
+        entries.flatMap((e) =>
+          e.coverage.kind === "towns" ? e.coverage.towns.map((t) => t.base) : [],
+        ),
+      ),
+    ];
     const names = census.get(muni);
     if (!names) continue;
-    const missing = [...new Set(listed.filter((b) => !names.has(b)))].sort();
-    if (missing.length === 0) aligned.set(muni, names);
-    else misaligned.push({ muni, missing });
+    const missing = listed.filter((b) => !names.has(b)).sort();
+    if (missing.length > 0) {
+      misaligned.push({ muni, missing });
+      continue;
+    }
+    aligned.set(
+      muni,
+      new Set([...names].filter((n) => !listed.some((b) => n.startsWith(`${b}字`)))),
+    );
   }
   return { aligned, misaligned };
 }
