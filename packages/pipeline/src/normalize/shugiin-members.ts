@@ -137,6 +137,23 @@ export const profileDigest = (f: ProfileFacts) =>
   });
 
 /**
+ * 元官僚（決定事項23）：経歴に書かれた府省庁での勤務。書かれていなければ「非該当」。
+ * 経歴の文章そのものがないページは、非該当とせず「データなし」にする（確かめられないため。#103）
+ */
+export function exBureaucratOf(
+  ministries: readonly string[] | null,
+  sourceId: string,
+  page: string,
+): Person["exBureaucrat"] {
+  if (ministries === null) return { value: null, sourceId, note: `${page}に経歴の記載がない` };
+  return {
+    value: { isExBureaucrat: ministries.length > 0, organizations: [...ministries] },
+    sourceId,
+    ...(ministries.length === 0 ? { note: "経歴に、府省庁で職員として勤務した記載がない" } : {}),
+  };
+}
+
+/**
  * プロフィールから載せる生年（月日）。「昭和三十五年…出身」のように「出身」と書かれた年も、
  * 経歴の冒頭の年は生年を書く慣例なので生年として載せ、その旨を注記する（docs/plan.md の決定事項20）
  */
@@ -421,13 +438,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       exBureaucrat:
         prof.fromPrevious && prev
           ? { ...prev.exBureaucrat, sourceId: profileSourceId }
-          : {
-              value: { isExBureaucrat: f.ministries.length > 0, organizations: f.ministries },
-              sourceId: profileSourceId,
-              ...(f.ministries.length === 0
-                ? { note: "経歴に、府省庁で職員として勤務した記載がない" }
-                : {}),
-            },
+          : exBureaucratOf(f.ministries, profileSourceId, "議員プロフィール"),
       photo: null,
       selfReportedTags: prev?.selfReportedTags ?? [],
     });
