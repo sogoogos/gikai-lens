@@ -1,0 +1,39 @@
+{
+  "id": "m553",
+  "slug": "m553-kozuki-ryosuke",
+  "name": {
+    "value": "上月 良祐",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こうづき りょうすけ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1962-12-26",
+    "sourceId": "src-sangiin-profile-m553"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m553",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m553",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "自治省",
+        "総務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m553"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

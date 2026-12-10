@@ -1,0 +1,39 @@
+{
+  "id": "m562",
+  "slug": "m562-konishi-hiroyuki",
+  "name": {
+    "value": "小西 洋之",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こにし ひろゆき",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1972-01-28",
+    "sourceId": "src-sangiin-profile-m562"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m562",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m562",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "郵政省",
+        "農林水産省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m562"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

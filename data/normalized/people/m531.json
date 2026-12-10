@@ -1,0 +1,38 @@
+{
+  "id": "m531",
+  "slug": "m531-katayama-satsuki",
+  "name": {
+    "value": "片山 さつき",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "かたやま さつき",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1959",
+    "sourceId": "src-sangiin-profile-m531"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m531",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m531",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "大蔵省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m531"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

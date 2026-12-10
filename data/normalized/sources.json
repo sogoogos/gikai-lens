@@ -37,6 +37,14 @@
     "licenseId": "cc-by-4.0"
   },
   {
+    "id": "src-estat-2020-towns",
+    "url": "https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&coordsys=1&format=shape&datum=2000",
+    "title": "令和2年国勢調査 小地域（町丁・字等）境界データ（町丁・字の名前）",
+    "publisher": "総務省統計局（政府統計の総合窓口 e-Stat）",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "gov-standard-2.0"
+  },
+  {
     "id": "src-soumu-shugiin-51",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin51/index.html",
     "title": "第51回衆議院議員総選挙 速報結果",
@@ -7416,6 +7424,3711 @@
     "licenseId": "shugiin"
   },
   {
+    "id": "src-sangiin-giin-list",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giin.htm",
+    "title": "議員一覧（50音順）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/222/giin.htm",
+      "sha256": "f0dc013d96b8652b23a17f3d7505fce793b97920dd27c59a98250b534996438b",
+      "contentSha256": "c14338734c2f24be678ad820835c9ac1da2bdd10f947bb05a012b9f120bc268b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-kaiha-giinsu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giinsu.htm",
+    "title": "会派別所属議員数一覧",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/222/giinsu.htm",
+      "sha256": "0e26969c9442d64833afdb38f6c49a4df235abb449abb475f16afe5691fdedde",
+      "contentSha256": "82662b97e7e7b72e795ea0a9b324a79ab612096ece21ddb960ae86ef50620adf"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-kaiha-mei",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/kaiha/kaiha222.htm",
+    "title": "参議院会派名一覧",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/kaiha/kaiha222.htm",
+      "sha256": "6f5fc267be4b2815a06abe31b0046a49dfe307cbc6cbbf2fdca2137ed1300f27",
+      "contentSha256": "d8c5e1182650b4c6fa57dd75a0e0985285edf0e95e17201082c468e58bb487ed"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m465",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm",
+    "title": "議員個人の紹介（青木 愛）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007006.htm",
+      "sha256": "2293e3a297b24d4e8aaa8c157ad917b453f07c75c8c0f930280ae9b11be563a7",
+      "contentSha256": "958711ebd46c45de05227afcdda46dc8047d4f27f93b03f1cb5200bb075eb1aa"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m466",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010001.htm",
+    "title": "議員個人の紹介（青木 一彦）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010001.htm",
+      "sha256": "42edfdcf2476885a72e5b3a1ade0ad22a9e6ff75ff8dc2f72c93f5b99819948b",
+      "contentSha256": "2e42cfbf93f63e1ae82b6fc7437902b53e3faf2827230a15b1e1c6c31256b11f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m467",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022002.htm",
+    "title": "議員個人の紹介（青島 健太）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022002.htm",
+      "sha256": "7899d63ada60653e4463f388cd02bca22eaed44c2986f71db601e6d22a673012",
+      "contentSha256": "92c373a0d952e6b119d35494505170f2d8d827788a4dec02095eaf1328e535d2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m468",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022003.htm",
+    "title": "議員個人の紹介（赤松 健）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022003.htm",
+      "sha256": "8e78d0e7877cdbb6ef99f385b8a48a567d96f46f0afd4f436f08657077937154",
+      "contentSha256": "c5e08f9f2e8af5cd6e0b3395bee968b6854e3b87402abfebb131766cc6374230"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m469",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010003.htm",
+    "title": "議員個人の紹介（秋野 公造）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010003.htm",
+      "sha256": "bc4e011d2ff85f985eeed34adc64ef0bfe3a7cb6cace407f90d047a078c9a1e5",
+      "contentSha256": "28d87bb0cbd5a54d24c399e4e3df91d199831fff9ba86ef5a6c7616343bdea3a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m470",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998003.htm",
+    "title": "議員個人の紹介（浅尾 慶一郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998003.htm",
+      "sha256": "555dbc58805008ed74f6b4d232c4579ae9f3b1d3ad79c29b54c20da078a9b2ac",
+      "contentSha256": "d80f1be68bfac79156a825a83c41eb4924db77de8e4310ae2901648f21a4bcf8"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m471",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016003.htm",
+    "title": "議員個人の紹介（浅田 均）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016003.htm",
+      "sha256": "f019bcf1b3267119c4c931b8891071c0b49754c6aaf291055de6a27e9df7815d",
+      "contentSha256": "3ab4424609027da3f3128bc7c0720e4f08a410bc1317abf73e3f21154c0d38ef"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m472",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016004.htm",
+    "title": "議員個人の紹介（朝日 健太郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016004.htm",
+      "sha256": "76037c4e4b7bbae9e95fc85ba38aabbfe00c23d481fea613b3a6486505699622",
+      "contentSha256": "123c053297d176bbb3a68aa1b1499b9a66bbdc4f83518a0892d14aa1ddaf8ce9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m473",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7014002.htm",
+    "title": "議員個人の紹介（阿達 雅志）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7014002.htm",
+      "sha256": "1b69d9438f5dce663469a989dff77388307075ba707d1d75b171645e287c014f",
+      "contentSha256": "aa2031ca8cd7e7f8de266a10120f86dd502dada05c4d2e3e81c51678312f8a62"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m474",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025002.htm",
+    "title": "議員個人の紹介（足立 康史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025002.htm",
+      "sha256": "ac662a0b9214bb7254def9a6ab4d0274e79f6c9ecf6c3f765cef9c6560397e12",
+      "contentSha256": "158732d320fe08b0eef95cfe4ce2dad374a1c7c345477043ac66e17dcbe574e3"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m475",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025003.htm",
+    "title": "議員個人の紹介（安達 悠司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025003.htm",
+      "sha256": "f0824779c537f53f601699bb4409999183fc7b9e8f6b466dbdb1a84a37177475",
+      "contentSha256": "31d07fe3b98b43bdc3cb6e9edc535aa8d7fcb55c76861d5c81ed330c1b59a9f1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m476",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001006.htm",
+    "title": "議員個人の紹介（有村 治子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001006.htm",
+      "sha256": "87ec166b2fd089bec6ae5c50fc893379b109cc8e6953ae357da3f1591aa2dc72",
+      "contentSha256": "92ec7667c6dbf62ac587ea51abda62d2f7d98e883cb8bf673d74d1e6f5e67cbc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m477",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025004.htm",
+    "title": "議員個人の紹介（安藤 裕）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025004.htm",
+      "sha256": "1107b70d14c54a43d9718212e775eaf04e88f9d637f895b90bcddb3ca64a095f",
+      "contentSha256": "eb50af48554497272c76b272a46d9c34a7581b6ef487f82f9c110954672d8ec7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m478",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025005.htm",
+    "title": "議員個人の紹介（安野 貴博）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025005.htm",
+      "sha256": "4b77b51e77395ebc6b1e21e6bffe1c310c8a45648fe3d3057db51065627a89b4",
+      "contentSha256": "919fd602691d7d172ff180c476283ae40d2676d9ec3953be12f2195d0a48d29b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m479",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022004.htm",
+    "title": "議員個人の紹介（生稲 晃子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022004.htm",
+      "sha256": "3a4f6a7e5ddb46f71e6206b0338d4d2ba051951a163a1930332ef048df3c5d0a",
+      "contentSha256": "fa154fbb34b18cd4a19168712baa45762fc6d7cd2d017bac4be9f2ee9be8e4ff"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m480",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007007.htm",
+    "title": "議員個人の紹介（石井 準一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007007.htm",
+      "sha256": "bf372a378c29be3366e582236f30e273ed29c6ef045f28e1020d125ddb803c8a",
+      "contentSha256": "0f86fea0d83ad50a080ea9b54390199d58671c40106de9890d3aaeadccc36261"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m481",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010005.htm",
+    "title": "議員個人の紹介（石井 浩郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010005.htm",
+      "sha256": "f365d97ffe3b3ac0b32c9ee51ce38e9b96e5b38166e3592cbfb8d7765c270383",
+      "contentSha256": "00cffe938abd61775c776a6653fc264d29643231010f883e7a59b2e72de2990a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m482",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016009.htm",
+    "title": "議員個人の紹介（石井 苗子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016009.htm",
+      "sha256": "c20d0e01b24e5905595215305047b13409af0e6ce88fe73afa72db11205b88d1",
+      "contentSha256": "eebeed07566253f9eeaf25def2a668c1d25b5ca97df1e6530275e64039700938"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m483",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025045.htm",
+    "title": "議員個人の紹介（石井 めぐみ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025045.htm",
+      "sha256": "f855f67341a9bba358e6c7d42b22f494f69b17122c52d809ec0e186c2fb42dd1",
+      "contentSha256": "84d6ee9f7a319be5d38905a789c8c4cf0d53907479254945d5f011c8a8ac6c5d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m484",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019003.htm",
+    "title": "議員個人の紹介（石垣 のりこ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019003.htm",
+      "sha256": "ed2b5f8f40c77525a5fff9a8eacc38f5a29ddf389325b1120651d957666d5c8e",
+      "contentSha256": "529284ba0149c8e26583eaa0e168fb89c659866d90c827e8fec79e70209bf723"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m485",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010006.htm",
+    "title": "議員個人の紹介（石川 博崇）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010006.htm",
+      "sha256": "67bb97bb614cf34c9cfdc30ea20d89f2f59509cdf1f0651fa26bae00da75b323",
+      "contentSha256": "d18268c6dafbd2c7a801d99589e133c9c4b23b19341c68a110a1c9a8601070e0"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m486",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013010.htm",
+    "title": "議員個人の紹介（石田 昌宏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013010.htm",
+      "sha256": "e8bd5f9a7a911396eb5073db8172cb7a4deedacf4ef936fdb23d355aee7946ab",
+      "contentSha256": "11bad2c9975415e729c0d97ae5f9404d2a0f9cceb4527d18f43627ef8772832f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m487",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm",
+    "title": "議員個人の紹介（石橋 通宏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010007.htm",
+      "sha256": "82d70c52fee2cc306ad47c9cd78b13e9bfedd1966cc8ba5d905da5a4c60318c6",
+      "contentSha256": "bf788ef632e1f3ed0fc5dd420965fe105983170c8016a34302f49e7022976987"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m488",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025007.htm",
+    "title": "議員個人の紹介（泉 房穂）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025007.htm",
+      "sha256": "1baf3ffd02eb479776a796e45176b55ef0c8506bfd699cb9489ba32298c963f6",
+      "contentSha256": "fc7d8178517908a4dfb7f18ad2c825b588bb2388476e767202eb82f49ce388b2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m489",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025008.htm",
+    "title": "議員個人の紹介（伊勢崎 賢治）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025008.htm",
+      "sha256": "d2774140719ea4becde0bd3c1372a442f1fa527efb60f256aa8947a2ef2bad87",
+      "contentSha256": "0b1f16b24d200efb3188afb6d64e18a8093d2d9a6fda35020c06ddc4d73c848a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m490",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013011.htm",
+    "title": "議員個人の紹介（礒崎 哲史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013011.htm",
+      "sha256": "ca878359e91cf36e407d35ab461dccea2550907aa4f5b6abab1610aebe91ed26",
+      "contentSha256": "ce4017f3dbb057a87c615f8a862dd5db13bd43b728f6a2cfc165b0c767c2368d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m491",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010008.htm",
+    "title": "議員個人の紹介（磯崎 仁彦）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010008.htm",
+      "sha256": "33fc76faf47f615e297a7ab84bffdd68e04fcdf8547f0046028fb70701c410d1",
+      "contentSha256": "4e6d6407c05ff4cf626eb10c7948fd6118f8c7b61ff848b16b7b5a5956e379e4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m492",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016005.htm",
+    "title": "議員個人の紹介（伊藤 孝江）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016005.htm",
+      "sha256": "26374b32fc4e65027aac776478811cd64e0426859990434d4d570b621dc12466",
+      "contentSha256": "f662773269c6b8e6a6231d79dc1dad7a9879aba29190ff02a809e04e984e950e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m493",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016006.htm",
+    "title": "議員個人の紹介（伊藤 孝恵）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016006.htm",
+      "sha256": "d0eedfee3108db99cc479b44bf07e4bb25af81a57d956b5391369377aa85ae78",
+      "contentSha256": "3e8b2e1859aa5da44684a481e2cd78eafeb32d6edb7ab434088e186956c8ce64"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m494",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025009.htm",
+    "title": "議員個人の紹介（伊藤 辰夫）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025009.htm",
+      "sha256": "f634b98406e95f1cc9c6abb6fd353a750293e4e31517b9979bd46d7d5d40ec47",
+      "contentSha256": "f957f72a644c160d38d35118b81132b3e143d2286e8b715e295907ec39ffa4b4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m495",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013006.htm",
+    "title": "議員個人の紹介（井上 義行）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013006.htm",
+      "sha256": "a46f9a60d356c2ca8f378d0bc6eacf1683f5063896b8bc90568521ddf6871680",
+      "contentSha256": "40eb9a0a7a8c4b6840c381090a331c7ba4cfaac8478bf7b202d988027f8926f8"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m496",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010009.htm",
+    "title": "議員個人の紹介（猪口 邦子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010009.htm",
+      "sha256": "7cd287e3683ae6d7240ddd2bef2cd6d4c7ec49f00295229e1db4c36d9ce4aef3",
+      "contentSha256": "7527f7723e33a71c123a0af4a0aba29a5da55b2e7e15659dc0ffca4ea6acc8be"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m497",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022005.htm",
+    "title": "議員個人の紹介（猪瀬 直樹）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022005.htm",
+      "sha256": "d49e53af2571ec4dacbed02bd8b567ee25396a0e155b5fc1a587abe8d9a70e74",
+      "contentSha256": "f150052856ff51357bdc308eff634458369c506086e37d022940db09e534eaeb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m498",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016007.htm",
+    "title": "議員個人の紹介（伊波 洋一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016007.htm",
+      "sha256": "c7bc6d45c5890a15e7b7ecd7adfeaf502c03294516c277eada6ece95108d868e",
+      "contentSha256": "1fdd587536f8e019d93290aef359fa1d4c3ddc1ebe9d9099090ebaedaa7e59e1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m499",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016010.htm",
+    "title": "議員個人の紹介（今井 絵理子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016010.htm",
+      "sha256": "ff965998a2a1da2acc933aeef628493e380464075fbf4f4fda8ce1d99f04ceaf",
+      "contentSha256": "b3d80f78e29d1e404c21537dd189025676ad08ab1217f3d6ce447509c3ebb53d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m500",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016011.htm",
+    "title": "議員個人の紹介（岩渕 友）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016011.htm",
+      "sha256": "a551d5c54c385aff167c64d3a888201f85a1874bc70857d912122fffd615664c",
+      "contentSha256": "ae51e4bccbb5ce7f1f485dbb21645b4a73e6fc18809bd5aa2c82827bd0757b61"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m501",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019005.htm",
+    "title": "議員個人の紹介（岩本 剛人）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019005.htm",
+      "sha256": "e1a1b7f019b65ead96aa5ffc61567747cc78c526f82e9189d94869385e2a136f",
+      "contentSha256": "be31c4c844607bd7ce15e1a4529bdeb0bc6d3587d9e15d4f0c49d37471c1ed52"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m502",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025038.htm",
+    "title": "議員個人の紹介（岩本 麻奈）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025038.htm",
+      "sha256": "091beb7e8c8e8238d43c15c23155c8c3c8b231e556578c6c20e4fca4efd83bb9",
+      "contentSha256": "9e49740c59fa6a70ad78c454db2ebcf96f7c4b0912c4f3840a10b6ed6aeba792"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m503",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025010.htm",
+    "title": "議員個人の紹介（いんどう 周作）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025010.htm",
+      "sha256": "1aa739670cdb61f2e894c19f103a5c238ce2f2e8aed929fe7b0dd28ea71dcfde",
+      "contentSha256": "41186b2bacea1d11ee610b2cb7873b8baf56297f53dc35ef1f9979d4dc1981c1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m504",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022006.htm",
+    "title": "議員個人の紹介（上田 勇）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022006.htm",
+      "sha256": "3bb09628eb97211da98589177431ceb30d29be59d64ce09af637eec1c30d7744",
+      "contentSha256": "02be48167a0b15ec1918127726892f8f616dccbbc3d0a9b6d3bf703125c66404"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m505",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019042.htm",
+    "title": "議員個人の紹介（上田 清司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019042.htm",
+      "sha256": "8a4b1a8c7a0cd10aafa6b14ca403a215f10087c1cc521a2bbd55b7ca2b18bd91",
+      "contentSha256": "97a690d7cadf970e22f63b431a0ab5f3ada8b286bceeb31d042683cd5abfb2f5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m506",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025064.htm",
+    "title": "議員個人の紹介（上野 ほたる）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025064.htm",
+      "sha256": "4d547884d39971ede86e0dd932754921246ab96fc743b9d8f6fbbe2222bb56b0",
+      "contentSha256": "093bc3eeb5084eb2242cce9927d29e276bf9d5f9af79573fb829d9933874087d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m507",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010013.htm",
+    "title": "議員個人の紹介（上野 通子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010013.htm",
+      "sha256": "64d72069a49b213553ed10e650efb7cc84e588fa6e2eab9cd107c33826c60b83",
+      "contentSha256": "5a60ca6e6ec552a7264fa84d0b7f569be2aeed4dee442783c916c3d8fc53a2c9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m508",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025035.htm",
+    "title": "議員個人の紹介（牛田 茉友）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025035.htm",
+      "sha256": "0139c36cf961e34199941c6b173fe74e7d849e8d2f304e119f46c559b3838359",
+      "contentSha256": "dbe92bfe62c5eda5f90426c3ed6f08eb5b9fad0c1e453df4a2ea95b575c1c513"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m509",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022007.htm",
+    "title": "議員個人の紹介（臼井 正一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022007.htm",
+      "sha256": "6d41698965db56946a4ce84771add1df1800abcf40ca4c0056fc983c95a0230c",
+      "contentSha256": "312d707784c9a361c88b4165146768e764e99a70fed430543b9a2fa2abffba55"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m510",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019006.htm",
+    "title": "議員個人の紹介（打越 さく良）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019006.htm",
+      "sha256": "a73015918fce121ba0d3cb871b4103125acf67724cadfed954efc2575661eb48",
+      "contentSha256": "d80161b39daa940493c8a731299e3cf7080497f4acce58c3ec0befb9f4cfd2c0"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m511",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019007.htm",
+    "title": "議員個人の紹介（梅村 みずほ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019007.htm",
+      "sha256": "c6e00191b249279daa400231163a7d374a0d5c8719abb18016b3d5b951526b59",
+      "contentSha256": "7293386483cc27ec11ca519d473fc8de2f4d10574f25ab784bc64b6c64a45d20"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m512",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013001.htm",
+    "title": "議員個人の紹介（江島 潔）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013001.htm",
+      "sha256": "210cc2e773bee12cc00fc04283778546327a8f269c8bd8c9da02548450319373",
+      "contentSha256": "f30f01c2b69c264935c7209542f43ddd5ed9d18bff0169a70c2208524b37aecf"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m513",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025011.htm",
+    "title": "議員個人の紹介（江原 くみ子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025011.htm",
+      "sha256": "fb146b12ae5ed04b2bccc0f48214b7a2890b3fbccddbfec47c543225ed8092c5",
+      "contentSha256": "1ea91f94e26fd09d3de601311979926fc5b0755b3736f8bdab8367ec53eb1718"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m514",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010018.htm",
+    "title": "議員個人の紹介（大家 敏志）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010018.htm",
+      "sha256": "0538109b77abd4f221cc5b3a277c43e0228c366f417cb931072ed5b4b3fb16bb",
+      "contentSha256": "e9f1226ae4250e073cde2cbc40660b0d0ac295e721798ac9bdef333b391e9b83"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m515",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007017.htm",
+    "title": "議員個人の紹介（大島 九州男）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007017.htm",
+      "sha256": "d181fbcff66b199fba31a77c411324fd680dcb9012cfb92612b81bdf4ca92488",
+      "contentSha256": "b2af1759d09c912f326afcdca99a9c4b73fcae522ff84c6dcf92d254dac38ad7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m516",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025013.htm",
+    "title": "議員個人の紹介（大津 力）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025013.htm",
+      "sha256": "91737d86f39d3e3f28c5f5dc87261043b3938bde870700a280a8211c9effe032",
+      "contentSha256": "776a222e54b029b8326eff8a52f8fbc228325a1f6bcdcddfc9c24d1b94241408"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m517",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025014.htm",
+    "title": "議員個人の紹介（岡崎 太）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025014.htm",
+      "sha256": "e33fab9dc322ab2e97c6bba00c99d58d47928b31e4682a0d02260dec04a5551c",
+      "contentSha256": "c72501ee84d9de05a0caaf2b748e4dff53cf8b6cd1f0cf0c68d863652e514b00"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m518",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004012.htm",
+    "title": "議員個人の紹介（岡田 直樹）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004012.htm",
+      "sha256": "23f94e9b155ac63189205ad6700b8e9e86a21a2ea3a7d202deb33550b3259705",
+      "contentSha256": "b1e45db0f1a8eb262ca6052ac65b21a38a8479e7252049a5c3ada132c5d039d4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m519",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016012.htm",
+    "title": "議員個人の紹介（小川 克巳）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016012.htm",
+      "sha256": "e46558276a5f37a20f8ee15cf88157a5c635b3446f8273c7980eabbcd4b1bd6b",
+      "contentSha256": "d07efe7c01118f7955141665331a2ef58ad6f218a0f4458fc2b839e05fc4b5a2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m520",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025012.htm",
+    "title": "議員個人の紹介（奥田 ふみよ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025012.htm",
+      "sha256": "2d9af78a920247d66d66ce39d6e5eb01166d96e597deb906653ec22be1eab1b7",
+      "contentSha256": "4cc93d4a2d095c7cc339974af148114bd4f54df4e1dfe47b7d914131a4d44896"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m521",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025015.htm",
+    "title": "議員個人の紹介（奥村 祥大）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025015.htm",
+      "sha256": "312461ded052fecd041b73f18dd27e7bdd5a445c451de9ff8a340929f411d808",
+      "contentSha256": "92d4ba6bd73b2822154e060bb36722d074dc39268e455fcfb8b821d25f3dc4fa"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m522",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019008.htm",
+    "title": "議員個人の紹介（小沢 雅仁）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019008.htm",
+      "sha256": "1bdb22f4a3e83d5eb79c75ae5fdf5c59118bc57e1e661aa531fe5543dab0504e",
+      "contentSha256": "be684e3a1af456eb942baf1a10b0bf3c125e3c1d7b8a4bdd05e8f4dfc19c3467"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m523",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022008.htm",
+    "title": "議員個人の紹介（越智 俊之）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022008.htm",
+      "sha256": "79273f8aed5a72c6cca51e0fce9fa561c712e2f34365810fd7b5b3d992e989a0",
+      "contentSha256": "fc0171aa6f538e97de5da25461faf067c615b9b350ba39900d6be552107b5569"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m524",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025032.htm",
+    "title": "議員個人の紹介（尾辻 朋実）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025032.htm",
+      "sha256": "1709c1554c8030f11b81145e1a7f8e3193191569cd43f8e7da0976ce6f74099c",
+      "contentSha256": "84e784217a385d585fdbae2ace4254d80ea28b423939b9b48caeebce4ad6628a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m525",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022009.htm",
+    "title": "議員個人の紹介（鬼木 誠）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022009.htm",
+      "sha256": "e62a60662e6c444b9d5be5c058842e25918a579f31960ff851350aaafd0bddef",
+      "contentSha256": "ac5b2109af8bd7696dadf3f064fc2e72674688381785c163b82d3f94312a9171"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m526",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016013.htm",
+    "title": "議員個人の紹介（小野田 紀美）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016013.htm",
+      "sha256": "d8a5e3d086accacc0ffe716414e3297c3aaa20dffa82d26e8b3e192addfd736e",
+      "contentSha256": "2f865c93e7562930452859517c2f0d392b410309290b2c4be82751abd38e5571"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m527",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025016.htm",
+    "title": "議員個人の紹介（かごしま 彰宏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025016.htm",
+      "sha256": "3ab6ba3766dec7e06f4d28a3b9a4f92d6ac46b9dbd8e1becedb613926cf047a2",
+      "contentSha256": "f7384a79ee876c9538ce1afdba8fd222b8de9a52e4b5ed7714b7328fc742dbf6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m528",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022012.htm",
+    "title": "議員個人の紹介（梶原 大介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022012.htm",
+      "sha256": "c092103383a9f345a3d5c030b49933af52bd1467b146e3b058aa24d8803cfc18",
+      "contentSha256": "a8c13563e75f910693206e3fa43977e7e6e94292d3970e693e2601f063b6d826"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m529",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019011.htm",
+    "title": "議員個人の紹介（加田 裕之）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019011.htm",
+      "sha256": "edfe94f88d6a6851470a5ca7cad8a9a7cb5171f75e93bd881c5941eb2dc6107b",
+      "contentSha256": "f730af10300057b4f01e29cda7a1bcd3ffb32eca9d925fbfcc61498a7fa5cf6f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m530",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019012.htm",
+    "title": "議員個人の紹介（嘉田 由紀子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019012.htm",
+      "sha256": "b3a01b6c887af85d14adf8af2c3fcc41bb21c8a13dabddc07a861b2e03746230",
+      "contentSha256": "a7939cd99ee4eff68ab8eeb1a1cf42a0bea6eeb55d1bcb38eb239ecf9b065c16"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m531",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010020.htm",
+    "title": "議員個人の紹介（片山 さつき）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010020.htm",
+      "sha256": "910941ea51c23f91eb09ab4e3d62db7ff3d0b839622ad2b258b97f5bc8e13bcb",
+      "contentSha256": "0f5430360526609e870d92d2077789909486b300d8252ea41a6643a3ec4561ee"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m532",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016014.htm",
+    "title": "議員個人の紹介（片山 大介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016014.htm",
+      "sha256": "f7fd0609da891e7b0455e8941513190978e607718fa1548e062ade3ffe03efed",
+      "contentSha256": "23c1d054b0995aae4611108de2b4c3b9fbb559151d1b520b8777e26d0a98f5c1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m533",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019013.htm",
+    "title": "議員個人の紹介（勝部 賢志）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019013.htm",
+      "sha256": "dfb0cd435747eee5738222d62b8ab2392cce46b13e0cf8ad44a27d08a0c9f9cf",
+      "contentSha256": "401411156f4af7a7d27e15a89eea2af010435b72575227b85b97fd01ab63791d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m534",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022010.htm",
+    "title": "議員個人の紹介（加藤 明良）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022010.htm",
+      "sha256": "384aaaccc1cc0d0d7d192e77d903d6ad118a516fbae9da179f3be5b4fb449b9c",
+      "contentSha256": "364c004c2f4b4ba6d19e07d07c3531c3aa2f1fb90d37ec9bcb2510de08d37477"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m535",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022013.htm",
+    "title": "議員個人の紹介（金子 道仁）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022013.htm",
+      "sha256": "3313a3fa90b24d1e02e8e7fb91dce4ec4633620479e223a75d0420006a39218c",
+      "contentSha256": "35412b8c6815194fbd5e50265a68034d0c7dd7df6dbc6f5b3dc8acfdcf5cbc3f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m536",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025017.htm",
+    "title": "議員個人の紹介（かまやち 敏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025017.htm",
+      "sha256": "458fa072a87531350d3206d84f75c4c28c1d340b619a86c9446c8b55d91302a2",
+      "contentSha256": "33302a178afaebdb1863391cead997f6dce069de86f9a9a96fb7ac2cbb11be89"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m537",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022014.htm",
+    "title": "議員個人の紹介（神谷 宗幣）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022014.htm",
+      "sha256": "4a48ae1ef763b7c1510484e10aa93680b153686f240c12a9b75f3f3b48ac0607",
+      "contentSha256": "66e8bd5f0bca30f3ebae777328d323c0b942665019b10ee79421990208d9ebb4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m538",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022015.htm",
+    "title": "議員個人の紹介（神谷 政幸）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022015.htm",
+      "sha256": "ac2acce1a74fe9a62afdc1469b5ed367357749fb5e7862d3157adfdb7a220856",
+      "contentSha256": "e21683970d3a3070ace2d6fc6a01dae767a45d0071dd0da575ebbbe96b013bd4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m539",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007022.htm",
+    "title": "議員個人の紹介（川合 孝典）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007022.htm",
+      "sha256": "44e7489f52e94ee5385b0b9e29fa7c40f142ea66de974c630b2618222051c298",
+      "contentSha256": "1b0fd05bc012b2b40a5dfdec961288d57583198481b679eaccd8a349886c64b3"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m540",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025018.htm",
+    "title": "議員個人の紹介（川村 雄大）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025018.htm",
+      "sha256": "02a04d5f2c32663b16fa10b2b0ce8a414b075645b04faab9c4fee13ca9ebe97b",
+      "contentSha256": "e41bf2ff90216d5efa2483cf0e8772c677babba0d45ac38b84dd6acc0ef8a02b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m541",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019016.htm",
+    "title": "議員個人の紹介（岸 真紀子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019016.htm",
+      "sha256": "a8a9e0fb8a2732f7fee2de02ab7d9c8dc6a8ba0f0b63ffa9fd274660e0dce648",
+      "contentSha256": "185669adcf0a21e45eb91aaea7242d7e9d4097d66e465d0dce5a68a3732427e1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m542",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013019.htm",
+    "title": "議員個人の紹介（北村 経夫）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013019.htm",
+      "sha256": "f51ddb5fb79da984f56df6ca82f9c5b467f11e90d9567d1a0e1bee5e953ac9e6",
+      "contentSha256": "23f33037b03d298f92bc2f6469ecbd3a811cbb45cff3325a615312a88c7d789f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m543",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025020.htm",
+    "title": "議員個人の紹介（北村 晴男）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025020.htm",
+      "sha256": "fe12fc2c56b0275b3ae37c67c7bac5884e53def9a346aa72f6a77c198be24bed",
+      "contentSha256": "6611261f8fb68ef6908d135ddec096d0ef2a44785bda420a21310b1007d8abe2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m544",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016015.htm",
+    "title": "議員個人の紹介（木戸口 英司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016015.htm",
+      "sha256": "3d33e9f9c14d5b78c9c2ad49f8b6e6d93aad7ae0c87aee0ff347509c4bbc228d",
+      "contentSha256": "5e2aae38c7df9ea265e2a39b7c329ff002076cdfcffc26aacd555cd921b9710a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m545",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019015.htm",
+    "title": "議員個人の紹介（木村 英子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019015.htm",
+      "sha256": "185a9003cf6faab752da173cd5e6f557000b9debf24ab15f675262dde0782716",
+      "contentSha256": "f1abee709aa07374e096fad86f5f9f0014df73d4e061eb79b23aaf756061039b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m546",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013016.htm",
+    "title": "議員個人の紹介（木村 義雄）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013016.htm",
+      "sha256": "b655b6c6d89e3472914140809c052400a5fc064d5707492fcfcc764692c3e77e",
+      "contentSha256": "2b8f426ca6aeff549093477d78370d9e1866c3e6158a9a465b362a04fe9e2864"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m547",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013017.htm",
+    "title": "議員個人の紹介（吉良 よし子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013017.htm",
+      "sha256": "285b1ff4c399f5db6450c90a22800c66383da50f3d5f3401cb104bb24cf61ed8",
+      "contentSha256": "5c39f7e4b2ce6c29290acc422bf2bd261252e1e88c898c42f2c8d7d593dcf933"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m548",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022016.htm",
+    "title": "議員個人の紹介（串田 誠一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022016.htm",
+      "sha256": "559c434b3acc9a5a27af12d2c7b45c8f4da025665a59a9d936283a20777620b2",
+      "contentSha256": "a1aa4243a263a6e840d1e1be0fb4bffcf49276fe6bf6d8ad55a83d8e04bc6ed5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m549",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022017.htm",
+    "title": "議員個人の紹介（窪田 哲也）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022017.htm",
+      "sha256": "9afad4bd942ca830ca9bba192a8b6f8edfa72ef368f698cf34d50d0c3a2f736c",
+      "contentSha256": "e1b7e1e00469617c91b193a7cabca3e9d5267389cadd8c33790412ca3555bc1e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m550",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019017.htm",
+    "title": "議員個人の紹介（熊谷 裕人）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019017.htm",
+      "sha256": "4c5044c26aac0674c1d84ed003d520033cf1312da4cf4408932c7da07f925a89",
+      "contentSha256": "f6ec97f4df464b58efba4a94add6d04d3cb1780ed13ff436696a3b31758ee707"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m551",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025021.htm",
+    "title": "議員個人の紹介（見坂 茂範）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025021.htm",
+      "sha256": "2032c07cd6934adde917c1f2ce105fdcdfe6d0224429d600c581f33b7c5064da",
+      "contentSha256": "cd621c5c8bbb5c8f38919ce337d7aa81ca6bc297e15625b6372bc4eb80249390"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m552",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998022.htm",
+    "title": "議員個人の紹介（小池 晃）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998022.htm",
+      "sha256": "2423d05e72eb1a0d62903b622bfb86f3dcedc678f1bc2ea9a9dab5e34500406f",
+      "contentSha256": "f871a87948a54b43d8c4ee3af2e2ba6691fd2aa6e9f384e96c4453f97e9bacb8"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m553",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013022.htm",
+    "title": "議員個人の紹介（上月 良祐）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013022.htm",
+      "sha256": "e57fc54b56b70220825b5d2b9fbc6a28a8b37d749ecc05a6532e71416256187e",
+      "contentSha256": "29fa5f6e6e6b711e987afb485ba10e013f135c74827f87447085bc2c6c22057c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m554",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025022.htm",
+    "title": "議員個人の紹介（郡山 りょう）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025022.htm",
+      "sha256": "8455fee52b676d1d38e77be5b0a95f0a72d6403ea4163b3acf332433108a7a7e",
+      "contentSha256": "39b512d9e4ad993a75b81422cd45382389efcb023c4024e74fdd6a9f6984c6ec"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m555",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022019.htm",
+    "title": "議員個人の紹介（古賀 千景）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022019.htm",
+      "sha256": "550970d8d449dc322c29f92dc6f4dced2c183a5f7e1aebdd85070343c07b8932",
+      "contentSha256": "2c9b35e4b0f43c4730e8c0977f0a3a27d97e7c3e2f6a8818f2d4ce27606bca63"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m556",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013021.htm",
+    "title": "議員個人の紹介（古賀 友一郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013021.htm",
+      "sha256": "1b6a0065f636083498e06e7b00f3e8d1e9a1665dd31d65f2a2593fcac8f36b7f",
+      "contentSha256": "b169189e11b8832aa9afa366786c33cdde1fb886ab13466d1d1a59769070eb91"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m557",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016018.htm",
+    "title": "議員個人の紹介（古賀 之士）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016018.htm",
+      "sha256": "7f0f34c5846b69d0ef684427a4304252249251ab384a414f835ac6897edd41c0",
+      "contentSha256": "92fe1ab059993c3f11bab46ea52979c7e50490c71400ada432ff866b1ced955a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m558",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025023.htm",
+    "title": "議員個人の紹介（小島 とも子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025023.htm",
+      "sha256": "01be29943d6834f086e06d77f2724e55bafd220d3590cd0b7cf8da8469d91d21",
+      "contentSha256": "3e6b73c3003f8f4294a61cf0f5bf867f21b87ab4f42eee77a63c7d5495d57359"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m559",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022020.htm",
+    "title": "議員個人の紹介（古庄 玄知）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022020.htm",
+      "sha256": "38c17af8b952d0828aee102817cb7dfca61f51e7783dcec2056c1a4a3a14ad4c",
+      "contentSha256": "8efed275cc6dcaf2d3fa9480bd93177e5ed849359f821eaf1b6038805a46d658"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m560",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025024.htm",
+    "title": "議員個人の紹介（後藤 翔太）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025024.htm",
+      "sha256": "4842b7c9161ff3ecfabad930c5112aaa6fc842d72c84d1adb79a965f1e6fc597",
+      "contentSha256": "0e28ce84b8549abfb3fd78cc6bf868e6948d3ee00df25e7d8afdfdfcfbc42f25"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m561",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025025.htm",
+    "title": "議員個人の紹介（後藤 斎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025025.htm",
+      "sha256": "c1d87c8e52485cd7c4c638e47ace84ebcd4f4bc3955ed635c5461fb81d81be60",
+      "contentSha256": "64a9b8149cce3b2f7d255f5d852edecc346e650ed47ab70533bf7eca8a5e6f2b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m562",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010024.htm",
+    "title": "議員個人の紹介（小西 洋之）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010024.htm",
+      "sha256": "79ac3dd43804052cfaf76f68e92b49438e4089e3e326902299211757e9d62944",
+      "contentSha256": "a12de62bf56f693a91f5c335d1d343f49492e2e07d48498a457220cd75298526"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m563",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022018.htm",
+    "title": "議員個人の紹介（小林 一大）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022018.htm",
+      "sha256": "1cf7a70949c16344fed5b3c7c1ab806f5263101c07cb51366a8038ebe708971a",
+      "contentSha256": "48c57d4a5a35fc65e08ba56e1a95854132ec3135e2003ba0cb068e3eeca28edb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m564",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025026.htm",
+    "title": "議員個人の紹介（小林 孝一郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025026.htm",
+      "sha256": "6b138107a535927fdc289d3d203e74e52bf70cbfb4f64853b69662e9f6a1e425",
+      "contentSha256": "d6cffc5614fb7e081f524131edcaa4c4953038261fe5b7622b6916784d6695e1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m565",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025041.htm",
+    "title": "議員個人の紹介（小林 さやか）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025041.htm",
+      "sha256": "36612ecf22435da5a46e53ecf33099de98c02e96352f4b0391c9cfa7fd05089e",
+      "contentSha256": "46b4a6d2d91410146480209d22379b3428c8aa39c73deaa412604ba5a32e4125"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m566",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016017.htm",
+    "title": "議員個人の紹介（こやり 隆史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016017.htm",
+      "sha256": "d5ccf96152451a2d3994262eb57a676ca3c140356f0a6d1e344435a80ad61c3f",
+      "contentSha256": "4343cfe18c1c4d57d84968fb3fb59668fb451d6426a72ddef8d516c2f2c888ba"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m567",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7023002.htm",
+    "title": "議員個人の紹介（齊藤 健一郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7023002.htm",
+      "sha256": "870ca47cebebc98f9ca3ab0cf7c36174134021efdbfc23298336c6633f47ccfd",
+      "contentSha256": "2f9467be47cd2e33834d55e48dcbae96b860754180023af914bacf15732954d0"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m568",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010027.htm",
+    "title": "議員個人の紹介（斎藤 嘉隆）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010027.htm",
+      "sha256": "27d16f8147ae0a495f3325df654882676ae6ec7e024357b68e3b78008c5ee922",
+      "contentSha256": "3da438efdb42e6d93e0028ab82dde8ffd10129d2f5f2e1305cb48dc18ab3bad6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m569",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013024.htm",
+    "title": "議員個人の紹介（酒井 庸行）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013024.htm",
+      "sha256": "30f16ce0fd350c253b4d6746b4fbb1c3675835cefac3c7b036a665c524e4c67c",
+      "contentSha256": "6aca8472322ed3f57fe4bf2e802f06b14d3b7f790af916d6528fc988f567a373"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m570",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025028.htm",
+    "title": "議員個人の紹介（櫻井 祥子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025028.htm",
+      "sha256": "0772af01c450fe8c5a3980a65027f7122564681e705726ee464a363b0a614534",
+      "contentSha256": "33a35af555c950310f085cf62d8a2c4aeddbcbd6e8f4a1bbc86b3b9fda78fd81"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m571",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998030.htm",
+    "title": "議員個人の紹介（櫻井 充）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998030.htm",
+      "sha256": "41c3c4a09441bfa07a93f0353cff43cc8bb79f2311141218255be68362335905",
+      "contentSha256": "809aa3c4ab3144106e4e957f0ff129d5a50350b8e52a0bfd8333f7ea807b86ef"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m572",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025029.htm",
+    "title": "議員個人の紹介（佐々木 雅文）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025029.htm",
+      "sha256": "36b2b14079615a9440ff2b13f7c475f1350c8ef8e7e87e04e290df736be5536c",
+      "contentSha256": "22e901f1693221f462bb6bd27ac62f4749ee5001e703d5d3a68f7c9cd5768d50"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m573",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025040.htm",
+    "title": "議員個人の紹介（佐々木 りえ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025040.htm",
+      "sha256": "b326524bf0b35de106a8f1e707c751d0048678ce174448dce1de4d47b5bc889d",
+      "contentSha256": "17cc3e0530f79bbb62e62d32d1fa3fe2768d9d940eac89143d25ad61653fe4ed"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m574",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm",
+    "title": "議員個人の紹介（佐藤 啓）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016019.htm",
+      "sha256": "a98f24d7462c1b8f8c0896047af380d26c307676d749614ac88fb393ad887f1d",
+      "contentSha256": "c79e98443a5b8a1ae88105b5e47de4c6d4053f0e50c71e01950f6d6c2b5ddd9b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m575",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016020.htm",
+    "title": "議員個人の紹介（里見 隆治）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016020.htm",
+      "sha256": "c8642ba1b5c0dd9782f2c3e43ec9cb4bc34a2d8b878444154ae5e9e4335d55b2",
+      "contentSha256": "0aeb96573beaea472842797ecfba00aa68fea4248427469fd576a6209c4804dc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m576",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025030.htm",
+    "title": "議員個人の紹介（塩入 清香）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025030.htm",
+      "sha256": "8e0ce664f7ff07edb5f84132b7e89d478d1d1ac414d6a1b45ce3a1993c2033b4",
+      "contentSha256": "c2c803dfd645e368396e3db8741b36ea927a18a6d578e270eee8b4a388369cd5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m577",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019020.htm",
+    "title": "議員個人の紹介（塩村 あやか）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019020.htm",
+      "sha256": "613e6aaafe29f587f31cbc9f8771de6743fbd20f75fff7a047e7989c81be16dc",
+      "contentSha256": "9909014a41e06d704f12a538f7dcd7f4de65475817ee5a1445fd099a811f9522"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m578",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm",
+    "title": "議員個人の紹介（柴 愼一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022021.htm",
+      "sha256": "7b6e65249e43b65a792a5293414961b675ac4fbaa64cdc930f3bb3966766d1b9",
+      "contentSha256": "ffedbe34daf9a29ded0ade35258c897ec1fa13bce3a2d6613d47ea279cbc2a93"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m579",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010029.htm",
+    "title": "議員個人の紹介（柴田 巧）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010029.htm",
+      "sha256": "c71488fd653bb415013b3bd211974d314c781ef4f0fea6b15f9017c48b4661fe",
+      "contentSha256": "b835948c9124df5893c8966e3057d5462cc278e7cace5f02083aec6b523737b7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m580",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016021.htm",
+    "title": "議員個人の紹介（自見 はなこ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016021.htm",
+      "sha256": "7a85710c7227490a31aceee35d3d3afa608f7eda6a8d3afbbb1eeb24da9d8930",
+      "contentSha256": "01a8ad76277aa16e946bf724199681f881495b1398ef0de5d591474f610529e9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m581",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019018.htm",
+    "title": "議員個人の紹介（清水 真人）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019018.htm",
+      "sha256": "aa6d74a7face7b81c426f75e335c8f0f9bcd0ba642b5bdfa182690d272571639",
+      "contentSha256": "7330b03be0558f0e3cc5bf0928e0ce60f5a8c1b042433ba5ccf1693dfd503825"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m582",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019021.htm",
+    "title": "議員個人の紹介（下野 六太）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019021.htm",
+      "sha256": "35774bfd74c1833e8601f87035ad501b8a77a89bd086a77037645fd2945e7ee5",
+      "contentSha256": "53732c159fff3fdaba5408c6a2376e0fafc64a7ee32363e2c6590beb0dfcc2de"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m583",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025031.htm",
+    "title": "議員個人の紹介（白川 容子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025031.htm",
+      "sha256": "50bc3b6cef9576c205ed98f138811a693dfa73ca32a7174bec23aa460c7ea056",
+      "contentSha256": "a59c4a00804545cd0d09ac8593f5af36db9f75fc15ab1c4b9ff9ce512d91512b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m584",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016022.htm",
+    "title": "議員個人の紹介（進藤 金日子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016022.htm",
+      "sha256": "cc41e275f816797d79f5b96cfe487174ccbdaa3c3fd5ebc2357ffefa5f5c8d1a",
+      "contentSha256": "b422c59e182d9243ee12e56286740fa38db70e98cea924268f142a35e33e0b14"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m585",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001027.htm",
+    "title": "議員個人の紹介（榛葉 賀津也）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001027.htm",
+      "sha256": "953211f9885e6af98ffe5bd8e44e94eaa8996f640d8e4cfeff7496522416b3d1",
+      "contentSha256": "03ad7213e3fd24956eba4597bec075ab92ed4f898d2fdb37a205a3db015ab8fb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m586",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004033.htm",
+    "title": "議員個人の紹介（末松 信介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004033.htm",
+      "sha256": "59f374bee00f4559f0352f6e52fafe5e7f7967277aa897ffba8cd8483a9d9901",
+      "contentSha256": "6a561457098bfa437c79222efde154bc0c3f399451e1c3f2b12c67cd6cd0b1c0"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m587",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013028.htm",
+    "title": "議員個人の紹介（杉 久武）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013028.htm",
+      "sha256": "86c06c46f7e24ed128aac074032124fafa3aa38564e1ffc19362af130e348312",
+      "contentSha256": "a38a93ef0f00dfdba3c8e9080105140563dd821b51ade374aadc733abb1d14cd"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m588",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016023.htm",
+    "title": "議員個人の紹介（杉尾 秀哉）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016023.htm",
+      "sha256": "90a000926d75d75d487d0f31f593f016fd156395e07588cb12a1395c0ac319ef",
+      "contentSha256": "de43763131525ab7e468f9ad271778adf7eb79671c7f0474f5a6fe7b842bfd6b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m589",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025033.htm",
+    "title": "議員個人の紹介（杉本 純子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025033.htm",
+      "sha256": "691cee333aabdf3eb6fdf2eb2136eb8220412e90dd22787381a1d5e5bffaa07e",
+      "contentSha256": "24125f05c53f2ad9e868963dda7b4dd91fa6c66a72942c9b163d76cbd2e8a922"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m590",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025034.htm",
+    "title": "議員個人の紹介（鈴木 大地）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025034.htm",
+      "sha256": "57d2119316f0c5810953d366521dd90242f293406049f60de48b669d30716ffb",
+      "contentSha256": "ff5b16a02988d188b631d0f726369bb1e4383ecbd801459fa82c9ef68e069000"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m591",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019023.htm",
+    "title": "議員個人の紹介（鈴木 宗男）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019023.htm",
+      "sha256": "61022e809e57c1a0b11ed93d8206c50c9cecdf44ab01e26f269d3019ef5f1486",
+      "contentSha256": "72e7e132fb716ab39cc7e21d044cc819ae525172694dadd534faeaee4474a898"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m592",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm",
+    "title": "議員個人の紹介（石 平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025019.htm",
+      "sha256": "3e3da0bf1308b2727a5f5c956c3cde58f6d9feaa86e4798ba198845e76af777c",
+      "contentSha256": "16284c9bd47f8d785d56fc48fe628413a2efb1f4cda3298cd423b5f698bccfe4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m593",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7003005.htm",
+    "title": "議員個人の紹介（関口 昌一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7003005.htm",
+      "sha256": "3aab4495408766e261c8bb37cd462ca254a7b67d19686db4ac37cdb20f9f857b",
+      "contentSha256": "75673c974fd816da7cffcc3a303160a9f8a3467eee11ebf675e19f0d075d2b99"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m594",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001001.htm",
+    "title": "議員個人の紹介（大門 実紀史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001001.htm",
+      "sha256": "d52e1213606776ba49f094c71d4c0ee32156c702c9ae5fcce41eecc5b8c671e9",
+      "contentSha256": "4bcb7d1cfd0fe6b5700bcb194921cb3af2b1579d1ca677db8e0ecc6d9b55da5d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m595",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016026.htm",
+    "title": "議員個人の紹介（高木 かおり）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016026.htm",
+      "sha256": "9eb6245371fc274a49f14e18b2922f76f1f551298b7f5bfd8d474804d7570745",
+      "contentSha256": "78190df4689ee02b77722cb09e2977f2d73dec46d6f85f700c87f8516fcffe75"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m596",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm",
+    "title": "議員個人の紹介（高木 真理）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022023.htm",
+      "sha256": "0a2ceef44089107ae1abba37b39c8e5db867265686bb08e078b3f9b3cfd5e908",
+      "contentSha256": "0056b7a2efc4ddfeee1cd0e12f4550562dee220d06e2e98fdf2be7a165a399d7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m597",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013030.htm",
+    "title": "議員個人の紹介（高橋 克法）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013030.htm",
+      "sha256": "ca3714b44394872bebc5352abab105bd12df88a2cd2d148a01846d2b15b1d79d",
+      "contentSha256": "bd313aed3e8dc9013f9499217e1ae999d0bef13b1f5039975e1d24444ff968d4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m598",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019026.htm",
+    "title": "議員個人の紹介（高橋 はるみ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019026.htm",
+      "sha256": "52bdf14bcb98fa70c7e64f215c1e648d02f0a731aa6c2892694123e1dd4ff087",
+      "contentSha256": "133699d0508be3fa5c4245b472e3a52b05f902ca9e4145acc2470fd71d601c1b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m599",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019027.htm",
+    "title": "議員個人の紹介（高橋 光男）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019027.htm",
+      "sha256": "b512ddb0352780b75a599600c91587ece8f416fccb48274a0bc63f5f65a9d7c1",
+      "contentSha256": "a747d4d37f3af10aa8f063d3419dbdf675e8beba7d85597e829143343ef90151"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m600",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025027.htm",
+    "title": "議員個人の紹介（高良 沙哉）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025027.htm",
+      "sha256": "e46cc172683e4d47c026add54cf20cc69b4d487b8274557b065de2ef2e5b2925",
+      "contentSha256": "42ddcf91c34ff2c43127e980dad55580c761cbdb6d0d5f4c8c9a1ee82c9eb535"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m601",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013032.htm",
+    "title": "議員個人の紹介（滝波 宏文）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013032.htm",
+      "sha256": "f4c238f2a837e742531034a3b7eb871a813bde97c32a275b93ad713e8105bfb1",
+      "contentSha256": "ddfcb48c729a0a3e568747e2bf8fece25439debc605eb3c9c11f93bbdac4445e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m602",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7017001.htm",
+    "title": "議員個人の紹介（竹内 真二）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7017001.htm",
+      "sha256": "a2c21027ae1d1e1660d4e0fd935d69b3c6dd60825605331ec63e42dddd23ff1a",
+      "contentSha256": "f8b225c90b53550584d2203dc399cc650ef7ab1820206dcbc3c005bc36bdd693"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m603",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022024.htm",
+    "title": "議員個人の紹介（竹詰 仁）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022024.htm",
+      "sha256": "ce31d007f983ce026ea30ce21c5c23b78df2b5c4dd60da1c06b61f9b12c95fc2",
+      "contentSha256": "4d216865d3e1b656b74d9287e48b75970632046417adde20733b7fecbf0de63a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m604",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010033.htm",
+    "title": "議員個人の紹介（竹谷 とし子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010033.htm",
+      "sha256": "dcf5f499142118a58e9a1a74861a602fba46f7d7adc29ac56bc6c605599435ca",
+      "contentSha256": "84022ff7287c38944c42966cc07603487cc07c3a87a0205661609c810427174e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m605",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019024.htm",
+    "title": "議員個人の紹介（田島 麻衣子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019024.htm",
+      "sha256": "bf25a4206348ee2aff79710d502b396fc8e6b811bfd6a1da4e5c81b498833e61",
+      "contentSha256": "c068751697ec2fc1f9152cc23430f5f354f4618a8ae3873c2e641f0ab9b252fc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m606",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016025.htm",
+    "title": "議員個人の紹介（田名部 匡代）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016025.htm",
+      "sha256": "c6d9e57271ddeecc9987809ae5e110450243c242df2ebf70d5c33bd67c4e89b9",
+      "contentSha256": "2f8630c728c476647c5c177b03fb90cd8f8a0fe93872b0b775652c91f7ae1cd6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m607",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004036.htm",
+    "title": "議員個人の紹介（谷合 正明）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004036.htm",
+      "sha256": "e761477d928348011191b83c6e6e5084b0a8c6ac4415276eec8e1e42a0feb845",
+      "contentSha256": "37c9b16397df6ae4ad50b77fd72b33ffda2d26141dbe139fe0bf1e8b8e08207f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m608",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019025.htm",
+    "title": "議員個人の紹介（田村 まみ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019025.htm",
+      "sha256": "e806f751aa92aa2b22e8fd55ff57bc4334b8fcaa2a87590ab199ed1dfe7288b9",
+      "contentSha256": "cb565b474910bfb0558c27b78b9cab723b6cd92d38cea28c80b6b529cc324c93"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m609",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025036.htm",
+    "title": "議員個人の紹介（司 隆史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025036.htm",
+      "sha256": "7a5fdaf3b24fd7d40321283661c3a112cdb1bfe9cff8ebe8dcb00531d7f552b4",
+      "contentSha256": "bec153e8a2ccbeb2142c0ff8abbd79fe4b7a9abeea2af994bbae4e2d9cf4f618"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m610",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022025.htm",
+    "title": "議員個人の紹介（辻元 清美）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022025.htm",
+      "sha256": "7b17017be67c461d8e3ad386077562affe188dbb1a9e1092e48435c866a9248f",
+      "contentSha256": "16edf99cf2c42c84b4b90034fd71bbe31596af229e72b2633b5de77e852a7663"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m611",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998036.htm",
+    "title": "議員個人の紹介（鶴保 庸介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998036.htm",
+      "sha256": "c1dbd277d21de8ba0d46f0c2ffb338c3224f4ec7d11ed5ea64ebeb8595460bc0",
+      "contentSha256": "b3010dc6986ec2fde3cea41253d751af60109041860ba6da81584bd3cbf311ea"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m612",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025037.htm",
+    "title": "議員個人の紹介（出川 桃子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025037.htm",
+      "sha256": "b025bb2a4e1c9502f21a027d4beee5a30ddc17b8f04972290695a01204e35644",
+      "contentSha256": "b8532e317490f61efa0bf898ca1ecc485784f17e54b7d6f4cab959e7c201c26f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m613",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019030.htm",
+    "title": "議員個人の紹介（寺田 静）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019030.htm",
+      "sha256": "1b6584ba7d6a794a6c84aef10d920d016dd02f3fecea97b6cad41f1974d4bbad",
+      "contentSha256": "22a7562cdf720a44ed547b2c61dcf8648a73788e9eb0409de853420d721db709"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m614",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022026.htm",
+    "title": "議員個人の紹介（天畠 大輔）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022026.htm",
+      "sha256": "2842c124d86dd99dd8a0daa065db94377cd19001f4282a3824a5133a3bfcc6ce",
+      "contentSha256": "2e5fd469516880152cff47689585e6b036657c42c8285024615d4c097ccb8315"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m615",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022027.htm",
+    "title": "議員個人の紹介（堂込 麻紀子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022027.htm",
+      "sha256": "0910813590cb337705d2a666ee0736d7d78b687aa53e7de8eb7f3cb1c71d9d57",
+      "contentSha256": "a36f39fb8f316f83e3bc43701c9b626a6c27c507832de1b52111338d358a1010"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m616",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm",
+    "title": "議員個人の紹介（徳永 エリ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010036.htm",
+      "sha256": "304e9e4a8bb965ba9957d7b18af277f9fe3d55f8d478eec756dd216d72e1a5f2",
+      "contentSha256": "4f1c2a17dc157ab11d83e3f33bed8ee2dc13dcc58aa03cc1aab32f9658f75b1b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m617",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022028.htm",
+    "title": "議員個人の紹介（友納 理緒）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022028.htm",
+      "sha256": "65bd9b06946ca097f93e619b157b8c5749b7bb9b60d1c493d4c0460bce767bcf",
+      "contentSha256": "ffd9eca3381ed6ee633cb6c8ab73ed02167b6bb64054337ad39c65ec0a6b7e3d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m618",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022030.htm",
+    "title": "議員個人の紹介（永井 学）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022030.htm",
+      "sha256": "f0665bf705b3b6f2917a94ca67c5e92b73317d8b3db5cd26c7b6ab6b7349dada",
+      "contentSha256": "e407e46c83885b3d83c12758dac20b9714014570fb914e154423ee3df7af3a6b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m619",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019031.htm",
+    "title": "議員個人の紹介（ながえ 孝子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019031.htm",
+      "sha256": "9ae9c776d7c735425e1ceb350ced607fe5bdd407626b1327550ba4a7ae498070",
+      "contentSha256": "f62b621f0e1fc999759b5e61a0c135ce0313b976cbec2c500173b9f074190956"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m620",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022029.htm",
+    "title": "議員個人の紹介（中条 きよし）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022029.htm",
+      "sha256": "e4eb624ab0151ab01433ee84c25b2adb9436997d8c640e35dfb5250e84a114d0",
+      "contentSha256": "a212cc92e08bc83cb1727a1f1e8585863e95b26de8f6ed63c313da0b3b7c4645"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m621",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5986024.htm",
+    "title": "議員個人の紹介（中曽根 弘文）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5986024.htm",
+      "sha256": "ab1ef656ce5cd1f5e47f96fce598c3e918118dbdb01391598d45a8aa907d5664",
+      "contentSha256": "9820471d8be4255d9a6c53f6bd8e6972b234c854002fb2606e46090c5c39cd2e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m622",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025039.htm",
+    "title": "議員個人の紹介（中田 優子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025039.htm",
+      "sha256": "76cad68c5f4ca5c892f7623f9977d12b29d8de114cfb593beb9c28273c6d0cd4",
+      "contentSha256": "e902595db8397a6b99e458f7a0bc1d782e364081f14d49ef2b89cfab4df3413c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m623",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010038.htm",
+    "title": "議員個人の紹介（中西 祐介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010038.htm",
+      "sha256": "37972cb02f4669c330ba26c4fab98a57a48a95fc77450ea198c66591b1e3050e",
+      "contentSha256": "798eb9a8be136927cebf5ff06b651fdb07cf7fbf05c7ce352bad7089dcf63ac6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m624",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007041.htm",
+    "title": "議員個人の紹介（長浜 博行）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007041.htm",
+      "sha256": "4d3268774c99fc740ecc39f94bbd50a9ac51808a260261e5d1ccf51f441cae2b",
+      "contentSha256": "f3fc830d7df468fa74ba588d236b076f82c6b7efcf4dad42c351d83061a73823"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m625",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025042.htm",
+    "title": "議員個人の紹介（新実 彰平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025042.htm",
+      "sha256": "847799bc8503b2a7aa02096bdf3a0e811d9738e4aef78312f5072c98e2c4c5a7",
+      "contentSha256": "abe1bd94e6e2fab71a9011ac77fddeb2e36c772c1f50901442167209f10fbb14"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m626",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007044.htm",
+    "title": "議員個人の紹介（西田 昌司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007044.htm",
+      "sha256": "4956fde0ad71b2d05c0e68b52a71e5bf3181839926abaf3c7d872a316a3a7c83",
+      "contentSha256": "397d5a3aaa5e70a8b8a9d294509a7b2681db3d9aa47e94317469bbd87d84db7c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m627",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025043.htm",
+    "title": "議員個人の紹介（西田 英範）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025043.htm",
+      "sha256": "fa2e6c344d273de5cd725078fce1143f1da0bd34264c59d67022bb2a4924099f",
+      "contentSha256": "3f12c867b58b8d9a767d89fd7f64cbc939260ca3b2cb208962ca066c652e5595"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m628",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004043.htm",
+    "title": "議員個人の紹介（西田 実仁）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004043.htm",
+      "sha256": "e668e4893ef328c911d314b9293ac512a1f9b3d8aaa947c92a5cd845456c3507",
+      "contentSha256": "ec5d378f09b271c801d9cf7740a22645ef30219dccda070e4c760cff5b528333"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m629",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004045.htm",
+    "title": "議員個人の紹介（仁比 聡平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004045.htm",
+      "sha256": "f140a57c73cfaedb00d62bec5554bcaf8db6587621b4ff3c1a0b03f1d7e7c541",
+      "contentSha256": "0a2f86effef170803ffe2d24687215608a3f8f3ee10523d213d981e3080147dc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m630",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025044.htm",
+    "title": "議員個人の紹介（庭田 幸恵）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025044.htm",
+      "sha256": "869af7dd2d080bea3d43f6d4984df1b7789394e5b78d253c5b491d0756716172",
+      "contentSha256": "4d4daf670d96c44300f1d2c9ea0b9b8fff037ef8db3df188b233db3396f74156"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m631",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001037.htm",
+    "title": "議員個人の紹介（野上 浩太郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001037.htm",
+      "sha256": "f3743bc7a05fbe1a7e4b07ff3e918f7e829023a5c73adef892bd75f80684fb08",
+      "contentSha256": "660fcc6e8810661f420e4f94db8f78f4da986f0270853151b6951fd832fb118f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m632",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004046.htm",
+    "title": "議員個人の紹介（野村 哲郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004046.htm",
+      "sha256": "f6bc8d912dc333447cef7290f1d39257a16247ecd9ab6d17669def2b8620e0ef",
+      "contentSha256": "74d5e24fcb0f622e5b4edc83f45e63d422b53d4af558601dbcc0e0c57d0ea068"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m633",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019032.htm",
+    "title": "議員個人の紹介（芳賀 道也）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019032.htm",
+      "sha256": "c31bc9d843ffa97ae878f1d8e4229a8d31076475782373749abd1b5ea217decc",
+      "contentSha256": "ce7df336fa0b064ce0985048f87457aac4655d5d434b31201c33f41a3d796ebd"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m634",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025046.htm",
+    "title": "議員個人の紹介（初鹿野 裕樹）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025046.htm",
+      "sha256": "d73301f1c1f51752a48e61f62dd47499d78d7e0a63ba4952f85dd74c60da8446",
+      "contentSha256": "b110a8f629639aa2a2efcd8d1e981e4638890983745afbfdcebd6309f6551349"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m635",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5995054.htm",
+    "title": "議員個人の紹介（橋本 聖子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5995054.htm",
+      "sha256": "3f00ec32668cdad745b9eb2d6594cc3a1193b6acdab3098d284130a3b1816661",
+      "contentSha256": "2b2375926627a29a98c7171d54508f79a8e87fb587199f91f1da4b24edeb2326"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m636",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010043.htm",
+    "title": "議員個人の紹介（長谷川 岳）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010043.htm",
+      "sha256": "0c0c39173fe08792fbf2855cb5d7c773a70d10e83ebb2bef3796b9883430a37f",
+      "contentSha256": "4bada81feff538683f118c55fb7ade0cf1b96d7c0fb7390de5392af68abc5817"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m637",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022031.htm",
+    "title": "議員個人の紹介（長谷川 英晴）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022031.htm",
+      "sha256": "8cb31095a27dcdfaed337a4fbb3f530d5efd7ec6805a5ba1285bb8e3abc3bf9f",
+      "contentSha256": "b4a22ef8a00b86890edbec6c40d1bb4c7f48ca4c4dd087956e3d5f66ac492f40"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m638",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7021002.htm",
+    "title": "議員個人の紹介（羽田 次郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7021002.htm",
+      "sha256": "6c761ca8cf4c2c6680685097e754f4b23a13f1f6724c8986d5f3b7aeed84e6ae",
+      "contentSha256": "4e6541dd51ad857402e546ec8c679c92f06000950602912b20b07e14cf9af47c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m639",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013044.htm",
+    "title": "議員個人の紹介（馬場 成志）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013044.htm",
+      "sha256": "1e1b8a736480ce997cb52ae8e677be928cbedafb9fbb1a60d1b56db403bd078e",
+      "contentSha256": "75281f6148b1d93c29843284e2e28650e30a09b5361c1805d2e8d3493f357194"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m640",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016032.htm",
+    "title": "議員個人の紹介（浜口 誠）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016032.htm",
+      "sha256": "5ed97763a130a907dab64a857fe081f30b9ede8725ed96c4918219730e356e6d",
+      "contentSha256": "876c288fb89df934f7067652a19da7579d801c47d109d29ebdd04a945d8a34dc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m641",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013045.htm",
+    "title": "議員個人の紹介（浜野 喜史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013045.htm",
+      "sha256": "cb847fabec890bb0d2987699d7980d66ae88163357508ade82dcbfb1691291a8",
+      "contentSha256": "b3ed98d040643a3a50406acd918128b5080bdbc9994750fde11d775511a5901c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m642",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025047.htm",
+    "title": "議員個人の紹介（原田 大二郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025047.htm",
+      "sha256": "9795a9f3b9cc4e1c31ee1ad7e129006f04af61cc2795f5b98d745852aa0f03b6",
+      "contentSha256": "0e7ea51ec3417fb8230670e484a902e011e34695018dc1269a744df763dfa10d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m643",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025048.htm",
+    "title": "議員個人の紹介（原田 秀一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025048.htm",
+      "sha256": "d46b8c038c1fcc14e9af2fab1cc2ced2dde860f1f9cf5e44a8197c858c3fb174",
+      "contentSha256": "8859c449f74bd9695ecfe61bb9916d4fcbc38debe2fc3552905a583371da85ca"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m644",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025049.htm",
+    "title": "議員個人の紹介（東野 秀樹）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025049.htm",
+      "sha256": "ff5f6df2acd4b659373eedd4a0d6ff0327dda96ef7d91989b5ca02f80d7e36e7",
+      "contentSha256": "43c197e1b3173ed69da42820e3a4bb608d20481df0064292630820853a06747c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m645",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025050.htm",
+    "title": "議員個人の紹介（百田 尚樹）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025050.htm",
+      "sha256": "5663298365be13382cf94ad6f3755c43b388080188ca1ba2b9c8ae7abfd14fbb",
+      "contentSha256": "e9fc40db1fabd3eac4ddab6e2d51eb2bfde7210e39bc885feb96c8d58778d87f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m646",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013046.htm",
+    "title": "議員個人の紹介（平木 大作）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013046.htm",
+      "sha256": "0d05b8490c8a94c8ca4acb1d02e383cb053793f4c5fbb31bc2b975fa13e7b55c",
+      "contentSha256": "98141836da9d2ad057484d10bb40990e5bf22b9f3429f02d0da461c2ee15da8a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m647",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025051.htm",
+    "title": "議員個人の紹介（平戸 航太）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025051.htm",
+      "sha256": "df3d0e6245ca9cdb047ff4dbe98f4ecf7cd1e88fb6e1cffb393c0a83eddb2660",
+      "contentSha256": "5f2410c937a535d8c23ee28c77db73be0285b9f683913a6146d1d34da35aed40"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m648",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016033.htm",
+    "title": "議員個人の紹介（平山 佐知子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016033.htm",
+      "sha256": "fbddab39915e7b25cc1ca440a83663f25087e0ed86e8b694eb64e543b34c4b47",
+      "contentSha256": "9a4f6a9295c6abc648093393fd51fcb563a3e914abcc1fc3661fadb95ca30e11"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m649",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004050.htm",
+    "title": "議員個人の紹介（広田 一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004050.htm",
+      "sha256": "fe9ec5ddf5b5dc5b5174b1125856d0e51a6b6c8e0a82053819b1405505596acf",
+      "contentSha256": "d1475838db6b590e22f609524fc4ec4e607a454fb33791add04aa6bf14750b5b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m650",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010045.htm",
+    "title": "議員個人の紹介（福岡 資麿）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010045.htm",
+      "sha256": "1f26789a2ccd74b849f67e26e8131644ad52548eb2f6b4cd912b2d0f7ef63796",
+      "contentSha256": "145f3463a530faee6eaa48ffbdf64da4fb54f32f7a800dab1e2b74a0b578b58f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m651",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025052.htm",
+    "title": "議員個人の紹介（福士 珠美）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025052.htm",
+      "sha256": "2cc8c3d4fdb16dfd582d2f6f393d79df23097247ea43d25226cd13a5ab96f808",
+      "contentSha256": "c060c7932449b64d038391830eaf2dfdab74ee2ad2ab7263840e6445aa6de65e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m652",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998049.htm",
+    "title": "議員個人の紹介（福島 みずほ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998049.htm",
+      "sha256": "5cf91ce665aa8e2dbb9aec11aea83fb4d5087808cbdf2eed6f7a39eed52131d5",
+      "contentSha256": "70df80442bf0eb8a5e3fc7f7b03335f2d51709a2a5963dc23e0620dd9de294bc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m653",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998050.htm",
+    "title": "議員個人の紹介（福山 哲郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/5998050.htm",
+      "sha256": "c1fabc77462875d3515214415592060c28dd77a4b2eacf920ead08fa2ac42a5e",
+      "contentSha256": "887c12541958abffa126b3f287d06482408a2c55b070020381be528eedfbf7ad"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m654",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025053.htm",
+    "title": "議員個人の紹介（福山 守）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025053.htm",
+      "sha256": "7e992080068359f4f5116f4b1d10991cafa5adca88e588e6ef71495324893f0c",
+      "contentSha256": "5abf3ab1023fab6d3fc01cc350d416d14c27a171c7b6762a8dddbd729771beb4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m655",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022033.htm",
+    "title": "議員個人の紹介（藤井 一博）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022033.htm",
+      "sha256": "428002c0a7d60273bb3d308f316c5ae6c10f584496ba7aa86628c74092405ac1",
+      "contentSha256": "4c296ad9e38d6610ab9fd399631cab9f0d489a99e060b7e657fcb7aa0892dfa5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m656",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010046.htm",
+    "title": "議員個人の紹介（藤川 政人）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010046.htm",
+      "sha256": "e5af4cdea20f2d200125e12ffd81f66e4d9db2d53fdef40b2a405b678dbb3b92",
+      "contentSha256": "97354edf6e0803d2f2221dd278521055ff0e895877b132be6b83792ad2fb93b7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m657",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016034.htm",
+    "title": "議員個人の紹介（藤木 眞也）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016034.htm",
+      "sha256": "6ee745d9344142431c05d7cc31cff23a104e52bc801300e03298abf7de65bf5d",
+      "contentSha256": "6da2059da5558fcea35d282e2835aa346028f705cfa16258aff7f2d555a235cb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m658",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022034.htm",
+    "title": "議員個人の紹介（船橋 利実）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022034.htm",
+      "sha256": "095ba4ed7b732a7c2b29c46e0df8903ea395c4feab39a34a03f4a6e70d08bcb7",
+      "contentSha256": "11d6a3e3a3b2c477ff97ed6b2584ba7ec04692801b87e01c8e4fd95d094a36c5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m659",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007052.htm",
+    "title": "議員個人の紹介（舟山 康江）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007052.htm",
+      "sha256": "c1fde1beed35160cd9727871bfc8eb18d80554b46e299e61d493e6e977f629db",
+      "contentSha256": "e06cb2510b5d2188599db170435871446e62ff632cc84ded78ede158f5b4bd09"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m660",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007053.htm",
+    "title": "議員個人の紹介（古川 俊治）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007053.htm",
+      "sha256": "4228ea179c35b718424a7415baa0c104f3fbb27567ffdb264cfdad2dc9966d88",
+      "contentSha256": "b85f4725c62ad53abf3a8e36d72da7e3853783a4c29f0989e91e37d2f7840eb4"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m661",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022035.htm",
+    "title": "議員個人の紹介（星 北斗）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022035.htm",
+      "sha256": "72e59fe2e304144531bcdaa6aa082f0a11c26f462f31093eaf996e3ffd62e825",
+      "contentSha256": "e146d4db5a847bf7b7ac963348ee8ba6b2c6b368dd36074fba421343eaa3b285"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m662",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013048.htm",
+    "title": "議員個人の紹介（堀井 巌）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013048.htm",
+      "sha256": "b09f1624d9b14a376f03b893e0a3e56cd5e2bffd11ad3765d9160c716a85ec21",
+      "contentSha256": "4a05867f336b34e73f70f7dc8d0056d327c4dc216d9e9d34b1d249c35fa87ca3"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m663",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019034.htm",
+    "title": "議員個人の紹介（本田 顕子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019034.htm",
+      "sha256": "f241783be0110cb64666c571e23c9e5101fe7931224af4ca3b3b2e802dcbacc1",
+      "contentSha256": "6510dc59a4ad4e587c6d0ee7b751fcd3fda5c93a692c2651ba82ef75bbad228f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m664",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013049.htm",
+    "title": "議員個人の紹介（舞立 昇治）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013049.htm",
+      "sha256": "5d56a099b22a9e7326e7c8d69e78fb7012a41725e69fdc4361bd31cdb14d9171",
+      "contentSha256": "68dc32d06b34883e5d3a71bee7dce9f1b30fbee8a333dc4616fcd52e710b4d23"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m665",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007054.htm",
+    "title": "議員個人の紹介（牧野 たかお）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007054.htm",
+      "sha256": "8d4c678d7cba3170d865252a8ed346fbcc9da016aa4eb352c2ddfb78a47e54a4",
+      "contentSha256": "335a959eba9c087ff05d6b834f20475016c450f1788e65f4520cc18a392399a5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m666",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007055.htm",
+    "title": "議員個人の紹介（牧山 ひろえ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007055.htm",
+      "sha256": "900b2c4e76d8fd2ac1c620921a11a076e0af30faa3804432386238b5ced5b28a",
+      "contentSha256": "b802f7d85dcf41ed75df44c8603bdc9e86e1211d23a38fc5f47aa2177c1dbf9a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m667",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016035.htm",
+    "title": "議員個人の紹介（松川 るい）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016035.htm",
+      "sha256": "8897e86aa2f732340b45a23f236104b2a8433c47444d3356b54eb03c5adf3d31",
+      "contentSha256": "51001309441b73440a67e62c9889f2515d48433b0bd627aaa3ab6b56516739c2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m668",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013050.htm",
+    "title": "議員個人の紹介（松沢 成文）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013050.htm",
+      "sha256": "71b6a324d5bdb2b83e1e3cedac81172698895b8b2935e57055afb01d16deadbb",
+      "contentSha256": "08bc9fee91bac7ac8da804526f0a89135d8db536e3ff9958fba9a39eb02033f5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m669",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004056.htm",
+    "title": "議員個人の紹介（松下 新平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004056.htm",
+      "sha256": "12da022cb7583c663def1b69232e1b51ef1f4c9ba2c032f5743a1f925b4344da",
+      "contentSha256": "4076eb33391ff81fa23ae5c80dd12e4ba37941624d095d2602a1f66257a06262"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m670",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025054.htm",
+    "title": "議員個人の紹介（松田 学）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025054.htm",
+      "sha256": "fac0ab42de91960e63793ccebdc70a7d8f61160f5e59709df92804767cf45aa5",
+      "contentSha256": "c57d6ab9bddb915c12a1c8c05149b05c1a9d0af678a874a737a96003ce717df9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m671",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022036.htm",
+    "title": "議員個人の紹介（松野 明美）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022036.htm",
+      "sha256": "9436da4b8ecb7659baf98257f5a759b2ee5ab984f540cd1153615e7fe3daf69c",
+      "contentSha256": "77fbef491cb18d0c4e82015aa870a9abe90404118fe8cb858345c63d11d303b2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m672",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004057.htm",
+    "title": "議員個人の紹介（松村 祥史）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004057.htm",
+      "sha256": "b2713ae369c7d6c71ec2299135b595af40e8b99c3940e78e6b11e2443afc1e65",
+      "contentSha256": "4bd1d8ec003482850a5ac3a6d36892a2b44fd24baabdcab85f978444dc318cfd"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m673",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001046.htm",
+    "title": "議員個人の紹介（松山 政司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001046.htm",
+      "sha256": "a2e2e4168c80c6b3a1d3bdb382a816b2c11409faf1b3dcd16f5b72ef0ba539ec",
+      "contentSha256": "56dbb55ecf2f8d99d93062ea1dc059d63ecd56442c4bea6943dd68de5187fa06"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m674",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016036.htm",
+    "title": "議員個人の紹介（三浦 信祐）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016036.htm",
+      "sha256": "d0bdaa60414bc30bd95f8a00fabb0c568f4f1c6b8403025f0de60dc71fdbe507",
+      "contentSha256": "4f45739c01d9d532bab5a21eb131cb30d06268870b69ea1c03eb5142c0dcb9fa"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m675",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022037.htm",
+    "title": "議員個人の紹介（三上 えり）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022037.htm",
+      "sha256": "6cbee5f127f80ce5d3e0ffb1cbb8e70548b141942122470279e07f5a383a3b56",
+      "contentSha256": "e21b3c6e5b786dd3509aaa808aa506ee153c36fed76180130c35ab3c34aabf1f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m676",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004058.htm",
+    "title": "議員個人の紹介（水岡 俊一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004058.htm",
+      "sha256": "487c5017ddf5cbc85bcdd69e32d09ed6eae577a8ae5c93a5c03bb2bc1d8b5e3a",
+      "contentSha256": "1e8bc91824b8a09401ad4f21b27f83737fea689df2bf0323b3eb9cb5c20b18a6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m677",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025055.htm",
+    "title": "議員個人の紹介（水野 孝一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025055.htm",
+      "sha256": "a0c3e7f8d30a0fdc4b195b6030a07dd762d4aeac6b235707ab86aade17449efd",
+      "contentSha256": "cb1ecf0a9bc95609b0fbbc7c6ee66441155beb4bfc6845a870e7c6270a68f688"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m678",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010048.htm",
+    "title": "議員個人の紹介（三原 じゅん子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010048.htm",
+      "sha256": "d6e534779417ee9c19eaf7305be91c5e8dba66d46cbf0d3d91c0b8dc6ccf574a",
+      "contentSha256": "289261fa4e508c9011b695ebed4164190bf35ba4b97cce1d00621f8a4bcf7df5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m679",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016037.htm",
+    "title": "議員個人の紹介（宮崎 勝）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016037.htm",
+      "sha256": "25d1ae01e3b0682877c230c7e21b90fec85a6350c2a63bc73777f5e7469fcaac",
+      "contentSha256": "60b5030433bfa78c873207146d15679646791a7c3f6658dca1639b510530ca0b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m680",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010050.htm",
+    "title": "議員個人の紹介（宮沢 洋一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010050.htm",
+      "sha256": "304a72f0a264fb154d607ae6a62947aa314a3ce58cf345f1999da0d27be29d1a",
+      "contentSha256": "d8e572f7c91067b91586fccd74a89282cf6b4c1ce49ded303b414bf72026e34b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m681",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025056.htm",
+    "title": "議員個人の紹介（宮出 千慧）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025056.htm",
+      "sha256": "1358ea2a5ec8abdb9cc7088b94ad7f5573f74fe567dbd7e81c537558e101fa38",
+      "contentSha256": "866505c075f6d8ab65bfe88fa5a997d23d89fce7dc57e9e58b47a7295ff4f57a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m682",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025057.htm",
+    "title": "議員個人の紹介（宮本 和宏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025057.htm",
+      "sha256": "69e9f6ea3048fbf8bb5bcc78f8cd978225037948bda330421020712e2a62419d",
+      "contentSha256": "8cd1a878861c331feab8673ba9d978a197832d6b6b6ce452ca1f1e80fa726844"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m683",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013053.htm",
+    "title": "議員個人の紹介（宮本 周司）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013053.htm",
+      "sha256": "3e47d104feb54e5b594521d8fe7bc039ddc5d36c731149513b8647fc505daeca",
+      "contentSha256": "f04c79ec5097bd2a10514eef1d212b91c7646604d2eb6c92e673f2ab91b02227"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m684",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022039.htm",
+    "title": "議員個人の紹介（村田 享子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022039.htm",
+      "sha256": "aee0584a50e2c4ff594baf62836526e24233a70781cb5cb33525e414e6f22ab9",
+      "contentSha256": "bf68094eadb1dcaa14806ccaefe1f01510ce586028e71335ddabaf1190f2f25a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m685",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025058.htm",
+    "title": "議員個人の紹介（望月 良男）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025058.htm",
+      "sha256": "b18c4b194bda35faed43d23ad52e1577add2985bbb0b8453f2d7bf45fbfa63c5",
+      "contentSha256": "b717dc496635eab506dd69c640c1dcd7391266cf385113a86774e9ef5345d44a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m686",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007061.htm",
+    "title": "議員個人の紹介（森 まさこ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007061.htm",
+      "sha256": "21033629afcac640d4673594d7ae6f950048e69e23cb6eae9c6de45d2379d4bb",
+      "contentSha256": "9b7627a220d7d785d74396b5ea0881bc4a369731b7377f88c597a9aecd3eeb9f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m687",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001047.htm",
+    "title": "議員個人の紹介（森 ゆうこ）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7001047.htm",
+      "sha256": "e976d2b95cf2b0c52d1843fb40d9a0385a43e994d2935d606896c54c34c6d273",
+      "contentSha256": "c34decda7edc188776c9c551525aab767cd60739953c4e48542b33a52506b744"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m688",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013054.htm",
+    "title": "議員個人の紹介（森本 真治）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013054.htm",
+      "sha256": "9d56efaef4433c2ee9ad46cf7a42ce5717a1f9da82cc7ed369206201eb3cf267",
+      "contentSha256": "77d0f9fc0d83a279bf1e3556536273654d1df1e7ce0c042af7b38e826a8f54c0"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m689",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025059.htm",
+    "title": "議員個人の紹介（山内 佳菜子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025059.htm",
+      "sha256": "6f841e30865429dc915c966689c86f2a3a79fd62abe17668d27e84f2e085da3c",
+      "contentSha256": "3d7bab607aa6d3f03bce489f19c685966ee96554895656a0760668267784481a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m690",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013060.htm",
+    "title": "議員個人の紹介（山下 雄平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7013060.htm",
+      "sha256": "69468131b40b37b81ffb03d33d2279e0ea78993179b9ff642d295ce1a63e3ce5",
+      "contentSha256": "5fb727f0f84fcffdae24e71b1f822374147f2e875c009b395ad1e35d2b28d884"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m691",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016042.htm",
+    "title": "議員個人の紹介（山添 拓）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016042.htm",
+      "sha256": "2040dd0af6adeaa54a0b8833f7af763f1911bb66f6ba223d6bab8a7e706579d6",
+      "contentSha256": "91f19590271edf697328a7072e4076f266d9ae712e7ac05aadeee751eac83915"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m692",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7012005.htm",
+    "title": "議員個人の紹介（山田 太郎）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7012005.htm",
+      "sha256": "27af57e83c6b789d470da57705f687ffba5c89307d20862813a416933761dcb9",
+      "contentSha256": "1e8de6ac7010a013d96fe4482dcdbb62506aa3d91afefd1936bcdb521261b23a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m693",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016043.htm",
+    "title": "議員個人の紹介（山田 宏）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7016043.htm",
+      "sha256": "5a2b750d30949858813fa0fd6d9ceaee165c23ef8a354d2b1b88034c8c7e83d2",
+      "contentSha256": "8a3ef7f038987417225ba408efcfd083d54752bcf4b20dcc5b21b990b7d281e2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m694",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025060.htm",
+    "title": "議員個人の紹介（山田 吉彦）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025060.htm",
+      "sha256": "5b8f9926e68960dcbb7deba334478bac98ca047f829cade5e18af3cd200124ea",
+      "contentSha256": "51aa5df07913f25bdbcc58fcba83ff3dc80ca6d9973b227e14763737a5892ee1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m695",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004013.htm",
+    "title": "議員個人の紹介（山谷 えり子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004013.htm",
+      "sha256": "324138f6b169216a4e8efc3128706b9c5186a7f06abb557cc3cd6a80c4fc9e95",
+      "contentSha256": "dc8fc55512ab6f9e0b287d3a67508f7944ef96e310d434d5e901902491b3d6e5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m696",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025061.htm",
+    "title": "議員個人の紹介（山中 泉）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025061.htm",
+      "sha256": "13fc6148c2f9646536ac60994c5f245f621e2aa061222d686075f80e02fcde8d",
+      "contentSha256": "67932b5c4f7352ed8db3345ad4ba61c68767837777a6abbeecb4adf0582bcc4c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m697",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022040.htm",
+    "title": "議員個人の紹介（山本 啓介）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022040.htm",
+      "sha256": "a62351d9f463485ac788bc3217b3613ee0575b2bdf0c882488da9acfe9130d96",
+      "contentSha256": "b45b293b7fdfb0b0cf6761b1761887c620badce502baea93d19d1cdb584bc96b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m698",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022041.htm",
+    "title": "議員個人の紹介（山本 佐知子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022041.htm",
+      "sha256": "0d0f041f20990a9e06a29585c66d904be1af13392415efaff785096ca1b77333",
+      "contentSha256": "238f66c2742fb72ad2000f35a993693ceef071a2faf382823416755b8fc7f860"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m699",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004062.htm",
+    "title": "議員個人の紹介（山本 順三）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004062.htm",
+      "sha256": "0a6b7808787d7b455f5ec396d6a1ee604e357b1a86909cb0c8e45b19d5e7e5bf",
+      "contentSha256": "217b77244d47086cf4f71c4a1948e6cdf3460cceb9a95499849cbc6a2607df0b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m700",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019040.htm",
+    "title": "議員個人の紹介（横沢 高徳）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7019040.htm",
+      "sha256": "f4457bcaedf60e202e03a96c471fe3df152a4fb5dbc91f3d8af721d977cd8baa",
+      "contentSha256": "3a3d0511c4bc96f51fdf5a6d4f9cb63b234bb464f157ef317758dbc6d782855e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m701",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010052.htm",
+    "title": "議員個人の紹介（横山 信一）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010052.htm",
+      "sha256": "0b7ebe2ececb7fbf6de1d48b8ec17752a699e347651e9e04bc0a50ae6f57a0b2",
+      "contentSha256": "b8a4271afa63e69bc5613a6e9ca568377c394e16e693bce93920a580fa696cbc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m702",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022042.htm",
+    "title": "議員個人の紹介（吉井 章）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022042.htm",
+      "sha256": "4c234b8a53d497c18a22b96ca266ec331d7608d927ba9db4a6879cf4f58d1a11",
+      "contentSha256": "84be80f88fa7ddd097b2717f47aba6f75dff09e08c69d1b865d12d6ea88fb1d5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m703",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007071.htm",
+    "title": "議員個人の紹介（吉川 沙織）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7007071.htm",
+      "sha256": "844570307ba4d665bb0cf8b2cfacc41c8d0962d51ec684ab91f7f762dd7be7d9",
+      "contentSha256": "9bbcfa21c44089eb6d6d7117e959953599a79c6832e1708ad69fb21689d966a2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m704",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010053.htm",
+    "title": "議員個人の紹介（吉田 忠智）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010053.htm",
+      "sha256": "b5039f0af2ea414e53bd867ef518521f729a13a87a14e1c5dc01cab8de980513",
+      "contentSha256": "8a323f44dd07ecbe80dd4ed996d691bfed87f81e12b7520b6af72fbb8722c24a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m705",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025006.htm",
+    "title": "議員個人の紹介（ラサール石井）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025006.htm",
+      "sha256": "e0015bbcd55d2f52cb4a0e89ba52c219515a7e4f080e95c521d278a21924636d",
+      "contentSha256": "9637b906b28e81f4cad6191822f1611b00cca45ba80f1a0f9f684e65aa051162"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m706",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004060.htm",
+    "title": "議員個人の紹介（蓮舫）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7004060.htm",
+      "sha256": "7ee002b5639ccb10ed584030ea76191e29c16f63542cd0cbe4203224625e5224",
+      "contentSha256": "9690ed744f3eb3e086297f6c5d365af4d874a0bb0dbdfab2b72f48b8ff40c709"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m707",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025062.htm",
+    "title": "議員個人の紹介（若井 敦子）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025062.htm",
+      "sha256": "77e61e0384047e58cb2874d3e97bd59bac973c1114e324d0e7d7c6bcd1988a0a",
+      "contentSha256": "2748b055793f573f53866eac27f5b7974daa82df0a036149f4bd97e80327f44e"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m708",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022043.htm",
+    "title": "議員個人の紹介（若林 洋平）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7022043.htm",
+      "sha256": "03deee52175dec8fcb6d89d03849439f1027d99e27cc9c6d09b7bab1bf10697f",
+      "contentSha256": "f6c2ffa59ac878255e74838dc08a416d787b0dc817af65dc575d2d620da269bd"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m709",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025063.htm",
+    "title": "議員個人の紹介（脇 雅昭）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7025063.htm",
+      "sha256": "86034fc66ff751796de7a8551cf2d439f539fb7274d1d5d784d0ad8b892db09d",
+      "contentSha256": "eec3bf75e681cc5682bec184e8d8ca7e09f9027119ae7ecbbbe403d112a6dfaa"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-profile-m710",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010055.htm",
+    "title": "議員個人の紹介（渡辺 猛之）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/profile/7010055.htm",
+      "sha256": "d443e1c780d18ba938499dd638f5c64463c66fb96e4d72414b5188e32615880b",
+      "contentSha256": "4d0e71d54361e7117c44d5f2d67743ba08bba0415a4d05b42313fe211dffa73a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-yakuin",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/yakuin.htm",
+    "title": "参議院役員等一覧",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/giin/222/yakuin.htm",
+      "sha256": "7a8814802fbeebbc719dab1505cdd2651097a40a10625a29c5db6aca9ae68017",
+      "contentSha256": "71d5e33989d70c9c67b82e4c54fdfaf8677eac2b3449e1c94fabcbf5d4e2f964"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-index-1",
+    "url": "https://www.sangiin.go.jp/jpn/gikai/kon_kokkai/iin.html",
+    "title": "委員会",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/jpn/gikai/kon_kokkai/iin.html",
+      "sha256": "9405fee1bf800afaccb69a4e99e8a6040627004118afda33ee863a0bc3679783",
+      "contentSha256": "7346e6b020e2581f365e2d12e110f8c2e7ed4d77c53b96c92603bff44294241b"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-index-2",
+    "url": "https://www.sangiin.go.jp/jpn/gikai/kon_kokkai/cho.html",
+    "title": "調査会",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/jpn/gikai/kon_kokkai/cho.html",
+      "sha256": "4844c65afb2b5256eb16ca13b773c3a9448bce7dafefa14c5e87814831f576e5",
+      "contentSha256": "df3c84a4ada253915708a896fb98e5f4de12ed96a9de469eb9ead9dd17c1bdde"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-index-3",
+    "url": "https://www.sangiin.go.jp/jpn/gikai/kon_kokkai/ken.html",
+    "title": "憲法審査会",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/jpn/gikai/kon_kokkai/ken.html",
+      "sha256": "dfc8320e0a2bf325f45cf2003eb7b0371aa52b95088c0ac62c41916fd7e1d512",
+      "contentSha256": "02edd206fa4a573dda9f9ac37a23c8c897be7bd7cc60122a5f25ebeec15bbf6c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-index-4",
+    "url": "https://www.sangiin.go.jp/jpn/gikai/kon_kokkai/seirin.html",
+    "title": "政治倫理審査会",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/jpn/gikai/kon_kokkai/seirin.html",
+      "sha256": "ba6aedf2a157c19e364227bebe8ad6c83f9d5b28166767c1f0e59c6d9b070ce8",
+      "contentSha256": "63d551287a1d8769dbfc03c0899990f1446c53dff89b94d3e4b7a4c7d30be548"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-naikaku",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0063.htm",
+    "title": "委員名簿（内閣委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0063.htm",
+      "sha256": "d83ed94d700fcb2954d96986d19d6fbca61d5633f70bbf7c62c458de13ae5e82",
+      "contentSha256": "eea88ba85e0f406eb125c947e4c3c8d2c86cccf504c0c31b5c6f0c34d17e11f7"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-somu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0064.htm",
+    "title": "委員名簿（総務委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0064.htm",
+      "sha256": "5ef93e01a8a4d6134e5de0212dd458b345d3bebb9cd329cc8b4a28da9bd80768",
+      "contentSha256": "fcc87917452061b6861228a2857e20b8cec91961686f4e6cd08a71447b7371bb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-homu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0065.htm",
+    "title": "委員名簿（法務委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0065.htm",
+      "sha256": "b41a17660b8a5de216c7f32162251d96ab0077557faf6195d168b5eb17be7bce",
+      "contentSha256": "8210a2f49621d58b03a1c635969f55e82d1fa720a8ba014ba11842e0a39e6ab6"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-gaiko-boei",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0066.htm",
+    "title": "委員名簿（外交防衛委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0066.htm",
+      "sha256": "79284662cb4dc50f2603aa99d7fc3b2e04dd9dffb1dd858115f56eab451dea0d",
+      "contentSha256": "6c5619eb4620fde26b10b467b38634c24f36cec485b6e4de2cb249a08d21a2f1"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-zaisei-kinyu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0067.htm",
+    "title": "委員名簿（財政金融委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0067.htm",
+      "sha256": "1a47c48f7ff8e6abd2ea6a8e34fc0f1ebf561cba190063266eb3a9bf141b2e5f",
+      "contentSha256": "682bef77b014a6b76519fd8fe4b46deaf840302b0fc61a479d217bffc3b099bc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-bunkyo-kagaku",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0068.htm",
+    "title": "委員名簿（文教科学委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0068.htm",
+      "sha256": "a944925e61f1734dcfc5d1c54f65ec787106d0ab6aa0b2fdb7235d0ff29f25c7",
+      "contentSha256": "0f7706f99c5cd3ed3ccb7d71e85f9f087349206f6d1c10e7a6be36ad3d33e7f9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kosei-rodo",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0069.htm",
+    "title": "委員名簿（厚生労働委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0069.htm",
+      "sha256": "86af9fda095c4191be14f9e9bd8738c5c501b37716bf6f6c523a82e94a8765a5",
+      "contentSha256": "2d6094d24258ecadec8980f51e006abed8ef7a2ad737eac6e36ec3bd167c6d1a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-norin-suisan",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0070.htm",
+    "title": "委員名簿（農林水産委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0070.htm",
+      "sha256": "3e342bd7e5400862d200e5dc23b37e58a10eac1b482072f66cb2ff9e952aa0e2",
+      "contentSha256": "f5ee27790c211a80b281e48196bf950cb45fc096e127bfe8ef860f808f354092"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-keizai-sangyo",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0071.htm",
+    "title": "委員名簿（経済産業委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0071.htm",
+      "sha256": "742dc728298c11b1d722ee918bc095ed2ae42886b63c4ac9011480d01a155b2e",
+      "contentSha256": "c4d6174845ff4282ae9f33aab037f0e5a60cebe7101ce4795812c66b0f07b499"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kokudo-kotsu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0072.htm",
+    "title": "委員名簿（国土交通委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0072.htm",
+      "sha256": "05c8a14965992d6665407f8d10295beae787eef9522cfbdc5959fb1613892b01",
+      "contentSha256": "2f814ca080f13aefd47f172569e9dced72fe814a8ca3beec263d9ed9a34cd6cb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kankyo",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0073.htm",
+    "title": "委員名簿（環境委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0073.htm",
+      "sha256": "414c5dec4769f37bde63471ea9a49eecad1af2ececee23b9c322d2d80221a06b",
+      "contentSha256": "82e17a6e1a1d303b3c0f0051e86e91f4be5dc68b5a5cead3706047acdd2d6278"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kokka-kihon-seisaku",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0062.htm",
+    "title": "委員名簿（国家基本政策委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0062.htm",
+      "sha256": "1c49d14f6468f4c0b268d58b6185e88de376af470b3857f4df6d93c47a8aed0b",
+      "contentSha256": "5de8edc63c8fc0d7b41801d95d86d46a84606df0f9311c25283cc9e1afca2a5a"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-yosan",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0027.htm",
+    "title": "委員名簿（予算委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0027.htm",
+      "sha256": "1b48068017227d910e1702e3952804b0ae454999b8a7425d4b9318f7208e0a19",
+      "contentSha256": "2ab810e19d9e6cf2359ed91de269f29d88d1dfa3de5c1fd89726d2ec137ae5d8"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kessan",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0028.htm",
+    "title": "委員名簿（決算委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0028.htm",
+      "sha256": "e85ad6a64fb1b7bf3defaf3dae9fc30b4c74fde8ba6e0cc331a1b31352c19a20",
+      "contentSha256": "51c456bbc383a416ce368ba5e6cc066f81624db464d2e2b20feb2d8d3c77964c"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-gyosei-kanshi",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0061.htm",
+    "title": "委員名簿（行政監視委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0061.htm",
+      "sha256": "e1d1fcb46a3028c3c796c793a400d5083dc368cd5a318c142601283261d11d7e",
+      "contentSha256": "b30c4a019c867d497371a634b5e3697a5832a0ab3534a2ed7e8cdc010d6762ba"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-giin-unei",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0029.htm",
+    "title": "委員名簿（議院運営委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0029.htm",
+      "sha256": "fdd906de46d51db55ce2059156614690911c2dd760d425644974404ec8d93c37",
+      "contentSha256": "ab061f7fb4991f6c1f0f3516c37723366de359df4d29fa7bbb0138a8751ac8bb"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-chobatsu",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0031.htm",
+    "title": "委員名簿（懲罰委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0031.htm",
+      "sha256": "73acfdc9617add1d61d9db4afff2acced7ec3a00a6358e6a6dd77ddc9ca0d590",
+      "contentSha256": "536059db6584389b2221ef29ebb5ef3c4cb5c8804449bfcae875e5b191ae183d"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-saigai-fukko",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0436.htm",
+    "title": "委員名簿（災害対策及び東日本大震災復興特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0436.htm",
+      "sha256": "e872106d6ca3718b61d36a03ab42380c01153ba72ea9069d39376eb3d0900945",
+      "contentSha256": "de4b51665a19070fa64059c8a1046292685517fa77ccddc19e07dcffb459ba35"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-okinawa-hoppo",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0437.htm",
+    "title": "委員名簿（沖縄・北方問題及び地方に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0437.htm",
+      "sha256": "4681e85b5ddf8d266596a9272f87ba9e2b00530dffad9329ab6d2bda1e269818",
+      "contentSha256": "8f7411019d4707b016b78bcf9c2c9dd7822219612f2377e2624dc3946aa561aa"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-seiji-kaikaku",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0435.htm",
+    "title": "委員名簿（政治改革に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0435.htm",
+      "sha256": "f3814a35bccf687ac8b1fbfcc749f08ef5b633ac1cf4fcc8039c6000f82f95c8",
+      "contentSha256": "01b00457f11dda49260afe02c4dd2c2b471ad67eb3602dc1b8eb9f6a83b9af8f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-rachi-mondai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0415.htm",
+    "title": "委員名簿（北朝鮮による拉致問題等に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0415.htm",
+      "sha256": "20b9e1f1cb0670d4d31a1c548c2ee570a61c2b577342e7b6b526063add9cdfea",
+      "contentSha256": "6ac6a980efeea73ca2e8445ff38f65ca3af3cef472cd9d8557553d8831a95dc9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-seifu-kaihatsu-enjo",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0438.htm",
+    "title": "委員名簿（政府開発援助及び国際協力・人道支援等に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0438.htm",
+      "sha256": "7205567f6e9267ec38007ab460b251ef5446989e0083555fc76ca3fbd203c3aa",
+      "contentSha256": "d30ab304021b0f393ee1ae34dca1f52875bd9995a451a3f9866d61a1730662e5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-dejitaru-jinko-chino",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0439.htm",
+    "title": "委員名簿（デジタル社会の形成及び人工知能の活用等に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0439.htm",
+      "sha256": "c6f97cf91af5b5f68dddc91741bfedc6605c3dcdd243151ca76308af304d10df",
+      "contentSha256": "4eb1d9611677a86d22efeaf0c67b527e77d900adcc2e973cad8445e6ab1fb556"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-shohisha-mondai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0421.htm",
+    "title": "委員名簿（消費者問題に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0421.htm",
+      "sha256": "4572f24375b3a04d78b0deaa192bbac6b122600bc4b22b1e86ca0e8d9bb96256",
+      "contentSha256": "56eef21dfe1c2b481371cf693c6f9bfaa95bc7c83179b835df3153dccb2a73f9"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kodomo-kosodate",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0440.htm",
+    "title": "委員名簿（こども・子育て・若者活躍に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0440.htm",
+      "sha256": "fc92b6d5fd1a769f996aed7242358ec80d6a4987645494e2b1285886a8cf2b33",
+      "contentSha256": "a7fb4ad26ea041c062b19e8354fa8c4ae2d3f40ef0f0be17e8b6d408ca371819"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-shohizei-shienkin",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0442.htm",
+    "title": "委員名簿（消費税・支援金法案に関する特別委員会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0442.htm",
+      "sha256": "e090d860e74edc6a2ac06773400f759a76456683558e7519203ce23fe2c91c02",
+      "contentSha256": "71abc442b15a7ff65afcb25eac9b355a61300803dc8a48af60876b20871db33f"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kokusai-mondai-chosakai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0804.htm",
+    "title": "委員名簿（国際問題に関する調査会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0804.htm",
+      "sha256": "0619aee59ec753745b2cf56650c65ec94c9c81883136a82db42054dec8e91ff0",
+      "contentSha256": "33b6ff13df0eb05e048ac8bc694487855b8f1022f5b83cd65ed2f90c9c1264ff"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kokumin-seikatsu-keizai-chosakai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0805.htm",
+    "title": "委員名簿（国民生活・経済に関する調査会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0805.htm",
+      "sha256": "8a12e0ab290e9856ebc821b62eecc5e3512baddc590a428db58d613cc397f9aa",
+      "contentSha256": "7b62e3ef821f2982cb642571175b684d725d1586d7e90ca51ef1ecd602be8fbc"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-shigen-enerugi-chosakai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0821.htm",
+    "title": "委員名簿（資源エネルギー・持続可能社会に関する調査会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0821.htm",
+      "sha256": "1466998af20a45fc814d6e2b9091807012323bfe72c77a0030c5890713461f5c",
+      "contentSha256": "88e44bfa615bab90e7fb26c41b5d98a34395bc1389891d8b17836e275fe2ad77"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-kenpo-shinsakai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0905.htm",
+    "title": "委員名簿（憲法審査会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0905.htm",
+      "sha256": "ca6280e44a3dfb48808e20d47ef4dd9423e78d0e291c61347f7606ec2639839e",
+      "contentSha256": "0b8217cbc688049c5046e98f6f58697685b4210ce5770cb5b3727742bc2c7cc5"
+    },
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-sangiin-iin-seiji-rinri-shinsakai",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0901.htm",
+    "title": "委員名簿（政治倫理審査会）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-11",
+    "raw": {
+      "path": "data/raw/www.sangiin.go.jp/2026-12-11/japanese/joho1/kousei/konkokkai/current/list/l0901.htm",
+      "sha256": "b7a9ee337da168871e36f660b3abaeef80be3afb434340080cc1be640eda9a63",
+      "contentSha256": "7cbbf090b36fea73102acb60184cf056f043ca37bce33e75a0469292f42306c2"
+    },
+    "licenseId": "sangiin"
+  },
+  {
     "id": "src-kantei-meibo-daijin",
     "url": "https://www.kantei.go.jp/jp/105/meibo/index.html",
     "title": "第２次高市改造内閣 閣僚等名簿",
@@ -11177,6 +14890,502 @@
     "title": "国会会議録検索システム（発言者「渡辺 博道」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
     "retrievedAt": "2026-12-07",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m465",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「青木 愛」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m466",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「青木 一彦」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m467",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「青島 健太」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m468",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「赤松 健」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m469",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「秋野 公造」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m470",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「浅尾 慶一郎」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m471",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「浅田 均」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m472",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「朝日 健太郎」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m473",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「阿達 雅志」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m474",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「足立 康史」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m475",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「安達 悠司」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m476",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「有村 治子」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m477",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「安藤 裕」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m478",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「安野 貴博」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m479",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「生稲 晃子」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m480",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石井 準一」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m481",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石井 浩郎」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m482",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石井 苗子」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m483",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石井 めぐみ」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m484",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石垣 のりこ」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m485",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石川 博崇」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m486",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石田 昌宏」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m487",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「石橋 通宏」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m488",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「泉 房穂」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m489",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「伊勢崎 賢治」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m490",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「礒崎 哲史」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m491",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「磯崎 仁彦」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m492",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「伊藤 孝江」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m493",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「伊藤 孝恵」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m494",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「伊藤 辰夫」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m495",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「井上 義行」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m496",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「猪口 邦子」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m497",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「猪瀬 直樹」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m498",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「伊波 洋一」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m499",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「今井 絵理子」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m500",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「岩渕 友」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m501",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「岩本 剛人」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m502",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「岩本 麻奈」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m503",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「いんどう 周作」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m504",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「上田 勇」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m505",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「上田 清司」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m506",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「上野 ほたる」、2026-12-09以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m507",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「上野 通子」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m508",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「牛田 茉友」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m509",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「臼井 正一」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m510",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「打越 さく良」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m511",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「梅村 みずほ」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m512",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「江島 潔」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m513",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「江原 くみ子」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m514",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「大家 敏志」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m515",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「大島 九州男」、2026-12-09以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m516",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「大津 力」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m517",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「岡崎 太」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m518",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「岡田 直樹」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m519",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「小川 克巳」、2026-12-09以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m520",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「奥田 ふみよ」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m521",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「奥村 祥大」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m522",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「小沢 雅仁」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m523",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「越智 俊之」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m524",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「尾辻 朋実」、2025-07-29以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m525",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「鬼木 誠」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-ndl-speech-m526",
+    "url": "https://kokkai.ndl.go.jp/",
+    "title": "国会会議録検索システム（発言者「小野田 紀美」、2022-07-26以降の会議録で検索）",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-11",
     "licenseId": "pdl-1.0"
   },
   {

@@ -1,0 +1,37 @@
+{
+  "id": "m555",
+  "slug": "m555-koga-chikage",
+  "name": {
+    "value": "古賀 千景",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こが ちかげ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1966-11-25",
+    "sourceId": "src-sangiin-profile-m555"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m555",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m555",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m555",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

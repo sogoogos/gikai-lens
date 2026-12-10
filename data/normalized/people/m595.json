@@ -1,0 +1,37 @@
+{
+  "id": "m595",
+  "slug": "m595-takagi-kaori",
+  "name": {
+    "value": "高木 かおり",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "たかぎ かおり",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1972-10-10",
+    "sourceId": "src-sangiin-profile-m595"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m595",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m595",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m595",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

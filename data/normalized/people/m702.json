@@ -1,0 +1,37 @@
+{
+  "id": "m702",
+  "slug": "m702-yoshii-akira",
+  "name": {
+    "value": "吉井 章",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "よしい あきら",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1967-01-02",
+    "sourceId": "src-sangiin-profile-m702"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m702",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m702",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m702",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

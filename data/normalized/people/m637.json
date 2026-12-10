@@ -1,0 +1,38 @@
+{
+  "id": "m637",
+  "slug": "m637-hasegawa-hideharu",
+  "name": {
+    "value": "長谷川 英晴",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "はせがわ ひではる",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1959-05-07",
+    "sourceId": "src-sangiin-profile-m637"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m637",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m637",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "郵政省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m637"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

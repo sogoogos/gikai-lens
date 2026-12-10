@@ -1,0 +1,37 @@
+{
+  "id": "m500",
+  "slug": "m500-iwabuchi-tomo",
+  "name": {
+    "value": "岩渕 友",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "いわぶち とも",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1976-10-03",
+    "sourceId": "src-sangiin-profile-m500"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m500",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m500",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m500",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

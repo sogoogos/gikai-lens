@@ -1,0 +1,37 @@
+{
+  "id": "m519",
+  "slug": "m519-ogawa-katsumi",
+  "name": {
+    "value": "小川 克巳",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "おがわ かつみ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1951-08-31",
+    "sourceId": "src-sangiin-profile-m519"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m519",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m519",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m519",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,1 +1,250 @@
-[]
+[
+  {
+    "id": "sangiin-naikaku",
+    "chamberId": "kokkai-sangiin",
+    "slug": "naikaku",
+    "name": "内閣委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-somu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "somu",
+    "name": "総務委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-homu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "homu",
+    "name": "法務委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-gaiko-boei",
+    "chamberId": "kokkai-sangiin",
+    "slug": "gaiko-boei",
+    "name": "外交防衛委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-zaisei-kinyu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "zaisei-kinyu",
+    "name": "財政金融委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-bunkyo-kagaku",
+    "chamberId": "kokkai-sangiin",
+    "slug": "bunkyo-kagaku",
+    "name": "文教科学委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kosei-rodo",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kosei-rodo",
+    "name": "厚生労働委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-norin-suisan",
+    "chamberId": "kokkai-sangiin",
+    "slug": "norin-suisan",
+    "name": "農林水産委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-keizai-sangyo",
+    "chamberId": "kokkai-sangiin",
+    "slug": "keizai-sangyo",
+    "name": "経済産業委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kokudo-kotsu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kokudo-kotsu",
+    "name": "国土交通委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kankyo",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kankyo",
+    "name": "環境委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kokka-kihon-seisaku",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kokka-kihon-seisaku",
+    "name": "国家基本政策委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-yosan",
+    "chamberId": "kokkai-sangiin",
+    "slug": "yosan",
+    "name": "予算委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kessan",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kessan",
+    "name": "決算委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-gyosei-kanshi",
+    "chamberId": "kokkai-sangiin",
+    "slug": "gyosei-kanshi",
+    "name": "行政監視委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-giin-unei",
+    "chamberId": "kokkai-sangiin",
+    "slug": "giin-unei",
+    "name": "議院運営委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-chobatsu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "chobatsu",
+    "name": "懲罰委員会",
+    "kind": "standing",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-saigai-fukko",
+    "chamberId": "kokkai-sangiin",
+    "slug": "saigai-fukko",
+    "name": "災害対策及び東日本大震災復興特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-okinawa-hoppo",
+    "chamberId": "kokkai-sangiin",
+    "slug": "okinawa-hoppo",
+    "name": "沖縄・北方問題及び地方に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-seiji-kaikaku",
+    "chamberId": "kokkai-sangiin",
+    "slug": "seiji-kaikaku",
+    "name": "政治改革に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-rachi-mondai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "rachi-mondai",
+    "name": "北朝鮮による拉致問題等に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-seifu-kaihatsu-enjo",
+    "chamberId": "kokkai-sangiin",
+    "slug": "seifu-kaihatsu-enjo",
+    "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-dejitaru-jinko-chino",
+    "chamberId": "kokkai-sangiin",
+    "slug": "dejitaru-jinko-chino",
+    "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-shohisha-mondai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shohisha-mondai",
+    "name": "消費者問題に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kodomo-kosodate",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kodomo-kosodate",
+    "name": "こども・子育て・若者活躍に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-shohizei-shienkin",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shohizei-shienkin",
+    "name": "消費税・支援金法案に関する特別委員会",
+    "kind": "special",
+    "sourceId": "src-sangiin-iin-index-1"
+  },
+  {
+    "id": "sangiin-kokusai-mondai-chosakai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kokusai-mondai-chosakai",
+    "name": "国際問題に関する調査会",
+    "kind": "research",
+    "sourceId": "src-sangiin-iin-index-2"
+  },
+  {
+    "id": "sangiin-kokumin-seikatsu-keizai-chosakai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kokumin-seikatsu-keizai-chosakai",
+    "name": "国民生活・経済に関する調査会",
+    "kind": "research",
+    "sourceId": "src-sangiin-iin-index-2"
+  },
+  {
+    "id": "sangiin-shigen-enerugi-chosakai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shigen-enerugi-chosakai",
+    "name": "資源エネルギー・持続可能社会に関する調査会",
+    "kind": "research",
+    "sourceId": "src-sangiin-iin-index-2"
+  },
+  {
+    "id": "sangiin-kenpo-shinsakai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kenpo-shinsakai",
+    "name": "憲法審査会",
+    "kind": "council",
+    "sourceId": "src-sangiin-iin-index-3"
+  },
+  {
+    "id": "sangiin-seiji-rinri-shinsakai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "seiji-rinri-shinsakai",
+    "name": "政治倫理審査会",
+    "kind": "council",
+    "sourceId": "src-sangiin-iin-index-4"
+  }
+]

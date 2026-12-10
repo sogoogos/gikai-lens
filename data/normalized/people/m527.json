@@ -1,0 +1,38 @@
+{
+  "id": "m527",
+  "slug": "m527-kagoshima-akihiro",
+  "name": {
+    "value": "かごしま 彰宏",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "かごしま あきひろ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1988-12-08",
+    "sourceId": "src-sangiin-profile-m527"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m527",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m527",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "農林水産省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m527"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

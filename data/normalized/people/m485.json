@@ -1,0 +1,38 @@
+{
+  "id": "m485",
+  "slug": "m485-ishikawa-hirotaka",
+  "name": {
+    "value": "石川 博崇",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "いしかわ ひろたか",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1973-09-12",
+    "sourceId": "src-sangiin-profile-m485"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m485",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m485",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "外務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m485"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

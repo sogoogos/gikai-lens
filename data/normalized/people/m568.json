@@ -1,0 +1,37 @@
+{
+  "id": "m568",
+  "slug": "m568-saito-yoshitaka",
+  "name": {
+    "value": "斎藤 嘉隆",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "さいとう よしたか",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1963-02-18",
+    "sourceId": "src-sangiin-profile-m568"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m568",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m568",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m568",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,1 +1,223 @@
-[]
+[
+  {
+    "id": "sangiin-jimin",
+    "chamberId": "kokkai-sangiin",
+    "slug": "jimin",
+    "name": "自由民主党・無所属の会",
+    "shortName": "自民",
+    "partyIds": [],
+    "colorToken": "c1",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 20,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-rikken",
+    "chamberId": "kokkai-sangiin",
+    "slug": "rikken",
+    "name": "立憲民主・無所属",
+    "shortName": "立憲",
+    "partyIds": [],
+    "colorToken": "c2",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 20,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-kokumin",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kokumin",
+    "name": "国民民主党・新緑風会",
+    "shortName": "民主",
+    "partyIds": [],
+    "colorToken": "c3",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 8,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-komei",
+    "chamberId": "kokkai-sangiin",
+    "slug": "komei",
+    "name": "公明党",
+    "shortName": "公明",
+    "partyIds": [],
+    "colorToken": "c4",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-ishin",
+    "chamberId": "kokkai-sangiin",
+    "slug": "ishin",
+    "name": "日本維新の会",
+    "shortName": "維新",
+    "partyIds": [],
+    "colorToken": "c5",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 7,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-sansei",
+    "chamberId": "kokkai-sangiin",
+    "slug": "sansei",
+    "name": "参政党",
+    "shortName": "参政",
+    "partyIds": [],
+    "colorToken": "c6",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 7,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-kyosan",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kyosan",
+    "name": "日本共産党",
+    "shortName": "共産",
+    "partyIds": [],
+    "colorToken": "c7",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 3,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-independent",
+    "chamberId": "kokkai-sangiin",
+    "slug": "independent",
+    "name": "各派に属しない議員",
+    "shortName": "無所属",
+    "partyIds": [],
+    "colorToken": "neutral",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-inochi",
+    "chamberId": "kokkai-sangiin",
+    "slug": "inochi",
+    "name": "いのちの党",
+    "shortName": "い党",
+    "partyIds": [],
+    "colorToken": "c8",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-hoshu",
+    "chamberId": "kokkai-sangiin",
+    "slug": "hoshu",
+    "name": "日本保守党",
+    "shortName": "保守",
+    "partyIds": [],
+    "colorToken": "c9",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 0,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-okinawa",
+    "chamberId": "kokkai-sangiin",
+    "slug": "okinawa",
+    "name": "沖縄の風",
+    "shortName": "沖縄",
+    "partyIds": [],
+    "colorToken": "c10",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 1,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-mirai",
+    "chamberId": "kokkai-sangiin",
+    "slug": "mirai",
+    "name": "チームみらい・無所属の会",
+    "shortName": "みら",
+    "partyIds": [],
+    "colorToken": "c11",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 1,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-shamin",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shamin",
+    "name": "社会民主党",
+    "shortName": "社民",
+    "partyIds": [],
+    "colorToken": "c12",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 1,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-09現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  }
+]

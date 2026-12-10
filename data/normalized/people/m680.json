@@ -1,0 +1,38 @@
+{
+  "id": "m680",
+  "slug": "m680-miyazawa-yoichi",
+  "name": {
+    "value": "宮沢 洋一",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "みやざわ よういち",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1950-04-21",
+    "sourceId": "src-sangiin-profile-m680"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m680",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m680",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "大蔵省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m680"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

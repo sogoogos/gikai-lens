@@ -1,0 +1,37 @@
+{
+  "id": "m658",
+  "slug": "m658-funahashi-toshimitsu",
+  "name": {
+    "value": "船橋 利実",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ふなはし としみつ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1960-11-20",
+    "sourceId": "src-sangiin-profile-m658"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m658",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m658",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m658",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

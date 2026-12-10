@@ -1,0 +1,37 @@
+{
+  "id": "m515",
+  "slug": "m515-oshima-kusuo",
+  "name": {
+    "value": "大島 九州男",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "おおしま くすお",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1961-06-11",
+    "sourceId": "src-sangiin-profile-m515"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m515",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m515",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m515",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

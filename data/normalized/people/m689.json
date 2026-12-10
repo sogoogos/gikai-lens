@@ -1,0 +1,37 @@
+{
+  "id": "m689",
+  "slug": "m689-yamauchi-kanako",
+  "name": {
+    "value": "山内 佳菜子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "やまうち かなこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1981-01-08",
+    "sourceId": "src-sangiin-profile-m689"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m689",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m689",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m689",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

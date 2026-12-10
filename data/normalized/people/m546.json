@@ -1,0 +1,38 @@
+{
+  "id": "m546",
+  "slug": "m546-kimura-yoshio",
+  "name": {
+    "value": "木村 義雄",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "きむら よしお",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1948-04-17",
+    "sourceId": "src-sangiin-profile-m546",
+    "note": "経歴の冒頭に「…出身」と書かれた年"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m546",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m546",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m546",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "m472",
+  "slug": "m472-asahi-kentaro",
+  "name": {
+    "value": "朝日 健太郎",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "あさひ けんたろう",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1975-09",
+    "sourceId": "src-sangiin-profile-m472"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m472",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m472",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m472",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

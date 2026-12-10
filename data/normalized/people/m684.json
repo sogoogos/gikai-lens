@@ -1,0 +1,37 @@
+{
+  "id": "m684",
+  "slug": "m684-murata-kyoko",
+  "name": {
+    "value": "村田 享子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "むらた きょうこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1983-05-16",
+    "sourceId": "src-sangiin-profile-m684"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m684",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m684",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m684",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

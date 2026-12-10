@@ -1,0 +1,37 @@
+{
+  "id": "m635",
+  "slug": "m635-hashimoto-seiko",
+  "name": {
+    "value": "橋本 聖子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "はしもと せいこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1964-10-05",
+    "sourceId": "src-sangiin-profile-m635"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m635",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m635",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m635",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "m556",
+  "slug": "m556-koga-yuichiro",
+  "name": {
+    "value": "古賀 友一郎",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こが ゆういちろう",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1967-11-02",
+    "sourceId": "src-sangiin-profile-m556"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m556",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m556",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "自治省",
+        "総務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m556"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

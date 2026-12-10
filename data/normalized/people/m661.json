@@ -1,0 +1,39 @@
+{
+  "id": "m661",
+  "slug": "m661-hoshi-hokuto",
+  "name": {
+    "value": "星 北斗",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ほし ほくと",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1964-03-18",
+    "sourceId": "src-sangiin-profile-m661"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m661",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m661",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "厚生省",
+        "労働省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m661"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "m584",
+  "slug": "m584-shindo-kanehiko",
+  "name": {
+    "value": "進藤 金日子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "しんどう かねひこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1963-07-07",
+    "sourceId": "src-sangiin-profile-m584"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m584",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m584",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "農林水産省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m584"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

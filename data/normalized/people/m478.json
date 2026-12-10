@@ -1,0 +1,37 @@
+{
+  "id": "m478",
+  "slug": "m478-anno-takahiro",
+  "name": {
+    "value": "安野 貴博",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "あんの たかひろ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1990-12-01",
+    "sourceId": "src-sangiin-profile-m478"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m478",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m478",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m478",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

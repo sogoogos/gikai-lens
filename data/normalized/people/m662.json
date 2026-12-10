@@ -1,0 +1,39 @@
+{
+  "id": "m662",
+  "slug": "m662-horii-iwao",
+  "name": {
+    "value": "堀井 巌",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ほりい いわお",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1965-10-22",
+    "sourceId": "src-sangiin-profile-m662"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m662",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m662",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "自治省",
+        "総務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m662"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

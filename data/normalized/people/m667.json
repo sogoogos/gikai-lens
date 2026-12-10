@@ -1,0 +1,38 @@
+{
+  "id": "m667",
+  "slug": "m667-matsukawa-rui",
+  "name": {
+    "value": "松川 るい",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "まつかわ るい",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1971",
+    "sourceId": "src-sangiin-profile-m667"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m667",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m667",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "外務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m667"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}
