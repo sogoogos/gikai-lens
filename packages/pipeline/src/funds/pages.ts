@@ -70,8 +70,15 @@ export function incomeHeading(text: string): IncomeSection | null {
   return null;
 }
 
-/** ページの上の部分（上から4分の1ほど）を読んだ結果から、ページの種類を見分ける */
-export function classifyPage(top: OcrPage): PageKind {
+/** 「収支」と「総括」の字だけで その2 とみなしてよいページ（様式では その1 が表紙、その2 が2ページ目） */
+const SUMMARY_PAGE_MAX = 3;
+
+/**
+ * ページの上の部分（上から4分の1ほど）を読んだ結果から、ページの種類を見分ける。
+ * page（何ページ目か）を渡すと、最初の3ページでは「収支の総括表」の見出しが欠けて読まれても、「収支」と「総括」の字があれば
+ * その2 とみなす（その2 は金額だけのページ。その13 より後ろには支出の相手先の名前が載るので、その13 の見分けは緩めない）
+ */
+export function classifyPage(top: OcrPage, page?: number): PageKind {
   const all = top.lines.map((l) => l.text).join("");
   if (all.includes("収支の総括表")) return { kind: "summary" };
   // 支出の総括表（その13）。見出しの「支出の総括表」が読めなくても、「3 支出項目別金額の内訳」の行で見分ける
@@ -81,6 +88,8 @@ export function classifyPage(top: OcrPage): PageKind {
     top.lines.some((l) => /^[^\p{Script=Han}]{0,4}(支出)?項目別金額の内訳$/u.test(l.text))
   )
     return { kind: "expenditure" };
+  if (page !== undefined && page <= SUMMARY_PAGE_MAX && /収支/.test(all) && /総括/.test(all))
+    return { kind: "summary" };
   // 資産等の総括表（その18）にも「借入金」の行がある
   if (all.includes("資産等")) return { kind: "other" };
   for (const l of top.lines) {
@@ -111,13 +120,16 @@ const TOTAL_SPAN = 0.12;
  *           小計の行から決まった範囲（ページの高さの 12%）の下まで。合計の行より下にある字が入らないようにするため
  * 小計の行が異常に高いとき（罫線や印を字として読んだ縦長の箱と重なったとき）は、端を決められないので null（送らない）。
  * 項目の見出しは送らない（どの項目かは、ページを見分けた OCR で分かっている）。
- * 見出しの行（その項目のもの）か「この頁の小計」の行が見つからなければ null（送らない）
+ * 見出しの行（その項目のもの）か「この頁の小計」の行が見つからなければ null（送らない）。
+ * 小計の行は、見出しより下でいちばん下のもの（表が短い様式では、ページの上半分にある。明細の行が小計の字に似て読まれても、
+ * それより下の本当の小計を使う）
  */
 export function findTotalBand(page: OcrPage, section: IncomeSection): Band | null {
   const H = page.height;
   const rows = rowsOf(page.lines);
-  if (!rows.some((r) => r.top < H * 0.4 && incomeHeading(r.text) === section)) return null;
-  const si = rows.findIndex((r) => r.top > H * 0.5 && SUBTOTAL.test(r.text));
+  const hi = rows.findIndex((r) => r.top < H * 0.4 && incomeHeading(r.text) === section);
+  if (hi < 0) return null;
+  const si = rows.findLastIndex((r, i) => i > hi && SUBTOTAL.test(r.text));
   const subtotal = rows[si];
   if (!subtotal) return null;
   const tall = (r: { top: number; bottom: number }) => r.bottom - r.top > H * ROW_MAX;
@@ -147,6 +159,12 @@ const JAPANESE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 const TOTAL_CHARS = new Set("この頁の小計件万円未満のもの合計");
 /** 合計の帯の行の目印（明細の行には出てこない言葉） */
 const TOTAL_ANCHOR = /小計|合計|万円未満|この頁/;
+/** 目印の行（と、様式で決まった行）で許す、読み違いの字の数。金額の数字が字に読み違えられることがある */
+const ANCHOR_TOLERANCE = 3;
+/** 目印のない行で許す、読み違いの字の数（印・汚れの分） */
+const ROW_TOLERANCE = 1;
+/** 様式で「この頁の小計」の下に来る行の数（「1件10万円未満のもの」と「合計」） */
+const ROWS_BELOW_SUBTOTAL = 2;
 
 /** 帯にかかる行（ページの高さに対する位置）と、その行が送ってよい行か・目印の言葉を含む行か */
 export interface BandRow {
@@ -161,21 +179,33 @@ export interface BandRow {
  * 切り出した帯だけを読み直すと、手がかりが少なく、金額の数字を字に読み違えやすいため、ページ全体を読んだ結果を使う。
  * 行ごとに、小計・合計の行に出てくる字のほかの日本語の字が1字までなら送ってよい（読み違い・印・汚れの分）。
  * 「小計」「合計」「万円未満」「この頁」を含む行は、金額の数字が字に読み違えられることがあるので3字まで。
- * 名前や住所の行は、目印の言葉を含まず、2字以上がはみ出すので止まる
+ * 名前や住所の行は、目印の言葉を含まず、2字以上がはみ出すので止まる。
+ * 「この頁の小計」と読めた行（目印を含み、3字までのもの）のすぐ下の2行も、目印の行と同じく3字まで許し、目印の行とみなす。
+ * 様式では、小計の下に来るのは「1件10万円未満のもの」と「合計」の行だけで、名前が載ることのある明細の行は、いつも小計より上にある。
+ * 「合計」は字のあいだが広く、OCR が字として読めずに目印のない行に見えることが多いため（#78 の全件の読み取りで、帯を送れなかった
+ * ページの3分の1ほど）。小計より上の行と、小計の下の3行目から先は、これまでどおり1字まで
  */
 export function bandRows(page: OcrPage, band: Band): BandRow[] {
-  return rowsOf(page.lines)
+  const rows = rowsOf(page.lines)
     .filter((r) => r.bottom > band.y && r.top < band.y + band.h)
-    .map((r) => {
-      const anchor = TOTAL_ANCHOR.test(r.text);
-      const outliers = (r.text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length;
-      return {
-        top: r.top / page.height,
-        bottom: r.bottom / page.height,
-        ok: outliers <= (anchor ? 3 : 1),
-        anchor,
-      };
-    });
+    .map((r) => ({
+      top: r.top / page.height,
+      bottom: r.bottom / page.height,
+      anchor: TOTAL_ANCHOR.test(r.text),
+      subtotal: SUBTOTAL.test(r.text),
+      outliers: (r.text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length,
+    }));
+  const si = rows.findIndex((r) => r.subtotal && r.anchor && r.outliers <= ANCHOR_TOLERANCE);
+  return rows.map((r, i) => {
+    const fixed = si >= 0 && i > si && i <= si + ROWS_BELOW_SUBTOTAL;
+    const anchor = r.anchor || fixed;
+    return {
+      top: r.top,
+      bottom: r.bottom,
+      ok: r.outliers <= (anchor ? ANCHOR_TOLERANCE : ROW_TOLERANCE),
+      anchor,
+    };
+  });
 }
 
 /** 合計の帯の中身が、送ってよい行だけか（明細の行が入るのを止める。借入先・摘要などには個人の名前が書かれることがある） */

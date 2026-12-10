@@ -16,6 +16,7 @@ import {
 import { type OcrLine, type OcrPage, parseTesseractTsv } from "../src/funds/ocr.ts";
 import {
   bandIsClean,
+  bandRows,
   chooseBandRead,
   classifyPage,
   findTotalBand,
@@ -226,6 +227,17 @@ describe("ページの見分け", () => {
     expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
   });
 
+  it("最初の3ページでは、「収支の総括表」が欠けて読まれても「収支」と「総括」で その2 とみなす。その13 は緩めない", () => {
+    const misread = page([line(40, "(その2)"), line(90, "1収支の総括衣")]);
+    expect(classifyPage(misread, 2).kind).toBe("summary");
+    expect(classifyPage(misread, 4).kind).toBe("other");
+    expect(classifyPage(misread).kind).toBe("other");
+    expect(classifyPage(page([line(90, "政治資金収支報告書")]), 1).kind).toBe("other");
+    expect(classifyPage(page([line(40, "(その13)"), line(90, "(1)支出の総括衣")]), 12).kind).toBe(
+      "other",
+    );
+  });
+
   it("その10（…収入のうち特定パーティー…）・資産等・明細のページは、収入の項目にしない", () => {
     expect(
       incomeHeading("(10)機関紙誌の発行その他の事業による収入のうち特定パーティーの対価"),
@@ -317,8 +329,43 @@ describe("その3〜その6 の合計の帯", () => {
   it("小計・合計の行は、金額を字に読み違えた3字まで許す。目印のない行は1字まで", () => {
     const noisy = page([line(820, "この頁の小計1了0乙0"), line(900, "合計1了乙丁")]);
     expect(bandIsClean(noisy, { y: 800, h: 200 })).toBe(true);
-    const name = page([line(820, "この頁の小計"), line(860, "田中100")]);
-    expect(bandIsClean(name, { y: 800, h: 200 })).toBe(false);
+    // 小計より上の行（明細の行）は1字まで
+    const name = page([line(780, "田中100"), line(820, "この頁の小計")]);
+    expect(bandIsClean(name, { y: 770, h: 200 })).toBe(false);
+  });
+
+  it("小計のすぐ下の2行（1件10万円未満のもの・合計）は、字が読めなくても様式で決まった行として3字まで許す", () => {
+    // 「合計」の字のあいだが広く、目印のない字の並びに読まれた
+    const spaced = page([
+      line(820, "この頁の小計100,000"),
+      line(860, "1件10万円未満のもの3,000"),
+      line(900, "合言十口103,000"),
+    ]);
+    expect(bandIsClean(spaced, { y: 810, h: 120 })).toBe(true);
+    expect(bandRows(spaced, { y: 810, h: 120 }).map((r) => r.anchor)).toEqual([true, true, true]);
+    // 小計の下の3行目から先は、これまでどおり1字まで
+    const third = page([...spaced.lines, line(940, "見本花子")]);
+    expect(bandIsClean(third, { y: 810, h: 160 })).toBe(false);
+    // 4字以上はみ出せば、小計のすぐ下でも止める
+    const many = page([line(820, "この頁の小計100,000"), line(860, "架空県見本市一郎")]);
+    expect(bandIsClean(many, { y: 810, h: 80 })).toBe(false);
+    // 「この頁」「小計」と読めない行（「の小」だけ）は、小計の行とみなさない
+    const weak = page([line(820, "あの小川"), line(860, "田中")]);
+    expect(bandIsClean(weak, { y: 810, h: 80 })).toBe(false);
+  });
+
+  it("表が短く、小計の行がページの上半分にあっても、見出しより下のいちばん下の小計を使う", () => {
+    const short = page([
+      line(140, "(3)機関紙誌の発行その他の事業による収入"),
+      line(180, "事業の種類金額備考"),
+      line(220, "見本の会の小冊子100,000"),
+      line(300, "この頁の小計100,000"),
+      line(340, "合計100,000"),
+    ]);
+    const b = findTotalBand(short, 3);
+    expect(b?.y).toBeGreaterThan(240);
+    expect(b?.y).toBeLessThan(300);
+    if (b) expect(bandIsClean(short, b)).toBe(true);
   });
 });
 
