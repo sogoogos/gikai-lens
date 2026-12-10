@@ -5,8 +5,10 @@ name: サイトの公開
 # 必要な設定：
 #   Environment「production」（Settings → Environments）：
 #     Deployment branches and tags を main だけにする（ほかのブランチから起動した実行は、このトークンを使えない）
-#     Environment secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）、CLOUDFLARE_ACCOUNT_ID
-#     リポジトリの Secrets には置かない（置くと、このファイルの古い版を持つブランチから使えてしまう）
+#     Environment secrets：CF_PAGES_API_TOKEN（Cloudflare Pages の編集権限）、CF_PAGES_ACCOUNT_ID
+#     リポジトリの Secrets には置かない（置くと、ほかのブランチから使えてしまう）。名前をリポジトリの Secrets の
+#     古い名前（CLOUDFLARE_API_TOKEN など）と別にしているのは、Environment に置き忘れたときに、リポジトリの値が
+#     代わりに使われて気づけないことがないようにするため（置き忘れは最初の公開で止まる）
 #   Variables（Settings → Secrets and variables → Actions）：
 #     SITE_URL（公開アドレス。https://gikai-lens.org）
 #     OPERATOR_NAME・CONTACT_EMAIL（運営者情報の屋号と連絡先。ないときは公開しない）
@@ -106,11 +108,11 @@ jobs:
       # このジョブは Cloudflare のトークンを使う。サイトのビルドやその依存パッケージは、ここでは動かさない
       - name: 設定の確認
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_PAGES_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Environment「production」の Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定してください"
+            echo "::error::Environment「production」の Secrets に CF_PAGES_API_TOKEN と CF_PAGES_ACCOUNT_ID を設定してください"
             exit 1
           fi
 
@@ -153,8 +155,8 @@ jobs:
       - name: Cloudflare Pages のプロジェクトがなければ作る
         working-directory: site-src
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_PAGES_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           wrangler="$GITHUB_WORKSPACE/workflow/tools/deploy/node_modules/.bin/wrangler"
@@ -171,8 +173,8 @@ jobs:
       - name: 送る
         working-directory: site-src
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_PAGES_ACCOUNT_ID }}
         run: |
           test -f "$RUNNER_TEMP/site/index.html"
           wrangler="$GITHUB_WORKSPACE/workflow/tools/deploy/node_modules/.bin/wrangler"
