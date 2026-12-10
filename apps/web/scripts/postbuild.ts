@@ -279,7 +279,7 @@ for (const chamber of data.chambers) {
 for (const person of data.ds.people) {
   const m = data.primaryMembership(person.id);
   const chamber = data.get(data.chamberById, m.chamberId);
-  // 議員ページと同じく、前職は在職の最後の日の会派・「元{院}議員」と書く
+  // 議員ページと同じく、元議員は在職の最後の日の会派・「元{院}議員」と書く
   const affiliation = shownAffiliation(m, data.refDate);
   const faction = affiliation ? (data.factionById.get(affiliation.factionId) ?? null) : null;
   const district = data.districtOf(m);

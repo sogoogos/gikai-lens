@@ -46,13 +46,13 @@ const assembly = get(assemblyById, chamber.assemblyId);
 const current = isCurrent(membership);
 // 世襲は議員ごとに調べている途中のあいだ「準備中」にし、登録した親族と出典も出さない（決定事項28）
 const hereditaryPending = lensPending(chamber, "hereditary");
-// 前職の議員は、在職の最後の日の所属を「在職当時」として出す（基準日の所属はないため）
+// 在職が終わった議員（元議員）は、在職の最後の日の所属を「在職当時」として出す（基準日の所属はないため）
 const affiliation = shownAffiliation(membership, refDate);
 const faction = affiliation ? (factionById.get(affiliation.factionId) ?? null) : null;
 const party = affiliation?.partyId ? (partyById.get(affiliation.partyId) ?? null) : null;
-/** 前職のときに、所属に添える言葉 */
+/** 元議員のときに、所属に添える言葉 */
 const whenServing = current ? "" : "（在職当時）";
-/** 「衆議院議員」、前職なら「元衆議院議員」 */
+/** 「衆議院議員」、元議員なら「元衆議院議員」。選挙の用語の「前」（直前の任期まで議員）とは区別して、「元」にそろえる */
 const label = memberLabel(chamber.name, current);
 const district = districtOf(membership);
 const age = ageOf(person);
@@ -201,7 +201,7 @@ const breadcrumbs = [
           )
         }
         {party && party.shortName !== faction?.shortName && <a class="pill" href={urls.party(party)}>{party.shortName}</a>}
-        {!current && <span class="pill">前職</span>}
+        {!current && <span class="pill">元議員</span>}
       </p>
 
       <dl class="stats">
@@ -261,7 +261,7 @@ const breadcrumbs = [
         <h2 id="h-election" class="card-title">選挙と所属</h2>
         <dl class="kv">
           <dt>院</dt>
-          <dd>{chamber.name}{current ? "" : "（前職）"}</dd>
+          <dd>{chamber.name}{current ? "" : "（元議員）"}</dd>
           <dt>選挙区</dt>
           <dd>
             {district ? <a href={urls.district(district)}>{district.name}</a> : NO_DATA}
@@ -288,7 +288,7 @@ const breadcrumbs = [
             ) : partyDataPending ? (
               <>準備中<span class="sub small">（{PARTY_PENDING_NOTE}。会派は上のとおりです）</span></>
             ) : affiliation?.partyId === null ? (
-              "無所属"
+              `無所属${whenServing}`
             ) : (
               NO_DATA
             )}
