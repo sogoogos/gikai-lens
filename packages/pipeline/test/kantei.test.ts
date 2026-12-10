@@ -1,6 +1,6 @@
 import type { Membership, Person, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { buildCabinetRoles, joinTitles } from "../src/normalize/cabinet-roles.ts";
+import { buildCabinetRoles, joinTitles, primaryTitle } from "../src/normalize/cabinet-roles.ts";
 import {
   type CabinetRoster,
   findOtherRosterUrls,
@@ -234,6 +234,31 @@ describe("内閣の役職を組み立てる", () => {
       ["m1", "甲大臣政務官"],
       ["m9", "乙大臣政務官"],
     ]);
+  });
+
+  it("主な役職が前回と同じなら、兼ねる担当が増減しても始まりの日を引き継ぐ。主な役職が変われば今日", () => {
+    const first = build(parseCabinetRoster(ROSTER, "x")).roles;
+    const prev = first.map((x) => ({ ...x, from: "2026-10-01" }));
+    // 見本 花子（m2）の担当が1つ減り、架空 一郎（m1）は別の大臣になった名簿
+    const changed = parseCabinetRoster(
+      page(
+        "架空内閣 閣僚等名簿",
+        item("甲大臣", "架空 一郎", "かくう いちろう", "衆議院") +
+          item("甲大臣<br />内閣府特命担当大臣（乙）", "見本 花子", "みほん はなこ", "衆議院"),
+      ),
+      "x",
+    );
+    const roles = new Map(build(changed, prev).roles.map((r) => [r.personId, r]));
+    expect(roles.get("m2")).toMatchObject({
+      title: "甲大臣、内閣府特命担当大臣（乙）",
+      from: "2026-10-01",
+    });
+    expect(roles.get("m1")).toMatchObject({ title: "甲大臣", from: "2026-12-07" });
+  });
+
+  it("主な役職は、つないだ役職の先頭", () => {
+    expect(primaryTitle("甲大臣、内閣府特命担当大臣（乙）、丙担当")).toBe("甲大臣");
+    expect(primaryTitle("内閣総理大臣補佐官（甲担当）")).toBe("内閣総理大臣補佐官（甲担当）");
   });
 
   it("括弧の行は前の行に続けてつなぐ", () => {
