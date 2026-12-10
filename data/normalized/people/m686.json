@@ -1,0 +1,38 @@
+{
+  "id": "m686",
+  "slug": "m686-mori-masako",
+  "name": {
+    "value": "森 まさこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "もり まさこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1964",
+    "sourceId": "src-sangiin-profile-m686"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m686",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m686",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "金融庁"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m686"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "m602",
+  "slug": "m602-takeuchi-shinji",
+  "name": {
+    "value": "竹内 真二",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "たけうち しんじ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1964-03-19",
+    "sourceId": "src-sangiin-profile-m602"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m602",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m602",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m602",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

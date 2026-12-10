@@ -1,0 +1,37 @@
+{
+  "id": "m516",
+  "slug": "m516-otsu-tsutomu",
+  "name": {
+    "value": "大津 力",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "おおつ つとむ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1971-09-08",
+    "sourceId": "src-sangiin-profile-m516"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m516",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m516",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m516",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

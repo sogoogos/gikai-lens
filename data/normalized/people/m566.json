@@ -1,0 +1,38 @@
+{
+  "id": "m566",
+  "slug": "m566-koyari-takashi",
+  "name": {
+    "value": "こやり 隆史",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こやり たかし",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1966-09-09",
+    "sourceId": "src-sangiin-profile-m566"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m566",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m566",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "通商産業省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m566"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

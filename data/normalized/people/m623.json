@@ -1,0 +1,37 @@
+{
+  "id": "m623",
+  "slug": "m623-nakanishi-yusuke",
+  "name": {
+    "value": "中西 祐介",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "なかにし ゆうすけ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1979-07-12",
+    "sourceId": "src-sangiin-profile-m623"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m623",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m623",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m623",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

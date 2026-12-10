@@ -1,0 +1,37 @@
+{
+  "id": "m657",
+  "slug": "m657-fujiki-shinya",
+  "name": {
+    "value": "藤木 眞也",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ふじき しんや",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1967-02-25",
+    "sourceId": "src-sangiin-profile-m657"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m657",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m657",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m657",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "m599",
+  "slug": "m599-takahashi-mitsuo",
+  "name": {
+    "value": "高橋 光男",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "たかはし みつお",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1977-02-15",
+    "sourceId": "src-sangiin-profile-m599"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m599",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m599",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "外務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m599"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

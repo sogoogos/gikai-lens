@@ -1,0 +1,37 @@
+{
+  "id": "m695",
+  "slug": "m695-yamatani-eriko",
+  "name": {
+    "value": "山谷 えり子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "やまたに えりこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1950-09-19",
+    "sourceId": "src-sangiin-profile-m695"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m695",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m695",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m695",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

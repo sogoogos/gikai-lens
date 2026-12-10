@@ -1,0 +1,37 @@
+{
+  "id": "m522",
+  "slug": "m522-ozawa-masahito",
+  "name": {
+    "value": "小沢 雅仁",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "おざわ まさひと",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1965-08-13",
+    "sourceId": "src-sangiin-profile-m522"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m522",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m522",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m522",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

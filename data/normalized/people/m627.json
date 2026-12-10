@@ -1,0 +1,42 @@
+{
+  "id": "m627",
+  "slug": "m627-nishita-hidenori",
+  "name": {
+    "value": "西田 英範",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "にした ひでのり",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1981-08-03",
+    "sourceId": "src-sangiin-profile-m627"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m627",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m627",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "経済産業省",
+        "特許庁",
+        "資源エネルギー庁",
+        "金融庁",
+        "内閣府"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m627"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

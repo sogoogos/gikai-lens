@@ -1,0 +1,37 @@
+{
+  "id": "m554",
+  "slug": "m554-koriyama-ryo",
+  "name": {
+    "value": "郡山 りょう",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こおりやま りょう",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1974-02-24",
+    "sourceId": "src-sangiin-profile-m554"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m554",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m554",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m554",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

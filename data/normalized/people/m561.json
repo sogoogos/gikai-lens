@@ -1,0 +1,39 @@
+{
+  "id": "m561",
+  "slug": "m561-goto-hitoshi",
+  "name": {
+    "value": "後藤 斎",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ごとう ひとし",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1957-07-22",
+    "sourceId": "src-sangiin-profile-m561"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m561",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m561",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "農林水産省",
+        "食糧庁"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m561"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

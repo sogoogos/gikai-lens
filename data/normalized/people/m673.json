@@ -1,0 +1,37 @@
+{
+  "id": "m673",
+  "slug": "m673-matsuyama-masaji",
+  "name": {
+    "value": "松山 政司",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "まつやま まさじ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1959-01-20",
+    "sourceId": "src-sangiin-profile-m673"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m673",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m673",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m673",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

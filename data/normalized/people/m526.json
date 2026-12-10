@@ -1,0 +1,37 @@
+{
+  "id": "m526",
+  "slug": "m526-onoda-kimi",
+  "name": {
+    "value": "小野田 紀美",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "おのだ きみ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1982-12-07",
+    "sourceId": "src-sangiin-profile-m526"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m526",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m526",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m526",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

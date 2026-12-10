@@ -1,0 +1,38 @@
+{
+  "id": "m664",
+  "slug": "m664-maitachi-shoji",
+  "name": {
+    "value": "舞立 昇治",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "まいたち しょうじ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1975-08-13",
+    "sourceId": "src-sangiin-profile-m664"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m664",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m664",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "自治省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m664"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

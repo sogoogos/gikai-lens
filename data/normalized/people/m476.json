@@ -1,0 +1,37 @@
+{
+  "id": "m476",
+  "slug": "m476-arimura-haruko",
+  "name": {
+    "value": "有村 治子",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "ありむら はるこ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1970-09-21",
+    "sourceId": "src-sangiin-profile-m476"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m476",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m476",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m476",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

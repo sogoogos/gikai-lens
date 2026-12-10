@@ -1,0 +1,38 @@
+{
+  "id": "m674",
+  "slug": "m674-miura-nobuhiro",
+  "name": {
+    "value": "三浦 信祐",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "みうら のぶひろ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1975-03-05",
+    "sourceId": "src-sangiin-profile-m674"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m674",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m674",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "防衛庁"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m674"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,1 +1,7637 @@
-[]
+[
+  {
+    "id": "ms-m465-sangiin",
+    "personId": "m465",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m465"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m466-sangiin",
+    "personId": "m466",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-31-32",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m466"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m467-sangiin",
+    "personId": "m467",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m467"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m468-sangiin",
+    "personId": "m468",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m468"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m469-sangiin",
+    "personId": "m469",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m469"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m470-sangiin",
+    "personId": "m470",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m470"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m471-sangiin",
+    "personId": "m471",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m471"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m472-sangiin",
+    "personId": "m472",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m472"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m473-sangiin",
+    "personId": "m473",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m473"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m474-sangiin",
+    "personId": "m474",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m474"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m475-sangiin",
+    "personId": "m475",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m475"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m476-sangiin",
+    "personId": "m476",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m476"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m477-sangiin",
+    "personId": "m477",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m477"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m478-sangiin",
+    "personId": "m478",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m478"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-mirai",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m479-sangiin",
+    "personId": "m479",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m479"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m480-sangiin",
+    "personId": "m480",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m480"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m481-sangiin",
+    "personId": "m481",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-05",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m481"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m482-sangiin",
+    "personId": "m482",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m482"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m483-sangiin",
+    "personId": "m483",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m483"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m484-sangiin",
+    "personId": "m484",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-04",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m484"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m485-sangiin",
+    "personId": "m485",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m485"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m486-sangiin",
+    "personId": "m486",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m486"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m487-sangiin",
+    "personId": "m487",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m487"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m488-sangiin",
+    "personId": "m488",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m488"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m489-sangiin",
+    "personId": "m489",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m489"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-inochi",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m490-sangiin",
+    "personId": "m490",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m490"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m491-sangiin",
+    "personId": "m491",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-37",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m491"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m492-sangiin",
+    "personId": "m492",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m492"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m493-sangiin",
+    "personId": "m493",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m493"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m494-sangiin",
+    "personId": "m494",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m494"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m495-sangiin",
+    "personId": "m495",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m495"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m496-sangiin",
+    "personId": "m496",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m496"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m497-sangiin",
+    "personId": "m497",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m497"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m498-sangiin",
+    "personId": "m498",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-47",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m498"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-okinawa",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m499-sangiin",
+    "personId": "m499",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m499"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m500-sangiin",
+    "personId": "m500",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m500"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m501-sangiin",
+    "personId": "m501",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m501"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m502-sangiin",
+    "personId": "m502",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m502"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m503-sangiin",
+    "personId": "m503",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m503"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m504-sangiin",
+    "personId": "m504",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m504"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m505-sangiin",
+    "personId": "m505",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m505"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m506-sangiin",
+    "personId": "m506",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m506",
+      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m506"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m507-sangiin",
+    "personId": "m507",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-09",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m507"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m508-sangiin",
+    "personId": "m508",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m508"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m509-sangiin",
+    "personId": "m509",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m509"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m510-sangiin",
+    "personId": "m510",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-15",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m510"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m511-sangiin",
+    "personId": "m511",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m511"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m512-sangiin",
+    "personId": "m512",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-35",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m512"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m513-sangiin",
+    "personId": "m513",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m513"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m514-sangiin",
+    "personId": "m514",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m514"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m515-sangiin",
+    "personId": "m515",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m515",
+      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m515"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-inochi",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m516-sangiin",
+    "personId": "m516",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m516"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m517-sangiin",
+    "personId": "m517",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m517"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m518-sangiin",
+    "personId": "m518",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-17",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m518"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m519-sangiin",
+    "personId": "m519",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m519",
+      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m519"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m520-sangiin",
+    "personId": "m520",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m520"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-inochi",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m521-sangiin",
+    "personId": "m521",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m521"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m522-sangiin",
+    "personId": "m522",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m522"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m523-sangiin",
+    "personId": "m523",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m523"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m524-sangiin",
+    "personId": "m524",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-46",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m524"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-mirai",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m525-sangiin",
+    "personId": "m525",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m525"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m526-sangiin",
+    "personId": "m526",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-33",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m526"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m527-sangiin",
+    "personId": "m527",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m527"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m528-sangiin",
+    "personId": "m528",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m528"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m529-sangiin",
+    "personId": "m529",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m529"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m530-sangiin",
+    "personId": "m530",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m530"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m531-sangiin",
+    "personId": "m531",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m531"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m532-sangiin",
+    "personId": "m532",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m532"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m533-sangiin",
+    "personId": "m533",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m533"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m534-sangiin",
+    "personId": "m534",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m534"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m535-sangiin",
+    "personId": "m535",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m535"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m536-sangiin",
+    "personId": "m536",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m536"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m537-sangiin",
+    "personId": "m537",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m537"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m538-sangiin",
+    "personId": "m538",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m538"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m539-sangiin",
+    "personId": "m539",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m539"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m540-sangiin",
+    "personId": "m540",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m540"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m541-sangiin",
+    "personId": "m541",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m541"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m542-sangiin",
+    "personId": "m542",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-35",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m542"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m543-sangiin",
+    "personId": "m543",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m543"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-hoshu",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m544-sangiin",
+    "personId": "m544",
+    "chamberId": "kokkai-sangiin",
+    "electionId": null,
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-profile-m544",
+      "note": "補欠選挙で当選（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-03",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m544"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m545-sangiin",
+    "personId": "m545",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m545"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-inochi",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m546-sangiin",
+    "personId": "m546",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m546",
+      "note": "繰上補充（2026年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m546"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m547-sangiin",
+    "personId": "m547",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m547"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m548-sangiin",
+    "personId": "m548",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m548"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m549-sangiin",
+    "personId": "m549",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m549"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m550-sangiin",
+    "personId": "m550",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m550"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m551-sangiin",
+    "personId": "m551",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m551"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m552-sangiin",
+    "personId": "m552",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m552"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m553-sangiin",
+    "personId": "m553",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m553"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m554-sangiin",
+    "personId": "m554",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m554"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m555-sangiin",
+    "personId": "m555",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m555"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m556-sangiin",
+    "personId": "m556",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-42",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m556"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m557-sangiin",
+    "personId": "m557",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m557"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m558-sangiin",
+    "personId": "m558",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-24",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m558"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m559-sangiin",
+    "personId": "m559",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-44",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m559"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m560-sangiin",
+    "personId": "m560",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m560"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m561-sangiin",
+    "personId": "m561",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-19",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m561"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m562-sangiin",
+    "personId": "m562",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m562"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m563-sangiin",
+    "personId": "m563",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-15",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m563"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m564-sangiin",
+    "personId": "m564",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-33",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m564"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m565-sangiin",
+    "personId": "m565",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m565"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m566-sangiin",
+    "personId": "m566",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-25",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m566"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m567-sangiin",
+    "personId": "m567",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m567",
+      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m567"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m568-sangiin",
+    "personId": "m568",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m568"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m569-sangiin",
+    "personId": "m569",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m569"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m570-sangiin",
+    "personId": "m570",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m570"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m571-sangiin",
+    "personId": "m571",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-04",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m571"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m572-sangiin",
+    "personId": "m572",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m572"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m573-sangiin",
+    "personId": "m573",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m573"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m574-sangiin",
+    "personId": "m574",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-29",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m574"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m575-sangiin",
+    "personId": "m575",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m575"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m576-sangiin",
+    "personId": "m576",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m576"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m577-sangiin",
+    "personId": "m577",
+    "chamberId": "kokkai-sangiin",
+    "electionId": null,
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-profile-m577",
+      "note": "補欠選挙で当選（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m577"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m578-sangiin",
+    "personId": "m578",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m578"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m579-sangiin",
+    "personId": "m579",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m579"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m580-sangiin",
+    "personId": "m580",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m580"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m581-sangiin",
+    "personId": "m581",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-10",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m581"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m582-sangiin",
+    "personId": "m582",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m582"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m583-sangiin",
+    "personId": "m583",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m583"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m584-sangiin",
+    "personId": "m584",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m584"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m585-sangiin",
+    "personId": "m585",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m585"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m586-sangiin",
+    "personId": "m586",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m586"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m587-sangiin",
+    "personId": "m587",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m587"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m588-sangiin",
+    "personId": "m588",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-20",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m588"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m589-sangiin",
+    "personId": "m589",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m589"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m590-sangiin",
+    "personId": "m590",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m590"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m591-sangiin",
+    "personId": "m591",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m591"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m592-sangiin",
+    "personId": "m592",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m592"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m593-sangiin",
+    "personId": "m593",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m593"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m594-sangiin",
+    "personId": "m594",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m594",
+      "note": "繰上補充（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m594"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m595-sangiin",
+    "personId": "m595",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m595"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m596-sangiin",
+    "personId": "m596",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m596"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m597-sangiin",
+    "personId": "m597",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-09",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m597"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m598-sangiin",
+    "personId": "m598",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m598"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m599-sangiin",
+    "personId": "m599",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m599"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m600-sangiin",
+    "personId": "m600",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-47",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m600"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-okinawa",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m601-sangiin",
+    "personId": "m601",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-18",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m601"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m602-sangiin",
+    "personId": "m602",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m602"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m603-sangiin",
+    "personId": "m603",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m603"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m604-sangiin",
+    "personId": "m604",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m604"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m605-sangiin",
+    "personId": "m605",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m605"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m606-sangiin",
+    "personId": "m606",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-02",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m606"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m607-sangiin",
+    "personId": "m607",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m607"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m608-sangiin",
+    "personId": "m608",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m608"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m609-sangiin",
+    "personId": "m609",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m609"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m610-sangiin",
+    "personId": "m610",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m610"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m611-sangiin",
+    "personId": "m611",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-30",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m611"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m612-sangiin",
+    "personId": "m612",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-31-32",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m612"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m613-sangiin",
+    "personId": "m613",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-05",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m613"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m614-sangiin",
+    "personId": "m614",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m614"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-inochi",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m615-sangiin",
+    "personId": "m615",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m615"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m616-sangiin",
+    "personId": "m616",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m616"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m617-sangiin",
+    "personId": "m617",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m617"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m618-sangiin",
+    "personId": "m618",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-19",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m618"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m619-sangiin",
+    "personId": "m619",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-38",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m619"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m620-sangiin",
+    "personId": "m620",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m620"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m621-sangiin",
+    "personId": "m621",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-10",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 7,
+      "sourceId": "src-sangiin-profile-m621"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m622-sangiin",
+    "personId": "m622",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m622"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m623-sangiin",
+    "personId": "m623",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-36-39",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m623"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m624-sangiin",
+    "personId": "m624",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m624"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m625-sangiin",
+    "personId": "m625",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m625"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m626-sangiin",
+    "personId": "m626",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m626"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m627-sangiin",
+    "personId": "m627",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m627"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m628-sangiin",
+    "personId": "m628",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m628"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m629-sangiin",
+    "personId": "m629",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m629"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m630-sangiin",
+    "personId": "m630",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-16",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m630"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m631-sangiin",
+    "personId": "m631",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-16",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m631"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m632-sangiin",
+    "personId": "m632",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-46",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m632"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m633-sangiin",
+    "personId": "m633",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-06",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m633"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m634-sangiin",
+    "personId": "m634",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m634"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m635-sangiin",
+    "personId": "m635",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 6,
+      "sourceId": "src-sangiin-profile-m635"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m636-sangiin",
+    "personId": "m636",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m636"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m637-sangiin",
+    "personId": "m637",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m637"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m638-sangiin",
+    "personId": "m638",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-20",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m638"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m639-sangiin",
+    "personId": "m639",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-43",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m639"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m640-sangiin",
+    "personId": "m640",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m640"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m641-sangiin",
+    "personId": "m641",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m641"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m642-sangiin",
+    "personId": "m642",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m642"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m643-sangiin",
+    "personId": "m643",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-37",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m643"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m644-sangiin",
+    "personId": "m644",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m644"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m645-sangiin",
+    "personId": "m645",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m645"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-hoshu",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m646-sangiin",
+    "personId": "m646",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m646"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m647-sangiin",
+    "personId": "m647",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m647"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m648-sangiin",
+    "personId": "m648",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m648"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m649-sangiin",
+    "personId": "m649",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-36-39",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m649"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m650-sangiin",
+    "personId": "m650",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-41",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m650"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m651-sangiin",
+    "personId": "m651",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-02",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m651"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m652-sangiin",
+    "personId": "m652",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m652"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-shamin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m653-sangiin",
+    "personId": "m653",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m653"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m654-sangiin",
+    "personId": "m654",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m654"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m655-sangiin",
+    "personId": "m655",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m655"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m656-sangiin",
+    "personId": "m656",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m656"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m657-sangiin",
+    "personId": "m657",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m657"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m658-sangiin",
+    "personId": "m658",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m658"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m659-sangiin",
+    "personId": "m659",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-06",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m659"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m660-sangiin",
+    "personId": "m660",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m660"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m661-sangiin",
+    "personId": "m661",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-07",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m661"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m662-sangiin",
+    "personId": "m662",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-29",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m662"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m663-sangiin",
+    "personId": "m663",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m663"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m664-sangiin",
+    "personId": "m664",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m664"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m665-sangiin",
+    "personId": "m665",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m665"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m666-sangiin",
+    "personId": "m666",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m666"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m667-sangiin",
+    "personId": "m667",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m667"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m668-sangiin",
+    "personId": "m668",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m668"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m669-sangiin",
+    "personId": "m669",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-45",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m669"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m670-sangiin",
+    "personId": "m670",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m670"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m671-sangiin",
+    "personId": "m671",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m671"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-ishin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m672-sangiin",
+    "personId": "m672",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-43",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m672"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m673-sangiin",
+    "personId": "m673",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m673"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m674-sangiin",
+    "personId": "m674",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m674"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m675-sangiin",
+    "personId": "m675",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m675"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m676-sangiin",
+    "personId": "m676",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m676"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m677-sangiin",
+    "personId": "m677",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m677"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m678-sangiin",
+    "personId": "m678",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m678"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m679-sangiin",
+    "personId": "m679",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2026-12-09",
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m679",
+      "note": "繰上補充（2022年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m679"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m680-sangiin",
+    "personId": "m680",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m680"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m681-sangiin",
+    "personId": "m681",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m681"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m682-sangiin",
+    "personId": "m682",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-25",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m682"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m683-sangiin",
+    "personId": "m683",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-17",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m683"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m684-sangiin",
+    "personId": "m684",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m684"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m685-sangiin",
+    "personId": "m685",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-30",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m685"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-independent",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m686-sangiin",
+    "personId": "m686",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-07",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m686"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m687-sangiin",
+    "personId": "m687",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m687"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m688-sangiin",
+    "personId": "m688",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m688"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m689-sangiin",
+    "personId": "m689",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-45",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m689"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m690-sangiin",
+    "personId": "m690",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-41",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m690"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m691-sangiin",
+    "personId": "m691",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m691"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kyosan",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m692-sangiin",
+    "personId": "m692",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m692"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m693-sangiin",
+    "personId": "m693",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m693"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m694-sangiin",
+    "personId": "m694",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m694"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-kokumin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m695-sangiin",
+    "personId": "m695",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m695"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m696-sangiin",
+    "personId": "m696",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m696"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-sansei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m697-sangiin",
+    "personId": "m697",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-42",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m697"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m698-sangiin",
+    "personId": "m698",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-24",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m698"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m699-sangiin",
+    "personId": "m699",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-38",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m699"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m700-sangiin",
+    "personId": "m700",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-03",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 2,
+      "sourceId": "src-sangiin-profile-m700"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m701-sangiin",
+    "personId": "m701",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m701"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-komei",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m702-sangiin",
+    "personId": "m702",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m702"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m703-sangiin",
+    "personId": "m703",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 4,
+      "sourceId": "src-sangiin-profile-m703"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m704-sangiin",
+    "personId": "m704",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-44",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m704"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m705-sangiin",
+    "personId": "m705",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m705"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-shamin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m706-sangiin",
+    "personId": "m706",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 5,
+      "sourceId": "src-sangiin-profile-m706"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-rikken",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m707-sangiin",
+    "personId": "m707",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-21",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m707"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m708-sangiin",
+    "personId": "m708",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m708"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m709-sangiin",
+    "personId": "m709",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-27",
+    "from": "2025-07-29",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sangiin-profile-m709"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  },
+  {
+    "id": "ms-m710-sangiin",
+    "personId": "m710",
+    "chamberId": "kokkai-sangiin",
+    "electionId": "election-sangiin-26",
+    "from": "2022-07-26",
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "to": null,
+    "districtId": {
+      "value": "sangiin-21",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "timesElected": {
+      "value": 3,
+      "sourceId": "src-sangiin-profile-m710"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "sangiin-jimin",
+          "from": "2026-12-09",
+          "to": null
+        },
+        "sourceId": "src-sangiin-giin-list",
+        "note": "会派に入った日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
+      }
+    ]
+  }
+]

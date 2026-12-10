@@ -1,0 +1,37 @@
+{
+  "id": "m625",
+  "slug": "m625-niimi-shohei",
+  "name": {
+    "value": "新実 彰平",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "にいみ しょうへい",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1989-04-10",
+    "sourceId": "src-sangiin-profile-m625"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m625",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m625",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m625",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

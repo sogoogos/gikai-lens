@@ -1,0 +1,39 @@
+{
+  "id": "m598",
+  "slug": "m598-takahashi-harumi",
+  "name": {
+    "value": "高橋 はるみ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "たかはし はるみ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1954-01-06",
+    "sourceId": "src-sangiin-profile-m598"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m598",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m598",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "通商産業省",
+        "中小企業庁"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m598"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "m670",
+  "slug": "m670-matsuda-manabu",
+  "name": {
+    "value": "松田 学",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "まつだ まなぶ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1957-11-11",
+    "sourceId": "src-sangiin-profile-m670"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m670",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m670",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "大蔵省",
+        "財務省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m670"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

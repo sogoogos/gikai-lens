@@ -1,0 +1,38 @@
+{
+  "id": "m682",
+  "slug": "m682-miyamoto-kazuhiro",
+  "name": {
+    "value": "宮本 和宏",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "みやもと かずひろ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1972-03-07",
+    "sourceId": "src-sangiin-profile-m682"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m682",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m682",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "建設省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m682"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

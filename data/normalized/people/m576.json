@@ -1,0 +1,37 @@
+{
+  "id": "m576",
+  "slug": "m576-shioiri-sayaka",
+  "name": {
+    "value": "塩入 清香",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "しおいり さやか",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1982-07-07",
+    "sourceId": "src-sangiin-profile-m576"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m576",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m576",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m576",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

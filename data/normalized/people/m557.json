@@ -1,0 +1,37 @@
+{
+  "id": "m557",
+  "slug": "m557-koga-yukihito",
+  "name": {
+    "value": "古賀 之士",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "こが ゆきひと",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1959-04-09",
+    "sourceId": "src-sangiin-profile-m557"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m557",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m557",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": false,
+      "organizations": []
+    },
+    "sourceId": "src-sangiin-profile-m557",
+    "note": "経歴に、府省庁で職員として勤務した記載がない"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

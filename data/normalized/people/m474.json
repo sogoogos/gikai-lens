@@ -1,0 +1,39 @@
+{
+  "id": "m474",
+  "slug": "m474-adachi-yasushi",
+  "name": {
+    "value": "足立 康史",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "あだち やすし",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1965-10-14",
+    "sourceId": "src-sangiin-profile-m474"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m474",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m474",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "経済産業省",
+        "経産省"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m474"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}

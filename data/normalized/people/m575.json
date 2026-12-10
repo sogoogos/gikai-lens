@@ -1,0 +1,40 @@
+{
+  "id": "m575",
+  "slug": "m575-satomi-ryuji",
+  "name": {
+    "value": "里見 隆治",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "nameKana": {
+    "value": "さとみ りゅうじ",
+    "sourceId": "src-sangiin-giin-list"
+  },
+  "birthDate": {
+    "value": "1967-10-17",
+    "sourceId": "src-sangiin-profile-m575"
+  },
+  "gender": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m575",
+    "note": "参議院のサイトに記載がない"
+  },
+  "career": [],
+  "hereditary": {
+    "value": null,
+    "sourceId": "src-sangiin-profile-m575",
+    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+  },
+  "exBureaucrat": {
+    "value": {
+      "isExBureaucrat": true,
+      "organizations": [
+        "労働省",
+        "厚生労働省",
+        "内閣官房"
+      ]
+    },
+    "sourceId": "src-sangiin-profile-m575"
+  },
+  "photo": null,
+  "selfReportedTags": []
+}
