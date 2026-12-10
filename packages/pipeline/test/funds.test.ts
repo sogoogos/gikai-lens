@@ -1,4 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import type { Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
 import {
@@ -22,8 +23,9 @@ import {
   incomeHeading,
   rowsOf,
 } from "../src/funds/pages.ts";
+import { publicationIngested } from "../src/funds/publications.ts";
 import { reconcile } from "../src/funds/reconcile.ts";
-import { parseFundsIndex } from "../src/sources/soumu-funds.ts";
+import { parseFundsIndex, parseFundsPublications } from "../src/sources/soumu-funds.ts";
 
 // 総務省の定期公表の一覧と同じ作りの架空のページ（人名・団体名は架空）
 const INDEX = `<html><body>
@@ -82,6 +84,75 @@ const line = (top: number, text: string, left = 0, h = 20): OcrLine => ({
   text,
 });
 const page = (lines: OcrLine[], height = 1000): OcrPage => ({ width: 1400, height, lines });
+
+describe("定期公表の回", () => {
+  const page = (links: string) => `<html><body><ul>${links}</ul></body></html>`;
+  const link = (href: string, title: string) => `<li><a href="${href}">${title}</a></li>`;
+
+  it("定期公表（SS）の回だけを新しい順に読み、追加分・解散分・政党交付金は使わない", () => {
+    const html = page(
+      [
+        link(
+          "/senkyo/seiji_s/seijishikin/reports/SD20271126.html",
+          "令和9年11月26日公表（令和9年分 解散分）",
+        ),
+        link(
+          "/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+          "令和8年11月27日公表（令和7年分 定期公表）",
+        ),
+        link(
+          "/senkyo/seiji_s/seijishikin/reports/SS20271126/",
+          "令和9年11月26日公表（令和8年分 定期公表）",
+        ),
+        link(
+          "/senkyo/seiji_s/seijishikin/reports/SA20271126.html",
+          "令和9年11月26日公表（令和7年分 追加分）",
+        ),
+        link(
+          "/senkyo/seiji_s/seijishikin/reports/SK20270924/TK/",
+          "令和9年 9月24日公表（令和8年分 定期公表）",
+        ),
+      ].join(""),
+    );
+    expect(parseFundsPublications(html)).toEqual([
+      {
+        publication: "SS20271126",
+        title: "令和9年11月26日公表(令和8年分 定期公表)",
+        year: 2026,
+        publishedOn: "2027-11-26",
+      },
+      {
+        publication: "SS20261127",
+        title: "令和8年11月27日公表(令和7年分 定期公表)",
+        year: 2025,
+        publishedOn: "2026-11-27",
+      },
+    ]);
+  });
+
+  it("令和元年分も読む", () => {
+    const html = page(link("reports/SS20201127/", "令和2年11月27日公表（令和元年分 定期公表）"));
+    expect(parseFundsPublications(html)[0]?.year).toBe(2019);
+  });
+
+  it("ページの作りが変わって読めなければ止める", () => {
+    expect(() => parseFundsPublications(page(""))).toThrow(/定期公表の回がありません/);
+    expect(() =>
+      parseFundsPublications(
+        page(link("reports/SS20271126/", "令和9年11月27日公表（令和8年分 定期公表）")),
+      ),
+    ).toThrow(/公表日が違います/);
+  });
+
+  it("その回の一覧の出典があれば、読み取り済みとみなす", () => {
+    const source = {
+      id: "src-soumu-fund-reports-2025",
+      url: "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+    } as Source;
+    expect(publicationIngested([source], "SS20261127")).toBe(true);
+    expect(publicationIngested([source], "SS20271126")).toBe(false);
+  });
+});
 
 describe("手元の OCR の結果", () => {
   it("tesseract の tsv を行ごとにまとめ、NFKC でそろえて空白を除く", () => {

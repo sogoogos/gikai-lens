@@ -5,13 +5,16 @@
  *   https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html
  *   表の列：氏名・公職の種類・国会議員関係政治団体名（PDF へのリンク）・国会議員関係政治団体の区分
  *   氏名と公職の種類は rowspan で、同じ議員の2つ目からの団体の行にはない
+ *
+ * 公表の回は、政治資金のページ（listUrl）に新しい順に並ぶ。定期公表は reports/SS{公表日}/ へのリンクで、
+ * 「令和8年11月27日公表（令和7年分 定期公表）」のように書かれている（追加分 SA・解散分 SD・政党交付金 SK は使わない）
  */
 
 export const SOUMU_FUNDS = {
   publisher: "総務省",
   licenseId: "pdl-1.0",
-  /** 定期公表の回（公表日。令和8年11月27日公表＝令和7年分） */
-  defaultPublication: "SS20261127",
+  /** 公表の回の一覧（定期公表・追加分・解散分などが新しい順に並ぶ） */
+  listUrl: "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
   indexUrl: (publication: string) =>
     `https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/${publication}/SG/index.html`,
   /** 同じホストへの間隔（ミリ秒） */
@@ -50,6 +53,38 @@ const text = (html: string) =>
 
 /** 令和の年を西暦に */
 const reiwa = (n: number) => 2018 + n;
+
+export interface FundsPublication {
+  /** 定期公表の回（SS と公表日。例 SS20261127） */
+  publication: string;
+  /** 「令和8年11月27日公表（令和7年分 定期公表）」 */
+  title: string;
+  /** 年分（西暦） */
+  year: number;
+  publishedOn: string;
+}
+
+/** 政治資金のページから、定期公表の回を新しい順に読む。1つもなければ止める（ページの作りが変わったとき） */
+export function parseFundsPublications(html: string): FundsPublication[] {
+  const found = new Map<string, FundsPublication>();
+  for (const a of html.matchAll(
+    /<a\s[^>]*href="(?:[^"]*\/)?reports\/(SS\d{8})\/"[^>]*>([\s\S]*?)<\/a>/gi,
+  )) {
+    const publication = a[1] ?? "";
+    const title = text(a[2] ?? "").normalize("NFKC");
+    const t = /令和(\d+|元)年(\d+)月(\d+)日公表\(令和(\d+|元)年分定期公表\)/.exec(
+      title.replace(/\s/g, ""),
+    );
+    if (!t) throw new Error(`定期公表の回の題名が読めません：${publication} ${title}`);
+    const era = (v: string | undefined) => reiwa(v === "元" ? 1 : Number(v));
+    const publishedOn = `${era(t[1])}-${String(t[2]).padStart(2, "0")}-${String(t[3]).padStart(2, "0")}`;
+    if (publication !== `SS${publishedOn.replace(/-/g, "")}`)
+      throw new Error(`定期公表の回と題名の公表日が違います：${publication} ${title}`);
+    found.set(publication, { publication, title, year: era(t[4]), publishedOn });
+  }
+  if (found.size === 0) throw new Error("政治資金のページに定期公表の回がありません");
+  return [...found.values()].sort((a, b) => (a.publication < b.publication ? 1 : -1));
+}
 
 /** 一覧のページを読む。作りが違えば止める */
 export function parseFundsIndex(html: string, baseUrl: string): FundsIndex {

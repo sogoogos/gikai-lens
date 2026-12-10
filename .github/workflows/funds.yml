@@ -21,9 +21,9 @@ on:
   workflow_dispatch:
     inputs:
       publication:
-        description: 定期公表の回（公表日。例 SS20261127）
-        required: true
-        default: SS20261127
+        description: 定期公表の回（公表日。例 SS20261127。空なら総務省のページでいちばん新しい回）
+        required: false
+        default: ""
       limit:
         description: 読む団体の数の上限（試すとき。空なら全部）
         required: false
@@ -96,10 +96,11 @@ jobs:
             echo "::error::Environment「anthropic」の Variables に ANTHROPIC_FEDERATION_RULE_ID と ANTHROPIC_ORGANIZATION_ID を設定してください"
             exit 1
           fi
-          [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }
+          [[ "$PUBLICATION" =~ ^(SS[0-9]{8})?$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }
           [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::上限は数で書いてください"; exit 1; }
           [[ "$ONLY" =~ ^(m[0-9]+(,m[0-9]+)*)?$ ]] || { echo "::error::議員の ID をコンマでつないで書いてください"; exit 1; }
-          args=(--publication "$PUBLICATION" --report "$RUNNER_TEMP/out/report.md")
+          args=(--report "$RUNNER_TEMP/out/report.md" --publication-out "$RUNNER_TEMP/out/publication.txt")
+          if [ -n "$PUBLICATION" ]; then args+=(--publication "$PUBLICATION"); fi
           if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$REDO" = "true" ]; then args+=(--redo); fi
@@ -144,15 +145,18 @@ jobs:
           set -euo pipefail
           test -f "$RUNNER_TEMP/out/normalized/manifest.json"
           test -f "$RUNNER_TEMP/out/report.md"
+          test -f "$RUNNER_TEMP/out/publication.txt"
           rm -rf data/normalized
           cp -R "$RUNNER_TEMP/out/normalized" data/normalized
 
       - name: Pull Request を作る・更新する
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLICATION: ${{ inputs.publication }}
         run: |
           set -euo pipefail
+          # 読んだ回（回を指定しなかったときは、読み取りのジョブがいちばん新しい回を見つけて書く）
+          PUBLICATION=$(head -n 1 "$RUNNER_TEMP/out/publication.txt")
+          [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::読んだ定期公表の回の書き方が違います"; exit 1; }
           if [ -z "$(git status --porcelain -- data/normalized)" ]; then
             echo "main との差分はありません"
             exit 0

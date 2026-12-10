@@ -25,6 +25,7 @@
     "data:fetch:shugiin": "node packages/pipeline/src/cli/fetch-shugiin.ts",
     "data:fetch:estat-towns": "node packages/pipeline/src/cli/fetch-estat-towns.ts",
     "data:funds": "node packages/pipeline/src/cli/funds.ts",
+    "data:funds-latest": "node packages/pipeline/src/cli/funds-latest.ts",
     "data:build": "node packages/pipeline/src/cli/build.ts",
     "data:diff": "node packages/pipeline/src/cli/diff-report.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate data/sample && pnpm build"

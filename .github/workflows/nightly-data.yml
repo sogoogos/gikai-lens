@@ -90,6 +90,16 @@ jobs:
           PENDING: ${{ steps.pending.outputs.exists == 'true' && 'pending/data/normalized' || '' }}
         run: pnpm data:build --notes "$RUNNER_TEMP/notes.md" --fallbacks "$RUNNER_TEMP/fallbacks.txt" ${PENDING:+--pending "$PENDING"}
 
+      # 総務省の政治資金のページに、まだ読んでいない定期公表の回が出ていないかを確かめる（年に1回、11月ごろに出る）。
+      # 読み取り（Claude の API を使う）は、知らせを見た運営者が「政治資金の取り込み」で起動する。
+      # 確かめられなくても、夜間の取り込みは止めない
+      - name: 政治資金の新しい定期公表を確かめる
+        run: |
+          if ! pnpm data:funds-latest --out "$RUNNER_TEMP/funds-latest.json"; then
+            echo "::warning::政治資金の定期公表を確かめられませんでした（夜間の取り込みは続けます）"
+            rm -f "$RUNNER_TEMP/funds-latest.json"
+          fi
+
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |
           set -euo pipefail
@@ -97,6 +107,7 @@ jobs:
           node packages/pipeline/src/cli/diff-report.ts "$RUNNER_TEMP/prev" data/normalized --notes "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/out/report.md"
           cp -R data/normalized "$RUNNER_TEMP/out/normalized"
           cp "$RUNNER_TEMP/fallbacks.txt" "$RUNNER_TEMP/out/fallbacks.txt"
+          if [ -f "$RUNNER_TEMP/funds-latest.json" ]; then cp "$RUNNER_TEMP/funds-latest.json" "$RUNNER_TEMP/out/funds-latest.json"; fi
 
       # 渡すのは data/normalized/（公開するデータ）と差分の報告だけ。取得した原本は含めない
       - name: 取り込んだデータと報告を次のジョブへ渡す
@@ -119,6 +130,7 @@ jobs:
       contents: write # data/nightly ブランチへの push
       pull-requests: write # Pull Request の作成・更新・クローズ
       actions: write # data/nightly ブランチで CI を起動する
+      issues: write # まだ読んでいない政治資金の定期公表を知らせる
     env:
       BRANCH: data/nightly
     steps:
@@ -142,6 +154,41 @@ jobs:
           test -f "$RUNNER_TEMP/out/report.md"
           rm -rf data/normalized
           cp -R "$RUNNER_TEMP/out/normalized" data/normalized
+
+      # まだ読んでいない政治資金の定期公表が出ていれば、Issue で知らせる。同じ回の Issue は、閉じたものも含めて1つだけ作る。
+      # 知らせられなくても、Pull Request は作る
+      - name: 政治資金の新しい定期公表を知らせる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          f="$RUNNER_TEMP/out/funds-latest.json"
+          [ -f "$f" ] || exit 0
+          [ "$(jq -r '.ingested' "$f")" = "false" ] || exit 0
+          publication=$(jq -r '.publication' "$f")
+          [[ "$publication" =~ ^SS[0-9]{8}$ ]] || { echo "::warning::定期公表の回の書き方が違います"; exit 0; }
+          title="政治資金の定期公表（${publication}）を読み取る"
+          if ! existing=$(gh issue list --state all --limit 20 --search "${publication} in:title" --json title --jq '.[].title'); then
+            echo "::warning::Issue を探せなかったので、今夜は知らせません"
+            exit 0
+          fi
+          if printf '%s\n' "$existing" | grep -Fxq "$title"; then
+            echo "この回の Issue はもうあります"
+            exit 0
+          fi
+          {
+            echo "総務省の政治資金のページに、まだ読み取っていない定期公表の回が出ました（夜間の取り込みで見つけました）。"
+            echo
+            echo "- 回：${publication}"
+            echo "- 題名：$(jq -r '.title' "$f")"
+            echo "- 一覧：$(jq -r '.indexUrl' "$f")"
+            echo
+            echo "読み取るには、Actions の「政治資金の取り込み」を起動してください。定期公表の回を空にすると、この回を読みます。"
+            echo "全件でおよそ 0.3 ドルかかります（Claude Haiku 5.5）。はじめは limit を 10 ほどにして試すと安心です。"
+            echo
+            echo "読み取りの Pull Request をマージすると、夜間の取り込みはこの回を読み取り済みとみなします。マージしたら、この Issue を閉じてください（docs/plan.md の決定事項31）。"
+          } > "$RUNNER_TEMP/funds-issue.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/funds-issue.md" || echo "::warning::Issue を作れませんでした"
 
       - name: Pull Request を作る・更新する（差分がなければ閉じる）
         env:
