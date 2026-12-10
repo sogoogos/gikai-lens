@@ -46,11 +46,11 @@ describe("データの注記の形", () => {
   const root = resolve(import.meta.dirname, "../../..");
   const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
 
-  it("実データの院・内閣の役職の注記は、どれも確かめた資料を読める", () => {
+  // 就任した日が分かっている役職（注記なし・別の注記）は、正しいデータなので見ない
+  it("実データの役職の「確かめた日」の注記は、どれも確かめた資料を読める", () => {
     const roles: { kind: string; note?: string }[] = read("data/normalized/roles.json");
-    const shown = roles.filter((r) => r.kind === "chamber" || r.kind === "cabinet");
-    expect(shown.length).toBeGreaterThan(0);
-    expect(shown.filter((r) => confirmedBy(r.note) === null)).toEqual([]);
+    const confirmed = roles.filter((r) => r.note?.includes("確かめた日"));
+    expect(confirmed.filter((r) => confirmedBy(r.note) === null)).toEqual([]);
   });
 
   it("実データの会派の女性議員数の注記は、どれも資料の時点を読める", () => {

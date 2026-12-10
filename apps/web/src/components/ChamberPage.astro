@@ -67,7 +67,7 @@ const lensNote =
 const asOfs = new Set(view.factions.map(({ faction }) => asOfDate(faction.womenCount?.note)));
 const listAsOf = asOfs.size === 1 ? ([...asOfs][0] ?? null) : null;
 const asOfText = listAsOf ? `（${formatDate(listAsOf)}現在の資料）` : "";
-// 会派に属さない議員に数えている、院の役職（議長・副議長）の議員（#107）
+// 会派に属さない議員に数えている、議長・副議長（#107）。院の役職がほかにできても、この2つだけを文に入れる
 const OFFICER_TITLES = ["議長", "副議長"];
 const officers = pending
   ? []
@@ -75,7 +75,9 @@ const officers = pending
       const faction = factionOf(m);
       if (faction?.slug !== "independent") return [];
       return currentRolesOf(m.personId)
-        .filter((r) => r.kind === "chamber" && r.orgId === chamber.id)
+        .filter(
+          (r) => r.kind === "chamber" && r.orgId === chamber.id && OFFICER_TITLES.includes(r.title),
+        )
         .map((role) => ({ role, faction }));
     });
 const officerNote =
