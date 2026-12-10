@@ -53,5 +53,12 @@ const sources = listedSources(ds, hereditaryHidden);
         </p>
       )
     }
+    {
+      sources.some((s) => s.id === "src-estat-2020-towns") && (
+        <p class="small sub">
+          令和2年国勢調査の町丁・字の名前は、e-Stat の境界データから名前だけを取り出して加工し、郵便番号から小選挙区を決めるときの確かめに使っています（サイトには載せていません）。
+        </p>
+      )
+    }
   </section>
 </DocPage>

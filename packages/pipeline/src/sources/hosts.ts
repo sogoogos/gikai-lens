@@ -5,6 +5,7 @@
  * test/source-hosts.test.ts が「src/sources/ に書かれている URL のホストが、ここにあること」を確かめる
  */
 import { EGOV_LAW } from "./egov-law.ts";
+import { ESTAT_TOWNS } from "./estat-towns.ts";
 import { HOKKAIDO_BUREAU } from "./hokkaido-bureau.ts";
 import { JAPANPOST } from "./japanpost.ts";
 import { KANTEI } from "./kantei.ts";
@@ -22,4 +23,6 @@ export const SOURCE_HOSTS: readonly string[] = [
   SANGIIN_SITE.host,
   KANTEI.host,
   NDL.host,
+  // 令和2年国勢調査の町丁・字の名前。運営者が1回だけ取得する（pnpm data:fetch:estat-towns）。夜間の取り込みでは取得しない
+  ESTAT_TOWNS.host,
 ];

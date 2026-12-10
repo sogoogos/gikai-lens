@@ -21,7 +21,7 @@
 | licenseId | 出典 | 利用条件 |
 |---|---|---|
 | pdl-1.0 | 総務省・首相官邸・国立国会図書館（国会会議録検索システム）・e-Gov | [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)。CC BY 4.0 と互換。出典の記載と、加工した場合はその旨の記載が必要 |
-| gov-standard-2.0 | e-Stat など | [政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)。CC BY 4.0 と互換 |
+| gov-standard-2.0 | e-Stat など（選挙結果、令和2年国勢調査の町丁・字の名前） | [政府標準利用規約（第2.0版）](https://www.e-stat.go.jp/terms-of-use)。CC BY 4.0 と互換。町丁・字の名前は、境界データから名前だけを取り出して加工したもの（`data/reference/estat-2020-towns.json`） |
 | law | 法令の条文（公職選挙法の別表など） | 著作権の対象外（著作権法第13条） |
 | cc-by-4.0 | 北海道のウェブサイト（振興局ごとの所管区域） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。北海道の[サイトポリシー](https://www.pref.hokkaido.lg.jp/site-info/sitepolicy.html)で「原則、全てのページがオープンデータ」とされている。出典の記載と、加工した場合はその旨の記載が必要 |
 | shugiin | 衆議院ウェブサイト | 独自の規約。著作権法で認められた範囲での利用に限られ、無断の改変は不可。再配布などについて問い合わせたところ、規約と著作権法に照らして利用者が判断するようにとの回答（2026-12-07）。事実の項目だけを取り込み、経歴の文章と写真は使わない |

@@ -69,6 +69,16 @@
                 "bureau-unresolved"
               ]
             }
+          },
+          "basis": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "census-town"
+              ]
+            }
           }
         },
         "required": [
