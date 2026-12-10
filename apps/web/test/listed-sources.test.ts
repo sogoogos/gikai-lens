@@ -36,7 +36,7 @@ describe("「データの出典」のページに並べる出典（決定事項2
         : p,
     ),
   } as typeof base;
-  const ids = (hidden: Set<string>) => listedSources(ds, hidden).map((s) => s.id);
+  const ids = (hidden: Set<string>) => listedSources(ds, hidden, new Set()).map((s) => s.id);
 
   it("準備中の人がいなければ、すべての出典を並べる", () => {
     expect(ids(new Set())).toEqual(ds.sources.map((s) => s.id));
@@ -83,9 +83,18 @@ describe("「データの出典」のページに並べる出典（決定事項3
     ],
   };
 
-  it("まだ画面に出していない議員の政治団体だけが使う出典（政治団体名簿）は並べない", () => {
-    const listed = listedSources(ds, new Set()).map((s) => s.id);
+  const all = new Set(base.people.map((p) => p.id));
+
+  it("政治資金の欄を準備中にしている議員の政治団体と読み取り結果だけが使う出典は並べない", () => {
+    const listed = listedSources(ds, new Set(), all).map((s) => s.id);
     expect(listed).not.toContain(roster.id);
+    for (const r of ds.fundReports) expect(listed).not.toContain(r.sourceId);
     expect(listed).toContain("src-sample-elections");
+  });
+
+  it("政治資金の欄を出している議員の政治団体の出典は並べる", () => {
+    expect(listedSources(ds, new Set(), new Set()).map((s) => s.id)).toContain(roster.id);
+    const others = new Set([...all].filter((id) => id !== first.id));
+    expect(listedSources(ds, new Set(), others).map((s) => s.id)).toContain(roster.id);
   });
 });

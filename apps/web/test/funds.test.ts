@@ -1,0 +1,172 @@
+import { fundsContext, fundValuesProblems, memberFunds, pageDataEntries } from "@gikai-lens/core";
+import type { Chamber, FundReport } from "@gikai-lens/schema";
+import { describe, expect, it } from "vitest";
+import {
+  generateSampleDataset,
+  SAMPLE_DATE,
+} from "../../../packages/pipeline/src/sample/generate.ts";
+import {
+  correctionLabels,
+  donutSlices,
+  expenditureGroups,
+  formatYen,
+  fundsPendingText,
+  fundsYearLabel,
+  incomeRows,
+} from "../src/lib/funds.ts";
+
+const ds = generateSampleDataset();
+const okReports = ds.fundReports.filter(
+  (r): r is FundReport & { values: NonNullable<FundReport["values"]> } =>
+    r.status === "ok" && r.values !== undefined,
+);
+
+describe("金額と年分の書き方", () => {
+  it("四捨五入せず、万・億で区切る", () => {
+    expect(formatYen(0)).toBe("0円");
+    expect(formatYen(3_222)).toBe("3,222円");
+    expect(formatYen(7_000_000)).toBe("700万円");
+    expect(formatYen(39_543_371)).toBe("3,954万3,371円");
+    expect(formatYen(123_456_789)).toBe("1億2,345万6,789円");
+    expect(formatYen(100_000_000)).toBe("1億円");
+    expect(() => formatYen(-1)).toThrow();
+  });
+
+  it("年分は元号で書く", () => {
+    expect(fundsYearLabel(2025)).toBe("令和7年分");
+    expect(fundsYearLabel(2019)).toBe("令和元年分");
+    expect(fundsYearLabel(2018)).toBe("平成30年分");
+  });
+});
+
+describe("内訳の表（サンプルデータ）", () => {
+  it("サンプルに、数値・合わない・報告書がない・名簿にない、の4つの形がある", () => {
+    const ctx = fundsContext(ds, SAMPLE_DATE);
+    expect(ctx.pending).toBeNull();
+    const kinds = new Set(
+      ds.memberships
+        .filter((m) => m.chamberId === "kokkai-shugiin" && m.to === null)
+        .map((m) => {
+          const f = memberFunds(ctx, m.personId, m.chamberId);
+          return f.kind === "report" ? f.report.status : f.kind;
+        }),
+    );
+    expect([...kinds].sort()).toEqual(["mismatch", "no-org", "not-found", "ok"]);
+  });
+
+  it("収入の内訳の主な6行の和は本年の収入、支出の2つのまとまりの和は支出の合計（図の合計が報告書の合計と合う）", () => {
+    expect(okReports.length).toBeGreaterThan(0);
+    for (const r of okReports) {
+      expect(fundValuesProblems(r.values)).toEqual([]);
+      const main = incomeRows(r.values).filter((x) => !x.sub);
+      expect(main).toHaveLength(6);
+      expect(main.reduce((s, x) => s + x.amount, 0)).toBe(r.values.summary.incomeThisYear);
+      const groups = expenditureGroups(r.values);
+      expect(groups.reduce((s, g) => s + g.amount, 0)).toBe(r.values.summary.expenditureTotal);
+      for (const g of groups)
+        expect(g.rows.filter((x) => !x.sub).reduce((s, x) => s + x.amount, 0)).toBe(g.amount);
+    }
+  });
+
+  it("「うち」の行は 0 円なら出さない。主な行は 0 円でも出す（全議員に同じ項目を出す）", () => {
+    for (const r of okReports) {
+      const rows = incomeRows(r.values);
+      expect(rows.filter((x) => x.sub).every((x) => x.amount > 0)).toBe(true);
+      const items = expenditureGroups(r.values).flatMap((g) => g.rows);
+      expect(items.filter((x) => !x.sub)).toHaveLength(10);
+    }
+  });
+});
+
+describe("訂正のあった欄", () => {
+  it("画面の言葉にする。載せていない欄は書かず、知らない書き方は「ほかの欄」にまとめて最後に置く", () => {
+    expect(
+      correctionLabels([
+        "summary.incomeTotal",
+        "membershipFees.members",
+        "something.new",
+        "political.business.fundraisingParty",
+        "membershipFees.amount",
+      ]),
+    ).toEqual(["収入総額", "政治資金パーティー開催事業費", "党費・会費", "ほかの欄"]);
+  });
+});
+
+describe("収入の内訳の円グラフ", () => {
+  it("0 円の項目は描かず、1項目だけで 100% のときは円を2つの弧に分けて描く", () => {
+    const rows = [
+      { key: "a", amount: 0 },
+      { key: "b", amount: 30 },
+      { key: "c", amount: 70 },
+    ];
+    const slices = donutSlices(rows, ["red", "green", "blue"]);
+    expect(slices.map((s) => [s.key, s.color])).toEqual([
+      ["b", "green"],
+      ["c", "blue"],
+    ]);
+    const whole = donutSlices([{ key: "a", amount: 5 }], ["red"]);
+    expect(whole).toHaveLength(1);
+    expect(whole[0]?.path.match(/M /g)).toHaveLength(2);
+    expect(donutSlices([{ key: "a", amount: 0 }], ["red"])).toEqual([]);
+  });
+});
+
+describe("準備中の理由", () => {
+  const shugiin = { name: "衆議院" } as Chamber;
+  const sangiin = { name: "参議院" } as Chamber;
+  it("決まっていないのがすべて都道府県届出の団体なら、そう書く", () => {
+    const text = fundsPendingText("incomplete", shugiin, {
+      undetermined: 3,
+      undeterminedPrefecture: 3,
+    });
+    expect(text).toContain("全員「準備中」");
+    expect(text).toContain("都道府県の選挙管理委員会");
+    expect(
+      fundsPendingText("incomplete", shugiin, { undetermined: 3, undeterminedPrefecture: 2 }),
+    ).not.toContain("都道府県の選挙管理委員会");
+  });
+  it("参議院議員は、まず衆議院議員の分から取り込んでいると書く", () => {
+    expect(
+      fundsPendingText("chamber", sangiin, { undetermined: 0, undeterminedPrefecture: 0 }),
+    ).toContain("参議院議員の分は、まだ取り込んでいません");
+  });
+});
+
+describe("議員ページの更新日（決定事項31）", () => {
+  const target = okReports[0];
+  if (!target) throw new Error("サンプルに数値のある報告書がない");
+  const pageOf = (d: typeof ds) =>
+    JSON.stringify(pageDataEntries(d, SAMPLE_DATE).get(`member:${target.personId}`));
+  /** target の数値を変えたデータ */
+  const withChangedValues = (d: typeof ds) => ({
+    ...d,
+    fundReports: d.fundReports.map((r) =>
+      r.id === target.id && r.values
+        ? {
+            ...r,
+            values: {
+              ...r.values,
+              income: { ...r.values.income, other: r.values.income.other + 1 },
+            },
+          }
+        : r,
+    ),
+  });
+
+  it("準備中のあいだは、読み取り結果が変わっても議員ページの中身は変わらない", () => {
+    // ほかの議員の報告書を1件除くと、決まっていない人ができて全員準備中になる
+    const other = ds.fundReports.find((r) => r.personId !== target.personId);
+    const pending = { ...ds, fundReports: ds.fundReports.filter((r) => r !== other) };
+    expect(fundsContext(pending, SAMPLE_DATE).pending).toBe("incomplete");
+    expect(pageOf(withChangedValues(pending))).toBe(pageOf(pending));
+  });
+
+  it("数値を出しているときは、数値が変われば中身も変わる。読み取った日だけが変わっても変わらない", () => {
+    expect(pageOf(withChangedValues(ds))).not.toBe(pageOf(ds));
+    const rechecked = {
+      ...ds,
+      fundReports: ds.fundReports.map((r) => ({ ...r, checkedOn: "2026-12-31" })),
+    };
+    expect(pageOf(rechecked)).toBe(pageOf(ds));
+  });
+});

@@ -1,5 +1,6 @@
 import type { Dataset } from "@gikai-lens/schema";
 import { affiliationAt, currentMemberships } from "./dataset-helpers.ts";
+import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
 /**
  * ページごとに「そのページが表示するデータ」を取り出す。
@@ -85,8 +86,10 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`party:${party.id}`, { party, members });
   }
 
+  const funds = fundsContext(ds, refDate);
   for (const person of ds.people) {
     const memberships = ds.memberships.filter((m) => m.personId === person.id);
+    const chamberId = primaryChamberOf(memberships);
     const districtIds = new Set(memberships.map((m) => m.districtId.value));
     const factionIds = new Set(
       memberships.flatMap((m) => m.affiliations.map((a) => a.value?.factionId)),
@@ -106,6 +109,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       committees: ds.committees
         .filter((c) => roles.some((r) => r.orgId === c.id))
         .map((c) => c.name),
+      // 政治資金の欄に出すもの（準備中のあいだは理由だけ。読み取った日は数値が変わらなくても進むので含めない）
+      funds: chamberId ? fundsPageData(memberFunds(funds, person.id, chamberId)) : null,
     });
   }
 
@@ -165,4 +170,11 @@ export function canonicalJson(value: unknown): string {
     }
     return v;
   });
+}
+
+/** 議員ページの政治資金の欄の中身（ページの更新日用）。読み取った日（checkedOn）は除く */
+function fundsPageData(f: MemberFunds): unknown {
+  if (f.kind !== "report") return f;
+  const { checkedOn: _, ...report } = f.report;
+  return { ...f, report };
 }

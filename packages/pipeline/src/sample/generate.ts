@@ -35,6 +35,7 @@ import {
   sampleElectionResults,
   sampleElections,
 } from "./elections.ts";
+import { sampleFunds } from "./funds.ts";
 import {
   COMPANIES,
   FACULTIES,
@@ -66,6 +67,9 @@ const SRC = {
   roles: "src-sample-roles",
   postal: "src-sample-postal",
   speeches: "src-sample-speeches",
+  fundOrgs: "src-sample-fund-orgs",
+  fundReports: "src-sample-fund-reports",
+  fundPublication: "src-sample-fund-publication",
 } as const;
 
 const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
@@ -82,6 +86,9 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   roles: "役職・委員会",
   postal: "郵便番号と選挙区の対応",
   speeches: "国会での発言件数（会議録）",
+  fundOrgs: "政治団体名簿（議員の資金管理団体）",
+  fundReports: "政治資金収支報告書",
+  fundPublication: "政治資金収支報告書の定期公表の一覧",
 };
 
 const s = <T>(value: T | null, key: keyof typeof SRC) => ({ value, sourceId: SRC[key] });
@@ -883,6 +890,19 @@ export function generateSampleDataset(): Dataset {
     parties,
   });
 
+  // 政治資金も別の乱数列で作る（議員のデータに影響させない）
+  const funds = sampleFunds(new Rng(SEED + 4), {
+    memberships,
+    people,
+    districts,
+    checkedOn: SAMPLE_DATE,
+    sourceIds: {
+      orgList: SRC.fundOrgs,
+      reports: SRC.fundReports,
+      publication: SRC.fundPublication,
+    },
+  });
+
   return {
     manifest: {
       mode: "sample",
@@ -913,9 +933,9 @@ export function generateSampleDataset(): Dataset {
     roles,
     // 発言件数も別の乱数列で作る
     speechStats: sampleSpeechStats(new Rng(SEED + 2), memberships, roles),
-    // 政治資金は準備中（決定事項31）。サンプルにも議員の政治団体はまだ作らない
-    politicalOrganizations: [],
-    fundReports: [],
+    // 政治資金（決定事項31）。サンプルは、衆議院のいまの議員全員について数値か理由つきの「データなし」を決めておく
+    politicalOrganizations: funds.politicalOrganizations,
+    fundReports: funds.fundReports,
     postal: prefectures.map((p) => ({
       prefCode: p.code,
       sourceId: SRC.postal,
