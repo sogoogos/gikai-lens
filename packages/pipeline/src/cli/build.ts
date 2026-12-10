@@ -764,6 +764,19 @@ const fund = await buildFundOrgsOrKeepPrevious(
 if (fund.summary) console.log(`\n${fund.summary}`);
 reviewNotes.push(...fund.notes);
 if (fund.fallback) fallbacks.push(fund.fallback);
+// 10d. 資金管理団体の収支報告書の読み取り結果（pnpm data:funds で別に取り込む。決定事項31）。前回のものを引き継ぐ。
+//      団体がなくなったもの・別の人の団体になったものは除く
+const fundOrgById = new Map(fund.orgs.map((o) => [o.id, o]));
+const fundReports = (prevDs?.fundReports ?? []).filter(
+  (r) => fundOrgById.get(r.orgId)?.personId === r.personId,
+);
+const droppedReports = (prevDs?.fundReports.length ?? 0) - fundReports.length;
+if (droppedReports > 0)
+  reviewNotes.push(
+    `資金管理団体の収支報告書の読み取り結果 ${droppedReports}件を、団体がなくなったか別の人の団体になったので除いた`,
+  );
+const fundReportSourceIds = new Set(fundReports.map((r) => r.sourceId));
+const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSourceIds.has(s.id));
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
@@ -782,6 +795,7 @@ const draft = assembleKokkaiDataset({
       ...sp.sources,
       ...hered.sources,
       ...fund.sources,
+      ...fundReportSources,
     ],
     prevSources,
   ),
@@ -799,6 +813,7 @@ const draft = assembleKokkaiDataset({
   members: {
     lastPersonNumber: Math.max(shu.lastPersonNumber, san.members.lastPersonNumber),
     politicalOrganizations: fund.orgs,
+    fundReports,
     people: hered.people,
     memberships: [...shugiinMemberships, ...san.members.memberships],
     factions: [...shu.factions, ...san.members.factions],

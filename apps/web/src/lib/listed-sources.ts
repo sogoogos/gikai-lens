@@ -19,7 +19,8 @@ function collectSourceIds(value: unknown, out: Set<string>): void {
  * 次のデータだけが使う出典は出さない：
  * - 準備中の項目（世襲。決定事項28）。並べると、登録した議員と親族が分かるため
  *   （議員の公式サイトのプロフィールや、親族の名前が題名に入った歴代内閣のページなど）
- * - まだ画面に出していない議員の政治団体（資金管理団体。政治資金の数値と一緒に出す。決定事項31）
+ * - まだ画面に出していない議員の政治団体（資金管理団体。政治資金の数値と一緒に出す。決定事項31）と、
+ *   その収支報告書の読み取り結果（衆議院議員全員がそろうまで準備中）
  * hereditaryHidden：世襲を準備中にしている人の ID
  */
 export function listedSources(ds: Dataset, hereditaryHidden: Set<string>): Source[] {
@@ -29,10 +30,17 @@ export function listedSources(ds: Dataset, hereditaryHidden: Set<string>): Sourc
     hiddenIds,
   );
   collectSourceIds(ds.politicalOrganizations, hiddenIds);
+  collectSourceIds(ds.fundReports, hiddenIds);
   if (hiddenIds.size === 0) return ds.sources;
   // 表示しているほかの値（議員の名前・選挙の結果など）からも使われている出典は残す
   const usedElsewhere = new Set<string>();
-  const { sources: _sources, pageLastmod: _lastmod, politicalOrganizations: _orgs, ...rest } = ds;
+  const {
+    sources: _sources,
+    pageLastmod: _lastmod,
+    politicalOrganizations: _orgs,
+    fundReports: _reports,
+    ...rest
+  } = ds;
   collectSourceIds(
     {
       ...rest,

@@ -44,6 +44,56 @@ describe("サンプルデータ生成器", () => {
     expect(errors).toContain("politicalOrganization fund-org-m99999: 人 m99999 がない");
   });
 
+  it("収支報告書の読み取り結果：団体と人が合い、数値は照合が合ったものだけ、ほかは理由を書く", () => {
+    const sourceId = ds.sources[0]?.id ?? "";
+    const org = {
+      id: "fund-org-m1",
+      personId: "m1",
+      kind: "fund-management" as const,
+      name: "架空会",
+      filedWith: { kind: "minister" as const },
+      sourceId,
+    };
+    const base = {
+      orgId: "fund-org-m1",
+      personId: "m1",
+      year: 2025,
+      sourceId,
+      checkedOn: SAMPLE_DATE,
+    };
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        politicalOrganizations: [org],
+        fundReports: [
+          { ...base, id: "r1", status: "ok" as const },
+          { ...base, id: "r2", year: 2024, status: "mismatch" as const },
+          {
+            ...base,
+            id: "r3",
+            year: 2023,
+            personId: "m2",
+            status: "not-found" as const,
+            note: "x",
+          },
+          {
+            ...base,
+            id: "r4",
+            year: 2022,
+            orgId: "fund-org-m9",
+            status: "not-found" as const,
+            note: "x",
+          },
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain("fundReport r1: 照合が合ったのに数値か報告書の情報がない");
+    expect(errors).toContain("fundReport r2: 照合が合っていない理由がない");
+    expect(errors).toContain("fundReport r3: 人 m2 が団体の人 m1 と違う");
+    expect(errors).toContain("fundReport r4: 団体 fund-org-m9 がない");
+  });
+
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {
     expect(ds.manifest.lastPersonNumber).toBe(ds.people.length);
     const short = { ...ds, manifest: { ...ds.manifest, lastPersonNumber: ds.people.length - 1 } };

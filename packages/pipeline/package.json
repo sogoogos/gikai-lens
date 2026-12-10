@@ -7,6 +7,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "~1.18.0",
     "@gikai-lens/core": "workspace:*",
     "@gikai-lens/schema": "workspace:*",
     "zod": "^4.6.7"

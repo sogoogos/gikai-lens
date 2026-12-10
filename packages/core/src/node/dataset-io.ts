@@ -14,6 +14,7 @@ import {
   Election,
   ElectionPartyResult,
   Faction,
+  FundReport,
   Lens,
   Manifest,
   Membership,
@@ -104,6 +105,13 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     () => false,
   ))
     ? ((await r("political-organizations.json", z.array(PoliticalOrganization))) ?? [])
+    : [];
+  // 資金管理団体の収支報告書の読み取り結果（なくてもよい：政治資金を取り込む前のデータ）
+  const fundReports = (await readFile(join(dir, "fund-reports.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("fund-reports.json", z.array(FundReport))) ?? [])
     : [];
 
   // 郵便番号の表は都道府県ごと（postal/{都道府県コード}.json）
@@ -215,6 +223,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     roles,
     speechStats,
     politicalOrganizations,
+    fundReports,
     postal,
     pageLastmod,
   };
@@ -262,6 +271,10 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     ["lenses.json", ds.lenses],
     ["roles.json", ds.roles],
     ["political-organizations.json", ds.politicalOrganizations],
+    // 収支報告書の読み取り結果は、取り込んでからだけ書く（ないデータに空のファイルを足さない）
+    ...(ds.fundReports.length > 0
+      ? [["fund-reports.json", ds.fundReports] as [string, unknown]]
+      : []),
     ["page-lastmod.json", ds.pageLastmod],
   ];
   for (const chamber of ds.chambers) {
@@ -292,6 +305,7 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
+  if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
 
   await rm(join(dir, "postal"), { recursive: true, force: true });
   await mkdir(join(dir, "postal"), { recursive: true });

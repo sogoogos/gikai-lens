@@ -1,0 +1,173 @@
+name: 政治資金の取り込み
+
+# 資金管理団体の収支報告書を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31）。
+# 総務省の定期公表（毎年11月ごろ）のあとに、運営者が手動で起動する。夜間のデータ更新とは別。
+#
+# Claude の API には ID 連携（Workload Identity Federation）でつなぐ。保管する API キーは持たない。
+# 読み取りのジョブが GitHub の OIDC トークンをもらい、Claude Console のルール（subject
+# repo:<持ち主>/<リポジトリ>:environment:anthropic）に合えば、10分ほどだけ使えるトークンに換える（packages/pipeline/src/funds/client.ts）。
+#
+# 必要な設定：Environment「anthropic」（Settings → Environments）
+#   Deployment branches and tags を main だけにする（ほかのブランチからは、ルールに合うトークンをもらえない）
+#   Environment variables（秘密ではない）：ANTHROPIC_FEDERATION_RULE_ID・ANTHROPIC_ORGANIZATION_ID・
+#     ANTHROPIC_SERVICE_ACCOUNT_ID・ANTHROPIC_WORKSPACE_ID（Claude Console の Workload identity で作ったもの）
+#
+# 2つのジョブに分けている：
+#   build        … 読み取りと照合。OIDC トークンをもらえる（id-token: write）。リポジトリへの書き込みの権限は持たない
+#   pull-request … 結果を受け取って Pull Request を作る。Claude の API にはつながず、pnpm install もしない
+# 報告書の PDF と画像は、読み取りのあとすぐ runner の一時フォルダごと消す（pnpm data:funds）。
+# 次のジョブへ渡すのは、data/normalized/（読み取った金額と出典）と報告だけ
+on:
+  workflow_dispatch:
+    inputs:
+      publication:
+        description: 定期公表の回（公表日。例 SS20261127）
+        required: true
+        default: SS20261127
+      limit:
+        description: 読む団体の数の上限（試すとき。空なら全部）
+        required: false
+        default: ""
+      only:
+        description: この議員の団体だけ読む（議員の ID をコンマでつなぐ。例 m1,m5。空なら全部）
+        required: false
+        default: ""
+      redo:
+        description: 同じ年分の結果があっても読み直す
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: funds
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 読み取り・照合
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: anthropic
+    permissions:
+      contents: read
+      id-token: write # Claude の API への ID 連携（GitHub の OIDC トークン）
+    outputs:
+      sha: ${{ steps.rev.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: 読み取りに使うコミットを控える
+        id: rev
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - run: pnpm install --frozen-lockfile
+
+      # PDF をページの画像にする pdftoppm（poppler-utils）と、ページを見分ける OCR（tesseract の日本語）
+      - name: 道具を入れる
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-jpn
+
+      - name: 読み取る
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          PUBLICATION: ${{ inputs.publication }}
+          LIMIT: ${{ inputs.limit }}
+          ONLY: ${{ inputs.only }}
+          REDO: ${{ inputs.redo }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANTHROPIC_FEDERATION_RULE_ID" ] || [ -z "$ANTHROPIC_ORGANIZATION_ID" ]; then
+            echo "::error::Environment「anthropic」の Variables に ANTHROPIC_FEDERATION_RULE_ID と ANTHROPIC_ORGANIZATION_ID を設定してください"
+            exit 1
+          fi
+          [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }
+          [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::上限は数で書いてください"; exit 1; }
+          [[ "$ONLY" =~ ^(m[0-9]+(,m[0-9]+)*)?$ ]] || { echo "::error::議員の ID をコンマでつないで書いてください"; exit 1; }
+          args=(--publication "$PUBLICATION" --report "$RUNNER_TEMP/out/report.md")
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$REDO" = "true" ]; then args+=(--redo); fi
+          mkdir -p "$RUNNER_TEMP/out"
+          pnpm data:funds "${args[@]}"
+          cp -R data/normalized "$RUNNER_TEMP/out/normalized"
+
+      - name: 読み取ったデータと報告を次のジョブへ渡す
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: funds-data
+          path: ${{ runner.temp }}/out
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  pull-request:
+    name: Pull Request を作る・更新する
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # data/funds ブランチへの push
+      pull-requests: write # Pull Request の作成・更新
+      actions: write # data/funds ブランチで CI を起動する
+    env:
+      BRANCH: data/funds
+    steps:
+      # このジョブは書き込めるトークンを持つ。pnpm install やプロジェクトのスクリプトは、ここでは実行しない
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build.outputs.sha }}
+
+      - name: 読み取ったデータと報告を受け取る
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: funds-data
+          path: ${{ runner.temp }}/out
+
+      - name: data/normalized/ を読み取ったデータに置き換える
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/out/normalized/manifest.json"
+          test -f "$RUNNER_TEMP/out/report.md"
+          rm -rf data/normalized
+          cp -R "$RUNNER_TEMP/out/normalized" data/normalized
+
+      - name: Pull Request を作る・更新する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLICATION: ${{ inputs.publication }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- data/normalized)" ]; then
+            echo "main との差分はありません"
+            exit 0
+          fi
+          open_pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -A data/normalized
+          git commit -q -m "政治資金の取り込み（${PUBLICATION}）"
+          git push --force origin "$BRANCH"
+          title="政治資金の取り込み（${PUBLICATION}）"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body-file "$RUNNER_TEMP/out/report.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/out/report.md"
+          fi
+          gh workflow run ci.yml --ref "$BRANCH"

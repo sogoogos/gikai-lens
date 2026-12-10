@@ -66,6 +66,33 @@ CI が通った main を、GitHub Actions（`.github/workflows/deploy.yml`）が
 
 Cloudflare Pages のプロジェクト（gikai-lens）がなければ、最初の公開のときに作ります。
 
+## 政治資金の取り込み
+
+資金管理団体の収支報告書は、夜間の取り込みとは別に、総務省の定期公表のあとに GitHub Actions の「政治資金の取り込み」（`.github/workflows/funds.yml`）を手動で起動して読み取ります（docs/plan.md の決定事項31）。結果は Pull Request になります。
+
+必要な設定（Claude Console と GitHub の Settings）：
+
+- Claude Console → Workload identity（ワークロード ID）→ ワークロードを接続 → GitHub Actions：
+  - ルール（保管する API キーは作らない）：
+    - サブジェクトパターン `repo:sogoogos/gikai-lens:environment:anthropic`、オーディエンス `https://api.anthropic.com`
+    - 追加のクレーム条件：`repository_owner` = `sogoogos`、`repository_owner_id` = `24484961`、`repository` = `sogoogos/gikai-lens`、`ref` = `refs/heads/main`、`event_name` = `workflow_dispatch`
+    - 権限の範囲（OAuth スコープ）：`workspace:developer`（ワークスペースの中の Claude の API だけ。`org:admin` は選ばない。推論だけの `workspace:inference` は、2026-12 の時点で Console の画面では選べない）
+  - サービスアカウント：`gikai-lens-funds`
+- Environments → `anthropic`：
+  - Deployment branches and tags：Selected branches and tags で `main` だけにする
+  - Environment variables（秘密ではない）：`ANTHROPIC_FEDERATION_RULE_ID`・`ANTHROPIC_ORGANIZATION_ID`・`ANTHROPIC_SERVICE_ACCOUNT_ID`・`ANTHROPIC_WORKSPACE_ID`
+  - 「Allow administrators to bypass configured protection rules」は外します
+
+ワークフローは、実行のたびに GitHub の OIDC トークンを、10分ほどだけ使える Claude の API のトークンに換えて使います（ID 連携。`packages/pipeline/src/funds/client.ts`）。読み始める前に1回交換してみて、ルールや Variables が違って断られれば、総務省から取得する前に失敗で止まります（理由は Claude Console の「認証イベント」に出ます）。途中で断られたとき（400・401・403）は、それまでに読めた分で Pull Request を作り、説明の先頭に止めた理由を書きます。一時的な失敗（429・5xx など）は、その団体だけ読まずに次へ進みます。
+
+手元で試すとき（`ant auth login` か `ANTHROPIC_API_KEY`。`pdftoppm`・`pdfinfo`（poppler）と `tesseract`（日本語のデータ）が要ります）：
+
+```sh
+pnpm data:funds --dry-run --limit 5
+```
+
+`--dry-run` は Claude に送らず、ページの見分けと帯の確かめだけを行います。
+
 ## 貢献
 
 データの誤りの報告や改善の提案を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。

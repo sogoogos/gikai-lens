@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EntityId, HttpUrl, IsoDate, PersonId, PrefCode, SourceId } from "./primitives.ts";
+import { EntityId, HttpUrl, IsoDate, PersonId, PrefCode, Sha256, SourceId } from "./primitives.ts";
 import { sourced } from "./source.ts";
 
 /** 政治団体の届出先（総務大臣か、都道府県の選挙管理委員会か） */
@@ -82,3 +82,110 @@ export const FinanceReport = z.strictObject({
   }),
 });
 export type FinanceReport = z.infer<typeof FinanceReport>;
+
+const yen = z.int().nonnegative();
+
+/**
+ * 収支報告書から読んだ金額（資金管理団体の1年分。docs/plan.md の決定事項31）。
+ * 様式の区分ごとの合計だけで、明細（寄附した人・支出の相手先）は持たない。
+ * 内訳の合計と報告書に書かれた合計の照合がすべて合ったものだけ（status が ok）。
+ * 照合の式にかからない欄（党費・会費の員数、個人の寄附のうち特定寄附、寄附のうちあっせんによるもの）は持たない
+ */
+export const FundReportValues = z.strictObject({
+  /** 収支の総括表 */
+  summary: z.strictObject({
+    incomeTotal: yen,
+    carriedFromLastYear: yen,
+    incomeThisYear: yen,
+    expenditureTotal: yen,
+    carriedToNextYear: yen,
+  }),
+  /** 収入項目別の内訳 */
+  income: z.strictObject({
+    /** (1) 個人の負担する党費又は会費 */
+    membershipFees: yen,
+    /** (2) 寄附 */
+    donations: z.strictObject({
+      individual: yen,
+      corporate: yen,
+      politicalOrg: yen,
+      subtotal: yen,
+      partyAnonymous: yen,
+      total: yen,
+    }),
+    /** (3) 機関紙誌の発行その他の事業による収入 */
+    business: yen,
+    /** (4) 借入金 */
+    loans: yen,
+    /** (5) 本部又は支部から供与された交付金に係る収入 */
+    grants: yen,
+    /** (6) その他の収入 */
+    other: yen,
+  }),
+  /** 支出項目別の内訳 */
+  expenditure: z.strictObject({
+    ordinary: z.strictObject({
+      personnel: yen,
+      utilities: yen,
+      supplies: yen,
+      office: yen,
+      subtotal: yen,
+    }),
+    political: z.strictObject({
+      organization: yen,
+      election: yen,
+      business: z.strictObject({
+        total: yen,
+        publication: yen,
+        advertising: yen,
+        fundraisingParty: yen,
+        other: yen,
+      }),
+      research: yen,
+      donationsGrants: yen,
+      other: yen,
+      subtotal: yen,
+    }),
+    total: yen,
+  }),
+});
+export type FundReportValues = z.infer<typeof FundReportValues>;
+
+/**
+ * 資金管理団体の収支報告書の読み取り結果（1団体・1年分）。
+ *   ok：照合がすべて合った。values を載せる
+ *   mismatch：合計が合わない・読めない欄がある（人が確かめる。数値は載せない）
+ *   not-found：定期公表の一覧に、その団体の報告書がない
+ * 原本の PDF は読んだあと消し、URL とハッシュだけを残す（出典の url と pdf.sha256）
+ */
+export const FundReport = z.strictObject({
+  id: EntityId,
+  /** 資金管理団体（political-organizations.json の id） */
+  orgId: EntityId,
+  personId: PersonId,
+  /** 年分（西暦） */
+  year: z.int().min(1989),
+  status: z.enum(["ok", "mismatch", "not-found"]),
+  /** 報告書の PDF（not-found のときは定期公表の一覧） */
+  sourceId: SourceId,
+  pdf: z
+    .strictObject({
+      sha256: Sha256,
+      pages: z.int().positive(),
+      /** 読んだページ（その2・その13・その3〜その6） */
+      read: z.strictObject({
+        summary: z.int().positive(),
+        expenditure: z.int().positive(),
+        income: z.array(z.int().positive()),
+      }),
+    })
+    .optional(),
+  values: FundReportValues.optional(),
+  /** 印刷された金額が線で消され、手書きなどで訂正されていた欄 */
+  corrections: z.array(z.string().min(1)).optional(),
+  /** ok でないときの理由など */
+  note: z.string().min(1).optional(),
+  /** 読み取った日 */
+  checkedOn: IsoDate,
+});
+export type FundReport = z.infer<typeof FundReport>;
