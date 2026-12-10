@@ -22,6 +22,7 @@ import {
   classifyPage,
   findTotalBand,
   incomeHeading,
+  pageMarker,
   rowsOf,
 } from "../src/funds/pages.ts";
 import { publicationIngested } from "../src/funds/publications.ts";
@@ -242,6 +243,36 @@ describe("ページの見分け", () => {
     expect(classifyPage(page([line(40, "(その13)"), line(90, "(1)支出の総括衣")]), 12).kind).toBe(
       "other",
     );
+  });
+
+  it("見出しが読み違えられても、ページの上の印（その3〜その6）で収入の項目を見分ける", () => {
+    // 見出しの1字の読み違い（「収入」の「入」・「機関紙誌」の「機」・「借入金」の「金」）
+    expect(
+      classifyPage(
+        page([line(40, "(その3)"), line(90, "(3)機関紙誌の発行その他の事業による収＊")]),
+      ),
+    ).toEqual({ kind: "income", section: 3 });
+    expect(classifyPage(page([line(40, "(その4)"), line(90, "借入")]))).toEqual({
+      kind: "income",
+      section: 4,
+    });
+    // 見出しが読めず、印だけ（全角の数字も）
+    expect(classifyPage(page([line(40, "（その６）")]))).toEqual({ kind: "income", section: 6 });
+    // 印が その3〜その6 でなければ、見出しがなくても収入の項目にしない
+    for (const m of ["(その2)", "(その7)", "(その10)", "(その13)", "(その1)"])
+      expect(classifyPage(page([line(40, m)])).kind).not.toBe("income");
+    expect(pageMarker("(その13)")).toBe(13);
+    expect(pageMarker("その他の収入")).toBeNull();
+  });
+
+  it("見出しと印が食い違うページは使わない（その2 の続きのページの「(4)借入金」の行など）", () => {
+    expect(classifyPage(page([line(40, "(その2)"), line(90, "(4)借入金")])).kind).toBe("other");
+    expect(
+      classifyPage(page([line(40, "(その6)"), line(90, "(3)機関紙誌の発行その他の事業による収入")]))
+        .kind,
+    ).toBe("other");
+    // 印がなければ、これまでどおり見出しで見分ける
+    expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
   });
 
   it("その10（…収入のうち特定パーティー…）・資産等・明細のページは、収入の項目にしない", () => {
