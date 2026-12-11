@@ -23,7 +23,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity } from "@gikai-lens/core";
+import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
 import {
   checkPageLastmod,
   DatasetError,
@@ -782,7 +782,7 @@ for (const n of reviewNotes) console.log(`  ！ ${n}`);
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
 const prevSources = prevDs?.sources ?? [];
 const prevLastmod = prevDs?.pageLastmod ?? {};
-const draft = assembleKokkaiDataset({
+const assembled = assembleKokkaiDataset({
   sources: keepUnchangedSources(
     [
       ...sources,
@@ -829,7 +829,19 @@ const draft = assembleKokkaiDataset({
   },
   pageLastmod: {},
 });
-const refDate = draft.manifest.generatedAt;
+const refDate = assembled.manifest.generatedAt;
+// 政治資金を公開した年分（決定事項31）：前回の記録を引き継ぎ、衆議院議員全員がそろった年分があれば足す
+const prevPublished = prevDs?.manifest.fundsPublishedYears;
+const draft = recordFundsPublication(
+  {
+    ...assembled,
+    manifest: {
+      ...assembled.manifest,
+      ...(prevPublished ? { fundsPublishedYears: prevPublished } : {}),
+    },
+  },
+  refDate,
+);
 const today = jstDate();
 const ds = { ...draft, pageLastmod: updatePageLastmod(prevLastmod, draft, refDate, today) };
 for (const p of checkIntegrity(ds, refDate)) problems.push(`整合性：${p}`);

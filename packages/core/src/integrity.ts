@@ -1,6 +1,7 @@
 import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
 import { unexpectedCandidateChars } from "./elections.ts";
+import { fundValuesProblems } from "./funds-view.ts";
 
 /** オブジェクトの中の sourceId をすべて集める */
 function collectSourceIds(value: unknown, out: Set<string>): void {
@@ -201,11 +202,18 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       err(`fundReport ${r.id}: 人 ${r.personId} が団体の人 ${org.personId} と違う`);
     if (r.status === "ok" && (!r.values || !r.pdf))
       err(`fundReport ${r.id}: 照合が合ったのに数値か報告書の情報がない`);
+    // 載せる数値の内訳が報告書の合計と合っていること（画面の内訳の図の合計が、報告書の合計と食い違わないように）
+    if (r.values)
+      for (const p of fundValuesProblems(r.values))
+        err(`fundReport ${r.id}: 内訳が合計と合わない：${p}`);
     if (r.status !== "ok" && r.values) err(`fundReport ${r.id}: 照合が合っていないのに数値がある`);
     if (r.status !== "ok" && !r.note) err(`fundReport ${r.id}: 照合が合っていない理由がない`);
     if (r.status === "not-found" && r.pdf)
       err(`fundReport ${r.id}: 報告書がないのに報告書の情報がある`);
   }
+  for (const y of ds.manifest.fundsPublishedYears ?? [])
+    if (!ds.fundReports.some((r) => r.year === y))
+      err(`manifest: 政治資金を公開した年分 ${y} の読み取り結果がない`);
   for (const r of ds.roles) {
     if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);
     if (r.kind === "committee" && (r.orgId === null || !committeeIds.has(r.orgId))) {

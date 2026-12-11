@@ -176,7 +176,13 @@ export const FundReport = z.strictObject({
       read: z.strictObject({
         summary: z.int().positive(),
         expenditure: z.int().positive(),
+        /** 収入の項目のページと見分けたページ（合計の帯を作れずに送らなかったページも含む） */
         income: z.array(z.int().positive()),
+        /**
+         * そのうち、合計の帯を Claude に送って読んだページ。画面の原本へのリンクはこれを使う。
+         * 2026-12-11 より前の読み取り結果にはない（そのときは、収入の項目のページへのリンクを出さない）
+         */
+        incomeBands: z.array(z.int().positive()).optional(),
       }),
     })
     .optional(),

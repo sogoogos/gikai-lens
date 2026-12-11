@@ -1,0 +1,210 @@
+/**
+ * 架空の政治資金（資金管理団体と、その収支報告書の読み取り結果）。実在の団体・金額とは関係ない。
+ * 画面の政治資金の欄を、サンプルデータで確かめられるようにする（決定事項31）。
+ * 衆議院のいまの議員の全員について、数値か理由つきの「データなし」かを決めておく（サンプルは準備中にしない）。
+ * 数値はどれも、内訳の合計が報告書の合計と一致するように作る（core の fundValuesProblems が通る）
+ */
+import { createHash } from "node:crypto";
+import type {
+  District,
+  FundReport,
+  FundReportValues,
+  Membership,
+  Person,
+  PoliticalOrganization,
+} from "@gikai-lens/schema";
+import type { Rng } from "./rng.ts";
+
+export const SAMPLE_FUNDS_YEAR = 2025;
+
+export interface SampleFundsInput {
+  memberships: Membership[];
+  people: Person[];
+  districts: District[];
+  checkedOn: string;
+  sourceIds: {
+    /** 政治団体名簿 */
+    orgList: string;
+    /** 収支報告書（PDF） */
+    reports: string;
+    /** 定期公表の一覧（報告書が見つからないとき） */
+    publication: string;
+  };
+}
+
+/** たまに 0、それ以外は a〜b 円 */
+const maybe = (rng: Rng, p: number, a: number, b: number) => (rng.chance(p) ? rng.int(a, b) : 0);
+
+/** noIncome：本年の収入が 0 円の団体（前年からの繰越だけで支出する。画面の「本年の収入はありません」を確かめるため） */
+function sampleValues(rng: Rng, noIncome = false): FundReportValues {
+  const p = noIncome ? 0 : 1;
+  const individual = maybe(rng, 0.9 * p, 100_000, 20_000_000);
+  const corporate = maybe(rng, 0.4 * p, 100_000, 5_000_000);
+  const politicalOrg = maybe(rng, 0.6 * p, 500_000, 30_000_000);
+  const partyAnonymous = maybe(rng, 0.03 * p, 10_000, 300_000);
+  const subtotal = individual + corporate + politicalOrg;
+  const donations = {
+    individual,
+    corporate,
+    politicalOrg,
+    subtotal,
+    partyAnonymous,
+    total: subtotal + partyAnonymous,
+  };
+  const income = {
+    membershipFees: maybe(rng, 0.15 * p, 10_000, 3_000_000),
+    donations,
+    business: maybe(rng, 0.5 * p, 1_000_000, 40_000_000),
+    loans: maybe(rng, 0.05 * p, 1_000_000, 10_000_000),
+    grants: maybe(rng, 0.2 * p, 100_000, 10_000_000),
+    other: noIncome ? 0 : rng.int(0, 80_000),
+  };
+  const incomeThisYear =
+    income.membershipFees +
+    donations.total +
+    income.business +
+    income.loans +
+    income.grants +
+    income.other;
+
+  const ordinary = {
+    personnel: maybe(rng, 0.5, 100_000, 8_000_000),
+    utilities: maybe(rng, 0.2, 10_000, 500_000),
+    supplies: rng.int(0, 2_000_000),
+    office: rng.int(0, 3_000_000),
+  };
+  const business = {
+    publication: maybe(rng, 0.2, 50_000, 2_000_000),
+    advertising: maybe(rng, 0.2, 50_000, 2_000_000),
+    // 事業による収入がある団体だけ、パーティーの開催の費用を持たせる
+    fundraisingParty:
+      income.business > 0 ? Math.floor(income.business * (0.2 + rng.next() * 0.3)) : 0,
+    other: maybe(rng, 0.1, 10_000, 500_000),
+  };
+  const businessTotal =
+    business.publication + business.advertising + business.fundraisingParty + business.other;
+  const political = {
+    organization: rng.int(0, 10_000_000),
+    election: maybe(rng, 0.3, 100_000, 5_000_000),
+    business: { total: businessTotal, ...business },
+    research: maybe(rng, 0.2, 10_000, 1_000_000),
+    donationsGrants: maybe(rng, 0.5, 100_000, 20_000_000),
+    other: maybe(rng, 0.3, 10_000, 1_000_000),
+  };
+  const ordinarySubtotal =
+    ordinary.personnel + ordinary.utilities + ordinary.supplies + ordinary.office;
+  const politicalSubtotal =
+    political.organization +
+    political.election +
+    businessTotal +
+    political.research +
+    political.donationsGrants +
+    political.other;
+  const expenditureTotal = ordinarySubtotal + politicalSubtotal;
+  // 繰越が負にならないように、前年からの繰越で足りない分を補う
+  const carriedFromLastYear =
+    rng.int(0, 30_000_000) + Math.max(0, expenditureTotal - incomeThisYear);
+  const incomeTotal = carriedFromLastYear + incomeThisYear;
+  return {
+    summary: {
+      incomeTotal,
+      carriedFromLastYear,
+      incomeThisYear,
+      expenditureTotal,
+      carriedToNextYear: incomeTotal - expenditureTotal,
+    },
+    income,
+    expenditure: {
+      ordinary: { ...ordinary, subtotal: ordinarySubtotal },
+      political: { ...political, subtotal: politicalSubtotal },
+      total: expenditureTotal,
+    },
+  };
+}
+
+const ORG_NAME_FORMS = [
+  (sei: string, mei: string) => `${sei}${mei}後援会`,
+  (sei: string) => `${sei}政策研究会`,
+  (_sei: string, mei: string) => `${mei}の会`,
+  (sei: string, mei: string) => `${sei}${mei}を支える会`,
+] as const;
+
+export function sampleFunds(
+  rng: Rng,
+  input: SampleFundsInput,
+): { politicalOrganizations: PoliticalOrganization[]; fundReports: FundReport[] } {
+  const personById = new Map(input.people.map((p) => [p.id, p]));
+  const districtById = new Map(input.districts.map((d) => [d.id, d]));
+  const current = input.memberships.filter(
+    (m) => m.chamberId === "kokkai-shugiin" && m.to === null,
+  );
+  const politicalOrganizations: PoliticalOrganization[] = [];
+  const fundReports: FundReport[] = [];
+  current.forEach((m, i) => {
+    // 名簿に資金管理団体が載っていない議員（理由つきの「データなし」）
+    if (i % 25 === 11) return;
+    const [sei = "架空", mei = ""] = (personById.get(m.personId)?.name.value ?? "").split(/\s+/);
+    const district = m.districtId.value ? districtById.get(m.districtId.value) : undefined;
+    const prefCodes = district?.prefCodes ?? [];
+    const org: PoliticalOrganization = {
+      id: `fund-org-${m.personId}`,
+      personId: m.personId,
+      kind: "fund-management",
+      name: rng.pick(ORG_NAME_FORMS)(sei, mei),
+      filedWith:
+        rng.chance(0.45) || prefCodes.length === 0
+          ? { kind: "minister" }
+          : { kind: "prefecture", prefCode: rng.pick(prefCodes) },
+      sourceId: input.sourceIds.orgList,
+    };
+    politicalOrganizations.push(org);
+
+    const base = {
+      id: `fund-report-${SAMPLE_FUNDS_YEAR}-${org.id}`,
+      orgId: org.id,
+      personId: m.personId,
+      year: SAMPLE_FUNDS_YEAR,
+      checkedOn: input.checkedOn,
+    };
+    if (i % 30 === 7) {
+      fundReports.push({
+        ...base,
+        status: "not-found",
+        sourceId: input.sourceIds.publication,
+        note: "定期公表の一覧に、この団体の報告書がない（サンプル）",
+      });
+      return;
+    }
+    const pages = rng.int(8, 40);
+    const incomePages = Array.from({ length: rng.int(1, 3) }, (_, k) => 3 + k);
+    const pdf = {
+      sha256: createHash("sha256").update(base.id).digest("hex"),
+      pages,
+      read: {
+        summary: 2,
+        income: incomePages,
+        expenditure: rng.int(incomePages.length + 4, pages),
+        incomeBands: incomePages,
+      },
+    };
+    if (i % 10 === 3) {
+      fundReports.push({
+        ...base,
+        status: "mismatch",
+        sourceId: input.sourceIds.reports,
+        pdf,
+        note: "本年の収入の内訳の合計が合わない（サンプル）",
+      });
+      return;
+    }
+    fundReports.push({
+      ...base,
+      status: "ok",
+      sourceId: input.sourceIds.reports,
+      pdf,
+      values: sampleValues(rng, i % 40 === 17),
+      ...(i % 40 === 5 ? { corrections: ["summary.incomeTotal", "summary.incomeThisYear"] } : {}),
+    });
+  });
+  return { politicalOrganizations, fundReports };
+}

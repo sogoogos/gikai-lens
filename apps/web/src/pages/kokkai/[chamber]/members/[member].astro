@@ -3,6 +3,7 @@ import { evaluateLens } from "@gikai-lens/core";
 import type { CandidateResult, ElectedVia, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
+import FundsCard from "../../../../components/FundsCard.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
@@ -17,6 +18,8 @@ import {
   districtOf,
   ds,
   factionById,
+  fundsCtx,
+  fundsOf,
   get,
   isCurrent,
   lastmodOf,
@@ -106,6 +109,9 @@ const pastResults = chamberElections
   .filter((x) => x.rows.length > 0);
 const firstElection = chamberElections.at(-1);
 
+// 政治資金（決定事項31）。準備中のあいだは、団体と読み取り結果の出典も出さない
+const funds = fundsOf(person.id);
+
 const name = person.name.value ?? NO_DATA;
 const kana = person.nameKana.value ?? "";
 
@@ -121,7 +127,16 @@ const c = new Citations()
   .addFrom(person.gender)
   .addFrom(speech?.counts)
   .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId)
-  .add(...pastResults.flatMap((x) => x.rows.map((r) => r.sourceId)));
+  .add(...pastResults.flatMap((x) => x.rows.map((r) => r.sourceId)))
+  .add(
+    ...(funds.kind === "no-org"
+      ? [funds.sourceId]
+      : funds.kind === "report"
+        ? [funds.org.sourceId, funds.report.sourceId]
+        : funds.kind === "unread"
+          ? [funds.org.sourceId]
+          : []),
+  );
 
 const electedViaLabel: Record<ElectedVia, string> = {
   district: "選挙区",
@@ -166,7 +181,9 @@ const districtShort = district
     : district.name
   : NO_DATA;
 
-const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・委員会｜議会レンズ`;
+// 政治資金の数値を載せている議員だけ、題名と説明に「政治資金」を入れる（仕様の10-1 の題名の形）
+const hasFundValues = funds.kind === "report" && funds.report.status === "ok";
+const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・${hasFundValues ? "政治資金・" : ""}委員会｜議会レンズ`;
 const facts = [
   faction?.name,
   district?.name,
@@ -174,7 +191,7 @@ const facts = [
 ]
   .filter(Boolean)
   .join("、");
-const description = `${name}（${kana}）は${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}。経歴・役職・所属委員会を出典付きで掲載しています。`;
+const description = `${name}（${kana}）は${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}。経歴・役職・所属委員会${hasFundValues ? "・政治資金（資金管理団体の収支）" : ""}を出典付きで掲載しています。`;
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
@@ -591,6 +608,10 @@ const breadcrumbs = [
           )
         }
       </section>
+
+      <div class="wide">
+        <FundsCard funds={funds} ctx={fundsCtx} chamber={chamber} c={c} />
+      </div>
 
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>

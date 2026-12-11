@@ -32,6 +32,12 @@ export const Manifest = z.strictObject({
    * データから消えた人の ID を別の人に使い回さないよう、次の ID はこの番号の次から付ける
    */
   lastPersonNumber: z.number().int().nonnegative(),
+  /**
+   * 政治資金の数値を議員ページに出した年分（衆議院議員全員について、数値か理由つきの「データなし」が決まった年分。決定事項31）。
+   * 取り込みが記録し、晩をまたいで引き継ぐ。一度出した年分は、あとから資金管理団体が増えても全員を準備中に戻さず、
+   * 増えた団体の議員だけを「まだ読み取っていない」とする
+   */
+  fundsPublishedYears: z.array(z.int().min(1989)).optional(),
 });
 export type Manifest = z.infer<typeof Manifest>;
 

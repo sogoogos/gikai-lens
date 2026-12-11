@@ -8,6 +8,10 @@ import {
   checkIntegrity,
   compareKana,
   currentMemberships,
+  type FundsContext,
+  fundsContext,
+  type MemberFunds,
+  memberFunds,
   seatCountAt,
 } from "@gikai-lens/core";
 import { loadDataset } from "@gikai-lens/core/node";
@@ -116,6 +120,14 @@ export function primaryMembership(personId: string): Membership {
   const m = membershipsOf(personId)[0];
   if (!m) throw new Error(`在職記録がない: ${personId}`);
   return m;
+}
+
+/** 政治資金の欄（決定事項31）：衆議院議員全員がそろうまでは全員「準備中」 */
+export const fundsCtx: FundsContext = fundsContext(ds, refDate);
+
+/** 議員ページの政治資金の欄に出すもの（議員ページを置く院で決める） */
+export function fundsOf(personId: string): MemberFunds {
+  return memberFunds(fundsCtx, personId, primaryMembership(personId).chamberId);
 }
 
 export function rolesOf(personId: string): Role[] {

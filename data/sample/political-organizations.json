@@ -1,1 +1,4677 @@
-[]
+[
+  {
+    "id": "fund-org-m1",
+    "personId": "m1",
+    "kind": "fund-management",
+    "name": "仮置二郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m2",
+    "personId": "m2",
+    "kind": "fund-management",
+    "name": "和夫の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m3",
+    "personId": "m3",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m4",
+    "personId": "m4",
+    "kind": "fund-management",
+    "name": "模擬武を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m5",
+    "personId": "m5",
+    "kind": "fund-management",
+    "name": "試作正樹を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m6",
+    "personId": "m6",
+    "kind": "fund-management",
+    "name": "試作早苗後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m7",
+    "personId": "m7",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m8",
+    "personId": "m8",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m9",
+    "personId": "m9",
+    "kind": "fund-management",
+    "name": "見本四郎を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m10",
+    "personId": "m10",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m11",
+    "personId": "m11",
+    "kind": "fund-management",
+    "name": "光男の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m13",
+    "personId": "m13",
+    "kind": "fund-management",
+    "name": "直樹の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m14",
+    "personId": "m14",
+    "kind": "fund-management",
+    "name": "試作恵美を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m15",
+    "personId": "m15",
+    "kind": "fund-management",
+    "name": "学の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m16",
+    "personId": "m16",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m17",
+    "personId": "m17",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m18",
+    "personId": "m18",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m19",
+    "personId": "m19",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m20",
+    "personId": "m20",
+    "kind": "fund-management",
+    "name": "見本文雄を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m21",
+    "personId": "m21",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m22",
+    "personId": "m22",
+    "kind": "fund-management",
+    "name": "見本孝後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m23",
+    "personId": "m23",
+    "kind": "fund-management",
+    "name": "架空健司を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m24",
+    "personId": "m24",
+    "kind": "fund-management",
+    "name": "仮置正を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m25",
+    "personId": "m25",
+    "kind": "fund-management",
+    "name": "見本薫後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m26",
+    "personId": "m26",
+    "kind": "fund-management",
+    "name": "浩の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m27",
+    "personId": "m27",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m28",
+    "personId": "m28",
+    "kind": "fund-management",
+    "name": "架空一郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m29",
+    "personId": "m29",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m30",
+    "personId": "m30",
+    "kind": "fund-management",
+    "name": "模擬伸一後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m31",
+    "personId": "m31",
+    "kind": "fund-management",
+    "name": "例題圭介を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m32",
+    "personId": "m32",
+    "kind": "fund-management",
+    "name": "隆の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m33",
+    "personId": "m33",
+    "kind": "fund-management",
+    "name": "模擬敦後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m34",
+    "personId": "m34",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m35",
+    "personId": "m35",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m36",
+    "personId": "m36",
+    "kind": "fund-management",
+    "name": "架空晴美後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m38",
+    "personId": "m38",
+    "kind": "fund-management",
+    "name": "例題剛を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m39",
+    "personId": "m39",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m40",
+    "personId": "m40",
+    "kind": "fund-management",
+    "name": "例題豊後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m41",
+    "personId": "m41",
+    "kind": "fund-management",
+    "name": "試作伸一後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m42",
+    "personId": "m42",
+    "kind": "fund-management",
+    "name": "例題稔後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m43",
+    "personId": "m43",
+    "kind": "fund-management",
+    "name": "哲也の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m44",
+    "personId": "m44",
+    "kind": "fund-management",
+    "name": "見本義之を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m45",
+    "personId": "m45",
+    "kind": "fund-management",
+    "name": "正人の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m46",
+    "personId": "m46",
+    "kind": "fund-management",
+    "name": "例題秀樹後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m47",
+    "personId": "m47",
+    "kind": "fund-management",
+    "name": "試作誠を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m48",
+    "personId": "m48",
+    "kind": "fund-management",
+    "name": "模擬花子を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m49",
+    "personId": "m49",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m50",
+    "personId": "m50",
+    "kind": "fund-management",
+    "name": "光男の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m51",
+    "personId": "m51",
+    "kind": "fund-management",
+    "name": "見本聡を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m52",
+    "personId": "m52",
+    "kind": "fund-management",
+    "name": "和也の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m53",
+    "personId": "m53",
+    "kind": "fund-management",
+    "name": "見本彩後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m54",
+    "personId": "m54",
+    "kind": "fund-management",
+    "name": "架空進を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m55",
+    "personId": "m55",
+    "kind": "fund-management",
+    "name": "典子の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m56",
+    "personId": "m56",
+    "kind": "fund-management",
+    "name": "陽子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m57",
+    "personId": "m57",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m58",
+    "personId": "m58",
+    "kind": "fund-management",
+    "name": "模擬正人後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m59",
+    "personId": "m59",
+    "kind": "fund-management",
+    "name": "悟の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m60",
+    "personId": "m60",
+    "kind": "fund-management",
+    "name": "模擬清後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m61",
+    "personId": "m61",
+    "kind": "fund-management",
+    "name": "見本一成後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m63",
+    "personId": "m63",
+    "kind": "fund-management",
+    "name": "例題樹を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m64",
+    "personId": "m64",
+    "kind": "fund-management",
+    "name": "模擬秀人後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m65",
+    "personId": "m65",
+    "kind": "fund-management",
+    "name": "幸子の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m66",
+    "personId": "m66",
+    "kind": "fund-management",
+    "name": "仮置明後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m67",
+    "personId": "m67",
+    "kind": "fund-management",
+    "name": "架空典子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m68",
+    "personId": "m68",
+    "kind": "fund-management",
+    "name": "試作博之を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m69",
+    "personId": "m69",
+    "kind": "fund-management",
+    "name": "例題早苗を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m70",
+    "personId": "m70",
+    "kind": "fund-management",
+    "name": "例題航を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m71",
+    "personId": "m71",
+    "kind": "fund-management",
+    "name": "試作陽介を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m72",
+    "personId": "m72",
+    "kind": "fund-management",
+    "name": "正樹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m73",
+    "personId": "m73",
+    "kind": "fund-management",
+    "name": "克也の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m74",
+    "personId": "m74",
+    "kind": "fund-management",
+    "name": "模擬勇を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m75",
+    "personId": "m75",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m76",
+    "personId": "m76",
+    "kind": "fund-management",
+    "name": "裕之の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m77",
+    "personId": "m77",
+    "kind": "fund-management",
+    "name": "架空達也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m78",
+    "personId": "m78",
+    "kind": "fund-management",
+    "name": "模擬湊後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m79",
+    "personId": "m79",
+    "kind": "fund-management",
+    "name": "見本誠を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m80",
+    "personId": "m80",
+    "kind": "fund-management",
+    "name": "仮置慎二を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m81",
+    "personId": "m81",
+    "kind": "fund-management",
+    "name": "健一の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m82",
+    "personId": "m82",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m83",
+    "personId": "m83",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m84",
+    "personId": "m84",
+    "kind": "fund-management",
+    "name": "仮置蓮を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m85",
+    "personId": "m85",
+    "kind": "fund-management",
+    "name": "試作秀人を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m86",
+    "personId": "m86",
+    "kind": "fund-management",
+    "name": "仮置稔を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m88",
+    "personId": "m88",
+    "kind": "fund-management",
+    "name": "勝の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m89",
+    "personId": "m89",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m90",
+    "personId": "m90",
+    "kind": "fund-management",
+    "name": "見本太郎を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m91",
+    "personId": "m91",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m92",
+    "personId": "m92",
+    "kind": "fund-management",
+    "name": "例題宏後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m93",
+    "personId": "m93",
+    "kind": "fund-management",
+    "name": "見本裕之後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m94",
+    "personId": "m94",
+    "kind": "fund-management",
+    "name": "架空亮を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m95",
+    "personId": "m95",
+    "kind": "fund-management",
+    "name": "例題亮後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m96",
+    "personId": "m96",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m97",
+    "personId": "m97",
+    "kind": "fund-management",
+    "name": "博之の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m98",
+    "personId": "m98",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m99",
+    "personId": "m99",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m100",
+    "personId": "m100",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m101",
+    "personId": "m101",
+    "kind": "fund-management",
+    "name": "例題綾香後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m102",
+    "personId": "m102",
+    "kind": "fund-management",
+    "name": "試作理恵後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m103",
+    "personId": "m103",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m104",
+    "personId": "m104",
+    "kind": "fund-management",
+    "name": "陽介の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m105",
+    "personId": "m105",
+    "kind": "fund-management",
+    "name": "例題哲也後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m106",
+    "personId": "m106",
+    "kind": "fund-management",
+    "name": "徹の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m107",
+    "personId": "m107",
+    "kind": "fund-management",
+    "name": "徹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m108",
+    "personId": "m108",
+    "kind": "fund-management",
+    "name": "例題佳子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m109",
+    "personId": "m109",
+    "kind": "fund-management",
+    "name": "洋平の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m110",
+    "personId": "m110",
+    "kind": "fund-management",
+    "name": "見本武を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m111",
+    "personId": "m111",
+    "kind": "fund-management",
+    "name": "仮置勝を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m113",
+    "personId": "m113",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m114",
+    "personId": "m114",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m115",
+    "personId": "m115",
+    "kind": "fund-management",
+    "name": "例題達也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m116",
+    "personId": "m116",
+    "kind": "fund-management",
+    "name": "弘の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m117",
+    "personId": "m117",
+    "kind": "fund-management",
+    "name": "架空翔を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m118",
+    "personId": "m118",
+    "kind": "fund-management",
+    "name": "試作輝後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m119",
+    "personId": "m119",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m120",
+    "personId": "m120",
+    "kind": "fund-management",
+    "name": "湊の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m121",
+    "personId": "m121",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m122",
+    "personId": "m122",
+    "kind": "fund-management",
+    "name": "例題明美後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m123",
+    "personId": "m123",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m124",
+    "personId": "m124",
+    "kind": "fund-management",
+    "name": "例題葵を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m125",
+    "personId": "m125",
+    "kind": "fund-management",
+    "name": "仮置豊を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m126",
+    "personId": "m126",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m127",
+    "personId": "m127",
+    "kind": "fund-management",
+    "name": "試作康介を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m128",
+    "personId": "m128",
+    "kind": "fund-management",
+    "name": "例題典子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m129",
+    "personId": "m129",
+    "kind": "fund-management",
+    "name": "模擬葵を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m130",
+    "personId": "m130",
+    "kind": "fund-management",
+    "name": "模擬紀子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m131",
+    "personId": "m131",
+    "kind": "fund-management",
+    "name": "模擬賢治後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m132",
+    "personId": "m132",
+    "kind": "fund-management",
+    "name": "例題直子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m133",
+    "personId": "m133",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m134",
+    "personId": "m134",
+    "kind": "fund-management",
+    "name": "晃の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m135",
+    "personId": "m135",
+    "kind": "fund-management",
+    "name": "見本真理後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m136",
+    "personId": "m136",
+    "kind": "fund-management",
+    "name": "優の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m138",
+    "personId": "m138",
+    "kind": "fund-management",
+    "name": "見本毅後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m139",
+    "personId": "m139",
+    "kind": "fund-management",
+    "name": "直樹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m140",
+    "personId": "m140",
+    "kind": "fund-management",
+    "name": "仮置義之を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m141",
+    "personId": "m141",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m142",
+    "personId": "m142",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m143",
+    "personId": "m143",
+    "kind": "fund-management",
+    "name": "清の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m144",
+    "personId": "m144",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m145",
+    "personId": "m145",
+    "kind": "fund-management",
+    "name": "伸一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m146",
+    "personId": "m146",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m147",
+    "personId": "m147",
+    "kind": "fund-management",
+    "name": "架空稔後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m148",
+    "personId": "m148",
+    "kind": "fund-management",
+    "name": "試作二郎を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m149",
+    "personId": "m149",
+    "kind": "fund-management",
+    "name": "見本亮後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m150",
+    "personId": "m150",
+    "kind": "fund-management",
+    "name": "静香の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m151",
+    "personId": "m151",
+    "kind": "fund-management",
+    "name": "俊介の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m152",
+    "personId": "m152",
+    "kind": "fund-management",
+    "name": "試作健太後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m153",
+    "personId": "m153",
+    "kind": "fund-management",
+    "name": "智之の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m154",
+    "personId": "m154",
+    "kind": "fund-management",
+    "name": "試作克也後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m155",
+    "personId": "m155",
+    "kind": "fund-management",
+    "name": "仮置輝を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m156",
+    "personId": "m156",
+    "kind": "fund-management",
+    "name": "守の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m157",
+    "personId": "m157",
+    "kind": "fund-management",
+    "name": "早苗の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m158",
+    "personId": "m158",
+    "kind": "fund-management",
+    "name": "架空洋子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m159",
+    "personId": "m159",
+    "kind": "fund-management",
+    "name": "模擬弘後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m160",
+    "personId": "m160",
+    "kind": "fund-management",
+    "name": "例題洋平を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m161",
+    "personId": "m161",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m163",
+    "personId": "m163",
+    "kind": "fund-management",
+    "name": "学の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m164",
+    "personId": "m164",
+    "kind": "fund-management",
+    "name": "文子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m165",
+    "personId": "m165",
+    "kind": "fund-management",
+    "name": "例題茂後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m166",
+    "personId": "m166",
+    "kind": "fund-management",
+    "name": "模擬茂を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m167",
+    "personId": "m167",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m168",
+    "personId": "m168",
+    "kind": "fund-management",
+    "name": "見本直樹後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m169",
+    "personId": "m169",
+    "kind": "fund-management",
+    "name": "例題栄一を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m170",
+    "personId": "m170",
+    "kind": "fund-management",
+    "name": "実の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m171",
+    "personId": "m171",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m172",
+    "personId": "m172",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m173",
+    "personId": "m173",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m174",
+    "personId": "m174",
+    "kind": "fund-management",
+    "name": "例題明後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m175",
+    "personId": "m175",
+    "kind": "fund-management",
+    "name": "仮置太郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m176",
+    "personId": "m176",
+    "kind": "fund-management",
+    "name": "宏の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m177",
+    "personId": "m177",
+    "kind": "fund-management",
+    "name": "模擬雄一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m178",
+    "personId": "m178",
+    "kind": "fund-management",
+    "name": "健二の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m179",
+    "personId": "m179",
+    "kind": "fund-management",
+    "name": "見本謙を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m180",
+    "personId": "m180",
+    "kind": "fund-management",
+    "name": "試作真理後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m181",
+    "personId": "m181",
+    "kind": "fund-management",
+    "name": "架空颯太を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m182",
+    "personId": "m182",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m183",
+    "personId": "m183",
+    "kind": "fund-management",
+    "name": "模擬誠を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m184",
+    "personId": "m184",
+    "kind": "fund-management",
+    "name": "大和の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m185",
+    "personId": "m185",
+    "kind": "fund-management",
+    "name": "例題和也を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m186",
+    "personId": "m186",
+    "kind": "fund-management",
+    "name": "見本賢治を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m188",
+    "personId": "m188",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m189",
+    "personId": "m189",
+    "kind": "fund-management",
+    "name": "淳子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m190",
+    "personId": "m190",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m191",
+    "personId": "m191",
+    "kind": "fund-management",
+    "name": "模擬幸子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m192",
+    "personId": "m192",
+    "kind": "fund-management",
+    "name": "秀人の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m193",
+    "personId": "m193",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m194",
+    "personId": "m194",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m195",
+    "personId": "m195",
+    "kind": "fund-management",
+    "name": "智之の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m196",
+    "personId": "m196",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m197",
+    "personId": "m197",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m198",
+    "personId": "m198",
+    "kind": "fund-management",
+    "name": "見本隆を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m199",
+    "personId": "m199",
+    "kind": "fund-management",
+    "name": "見本恵子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m200",
+    "personId": "m200",
+    "kind": "fund-management",
+    "name": "例題輝を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m201",
+    "personId": "m201",
+    "kind": "fund-management",
+    "name": "例題正を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m202",
+    "personId": "m202",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m203",
+    "personId": "m203",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m204",
+    "personId": "m204",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m205",
+    "personId": "m205",
+    "kind": "fund-management",
+    "name": "仮置守を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m206",
+    "personId": "m206",
+    "kind": "fund-management",
+    "name": "見本学を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m207",
+    "personId": "m207",
+    "kind": "fund-management",
+    "name": "試作弘後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m208",
+    "personId": "m208",
+    "kind": "fund-management",
+    "name": "架空龍一後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m209",
+    "personId": "m209",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m210",
+    "personId": "m210",
+    "kind": "fund-management",
+    "name": "架空孝を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m211",
+    "personId": "m211",
+    "kind": "fund-management",
+    "name": "秀樹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m213",
+    "personId": "m213",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "01"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m214",
+    "personId": "m214",
+    "kind": "fund-management",
+    "name": "模擬二郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m215",
+    "personId": "m215",
+    "kind": "fund-management",
+    "name": "模擬航後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m216",
+    "personId": "m216",
+    "kind": "fund-management",
+    "name": "早苗の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m217",
+    "personId": "m217",
+    "kind": "fund-management",
+    "name": "明の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m218",
+    "personId": "m218",
+    "kind": "fund-management",
+    "name": "見本和也後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m219",
+    "personId": "m219",
+    "kind": "fund-management",
+    "name": "見本裕子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m220",
+    "personId": "m220",
+    "kind": "fund-management",
+    "name": "試作政司後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m221",
+    "personId": "m221",
+    "kind": "fund-management",
+    "name": "淳の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m222",
+    "personId": "m222",
+    "kind": "fund-management",
+    "name": "例題正樹を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m223",
+    "personId": "m223",
+    "kind": "fund-management",
+    "name": "例題太郎を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m224",
+    "personId": "m224",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m225",
+    "personId": "m225",
+    "kind": "fund-management",
+    "name": "蓮の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m226",
+    "personId": "m226",
+    "kind": "fund-management",
+    "name": "明の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m227",
+    "personId": "m227",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m228",
+    "personId": "m228",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m229",
+    "personId": "m229",
+    "kind": "fund-management",
+    "name": "試作義男後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m230",
+    "personId": "m230",
+    "kind": "fund-management",
+    "name": "例題宗一後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m231",
+    "personId": "m231",
+    "kind": "fund-management",
+    "name": "模擬進後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m232",
+    "personId": "m232",
+    "kind": "fund-management",
+    "name": "例題恭平後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m233",
+    "personId": "m233",
+    "kind": "fund-management",
+    "name": "例題直樹後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m234",
+    "personId": "m234",
+    "kind": "fund-management",
+    "name": "仮置三郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m235",
+    "personId": "m235",
+    "kind": "fund-management",
+    "name": "例題大和を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m236",
+    "personId": "m236",
+    "kind": "fund-management",
+    "name": "見本葵を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m238",
+    "personId": "m238",
+    "kind": "fund-management",
+    "name": "試作和也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m239",
+    "personId": "m239",
+    "kind": "fund-management",
+    "name": "龍一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m240",
+    "personId": "m240",
+    "kind": "fund-management",
+    "name": "模擬愛を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m241",
+    "personId": "m241",
+    "kind": "fund-management",
+    "name": "見本順子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m242",
+    "personId": "m242",
+    "kind": "fund-management",
+    "name": "見本康介後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m243",
+    "personId": "m243",
+    "kind": "fund-management",
+    "name": "例題一成後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m244",
+    "personId": "m244",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m245",
+    "personId": "m245",
+    "kind": "fund-management",
+    "name": "架空雄一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m246",
+    "personId": "m246",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m247",
+    "personId": "m247",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m248",
+    "personId": "m248",
+    "kind": "fund-management",
+    "name": "見本昇後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "02"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m249",
+    "personId": "m249",
+    "kind": "fund-management",
+    "name": "見本博之後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m250",
+    "personId": "m250",
+    "kind": "fund-management",
+    "name": "見本晃後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m251",
+    "personId": "m251",
+    "kind": "fund-management",
+    "name": "良太の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m252",
+    "personId": "m252",
+    "kind": "fund-management",
+    "name": "隆の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m253",
+    "personId": "m253",
+    "kind": "fund-management",
+    "name": "架空武後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m254",
+    "personId": "m254",
+    "kind": "fund-management",
+    "name": "健一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m255",
+    "personId": "m255",
+    "kind": "fund-management",
+    "name": "架空良太を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m256",
+    "personId": "m256",
+    "kind": "fund-management",
+    "name": "正の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m257",
+    "personId": "m257",
+    "kind": "fund-management",
+    "name": "模擬裕之を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m258",
+    "personId": "m258",
+    "kind": "fund-management",
+    "name": "試作宏を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m259",
+    "personId": "m259",
+    "kind": "fund-management",
+    "name": "正人の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m260",
+    "personId": "m260",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m261",
+    "personId": "m261",
+    "kind": "fund-management",
+    "name": "試作直子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m263",
+    "personId": "m263",
+    "kind": "fund-management",
+    "name": "例題健司後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m264",
+    "personId": "m264",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m265",
+    "personId": "m265",
+    "kind": "fund-management",
+    "name": "模擬修を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m266",
+    "personId": "m266",
+    "kind": "fund-management",
+    "name": "健二の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m267",
+    "personId": "m267",
+    "kind": "fund-management",
+    "name": "仮置静香を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m268",
+    "personId": "m268",
+    "kind": "fund-management",
+    "name": "見本慎二を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m269",
+    "personId": "m269",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m270",
+    "personId": "m270",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m271",
+    "personId": "m271",
+    "kind": "fund-management",
+    "name": "模擬大輔を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m272",
+    "personId": "m272",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m273",
+    "personId": "m273",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m274",
+    "personId": "m274",
+    "kind": "fund-management",
+    "name": "模擬拓也を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m275",
+    "personId": "m275",
+    "kind": "fund-management",
+    "name": "翔の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m276",
+    "personId": "m276",
+    "kind": "fund-management",
+    "name": "架空智子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m277",
+    "personId": "m277",
+    "kind": "fund-management",
+    "name": "仮置陽介後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "03"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m278",
+    "personId": "m278",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m279",
+    "personId": "m279",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m280",
+    "personId": "m280",
+    "kind": "fund-management",
+    "name": "例題勝を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m281",
+    "personId": "m281",
+    "kind": "fund-management",
+    "name": "俊介の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m282",
+    "personId": "m282",
+    "kind": "fund-management",
+    "name": "健一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m283",
+    "personId": "m283",
+    "kind": "fund-management",
+    "name": "模擬豊後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m284",
+    "personId": "m284",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m285",
+    "personId": "m285",
+    "kind": "fund-management",
+    "name": "試作美咲を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m286",
+    "personId": "m286",
+    "kind": "fund-management",
+    "name": "淳の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m288",
+    "personId": "m288",
+    "kind": "fund-management",
+    "name": "見本陽子を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m289",
+    "personId": "m289",
+    "kind": "fund-management",
+    "name": "仮置智之後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m290",
+    "personId": "m290",
+    "kind": "fund-management",
+    "name": "大輔の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m291",
+    "personId": "m291",
+    "kind": "fund-management",
+    "name": "見本実を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m292",
+    "personId": "m292",
+    "kind": "fund-management",
+    "name": "千尋の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m293",
+    "personId": "m293",
+    "kind": "fund-management",
+    "name": "例題毅後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m294",
+    "personId": "m294",
+    "kind": "fund-management",
+    "name": "仮置恵子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m295",
+    "personId": "m295",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m296",
+    "personId": "m296",
+    "kind": "fund-management",
+    "name": "架空陸後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m297",
+    "personId": "m297",
+    "kind": "fund-management",
+    "name": "架空茂を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m298",
+    "personId": "m298",
+    "kind": "fund-management",
+    "name": "模擬大和を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m299",
+    "personId": "m299",
+    "kind": "fund-management",
+    "name": "見本優後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m300",
+    "personId": "m300",
+    "kind": "fund-management",
+    "name": "模擬龍一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m301",
+    "personId": "m301",
+    "kind": "fund-management",
+    "name": "紀子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m302",
+    "personId": "m302",
+    "kind": "fund-management",
+    "name": "博之の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m303",
+    "personId": "m303",
+    "kind": "fund-management",
+    "name": "仮置陽子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m304",
+    "personId": "m304",
+    "kind": "fund-management",
+    "name": "試作浩二を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m305",
+    "personId": "m305",
+    "kind": "fund-management",
+    "name": "見本俊介を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "04"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m306",
+    "personId": "m306",
+    "kind": "fund-management",
+    "name": "仮置学を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m307",
+    "personId": "m307",
+    "kind": "fund-management",
+    "name": "架空浩を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m308",
+    "personId": "m308",
+    "kind": "fund-management",
+    "name": "例題次郎後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m309",
+    "personId": "m309",
+    "kind": "fund-management",
+    "name": "架空宏を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m310",
+    "personId": "m310",
+    "kind": "fund-management",
+    "name": "仮置剛を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m311",
+    "personId": "m311",
+    "kind": "fund-management",
+    "name": "幸子の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m313",
+    "personId": "m313",
+    "kind": "fund-management",
+    "name": "見本智之後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m314",
+    "personId": "m314",
+    "kind": "fund-management",
+    "name": "架空慎二を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m315",
+    "personId": "m315",
+    "kind": "fund-management",
+    "name": "翔の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m316",
+    "personId": "m316",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m317",
+    "personId": "m317",
+    "kind": "fund-management",
+    "name": "仮置湊を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m318",
+    "personId": "m318",
+    "kind": "fund-management",
+    "name": "模擬稔後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m319",
+    "personId": "m319",
+    "kind": "fund-management",
+    "name": "試作昌平を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m320",
+    "personId": "m320",
+    "kind": "fund-management",
+    "name": "仮置宗一後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m321",
+    "personId": "m321",
+    "kind": "fund-management",
+    "name": "淳子の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m322",
+    "personId": "m322",
+    "kind": "fund-management",
+    "name": "見本信也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m323",
+    "personId": "m323",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m324",
+    "personId": "m324",
+    "kind": "fund-management",
+    "name": "弘子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m325",
+    "personId": "m325",
+    "kind": "fund-management",
+    "name": "模擬光男後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m326",
+    "personId": "m326",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m327",
+    "personId": "m327",
+    "kind": "fund-management",
+    "name": "健司の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m328",
+    "personId": "m328",
+    "kind": "fund-management",
+    "name": "架空和夫を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m329",
+    "personId": "m329",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m330",
+    "personId": "m330",
+    "kind": "fund-management",
+    "name": "模擬仁を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "05"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m331",
+    "personId": "m331",
+    "kind": "fund-management",
+    "name": "見本拓也後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m332",
+    "personId": "m332",
+    "kind": "fund-management",
+    "name": "見本樹を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m333",
+    "personId": "m333",
+    "kind": "fund-management",
+    "name": "康介の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m334",
+    "personId": "m334",
+    "kind": "fund-management",
+    "name": "模擬恭平後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m335",
+    "personId": "m335",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m336",
+    "personId": "m336",
+    "kind": "fund-management",
+    "name": "架空宗一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m338",
+    "personId": "m338",
+    "kind": "fund-management",
+    "name": "洋平の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m339",
+    "personId": "m339",
+    "kind": "fund-management",
+    "name": "陸の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m340",
+    "personId": "m340",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m341",
+    "personId": "m341",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m342",
+    "personId": "m342",
+    "kind": "fund-management",
+    "name": "仮置陸後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m343",
+    "personId": "m343",
+    "kind": "fund-management",
+    "name": "晃の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m344",
+    "personId": "m344",
+    "kind": "fund-management",
+    "name": "俊介の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m345",
+    "personId": "m345",
+    "kind": "fund-management",
+    "name": "仮置進後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m346",
+    "personId": "m346",
+    "kind": "fund-management",
+    "name": "試作茂を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m347",
+    "personId": "m347",
+    "kind": "fund-management",
+    "name": "見本昌平を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m348",
+    "personId": "m348",
+    "kind": "fund-management",
+    "name": "例題大輔を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m349",
+    "personId": "m349",
+    "kind": "fund-management",
+    "name": "模擬海斗後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m350",
+    "personId": "m350",
+    "kind": "fund-management",
+    "name": "模擬正樹を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m351",
+    "personId": "m351",
+    "kind": "fund-management",
+    "name": "拓也の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m352",
+    "personId": "m352",
+    "kind": "fund-management",
+    "name": "和也の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m353",
+    "personId": "m353",
+    "kind": "fund-management",
+    "name": "直樹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m354",
+    "personId": "m354",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m355",
+    "personId": "m355",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m356",
+    "personId": "m356",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "06"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m357",
+    "personId": "m357",
+    "kind": "fund-management",
+    "name": "例題陽介を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m358",
+    "personId": "m358",
+    "kind": "fund-management",
+    "name": "仮置仁を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m359",
+    "personId": "m359",
+    "kind": "fund-management",
+    "name": "見本颯太後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m360",
+    "personId": "m360",
+    "kind": "fund-management",
+    "name": "模擬一郎を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m361",
+    "personId": "m361",
+    "kind": "fund-management",
+    "name": "紀子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m363",
+    "personId": "m363",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m364",
+    "personId": "m364",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m365",
+    "personId": "m365",
+    "kind": "fund-management",
+    "name": "例題由美後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m366",
+    "personId": "m366",
+    "kind": "fund-management",
+    "name": "翔の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m367",
+    "personId": "m367",
+    "kind": "fund-management",
+    "name": "試作颯太後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m368",
+    "personId": "m368",
+    "kind": "fund-management",
+    "name": "見本勇後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m369",
+    "personId": "m369",
+    "kind": "fund-management",
+    "name": "試作文雄後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m370",
+    "personId": "m370",
+    "kind": "fund-management",
+    "name": "試作昇を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m371",
+    "personId": "m371",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m372",
+    "personId": "m372",
+    "kind": "fund-management",
+    "name": "直樹の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m373",
+    "personId": "m373",
+    "kind": "fund-management",
+    "name": "試作信夫を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m374",
+    "personId": "m374",
+    "kind": "fund-management",
+    "name": "洋平の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m375",
+    "personId": "m375",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m376",
+    "personId": "m376",
+    "kind": "fund-management",
+    "name": "仮置涼子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m377",
+    "personId": "m377",
+    "kind": "fund-management",
+    "name": "見本典子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "07"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m378",
+    "personId": "m378",
+    "kind": "fund-management",
+    "name": "幸雄の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m379",
+    "personId": "m379",
+    "kind": "fund-management",
+    "name": "試作徹後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m380",
+    "personId": "m380",
+    "kind": "fund-management",
+    "name": "仮置勇後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m381",
+    "personId": "m381",
+    "kind": "fund-management",
+    "name": "大輔の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m382",
+    "personId": "m382",
+    "kind": "fund-management",
+    "name": "例題実を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m383",
+    "personId": "m383",
+    "kind": "fund-management",
+    "name": "慎二の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m384",
+    "personId": "m384",
+    "kind": "fund-management",
+    "name": "試作葵後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m385",
+    "personId": "m385",
+    "kind": "fund-management",
+    "name": "仮置英樹を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m386",
+    "personId": "m386",
+    "kind": "fund-management",
+    "name": "見本浩二を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m388",
+    "personId": "m388",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m389",
+    "personId": "m389",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m390",
+    "personId": "m390",
+    "kind": "fund-management",
+    "name": "架空拓也後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m391",
+    "personId": "m391",
+    "kind": "fund-management",
+    "name": "架空政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m392",
+    "personId": "m392",
+    "kind": "fund-management",
+    "name": "仮置一成を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m393",
+    "personId": "m393",
+    "kind": "fund-management",
+    "name": "仮置航後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m394",
+    "personId": "m394",
+    "kind": "fund-management",
+    "name": "仮置智子を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m395",
+    "personId": "m395",
+    "kind": "fund-management",
+    "name": "例題信夫を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m396",
+    "personId": "m396",
+    "kind": "fund-management",
+    "name": "栄一の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m397",
+    "personId": "m397",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m398",
+    "personId": "m398",
+    "kind": "fund-management",
+    "name": "勝の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "08"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m399",
+    "personId": "m399",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m400",
+    "personId": "m400",
+    "kind": "fund-management",
+    "name": "模擬克也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m401",
+    "personId": "m401",
+    "kind": "fund-management",
+    "name": "伸一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m402",
+    "personId": "m402",
+    "kind": "fund-management",
+    "name": "見本哲也を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m403",
+    "personId": "m403",
+    "kind": "fund-management",
+    "name": "次郎の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m404",
+    "personId": "m404",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m405",
+    "personId": "m405",
+    "kind": "fund-management",
+    "name": "試作三郎を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m406",
+    "personId": "m406",
+    "kind": "fund-management",
+    "name": "見本結衣後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m407",
+    "personId": "m407",
+    "kind": "fund-management",
+    "name": "四郎の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m408",
+    "personId": "m408",
+    "kind": "fund-management",
+    "name": "信夫の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m409",
+    "personId": "m409",
+    "kind": "fund-management",
+    "name": "恵子の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m410",
+    "personId": "m410",
+    "kind": "fund-management",
+    "name": "薫の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m411",
+    "personId": "m411",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m413",
+    "personId": "m413",
+    "kind": "fund-management",
+    "name": "見本正を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m414",
+    "personId": "m414",
+    "kind": "fund-management",
+    "name": "仮置樹を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m415",
+    "personId": "m415",
+    "kind": "fund-management",
+    "name": "聡の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m416",
+    "personId": "m416",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "09"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m417",
+    "personId": "m417",
+    "kind": "fund-management",
+    "name": "見本清を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m418",
+    "personId": "m418",
+    "kind": "fund-management",
+    "name": "見本仁後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m419",
+    "personId": "m419",
+    "kind": "fund-management",
+    "name": "仮置浩二を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m420",
+    "personId": "m420",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m421",
+    "personId": "m421",
+    "kind": "fund-management",
+    "name": "例題健一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m422",
+    "personId": "m422",
+    "kind": "fund-management",
+    "name": "仮置浩を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m423",
+    "personId": "m423",
+    "kind": "fund-management",
+    "name": "慎二の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m424",
+    "personId": "m424",
+    "kind": "fund-management",
+    "name": "例題聡を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m425",
+    "personId": "m425",
+    "kind": "fund-management",
+    "name": "颯太の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m426",
+    "personId": "m426",
+    "kind": "fund-management",
+    "name": "四郎の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m427",
+    "personId": "m427",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m428",
+    "personId": "m428",
+    "kind": "fund-management",
+    "name": "仮置五郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m429",
+    "personId": "m429",
+    "kind": "fund-management",
+    "name": "麻衣の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m430",
+    "personId": "m430",
+    "kind": "fund-management",
+    "name": "例題政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m431",
+    "personId": "m431",
+    "kind": "fund-management",
+    "name": "見本伸一を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "10"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m432",
+    "personId": "m432",
+    "kind": "fund-management",
+    "name": "模擬政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m433",
+    "personId": "m433",
+    "kind": "fund-management",
+    "name": "試作政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m434",
+    "personId": "m434",
+    "kind": "fund-management",
+    "name": "仮置政策研究会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m435",
+    "personId": "m435",
+    "kind": "fund-management",
+    "name": "模擬五郎後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m436",
+    "personId": "m436",
+    "kind": "fund-management",
+    "name": "政司の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m438",
+    "personId": "m438",
+    "kind": "fund-management",
+    "name": "見本陸後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m439",
+    "personId": "m439",
+    "kind": "fund-management",
+    "name": "試作和夫後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m440",
+    "personId": "m440",
+    "kind": "fund-management",
+    "name": "栄一の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m441",
+    "personId": "m441",
+    "kind": "fund-management",
+    "name": "見本政策研究会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m442",
+    "personId": "m442",
+    "kind": "fund-management",
+    "name": "晴美の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m443",
+    "personId": "m443",
+    "kind": "fund-management",
+    "name": "試作航後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m444",
+    "personId": "m444",
+    "kind": "fund-management",
+    "name": "麻衣の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m445",
+    "personId": "m445",
+    "kind": "fund-management",
+    "name": "由美の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m446",
+    "personId": "m446",
+    "kind": "fund-management",
+    "name": "湊の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "11"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m447",
+    "personId": "m447",
+    "kind": "fund-management",
+    "name": "試作慎二を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m448",
+    "personId": "m448",
+    "kind": "fund-management",
+    "name": "架空和子後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m449",
+    "personId": "m449",
+    "kind": "fund-management",
+    "name": "見本圭介を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m450",
+    "personId": "m450",
+    "kind": "fund-management",
+    "name": "清の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m451",
+    "personId": "m451",
+    "kind": "fund-management",
+    "name": "模擬純一を支える会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m452",
+    "personId": "m452",
+    "kind": "fund-management",
+    "name": "孝の会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m453",
+    "personId": "m453",
+    "kind": "fund-management",
+    "name": "架空修後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m454",
+    "personId": "m454",
+    "kind": "fund-management",
+    "name": "例題文雄を支える会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m455",
+    "personId": "m455",
+    "kind": "fund-management",
+    "name": "徹の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m456",
+    "personId": "m456",
+    "kind": "fund-management",
+    "name": "試作樹後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m457",
+    "personId": "m457",
+    "kind": "fund-management",
+    "name": "模擬恵子後援会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m458",
+    "personId": "m458",
+    "kind": "fund-management",
+    "name": "試作聡後援会",
+    "filedWith": {
+      "kind": "minister"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m459",
+    "personId": "m459",
+    "kind": "fund-management",
+    "name": "京子の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m460",
+    "personId": "m460",
+    "kind": "fund-management",
+    "name": "恭平の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  },
+  {
+    "id": "fund-org-m461",
+    "personId": "m461",
+    "kind": "fund-management",
+    "name": "浩二の会",
+    "filedWith": {
+      "kind": "prefecture",
+      "prefCode": "12"
+    },
+    "sourceId": "src-sample-fund-orgs"
+  }
+]

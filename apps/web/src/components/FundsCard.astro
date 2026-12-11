@@ -1,0 +1,373 @@
+---
+/**
+ * 議員ページの「政治資金」の欄（docs/plan.md の決定事項31）。
+ * 何を出すか（数値・理由つきの「データなし」・準備中）は core の memberFunds で決めたものを受け取る。
+ * ほかの議員との比較・分布・前年比は出さない（ほかの国会議員関係政治団体がそろってから）
+ */
+import type { FundsContext, MemberFunds } from "@gikai-lens/core";
+import type { Chamber } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { ds, resolveSource } from "../lib/data.ts";
+import { formatPercent, NO_DATA } from "../lib/format.ts";
+import {
+  correctionLabels,
+  donutSlices,
+  expenditureGroups,
+  filedWithLabel,
+  formatYen,
+  fundsPendingText,
+  fundsYearLabel,
+  incomeRows,
+  noOrgText,
+  shareOf,
+} from "../lib/funds.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  funds: MemberFunds;
+  ctx: FundsContext;
+  chamber: Chamber;
+  c: Citations;
+}
+const { funds, ctx, chamber, c } = Astro.props;
+
+const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
+const year = funds.kind === "pending" ? null : funds.year;
+const yearLabel = year === null ? "" : fundsYearLabel(year);
+
+const report = funds.kind === "report" ? funds.report : null;
+const org = funds.kind === "report" || funds.kind === "unread" ? funds.org : null;
+const values = report?.status === "ok" ? (report.values ?? null) : null;
+const pdf = report?.pdf ? { ...report.pdf, url: resolveSource(report.sourceId).url } : null;
+const pageLink = (n: number) => (pdf ? `${pdf.url}#page=${n}` : "");
+// 収入の項目のページは、合計の帯を読んだページだけ（見分けただけのページには、読んでいないページや、印の読み違いで
+// 収入の項目でないページが入ることがある）。記録のない読み取り結果では出さない
+const bandPages = pdf?.read.incomeBands ?? [];
+
+// 色は global.css の c1〜c6（サイトの CSP がインラインの style を許さないので、図は SVG の属性、色見本はクラスで塗る）
+const TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
+const income = values ? incomeRows(values) : [];
+const incomeMain = income.filter((r) => !r.sub);
+const tokenOf = new Map(incomeMain.map((r, i) => [r.key, TOKENS[i % TOKENS.length]]));
+const slices = values
+  ? donutSlices(
+      incomeMain,
+      TOKENS.map((t) => `var(--${t})`),
+    )
+  : [];
+const groups = values ? expenditureGroups(values) : [];
+const corrections = report?.corrections ? correctionLabels(report.corrections) : [];
+---
+
+<section class="card funds" aria-labelledby="h-funds">
+  <h2 id="h-funds" class="card-title">政治資金{yearLabel && `（${yearLabel}）`}</h2>
+  {
+    funds.kind === "pending" ? (
+      <p>準備中<span class="sub small">（{fundsPendingText(funds.why, chamber, ctx)}）</span></p>
+    ) : funds.kind === "no-org" ? (
+      <p>
+        {NO_DATA}
+        <span class="sub small">（{noOrgText(resolveSource(funds.sourceId).title)}）</span>
+        <Cite c={c} sourceId={funds.sourceId} />
+      </p>
+    ) : (
+      <>
+        <p class="org">
+          <span class="sub small">資金管理団体</span>
+          <strong>{org?.name}</strong>
+          {org && <Cite c={c} sourceId={org.sourceId} />}
+          {org && <span class="sub small">（届出先：{filedWithLabel(org, prefName)}）</span>}
+        </p>
+        {funds.kind === "unread" && (
+          <p>
+            {NO_DATA}
+            <span class="sub small">（この団体の{yearLabel}の収支報告書は、まだ読み取っていません）</span>
+          </p>
+        )}
+        {report?.status === "mismatch" && (
+          <p>
+            {NO_DATA}
+            <span class="sub small">（報告書から読み取った内訳の合計が、報告書に書かれた合計と合わなかったため、数値を載せていません。読み取りを確かめている途中です）</span>
+            <Cite c={c} sourceId={report.sourceId} />
+          </p>
+        )}
+        {report?.status === "not-found" && (
+          <p>
+            {NO_DATA}
+            <span class="sub small">（総務省の定期公表（{yearLabel}）の一覧に、この団体の収支報告書が見当たりません）</span>
+            <Cite c={c} sourceId={report.sourceId} />
+          </p>
+        )}
+        {values && report && (
+          <>
+            <dl class="summary">
+              <div>
+                <dt>本年の収入</dt>
+                <dd class="num">{formatYen(values.summary.incomeThisYear)}</dd>
+              </div>
+              <div>
+                <dt>支出</dt>
+                <dd class="num">{formatYen(values.summary.expenditureTotal)}</dd>
+              </div>
+              <div>
+                <dt>翌年への繰越</dt>
+                <dd class="num">{formatYen(values.summary.carriedToNextYear)}</dd>
+              </div>
+            </dl>
+            <p class="small sub">
+              収入総額 <span class="num">{formatYen(values.summary.incomeTotal)}</span>（前年からの繰越
+              <span class="num">{formatYen(values.summary.carriedFromLastYear)}</span>と本年の収入の合計）
+              <Cite c={c} sourceId={report.sourceId} />
+            </p>
+
+            <div class="breakdown">
+              <div>
+                <h3 id="h-funds-income" class="small">収入の内訳（本年の収入）</h3>
+                {slices.length > 0 ? (
+                  <svg class="donut" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
+                    {slices.map((s) => (
+                      <path d={s.path} fill={s.color} stroke="#fff" stroke-width="0.8" />
+                    ))}
+                  </svg>
+                ) : (
+                  <p class="small sub">本年の収入はありません。</p>
+                )}
+                <div class="table-wrap">
+                  <table class="data fund" aria-labelledby="h-funds-income">
+                    <thead>
+                      <tr>
+                        <th scope="col">項目</th>
+                        <th scope="col" class="r">金額</th>
+                        <th scope="col" class="r">割合</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {income.map((r) => (
+                        <tr class={r.sub ? "sub-row" : undefined}>
+                          <th scope="row">
+                            {!r.sub && <span class={`swatch bg-${tokenOf.get(r.key)}`} aria-hidden="true" />}
+                            {r.label}
+                          </th>
+                          <td class="r num">{formatYen(r.amount)}</td>
+                          <td class="r num">{r.sub ? "" : formatPercent(shareOf(r.amount, values.summary.incomeThisYear))}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <h3 id="h-funds-expenditure" class="small">支出の内訳</h3>
+                <div class="table-wrap">
+                  <table class="data fund" aria-labelledby="h-funds-expenditure">
+                    <thead>
+                      <tr>
+                        <th scope="col">項目</th>
+                        <th scope="col" class="r">金額</th>
+                        <th scope="col" class="r">割合</th>
+                      </tr>
+                    </thead>
+                    {groups.map((g) => (
+                      <tbody>
+                        <tr class="group-row">
+                          <th scope="row">{g.label}</th>
+                          <td class="r num">{formatYen(g.amount)}</td>
+                          <td class="r num">{formatPercent(shareOf(g.amount, values.expenditure.total))}</td>
+                        </tr>
+                        {g.rows.map((r) => {
+                          const share = shareOf(r.amount, values.expenditure.total);
+                          return (
+                            <tr class={r.sub ? "sub-row" : "item-row"}>
+                              <th scope="row">
+                                {r.label}
+                                {!r.sub && (
+                                  <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <rect width="100" height="6" rx="3" fill="var(--bg-subtle)" />
+                                    {(share ?? 0) > 0 && <rect width={(share ?? 0).toFixed(2)} height="6" rx="3" fill="var(--accent)" />}
+                                  </svg>
+                                )}
+                              </th>
+                              <td class="r num">{formatYen(r.amount)}</td>
+                              <td class="r num">{r.sub ? "" : formatPercent(share)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    ))}
+                  </table>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+        {pdf && (
+          <p class="small sub">
+            原本（PDF）：
+            <a href={pageLink(pdf.read.summary)}>収支の総括表（{pdf.read.summary}ページ）</a>
+            {bandPages.length > 0 && (
+              <>
+                ・<a href={pageLink(bandPages[0] ?? 1)}>収入の内訳（{bandPages.join("・")}ページ）</a>
+              </>
+            )}
+            ・<a href={pageLink(pdf.read.expenditure)}>支出の総括表（{pdf.read.expenditure}ページ）</a>
+            {report && <Cite c={c} sourceId={report.sourceId} />}
+          </p>
+        )}
+        {values && corrections.length > 0 && (
+          <p class="small sub">
+            原本で、印刷された金額が線で消されて訂正されていた欄：{corrections.join("・")}（訂正後の金額を載せています）
+          </p>
+        )}
+      </>
+    )
+  }
+  {
+    funds.kind !== "pending" && !values && (
+      <p class="notes small sub" data-pagefind-ignore>
+        資金管理団体は、議員が政治資金を扱う団体として1つ指定するものです。
+      </p>
+    )
+  }
+  {
+    values && (
+      <div class="notes small sub" data-pagefind-ignore>
+        <p>
+          議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません。
+        </p>
+        <p>
+          総務省が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致したものを、人が確かめて載せています。正確な数値は原本でご確認ください。個人の寄附者の名前は扱いません。金額は、評価や順位を表すものではありません。
+        </p>
+        <details>
+          <summary>用語の説明</summary>
+          <dl>
+            <dt>本年の収入</dt>
+            <dd>その年に受け取ったお金（前年からの繰越を除く）。</dd>
+            <dt>前年からの繰越・翌年への繰越</dt>
+            <dd>前の年から持ち越したお金と、次の年に持ち越すお金。翌年への繰越は、収入総額から支出を引いたもの。</dd>
+            <dt>事業による収入</dt>
+            <dd>機関紙誌の発行や、政治資金パーティーなどの事業で得たお金。</dd>
+            <dt>経常経費</dt>
+            <dd>人件費・光熱水費・備品や消耗品・事務所の費用など、団体を維持するための費用。</dd>
+            <dt>政治活動費</dt>
+            <dd>組織活動・選挙・事業・調査研究・ほかの団体への寄附や交付金など、政治活動のための費用。</dd>
+          </dl>
+          <p><a href={urls.about("data-sources")}>データの出典と取り込み方</a></p>
+        </details>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .org {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin-bottom: 12px;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+  .summary div {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .summary dt {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .summary dd {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 479px) {
+    .summary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .breakdown {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 20px 0 12px;
+  }
+  @media (min-width: 1200px) {
+    .breakdown {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .breakdown h3 {
+    margin-bottom: 8px;
+  }
+  .donut {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 12px;
+  }
+  table.fund th[scope="row"] {
+    font-weight: 400;
+    color: var(--text);
+    font-size: 13px;
+    white-space: normal;
+    min-width: 9em;
+  }
+  table.fund .r {
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.fund .swatch {
+    margin-right: 6px;
+  }
+  table.fund .sub-row th,
+  table.fund .sub-row td {
+    color: var(--text-sub);
+    font-size: 12px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  table.fund .sub-row th {
+    padding-left: 24px;
+  }
+  table.fund .group-row th {
+    font-weight: 700;
+  }
+  table.fund .item-row th {
+    padding-left: 16px;
+  }
+  .bar {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 6px;
+  }
+  .notes {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .notes dt {
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 6px;
+  }
+  .notes dd {
+    margin: 0;
+  }
+  .notes summary {
+    cursor: pointer;
+    color: var(--link);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+</style>

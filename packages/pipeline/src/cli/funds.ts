@@ -15,7 +15,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity } from "@gikai-lens/core";
+import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
 import { loadDataset, updatePageLastmod, writeDataset } from "@gikai-lens/core/node";
 import type { FundReport, Source } from "@gikai-lens/schema";
 import { buildFundReports, type FundLog, type FundsResult } from "../build/funds.ts";
@@ -23,6 +23,7 @@ import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODEL } from "../funds/extract.ts";
 import { latestFundsPublication } from "../funds/publications.ts";
+import { publicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { SOUMU_FUNDS } from "../sources/soumu-funds.ts";
 import { jstDate } from "../util/date.ts";
@@ -75,18 +76,6 @@ const result = await buildFundReports(ds, {
   retryMismatch: args["retry-mismatch"],
 });
 
-const report = reportMarkdown(result);
-console.log(report);
-if (args.report) await writeFile(resolve(args.report), report);
-if (args["dry-run"]) process.exit(0);
-// どの団体も読めずに失敗だけなら、成功の扱いで終わらせない（Pull Request ができないまま緑になるのを防ぐ）
-if (result.reports.length === 0 && result.logs.some((l) => l.status === "error")) {
-  console.error("どの団体も読めませんでした（上の error を見てください）");
-  process.exit(1);
-}
-// 認証を断られて途中で止めたときも、それまでに読めた分は書き出して Pull Request にする（報告の先頭に書く）
-if (result.stopped) console.log(`::warning::認証を断られたので途中で止めました：${result.stopped}`);
-
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
 const replaced = new Set(result.reports.map((r) => r.id));
 const fundReports: FundReport[] = [
@@ -100,8 +89,27 @@ const sources = [...ds.sources.filter((s) => !fresh.some((f) => f.id === s.id)),
   (s) => !isFundSource(s) || usedIds.has(s.id),
 );
 
-const next = { ...ds, sources, fundReports };
-const refDate = next.manifest.generatedAt;
+const refDate = ds.manifest.generatedAt;
+// 衆議院議員全員がそろった年分は、公開した年分として記録する（マージすると議員ページに数値が出る。決定事項31）
+const next = recordFundsPublication({ ...ds, sources, fundReports }, refDate);
+// 報告の先頭に、マージで議員ページに何が起きるかを書く（確かめるだけの実行は、データを書き出さず Pull Request も作らないので、いまのデータの状態だけを書く）
+const report = reportMarkdown(
+  result,
+  args["dry-run"]
+    ? publicationNotice(ds, ds, result.index.year, refDate, { dryRun: true })
+    : publicationNotice(ds, next, result.index.year, refDate),
+);
+console.log(report);
+if (args.report) await writeFile(resolve(args.report), report);
+if (args["dry-run"]) process.exit(0);
+// どの団体も読めずに失敗だけなら、成功の扱いで終わらせない（Pull Request ができないまま緑になるのを防ぐ）
+if (result.reports.length === 0 && result.logs.some((l) => l.status === "error")) {
+  console.error("どの団体も読めませんでした（上の error を見てください）");
+  process.exit(1);
+}
+// 認証を断られて途中で止めたときも、それまでに読めた分は書き出して Pull Request にする（報告の先頭に書く）
+if (result.stopped) console.log(`::warning::認証を断られたので途中で止めました：${result.stopped}`);
+
 const merged = { ...next, pageLastmod: updatePageLastmod(ds.pageLastmod, next, refDate, today) };
 const problems = checkIntegrity(merged, refDate);
 if (problems.length > 0) {
@@ -117,13 +125,15 @@ function yen(n: number): string {
 }
 
 /** Pull Request の説明（数値と照合の結果。OCR の文字は入れない） */
-function reportMarkdown(r: FundsResult): string {
+function reportMarkdown(r: FundsResult, notice: string): string {
   const by = (s: FundLog["status"]) => r.logs.filter((l) => l.status === s);
   const cost = (r.usage.inputTokens * 0.1 + r.usage.outputTokens * 0.5) / 1e6;
   const lines = [
     `## 資金管理団体の収支報告書（${r.index.title}）`,
     "",
-    `総務省の定期公表（総務大臣届出の国会議員関係政治団体）の衆議院議員の資金管理団体を読みました（${FUNDS_MODEL}）。照合がすべて合ったものだけ数値を載せます。画面は、衆議院議員全員がそろうまで準備中のままです（決定事項31）。`,
+    `総務省の定期公表（総務大臣届出の国会議員関係政治団体）の衆議院議員の資金管理団体を読みました（${FUNDS_MODEL}）。照合がすべて合ったものだけ数値を載せます。`,
+    "",
+    notice,
     "",
     ...(r.stopped
       ? [

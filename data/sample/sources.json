@@ -102,5 +102,29 @@
     "publisher": "議会レンズ（サンプル）",
     "retrievedAt": "2026-12-01",
     "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-fund-orgs",
+    "url": "https://example.com/gikai-lens-sample/fundOrgs",
+    "title": "サンプルデータ（架空）：政治団体名簿（令和8年3月31日時点の議員の資金管理団体）",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-fund-reports",
+    "url": "https://example.com/gikai-lens-sample/fundReports",
+    "title": "サンプルデータ（架空）：政治資金収支報告書",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-fund-publication",
+    "url": "https://example.com/gikai-lens-sample/fundPublication",
+    "title": "サンプルデータ（架空）：政治資金収支報告書の定期公表の一覧",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
   }
 ]
