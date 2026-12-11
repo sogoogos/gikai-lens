@@ -214,7 +214,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         const end = pageFor(pm.personId);
         partyMemberships.push({
           ...pm,
-          to: end.retrievedAt < pm.from ? pm.from : end.retrievedAt,
+          // 始まりの日より前にはしない（日付の文字列は YYYY-MM-DD なので、並べた後ろが遅い日）
+          to: [pm.from, end.retrievedAt].sort().at(-1) ?? pm.from,
           sourceId: end.id,
           note: partyListedNote(listName, true),
         });

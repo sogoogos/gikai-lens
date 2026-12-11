@@ -249,12 +249,12 @@ export function parseSanseiJson(primary: string, secondary: string, url: string)
     throw new Error(`議員のデータの JSON の形が違います: ${url}`);
   const out = new Map<string, ListedMember>();
   for (const p of [...posts, ...b] as Record<string, unknown>[]) {
-    const kubun = typeof p["選挙区分"] === "string" ? p["選挙区分"].replace(/選挙/g, "") : "";
+    const kubun = typeof p.選挙区分 === "string" ? p.選挙区分.replace(/選挙/g, "") : "";
     if (kubun !== "衆議院議員" && kubun !== "参議院議員") continue;
-    const name = p["名前大"];
+    const name = p.名前大;
     if (typeof name !== "string" || name.trim() === "")
       throw new Error(`議員のデータに名前がない人がいます: ${url}`);
-    const kana = typeof p["名前小"] === "string" ? p["名前小"] : null;
+    const kana = typeof p.名前小 === "string" ? p.名前小 : null;
     const m = member(name, kana, kubun === "衆議院議員" ? "衆議院" : "参議院");
     out.set(`${m.house}:${m.name.replace(/\s/g, "")}`, m);
   }
