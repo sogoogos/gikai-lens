@@ -30,6 +30,7 @@ import {
   refDate,
   speechStatsOf,
 } from "../../../../lib/data.ts";
+import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
 import { confirmedBy, withFormattedDates } from "../../../../lib/notes.ts";
@@ -108,6 +109,9 @@ const pastResults = chamberElections
   }))
   .filter((x) => x.rows.length > 0);
 const firstElection = chamberElections.at(-1);
+// 当選したときの党派（決定事項33）。いまの所属（政党）とは別の項目。院の選挙の結果をまだ取り込んでいなければ準備中
+const electedParties = electedPartiesOf(candidateRows);
+const electedPartyPending = chamberElections.length === 0;
 
 // 政治資金（決定事項31）。準備中のあいだは、団体と読み取り結果の出典も出さない
 const funds = fundsOf(person.id);
@@ -317,6 +321,20 @@ const breadcrumbs = [
               <>準備中<span class="sub small">（{PARTY_PENDING_NOTE}。会派は上のとおりです）</span></>
             ) : affiliation?.partyId === null ? (
               `無所属${whenServing}`
+            ) : (
+              NO_DATA
+            )}
+          </dd>
+          <dt>当選したときの党派</dt>
+          <dd>
+            {electedParties.length > 0 ? (
+              <>
+                {electedParties.join("・")}
+                <span class="sub small">（{electedPartyNote(election?.name ?? null)}）</span>
+                {[...new Set(candidateRows.map((r) => r.sourceId))].map((id) => <Cite c={c} sourceId={id} />)}
+              </>
+            ) : electedPartyPending ? (
+              <>準備中<span class="sub small">（{chamber.name}の選挙の結果は、まだ取り込んでいません）</span></>
             ) : (
               NO_DATA
             )}
