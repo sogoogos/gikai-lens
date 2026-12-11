@@ -13,6 +13,13 @@ import {
 } from "./primitives.ts";
 import { SourceRef, sourced } from "./source.ts";
 
+/** 政党の代表者（党首）。肩書きは党ごとの呼び方（総裁・代表・委員長など） */
+export const PartyLeader = z.strictObject({
+  title: z.string().min(1),
+  name: z.string().min(1),
+});
+export type PartyLeader = z.infer<typeof PartyLeader>;
+
 /** 政党（院をまたぐので議会には属さない） */
 export const Party = z.strictObject({
   id: EntityId,
@@ -21,6 +28,16 @@ export const Party = z.strictObject({
   shortName: z.string().min(1),
   colorToken: ColorToken,
   officialUrl: sourced(HttpUrl),
+  /**
+   * 代表者（決定事項33）。党の公式サイトから取る。国会議員でない代表者もいるので、氏名で持つ
+   * （国会議員なら、役職（roles.json の kind: "party"）にもなる）
+   */
+  leader: sourced(PartyLeader),
+  /**
+   * 所属国会議員の一覧の出典（決定事項33。衆参で別のページなら2つ）。
+   * どの政党の一覧にも載らない議員を「載っていません」と書くとき、確かめた一覧として示す
+   */
+  memberListSourceIds: z.array(SourceId).min(1),
 });
 export type Party = z.infer<typeof Party>;
 

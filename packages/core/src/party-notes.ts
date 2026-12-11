@@ -1,0 +1,19 @@
+/**
+ * 政党への所属（決定事項33）の注記の形。取り込みとサンプルデータが書き、画面（apps/web/src/lib/notes.ts の
+ * confirmedBy・listedPeriodBy）が読む。形を変えるときは、両方を一緒に直す
+ */
+
+/**
+ * 政党の一覧で確かめた所属の注記。入党・離党の日は一覧から分からないので、始まり（と終わり）は確かめた日。
+ * listName は「A党の所属国会議員の一覧」のような一覧の名前
+ */
+export function partyListedNote(listName: string, ended: boolean): string {
+  return `入党した日ではなく、${listName}で確かめた日${
+    ended ? `。終わりの日は、離党した日ではなく、${listName}に載っていないことを確かめた日` : ""
+  }`;
+}
+
+/** 政党の所属国会議員の一覧の名前（注記と出典の題に使う） */
+export function partyListName(partyName: string): string {
+  return `${partyName}の所属国会議員の一覧`;
+}

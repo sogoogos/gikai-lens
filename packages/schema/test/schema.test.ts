@@ -76,7 +76,15 @@ describe("URL は http・https だけ（リンクにしたときにスクリプ�
     licenseId: "other",
   };
   const curated = { title: "x", publisher: "x", retrievedAt: "2026-12-01", licenseId: "other" };
-  const party = { id: "party-a", slug: "a", name: "A党", shortName: "A", colorToken: "c1" };
+  const party = {
+    id: "party-a",
+    slug: "a",
+    name: "A党",
+    shortName: "A",
+    colorToken: "c1",
+    leader: { value: { title: "代表", name: "架空の代表" }, ...ref },
+    memberListSourceIds: ["src-a"],
+  };
   const report = (url: string) => ({
     id: "fin-m1-2025",
     personId: "m1",

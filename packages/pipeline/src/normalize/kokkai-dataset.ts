@@ -155,6 +155,8 @@ export function assembleKokkaiDataset(args: {
     prefectures: districts.prefectures,
     chambers,
     parties: [],
+    // 政党への所属は、政党の公式サイトから別の手順で取り込む（決定事項33。各党の返事が来るまで取り込まない）
+    partyMemberships: [],
     elections: args.elections?.elections ?? [],
     electionResults: args.elections?.electionResults ?? [],
     candidateResults: args.elections?.candidateResults ?? [],

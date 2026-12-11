@@ -82,6 +82,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.prefectures,
       ds.chambers,
       ds.parties,
+      ds.partyMemberships,
       ds.elections,
       ds.electionResults,
       ds.candidateResults,
@@ -99,6 +100,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     used,
   );
   for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
+  for (const p of ds.parties) for (const id of p.memberListSourceIds) used.add(id);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -161,11 +163,37 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       const f = factionById.get(a.value.factionId);
       if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
-      if (typeof a.value.partyId === "string" && !partyIds.has(a.value.partyId)) {
-        err(`${where}: 政党 ${a.value.partyId} がない`);
-      }
     }
   }
+  // 政党への所属（決定事項33）。同じ人・同じ政党のいまの所属（終わりの日がない）は1つだけ
+  const partyKeys = new Set<string>();
+  for (const pm of ds.partyMemberships) {
+    const where = `party-membership ${pm.personId}/${pm.partyId}/${pm.from}`;
+    if (!personIds.has(pm.personId)) err(`${where}: 人 ${pm.personId} がない`);
+    if (!partyIds.has(pm.partyId)) err(`${where}: 政党 ${pm.partyId} がない`);
+    if (pm.to !== null && pm.to < pm.from) err(`${where}: 終わりの日が始まりの日より前`);
+    if (pm.to === null) {
+      const key = `${pm.personId}|${pm.partyId}`;
+      if (partyKeys.has(key)) err(`${where}: 同じ人・政党のいまの所属が2つある`);
+      partyKeys.add(key);
+    }
+  }
+  // 党の代表者（決定事項33。党の役職は代表者だけを載せる）。いまの党の役職は党ごとに1つで、肩書きが代表者と同じ
+  // （代表者が代わったのに役職が閉じられていないと、政党のページで新しい代表者の名前が前の代表者のページへのリンクになる）
+  const partyById = new Map(ds.parties.map((x) => [x.id, x]));
+  const leaderRoles = new Map<string, number>();
+  for (const r of ds.roles) {
+    if (r.kind !== "party" || r.to !== null || r.orgId === null) continue;
+    leaderRoles.set(r.orgId, (leaderRoles.get(r.orgId) ?? 0) + 1);
+    const leader = partyById.get(r.orgId)?.leader.value;
+    if (!leader) err(`role ${r.id}: 政党 ${r.orgId} の代表者がないのに、党の役職がある`);
+    else if (leader.title !== r.title)
+      err(
+        `role ${r.id}: 肩書き「${r.title}」が政党 ${r.orgId} の代表者の肩書き「${leader.title}」と違う`,
+      );
+  }
+  for (const [id, n] of leaderRoles)
+    if (n > 1) err(`政党 ${id}: いまの党の役職（代表者）が ${n}人いる`);
   const speechKeys = new Set<string>();
   for (const s of ds.speechStats) {
     const key = `${s.personId}|${s.chamberId}`;

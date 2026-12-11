@@ -165,17 +165,6 @@
                       "type": "string",
                       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                     },
-                    "partyId": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
                     "from": {
                       "type": "string",
                       "format": "date",

@@ -32,9 +32,7 @@ const membership: Membership = {
   districtId: { value: "d1", ...ref },
   electedVia: { value: "district", ...ref },
   timesElected: { value: 1, ...ref },
-  affiliations: [
-    { value: { factionId: "f1", partyId: null, from: "2024-10-27", to: null }, ...ref },
-  ],
+  affiliations: [{ value: { factionId: "f1", from: "2024-10-27", to: null }, ...ref }],
 };
 
 const refDate = "2026-12-05";

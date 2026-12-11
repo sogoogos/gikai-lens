@@ -4,6 +4,7 @@ import type {
   Dataset,
   Faction,
   Membership,
+  PartyMembership,
   Person,
   SeatCountPeriod,
 } from "@gikai-lens/schema";
@@ -64,5 +65,31 @@ export function orderFactionsBySize(factions: Faction[], counts: Map<string, num
   return [...factions].sort(
     (a, b) =>
       (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || compareKana(a.shortName, b.shortName),
+  );
+}
+
+/**
+ * 在職中の議員の、いまの政党への所属（決定事項33）：終わりの日がない記録。
+ * 終わりの日は「一覧から消えたのを確かめた日」なので、終わりの日がある記録はいまの所属ではない
+ * （画面・ページの中身・整合性の検査で、この決め方にそろえる）
+ */
+export function currentPartyMemberships(
+  partyMemberships: readonly PartyMembership[],
+  personId: string,
+): PartyMembership[] {
+  return partyMemberships.filter((pm) => pm.personId === personId && pm.to === null);
+}
+
+/**
+ * ある日（元議員なら在職の最後の日）に、政党の一覧に載っていた所属。
+ * 終わりの日は、その日に載っていないのを確かめた日なので含めない
+ */
+export function partyMembershipsOn(
+  partyMemberships: readonly PartyMembership[],
+  personId: string,
+  date: string,
+): PartyMembership[] {
+  return partyMemberships.filter(
+    (pm) => pm.personId === personId && pm.from <= date && (pm.to === null || date < pm.to),
   );
 }

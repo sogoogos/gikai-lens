@@ -18,7 +18,15 @@
   {
     "id": "src-sample-parties",
     "url": "https://example.com/gikai-lens-sample/parties",
-    "title": "サンプルデータ（架空）：政党",
+    "title": "サンプルデータ（架空）：政党（名前・代表者・公式サイト）",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-party-lists",
+    "url": "https://example.com/gikai-lens-sample/partyLists",
+    "title": "サンプルデータ（架空）：政党の所属国会議員の一覧",
     "publisher": "議会レンズ（サンプル）",
     "retrievedAt": "2026-12-01",
     "licenseId": "sample"

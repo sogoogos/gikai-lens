@@ -58,6 +58,7 @@ data/raw|normalized|self-reported|sample/
 manifest.json        { mode: "real" | "sample", schemaVersion, generatedAt }
 sources.json         出典レジストリ
 assemblies.json  chambers.json  parties.json  elections.json  lenses.json
+party-memberships.json  政党への所属（政党の公式サイトの所属国会議員の一覧による。会派の所属とは出典が違うので分ける。決定事項33）
 kokkai/{shugiin,sangiin}/  factions.json  districts.json  committees.json  memberships.json
 people/m123.json     1人1ファイル
 roles.json

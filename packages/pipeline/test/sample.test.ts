@@ -1,4 +1,4 @@
-import { checkIntegrity } from "@gikai-lens/core";
+import { checkIntegrity, pageDataEntries } from "@gikai-lens/core";
 import { updatePageLastmod } from "@gikai-lens/core/node";
 import { District, Membership, Person, PostalTable } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -92,6 +92,107 @@ describe("サンプルデータ生成器", () => {
     expect(errors).toContain("fundReport r2: 照合が合っていない理由がない");
     expect(errors).toContain("fundReport r3: 人 m2 が団体の人 m1 と違う");
     expect(errors).toContain("fundReport r4: 団体 fund-org-m9 がない");
+  });
+
+  it("政党への所属（決定事項33）：人と政党があること、同じ人・政党のいまの所属が1つ、期間の向きを確かめる", () => {
+    const pm = (personId: string, partyId: string, from: string, to: string | null) => ({
+      personId,
+      partyId,
+      from,
+      to,
+      sourceId: ds.parties[0]?.memberListSourceIds[0] ?? "",
+    });
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        partyMemberships: [
+          pm("m1", "party-a", "2026-01-01", null),
+          pm("m1", "party-a", "2026-02-01", null),
+          pm("m99999", "party-a", "2026-01-01", null),
+          pm("m2", "party-zz", "2026-01-01", null),
+          pm("m3", "party-a", "2026-03-01", "2026-02-01"),
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain("同じ人・政党のいまの所属が2つある");
+    expect(errors).toContain("人 m99999 がない");
+    expect(errors).toContain("政党 party-zz がない");
+    expect(errors).toContain("終わりの日が始まりの日より前");
+  });
+
+  it("サンプルの政党：代表者があり、1党は国会議員でない代表者。政党の一覧に載らない議員もいる（画面の確かめ用）", () => {
+    for (const p of ds.parties) expect(p.leader.value).not.toBeNull();
+    const leaderRoles = ds.roles.filter((r) => r.kind === "party");
+    // 党の役職は代表者だけ（決定事項33）
+    expect(new Set(leaderRoles.map((r) => r.title))).toEqual(new Set(["代表", "党首"]));
+    expect(leaderRoles.length).toBe(ds.parties.length - 1);
+    const current = ds.memberships.filter((m) => m.to === null);
+    const inParty = new Set(
+      ds.partyMemberships.filter((pm) => pm.to === null).map((pm) => pm.personId),
+    );
+    expect(current.some((m) => !inParty.has(m.personId))).toBe(true);
+    expect(current.some((m) => inParty.has(m.personId))).toBe(true);
+    // 政党の所属の変遷（一覧から消えた記録）もある
+    expect(ds.partyMemberships.some((pm) => pm.to !== null)).toBe(true);
+  });
+
+  it("党の代表者（決定事項33）：いまの党の役職は党ごとに1つ、肩書きが代表者と同じ、代表者がない党に役職はない", () => {
+    const leaderRole = ds.roles.find((r) => r.kind === "party" && r.to === null);
+    if (!leaderRole?.orgId) throw new Error("サンプルに党の代表者の役職がない");
+    const orgId = leaderRole.orgId;
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        roles: [
+          ...ds.roles,
+          { ...leaderRole, id: "role-dup", personId: "m2" },
+          { ...leaderRole, id: "role-title", orgId: "party-b", title: "架空の肩書き" },
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain(`政党 ${orgId}: いまの党の役職（代表者）が 2人いる`);
+    expect(errors).toContain("肩書き「架空の肩書き」が政党 party-b の代表者の肩書き");
+    const noLeader = checkIntegrity(
+      {
+        ...ds,
+        parties: ds.parties.map((p) =>
+          p.id === orgId ? { ...p, leader: { ...p.leader, value: null } } : p,
+        ),
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(noLeader).toContain(`政党 ${orgId} の代表者がないのに、党の役職がある`);
+  });
+
+  it("政党の一覧に載っていない議員は、ページの中身にそのことを入れる（政党を取り込む前は入れない）", () => {
+    const listed = new Set(
+      ds.partyMemberships.filter((pm) => pm.to === null).map((pm) => pm.personId),
+    );
+    const unlisted = ds.memberships.find((m) => m.to === null && !listed.has(m.personId));
+    const inParty = ds.memberships.find((m) => m.to === null && listed.has(m.personId));
+    if (!unlisted || !inParty) throw new Error("サンプルに見本がない");
+    const entries = pageDataEntries(ds, SAMPLE_DATE);
+    expect(entries.get(`member:${unlisted.personId}`)).toMatchObject({
+      partyUnlisted: { parties: ds.parties.length },
+    });
+    expect(entries.get(`member:${inParty.personId}`)).not.toHaveProperty("partyUnlisted");
+    // 政党のデータがあれば、記録がない人にも空の記録を入れる（元議員のページも、取り込んだ日に更新日が進む）
+    const noRecord = ds.people.find((p) => !ds.partyMemberships.some((pm) => pm.personId === p.id));
+    if (!noRecord) throw new Error("サンプルに見本がない");
+    expect(entries.get(`member:${noRecord.id}`)).toHaveProperty("partyMemberships", []);
+    const before = pageDataEntries(
+      {
+        ...ds,
+        parties: [],
+        partyMemberships: [],
+        roles: ds.roles.filter((r) => r.kind !== "party"),
+      },
+      SAMPLE_DATE,
+    );
+    expect(before.get(`member:${unlisted.personId}`)).not.toHaveProperty("partyUnlisted");
+    expect(before.get(`member:${inParty.personId}`)).not.toHaveProperty("partyMemberships");
   });
 
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {

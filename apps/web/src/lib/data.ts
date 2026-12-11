@@ -8,10 +8,12 @@ import {
   checkIntegrity,
   compareKana,
   currentMemberships,
+  currentPartyMemberships,
   type FundsContext,
   fundsContext,
   type MemberFunds,
   memberFunds,
+  partyMembershipsOn,
   seatCountAt,
 } from "@gikai-lens/core";
 import { loadDataset } from "@gikai-lens/core/node";
@@ -22,6 +24,7 @@ import type {
   Faction,
   Membership,
   Party,
+  PartyMembership,
   Person,
   ResolvedSourced,
   Role,
@@ -152,16 +155,59 @@ export function factionOf(m: Membership): Faction | null {
 }
 
 /**
- * 政党のデータを載せていない（実データ。政党の所属の出典を決めるまで）。
- * このあいだは、議員ページの政党と政党の役職、政党の一覧を「準備中」と出す（決定事項29）
+ * 政党のデータを載せていない（実データ。各党の返事が来て、政党の所属を取り込むまで）。
+ * このあいだは、議員ページの政党と政党の役職、政党の一覧を「準備中」と出す（決定事項29・33）
  */
 export const partyDataPending = ds.parties.length === 0;
 /** 政党のデータが準備中のときの説明 */
-export const PARTY_PENDING_NOTE = "政党の所属は、出典を決めてから載せます";
+export const PARTY_PENDING_NOTE =
+  "政党の所属は、各政党の公式サイトの所属国会議員の一覧から載せます。利用条件に定めのある政党に、使い方を確かめているところです";
 
-export function partyOf(m: Membership): Party | null {
-  const a = currentAffiliation(m);
-  return a?.partyId ? (partyById.get(a.partyId) ?? null) : null;
+/**
+ * 政党への所属（政党の一覧で確かめたもの。決定事項33）。ふつうは1つ。
+ * 2つの党の一覧に載っていれば、両方を返す（どちらかに決めずに、そのまま示す）。
+ * 在職中（servingUntil が null）は、終わりの日がない記録（ページの中身・整合性の検査と同じ決め方）。
+ * 元議員は、在職の最後の日に一覧に載っていた記録
+ */
+export function partiesOf(
+  personId: string,
+  servingUntil: string | null,
+): { party: Party; membership: PartyMembership }[] {
+  return (
+    servingUntil === null
+      ? currentPartyMemberships(ds.partyMemberships, personId)
+      : partyMembershipsOn(ds.partyMemberships, personId, servingUntil)
+  ).flatMap((pm) => {
+    const party = partyById.get(pm.partyId);
+    return party ? [{ party, membership: pm }] : [];
+  });
+}
+
+/** 政党への所属の記録（古い順） */
+export function partyHistoryOf(personId: string): PartyMembership[] {
+  return ds.partyMemberships
+    .filter((pm) => pm.personId === personId)
+    .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
+}
+
+/**
+ * どの政党の一覧にも載らない議員に添える、確かめた日（一覧の取得日のうち最も古い日）と、確かめた政党の数。
+ * 政党のデータがなければ null
+ */
+export const partyListCheck: { date: string; parties: number } | null = partyDataPending
+  ? null
+  : {
+      date:
+        ds.parties
+          .flatMap((p) => p.memberListSourceIds.map((id) => resolveSource(id).retrievedAt))
+          .sort()[0] ?? refDate,
+      parties: ds.parties.length,
+    };
+
+/** 政党の代表者が国会議員なら、その人（役職の kind: "party" から引く） */
+export function partyLeaderPerson(party: Party): Person | null {
+  const role = ds.roles.find((r) => r.kind === "party" && r.orgId === party.id && r.to === null);
+  return role ? (personById.get(role.personId) ?? null) : null;
 }
 
 export function districtOf(m: Membership): District | null {
