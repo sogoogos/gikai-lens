@@ -10,6 +10,7 @@ import { HOKKAIDO_BUREAU } from "./hokkaido-bureau.ts";
 import { JAPANPOST } from "./japanpost.ts";
 import { KANTEI } from "./kantei.ts";
 import { NDL } from "./ndl-speech.ts";
+import { PARTY_SITES } from "./party-sites.ts";
 import { SANGIIN_SITE } from "./sangiin.ts";
 import { SHUGIIN_SITE } from "./shugiin.ts";
 import { SOUMU } from "./soumu-election.ts";
@@ -25,4 +26,6 @@ export const SOURCE_HOSTS: readonly string[] = [
   NDL.host,
   // 令和2年国勢調査の町丁・字の名前。運営者が1回だけ取得する（pnpm data:fetch:estat-towns）。夜間の取り込みでは取得しない
   ESTAT_TOWNS.host,
+  // 政党の公式サイト（所属国会議員の一覧。決定事項33）。利用条件の問い合わせの返事がそろうまでは取得しない
+  ...PARTY_SITES.map((s) => s.host),
 ];

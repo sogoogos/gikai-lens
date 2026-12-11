@@ -6,6 +6,7 @@
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
  *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
  *   国会議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに7日ごと。決定事項24）
+ *   政党への所属：政党の公式サイトの所属国会議員の一覧（決定事項33。利用条件の問い合わせの返事がそろうまでは取得しない）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
@@ -36,6 +37,7 @@ import { type Membership, Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
+import { buildPartyListsOrKeepPrevious } from "../build/party-memberships.ts";
 import {
   buildSangiinFromSite,
   previousSangiin,
@@ -122,6 +124,7 @@ import {
   parseSeatsArticle,
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
+import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
 
@@ -180,6 +183,7 @@ const fetcher = new PoliteFetcher({
     ...SANGIIN_HOST_INTERVAL,
     ...KANTEI_HOST_INTERVAL,
     ...NDL_HOST_INTERVAL,
+    ...PARTY_HOST_INTERVALS,
   },
   // 取得するのは出典のサイトだけ（sources/hosts.ts）。ページの中のリンクや転送の行き先がほかのサイトなら、取りにいかずに止める
   allowedHosts: SOURCE_HOSTS,
@@ -777,6 +781,29 @@ if (droppedReports > 0)
   );
 const fundReportSourceIds = new Set(fundReports.map((r) => r.sourceId));
 const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSourceIds.has(s.id));
+
+// 10e. 政党への所属（政党の公式サイトの所属国会議員の一覧。決定事項33）。
+//      利用条件の問い合わせの返事を待っている党があるあいだは取得しない。失敗しても止めず、前回のデータのまま進む
+console.log("\n政党への所属（政党の公式サイトの所属国会議員の一覧）：");
+const party = await buildPartyListsOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  {
+    people: hered.people,
+    memberships: [...shugiinMemberships, ...san.members.memberships],
+    factions: [...shu.factions, ...san.members.factions],
+  },
+  prevDs
+    ? {
+        parties: prevDs.parties,
+        partyMemberships: prevDs.partyMemberships,
+        sources: prevDs.sources,
+      }
+    : null,
+);
+for (const line of party.summary) console.log(`  ${line}`);
+reviewNotes.push(...party.notes);
+if (party.fallback) fallbacks.push(party.fallback);
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
@@ -796,6 +823,7 @@ const assembled = assembleKokkaiDataset({
       ...hered.sources,
       ...fund.sources,
       ...fundReportSources,
+      ...party.sources,
     ],
     prevSources,
   ),
@@ -826,6 +854,8 @@ const assembled = assembleKokkaiDataset({
       ...san.committees.roles,
     ],
     speechStats: sp.speechStats,
+    parties: party.parties,
+    partyMemberships: party.partyMemberships,
   },
   pageLastmod: {},
 });

@@ -1,0 +1,361 @@
+/**
+ * 政党の公式サイトの所属国会議員の一覧を読む（決定事項33）。党ごとにページの作りが違うので、党ごとに読み方を書く。
+ * 読むのは、一覧に載っている人の氏名・読み・院だけ（写真・経歴・役職・選挙区は読まない。選挙区などは衆参・総務省の資料から取る）。
+ * 作りが想定と違うときは例外にして止める（黙って読み飛ばすと、載っている人が「どの政党の一覧にも載っていない」ことになるため）
+ */
+import { cellText } from "../util/html.ts";
+
+export type House = "衆議院" | "参議院";
+
+/** 一覧に載っている1人 */
+export interface ListedMember {
+  /** 一覧の表記（通称・ひらがな交じりのこともある） */
+  name: string;
+  /** 一覧にある別の表記（自由民主党の一覧の、本名の漢字など） */
+  altNames: string[];
+  /** 読み（ないときは null。一部だけのこともある） */
+  kana: string | null;
+  /** 院。一覧に書かれていないときは null（突き合わせで、どちらの院の議員からも探す） */
+  house: House | null;
+}
+
+/** 一覧の1ページ（出典として示す単位。衆参で別のページの党は2つ） */
+export interface ListPage {
+  /** 出典として示すページ（人が見るページ） */
+  url: string;
+  /** そのページが載せている院（衆参をまとめて載せていれば null） */
+  house: House | null;
+  /** 一覧を読んだ原本の URL（ページそのもの、またはページが読み込む JSON）。出典の原本の記録に使う */
+  rawUrl: string;
+  members: ListedMember[];
+}
+
+/** 取得して文字にする（取り込みでは、その日に取得済みならそれを使い、原本を保存する） */
+export type GetText = (url: string) => Promise<string>;
+
+const squeeze = (s: string) => cellText(s).replace(/\s+/g, " ").trim();
+const houseOf = (s: string): House | null =>
+  /衆議院/.test(s) ? "衆議院" : /参議院/.test(s) ? "参議院" : null;
+
+/** 1人も読めなければ止める（作りが変わったことに気づくため） */
+function nonEmpty(members: ListedMember[], url: string): ListedMember[] {
+  if (members.length === 0) throw new Error(`一覧から1人も読めません: ${url}`);
+  return members;
+}
+
+/** ページの院と、各人の院の欄が合っているか */
+function checkHouse(members: ListedMember[], house: House, url: string): ListedMember[] {
+  const other = members.filter((m) => m.house !== house);
+  if (other.length > 0)
+    throw new Error(
+      `${house}の一覧に、${house}議員でない人がいます（${other.map((m) => m.name).join("、")}）: ${url}`,
+    );
+  return members;
+}
+
+/** 一覧に書かれている人数と、読めた人数が合っているか */
+function checkCount(members: ListedMember[], stated: string | undefined, url: string) {
+  if (stated === undefined) throw new Error(`一覧の人数の表示が見つかりません: ${url}`);
+  if (Number(stated) !== members.length)
+    throw new Error(
+      `一覧の人数の表示（${stated}人）と、読めた人数（${members.length}人）が違います: ${url}`,
+    );
+  return members;
+}
+
+const member = (
+  name: string,
+  kana: string | null,
+  house: House | null,
+  altNames: string[] = [],
+) => ({
+  name: squeeze(name),
+  altNames: altNames.map(squeeze).filter((n) => n !== "" && n !== squeeze(name)),
+  kana: kana === null || squeeze(kana) === "" ? null : squeeze(kana),
+  house,
+});
+
+// --- 自由民主党：一覧のページが読み込む JSON（/member/data/member.json） ---
+
+/** 自由民主党の所属国会議員の JSON。衆参の議員だけが入っている */
+export function parseJiminJson(text: string, url: string): ListedMember[] {
+  const data: unknown = JSON.parse(text);
+  if (!Array.isArray(data)) throw new Error(`一覧の JSON が配列ではありません: ${url}`);
+  const str = (o: Record<string, unknown>, k: string) => {
+    const v = o[k];
+    if (typeof v !== "string") throw new Error(`一覧の JSON に「${k}」がありません: ${url}`);
+    return v;
+  };
+  return nonEmpty(
+    data.map((o: Record<string, unknown>) => {
+      const house = houseOf(str(o, "parliament"));
+      if (house === null || !/^(衆|参)議院議員$/.test(str(o, "parliament")))
+        throw new Error(`一覧の JSON の院を読めません「${str(o, "parliament")}」: ${url}`);
+      // status は、いまはすべて "0"。ほかの値が出たら意味を確かめるまで止める
+      if (str(o, "status") !== "0")
+        throw new Error(`一覧の JSON に知らない status「${str(o, "status")}」があります: ${url}`);
+      const last = str(o, "lastName");
+      const first = str(o, "firstName");
+      // 通称（ひらがな交じり）で載せている人は、本名の漢字が lastNameKanji・firstNameKanji にある
+      const lastKanji = str(o, "lastNameKanji");
+      const firstKanji = str(o, "firstNameKanji");
+      const alt =
+        lastKanji !== "" || firstKanji !== ""
+          ? [`${lastKanji || last} ${firstKanji || first}`]
+          : [];
+      return member(
+        `${last} ${first}`,
+        `${str(o, "lastNameKana")} ${str(o, "firstNameKana")}`,
+        house,
+        alt,
+      );
+    }),
+    url,
+  );
+}
+
+// --- 立憲民主党・中道改革連合：議員のカードの一覧（立憲は衆参で別のページ、数ページに分かれる） ---
+
+/** 立憲民主党の院ごとの一覧の1ページ。「該当する議員は見つかりませんでした」なら0人 */
+export function parseRikkenPage(html: string, url: string, house: House): ListedMember[] {
+  const cards = [
+    ...html.matchAll(
+      /<h3 class="member-name">([\s\S]*?)<br\s*\/?>\s*<small>([\s\S]*?)<\/small><\/h3>\s*<p class="member-info"><span class="house-type">([\s\S]*?)<\/span>/g,
+    ),
+  ].map((m) => member(m[1] ?? "", m[2] ?? "", houseOf(m[3] ?? "")));
+  if (cards.length === 0) {
+    if (html.includes("該当する議員は見つかりませんでした")) return [];
+    throw new Error(`一覧から1人も読めません: ${url}`);
+  }
+  return checkHouse(cards, house, url);
+}
+
+/** 立憲民主党の一覧の、2ページ目からの URL（ページの中の「?page=n」へのリンク） */
+export function rikkenPageUrls(html: string, url: string): string[] {
+  const path = new URL(url).pathname;
+  return [
+    ...new Set(
+      [...html.matchAll(/href="([^"]*\?page=\d+)"/g)]
+        .map((m) => new URL((m[1] ?? "").replace(/&amp;/g, "&"), url))
+        .filter((u) => u.pathname === path)
+        .map((u) => u.toString()),
+    ),
+  ].sort(
+    (a, b) =>
+      Number(new URL(a).searchParams.get("page")) - Number(new URL(b).searchParams.get("page")),
+  );
+}
+
+/** 中道改革連合の所属議員の一覧。カードの院の欄が衆議院議員・参議院議員の人だけ */
+export function parseChudoPage(html: string, url: string): ListedMember[] {
+  if (/<nav class="_pager">\s*<a/.test(html))
+    throw new Error(`一覧が数ページに分かれました（読み方を足す）: ${url}`);
+  const cards = [
+    ...html.matchAll(
+      /<li class="_name">([\s\S]*?)<\/li><li class="_kana">([\s\S]*?)<\/li><li class="_type">([\s\S]*?)<\/li>/g,
+    ),
+  ];
+  if (cards.length === 0) throw new Error(`一覧から1人も読めません: ${url}`);
+  return nonEmpty(
+    cards
+      .map((m) => ({ m, house: houseOf(cellText(m[3] ?? "")) }))
+      .filter(({ m, house }) => house !== null && /議院議員/.test(cellText(m[3] ?? "")))
+      .map(({ m, house }) => member(m[1] ?? "", m[2] ?? "", house)),
+    url,
+  );
+}
+
+// --- 公明党：所属議員検索の結果（国会議員の院ごと。GET で開ける URL） ---
+
+/** 公明党の所属議員検索の結果（衆議院議員・参議院議員で絞ったもの。80人まで1ページ） */
+export function parseKomeiResult(html: string, url: string, house: House): ListedMember[] {
+  const list = /<ul class="indexCol3_02">([\s\S]*?)<\/ul>/.exec(html)?.[1];
+  if (list === undefined) throw new Error(`検索結果の一覧が見つかりません: ${url}`);
+  const members = [
+    ...list.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<br\s*\/?>\s*（([\s\S]*?)）\s*<\/dd>/g),
+  ].map((m) => member(m[2] ?? "", m[3] ?? "", houseOf(m[1] ?? "")));
+  checkCount(members, /検索結果<em[^>]*>(\d+)人<\/em>/.exec(html)?.[1], url);
+  if (members.length >= 80) throw new Error(`検索結果が80人以上で、ページが分かれます: ${url}`);
+  return checkHouse(nonEmpty(members, url), house, url);
+}
+
+// --- 民主改革の会：公式 note の記事「議員紹介」（見出しが「氏名（よみ・よみ）」） ---
+
+/** 民主改革の会の議員紹介の記事。本文の見出しのうち「氏名（よみ・よみ）」の形のもの。院は書かれていない */
+export function parseMinshuKaikakuNote(html: string, url: string): ListedMember[] {
+  return nonEmpty(
+    [...html.matchAll(/<h2 name="[^"]*" id="[^"]*">([\s\S]*?)<\/h2>/g)]
+      .map((m) => /^(.+?)（([ぁ-ゖー]+・[ぁ-ゖー]+)）$/.exec(squeeze(m[1] ?? "")))
+      .filter((m): m is RegExpExecArray => m !== null)
+      .map((m) => member(m[1] ?? "", (m[2] ?? "").replace("・", " "), null)),
+    url,
+  );
+}
+
+// --- 日本維新の会：院ごとの一覧 ---
+
+/** 日本維新の会の院ごとの一覧（/member/shugiin/・/member/sangiin/） */
+export function parseIshinPage(html: string, url: string, house: House): ListedMember[] {
+  const members = [
+    ...html.matchAll(/<dt>([^<]*)<span>([^<]*)<\/span><\/dt>\s*<dd>([\s\S]*?)<\/dd>/g),
+  ].map((m) => {
+    // 院の欄（衆議院は member_label02、参議院は member_label03）
+    const label = /<li class="member_label0[23]">([\s\S]*?)<\/li>/.exec(m[3] ?? "")?.[1] ?? "";
+    return member(m[1] ?? "", m[2] ?? "", houseOf(label));
+  });
+  return checkHouse(nonEmpty(members, url), house, url);
+}
+
+// --- 国民民主党：院ごとの一覧（見出しに人数） ---
+
+/** 国民民主党の院ごとの一覧（/member-representatives・/member-councillors） */
+export function parseKokuminPage(html: string, url: string, house: House): ListedMember[] {
+  const members = [
+    ...html.matchAll(
+      /<dt class="name">([\s\S]*?)<\/dt>\s*<dd>\s*<div class="kana">([\s\S]*?)<\/div>/g,
+    ),
+  ].map((m) => member(m[1] ?? "", m[2] ?? "", house));
+  return checkCount(
+    nonEmpty(members, url),
+    /<span class="member_sec_count">(\d+)名<\/span>/.exec(html)?.[1],
+    url,
+  );
+}
+
+// --- 参政党：一覧のページが読み込む2つの JSON ---
+
+/** 参政党の一覧のページから、議員のデータの JSON の URL（ページのスクリプトに書かれている2つ）を探す */
+export function sanseiJsonUrls(html: string, url: string): [string, string] {
+  const find = (name: string) => {
+    const m = new RegExp(`${name}\\s*=\\s*'([^']+\\.json[^']*)'`).exec(html);
+    if (!m) throw new Error(`一覧のページに ${name} が見つかりません: ${url}`);
+    return new URL(m[1] ?? "", url).toString();
+  };
+  return [find("primaryJsonUrl"), find("secondaryJsonUrl")];
+}
+
+/**
+ * 参政党の議員のデータ（地方議員・役員と同じ JSON）から、国会議員を選ぶ。
+ * ページと同じく「選挙区分」から「選挙」を除いたものが「衆議院議員」「参議院議員」の人。同じ人が2回出ることがある
+ */
+export function parseSanseiJson(primary: string, secondary: string, url: string): ListedMember[] {
+  const a: unknown = JSON.parse(primary);
+  const b: unknown = JSON.parse(secondary);
+  const posts =
+    a !== null && typeof a === "object" && "candidate_posts" in a
+      ? (a as { candidate_posts: unknown }).candidate_posts
+      : null;
+  if (!Array.isArray(posts) || !Array.isArray(b))
+    throw new Error(`議員のデータの JSON の形が違います: ${url}`);
+  const out = new Map<string, ListedMember>();
+  for (const p of [...posts, ...b] as Record<string, unknown>[]) {
+    const kubun = typeof p["選挙区分"] === "string" ? p["選挙区分"].replace(/選挙/g, "") : "";
+    if (kubun !== "衆議院議員" && kubun !== "参議院議員") continue;
+    const name = p["名前大"];
+    if (typeof name !== "string" || name.trim() === "")
+      throw new Error(`議員のデータに名前がない人がいます: ${url}`);
+    const kana = typeof p["名前小"] === "string" ? p["名前小"] : null;
+    const m = member(name, kana, kubun === "衆議院議員" ? "衆議院" : "参議院");
+    out.set(`${m.house}:${m.name.replace(/\s/g, "")}`, m);
+  }
+  return nonEmpty([...out.values()], url);
+}
+
+// --- チームみらい：トップページの「国会議員団」 ---
+
+/** チームみらいのトップページの「国会議員団」の欄（ルビの氏名と院） */
+export function parseMiraiTop(html: string, url: string): ListedMember[] {
+  const section = /<section class="section member-section">([\s\S]*?)<\/section>/.exec(html)?.[1];
+  if (section === undefined) throw new Error(`「国会議員団」の欄が見つかりません: ${url}`);
+  return nonEmpty(
+    [...section.matchAll(/<p class="name">([\s\S]*?)<\/p><p class="title">([\s\S]*?)<\/p>/g)].map(
+      (m) => {
+        const rubies = [...(m[1] ?? "").matchAll(/<ruby>([\s\S]*?)<rt>([\s\S]*?)<\/rt><\/ruby>/g)];
+        if (rubies.length === 0) throw new Error(`氏名のルビを読めません: ${url}`);
+        const house = houseOf(m[2] ?? "");
+        if (house === null) throw new Error(`院を読めません「${cellText(m[2] ?? "")}」: ${url}`);
+        return member(
+          rubies.map((r) => cellText(r[1] ?? "")).join(" "),
+          rubies.map((r) => cellText(r[2] ?? "")).join(" "),
+          house,
+        );
+      },
+    ),
+    url,
+  );
+}
+
+// --- 日本共産党：議員のページの「国会議員」の欄（衆参のタブ） ---
+
+/** 日本共産党の議員のページの「国会議員」の欄。院は、議員ごとのリンク先（hor が衆議院、hoc が参議院） */
+export function parseKyosanGiin(html: string, url: string): ListedMember[] {
+  const section = /<section id="dietmember">([\s\S]*?)<\/section>/.exec(html)?.[1];
+  if (section === undefined) throw new Error(`「国会議員」の欄が見つかりません: ${url}`);
+  return nonEmpty(
+    [
+      ...section.matchAll(
+        /<a href="[^"]*\/diet_member\/house\/(hor|hoc)\/[^"]*">[\s\S]*?<p class="name">([\s\S]*?)<span>([\s\S]*?)<\/span><\/p>/g,
+      ),
+    ].map((m) => member(m[3] ?? "", m[2] ?? "", m[1] === "hor" ? "衆議院" : "参議院")),
+    url,
+  );
+}
+
+// --- 日本保守党：国会議員のページ（院の見出しの下に氏名と読み） ---
+
+/** 日本保守党の国会議員のページ。「衆議院議員」「参議院議員」の見出しの下の、太字の氏名と（読み） */
+export function parseHoshuPage(html: string, url: string): ListedMember[] {
+  const body = /<div class="post_content">([\s\S]*?)<\/main>/.exec(html)?.[1];
+  if (body === undefined) throw new Error(`ページの本文が見つかりません: ${url}`);
+  const parts = body.split(/<h2\b[^>]*>/).slice(1);
+  const members: ListedMember[] = [];
+  for (const part of parts) {
+    const heading = cellText(part.split("</h2>")[0] ?? "");
+    if (heading !== "衆議院議員" && heading !== "参議院議員") continue;
+    for (const m of part.matchAll(
+      /<strong>([\s\S]*?)<\/strong>\s*<br\s*\/?>\s*<span[^>]*>（([\s\S]*?)）<\/span>/g,
+    ))
+      members.push(member(m[1] ?? "", m[2] ?? "", houseOf(heading)));
+  }
+  return nonEmpty(members, url);
+}
+
+// --- 社会民主党：国会議員情報のページ ---
+
+/** 社会民主党の「国会議員情報など」のページ（議員ごとの院と氏名・読み） */
+export function parseShaminPage(html: string, url: string): ListedMember[] {
+  return nonEmpty(
+    [
+      ...html.matchAll(
+        /<span class="house-type[^"]*">([\s\S]*?)<\/span>[\s\S]*?<span class="name-kan[^"]*">([\s\S]*?)<\/span>\s*<span class="name-ruby[^"]*">([\s\S]*?)<\/span>/g,
+      ),
+    ].map((m) => {
+      const house = houseOf(m[1] ?? "");
+      if (house === null) throw new Error(`院を読めません「${cellText(m[1] ?? "")}」: ${url}`);
+      return member(m[2] ?? "", m[3] ?? "", house);
+    }),
+    url,
+  );
+}
+
+// --- いのちの党：所属構成員のページ（「衆議院議員」「参議院議員」の見出しの欄） ---
+
+/**
+ * いのちの党の所属構成員のページ。役職・自治体議員・候補予定者と同じページなので、
+ * 「衆議院議員」「参議院議員」の見出し（id）の欄だけを読む（横の欄「れいわの国会議員」は古いので使わない）
+ */
+export function parseInochiPage(html: string, url: string): ListedMember[] {
+  const members: ListedMember[] = [];
+  for (const house of ["衆議院", "参議院"] as const) {
+    const start = html.indexOf(`id="${house}議員"`);
+    if (start < 0) throw new Error(`「${house}議員」の欄が見つかりません: ${url}`);
+    const rest = html.slice(start);
+    const end = rest.indexOf("<h2", 1);
+    const part = end < 0 ? rest : rest.slice(0, end);
+    for (const m of part.matchAll(
+      /<p class="member-link-hover[^"]*"><a [^>]*>\s*<strong>([\s\S]*?)<\/strong>[\s　]*（([\s\S]*?)）\s*<\/a><\/p>/g,
+    ))
+      members.push(member(m[1] ?? "", m[2] ?? "", house));
+  }
+  return nonEmpty(members, url);
+}

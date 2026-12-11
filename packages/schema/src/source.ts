@@ -13,6 +13,7 @@ export const LicenseId = z.enum([
   "sangiin", // 参議院ウェブサイト（独自の規約）
   "japanpost-zipcode", // 日本郵便 郵便番号データ
   "member-site", // 議員本人・事務所のウェブサイト（親族関係などの事実だけを記録し、文章は転載しない）
+  "party-site", // 政党の公式サイト（所属しているという事実と党名だけを記録し、文章・写真は転載しない。決定事項33）
   "other", // 個別に DATA_LICENSE.md に記載
 ]);
 
