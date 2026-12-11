@@ -1,3 +1,9 @@
 packages:
   - apps/*
   - packages/*
+
+# 依存の版の固定（上の依存が新しい版を使うようになったら消す）
+overrides:
+  # css-what の脆弱性（GHSA-4x64-245j-54h4・GHSA-2xp8-p559-r942・GHSA-9j36-46c5-8qff。直った版は 8.1.0）。
+  # ビルドのときに svgo と node-html-parser（@preact/preset-vite の中）が使う。どちらも最新版がまだ古い css-what を使っている
+  "css-what@<8.1.0": 8.1.0
