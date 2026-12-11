@@ -30,9 +30,8 @@ import { urls } from "../../lib/urls.ts";
   <section class="card">
     <ul class="list">
       {
-        [...ds.parties]
-          .sort((a, b) => a.name.localeCompare(b.name, "ja"))
-          .map((p) => (
+        // データの順（読みの50音順で書き出している。漢字の党名を並べ替えると読みの順にならない）
+        ds.parties.map((p) => (
             <li>
               <span class={`swatch bg-${p.colorToken}`} aria-hidden="true" />
               <a href={urls.party(p)}>{p.name}</a>
@@ -50,9 +49,7 @@ import { urls } from "../../lib/urls.ts";
     </p>
     <ul class="sources small">
       {
-        [...ds.parties]
-          .sort((a, b) => a.name.localeCompare(b.name, "ja"))
-          .flatMap((p) =>
+        ds.parties.flatMap((p) =>
             p.memberListSourceIds.map((id) => {
               const src = resolveSource(id);
               return (

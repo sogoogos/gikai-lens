@@ -2,6 +2,8 @@ import type {
   District,
   Faction,
   Membership,
+  Party,
+  PartyMembership,
   Person,
   PostalTable,
   Role,
@@ -75,6 +77,8 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   roles: [],
   speechStats: [],
   politicalOrganizations: [],
+  parties: [],
+  partyMemberships: [],
   ...over,
 });
 
@@ -422,5 +426,58 @@ describe("差分", () => {
     // 渡さないときは、数え直した日のうち最も新しい日を使う
     expect(diffReport(prev, next)).toContain("21日を超えた議員 1人");
     expect(diffReport(prev, next)).toContain("m1（2026-12-01）");
+  });
+
+  it("政党の所属：だれが載った・載らなくなったかを、氏名と党名で出す。初めての取り込みは党ごとの人数だけ", () => {
+    const person = (id: string, name: string) =>
+      ({ id, slug: id, name: { value: name, sourceId: "src-a" } }) as Person;
+    const party = (id: string, name: string) => ({ id, slug: id, name, shortName: name }) as Party;
+    const pm = (personId: string, partyId: string, from: string, to: string | null = null) =>
+      ({ personId, partyId, from, to, sourceId: "src-a" }) as PartyMembership;
+    const people = [
+      person("m1", "架空 一郎"),
+      person("m2", "見本 花子"),
+      person("m3", "試作 次郎"),
+    ];
+    const parties = [party("party-a", "A党"), party("party-b", "B党")];
+    const first = diffReport(
+      data({ people }),
+      data({
+        people,
+        parties,
+        partyMemberships: [
+          pm("m1", "party-a", "2026-12-01"),
+          pm("m2", "party-a", "2026-12-01"),
+          pm("m3", "party-b", "2026-12-01"),
+        ],
+      }),
+    );
+    expect(first).toContain("## 政党の所属");
+    expect(first).toContain("- 政党の追加：A党（party-a）");
+    expect(first).toContain("- 初めて取り込んだ所属の記録：A党 2人、B党 1人");
+    expect(first).not.toContain("- 載った：");
+    const prev = data({
+      people,
+      parties,
+      partyMemberships: [pm("m1", "party-a", "2026-12-01"), pm("m2", "party-a", "2026-12-01")],
+    });
+    const next = data({
+      people,
+      parties,
+      partyMemberships: [
+        pm("m1", "party-a", "2026-12-01"),
+        pm("m2", "party-a", "2026-12-01", "2026-12-10"),
+        pm("m2", "party-b", "2026-12-10"),
+        pm("m3", "party-b", "2026-12-10"),
+      ],
+    });
+    const md = diffReport(prev, next);
+    expect(md).toContain("政党：追加 0・削除 0・変更 0、所属の記録：追加 2・削除 0・変更 1");
+    expect(md).toContain(
+      "- 載らなくなった：見本 花子（A党）（2026-12-10に載っていないことを確認）",
+    );
+    expect(md).toContain("- 載った：見本 花子（B党）");
+    expect(md).toContain("- 載った：試作 次郎（B党）");
+    expect(diffReport(prev, prev)).not.toContain("## 政党の所属");
   });
 });

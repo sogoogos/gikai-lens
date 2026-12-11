@@ -74,7 +74,10 @@ const c = new Citations().add(
           {leader.title}　{leaderPerson ? <a href={urls.member(leaderPerson)}>{leader.name}</a> : leader.name}
         </>
       ) : (
-        NO_DATA
+        <>
+          {NO_DATA}
+          {party.leader.note && <span class="sub">（{party.leader.note}）</span>}
+        </>
       )}
       <Cite c={c} sourceId={party.leader.sourceId} />
     </dd>

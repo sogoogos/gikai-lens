@@ -1,12 +1,16 @@
 /**
  * 政党の公式サイトの所属国会議員の一覧から、政党と政党への所属（決定事項33）を作る。
  *
- * - 一覧の人を、いまの議員（と、前回まで一覧に載っていた元議員）と、氏名で突き合わせる。氏名が合わなければ読みで
- *   突き合わせる（通称・ひらがな交じりの表記があるため。読みで決めた人は、人が確かめられるよう注意に出す）。
- *   院が分かれば、その院の議員の中から探す。決められない人が1人でもいれば問題として返す（取り込みは前回のデータのまま進む）
+ * - 一覧の人を、いまの議員（と、前回まで一覧に載っていた元議員）と、氏名で突き合わせる。院が分かれば、その院の議員の中から探す。
+ * - 氏名が合わなければ、まず同じ氏名の元議員がいないかを見る（一覧に載っているが、いまは議員でない人。記録を作らず、
+ *   取り込みの記録の行に出す）。いなければ読みで突き合わせる（通称・ひらがな交じりの表記があるため）。読みで決めるのは、
+ *   どちらかの表記の漢字が、もう一方の表記に同じ順で含まれるときだけ（「森 ようすけ」と「森 洋介」など。読みが同じ別人に
+ *   当てないため）。読みで決めた人は、人が確かめられるよう注意に出す
+ * - 決められない人（当たる議員が2人以上・見つからない・一覧の2人が同じ議員に当たる）が1人でもいれば問題として返す
+ *   （取り込みは前回のデータのまま進む）
  * - 始まりの日は入党した日ではなく、一覧で確かめた日（出典の取得日。中身が前回と同じ出典は前回の取得日のまま）。
- *   前回から載っている人は、前回の日のまま。載らなくなった人は、その日を終わりの日にする（離党した日ではない）
- * - 一覧に載っているが、いまは議員でない人（議員をやめた人が残っている）は、記録を作らず注意に出す
+ *   前回から載っている人は、前回の日のまま。載らなくなった人は、その日を終わりの日にする（離党した日ではない）。
+ *   載らなくなった人は、氏名を注意に出す
  */
 import { createHash } from "node:crypto";
 import { partyListedNote, partyListName } from "@gikai-lens/core";
@@ -49,14 +53,31 @@ export interface PartyListsBuilt {
   sources: Source[];
   /** 止める問題（決められない人など）。あれば取り込みは前回のデータのまま進む */
   problems: string[];
-  /** 人が確かめてほしい注意（読みで突き合わせた人、一覧に残っている元議員、載らなくなった人など） */
+  /** 人が確かめてほしい注意（読みで突き合わせた人、載らなくなった人、1人も読めなくなった一覧） */
   notes: string[];
-  /** 党ごとの人数など（取り込みの記録に出す） */
+  /** 党ごとの人数、一覧に残っている元議員など（取り込みの記録の行に出す） */
   summary: string[];
 }
 
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const kanaKey = (s: string) => toHiragana(s).replace(/[\s　・]/g, "");
+/** 表記の漢字（字体をそろえたもの） */
+const kanjiOf = (s: string) => [...comparableName(s)].filter((c) => /[\p{Script=Han}々]/u.test(c));
+/** a の字が、b に同じ順で含まれるか */
+const isSubsequence = (a: string[], b: string[]) => {
+  let i = 0;
+  for (const c of b) if (c === a[i]) i++;
+  return i === a.length;
+};
+/**
+ * 読みで突き合わせてよい表記の組か：どちらかの漢字が、もう一方に同じ順で含まれる
+ * （「森 ようすけ」と「森 洋介」、「わかさ 清史」と「若狹 清史」。片方に漢字がなければよい）
+ */
+const kanjiCompatible = (a: string, b: string) => {
+  const x = kanjiOf(a);
+  const y = kanjiOf(b);
+  return isSubsequence(x, y) || isSubsequence(y, x);
+};
 const HOUSE_OF: Record<string, House> = {
   [CHAMBER_IDS.shugiin]: "衆議院",
   [CHAMBER_IDS.sangiin]: "参議院",
@@ -127,14 +148,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       problems.push(`${who}に当たる議員が${byName.length}人いて決められない`);
       return undefined;
     }
-    if (e.kana !== null) {
-      const byKana = inHouse.filter((c) => c.kanaKey === kanaKey(e.kana ?? ""));
-      if (byKana.length === 1) return { c: byKana[0] as Candidate, byKana: true };
-      if (byKana.length > 1) {
-        problems.push(`${who}に読みが同じ議員が${byKana.length}人いて決められない`);
-        return undefined;
-      }
-    }
+    // 氏名がそのまま合う元議員がいれば、読みで別のいまの議員に当てない
     const formers = input.people.filter(
       (p) => !pool.has(p.id) && names.has(comparableName(p.name.value ?? "")),
     );
@@ -143,6 +157,19 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         `${who}は、一覧に載っているが、いまは${house ?? "国会"}議員でないので記録しない`,
       );
       return null;
+    }
+    const key = kanaKey(e.kana ?? "");
+    if (key !== "") {
+      const byKana = inHouse.filter(
+        (c) =>
+          c.kanaKey === key &&
+          [e.name, ...e.altNames].some((n) => kanjiCompatible(n, c.person.name.value ?? "")),
+      );
+      if (byKana.length === 1) return { c: byKana[0] as Candidate, byKana: true };
+      if (byKana.length > 1) {
+        problems.push(`${who}に読みが同じ議員が${byKana.length}人いて決められない`);
+        return undefined;
+      }
     }
     problems.push(`${who}が${house ?? "衆議院・参議院"}の議員の中に見つからない`);
     return undefined;
@@ -181,12 +208,25 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const listed = new Map<string, Source>();
     /** 読みで突き合わせた人 → 一覧の表記 */
     const byKana = new Map<string, string>();
+    /** 当てた人 → 一覧の表記（一覧の2人が同じ議員に当たったことに気づくため） */
+    const listedAs = new Map<string, string>();
     for (const { p, s } of pageSources)
       for (const e of p.page.members) {
         const r = match(e, p.page.house, listName);
-        if (!r || listed.has(r.c.person.id)) continue;
-        listed.set(r.c.person.id, s);
-        if (r.byKana) byKana.set(r.c.person.id, e.name);
+        if (!r) continue;
+        const id = r.c.person.id;
+        const before = listedAs.get(id);
+        if (before !== undefined) {
+          // 同じ表記が2回載っているだけなら1人とみる。表記が違う2人が同じ議員に当たれば決められない
+          if (comparableName(before) !== comparableName(e.name))
+            problems.push(
+              `${listName}の「${before}」と「${e.name}」が、同じ議員（${r.c.person.name.value}）に当たって決められない`,
+            );
+          continue;
+        }
+        listedAs.set(id, e.name);
+        listed.set(id, s);
+        if (r.byKana) byKana.set(id, e.name);
       }
     for (const id of listed.keys()) listedAnywhere.add(id);
     /** 載らなくなった人の終わりの日：その人の院のページ（院で分かれていなければ、ただ1つのページ）の取得日 */
@@ -201,6 +241,9 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const prevOfParty = input.prev.partyMemberships.filter((pm) => pm.partyId === site.id);
     const stillOpen = new Set<string>();
     let ended = 0;
+    const endedNames: string[] = [];
+    /** 前回まで載っていた人がいたのに、今回1人も読めなかったページ */
+    const emptied = new Set<string>();
     for (const pm of prevOfParty) {
       if (pm.to !== null) {
         partyMemberships.push(pm);
@@ -220,6 +263,9 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
           note: partyListedNote(listName, true),
         });
         ended++;
+        endedNames.push(peopleById.get(pm.personId)?.name.value ?? pm.personId);
+        if (pageSources.find(({ s }) => s.id === end.id)?.p.page.members.length === 0)
+          emptied.add(end.title);
       }
     }
     let added = 0;
@@ -242,7 +288,11 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     }
     if (ended > 0)
       notes.push(
-        `${site.name}：前回まで一覧に載っていた ${ended}人が載っていない（離党・党名の変更か、一覧の作りが変わって読めていないかを確かめる）`,
+        `${site.name}：前回まで一覧に載っていた ${ended}人（${endedNames.join("、")}）が載っていない（離党・党名の変更か、一覧の作りが変わって読めていないかを確かめる）`,
+      );
+    for (const title of emptied)
+      notes.push(
+        `${title}から、今回は1人も読めなかった（前回までは載っている人がいた）。ページが一時的に「該当なし」になっていないかを確かめる`,
       );
     const count = (h: House) => [...listed.keys()].filter((id) => pool.get(id)?.house === h).length;
     summary.push(

@@ -14,7 +14,8 @@ import {
   parseRikkenPage,
   parseSanseiJson,
   parseShaminPage,
-  rikkenPageUrls,
+  readRikkenHouse,
+  rikkenPageNumbers,
   sanseiJsonUrls,
 } from "../src/sources/party-lists.ts";
 import {
@@ -77,13 +78,61 @@ describe("立憲民主党の一覧（院ごと・数ページ）", () => {
   const card = (name: string, kana: string, house: string) =>
     `<div class="member-search-results"><a href="/member/1/x" title="${name}"><div class="card member member-upper"><div class="card-body member-body"><h3 class="member-name"> ${name}<br/><small>${kana}</small></h3><p class="member-info"><span class="house-type"> ${house}</span><br/><span class="elected-times">1期　</span><span class="district">架空</span></p></div></div></a></div>`;
   const pager = `<a href="/members/house/councillors?page=2">2</a><a href="/members/house/councillors?page=3">3</a><a href="/members/house/councillors?page=2">次</a><a href="/news?page=2">x</a>`;
-  it("カードの氏名・読み・院を読み、ページ送りのリンクを順に返す", () => {
+  it("カードの氏名・読み・院を読み、ページ送りのページの番号を順に返す", () => {
     const url = "https://cdp-japan.jp/members/house/councillors";
     const html = card("架空一郎", "かくういちろう", "参議院議員") + pager;
     expect(parseRikkenPage(html, url, "参議院")).toEqual([
       { name: "架空一郎", altNames: [], kana: "かくういちろう", house: "参議院" },
     ]);
-    expect(rikkenPageUrls(html, url)).toEqual([`${url}?page=2`, `${url}?page=3`]);
+    expect(rikkenPageNumbers(html, url)).toEqual([2, 3]);
+  });
+  it("1人だけ読みの欄がないカードがあれば止める（前後の人とつながった氏名にしない）", () => {
+    const html = [
+      card("架空一郎", "かくういちろう", "参議院議員"),
+      card("見本花子", "みほんはなこ", "参議院議員").replace(/<br\/><small>.*?<\/small>/, ""),
+      card("試作次郎", "しさくじろう", "参議院議員"),
+    ].join("");
+    expect(() => parseRikkenPage(html, U, "参議院")).toThrow("氏名の欄の数（3）");
+  });
+  it("ページ送りは、読んだページのものもたどり、番号が途切れていれば止める", async () => {
+    const url = "https://cdp-japan.jp/members/house/councillors";
+    const links = (ns: number[]) =>
+      ns.map((n) => `<a href="/members/house/councillors?page=${n}">${n}</a>`).join("");
+    const one = (n: number, pagerOf: number[]) =>
+      card(`架空${n}`, `かくう${n}`, "参議院議員") + links(pagerOf);
+    const site = (pagers: Record<number, number[]>) => {
+      const got: string[] = [];
+      const get: GetText = async (u) => {
+        got.push(u);
+        const n = u === url ? 1 : Number(new URL(u).searchParams.get("page"));
+        const pagerOf = pagers[n];
+        if (pagerOf === undefined) throw new Error(`no ${u}`);
+        return one(n, pagerOf);
+      };
+      return { got, get };
+    };
+    // 1ページ目のページ送りが途中を省いても（2・3・…・6）、3ページ目のページ送りから 4・5 をたどる
+    const ok = site({
+      1: [2, 3, 6],
+      2: [1, 3, 6],
+      3: [1, 2, 4, 5, 6],
+      4: [3, 5, 6],
+      5: [4, 6],
+      6: [1, 5],
+    });
+    expect(names(await readRikkenHouse(ok.get, url, "参議院"))).toEqual(
+      [1, 2, 3, 4, 5, 6].map((n) => `架空${n}`),
+    );
+    expect(ok.got).toEqual([url, ...[2, 3, 4, 5, 6].map((n) => `${url}?page=${n}`)]);
+    // どのページからもたどれないページがあれば止める
+    const gap = site({ 1: [2, 3, 9], 2: [1, 3, 9], 3: [1, 2, 9], 9: [1, 3] });
+    await expect(readRikkenHouse(gap.get, url, "参議院")).rejects.toThrow(
+      "途切れています（1・2・3・9）",
+    );
+    // 2ページ目より後が「該当なし」なら止める
+    const empty: GetText = async (u) =>
+      u === url ? one(1, [2]) : "<p>該当する議員は見つかりませんでした。</p>";
+    await expect(readRikkenHouse(empty, url, "参議院")).rejects.toThrow("1人も載っていないページ");
   });
   it("「該当する議員は見つかりませんでした」は0人、ほかの院の人や読めないページは止める", () => {
     expect(parseRikkenPage("<p>該当する議員は見つかりませんでした。</p>", U, "衆議院")).toEqual([]);
@@ -133,11 +182,21 @@ describe("立憲民主党の一覧（院ごと・数ページ）", () => {
 describe("中道改革連合の一覧", () => {
   const card = (name: string, kana: string, type: string) =>
     `<a href="/member/1" class="click _card"><div class="_summaryBox"><ul class="_summary"><li class="_district">架空1区</li><li class="_name">${name}</li><li class="_kana">${kana}</li><li class="_type"><span class="house-type"> ${type}<span> 1期</span></span></li></ul></div></a>`;
-  it("院の欄が衆議院議員・参議院議員の人だけを読む", () => {
-    const html = `${card("架空一郎", "かくういちろう", "衆議院議員")}${card("見本花子", "みほんはなこ", "総支部長")}<nav class="_pager"></nav>`;
+  it("院の欄が「衆議院議員」「参議院議員」で始まる人だけを読む", () => {
+    const html = [
+      card("架空一郎", "かくういちろう", "衆議院議員"),
+      card("見本花子", "みほんはなこ", "総支部長"),
+      card("試作次郎", "しさくじろう", "前衆議院議員"),
+      card("見本三郎", "みほんさぶろう", "衆議院議員候補予定者"),
+      '<nav class="_pager"></nav>',
+    ].join("");
     expect(parseChudoPage(html, U)).toEqual([
       { name: "架空一郎", altNames: [], kana: "かくういちろう", house: "衆議院" },
     ]);
+  });
+  it("1人だけ読みの欄がないカードがあれば止める", () => {
+    const html = `${card("架空一郎", "かくういちろう", "衆議院議員")}${card("見本花子", "みほんはなこ", "衆議院議員").replace(/<li class="_kana">.*?<\/li>/, "")}`;
+    expect(() => parseChudoPage(html, U)).toThrow("氏名の欄の数（2）");
   });
   it("ページが分かれたら止める", () => {
     expect(() =>
@@ -184,6 +243,14 @@ describe("民主改革の会の議員紹介（note の記事）", () => {
       "1人も読めません",
     );
   });
+  it("括弧のある見出しが「氏名（よみ・よみ）」の形でなければ止める（読み飛ばさない）", () => {
+    const h = (t: string) =>
+      `<h2 name="a" id="a">架空一郎（かくう・いちろう）</h2><h2 name="b" id="b">${t}</h2>`;
+    expect(() => parseMinshuKaikakuNote(h("見本花子（ミホン・ハナコ）"), U)).toThrow(
+      "見出し「見本花子（ミホン・ハナコ）」",
+    );
+    expect(() => parseMinshuKaikakuNote(h("見本花子（みほんはなこ）"), U)).toThrow("読めません");
+  });
 });
 
 describe("日本維新の会の一覧（院ごと）", () => {
@@ -202,6 +269,15 @@ describe("日本維新の会の一覧（院ごと）", () => {
         "参議院",
       ),
     ).toThrow("参議院議員でない人");
+  });
+  it("1人だけ読みの欄がなければ止める", () => {
+    const html =
+      item("架空　一郎", "かくう　いちろう", "member_label03", "参議院議員") +
+      item("見本　花子", "みほん　はなこ", "member_label03", "参議院議員").replace(
+        /<span>.*?<\/span>/,
+        "",
+      );
+    expect(() => parseIshinPage(html, U, "参議院")).toThrow("院の欄の数（2）");
   });
 });
 
@@ -252,6 +328,12 @@ describe("参政党の一覧（2つの JSON）", () => {
 });
 
 describe("チームみらいのトップページ（国会議員団）", () => {
+  it("1人だけ院の欄がない人がいれば、次の人とつなげずに止める", () => {
+    const card = (name: string, title: string) =>
+      `<div class="member-card"><p class="name"><ruby>${name}<rt>かくう</rt></ruby></p>${title}</div>`;
+    const html = `<section class="section member-section">${card("架空", "")}${card("見本", '<p class="title">参議院議員</p>')}</section>`;
+    expect(() => parseMiraiTop(html, U)).toThrow("氏名の欄の数（2）");
+  });
   it("ルビの氏名と読み、院を読む", () => {
     const html = `<section class="section other"><p class="name"><ruby>別<rt>べつ</rt></ruby></p><p class="title">衆議院議員</p></section><section class="section member-section"><div class="member-card"><p class="name"><ruby>架空<rt>かくう</rt></ruby><ruby>一郎<rt>いちろう</rt></ruby></p><p class="title">衆議院議員</p><p class="position">比例架空</p></div></section>`;
     expect(parseMiraiTop(html, U)).toEqual([
@@ -270,6 +352,10 @@ describe("日本共産党の議員のページ（国会議員の欄）", () => {
       { name: "架空一郎", altNames: [], kana: "かくういちろう", house: "衆議院" },
       { name: "見本花子", altNames: [], kana: "みほんはなこ", house: "参議院" },
     ]);
+    // 1人だけ氏名の欄の形が違えば止める
+    expect(() =>
+      parseKyosanGiin(html.replace('<p class="name">みほん', '<p class="name new">みほん'), U),
+    ).toThrow("議員のページへのリンクの数（2）");
   });
 });
 
@@ -281,6 +367,9 @@ describe("日本保守党の国会議員のページ", () => {
     expect(parseHoshuPage(html, U)).toEqual([
       { name: "架空 一郎", altNames: [], kana: "かくう いちろう", house: "参議院" },
     ]);
+    // 1人だけ（読み）がなければ止める
+    const two = `<div class="post_content"><h2>参議院議員</h2>${person("架空 一郎", "かくう いちろう")}${person("見本 花子", "みほん はなこ").replace(/<br><span[^>]*>（.*?）<\/span>/, "")}</div></main>`;
+    expect(() => parseHoshuPage(two, U)).toThrow("「参議院議員」の欄の太字の数（2）");
   });
 });
 
@@ -290,6 +379,12 @@ describe("社会民主党の国会議員情報", () => {
     expect(parseShaminPage(html, U)).toEqual([
       { name: "架空一郎", altNames: [], kana: "かくう いちろう", house: "参議院" },
     ]);
+    // 1人だけ読みの欄がなければ、次の人とつなげずに止める
+    const two =
+      html +
+      html.replace("架空一郎", "見本花子").replace(/ <span class="name-ruby x">.*?<\/span>/, "") +
+      html.replace("架空一郎", "試作次郎");
+    expect(() => parseShaminPage(two, U)).toThrow("の数（3）");
   });
 });
 
@@ -310,6 +405,10 @@ describe("いのちの党の所属構成員", () => {
     expect(() => parseInochiPage(html.replace('id="参議院議員"', 'id="x"'), U)).toThrow(
       "参議院議員」の欄",
     );
+    // 1人だけ（読み）がなければ止める
+    expect(() => parseInochiPage(html.replace("　（みほん はなこ）", ""), U)).toThrow(
+      "「参議院議員」の欄の氏名の数（1）と、読めた人数（0人）",
+    );
   });
 });
 
@@ -329,6 +428,23 @@ describe("一覧を読む政党", () => {
       "自由民主党",
       "日本維新の会",
       "日本共産党",
+    ]);
+  });
+  it("並びは党名の読みの50音順（政党の一覧のページはこの順のまま出す）", () => {
+    expect(PARTY_SITES.map((s) => s.name)).toEqual([
+      "いのちの党", // いのちのとう
+      "公明党", // こうめいとう
+      "国民民主党", // こくみんみんしゅとう
+      "参政党", // さんせいとう
+      "社会民主党", // しゃかいみんしゅとう
+      "自由民主党", // じゆうみんしゅとう
+      "チームみらい", // ちーむみらい
+      "中道改革連合", // ちゅうどうかいかくれんごう
+      "日本維新の会", // にっぽんいしんのかい
+      "日本共産党", // にほんきょうさんとう
+      "日本保守党", // にほんほしゅとう
+      "民主改革の会", // みんしゅかいかくのかい
+      "立憲民主党", // りっけんみんしゅとう
     ]);
   });
 });

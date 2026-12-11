@@ -1,5 +1,6 @@
 /**
- * 所属国会議員の一覧を読む政党（決定事項33）。並びは党名の50音順（政党の一覧のページもこの順に出す）。
+ * 所属国会議員の一覧を読む政党（決定事項33）。並びは党名の読みの50音順。
+ * parties.json もこの順に書き出し、政党の一覧のページはデータの順のまま出す（漢字の党名を並べ替えると、読みの順にならないため）。
  *
  * 党を足す・外すときは、ここを直す（一覧のない党は載せない。そこに属する議員は「どの政党の一覧にも載っていない」になる）。
  * 外すときは、その党の所属の記録（終わったものを含む）をどうするかを先に決める（取り込みは、記録の残る党がここにないと止まる）。
@@ -20,21 +21,23 @@ import {
   parseKyosanGiin,
   parseMinshuKaikakuNote,
   parseMiraiTop,
-  parseRikkenPage,
   parseSanseiJson,
   parseShaminPage,
-  rikkenPageUrls,
+  readRikkenHouse,
   sanseiJsonUrls,
 } from "./party-lists.ts";
 
 /**
  * サイトの利用条件（決定事項33）。
- * none：利用規約・著作権・リンクの定めがない。pending：定めがあり、使い方を問い合わせて返事を待っている。
+ * none：利用規約・著作権・リンクの定めがない。
+ * reviewed：党のサイトではない場所（note など）の利用規約を読み、問い合わせずに使えると判断した（確かめた日と要点を書く）。
+ * pending：定めがあり、使い方を問い合わせて返事を待っている（inquiredOn が null なら、まだ問い合わせていない）。
  * confirmed：問い合わせて、使ってよいと確かめた（日付と、返事の要点を書く）
  */
 export type PartyTerms =
   | { status: "none" }
-  | { status: "pending"; inquiredOn: string }
+  | { status: "reviewed"; checkedOn: string; summary: string }
+  | { status: "pending"; inquiredOn: string | null }
   | { status: "confirmed"; repliedOn: string; summary: string };
 
 export interface PartySite {
@@ -210,7 +213,8 @@ export const PARTY_SITES: readonly PartySite[] = [
     officialUrl: "https://o-ishin.jp/",
     host: "o-ishin.jp",
     minIntervalMs: DEFAULT_INTERVAL,
-    terms: { status: "pending", inquiredOn: "2026-12-11" },
+    // 問い合わせのフォーム・メールがないので、電話で問い合わせる（まだ問い合わせていない）
+    terms: { status: "pending", inquiredOn: null },
     read: perHouse(
       {
         衆議院: "https://o-ishin.jp/member/shugiin/",
@@ -252,7 +256,13 @@ export const PARTY_SITES: readonly PartySite[] = [
     officialUrl: "https://note.com/drp_japan2026",
     host: "note.com",
     minIntervalMs: DEFAULT_INTERVAL,
-    terms: { status: "none" },
+    // 党の定めはない。記事を置いている note の利用規約を読んで判断した
+    terms: {
+      status: "reviewed",
+      checkedOn: "2026-12-11",
+      summary:
+        "note のご利用規約（第25版、2026-11-25 改定）は、記事の複製・改変などを禁じているが、プログラムによる閲覧の定めはない。読むのは見出しの氏名と読みだけで、記事は載せない",
+    },
     // 独自のサイトはなく、公式の note の記事「議員紹介」が所属議員の一覧
     read: onePage("https://note.com/drp_japan2026/n/na56baf0ab77f", parseMinshuKaikakuNote),
   },
@@ -267,7 +277,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     // robots.txt の Crawl-delay: 10
     minIntervalMs: 10_000,
     terms: { status: "none" },
-    // 院ごとのページが数ページに分かれる（12人ずつ）。1ページ目のページ送りのリンクをたどる
+    // 院ごとのページが数ページに分かれる（12人ずつ）。各ページのページ送りのリンクをたどる
     read: async (get) => {
       const out: ListPage[] = [];
       const pages: Record<House, string> = {
@@ -276,18 +286,14 @@ export const PARTY_SITES: readonly PartySite[] = [
       };
       for (const house of ["衆議院", "参議院"] as const) {
         const url = pages[house];
-        const first = await get(url);
-        const members = parseRikkenPage(first, url, house);
-        for (const next of rikkenPageUrls(first, url))
-          members.push(...parseRikkenPage(await get(next), next, house));
-        out.push({ url, house, rawUrl: url, members });
+        out.push({ url, house, rawUrl: url, members: await readRikkenHouse(get, url, house) });
       }
       return out;
     },
   },
 ];
 
-/** 利用条件の問い合わせの返事を待っている党（1つでもあれば、政党の所属は全員「準備中」のまま取り込まない） */
+/** 利用条件の使い方を問い合わせている党（返事を待っている・これから問い合わせる。1つでもあれば、政党の所属は全員「準備中」のまま取り込まない） */
 export const pendingPartySites = (sites: readonly PartySite[] = PARTY_SITES) =>
   sites.filter((s) => s.terms.status === "pending");
 

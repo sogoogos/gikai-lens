@@ -24,6 +24,8 @@ export type DiffInput = Pick<
   | "roles"
   | "speechStats"
   | "politicalOrganizations"
+  | "parties"
+  | "partyMemberships"
 >;
 
 export interface KeyedDiff<T> {
@@ -92,6 +94,8 @@ export function diffReport(
     roles: [],
     speechStats: [],
     politicalOrganizations: [],
+    parties: [],
+    partyMemberships: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -400,6 +404,55 @@ export function diffReport(
               ro.changed.length +
               ro.removed.length,
           ),
+        ],
+  );
+
+  // 政党と政党への所属（決定事項33）。党を移った・離れた人をマージの前に確かめられるよう、氏名と党名で出す
+  const partyName = new Map([...p.parties, ...next.parties].map((x) => [x.id, x.name]));
+  const pa = keyedDiff(p.parties, next.parties, (x) => x.id);
+  const pm = keyedDiff(
+    p.partyMemberships,
+    next.partyMemberships,
+    (x) => `${x.personId}|${x.partyId}|${x.from}`,
+  );
+  const pmText = (x: (typeof next.partyMemberships)[number]) =>
+    `${personName.get(x.personId) ?? x.personId}（${partyName.get(x.partyId) ?? x.partyId}）`;
+  const pmEnded = pm.changed.filter(([a, b]) => a.to === null && b.to !== null);
+  const pmOther = pm.changed.filter(([a, b]) => !(a.to === null && b.to !== null));
+  const pmLines = [
+    ...pmEnded.map(([, b]) => `- 載らなくなった：${pmText(b)}（${b.to}に載っていないことを確認）`),
+    ...pm.added.map(
+      (x) => `- 載った：${pmText(x)}${x.to === null ? "" : `（${x.from}〜${x.to}）`}`,
+    ),
+    ...pmOther.map(([a, b]) => `- ${pmText(b)}：${changedFields(a, b).join("・")} が変わった`),
+    ...pm.removed.map((x) => `- 記録の削除：${pmText(x)}（${x.from}〜${x.to ?? ""}）`),
+  ];
+  // 初めての取り込みは人数が多いので、党ごとの人数だけを出す
+  const firstImport = p.partyMemberships.length === 0;
+  const perParty = [...new Set(pm.added.map((x) => x.partyId))].map(
+    (id) => `${partyName.get(id) ?? id} ${pm.added.filter((x) => x.partyId === id).length}人`,
+  );
+  const PARTY_LIMIT = 100;
+  section(
+    "政党の所属",
+    empty(pa) && empty(pm)
+      ? []
+      : [
+          `政党：${count(pa)}、所属の記録：${count(pm)}`,
+          "",
+          ...pa.added.map((x) => `- 政党の追加：${x.name}（${x.id}）`),
+          ...pa.changed.map(
+            ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
+          ),
+          ...pa.removed.map((x) => `- 政党の削除：${x.name}（${x.id}）`),
+          ...(firstImport
+            ? [`- 初めて取り込んだ所属の記録：${perParty.join("、")}`]
+            : [
+                ...pmLines.slice(0, PARTY_LIMIT),
+                ...(pmLines.length > PARTY_LIMIT
+                  ? [`- ほか ${pmLines.length - PARTY_LIMIT}件`]
+                  : []),
+              ]),
         ],
   );
 

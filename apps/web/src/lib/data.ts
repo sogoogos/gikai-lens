@@ -191,8 +191,9 @@ export function partyHistoryOf(personId: string): PartyMembership[] {
 }
 
 /**
- * どの政党の一覧にも載らない議員に添える、確かめた日（一覧の取得日のうち最も古い日）と、確かめた政党の数。
- * 政党のデータがなければ null
+ * どの政党の一覧にも載らない議員に添える、確かめた日と、確かめた政党の数。政党のデータがなければ null。
+ * 確かめた日は、一覧の取得日のうち最も新しい日。一覧の取得日は、中身が前回と同じなら前回の日のままなので、
+ * どの一覧もその日には今の中身だった（最も古い日にすると、その後に一覧から消えた人が、まだ載っていた日になる）
  */
 export const partyListCheck: { date: string; parties: number } | null = partyDataPending
   ? null
@@ -200,7 +201,8 @@ export const partyListCheck: { date: string; parties: number } | null = partyDat
       date:
         ds.parties
           .flatMap((p) => p.memberListSourceIds.map((id) => resolveSource(id).retrievedAt))
-          .sort()[0] ?? refDate,
+          .sort()
+          .at(-1) ?? refDate,
       parties: ds.parties.length,
     };
 
