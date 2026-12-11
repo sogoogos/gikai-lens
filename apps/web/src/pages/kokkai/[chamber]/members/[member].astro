@@ -24,8 +24,11 @@ import {
   isCurrent,
   lastmodOf,
   PARTY_PENDING_NOTE,
+  partiesAt,
   partyById,
   partyDataPending,
+  partyHistoryOf,
+  partyListCheck,
   primaryMembership,
   refDate,
   speechStatsOf,
@@ -54,7 +57,10 @@ const hereditaryPending = lensPending(chamber, "hereditary");
 // 在職が終わった議員（元議員）は、在職の最後の日の所属を「在職当時」として出す（基準日の所属はないため）
 const affiliation = shownAffiliation(membership, refDate);
 const faction = affiliation ? (factionById.get(affiliation.factionId) ?? null) : null;
-const party = affiliation?.partyId ? (partyById.get(affiliation.partyId) ?? null) : null;
+// 政党への所属（政党の一覧で確かめたもの。決定事項33）。元議員は在職の最後の日の所属
+const partyRows = partiesAt(person.id, current ? refDate : (membership.to ?? refDate));
+const party = partyRows[0]?.party ?? null;
+const partyHistory = partyHistoryOf(person.id);
 /** 元議員のときに、所属に添える言葉 */
 const whenServing = current ? "" : "（在職当時）";
 /** 「衆議院議員」、元議員なら「元衆議院議員」。選挙の用語の「前」（直前の任期まで議員）とは区別して、「元」にそろえる */
@@ -123,6 +129,7 @@ const kana = person.nameKana.value ?? "";
 const c = new Citations()
   .addFrom(person.name)
   .addFrom(membership)
+  .add(...(partyDataPending ? [] : partyHistory.map((pm) => pm.sourceId)))
   .addFrom(person.birthDate)
   .addFrom(person.career)
   .addFrom(person.exBureaucrat)
@@ -315,12 +322,27 @@ const breadcrumbs = [
           <dd>{faction ? <><a href={urls.faction(faction)}>{faction.name}</a>{whenServing}</> : NO_DATA}</dd>
           <dt>政党</dt>
           <dd>
-            {party ? (
-              <><a href={urls.party(party)}>{party.name}</a>{whenServing}</>
-            ) : partyDataPending ? (
+            {partyDataPending ? (
               <>準備中<span class="sub small">（{PARTY_PENDING_NOTE}。会派は上のとおりです）</span></>
-            ) : affiliation?.partyId === null ? (
-              `無所属${whenServing}`
+            ) : partyRows.length > 0 ? (
+              partyRows.map(({ party: p, membership: pm }, i) => (
+                <>
+                  {i > 0 && "・"}
+                  <a href={urls.party(p)}>{p.name}</a>
+                  {whenServing}
+                  {pm.note && <span class="sub small">（{withFormattedDates(pm.note, formatDate)}）</span>}
+                  <Cite c={c} sourceId={pm.sourceId} />
+                </>
+              ))
+            ) : current && partyListCheck ? (
+              // 「無所属」と言い切れる出典はないので、確かめた一覧に載っていないことを書く（決定事項33）
+              <>
+                どの政党の所属議員の一覧にも載っていません
+                <span class="sub small">
+                  （{formatDate(partyListCheck.date)}に、{partyListCheck.parties}党の所属国会議員の一覧で確かめました。
+                  <a href={urls.parties()}>政党の一覧</a>）
+                </span>
+              </>
             ) : (
               NO_DATA
             )}
@@ -377,13 +399,12 @@ const breadcrumbs = [
         {
           affiliationHistory.length > 1 && (
             <div class="history">
-              <h3 class="small">会派・政党の所属の変遷</h3>
+              <h3 class="small">会派の所属の変遷</h3>
               <ul>
                 {affiliationHistory.map((a) => {
                   const v = a.value;
                   if (!v) return null;
                   const f = factionById.get(v.factionId);
-                  const p = v.partyId ? partyById.get(v.partyId) : null;
                   // いまの所属で、始まりの日が資料で確かめた日のものは、期間（〇日〜現在）の形にしない
                   const confirmed =
                     v.to === null ? confirmedText(v.from, a.note, "会派に入った日ではありません") : null;
@@ -391,11 +412,35 @@ const breadcrumbs = [
                     <li class="small">
                       {confirmed ? "" : `${formatDate(v.from)}〜${v.to ? formatDate(v.to) : "現在"}：`}
                       {f?.name ?? NO_DATA}
-                      {p ? `（${p.name}）` : ""}
                       {confirmed
                         ? `（${confirmed}）`
                         : a.note && `（${withFormattedDates(a.note, formatDate)}）`}
                       <Cite c={c} sourceId={a.sourceId} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+        {
+          !partyDataPending && partyHistory.length > 1 && (
+            <div class="history">
+              <h3 class="small">政党の所属の変遷</h3>
+              <ul>
+                {partyHistory.map((pm) => {
+                  const p = partyById.get(pm.partyId);
+                  // いまの所属で、始まりの日が一覧で確かめた日のものは、期間（〇日〜現在）の形にしない
+                  const confirmed =
+                    pm.to === null ? confirmedText(pm.from, pm.note, "入党した日ではありません") : null;
+                  return (
+                    <li class="small">
+                      {confirmed ? "" : `${formatDate(pm.from)}〜${pm.to ? formatDate(pm.to) : "現在"}：`}
+                      {p?.name ?? NO_DATA}
+                      {confirmed
+                        ? `（${confirmed}）`
+                        : pm.note && `（${withFormattedDates(pm.note, formatDate)}）`}
+                      <Cite c={c} sourceId={pm.sourceId} />
                     </li>
                   );
                 })}

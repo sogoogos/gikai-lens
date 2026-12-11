@@ -94,6 +94,49 @@ describe("サンプルデータ生成器", () => {
     expect(errors).toContain("fundReport r4: 団体 fund-org-m9 がない");
   });
 
+  it("政党への所属（決定事項33）：人と政党があること、同じ人・政党のいまの所属が1つ、期間の向きを確かめる", () => {
+    const pm = (personId: string, partyId: string, from: string, to: string | null) => ({
+      personId,
+      partyId,
+      from,
+      to,
+      sourceId: ds.parties[0]?.memberListSourceIds[0] ?? "",
+    });
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        partyMemberships: [
+          pm("m1", "party-a", "2026-01-01", null),
+          pm("m1", "party-a", "2026-02-01", null),
+          pm("m99999", "party-a", "2026-01-01", null),
+          pm("m2", "party-zz", "2026-01-01", null),
+          pm("m3", "party-a", "2026-03-01", "2026-02-01"),
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain("同じ人・政党のいまの所属が2つある");
+    expect(errors).toContain("人 m99999 がない");
+    expect(errors).toContain("政党 party-zz がない");
+    expect(errors).toContain("終わりの日が始まりの日より前");
+  });
+
+  it("サンプルの政党：代表者があり、1党は国会議員でない代表者。政党の一覧に載らない議員もいる（画面の確かめ用）", () => {
+    for (const p of ds.parties) expect(p.leader.value).not.toBeNull();
+    const leaderRoles = ds.roles.filter((r) => r.kind === "party");
+    // 党の役職は代表者だけ（決定事項33）
+    expect(new Set(leaderRoles.map((r) => r.title))).toEqual(new Set(["代表", "党首"]));
+    expect(leaderRoles.length).toBe(ds.parties.length - 1);
+    const current = ds.memberships.filter((m) => m.to === null);
+    const inParty = new Set(
+      ds.partyMemberships.filter((pm) => pm.to === null).map((pm) => pm.personId),
+    );
+    expect(current.some((m) => !inParty.has(m.personId))).toBe(true);
+    expect(current.some((m) => inParty.has(m.personId))).toBe(true);
+    // 政党の所属の変遷（一覧から消えた記録）もある
+    expect(ds.partyMemberships.some((pm) => pm.to !== null)).toBe(true);
+  });
+
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {
     expect(ds.manifest.lastPersonNumber).toBe(ds.people.length);
     const short = { ...ds, manifest: { ...ds.manifest, lastPersonNumber: ds.people.length - 1 } };

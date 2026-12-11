@@ -16,6 +16,7 @@ import {
   type Faction,
   type Membership,
   type Party,
+  type PartyMembership,
   type Person,
   type PostalArea,
   type Prefecture,
@@ -57,6 +58,7 @@ const SRC = {
   structure: "src-sample-structure",
   prefectures: "src-sample-prefectures",
   parties: "src-sample-parties",
+  partyLists: "src-sample-party-lists",
   elections: "src-sample-elections",
   electionResults: "src-sample-election-results",
   candidates: "src-sample-candidates",
@@ -75,7 +77,8 @@ const SRC = {
 const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   structure: "議会の構成・定数",
   prefectures: "都道府県",
-  parties: "政党",
+  parties: "政党（名前・代表者・公式サイト）",
+  partyLists: "政党の所属国会議員の一覧",
   elections: "選挙",
   electionResults: "選挙の党派別の結果（当選人数・得票数）",
   candidates: "選挙の候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -217,6 +220,7 @@ export function generateSampleDataset(): Dataset {
 
   // ---- 政党・会派 ----
   const partyKeys = ["a", "b", "c", "d", "e", "f", "g"] as const;
+  // 代表者は議員を作ったあとで決める（いったん「データなし」で作る）
   const parties: Party[] = partyKeys.map((k, i) => ({
     id: `party-${k}`,
     slug: `party-${k}`,
@@ -224,6 +228,8 @@ export function generateSampleDataset(): Dataset {
     shortName: `${k.toUpperCase()}党`,
     colorToken: `c${i + 1}` as Party["colorToken"],
     officialUrl: s(`https://example.com/gikai-lens-sample/party-${k}`, "parties"),
+    leader: s<Party["leader"]["value"]>(null, "parties"),
+    memberListSourceIds: [SRC.partyLists],
   }));
 
   const makeFactions = (chamberId: string, short: string, plan: FactionPlan[]): Faction[] =>
@@ -428,6 +434,8 @@ export function generateSampleDataset(): Dataset {
   );
   const people: Person[] = [];
   const memberships: Membership[] = [];
+  // 政党への所属（政党の一覧による。決定事項33）。会派の所属とは別に持つ
+  const partyMemberships: PartyMembership[] = [];
   let personSeq = 0;
 
   const makeMember = (opts: {
@@ -648,16 +656,38 @@ export function generateSampleDataset(): Dataset {
         s(
           {
             factionId: `${chamberShort === "sh" ? "shugiin" : "sangiin"}-${other.key}`,
-            partyId: `party-${other.key}`,
             from: seat.electionDate,
             to: "2026-03-31",
           },
           "members",
         ),
       );
-      affiliations.push(s({ factionId, partyId, from: "2026-04-01", to: null }, "members"));
+      affiliations.push(s({ factionId, from: "2026-04-01", to: null }, "members"));
+      partyMemberships.push({
+        personId: id,
+        partyId: `party-${other.key}`,
+        from: seat.electionDate,
+        to: "2026-03-31",
+        sourceId: SRC.partyLists,
+      });
+      if (partyId)
+        partyMemberships.push({
+          personId: id,
+          partyId,
+          from: "2026-04-01",
+          to: null,
+          sourceId: SRC.partyLists,
+        });
     } else {
-      affiliations.push(s({ factionId, partyId, from: seat.electionDate, to: null }, "members"));
+      affiliations.push(s({ factionId, from: seat.electionDate, to: null }, "members"));
+      if (partyId)
+        partyMemberships.push({
+          personId: id,
+          partyId,
+          from: seat.electionDate,
+          to: null,
+          sourceId: SRC.partyLists,
+        });
     }
     const electedVia = seat.pr
       ? chamberShort === "sh" && rng.chance(0.3)
@@ -836,31 +866,37 @@ export function generateSampleDataset(): Dataset {
     }
   }
 
-  // 党役職と国務大臣（架空）
-  for (const p of parties) {
+  // 党の代表者（決定事項33。党の役職は代表者だけを載せる）と国務大臣（架空）。
+  // 乱数の使い方は前と同じにする（ほかのデータを変えないため）。最後の党の代表者は、国会議員でない人にする
+  const currentPartyOf = (personId: string) =>
+    partyMemberships.find((pm) => pm.personId === personId && pm.to === null)?.partyId ?? null;
+  parties.forEach((p, i) => {
     const members = memberships.filter(
       (m) =>
-        m.affiliations.at(-1)?.value?.partyId === p.id &&
+        currentPartyOf(m.personId) === p.id &&
         !roles.some((r) => r.personId === m.personId && r.kind === "chamber"),
     );
-    const picked = rng.shuffle(members).slice(0, 3);
-    ["代表", "幹事長", "政務調査会長"].forEach((title, i) => {
-      const m = picked[i];
-      if (m)
-        addRole({
-          personId: m.personId,
-          kind: "party",
-          title,
-          orgId: p.id,
-          from: "2025-09-01",
-          to: null,
-        });
-    });
-  }
+    const leader = rng.shuffle(members)[0];
+    const title = i % 2 === 0 ? "代表" : "党首";
+    if (leader && i < parties.length - 1) {
+      addRole({
+        personId: leader.personId,
+        kind: "party",
+        title,
+        orgId: p.id,
+        from: "2025-09-01",
+        to: null,
+      });
+      const name = people.find((x) => x.id === leader.personId)?.name.value ?? null;
+      p.leader = s(name ? { title, name } : null, "parties");
+    } else {
+      p.leader = s({ title, name: "架空の人物（国会議員でない代表者）" }, "parties");
+    }
+  });
   const ministers = rng
     .shuffle(
       memberships.filter(
-        (m) => m.chamberId === shugiin.id && m.affiliations.at(-1)?.value?.partyId === "party-a",
+        (m) => m.chamberId === shugiin.id && currentPartyOf(m.personId) === "party-a",
       ),
     )
     .slice(0, 4);
@@ -888,6 +924,7 @@ export function generateSampleDataset(): Dataset {
     memberships,
     people,
     parties,
+    partyMemberships,
   });
 
   // 政治資金も別の乱数列で作る（議員のデータに影響させない）
@@ -916,6 +953,7 @@ export function generateSampleDataset(): Dataset {
     prefectures,
     chambers,
     parties,
+    partyMemberships,
     elections,
     // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
     electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),

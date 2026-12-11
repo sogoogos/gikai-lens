@@ -72,6 +72,61 @@
           "sourceId"
         ],
         "additionalProperties": false
+      },
+      "leader": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "title",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "sourceId"
+        ],
+        "additionalProperties": false
+      },
+      "memberListSourceIds": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+        }
       }
     },
     "required": [
@@ -80,7 +135,9 @@
       "name",
       "shortName",
       "colorToken",
-      "officialUrl"
+      "officialUrl",
+      "leader",
+      "memberListSourceIds"
     ],
     "additionalProperties": false
   }

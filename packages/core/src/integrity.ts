@@ -82,6 +82,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.prefectures,
       ds.chambers,
       ds.parties,
+      ds.partyMemberships,
       ds.elections,
       ds.electionResults,
       ds.candidateResults,
@@ -99,6 +100,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     used,
   );
   for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
+  for (const p of ds.parties) for (const id of p.memberListSourceIds) used.add(id);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -161,9 +163,19 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       const f = factionById.get(a.value.factionId);
       if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
-      if (typeof a.value.partyId === "string" && !partyIds.has(a.value.partyId)) {
-        err(`${where}: 政党 ${a.value.partyId} がない`);
-      }
+    }
+  }
+  // 政党への所属（決定事項33）。同じ人が同じ政党に、期間が重なって2つあってはいけない
+  const partyKeys = new Set<string>();
+  for (const pm of ds.partyMemberships) {
+    const where = `party-membership ${pm.personId}/${pm.partyId}/${pm.from}`;
+    if (!personIds.has(pm.personId)) err(`${where}: 人 ${pm.personId} がない`);
+    if (!partyIds.has(pm.partyId)) err(`${where}: 政党 ${pm.partyId} がない`);
+    if (pm.to !== null && pm.to < pm.from) err(`${where}: 終わりの日が始まりの日より前`);
+    if (pm.to === null) {
+      const key = `${pm.personId}|${pm.partyId}`;
+      if (partyKeys.has(key)) err(`${where}: 同じ人・政党のいまの所属が2つある`);
+      partyKeys.add(key);
     }
   }
   const speechKeys = new Set<string>();

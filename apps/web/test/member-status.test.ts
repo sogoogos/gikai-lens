@@ -14,8 +14,8 @@ const membership = (to: string | null): Membership => ({
   electedVia: { value: null, ...src },
   timesElected: { value: 1, ...src },
   affiliations: [
-    { value: { factionId: "f-a", partyId: "p-a", from: "2024-10-27", to: "2025-03-31" }, ...src },
-    { value: { factionId: "f-b", partyId: null, from: "2025-04-01", to }, ...src },
+    { value: { factionId: "f-a", from: "2024-10-27", to: "2025-03-31" }, ...src },
+    { value: { factionId: "f-b", from: "2025-04-01", to }, ...src },
   ],
 });
 

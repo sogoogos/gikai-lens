@@ -22,7 +22,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -53,7 +52,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -84,7 +82,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -115,7 +112,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -146,7 +142,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -177,7 +172,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -208,7 +202,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -239,7 +232,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -270,7 +262,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -301,7 +292,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -332,7 +322,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -363,7 +352,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -394,7 +382,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -425,7 +412,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -456,7 +442,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -487,7 +472,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -518,7 +502,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -549,7 +532,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -580,7 +562,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -611,7 +592,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -642,7 +622,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -673,7 +652,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -704,7 +682,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -735,7 +712,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -766,7 +742,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -797,7 +772,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -828,7 +802,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -859,7 +832,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -890,7 +862,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -921,7 +892,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2023-07-09",
           "to": null
         },
@@ -952,7 +922,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -983,7 +952,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -1014,7 +982,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1045,7 +1012,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -1076,7 +1042,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -1107,7 +1072,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -1138,7 +1102,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -1169,7 +1132,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -1200,7 +1162,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -1231,7 +1192,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -1262,7 +1222,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -1293,7 +1252,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2023-07-09",
           "to": null
         },
@@ -1324,7 +1282,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -1355,7 +1312,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -1386,7 +1342,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -1417,7 +1372,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -1448,7 +1402,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -1479,7 +1432,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -1510,7 +1462,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1541,7 +1492,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -1572,7 +1522,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1603,7 +1552,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -1634,7 +1582,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -1665,7 +1612,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -1696,7 +1642,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1727,7 +1672,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -1758,7 +1702,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -1789,7 +1732,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -1820,7 +1762,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1851,7 +1792,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -1882,7 +1822,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1913,7 +1852,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -1944,7 +1882,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -1975,7 +1912,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -2006,7 +1942,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -2037,7 +1972,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -2068,7 +2002,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -2099,7 +2032,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -2130,7 +2062,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -2161,7 +2092,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -2192,7 +2122,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2026-07-12",
           "to": null
         },
@@ -2223,7 +2152,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -2254,7 +2182,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -2285,7 +2212,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -2316,7 +2242,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -2347,7 +2272,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -2378,7 +2302,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -2409,7 +2332,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -2440,7 +2362,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -2471,7 +2392,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -2502,7 +2422,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -2533,7 +2452,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -2564,7 +2482,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -2595,7 +2512,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -2626,7 +2542,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -2657,7 +2572,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -2688,7 +2602,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -2719,7 +2632,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": "2026-03-31"
         },
@@ -2728,7 +2640,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-04-01",
           "to": null
         },
@@ -2759,7 +2670,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -2790,7 +2700,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -2821,7 +2730,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -2852,7 +2760,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -2883,7 +2790,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -2914,7 +2820,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -2945,7 +2850,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -2976,7 +2880,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3007,7 +2910,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3038,7 +2940,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3069,7 +2970,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3100,7 +3000,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3131,7 +3030,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -3162,7 +3060,6 @@
       {
         "value": {
           "factionId": "sangiin-independent",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -3193,7 +3090,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3224,7 +3120,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3255,7 +3150,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -3286,7 +3180,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2023-07-09",
           "to": null
         },
@@ -3317,7 +3210,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -3348,7 +3240,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -3379,7 +3270,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -3410,7 +3300,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3441,7 +3330,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -3472,7 +3360,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3503,7 +3390,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -3534,7 +3420,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3565,7 +3450,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3596,7 +3480,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -3627,7 +3510,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -3658,7 +3540,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -3689,7 +3570,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -3720,7 +3600,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -3751,7 +3630,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3782,7 +3660,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3813,7 +3690,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3844,7 +3720,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -3875,7 +3750,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -3906,7 +3780,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3937,7 +3810,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -3968,7 +3840,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -3999,7 +3870,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -4030,7 +3900,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -4061,7 +3930,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4092,7 +3960,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4123,7 +3990,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4154,7 +4020,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -4185,7 +4050,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4216,7 +4080,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -4247,7 +4110,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -4278,7 +4140,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -4309,7 +4170,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4340,7 +4200,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4371,7 +4230,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -4402,7 +4260,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2023-07-09",
           "to": null
         },
@@ -4433,7 +4290,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4464,7 +4320,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4495,7 +4350,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -4526,7 +4380,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4557,7 +4410,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4588,7 +4440,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4619,7 +4470,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4650,7 +4500,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -4681,7 +4530,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -4712,7 +4560,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -4743,7 +4590,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -4774,7 +4620,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4805,7 +4650,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -4836,7 +4680,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -4867,7 +4710,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -4898,7 +4740,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2026-07-12",
           "to": null
         },
@@ -4929,7 +4770,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -4960,7 +4800,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -4991,7 +4830,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2023-07-09",
           "to": null
         },
@@ -5022,7 +4860,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5053,7 +4890,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5084,7 +4920,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -5115,7 +4950,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5146,7 +4980,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5177,7 +5010,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5208,7 +5040,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -5239,7 +5070,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5270,7 +5100,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -5301,7 +5130,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5332,7 +5160,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5363,7 +5190,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5394,7 +5220,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5425,7 +5250,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5456,7 +5280,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5487,7 +5310,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -5518,7 +5340,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -5549,7 +5370,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5580,7 +5400,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2026-07-12",
           "to": null
         },
@@ -5611,7 +5430,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5642,7 +5460,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5673,7 +5490,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -5704,7 +5520,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -5735,7 +5550,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5766,7 +5580,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5797,7 +5610,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5828,7 +5640,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -5859,7 +5670,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -5890,7 +5700,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -5921,7 +5730,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -5952,7 +5760,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -5983,7 +5790,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6014,7 +5820,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -6045,7 +5850,6 @@
       {
         "value": {
           "factionId": "sangiin-f",
-          "partyId": "party-f",
           "from": "2023-07-09",
           "to": null
         },
@@ -6076,7 +5880,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -6107,7 +5910,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6138,7 +5940,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -6169,7 +5970,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": "2026-03-31"
         },
@@ -6178,7 +5978,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-04-01",
           "to": null
         },
@@ -6209,7 +6008,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6240,7 +6038,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6271,7 +6068,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6302,7 +6098,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6333,7 +6128,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": "2026-03-31"
         },
@@ -6342,7 +6136,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-04-01",
           "to": null
         },
@@ -6373,7 +6166,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6404,7 +6196,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -6435,7 +6226,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -6466,7 +6256,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -6497,7 +6286,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6528,7 +6316,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6559,7 +6346,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6590,7 +6376,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -6621,7 +6406,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -6652,7 +6436,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6683,7 +6466,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -6714,7 +6496,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2023-07-09",
           "to": null
         },
@@ -6745,7 +6526,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6776,7 +6556,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -6807,7 +6586,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6838,7 +6616,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -6869,7 +6646,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6900,7 +6676,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -6931,7 +6706,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -6962,7 +6736,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -6993,7 +6766,6 @@
       {
         "value": {
           "factionId": "sangiin-e",
-          "partyId": "party-e",
           "from": "2026-07-12",
           "to": null
         },
@@ -7024,7 +6796,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -7055,7 +6826,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -7086,7 +6856,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -7117,7 +6886,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2026-07-12",
           "to": null
         },
@@ -7148,7 +6916,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -7179,7 +6946,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -7210,7 +6976,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -7241,7 +7006,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -7272,7 +7036,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -7303,7 +7066,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -7334,7 +7096,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -7365,7 +7126,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2026-07-12",
           "to": null
         },
@@ -7396,7 +7156,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": "party-b",
           "from": "2023-07-09",
           "to": null
         },
@@ -7427,7 +7186,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },
@@ -7458,7 +7216,6 @@
       {
         "value": {
           "factionId": "sangiin-c",
-          "partyId": "party-c",
           "from": "2023-07-09",
           "to": null
         },
@@ -7489,7 +7246,6 @@
       {
         "value": {
           "factionId": "sangiin-b",
-          "partyId": null,
           "from": "2026-07-12",
           "to": null
         },
@@ -7520,7 +7276,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2023-07-09",
           "to": null
         },
@@ -7551,7 +7306,6 @@
       {
         "value": {
           "factionId": "sangiin-d",
-          "partyId": "party-d",
           "from": "2026-07-12",
           "to": null
         },
@@ -7582,7 +7336,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2023-07-09",
           "to": null
         },
@@ -7613,7 +7366,6 @@
       {
         "value": {
           "factionId": "sangiin-a",
-          "partyId": "party-a",
           "from": "2026-07-12",
           "to": null
         },

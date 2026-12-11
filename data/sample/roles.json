@@ -9131,56 +9131,16 @@
   },
   {
     "id": "role-914",
-    "personId": "m254",
+    "personId": "m416",
     "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-a",
+    "title": "党首",
+    "orgId": "party-b",
     "from": "2025-09-01",
     "to": null,
     "sourceId": "src-sample-roles"
   },
   {
     "id": "role-915",
-    "personId": "m468",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-a",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-916",
-    "personId": "m416",
-    "kind": "party",
-    "title": "代表",
-    "orgId": "party-b",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-917",
-    "personId": "m670",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-b",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-918",
-    "personId": "m66",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-b",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-919",
     "personId": "m190",
     "kind": "party",
     "title": "代表",
@@ -9190,57 +9150,17 @@
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-920",
-    "personId": "m639",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-c",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-921",
-    "personId": "m475",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-c",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-922",
+    "id": "role-916",
     "personId": "m445",
     "kind": "party",
-    "title": "代表",
+    "title": "党首",
     "orgId": "party-d",
     "from": "2025-09-01",
     "to": null,
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-923",
-    "personId": "m304",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-d",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-924",
-    "personId": "m147",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-d",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-925",
+    "id": "role-917",
     "personId": "m107",
     "kind": "party",
     "title": "代表",
@@ -9250,87 +9170,17 @@
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-926",
-    "personId": "m241",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-e",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-927",
-    "personId": "m335",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-e",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-928",
+    "id": "role-918",
     "personId": "m88",
     "kind": "party",
-    "title": "代表",
+    "title": "党首",
     "orgId": "party-f",
     "from": "2025-09-01",
     "to": null,
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-929",
-    "personId": "m389",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-f",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-930",
-    "personId": "m657",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-f",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-931",
-    "personId": "m54",
-    "kind": "party",
-    "title": "代表",
-    "orgId": "party-g",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-932",
-    "personId": "m94",
-    "kind": "party",
-    "title": "幹事長",
-    "orgId": "party-g",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-933",
-    "personId": "m13",
-    "kind": "party",
-    "title": "政務調査会長",
-    "orgId": "party-g",
-    "from": "2025-09-01",
-    "to": null,
-    "sourceId": "src-sample-roles"
-  },
-  {
-    "id": "role-934",
+    "id": "role-919",
     "personId": "m427",
     "kind": "cabinet",
     "title": "国務大臣",
@@ -9340,7 +9190,7 @@
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-935",
+    "id": "role-920",
     "personId": "m95",
     "kind": "cabinet",
     "title": "国務大臣",
@@ -9350,7 +9200,7 @@
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-936",
+    "id": "role-921",
     "personId": "m134",
     "kind": "cabinet",
     "title": "国務大臣",
@@ -9360,7 +9210,7 @@
     "sourceId": "src-sample-roles"
   },
   {
-    "id": "role-937",
+    "id": "role-922",
     "personId": "m290",
     "kind": "cabinet",
     "title": "国務大臣",

@@ -22,6 +22,7 @@ import type {
   Faction,
   Membership,
   Party,
+  PartyMembership,
   Person,
   ResolvedSourced,
   Role,
@@ -152,16 +153,54 @@ export function factionOf(m: Membership): Faction | null {
 }
 
 /**
- * 政党のデータを載せていない（実データ。政党の所属の出典を決めるまで）。
- * このあいだは、議員ページの政党と政党の役職、政党の一覧を「準備中」と出す（決定事項29）
+ * 政党のデータを載せていない（実データ。各党の返事が来て、政党の所属を取り込むまで）。
+ * このあいだは、議員ページの政党と政党の役職、政党の一覧を「準備中」と出す（決定事項29・33）
  */
 export const partyDataPending = ds.parties.length === 0;
 /** 政党のデータが準備中のときの説明 */
 export const PARTY_PENDING_NOTE = "政党の所属は、出典を決めてから載せます";
 
-export function partyOf(m: Membership): Party | null {
-  const a = currentAffiliation(m);
-  return a?.partyId ? (partyById.get(a.partyId) ?? null) : null;
+/**
+ * ある日の政党への所属（政党の一覧で確かめたもの。決定事項33）。ふつうは1つ。
+ * 2つの党の一覧に載っていれば、両方を返す（どちらかに決めずに、そのまま示す）
+ */
+export function partiesAt(
+  personId: string,
+  date: string,
+): { party: Party; membership: PartyMembership }[] {
+  return ds.partyMemberships
+    .filter((pm) => pm.personId === personId && pm.from <= date && (pm.to ?? "9999") >= date)
+    .flatMap((pm) => {
+      const party = partyById.get(pm.partyId);
+      return party ? [{ party, membership: pm }] : [];
+    });
+}
+
+/** 政党への所属の記録（古い順） */
+export function partyHistoryOf(personId: string): PartyMembership[] {
+  return ds.partyMemberships
+    .filter((pm) => pm.personId === personId)
+    .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
+}
+
+/**
+ * どの政党の一覧にも載らない議員に添える、確かめた日（一覧の取得日のうち最も古い日）と、確かめた政党の数。
+ * 政党のデータがなければ null
+ */
+export const partyListCheck: { date: string; parties: number } | null = partyDataPending
+  ? null
+  : {
+      date:
+        ds.parties
+          .flatMap((p) => p.memberListSourceIds.map((id) => resolveSource(id).retrievedAt))
+          .sort()[0] ?? refDate,
+      parties: ds.parties.length,
+    };
+
+/** 政党の代表者が国会議員なら、その人（役職の kind: "party" から引く） */
+export function partyLeaderPerson(party: Party): Person | null {
+  const role = ds.roles.find((r) => r.kind === "party" && r.orgId === party.id && r.to === null);
+  return role ? (personById.get(role.personId) ?? null) : null;
 }
 
 export function districtOf(m: Membership): District | null {

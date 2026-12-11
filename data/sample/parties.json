@@ -8,7 +8,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-a",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "見本 大輔"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-b",
@@ -19,7 +29,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-b",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "党首",
+        "name": "試作 正人"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-c",
@@ -30,7 +50,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-c",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "見本 和夫"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-d",
@@ -41,7 +71,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-d",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "党首",
+        "name": "架空 由美"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-e",
@@ -52,7 +92,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-e",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "架空 徹"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-f",
@@ -63,7 +113,17 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-f",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "党首",
+        "name": "架空 勝"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   },
   {
     "id": "party-g",
@@ -74,6 +134,16 @@
     "officialUrl": {
       "value": "https://example.com/gikai-lens-sample/party-g",
       "sourceId": "src-sample-parties"
-    }
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "架空の人物（国会議員でない代表者）"
+      },
+      "sourceId": "src-sample-parties"
+    },
+    "memberListSourceIds": [
+      "src-sample-party-lists"
+    ]
   }
 ]

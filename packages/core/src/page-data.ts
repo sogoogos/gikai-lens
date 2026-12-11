@@ -79,9 +79,15 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     }
   }
 
+  // 政党のページ：いまの所属議員（政党の一覧に載っている、在職中の議員。決定事項33）
   for (const party of ds.parties) {
+    const inParty = new Set(
+      ds.partyMemberships
+        .filter((pm) => pm.partyId === party.id && pm.to === null)
+        .map((pm) => pm.personId),
+    );
     const members = ds.memberships
-      .filter((m) => affiliationAt(m, refDate)?.partyId === party.id && m.to === null)
+      .filter((m) => inParty.has(m.personId) && m.to === null)
       .map((m) => ({ personId: m.personId, chamberId: m.chamberId, name: nameOf(m.personId) }));
     out.set(`party:${party.id}`, { party, members });
   }
@@ -98,6 +104,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`member:${person.id}`, {
       person,
       memberships,
+      // 政党への所属（決定事項33）。ないときは入れない（政党を取り込む前のページの更新日を進めない）
+      ...partyMembershipsOf(ds, person.id),
       roles,
       // 数え直した日（checkedOn）は件数が変わらなくても進むので、ページの更新日には含めない
       speechStats: ds.speechStats
@@ -179,4 +187,9 @@ function fundsPageData(f: MemberFunds | null): { funds?: unknown } {
   if (f.kind !== "report") return { funds: f };
   const { checkedOn: _, ...report } = f.report;
   return { funds: { ...f, report } };
+}
+
+function partyMembershipsOf(ds: Pick<Dataset, "partyMemberships">, personId: string) {
+  const partyMemberships = ds.partyMemberships.filter((pm) => pm.personId === personId);
+  return partyMemberships.length > 0 ? { partyMemberships } : {};
 }

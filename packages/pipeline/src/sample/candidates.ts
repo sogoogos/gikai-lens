@@ -5,7 +5,14 @@
  * - 過去の回：当選人の一部は、いまのその区の議員（過去の回と結んだ例）。ほかは架空の名前
  * - 廃止された区を1つ置き、古い2回だけに結果を作る（決定事項25の画面の例）
  */
-import type { CandidateResult, District, Membership, Party, Person } from "@gikai-lens/schema";
+import type {
+  CandidateResult,
+  District,
+  Membership,
+  Party,
+  PartyMembership,
+  Person,
+} from "@gikai-lens/schema";
 import { GIVEN_FEMALE, GIVEN_MALE, SURNAMES } from "./names.ts";
 import type { Rng } from "./rng.ts";
 
@@ -26,11 +33,14 @@ export function sampleCandidateResults(
     memberships: Membership[];
     people: Person[];
     parties: Party[];
+    partyMemberships: PartyMembership[];
   },
 ): SampleCandidates {
   const personById = new Map(ctx.people.map((p) => [p.id, p]));
   const partyName = (m: Membership) => {
-    const id = m.affiliations.at(-1)?.value?.partyId ?? null;
+    const id =
+      ctx.partyMemberships.find((pm) => pm.personId === m.personId && pm.to === null)?.partyId ??
+      null;
     return ctx.parties.find((p) => p.id === id)?.name ?? "（無所属）";
   };
   const otherParties = [...ctx.parties.map((p) => p.name), "（無所属）"];

@@ -8,13 +8,16 @@ import SourceList from "../../components/SourceList.astro";
 import { Citations } from "../../lib/citations.ts";
 import {
   byKana,
-  currentAffiliation,
   currentMembers,
   ds,
   get,
   lastmodOf,
+  partiesAt,
+  partyLeaderPerson,
   personById,
+  refDate,
 } from "../../lib/data.ts";
+import { NO_DATA } from "../../lib/format.ts";
 import { urls } from "../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -27,15 +30,20 @@ const { party } = Astro.props as { party: Party };
 const byChamber = ds.chambers
   .map((chamber) => ({
     chamber,
+    // 政党の一覧に載っている、いまの議員（決定事項33）
     members: currentMembers(chamber)
-      .filter((m) => currentAffiliation(m)?.partyId === party.id)
+      .filter((m) => partiesAt(m.personId, refDate).some((x) => x.party.id === party.id))
       .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId))),
   }))
   .filter((x) => x.members.length > 0);
 const total = byChamber.reduce((s, x) => s + x.members.length, 0);
-const c = new Citations()
-  .add(party.officialUrl.sourceId)
-  .addFrom(byChamber.map((x) => x.members.map((m) => m.affiliations)));
+const leader = party.leader.value;
+const leaderPerson = partyLeaderPerson(party);
+const c = new Citations().add(
+  party.officialUrl.sourceId,
+  party.leader.sourceId,
+  ...party.memberListSourceIds,
+);
 ---
 
 <EntityPage
@@ -59,6 +67,25 @@ const c = new Citations()
       </p>
     )
   }
+  <dl class="facts small">
+    <dt>代表者</dt>
+    <dd>
+      {leader ? (
+        <>
+          {leader.title}　{leaderPerson ? <a href={urls.member(leaderPerson)}>{leader.name}</a> : leader.name}
+        </>
+      ) : (
+        NO_DATA
+      )}
+      <Cite c={c} sourceId={party.leader.sourceId} />
+    </dd>
+    <dt>所属議員の出典</dt>
+    <dd>
+      党の公式サイトの所属国会議員の一覧
+      {party.memberListSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+      <span class="sub">（入党・離党の日は一覧から分からないので、載っているのを確かめた日で示しています）</span>
+    </dd>
+  </dl>
   {
     byChamber.map(({ chamber, members }) => (
       <section class="card">
@@ -71,3 +98,18 @@ const c = new Citations()
   }
   <SourceList c={c} />
 </EntityPage>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 0 0 16px;
+  }
+  .facts dt {
+    color: var(--text-sub);
+  }
+  .facts dd {
+    margin: 0;
+  }
+</style>
