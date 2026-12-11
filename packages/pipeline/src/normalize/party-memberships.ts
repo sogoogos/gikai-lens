@@ -4,8 +4,8 @@
  * - 一覧の人を、いまの議員（と、前回まで一覧に載っていた元議員）と、氏名で突き合わせる。院が分かれば、その院の議員の中から探す。
  * - 氏名が合わなければ、まず同じ氏名の元議員がいないかを見る（一覧に載っているが、いまは議員でない人。記録を作らず、
  *   取り込みの記録の行に出す）。いなければ読みで突き合わせる（通称・ひらがな交じりの表記があるため）。読みで決めるのは、
- *   どちらかの表記の漢字が、もう一方の表記に同じ順で含まれるときだけ（「森 ようすけ」と「森 洋介」など。読みが同じ別人に
- *   当てないため）。読みで決めた人は、人が確かめられるよう注意に出す
+ *   かなの入った表記の漢字が、もう一方の表記に同じ順で含まれるときだけ（「森 ようすけ」と「森 洋介」など。読みが同じ別人や、
+ *   前後の人とつながった表記に当てないため）。読みで決めた人は、人が確かめられるよう注意に出す
  * - 決められない人（当たる議員が2人以上・見つからない・一覧の2人が同じ議員に当たる）が1人でもいれば問題として返す
  *   （取り込みは前回のデータのまま進む）
  * - 始まりの日は入党した日ではなく、一覧で確かめた日（出典の取得日。中身が前回と同じ出典は前回の取得日のまま）。
@@ -24,7 +24,7 @@ import type {
 } from "@gikai-lens/schema";
 import type { House, ListedMember, ListPage } from "../sources/party-lists.ts";
 import type { PartySite } from "../sources/party-sites.ts";
-import { comparableName, toHiragana } from "../util/japanese-name.ts";
+import { comparableName, isKanaChar, toHiragana } from "../util/japanese-name.ts";
 import { keepUnchangedSources } from "./kokkai-dataset.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
@@ -69,15 +69,15 @@ const isSubsequence = (a: string[], b: string[]) => {
   for (const c of b) if (c === a[i]) i++;
   return i === a.length;
 };
+const hasKana = (s: string) => [...s].some(isKanaChar);
 /**
- * 読みで突き合わせてよい表記の組か：どちらかの漢字が、もう一方に同じ順で含まれる
- * （「森 ようすけ」と「森 洋介」、「わかさ 清史」と「若狹 清史」。片方に漢字がなければよい）
+ * 読みで突き合わせてよい表記の組か：かなの入った表記（ひらがな交じりの通称など）の漢字が、もう一方の表記に同じ順で
+ * 含まれる（「森 ようすけ」と「森 洋介」、「わかさ 清史」と「若狹 清史」。かなだけの表記なら、漢字の条件はない）。
+ * 漢字だけの表記どうしは、字が違えば当てない（読みが同じ別人や、前後の人とつながった表記に当てないため）
  */
-const kanjiCompatible = (a: string, b: string) => {
-  const x = kanjiOf(a);
-  const y = kanjiOf(b);
-  return isSubsequence(x, y) || isSubsequence(y, x);
-};
+const kanjiCompatible = (a: string, b: string) =>
+  (hasKana(a) && isSubsequence(kanjiOf(a), kanjiOf(b))) ||
+  (hasKana(b) && isSubsequence(kanjiOf(b), kanjiOf(a)));
 const HOUSE_OF: Record<string, House> = {
   [CHAMBER_IDS.shugiin]: "衆議院",
   [CHAMBER_IDS.sangiin]: "参議院",
