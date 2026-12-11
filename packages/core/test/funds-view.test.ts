@@ -1,6 +1,7 @@
 import type {
   FundReport,
   FundReportValues,
+  Manifest,
   Membership,
   PoliticalOrganization,
 } from "@gikai-lens/schema";
@@ -10,6 +11,7 @@ import {
   fundValuesProblems,
   memberFunds,
   primaryChamberOf,
+  recordFundsPublication,
 } from "../src/funds-view.ts";
 
 const REF = "2026-12-01";
@@ -244,7 +246,76 @@ describe("政治資金の欄に何を出すか（決定事項31）", () => {
     expect(memberFunds(ctx, "m1", SHUGIIN)).toEqual({ kind: "pending", why: "incomplete" });
   });
 
-  it("元議員は決まっているかどうかに数えない（元議員で読み取り結果のない人は、その人だけ準備中）", () => {
+  it("一度公開した年分は、あとから団体が増えても全員を準備中に戻さず、増えた団体の議員だけ「まだ読み取っていない」", () => {
+    const input = {
+      memberships,
+      politicalOrganizations: [
+        org("m1"),
+        org("m2"),
+        org("m3", { kind: "prefecture", prefCode: "13" }),
+      ],
+      fundReports: [report("m1", "ok"), report("m2", "mismatch")],
+    };
+    // 公開していなければ、増えた団体の読み取り結果ができるまで全員準備中
+    expect(fundsContext(input, REF).pending).toBe("incomplete");
+    const ctx = fundsContext({ ...input, manifest: { fundsPublishedYears: [2025] } }, REF);
+    expect(ctx.pending).toBeNull();
+    expect(ctx.year).toBe(2025);
+    expect(memberFunds(ctx, "m1", SHUGIIN)).toMatchObject({
+      kind: "report",
+      report: { status: "ok" },
+    });
+    expect(memberFunds(ctx, "m3", SHUGIIN)).toMatchObject({
+      kind: "unread",
+      year: 2025,
+      org: { id: "fund-org-m3" },
+    });
+  });
+
+  it("公開した年分より新しい年分は、全員がそろったときに移る", () => {
+    const input = {
+      memberships,
+      politicalOrganizations: [org("m1"), org("m2")],
+      manifest: { fundsPublishedYears: [2024] },
+    };
+    const partial = fundsContext(
+      { ...input, fundReports: [report("m1", "ok", 2024), report("m1", "ok", 2025)] },
+      REF,
+    );
+    expect(partial.year).toBe(2024);
+    expect(memberFunds(partial, "m2", SHUGIIN)).toMatchObject({ kind: "unread", year: 2024 });
+    const full = fundsContext(
+      {
+        ...input,
+        fundReports: [report("m1", "ok", 2024), report("m1", "ok", 2025), report("m2", "ok", 2025)],
+      },
+      REF,
+    );
+    expect(full.year).toBe(2025);
+  });
+
+  it("全員がそろった年分を、公開した年分として記録する（そろっていなければ記録しない。記録済みなら変えない）", () => {
+    const manifest: Manifest = {
+      mode: "real",
+      schemaVersion: 1,
+      generatedAt: REF,
+      description: "架空",
+      lastPersonNumber: 9,
+    };
+    const complete = {
+      manifest,
+      memberships,
+      politicalOrganizations: [org("m1"), org("m2")],
+      fundReports: [report("m1", "ok"), report("m2", "not-found")],
+    };
+    expect(recordFundsPublication(complete, REF).manifest.fundsPublishedYears).toEqual([2025]);
+    const incomplete = { ...complete, fundReports: [report("m1", "ok")] };
+    expect(recordFundsPublication(incomplete, REF)).toBe(incomplete);
+    const recorded = { ...complete, manifest: { ...manifest, fundsPublishedYears: [2024, 2025] } };
+    expect(recordFundsPublication(recorded, REF)).toBe(recorded);
+  });
+
+  it("元議員は決まっているかどうかに数えない（元議員で読み取り結果のない人は、その人だけ「まだ読み取っていない」）", () => {
     const ms = [membership("m1"), membership("m4", SHUGIIN, "2021-10-31", "2024-10-09")];
     const ctx = fundsContext(
       {
@@ -255,7 +326,7 @@ describe("政治資金の欄に何を出すか（決定事項31）", () => {
       REF,
     );
     expect(ctx.pending).toBeNull();
-    expect(memberFunds(ctx, "m4", SHUGIIN)).toEqual({ kind: "pending", why: "incomplete" });
+    expect(memberFunds(ctx, "m4", SHUGIIN)).toMatchObject({ kind: "unread", year: 2025 });
   });
 
   it("議員ページを置く院は、いちばん新しい在職先", () => {

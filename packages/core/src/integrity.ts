@@ -211,6 +211,9 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (r.status === "not-found" && r.pdf)
       err(`fundReport ${r.id}: 報告書がないのに報告書の情報がある`);
   }
+  for (const y of ds.manifest.fundsPublishedYears ?? [])
+    if (!ds.fundReports.some((r) => r.year === y))
+      err(`manifest: 政治資金を公開した年分 ${y} の読み取り結果がない`);
   for (const r of ds.roles) {
     if (!personIds.has(r.personId)) err(`role ${r.id}: 人 ${r.personId} がない`);
     if (r.kind === "committee" && (r.orgId === null || !committeeIds.has(r.orgId))) {

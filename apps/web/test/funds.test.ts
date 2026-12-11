@@ -156,9 +156,13 @@ describe("議員ページの更新日（決定事項31）", () => {
   });
 
   it("準備中のあいだは、読み取り結果が変わっても議員ページの中身は変わらない", () => {
-    // ほかの議員の報告書を1件除くと、決まっていない人ができて全員準備中になる
+    // まだ公開していない年分で、ほかの議員の報告書を1件除くと、決まっていない人ができて全員準備中になる
     const other = ds.fundReports.find((r) => r.personId !== target.personId);
-    const pending = { ...ds, fundReports: ds.fundReports.filter((r) => r !== other) };
+    const pending = {
+      ...ds,
+      manifest: { ...ds.manifest, fundsPublishedYears: [] },
+      fundReports: ds.fundReports.filter((r) => r !== other),
+    };
     expect(fundsContext(pending, SAMPLE_DATE).pending).toBe("incomplete");
     expect(pageOf(withChangedValues(pending))).toBe(pageOf(pending));
   });

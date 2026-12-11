@@ -6,8 +6,12 @@
  *   （届出先によって載る人と載らない人が分かれるのを避けるため。決定事項28と同じ考え方）。
  *   決まっているのは、名簿に資金管理団体がない人と、資金管理団体のその年の読み取り結果（ok・mismatch・not-found）がある人。
  *   都道府県に届け出た団体の報告書をまだ取り込んでいないあいだは、決まっていない。
- * - 載せる年分は、全員が決まっている年分のうち、いちばん新しい年。次の年分は、全員がそろうまで前の年分を出し続ける
+ * - 載せる年分は、全員が決まっている年分か、一度公開した年分（manifest の fundsPublishedYears）のうち、いちばん新しい年。
+ *   次の年分は、全員がそろうまで前の年分を出し続ける
  *   （総務省と都道府県の公表は時期がそろわないので、次の年分が一部だけ入っても、全員を準備中に戻さない）。
+ * - 一度公開した年分は、あとから資金管理団体が増えても（名簿が新しくなった・繰り上げ当選など）全員を準備中に戻さず、
+ *   その年分の読み取り結果がまだない団体の議員だけを「まだ読み取っていない」（理由つきの「データなし」）にする。
+ *   公開した年分は、全員がそろったときに取り込みが記録する（recordFundsPublication）。
  *
  * 画面（apps/web）と、ページの更新日（page-data.ts）の両方がこれを使う。
  * 準備中のあいだは、読み取り結果が変わっても議員ページの中身は変わらない。
@@ -16,6 +20,7 @@ import type {
   Dataset,
   FundReport,
   FundReportValues,
+  Manifest,
   Membership,
   PoliticalOrganization,
 } from "@gikai-lens/schema";
@@ -38,10 +43,12 @@ export type MemberFunds =
   /** 名簿（現職国会議員の資金管理団体一覧）に、この議員の資金管理団体がない。sourceId は名簿 */
   | { kind: "no-org"; year: number; sourceId: string }
   /** 資金管理団体の、その年の読み取り結果（ok なら数値を載せる。ほかは理由つきの「データなし」） */
-  | { kind: "report"; year: number; org: PoliticalOrganization; report: FundReport };
+  | { kind: "report"; year: number; org: PoliticalOrganization; report: FundReport }
+  /** 公開した年分のあとに増えた団体などで、その年の読み取り結果がまだない（理由つきの「データなし」） */
+  | { kind: "unread"; year: number; org: PoliticalOrganization };
 
 export interface FundsContext {
-  /** 載せる年分（全員が決まっている年分のうち、いちばん新しい年）。載せられなければ null */
+  /** 載せる年分（全員が決まっている年分か、公開した年分のうち、いちばん新しい年）。載せられなければ null */
   year: number | null;
   /** 全員を準備中にする理由。載せられるなら null */
   pending: Exclude<FundsPendingWhy, "chamber"> | null;
@@ -56,10 +63,11 @@ export interface FundsContext {
   orgListSourceId: string | null;
 }
 
-export function fundsContext(
-  ds: Pick<Dataset, "memberships" | "politicalOrganizations" | "fundReports">,
-  refDate: string,
-): FundsContext {
+type FundsInput = Pick<Dataset, "memberships" | "politicalOrganizations" | "fundReports"> & {
+  manifest?: Pick<Manifest, "fundsPublishedYears">;
+};
+
+export function fundsContext(ds: FundsInput, refDate: string): FundsContext {
   const orgByPerson = new Map(
     ds.politicalOrganizations
       .filter((o) => o.kind === "fund-management")
@@ -94,9 +102,10 @@ export function fundsContext(
     }
     return { reportByOrg, undetermined, undeterminedPrefecture };
   };
+  const published = new Set(ds.manifest?.fundsPublishedYears ?? []);
   for (const year of years) {
     const t = tally(year);
-    if (t.undetermined === 0) return { ...base, ...t, year, pending: null };
+    if (t.undetermined === 0 || published.has(year)) return { ...base, ...t, year, pending: null };
   }
   // どの年分もそろっていない：いちばん新しい年分で、決まっていない人を数える
   const latest = tally(years[0] ?? 0);
@@ -122,9 +131,26 @@ export function memberFunds(ctx: FundsContext, personId: string, chamberId: stri
       : { kind: "pending", why: "none" };
   }
   const report = ctx.reportByOrg.get(org.id);
-  // いまの議員は全員決まっている（そうでなければ全員準備中）。元議員で読み取り結果のない人だけ、ここに来る
-  if (!report) return { kind: "pending", why: "incomplete" };
+  // 公開した年分のあとに増えた団体と、元議員で読み取り結果のない人
+  if (!report) return { kind: "unread", year: ctx.year, org };
   return { kind: "report", year: ctx.year, org, report };
+}
+
+/**
+ * 公開した年分の記録を更新する：いま数値を出せる年分（全員がそろった年分）が記録になければ足す。
+ * 取り込み（夜間の取り込み・政治資金の取り込み）が書き出す前に使う。変わらなければ、渡したものをそのまま返す
+ */
+export function recordFundsPublication<T extends FundsInput & { manifest: Manifest }>(
+  ds: T,
+  refDate: string,
+): T {
+  const prev = ds.manifest.fundsPublishedYears ?? [];
+  const { year } = fundsContext(ds, refDate);
+  if (year === null || prev.includes(year)) return ds;
+  return {
+    ...ds,
+    manifest: { ...ds.manifest, fundsPublishedYears: [...prev, year].sort((a, b) => a - b) },
+  };
 }
 
 /** 議員ページを置く院（いちばん新しい在職先。apps/web の primaryMembership と同じ決め方） */

@@ -104,6 +104,21 @@ export function diffReport(
       "",
       `**注意：発番済みの人の ID の番号が m${p.manifest.lastPersonNumber} から m${next.manifest.lastPersonNumber} に減りました。**データから消えた人の ID が別の人に使い回されるおそれがあります。\`data/normalized/manifest.json\` の \`lastPersonNumber\` を前の値に戻してください。`,
     );
+  // 政治資金を公開した年分（決定事項31）。増えればマージで数値が出る。減るのは手で直したときだけ
+  const publishedBefore = p.manifest.fundsPublishedYears ?? [];
+  const publishedAfter = next.manifest.fundsPublishedYears ?? [];
+  const added = publishedAfter.filter((y) => !publishedBefore.includes(y));
+  const removed = publishedBefore.filter((y) => !publishedAfter.includes(y));
+  if (prev && added.length > 0)
+    lines.push(
+      "",
+      `**政治資金：${added.map((y) => `${y}年分`).join("・")}の数値を、議員ページに出します。**衆議院議員全員について、数値か理由つきの「データなし」が決まりました（決定事項31）。マージすると公開されます。`,
+    );
+  if (prev && removed.length > 0)
+    lines.push(
+      "",
+      `**注意：政治資金を公開した年分の記録から ${removed.map((y) => `${y}年分`).join("・")} が消えました。**全員がそろうまで、その年分の数値が議員ページから消えます。手で直したのでなければ、\`data/normalized/manifest.json\` の \`fundsPublishedYears\` を前の値に戻してください。`,
+    );
   const section = (title: string, body: string[]) => {
     if (body.length > 0) lines.push("", `## ${title}`, "", ...body);
   };

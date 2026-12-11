@@ -133,7 +133,9 @@ const c = new Citations()
       ? [funds.sourceId]
       : funds.kind === "report"
         ? [funds.org.sourceId, funds.report.sourceId]
-        : []),
+        : funds.kind === "unread"
+          ? [funds.org.sourceId]
+          : []),
   );
 
 const electedViaLabel: Record<ElectedVia, string> = {

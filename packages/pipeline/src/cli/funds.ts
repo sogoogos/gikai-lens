@@ -12,10 +12,10 @@
  * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
  */
-import { writeFile } from "node:fs/promises";
+import { appendFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity } from "@gikai-lens/core";
+import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
 import { loadDataset, updatePageLastmod, writeDataset } from "@gikai-lens/core/node";
 import type { FundReport, Source } from "@gikai-lens/schema";
 import { buildFundReports, type FundLog, type FundsResult } from "../build/funds.ts";
@@ -100,8 +100,17 @@ const sources = [...ds.sources.filter((s) => !fresh.some((f) => f.id === s.id)),
   (s) => !isFundSource(s) || usedIds.has(s.id),
 );
 
-const next = { ...ds, sources, fundReports };
-const refDate = next.manifest.generatedAt;
+const refDate = ds.manifest.generatedAt;
+// 衆議院議員全員がそろった年分は、公開した年分として記録する（マージすると議員ページに数値が出る。決定事項31）
+const next = recordFundsPublication({ ...ds, sources, fundReports }, refDate);
+const newlyPublished = (next.manifest.fundsPublishedYears ?? []).filter(
+  (y) => !(ds.manifest.fundsPublishedYears ?? []).includes(y),
+);
+if (newlyPublished.length > 0) {
+  const notice = `\n**${newlyPublished.map((y) => `${y}年分`).join("・")}の政治資金を、議員ページに出します。**衆議院議員全員について、数値か理由つきの「データなし」が決まりました（決定事項31）。この Pull Request をマージすると公開されます。\n`;
+  console.log(notice);
+  if (args.report) await appendFile(resolve(args.report), notice);
+}
 const merged = { ...next, pageLastmod: updatePageLastmod(ds.pageLastmod, next, refDate, today) };
 const problems = checkIntegrity(merged, refDate);
 if (problems.length > 0) {

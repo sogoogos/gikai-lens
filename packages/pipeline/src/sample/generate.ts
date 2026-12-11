@@ -4,7 +4,7 @@
  * - 郵便番号は実在しない「000」で始まる番号だけを使う
  * - 出典は example.com（例示用の予約ドメイン）を指す
  */
-import { apportion, personSlug } from "@gikai-lens/core";
+import { apportion, personSlug, recordFundsPublication } from "@gikai-lens/core";
 import {
   type Assembly,
   type CareerEntry,
@@ -903,7 +903,7 @@ export function generateSampleDataset(): Dataset {
     },
   });
 
-  return {
+  const dataset: Dataset = {
     manifest: {
       mode: "sample",
       schemaVersion: SCHEMA_VERSION,
@@ -944,6 +944,8 @@ export function generateSampleDataset(): Dataset {
     })),
     pageLastmod: {},
   };
+  // 政治資金は衆議院のいまの議員全員がそろっているので、公開した年分として記録した状態にする（実データの取り込みと同じ）
+  return recordFundsPublication(dataset, SAMPLE_DATE);
 }
 
 /**

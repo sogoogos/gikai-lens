@@ -37,7 +37,7 @@ const year = funds.kind === "pending" ? null : funds.year;
 const yearLabel = year === null ? "" : fundsYearLabel(year);
 
 const report = funds.kind === "report" ? funds.report : null;
-const org = funds.kind === "report" ? funds.org : null;
+const org = funds.kind === "report" || funds.kind === "unread" ? funds.org : null;
 const values = report?.status === "ok" ? (report.values ?? null) : null;
 const pdf = report?.pdf ? { ...report.pdf, url: resolveSource(report.sourceId).url } : null;
 const pageLink = (n: number) => (pdf ? `${pdf.url}#page=${n}` : "");
@@ -79,6 +79,12 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
           {org && <Cite c={c} sourceId={org.sourceId} />}
           {org && <span class="sub small">（届出先：{filedWithLabel(org, prefName)}）</span>}
         </p>
+        {funds.kind === "unread" && (
+          <p>
+            {NO_DATA}
+            <span class="sub small">（この団体の{yearLabel}の収支報告書は、まだ読み取っていません）</span>
+          </p>
+        )}
         {report?.status === "mismatch" && (
           <p>
             {NO_DATA}
