@@ -10,6 +10,7 @@ import type {
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
+import { unrenderedBold } from "./markdown-bold.ts";
 
 // 架空の出典・選挙区・郵便番号だけの小さなデータ
 const source = (id: string, sha: string, date: string): Source => ({
@@ -189,9 +190,9 @@ describe("差分", () => {
       const d = data({});
       return { ...d, manifest: { ...d.manifest, lastPersonNumber: n } };
     };
-    expect(diffReport(withNumber(5), withNumber(3))).toContain(
-      "注意：発番済みの人の ID の番号が m5 から m3 に減りました。",
-    );
+    const md = diffReport(withNumber(5), withNumber(3));
+    expect(md).toContain("**注意：発番済みの人の ID の番号が m5 から m3 に減りました**。");
+    expect(unrenderedBold(md)).toEqual([]);
     expect(diffReport(withNumber(5), withNumber(6))).not.toContain("注意：発番済み");
     expect(diffReport(null, withNumber(3))).not.toContain("注意：発番済み");
   });
@@ -204,14 +205,17 @@ describe("差分", () => {
         manifest: { ...d.manifest, ...(years ? { fundsPublishedYears: years } : {}) },
       };
     };
-    expect(diffReport(withYears(undefined), withYears([2025]))).toContain(
-      "政治資金：2025年分の数値を、議員ページに出します。",
+    const added = diffReport(withYears(undefined), withYears([2025]));
+    // 政治資金の取り込みの報告と同じ文
+    expect(added).toContain(
+      "**この Pull Request をマージすると、2025年分の政治資金が議員ページに出ます**。",
     );
-    expect(diffReport(withYears([2025]), withYears([2025]))).not.toContain("政治資金：");
-    expect(diffReport(withYears([2024, 2025]), withYears([2024]))).toContain(
-      "注意：政治資金を公開した年分の記録から 2025年分 が消えました。",
-    );
-    expect(diffReport(null, withYears([2025]))).not.toContain("政治資金：");
+    expect(unrenderedBold(added)).toEqual([]);
+    expect(diffReport(withYears([2025]), withYears([2025]))).not.toContain("議員ページに出ます");
+    const removed = diffReport(withYears([2024, 2025]), withYears([2024]));
+    expect(removed).toContain("**注意：政治資金を公開した年分の記録から 2025年分 が消えました**。");
+    expect(unrenderedBold(removed)).toEqual([]);
+    expect(diffReport(null, withYears([2025]))).not.toContain("議員ページに出ます");
   });
 
   it("議員と会派の変化（新しい議員・会派の移動）をまとめる", () => {

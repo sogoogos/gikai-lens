@@ -1,6 +1,7 @@
 import type { FundReport, Manifest, Membership, PoliticalOrganization } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { publicationNotice } from "../src/funds/publications.ts";
+import { publicationNotice } from "../src/funds/publish-notice.ts";
+import { unrenderedBold } from "./markdown-bold.ts";
 
 const REF = "2026-12-01";
 
@@ -61,15 +62,35 @@ describe("政治資金の取り込みの報告の先頭の文（決定事項31�
     const next = data([2025], [report("m1", 2025), report("m2", 2025)]);
     const text = publicationNotice(prev, next, 2025, REF);
     expect(text).toContain(
-      "この Pull Request をマージすると、2025年分の政治資金が議員ページに出ます。",
+      "**この Pull Request をマージすると、2025年分の政治資金が議員ページに出ます**。",
     );
     expect(text).not.toContain("準備中");
+    expect(unrenderedBold(text)).toEqual([]);
   });
 
   it("公開している年分を読み直したら、マージで議員ページの数値が変わると書く", () => {
     const d = data([2025], [report("m1", 2025), report("m2", 2025)]);
-    expect(publicationNotice(d, d, 2025, REF)).toContain(
-      "2025年分は、議員ページに出している年分です。**マージすると、今回読んだ団体の分が議員ページで変わります。**",
+    const text = publicationNotice(d, d, 2025, REF);
+    expect(text).toBe(
+      "2025年分は、議員ページに出している年分です。**マージすると、今回読んだ団体の分が議員ページで変わります**。",
+    );
+    expect(unrenderedBold(text)).toEqual([]);
+  });
+
+  it("確かめるだけの実行では、Pull Request を作らないので、マージのことは書かない", () => {
+    const d = data([2025], [report("m1", 2025), report("m2", 2025)]);
+    expect(publicationNotice(d, d, 2025, REF, { dryRun: true })).toBe(
+      "2025年分は、議員ページに出している年分です。",
+    );
+    // 確かめるだけの実行は prev と next が同じなので、公開の知らせにもならない
+    const notYet = data(undefined, [report("m1", 2025), report("m2", 2025)]);
+    expect(publicationNotice(notYet, notYet, 2025, REF, { dryRun: true })).not.toContain("マージ");
+  });
+
+  it("出している年分より前の年分を読んだら、全員がそろっても議員ページには出ないと書く", () => {
+    const d = data([2025], [report("m1", 2025), report("m2", 2025), report("m1", 2024)]);
+    expect(publicationNotice(d, d, 2024, REF)).toBe(
+      "議員ページには2025年分を出しています。2024年分はそれより前の年分なので、議員ページには出ません（議員ページには、全員がそろった年分のうち、いちばん新しい年分だけを出します）。",
     );
   });
 

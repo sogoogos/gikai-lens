@@ -22,7 +22,8 @@ import { buildFundReports, type FundLog, type FundsResult } from "../build/funds
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODEL } from "../funds/extract.ts";
-import { latestFundsPublication, publicationNotice } from "../funds/publications.ts";
+import { latestFundsPublication } from "../funds/publications.ts";
+import { publicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { SOUMU_FUNDS } from "../sources/soumu-funds.ts";
 import { jstDate } from "../util/date.ts";
@@ -91,10 +92,12 @@ const sources = [...ds.sources.filter((s) => !fresh.some((f) => f.id === s.id)),
 const refDate = ds.manifest.generatedAt;
 // 衆議院議員全員がそろった年分は、公開した年分として記録する（マージすると議員ページに数値が出る。決定事項31）
 const next = recordFundsPublication({ ...ds, sources, fundReports }, refDate);
-// 報告の先頭に、マージで議員ページに何が起きるかを書く（確かめるだけの実行は、データを書き出さないので、いまのデータのまま）
+// 報告の先頭に、マージで議員ページに何が起きるかを書く（確かめるだけの実行は、データを書き出さず Pull Request も作らないので、いまのデータの状態だけを書く）
 const report = reportMarkdown(
   result,
-  publicationNotice(ds, args["dry-run"] ? ds : next, result.index.year, refDate),
+  args["dry-run"]
+    ? publicationNotice(ds, ds, result.index.year, refDate, { dryRun: true })
+    : publicationNotice(ds, next, result.index.year, refDate),
 );
 console.log(report);
 if (args.report) await writeFile(resolve(args.report), report);
