@@ -12,10 +12,9 @@ import {
   ds,
   get,
   lastmodOf,
-  partiesAt,
+  partiesOf,
   partyLeaderPerson,
   personById,
-  refDate,
 } from "../../lib/data.ts";
 import { NO_DATA } from "../../lib/format.ts";
 import { urls } from "../../lib/urls.ts";
@@ -32,7 +31,7 @@ const byChamber = ds.chambers
     chamber,
     // 政党の一覧に載っている、いまの議員（決定事項33）
     members: currentMembers(chamber)
-      .filter((m) => partiesAt(m.personId, refDate).some((x) => x.party.id === party.id))
+      .filter((m) => partiesOf(m.personId, null).some((x) => x.party.id === party.id))
       .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId))),
   }))
   .filter((x) => x.members.length > 0);

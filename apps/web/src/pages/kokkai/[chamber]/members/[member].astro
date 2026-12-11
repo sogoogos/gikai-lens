@@ -1,6 +1,6 @@
 ---
 import { evaluateLens } from "@gikai-lens/core";
-import type { CandidateResult, ElectedVia, Person } from "@gikai-lens/schema";
+import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
@@ -24,7 +24,7 @@ import {
   isCurrent,
   lastmodOf,
   PARTY_PENDING_NOTE,
-  partiesAt,
+  partiesOf,
   partyById,
   partyDataPending,
   partyHistoryOf,
@@ -58,7 +58,7 @@ const hereditaryPending = lensPending(chamber, "hereditary");
 const affiliation = shownAffiliation(membership, refDate);
 const faction = affiliation ? (factionById.get(affiliation.factionId) ?? null) : null;
 // 政党への所属（政党の一覧で確かめたもの。決定事項33）。元議員は在職の最後の日の所属
-const partyRows = partiesAt(person.id, current ? refDate : (membership.to ?? refDate));
+const partyRows = partiesOf(person.id, current ? null : (membership.to ?? refDate));
 const partyHistory = partyHistoryOf(person.id);
 /** 元議員のときに、所属に添える言葉 */
 const whenServing = current ? "" : "（在職当時）";
@@ -167,6 +167,27 @@ const confirmedText = (from: string, note: string | undefined, notStart: string)
     ? `${formatDate(from)}に${withFormattedDates(by, formatDate)}で確認。${notStart}`
     : null;
 };
+
+/**
+ * 政党への所属に添える、一覧で確かめた日の書き方（決定事項33）。期間（〇日〜〇日）の形にはしない
+ * （入党から離党までに読めるため）。形の違う注記はそのまま出す。注記がなければ null
+ */
+const partyNote = (pm: PartyMembership): string | null => {
+  if (pm.to === null)
+    return (
+      confirmedText(pm.from, pm.note, "入党した日ではありません") ??
+      (pm.note ? withFormattedDates(pm.note, formatDate) : null)
+    );
+  const listed = listedPeriodBy(pm.note);
+  return listed
+    ? `${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に載っていないことを確認。入党・離党の日ではありません`
+    : pm.note
+      ? withFormattedDates(pm.note, formatDate)
+      : null;
+};
+/** 注記が「確かめた日」の形なら、変遷に期間の形（〇日〜〇日：）を前置きしない */
+const partyNoteIsDated = (pm: PartyMembership) =>
+  pm.to === null ? confirmedBy(pm.note) !== null : listedPeriodBy(pm.note) !== null;
 
 const careerSorted = [...person.career]
   .filter((x) => x.value)
@@ -331,12 +352,7 @@ const breadcrumbs = [
                   {i > 0 && "・"}
                   <a href={urls.party(p)}>{p.name}</a>
                   {whenServing}
-                  {pm.note && (
-                    <span class="sub small">
-                      （{confirmedText(pm.from, pm.note, "入党した日ではありません") ??
-                        withFormattedDates(pm.note, formatDate)}）
-                    </span>
-                  )}
+                  {partyNote(pm) && <span class="sub small">（{partyNote(pm)}）</span>}
                   <Cite c={c} sourceId={pm.sourceId} />
                 </>
               ))
@@ -437,21 +453,14 @@ const breadcrumbs = [
               <ul>
                 {partyHistory.map((pm) => {
                   const p = partyById.get(pm.partyId);
-                  // 始まり・終わりが一覧で確かめた日のものは、期間（〇日〜〇日）の形にしない（入党から離党までに読めるため）
-                  const confirmed =
-                    pm.to === null ? confirmedText(pm.from, pm.note, "入党した日ではありません") : null;
-                  const listed = pm.to !== null ? listedPeriodBy(pm.note) : null;
+                  const note = partyNote(pm);
                   return (
                     <li class="small">
-                      {confirmed || listed
+                      {partyNoteIsDated(pm)
                         ? ""
                         : `${formatDate(pm.from)}〜${pm.to ? formatDate(pm.to) : "現在"}：`}
                       {p?.name ?? NO_DATA}
-                      {confirmed
-                        ? `（${confirmed}）`
-                        : listed && pm.to
-                          ? `（${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に載っていないことを確認。入党・離党の日ではありません）`
-                          : pm.note && `（${withFormattedDates(pm.note, formatDate)}）`}
+                      {note && `（${note}）`}
                       <Cite c={c} sourceId={pm.sourceId} />
                     </li>
                   );

@@ -178,6 +178,10 @@ describe("サンプルデータ生成器", () => {
       partyUnlisted: { parties: ds.parties.length },
     });
     expect(entries.get(`member:${inParty.personId}`)).not.toHaveProperty("partyUnlisted");
+    // 政党のデータがあれば、記録がない人にも空の記録を入れる（元議員のページも、取り込んだ日に更新日が進む）
+    const noRecord = ds.people.find((p) => !ds.partyMemberships.some((pm) => pm.personId === p.id));
+    if (!noRecord) throw new Error("サンプルに見本がない");
+    expect(entries.get(`member:${noRecord.id}`)).toHaveProperty("partyMemberships", []);
     const before = pageDataEntries(
       {
         ...ds,

@@ -8,10 +8,12 @@ import {
   checkIntegrity,
   compareKana,
   currentMemberships,
+  currentPartyMemberships,
   type FundsContext,
   fundsContext,
   type MemberFunds,
   memberFunds,
+  partyMembershipsOn,
   seatCountAt,
 } from "@gikai-lens/core";
 import { loadDataset } from "@gikai-lens/core/node";
@@ -159,22 +161,26 @@ export function factionOf(m: Membership): Faction | null {
 export const partyDataPending = ds.parties.length === 0;
 /** 政党のデータが準備中のときの説明 */
 export const PARTY_PENDING_NOTE =
-  "政党の所属は、各政党の公式サイトの所属国会議員の一覧から載せます。使い方を各政党に確かめているところです";
+  "政党の所属は、各政党の公式サイトの所属国会議員の一覧から載せます。利用条件に定めのある政党に、使い方を確かめているところです";
 
 /**
- * ある日の政党への所属（政党の一覧で確かめたもの。決定事項33）。ふつうは1つ。
- * 2つの党の一覧に載っていれば、両方を返す（どちらかに決めずに、そのまま示す）
+ * 政党への所属（政党の一覧で確かめたもの。決定事項33）。ふつうは1つ。
+ * 2つの党の一覧に載っていれば、両方を返す（どちらかに決めずに、そのまま示す）。
+ * 在職中（servingUntil が null）は、終わりの日がない記録（ページの中身・整合性の検査と同じ決め方）。
+ * 元議員は、在職の最後の日に一覧に載っていた記録
  */
-export function partiesAt(
+export function partiesOf(
   personId: string,
-  date: string,
+  servingUntil: string | null,
 ): { party: Party; membership: PartyMembership }[] {
-  return ds.partyMemberships
-    .filter((pm) => pm.personId === personId && pm.from <= date && (pm.to ?? "9999") >= date)
-    .flatMap((pm) => {
-      const party = partyById.get(pm.partyId);
-      return party ? [{ party, membership: pm }] : [];
-    });
+  return (
+    servingUntil === null
+      ? currentPartyMemberships(ds.partyMemberships, personId)
+      : partyMembershipsOn(ds.partyMemberships, personId, servingUntil)
+  ).flatMap((pm) => {
+    const party = partyById.get(pm.partyId);
+    return party ? [{ party, membership: pm }] : [];
+  });
 }
 
 /** 政党への所属の記録（古い順） */

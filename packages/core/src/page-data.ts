@@ -1,5 +1,5 @@
 import type { Dataset } from "@gikai-lens/schema";
-import { affiliationAt, currentMemberships } from "./dataset-helpers.ts";
+import { affiliationAt, currentMemberships, currentPartyMemberships } from "./dataset-helpers.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
 /**
@@ -83,7 +83,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   for (const party of ds.parties) {
     const inParty = new Set(
       ds.partyMemberships
-        .filter((pm) => pm.partyId === party.id && pm.to === null)
+        .filter((pm) => pm.partyId === party.id && pm.to === null) // いまの所属（currentPartyMemberships と同じ決め方）
         .map((pm) => pm.personId),
     );
     const members = ds.memberships
@@ -191,9 +191,9 @@ function fundsPageData(f: MemberFunds | null): { funds?: unknown } {
 
 /**
  * 議員ページの政党の欄に出すもの（決定事項33）。政党のデータがない（準備中）ときは何も入れない。
- * どの政党の一覧にも載っていない在職中の議員は、そのことと調べた党の数を入れる（政党を取り込んだ日に、
- * 「準備中」から「載っていません」に変わったページの更新日が進むように）。確かめた日は入れない
- * （一覧を取り直すたびに、全員の更新日が進んでしまうため）
+ * 政党のデータがあれば、記録がなくても空の記録を入れる（元議員のページが「準備中」から「データなし」に
+ * 変わる日にも更新日が進むように）。どの政党の一覧にも載っていない在職中の議員は、そのことと調べた党の数を
+ * 入れる。確かめた日は入れない（一覧を取り直すたびに、全員の更新日が進んでしまうため）
  */
 function partyPageData(
   ds: Pick<Dataset, "parties" | "partyMemberships">,
@@ -203,9 +203,9 @@ function partyPageData(
   if (ds.parties.length === 0) return {};
   const partyMemberships = ds.partyMemberships.filter((pm) => pm.personId === personId);
   const serving = memberships.some((m) => m.to === null);
-  const listed = partyMemberships.some((pm) => pm.to === null);
+  const listed = currentPartyMemberships(partyMemberships, personId).length > 0;
   return {
-    ...(partyMemberships.length > 0 ? { partyMemberships } : {}),
+    partyMemberships,
     ...(serving && !listed ? { partyUnlisted: { parties: ds.parties.length } } : {}),
   };
 }
