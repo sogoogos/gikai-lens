@@ -1,6 +1,13 @@
 ---
 import EntityPage from "../../components/EntityPage.astro";
-import { ds, PARTY_PENDING_NOTE, partyDataPending, shugiin } from "../../lib/data.ts";
+import {
+  ds,
+  PARTY_PENDING_NOTE,
+  partyDataPending,
+  resolveSource,
+  shugiin,
+} from "../../lib/data.ts";
+import { formatDate } from "../../lib/format.ts";
 import { urls } from "../../lib/urls.ts";
 ---
 
@@ -35,6 +42,30 @@ import { urls } from "../../lib/urls.ts";
     </ul>
   </section>
   )}
+  {!partyDataPending && (
+  <section class="card" id="lists" aria-labelledby="h-lists">
+    <h2 id="h-lists" class="card-title">確かめた所属国会議員の一覧</h2>
+    <p class="small">
+      議員の政党の所属は、各政党の公式サイトの所属国会議員の一覧で確かめています。どの一覧にも載っていない議員は、議員のページにそう書いています。
+    </p>
+    <ul class="sources small">
+      {
+        [...ds.parties]
+          .sort((a, b) => a.name.localeCompare(b.name, "ja"))
+          .flatMap((p) =>
+            p.memberListSourceIds.map((id) => {
+              const src = resolveSource(id);
+              return (
+                <li>
+                  {p.name}：<a href={src.url} rel="noopener">{src.title}</a>（取得日 {formatDate(src.retrievedAt)}）
+                </li>
+              );
+            }),
+          )
+      }
+    </ul>
+  </section>
+  )}
 </EntityPage>
 
 <style>
@@ -44,6 +75,12 @@ import { urls } from "../../lib/urls.ts";
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .sources {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.2em;
   }
   .list li {
     display: flex;

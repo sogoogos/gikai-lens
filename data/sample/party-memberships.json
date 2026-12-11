@@ -4,4703 +4,5375 @@
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m2",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m3",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m4",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m5",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m6",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、D党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m6",
     "partyId": "party-b",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m7",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m8",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m9",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m10",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m11",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、D党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m11",
     "partyId": "party-b",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m12",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m13",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m14",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m15",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m16",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m17",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m19",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m20",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m21",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m22",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m23",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m24",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m25",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m26",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m28",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m29",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m30",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m31",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m32",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m33",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m34",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m35",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m36",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m37",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m38",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m39",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m40",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m41",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m42",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m43",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m44",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m45",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m46",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m47",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m48",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m49",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m50",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、D党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m50",
     "partyId": "party-a",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m51",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m52",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m53",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m54",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m55",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m56",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m57",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m58",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m59",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m60",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m61",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m62",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m63",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m64",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m65",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m66",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m67",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m68",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m69",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m70",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m71",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m72",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m73",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m74",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m75",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m76",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m77",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m78",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m79",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m80",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m81",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m82",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m83",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m84",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m85",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m86",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m87",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m88",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m89",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m90",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m91",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m92",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m93",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m94",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m95",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m96",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m97",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m98",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m99",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m100",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m101",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m102",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m103",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m104",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、E党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m104",
     "partyId": "party-c",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m105",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m106",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m107",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m108",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m109",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m110",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m111",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m112",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m113",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m114",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m115",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m116",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m117",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m118",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m119",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m120",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m121",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m122",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m123",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m125",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m127",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m128",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m129",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m130",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m131",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m132",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m133",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m134",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m135",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m136",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m137",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m138",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m139",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m140",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m141",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m142",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m143",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m144",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m145",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m146",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m147",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m148",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m149",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m150",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m151",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m153",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m154",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m156",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m157",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m158",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m159",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m160",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、B党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m160",
     "partyId": "party-d",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m161",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m162",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、A党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m162",
     "partyId": "party-e",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m163",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m165",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m166",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m167",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m168",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m169",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m170",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m171",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m172",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m173",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m174",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m175",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m176",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m177",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m178",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m179",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m180",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m182",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m183",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、C党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m183",
     "partyId": "party-g",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m184",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m185",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、A党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m186",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m187",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m188",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m189",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m190",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m191",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m192",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、E党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m193",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m194",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m195",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m196",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m197",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m198",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m199",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m200",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m201",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m202",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m203",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m204",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m205",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m206",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m207",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m208",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m209",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m210",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m211",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m212",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m213",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m214",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m215",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m216",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m217",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、E党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m217",
     "partyId": "party-a",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m218",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m219",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m220",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m221",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m222",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m223",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m224",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m225",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m226",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m227",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m228",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m229",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m230",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m231",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m232",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m233",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m234",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m235",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m236",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m237",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m238",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m239",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m240",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m241",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m242",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m243",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m244",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m245",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m246",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m247",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m248",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m250",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m251",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m252",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m253",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m254",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m255",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m256",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m257",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m258",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m260",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m261",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m262",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m263",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m265",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m266",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m267",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m268",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m270",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m272",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m273",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、D党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m273",
     "partyId": "party-b",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m274",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m275",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m277",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m278",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m280",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m282",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m283",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m284",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m285",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m286",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m287",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m290",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m291",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m292",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m293",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m294",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m295",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m296",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m297",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m298",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m299",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m300",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m301",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m302",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m303",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m304",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m305",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m306",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m307",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m308",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m309",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m310",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m311",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m313",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m314",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m315",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m316",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m317",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m318",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m319",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m320",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m321",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m322",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m323",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m324",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m326",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m327",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m328",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m329",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m330",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m331",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m332",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m333",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m334",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m335",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m336",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m337",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m338",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m339",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m340",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m341",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m342",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m343",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m344",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m345",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m346",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m347",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m348",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m349",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m350",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m351",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m353",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m354",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m355",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m356",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m357",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m358",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m359",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m360",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m361",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m362",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m363",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m364",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m366",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m367",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m368",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m369",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m370",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m371",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m373",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m374",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m375",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m376",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m377",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m378",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m379",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m381",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m382",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m383",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m384",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m385",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m386",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m387",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m388",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m389",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m390",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m391",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m392",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m393",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m394",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m395",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m396",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m397",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m398",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m399",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m400",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m401",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m402",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m403",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m404",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m405",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m406",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m407",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m408",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m409",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m410",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m411",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m412",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m413",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m414",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m415",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m416",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m417",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m418",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m419",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m420",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m421",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m422",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m423",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m424",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m425",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m426",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m427",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m428",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m429",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m430",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m432",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m433",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m434",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m435",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m436",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m437",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m438",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、B党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m438",
     "partyId": "party-a",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m439",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m440",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m441",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m442",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m443",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m444",
     "partyId": "party-g",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、G党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m445",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m447",
     "partyId": "party-f",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m448",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m449",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m450",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m451",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m452",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m453",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m454",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m455",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m456",
     "partyId": "party-c",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m457",
     "partyId": "party-e",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m458",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m459",
     "partyId": "party-a",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m460",
     "partyId": "party-b",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m462",
     "partyId": "party-d",
     "from": "2025-03-16",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m463",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m464",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m465",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m466",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m467",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m468",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m469",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m471",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m472",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m473",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m474",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m475",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m476",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m477",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m478",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m480",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m482",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m483",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m484",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m485",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m486",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m487",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m488",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m489",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m492",
     "partyId": "party-f",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m493",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m494",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m495",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m496",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m497",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m498",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m499",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m500",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m501",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m502",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m503",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m504",
     "partyId": "party-f",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m505",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m506",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m507",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m508",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m509",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m510",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m511",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m512",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m513",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m515",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m516",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m517",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m518",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m519",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m521",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m522",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m523",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m524",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m525",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m526",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m527",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m529",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m530",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m531",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m533",
     "partyId": "party-f",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m534",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m535",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m537",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m538",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m539",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m540",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m542",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m543",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m544",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m546",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m549",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m550",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、C党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m550",
     "partyId": "party-a",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m551",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m552",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m556",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m557",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m558",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m559",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m560",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m561",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m562",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m563",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m565",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m566",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m567",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m570",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m571",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m572",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m573",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m574",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m575",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m576",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m577",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m578",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m579",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m580",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m581",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m582",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m583",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m584",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m585",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m586",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m587",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m588",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m589",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m590",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m591",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m592",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m593",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m594",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m595",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m596",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m597",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m598",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m599",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m600",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m601",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m602",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m603",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m604",
     "partyId": "party-f",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m605",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m606",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m607",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m608",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m609",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m610",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m611",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m612",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m613",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m614",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m615",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m616",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m617",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m618",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m619",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m620",
     "partyId": "party-f",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m621",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m622",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m623",
     "partyId": "party-f",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m624",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m625",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m626",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m627",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m628",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m629",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m630",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m631",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m632",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m633",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m634",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m635",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m636",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m637",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m638",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m639",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m640",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m641",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m642",
     "partyId": "party-f",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m643",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m644",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m645",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m646",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m647",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m648",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m649",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m650",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m651",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m652",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m653",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m654",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m655",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m656",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m657",
     "partyId": "party-f",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、F党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m658",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m659",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m660",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m661",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、C党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m661",
     "partyId": "party-a",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m662",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m663",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m664",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m665",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m666",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": "2026-03-31",
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、E党の所属国会議員の一覧に載っていないことを確かめた日"
   },
   {
     "personId": "m666",
     "partyId": "party-c",
     "from": "2026-04-01",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m667",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m668",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m669",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m670",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m671",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m672",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m673",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m674",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m675",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m676",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m677",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m678",
     "partyId": "party-e",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m679",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m680",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m681",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m682",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m683",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m684",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m685",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m686",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m687",
     "partyId": "party-e",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、E党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m688",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m689",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m690",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m691",
     "partyId": "party-b",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m692",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m693",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m694",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m695",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m696",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m697",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m698",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m699",
     "partyId": "party-c",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m700",
     "partyId": "party-b",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、B党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m701",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m702",
     "partyId": "party-c",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、C党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m704",
     "partyId": "party-d",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m705",
     "partyId": "party-d",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、D党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m706",
     "partyId": "party-a",
     "from": "2023-07-09",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   },
   {
     "personId": "m707",
     "partyId": "party-a",
     "from": "2026-07-12",
     "to": null,
-    "sourceId": "src-sample-party-lists"
+    "sourceId": "src-sample-party-lists",
+    "note": "入党した日ではなく、A党の所属国会議員の一覧で確かめた日"
   }
 ]

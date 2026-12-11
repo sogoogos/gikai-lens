@@ -4,7 +4,13 @@
  * - 郵便番号は実在しない「000」で始まる番号だけを使う
  * - 出典は example.com（例示用の予約ドメイン）を指す
  */
-import { apportion, personSlug, recordFundsPublication } from "@gikai-lens/core";
+import {
+  apportion,
+  partyListedNote,
+  partyListName,
+  personSlug,
+  recordFundsPublication,
+} from "@gikai-lens/core";
 import {
   type Assembly,
   type CareerEntry,
@@ -434,8 +440,11 @@ export function generateSampleDataset(): Dataset {
   );
   const people: Person[] = [];
   const memberships: Membership[] = [];
-  // 政党への所属（政党の一覧による。決定事項33）。会派の所属とは別に持つ
+  // 政党への所属（政党の一覧による。決定事項33）。会派の所属とは別に持つ。
+  // 始まり・終わりは一覧で確かめた日なので、実データと同じ形の注記をつける
   const partyMemberships: PartyMembership[] = [];
+  const listedNote = (partyId: string, ended: boolean) =>
+    partyListedNote(partyListName(parties.find((x) => x.id === partyId)?.name ?? partyId), ended);
   let personSeq = 0;
 
   const makeMember = (opts: {
@@ -669,6 +678,7 @@ export function generateSampleDataset(): Dataset {
         from: seat.electionDate,
         to: "2026-03-31",
         sourceId: SRC.partyLists,
+        note: listedNote(`party-${other.key}`, true),
       });
       if (partyId)
         partyMemberships.push({
@@ -677,6 +687,7 @@ export function generateSampleDataset(): Dataset {
           from: "2026-04-01",
           to: null,
           sourceId: SRC.partyLists,
+          note: listedNote(partyId, false),
         });
     } else {
       affiliations.push(s({ factionId, from: seat.electionDate, to: null }, "members"));
@@ -687,6 +698,7 @@ export function generateSampleDataset(): Dataset {
           from: seat.electionDate,
           to: null,
           sourceId: SRC.partyLists,
+          note: listedNote(partyId, false),
         });
     }
     const electedVia = seat.pr

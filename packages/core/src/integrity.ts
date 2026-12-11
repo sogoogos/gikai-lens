@@ -165,7 +165,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
     }
   }
-  // 政党への所属（決定事項33）。同じ人が同じ政党に、期間が重なって2つあってはいけない
+  // 政党への所属（決定事項33）。同じ人・同じ政党のいまの所属（終わりの日がない）は1つだけ
   const partyKeys = new Set<string>();
   for (const pm of ds.partyMemberships) {
     const where = `party-membership ${pm.personId}/${pm.partyId}/${pm.from}`;
@@ -178,6 +178,22 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       partyKeys.add(key);
     }
   }
+  // 党の代表者（決定事項33。党の役職は代表者だけを載せる）。いまの党の役職は党ごとに1つで、肩書きが代表者と同じ
+  // （代表者が代わったのに役職が閉じられていないと、政党のページで新しい代表者の名前が前の代表者のページへのリンクになる）
+  const partyById = new Map(ds.parties.map((x) => [x.id, x]));
+  const leaderRoles = new Map<string, number>();
+  for (const r of ds.roles) {
+    if (r.kind !== "party" || r.to !== null || r.orgId === null) continue;
+    leaderRoles.set(r.orgId, (leaderRoles.get(r.orgId) ?? 0) + 1);
+    const leader = partyById.get(r.orgId)?.leader.value;
+    if (!leader) err(`role ${r.id}: 政党 ${r.orgId} の代表者がないのに、党の役職がある`);
+    else if (leader.title !== r.title)
+      err(
+        `role ${r.id}: 肩書き「${r.title}」が政党 ${r.orgId} の代表者の肩書き「${leader.title}」と違う`,
+      );
+  }
+  for (const [id, n] of leaderRoles)
+    if (n > 1) err(`政党 ${id}: いまの党の役職（代表者）が ${n}人いる`);
   const speechKeys = new Set<string>();
   for (const s of ds.speechStats) {
     const key = `${s.personId}|${s.chamberId}`;

@@ -1,4 +1,4 @@
-import { checkIntegrity } from "@gikai-lens/core";
+import { checkIntegrity, pageDataEntries } from "@gikai-lens/core";
 import { updatePageLastmod } from "@gikai-lens/core/node";
 import { District, Membership, Person, PostalTable } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -135,6 +135,60 @@ describe("サンプルデータ生成器", () => {
     expect(current.some((m) => inParty.has(m.personId))).toBe(true);
     // 政党の所属の変遷（一覧から消えた記録）もある
     expect(ds.partyMemberships.some((pm) => pm.to !== null)).toBe(true);
+  });
+
+  it("党の代表者（決定事項33）：いまの党の役職は党ごとに1つ、肩書きが代表者と同じ、代表者がない党に役職はない", () => {
+    const leaderRole = ds.roles.find((r) => r.kind === "party" && r.to === null);
+    if (!leaderRole?.orgId) throw new Error("サンプルに党の代表者の役職がない");
+    const orgId = leaderRole.orgId;
+    const errors = checkIntegrity(
+      {
+        ...ds,
+        roles: [
+          ...ds.roles,
+          { ...leaderRole, id: "role-dup", personId: "m2" },
+          { ...leaderRole, id: "role-title", orgId: "party-b", title: "架空の肩書き" },
+        ],
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(errors).toContain(`政党 ${orgId}: いまの党の役職（代表者）が 2人いる`);
+    expect(errors).toContain("肩書き「架空の肩書き」が政党 party-b の代表者の肩書き");
+    const noLeader = checkIntegrity(
+      {
+        ...ds,
+        parties: ds.parties.map((p) =>
+          p.id === orgId ? { ...p, leader: { ...p.leader, value: null } } : p,
+        ),
+      },
+      SAMPLE_DATE,
+    ).join("\n");
+    expect(noLeader).toContain(`政党 ${orgId} の代表者がないのに、党の役職がある`);
+  });
+
+  it("政党の一覧に載っていない議員は、ページの中身にそのことを入れる（政党を取り込む前は入れない）", () => {
+    const listed = new Set(
+      ds.partyMemberships.filter((pm) => pm.to === null).map((pm) => pm.personId),
+    );
+    const unlisted = ds.memberships.find((m) => m.to === null && !listed.has(m.personId));
+    const inParty = ds.memberships.find((m) => m.to === null && listed.has(m.personId));
+    if (!unlisted || !inParty) throw new Error("サンプルに見本がない");
+    const entries = pageDataEntries(ds, SAMPLE_DATE);
+    expect(entries.get(`member:${unlisted.personId}`)).toMatchObject({
+      partyUnlisted: { parties: ds.parties.length },
+    });
+    expect(entries.get(`member:${inParty.personId}`)).not.toHaveProperty("partyUnlisted");
+    const before = pageDataEntries(
+      {
+        ...ds,
+        parties: [],
+        partyMemberships: [],
+        roles: ds.roles.filter((r) => r.kind !== "party"),
+      },
+      SAMPLE_DATE,
+    );
+    expect(before.get(`member:${unlisted.personId}`)).not.toHaveProperty("partyUnlisted");
+    expect(before.get(`member:${inParty.personId}`)).not.toHaveProperty("partyMemberships");
   });
 
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {

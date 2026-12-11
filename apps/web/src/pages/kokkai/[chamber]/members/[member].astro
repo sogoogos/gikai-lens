@@ -36,7 +36,7 @@ import {
 import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
-import { confirmedBy, withFormattedDates } from "../../../../lib/notes.ts";
+import { confirmedBy, listedPeriodBy, withFormattedDates } from "../../../../lib/notes.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -59,7 +59,6 @@ const affiliation = shownAffiliation(membership, refDate);
 const faction = affiliation ? (factionById.get(affiliation.factionId) ?? null) : null;
 // 政党への所属（政党の一覧で確かめたもの。決定事項33）。元議員は在職の最後の日の所属
 const partyRows = partiesAt(person.id, current ? refDate : (membership.to ?? refDate));
-const party = partyRows[0]?.party ?? null;
 const partyHistory = partyHistoryOf(person.id);
 /** 元議員のときに、所属に添える言葉 */
 const whenServing = current ? "" : "（在職当時）";
@@ -239,7 +238,9 @@ const breadcrumbs = [
             </a>
           )
         }
-        {party && party.shortName !== faction?.shortName && <a class="pill" href={urls.party(party)}>{party.shortName}</a>}
+        {partyRows
+          .filter(({ party: p }) => p.shortName !== faction?.shortName)
+          .map(({ party: p }) => <a class="pill" href={urls.party(p)}>{p.shortName}</a>)}
         {!current && <span class="pill">元議員</span>}
       </p>
 
@@ -330,17 +331,23 @@ const breadcrumbs = [
                   {i > 0 && "・"}
                   <a href={urls.party(p)}>{p.name}</a>
                   {whenServing}
-                  {pm.note && <span class="sub small">（{withFormattedDates(pm.note, formatDate)}）</span>}
+                  {pm.note && (
+                    <span class="sub small">
+                      （{confirmedText(pm.from, pm.note, "入党した日ではありません") ??
+                        withFormattedDates(pm.note, formatDate)}）
+                    </span>
+                  )}
                   <Cite c={c} sourceId={pm.sourceId} />
                 </>
               ))
             ) : current && partyListCheck ? (
-              // 「無所属」と言い切れる出典はないので、確かめた一覧に載っていないことを書く（決定事項33）
+              // 「無所属」と言い切れる出典はないので、確かめた一覧に載っていないことを書く（決定事項33）。
+              // 確かめた一覧（党ごとの出典と取得日）は、政党の一覧のページに出す
               <>
                 どの政党の所属議員の一覧にも載っていません
                 <span class="sub small">
                   （{formatDate(partyListCheck.date)}に、{partyListCheck.parties}党の所属国会議員の一覧で確かめました。
-                  <a href={urls.parties()}>政党の一覧</a>）
+                  <a href={`${urls.parties()}#lists`}>確かめた一覧</a>）
                 </span>
               </>
             ) : (
@@ -424,22 +431,27 @@ const breadcrumbs = [
           )
         }
         {
-          !partyDataPending && partyHistory.length > 1 && (
+          !partyDataPending && partyHistory.length > partyRows.length && (
             <div class="history">
               <h3 class="small">政党の所属の変遷</h3>
               <ul>
                 {partyHistory.map((pm) => {
                   const p = partyById.get(pm.partyId);
-                  // いまの所属で、始まりの日が一覧で確かめた日のものは、期間（〇日〜現在）の形にしない
+                  // 始まり・終わりが一覧で確かめた日のものは、期間（〇日〜〇日）の形にしない（入党から離党までに読めるため）
                   const confirmed =
                     pm.to === null ? confirmedText(pm.from, pm.note, "入党した日ではありません") : null;
+                  const listed = pm.to !== null ? listedPeriodBy(pm.note) : null;
                   return (
                     <li class="small">
-                      {confirmed ? "" : `${formatDate(pm.from)}〜${pm.to ? formatDate(pm.to) : "現在"}：`}
+                      {confirmed || listed
+                        ? ""
+                        : `${formatDate(pm.from)}〜${pm.to ? formatDate(pm.to) : "現在"}：`}
                       {p?.name ?? NO_DATA}
                       {confirmed
                         ? `（${confirmed}）`
-                        : pm.note && `（${withFormattedDates(pm.note, formatDate)}）`}
+                        : listed && pm.to
+                          ? `（${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に載っていないことを確認。入党・離党の日ではありません）`
+                          : pm.note && `（${withFormattedDates(pm.note, formatDate)}）`}
                       <Cite c={c} sourceId={pm.sourceId} />
                     </li>
                   );

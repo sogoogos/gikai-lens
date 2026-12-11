@@ -104,8 +104,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`member:${person.id}`, {
       person,
       memberships,
-      // 政党への所属（決定事項33）。ないときは入れない（政党を取り込む前のページの更新日を進めない）
-      ...partyMembershipsOf(ds, person.id),
+      // 政党の欄に出すもの（決定事項33）。政党を取り込む前は入れない（ページの更新日を進めない）
+      ...partyPageData(ds, person.id, memberships),
       roles,
       // 数え直した日（checkedOn）は件数が変わらなくても進むので、ページの更新日には含めない
       speechStats: ds.speechStats
@@ -189,7 +189,23 @@ function fundsPageData(f: MemberFunds | null): { funds?: unknown } {
   return { funds: { ...f, report } };
 }
 
-function partyMembershipsOf(ds: Pick<Dataset, "partyMemberships">, personId: string) {
+/**
+ * 議員ページの政党の欄に出すもの（決定事項33）。政党のデータがない（準備中）ときは何も入れない。
+ * どの政党の一覧にも載っていない在職中の議員は、そのことと調べた党の数を入れる（政党を取り込んだ日に、
+ * 「準備中」から「載っていません」に変わったページの更新日が進むように）。確かめた日は入れない
+ * （一覧を取り直すたびに、全員の更新日が進んでしまうため）
+ */
+function partyPageData(
+  ds: Pick<Dataset, "parties" | "partyMemberships">,
+  personId: string,
+  memberships: Pick<Dataset["memberships"][number], "to">[],
+) {
+  if (ds.parties.length === 0) return {};
   const partyMemberships = ds.partyMemberships.filter((pm) => pm.personId === personId);
-  return partyMemberships.length > 0 ? { partyMemberships } : {};
+  const serving = memberships.some((m) => m.to === null);
+  const listed = partyMemberships.some((pm) => pm.to === null);
+  return {
+    ...(partyMemberships.length > 0 ? { partyMemberships } : {}),
+    ...(serving && !listed ? { partyUnlisted: { parties: ds.parties.length } } : {}),
+  };
 }

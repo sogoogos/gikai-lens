@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { partyListedNote, partyListName } from "@gikai-lens/core";
 import { describe, expect, it } from "vitest";
 import { formatDate } from "../src/lib/format.ts";
-import { asOfDate, confirmedBy, withFormattedDates } from "../src/lib/notes.ts";
+import { asOfDate, confirmedBy, listedPeriodBy, withFormattedDates } from "../src/lib/notes.ts";
 
 describe("注記から読む値", () => {
   it("始まりの日が確かめた日のとき、確かめた資料を返す", () => {
@@ -63,5 +64,25 @@ describe("データの注記の形", () => {
       const notes = factions.flatMap((f) => (f.womenCount ? [f.womenCount.note] : []));
       expect(notes.filter((n) => asOfDate(n) === null)).toEqual([]);
     }
+  });
+});
+
+describe("政党の一覧で確かめた所属の注記（決定事項33）", () => {
+  const list = partyListName("A党");
+
+  it("取り込みが書く形を、画面が読める（いまの所属は confirmedBy、終わった所属は listedPeriodBy）", () => {
+    expect(list).toBe("A党の所属国会議員の一覧");
+    expect(confirmedBy(partyListedNote(list, false))).toBe("A党の所属国会議員の一覧");
+    expect(listedPeriodBy(partyListedNote(list, true))).toEqual({
+      from: "A党の所属国会議員の一覧",
+      to: "A党の所属国会議員の一覧",
+    });
+  });
+
+  it("終わった所属の注記は、始まりの日だけの注記として読まない。いまの所属の注記は期間として読まない", () => {
+    expect(confirmedBy(partyListedNote(list, true))).toBeNull();
+    expect(listedPeriodBy(partyListedNote(list, false))).toBeNull();
+    expect(listedPeriodBy(undefined)).toBeNull();
+    expect(listedPeriodBy("臨時代理")).toBeNull();
   });
 });

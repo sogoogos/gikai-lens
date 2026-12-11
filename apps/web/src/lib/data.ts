@@ -158,7 +158,8 @@ export function factionOf(m: Membership): Faction | null {
  */
 export const partyDataPending = ds.parties.length === 0;
 /** 政党のデータが準備中のときの説明 */
-export const PARTY_PENDING_NOTE = "政党の所属は、出典を決めてから載せます";
+export const PARTY_PENDING_NOTE =
+  "政党の所属は、各政党の公式サイトの所属国会議員の一覧から載せます。使い方を各政党に確かめているところです";
 
 /**
  * ある日の政党への所属（政党の一覧で確かめたもの。決定事項33）。ふつうは1つ。
