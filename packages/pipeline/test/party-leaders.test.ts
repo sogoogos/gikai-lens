@@ -164,6 +164,10 @@ describe("党の代表者を読む", () => {
       "なし",
       "（調整中）",
       "選出中",
+      "選任予定",
+      "1月の党大会で決定予定",
+      "後日発表予定",
+      "予定",
     ])
       expect(() =>
         parseKomeiLeader(`<table><tr><th>代表</th><td>${word}</td></tr></table>`, U),
