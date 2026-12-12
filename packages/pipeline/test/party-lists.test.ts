@@ -103,6 +103,9 @@ describe("立憲民主党の一覧（院ごと・数ページ）", () => {
       ),
     ].join("");
     expect(() => parseRikkenPage(html, U, "参議院")).toThrow("カードの数（2）");
+    // カードを包む枠（class が同じ語で始まる別の名前）は数えない
+    const wrapped = `<div class="member-search-results-list">${card("架空一郎", "かくういちろう", "参議院議員")}</div>`;
+    expect(names(parseRikkenPage(wrapped, U, "参議院"))).toEqual(["架空一郎"]);
   });
   it("ページ送りは、読んだページのものもたどり、番号が途切れていれば止める", async () => {
     const url = "https://cdp-japan.jp/members/house/councillors";
@@ -211,10 +214,21 @@ describe("中道改革連合の一覧", () => {
       "架空七郎",
     ]);
   });
-  it("「議院議員」を含むのに、議員の形でも議員でない形でもなければ止める", () => {
+  it("「議院議員」を含むのに議員の形でも議員でない形でもないもの、ほかの位置に「候補」が付くもの、空の欄は止める", () => {
     expect(() => parseChudoPage(card("架空一郎", "かくういちろう", "比例・衆議院議員"), U)).toThrow(
       "院の欄「比例・衆議院議員 1期」を読めません",
     );
+    expect(() =>
+      parseChudoPage(
+        card("架空一郎", "かくういちろう", "衆議院議員 2期・次期参議院議員選挙 候補予定者"),
+        U,
+      ),
+    ).toThrow("を読めません");
+    const blank = card("架空一郎", "かくういちろう", "衆議院議員").replace(
+      /<li class="_type">.*?<\/li>/,
+      '<li class="_type"></li>',
+    );
+    expect(() => parseChudoPage(blank, U)).toThrow("院の欄が空です");
   });
   it("カードの数と、読めたカードの数が違えば止める", () => {
     const html = `${card("架空一郎", "かくういちろう", "衆議院議員")}${card("見本花子", "みほんはなこ", "衆議院議員").replace('<li class="_name">', '<li class="_name x">')}`;
@@ -368,6 +382,9 @@ describe("チームみらいのトップページ（国会議員団）", () => {
     // 氏名の欄の class が違う人も、カードの数と比べて止める
     const en = `<section class="section member-section">${card("架空", '<p class="title">衆議院議員</p>')}${card("見本", '<p class="title">参議院議員</p>').replace('class="name"', 'class="name en"')}</section>`;
     expect(() => parseMiraiTop(en, U)).toThrow("カードの数（2）");
+    // カードを包む枠（member-cards）は数えない
+    const wrapped = `<section class="section member-section"><div class="member-cards">${card("架空", '<p class="title">衆議院議員</p>')}</div></section>`;
+    expect(names(parseMiraiTop(wrapped, U))).toEqual(["架空"]);
   });
   it("ルビの氏名と読み、院を読む", () => {
     const html = `<section class="section other"><p class="name"><ruby>別<rt>べつ</rt></ruby></p><p class="title">衆議院議員</p></section><section class="section member-section"><div class="member-card"><p class="name"><ruby>架空<rt>かくう</rt></ruby><ruby>一郎<rt>いちろう</rt></ruby></p><p class="title">衆議院議員</p><p class="position">比例架空</p></div></section>`;
@@ -412,6 +429,12 @@ describe("日本保守党の国会議員のページ", () => {
     // 氏名が太字でない人も、枠の数と比べて止める
     const plain = `<div class="post_content"><h2>参議院議員</h2>${person("架空 一郎", "かくう いちろう")}${person("見本 花子", "みほん はなこ").replace(/<\/?strong>/g, "")}</div></main>`;
     expect(() => parseHoshuPage(plain, U)).toThrow("「参議院議員」の欄の枠の数（2）");
+    // 枠の class の順が変わっても数える
+    const reordered = html.replace(
+      "wp-block-vk-blocks-grid-column-item vk_gridColumn_item col-12",
+      "col-12 wp-block-vk-blocks-grid-column-item",
+    );
+    expect(names(parseHoshuPage(reordered, U))).toEqual(["架空 一郎"]);
   });
 });
 

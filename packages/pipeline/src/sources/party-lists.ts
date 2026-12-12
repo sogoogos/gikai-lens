@@ -74,6 +74,8 @@ function checkMarkers(members: ListedMember[], markers: number, what: string, ur
   return members;
 }
 const countOf = (html: string, re: RegExp) => [...html.matchAll(re)].length;
+/** class 属性に、その名前が1語として入っている要素（前方一致や、語の順・空白に頼らない） */
+const withClass = (name: string) => new RegExp(`class="(?:[^"]*\\s)?${name}(?:\\s[^"]*)?"`, "g");
 
 const member = (
   name: string,
@@ -140,7 +142,7 @@ export function parseRikkenPage(html: string, url: string, house: House): Listed
     throw new Error(`一覧から1人も読めません: ${url}`);
   }
   checkMarkers(cards, countOf(html, /<h3 class="member-name">/g), "氏名の欄", url);
-  checkMarkers(cards, countOf(html, /class="member-search-results/g), "カード", url);
+  checkMarkers(cards, countOf(html, withClass("member-search-results")), "カード", url);
   return checkHouse(cards, house, url);
 }
 
@@ -198,13 +200,15 @@ export async function readRikkenHouse(
 
 /**
  * 中道改革連合のカードの院の欄が、いまの国会議員か。「衆議院議員」「参議院議員」で始まれば議員（「衆議院議員 3期」など）。
- * 「前」「元」で始まる・「候補」を含むものと、「議院議員」を含まないもの（総支部長など）は議員でない。
- * 「議院議員」を含むのに、どちらでもない形は止める（議員を黙って落とさないため）
+ * 「前」「元」で始まるもの、「衆議院議員候補」「参議院議員候補」で始まるもの、「議院議員」を含まないもの（総支部長など）は
+ * 議員でない。院の欄が空のもの、「議院議員」を含むのにどちらでもない形、議員の形にほかの位置の「候補」が付く形は止める
+ * （議員を黙って落とさないため）
  */
 function isDietMemberType(type: string, url: string): boolean {
+  if (type === "") throw new Error(`カードの院の欄が空です: ${url}`);
   if (!/議院議員/.test(type)) return false;
-  if (/^(前|元)/.test(type) || /候補/.test(type)) return false;
-  if (/^(衆|参)議院議員/.test(type)) return true;
+  if (/^(前|元)/.test(type) || /^(衆|参)議院議員候補/.test(type)) return false;
+  if (/^(衆|参)議院議員/.test(type) && !/候補/.test(type)) return true;
   throw new Error(`カードの院の欄「${type}」を読めません: ${url}`);
 }
 
@@ -221,7 +225,7 @@ export function parseChudoPage(html: string, url: string): ListedMember[] {
   // 欄が欠けた人を読み飛ばさないよう、氏名の欄の数・カードの数と比べる
   for (const [what, n] of [
     ["氏名の欄", countOf(html, /<li class="_name">/g)],
-    ["カード", countOf(html, /class="(?:[^"]*\s)?_card(?:\s[^"]*)?"/g)],
+    ["カード", countOf(html, withClass("_card"))],
   ] as const)
     if (n !== cards.length)
       throw new Error(
@@ -367,7 +371,7 @@ export function parseMiraiTop(html: string, url: string): ListedMember[] {
     url,
   );
   checkMarkers(members, countOf(section, /<p class="name">/g), "氏名の欄", url);
-  return checkMarkers(members, countOf(section, /class="member-card/g), "カード", url);
+  return checkMarkers(members, countOf(section, withClass("member-card")), "カード", url);
 }
 
 // --- 日本共産党：議員のページの「国会議員」の欄（衆参のタブ） ---
@@ -416,7 +420,12 @@ export function parseHoshuPage(html: string, url: string): ListedMember[] {
     ].map((m) => member(m[1] ?? "", m[2] ?? "", houseOf(heading)));
     checkMarkers(inPart, countOf(part, /<strong>/g), `「${heading}」の欄の太字`, url);
     members.push(
-      ...checkMarkers(inPart, countOf(part, /grid-column-item /g), `「${heading}」の欄の枠`, url),
+      ...checkMarkers(
+        inPart,
+        countOf(part, withClass("wp-block-vk-blocks-grid-column-item")),
+        `「${heading}」の欄の枠`,
+        url,
+      ),
     );
   }
   return nonEmpty(members, url);
@@ -438,9 +447,9 @@ export function parseShaminPage(html: string, url: string): ListedMember[] {
     }),
     url,
   );
-  checkMarkers(members, countOf(html, /class="house-type/g), "院の欄", url);
-  checkMarkers(members, countOf(html, /<div class="member"/g), "カード", url);
-  return checkMarkers(members, countOf(html, /class="name-kan/g), "氏名の欄", url);
+  checkMarkers(members, countOf(html, withClass("house-type")), "院の欄", url);
+  checkMarkers(members, countOf(html, withClass("member")), "カード", url);
+  return checkMarkers(members, countOf(html, withClass("name-kan")), "氏名の欄", url);
 }
 
 // --- いのちの党：所属構成員のページ（「衆議院議員」「参議院議員」の見出しの欄） ---
@@ -464,7 +473,7 @@ export function parseInochiPage(html: string, url: string): ListedMember[] {
     ].map((m) => member(m[1] ?? "", m[2] ?? "", house));
     checkMarkers(
       inPart,
-      countOf(part, /class="member-link-hover/g),
+      countOf(part, withClass("member-link-hover")),
       `「${house}議員」の欄の氏名`,
       url,
     );
