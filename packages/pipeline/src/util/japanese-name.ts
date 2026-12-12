@@ -9,7 +9,7 @@ const VARIATION = /[︀-️]|\uDB40[\uDD00-\uDDEF]/g;
  * 名前を比べるときだけ同じ字とみる字体（旧字体・異体字）。資料によって字体が違うことがある
  * （例：岩﨑と岩崎、國重と国重、濵地と浜地）。記録する名前は資料の表記のまま
  */
-const VARIANTS: Record<string, string> = {
+export const VARIANTS: Record<string, string> = {
   﨑: "崎", // 﨑
   嵜: "崎",
   國: "国",

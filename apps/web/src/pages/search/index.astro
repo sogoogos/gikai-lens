@@ -46,9 +46,14 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
 <script>
   import { handOffQuery, takeHandoff } from "../../lib/client/handoff.ts";
   import { normalizePostal } from "../../lib/postal-lookup.ts";
+  import { rankSearchEntries, type SearchEntry } from "../../lib/search-titles.ts";
 
-  type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
-  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }>; options: (o: object) => Promise<void> };
+  type PagefindData = { url: string; excerpt: string; meta: { title?: string } };
+  type PagefindResult = { data: () => Promise<PagefindData> };
+  type Pagefind = {
+    search: (q: string, o?: { filters?: object }) => Promise<{ results: PagefindResult[] }>;
+    options: (o: object) => Promise<void>;
+  };
 
   const form = document.querySelector<HTMLFormElement>("[data-search-form]");
   const input = document.querySelector<HTMLInputElement>("#q");
@@ -61,18 +66,59 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
   const load = () => {
     // ビルド後に Pagefind が生成するファイル（開発サーバーでは存在しない）
     const url = "/pagefind/pagefind.js";
-    pagefind ??= import(/* @vite-ignore */ url).then(async (pf: Pagefind) => {
-      // termSimilarity を上げて、「第3区」で「第32区」より「第3区」が上に来るようにする
-      await pf.options({ excerptLength: 24, ranking: { termSimilarity: 8 } });
-      return pf;
-    });
+    pagefind ??= import(/* @vite-ignore */ url)
+      .then(async (pf: Pagefind) => {
+        // termSimilarity を上げて、「第3区」で「第32区」より「第3区」が上に来るようにする
+        await pf.options({ excerptLength: 24, ranking: { termSimilarity: 8 } });
+        return pf;
+      })
+      .catch((e: unknown) => {
+        // 失敗を持ち続けず、次の検索で読み直す
+        pagefind = null;
+        throw e;
+      });
     return pagefind;
+  };
+
+  // 題名だけの索引（ビルドの後処理が作る。読めなければ Pagefind の結果だけで並べる）
+  let titles: Promise<SearchEntry[]> | null = null;
+  const loadTitles = () => {
+    titles ??= fetch("/search-titles.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<SearchEntry[]>;
+      })
+      .catch(() => {
+        // 失敗を持ち続けず、次の検索で読み直す（この検索は Pagefind の結果だけで並べる）
+        titles = null;
+        return [];
+      });
+    return titles;
   };
 
   const MAX = 30;
 
+  /** 結果の1行。説明は、題名の索引にあるページは決めた説明、ないページは Pagefind の抜粋 */
+  function row(url: string, title: string, sub: string | null, excerpt: string | null) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = title;
+    const p = document.createElement("p");
+    p.className = "small sub";
+    if (sub !== null) p.textContent = sub;
+    // Pagefind の抜粋は本文をエスケープ済みで、一致箇所だけ <mark> で囲んだもの
+    else p.innerHTML = excerpt ?? "";
+    li.append(a, p);
+    return li;
+  }
+
+  /** いちばん新しい検索の番号（前の検索の結果が、あとから混ざらないように） */
+  let latest = 0;
+
   async function run(q: string) {
     if (!list || !status) return;
+    const seq = ++latest;
     list.replaceChildren();
     if (hint) hint.hidden = normalizePostal(q) === null;
     if (!q.trim()) {
@@ -80,36 +126,65 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
       return;
     }
     status.textContent = "検索中…";
+    // Pagefind と題名の索引を同時に読み込む（ヘッダーの検索欄から来たときは、入力欄に入らずに始まる）
+    const pfLoading = load().catch(() => null);
+    const entries = await loadTitles();
+    // 氏名・読み・選挙区名などがそのまま合うもの、語で始まるものを先に並べる（#109）
+    const hits = rankSearchEntries(entries, q);
+    const byUrl = new Map(entries.map((e) => [e.url, e]));
+    // 残りは Pagefind の結果。先に並べたページは、絞り込み（ページの URL）で除く。件数も重ならずに数えられる
+    let results: PagefindResult[] = [];
+    let pagefindFailed = false;
     try {
-      const pf = await load();
-      const { results } = await pf.search(q);
-      const items = await Promise.all(results.slice(0, MAX).map((r) => r.data()));
-      for (const item of items) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = item.url;
-        a.textContent = item.meta.title ?? item.url;
-        const p = document.createElement("p");
-        p.className = "small sub";
-        // Pagefind の抜粋は本文をエスケープ済みで、一致箇所だけ <mark> で囲んだもの
-        p.innerHTML = item.excerpt;
-        li.append(a, p);
-        list.append(li);
-      }
-      status.textContent =
-        results.length === 0
-          ? "見つかりませんでした。"
-          : `${results.length}件${results.length > MAX ? `（上位${MAX}件を表示）` : ""}`;
+      const pf = await pfLoading;
+      if (!pf) throw new Error("Pagefind を読み込めない");
+      const filters = hits.length > 0 ? { u: { none: hits.map((e) => e.url) } } : undefined;
+      ({ results } = await pf.search(q, filters ? { filters } : undefined));
     } catch {
-      status.textContent = "検索の準備ができませんでした（サイトをビルドしたあとで使えます）。";
+      pagefindFailed = true;
     }
+    const shownHits = hits.slice(0, MAX);
+    let items: PagefindData[] = [];
+    try {
+      items = await Promise.all(results.slice(0, MAX - shownHits.length).map((r) => r.data()));
+    } catch {
+      pagefindFailed = true;
+    }
+    // 絞り込みの索引を読めなかったときは、Pagefind が絞り込まずに返すので、読み込んだ分を URL でも除く
+    const first = new Set(hits.map((e) => e.url));
+    const overlap = items.filter((item) => first.has(item.url)).length;
+    items = items.filter((item) => !first.has(item.url));
+    if (seq !== latest) return;
+    list.append(
+      ...shownHits.map((e) => row(e.url, e.title, e.sub, null)),
+      ...items.map((item) => {
+        const e = byUrl.get(item.url);
+        return row(item.url, item.meta.title ?? e?.title ?? item.url, e ? e.sub : null, item.excerpt);
+      }),
+    );
+    const total = hits.length + results.length - overlap;
+    if (pagefindFailed)
+      status.textContent =
+        hits.length === 0
+          ? "検索を読み込めませんでした。時間をおいて、もう一度お試しください。"
+          : `${hits.length}件（名前・読み・選挙区名などが合うものだけを表示しています。本文の検索は読み込めませんでした）`;
+    else
+      status.textContent =
+        total === 0 ? "見つかりませんでした。" : `${total}件${total > MAX ? `（上位${MAX}件を表示）` : ""}`;
   }
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     void run(input?.value ?? "");
   });
-  input?.addEventListener("focus", () => void load().catch(() => {}), { once: true });
+  input?.addEventListener(
+    "focus",
+    () => {
+      void load().catch(() => {});
+      void loadTitles();
+    },
+    { once: true },
+  );
   postalGo?.addEventListener("click", () => {
     if (input?.value) handOffQuery(input.value);
   });
