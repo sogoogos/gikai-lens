@@ -16,8 +16,10 @@ import { PoliteFetcher } from "../src/fetch/http.ts";
 import { CHAMBER_IDS } from "../src/normalize/kokkai-districts.ts";
 import {
   buildPartyLists,
+  type FetchedLeaderPage,
   type FetchedListPage,
   type PartyListsInput,
+  partyLeaderSourceId,
   partyListSourceId,
 } from "../src/normalize/party-memberships.ts";
 import { generateSampleDataset } from "../src/sample/generate.ts";
@@ -94,15 +96,33 @@ const site = {
   colorToken: "c1",
   officialUrl: "https://example.com/",
 } as const;
+/** 代表者のページ（既定は、議員ではない架空の人） */
+const leaderPage = (
+  name = "党外 太郎",
+  title = "代表",
+  retrievedOn = "2026-12-12",
+): FetchedLeaderPage => ({
+  page: {
+    url: "https://example.com/leader",
+    rawUrl: "https://example.com/leader",
+    title,
+    name,
+    kana: null,
+  },
+  label: "役員",
+  raw: { path: "data/raw/y", sha256: "1".repeat(64) },
+  retrievedOn,
+});
 const input = (
   pages: FetchedListPage[],
-  prev: PartyListsInput["prev"] = { partyMemberships: [], sources: [] },
+  prev: Partial<PartyListsInput["prev"]> = {},
+  leader: FetchedLeaderPage = leaderPage(),
 ): PartyListsInput => ({
-  lists: [{ site, pages }],
+  lists: [{ site, pages, leader }],
   people: PEOPLE,
   memberships: MEMBERSHIPS,
   factions: FACTIONS,
-  prev,
+  prev: { parties: [], partyMemberships: [], sources: [], roles: [], ...prev },
 });
 
 describe("政党の一覧の突き合わせ", () => {
@@ -266,6 +286,7 @@ describe("政党の一覧の突き合わせ", () => {
     expect(b.sources.map((s) => [s.id, s.title, s.licenseId, s.retrievedAt])).toEqual([
       ["src-party-a-shugiin", "A党の所属国会議員の一覧（衆議院）", "party-site", "2026-12-12"],
       ["src-party-a-sangiin", "A党の所属国会議員の一覧（参議院）", "party-site", "2026-12-12"],
+      ["src-party-a-leader", "A党の役員（代表者）", "party-site", "2026-12-12"],
     ]);
     expect(b.partyMemberships).toEqual([
       {
@@ -428,7 +449,11 @@ describe("政党の一覧の突き合わせ", () => {
       input([page([], null)], { partyMemberships: [old], sources: [oldSource] }),
     );
     expect(b.problems).toEqual([]);
-    expect(b.sources.map((s) => s.id)).toEqual(["src-party-a", "src-party-a-old"]);
+    expect(b.sources.map((s) => s.id)).toEqual([
+      "src-party-a",
+      "src-party-a-leader",
+      "src-party-a-old",
+    ]);
   });
 
   it("どの政党の一覧にも載っていない議員を、院と会派ごとに数える", () => {
@@ -454,14 +479,17 @@ describe("政党の一覧の突き合わせ", () => {
         {
           site: { ...site, id: "party-z9", slug: "z9" },
           pages: [page(members, null, ds.manifest.generatedAt)],
+          // 代表者は一覧の1人目（党の役職になる）
+          leader: leaderPage(members[0]?.name, "代表", ds.manifest.generatedAt),
         },
       ],
       people: ds.people,
       memberships: ds.memberships,
       factions: ds.factions,
-      prev: { partyMemberships: [], sources: [] },
+      prev: { parties: [], partyMemberships: [], sources: [], roles: [] },
     });
     expect(b.problems).toEqual([]);
+    expect(b.roles).toHaveLength(1);
     // サンプルのデータセットには実データの出典を混ぜられないので、出典の ID と区分だけサンプルの形にして確かめる
     const sid = (id: string) => `src-sample-${id}`;
     const merged = {
@@ -479,13 +507,89 @@ describe("政党の一覧の突き合わせ", () => {
         ...ds.partyMemberships,
         ...b.partyMemberships.map((pm) => ({ ...pm, sourceId: sid(pm.sourceId) })),
       ],
+      roles: [...ds.roles, ...b.roles.map((r) => ({ ...r, sourceId: sid(r.sourceId) }))],
       sources: [
         ...ds.sources,
         ...b.sources.map((x) => ({ ...x, id: sid(x.id), licenseId: "sample" as const })),
       ],
     };
     expect(checkIntegrity(merged, ds.manifest.generatedAt)).toEqual([]);
-    expect(b.sources.map((s) => s.id)).toEqual([partyListSourceId("z9", null)]);
+    expect(b.sources.map((s) => s.id)).toEqual([
+      partyListSourceId("z9", null),
+      partyLeaderSourceId("z9"),
+    ]);
+  });
+});
+
+describe("党の代表者", () => {
+  const listPage = (retrievedOn = "2026-12-12") =>
+    page(
+      [listed("架空 一郎", null, "衆議院"), listed("見本 花子", null, "衆議院")],
+      null,
+      retrievedOn,
+    );
+
+  it("代表者の肩書きと氏名を政党に入れ、一覧に載っているいまの議員なら党の役職にする", () => {
+    const b = buildPartyLists(input([listPage()], {}, leaderPage("見本 花子", "総裁")));
+    expect(b.problems).toEqual([]);
+    expect(b.parties[0]?.leader).toEqual({
+      value: { title: "総裁", name: "見本 花子" },
+      sourceId: "src-party-a-leader",
+    });
+    expect(b.roles).toEqual([
+      {
+        id: "role-party-a-m2",
+        personId: "m2",
+        kind: "party",
+        title: "総裁",
+        orgId: "party-a",
+        from: "2026-12-12",
+        to: null,
+        sourceId: "src-party-a-leader",
+        note: "就任日ではなく、A党の役員（代表者）で確かめた日",
+      },
+    ]);
+    for (const p of b.parties) Party.parse(p);
+  });
+
+  it("一覧に載っていない代表者は、党の役職にしない。氏名が同じいまの議員がいれば注意に出す", () => {
+    const outside = buildPartyLists(input([listPage()], {}, leaderPage("党外 太郎")));
+    expect(outside.roles).toEqual([]);
+    expect(outside.notes).toEqual([]);
+    expect(outside.summary).toContain(
+      "A党 代表者：代表 党外 太郎（一覧に載っている議員ではないので、党の役職は作らない）",
+    );
+    // 試作 次郎は参議院の議員だが、A党の一覧に載っていない
+    const sameName = buildPartyLists(input([listPage()], {}, leaderPage("試作 次郎")));
+    expect(sameName.roles).toEqual([]);
+    expect(sameName.notes).toEqual([
+      "A党の代表者「試作 次郎」は、A党の所属国会議員の一覧に載っていないが、氏名が同じ議員（m3）がいる。党の役職は作らなかったので確かめる",
+    ]);
+  });
+
+  it("同じ代表者なら役職の始まりの日と出典の取得日は前回のまま。代表者が変われば注意に出し、新しい役職にする", () => {
+    const first = buildPartyLists(
+      input([listPage("2026-12-12")], {}, leaderPage("架空 一郎", "代表", "2026-12-12")),
+    );
+    const prev = {
+      parties: first.parties,
+      partyMemberships: first.partyMemberships,
+      sources: first.sources,
+      roles: first.roles,
+    };
+    const same = buildPartyLists(
+      input([listPage("2026-12-20")], prev, leaderPage("架空 一郎", "代表", "2026-12-20")),
+    );
+    expect(same.roles).toEqual(first.roles);
+    expect(same.sources.find((s) => s.id === "src-party-a-leader")?.retrievedAt).toBe("2026-12-12");
+    expect(same.notes).toEqual([]);
+    const changed = buildPartyLists(
+      input([listPage("2026-12-20")], prev, leaderPage("見本 花子", "代表", "2026-12-20")),
+    );
+    expect(changed.roles.map((r) => [r.id, r.from])).toEqual([["role-party-a-m2", "2026-12-20"]]);
+    expect(changed.notes).toEqual([
+      "A党の代表者が変わった（代表 架空 一郎 → 代表 見本 花子）。党のサイトの代表者のページを確かめる",
+    ]);
   });
 });
 
@@ -497,6 +601,15 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     minIntervalMs: 0,
     terms,
     read,
+    // 代表者は一覧と同じページから読む（同じ日の取得を使い回す）
+    leader: {
+      label: "所属議員",
+      read: async (get) => {
+        const url = "https://example.com/list";
+        await get(url);
+        return { url, rawUrl: url, title: "代表", name: "架空 一郎", kana: null };
+      },
+    },
   });
   const fetcherWith = (body: string, status = 200) => {
     const requested: string[] = [];
@@ -547,16 +660,43 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       [s],
     );
     expect(r.fallback).toBeNull();
+    // 代表者は一覧と同じページなので、取得は1回
     expect(requested).toEqual(["https://example.com/list"]);
     expect(r.partyMemberships.map((pm) => pm.personId)).toEqual(["m1"]);
     expect(r.sources[0]?.raw?.path).toMatch(/^data\/raw\/example\.com\/\d{4}-\d{2}-\d{2}\/list$/);
+    expect(r.parties[0]?.leader.value).toEqual({ title: "代表", name: "架空 一郎" });
+    expect(r.roles.map((x) => x.personId)).toEqual(["m1"]);
   });
 
   it("取得や読み取りに失敗したり、決められない人がいたりすれば、前回のデータのまま進み、失敗を返す", async () => {
+    const keptRole = {
+      id: "role-party-a-m1",
+      personId: "m1",
+      kind: "party" as const,
+      title: "代表",
+      orgId: "party-a",
+      from: "2026-12-01",
+      to: null,
+      sourceId: "src-party-a-leader",
+    };
     const prev = {
       parties: [],
       partyMemberships: [] as PartyMembership[],
-      sources: [] as Source[],
+      sources: [
+        {
+          id: "src-party-a-leader",
+          url: "https://example.com/list",
+          title: "x",
+          publisher: "A党",
+          retrievedAt: "2026-12-01",
+          licenseId: "party-site",
+        },
+      ] as Source[],
+      // 前回の役職（党の役職だけを残す）
+      roles: [
+        keptRole,
+        { ...keptRole, id: "role-x", kind: "committee" as const, orgId: "c-1", title: "委員" },
+      ],
     };
     const failing = fakeSite({ status: "none" }, async (get) => {
       await get("https://example.com/list");
@@ -571,6 +711,8 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       [failing],
     );
     expect(r.fallback).toContain("政党の所属の取り込みに失敗したので、前回のデータのまま");
+    expect(r.roles).toEqual([keptRole]);
+    expect(r.sources.map((x) => x.id)).toEqual(["src-party-a-leader"]);
     const unknown = fakeSite({ status: "none" }, async (get) => {
       await get("https://example.com/l");
       return [

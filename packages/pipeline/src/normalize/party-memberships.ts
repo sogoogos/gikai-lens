@@ -11,6 +11,9 @@
  * - 始まりの日は入党した日ではなく、一覧で確かめた日（出典の取得日。中身が前回と同じ出典は前回の取得日のまま）。
  *   前回から載っている人は、前回の日のまま。載らなくなった人は、その日を終わりの日にする（離党した日ではない）。
  *   載らなくなった人は、氏名を注意に出す
+ * - 党の代表者（党首）は、党のサイトの代表者のページから、肩書きと氏名をそのまま取る。代表者がその党の一覧に載っている
+ *   いまの議員なら、党の役職（roles.json の kind: "party"）にもする（始まりの日は就任日ではなく、代表者のページで
+ *   確かめた日。前回と同じ人・同じ肩書きなら前回の日のまま）。代表者が変わったら注意に出す
  */
 import { createHash } from "node:crypto";
 import { partyListedNote, partyListName } from "@gikai-lens/core";
@@ -20,8 +23,10 @@ import type {
   Party,
   PartyMembership,
   Person,
+  Role,
   Source,
 } from "@gikai-lens/schema";
+import type { LeaderPage } from "../sources/party-leaders.ts";
 import type { House, ListedMember, ListPage } from "../sources/party-lists.ts";
 import type { PartySite } from "../sources/party-sites.ts";
 import { comparableName, isKanaChar, toHiragana } from "../util/japanese-name.ts";
@@ -36,24 +41,39 @@ export interface FetchedListPage {
   retrievedOn: string;
 }
 
+/** 代表者を読んだページ */
+export interface FetchedLeaderPage {
+  page: LeaderPage;
+  /** 出典の題名に使うページの名前（「党役員」など） */
+  label: string;
+  /** 代表者を読んだ原本（page.rawUrl）の保存先とハッシュ */
+  raw: { path: string; sha256: string };
+  /** 取得日（YYYY-MM-DD） */
+  retrievedOn: string;
+}
+
 export interface PartyListsInput {
   lists: {
     site: Pick<PartySite, "id" | "slug" | "name" | "shortName" | "colorToken" | "officialUrl">;
     pages: FetchedListPage[];
+    leader: FetchedLeaderPage;
   }[];
   people: Person[];
   memberships: Membership[];
   factions: Faction[];
-  prev: { partyMemberships: PartyMembership[]; sources: Source[] };
+  /** 前回のデータ（roles は党の役職だけ） */
+  prev: { parties: Party[]; partyMemberships: PartyMembership[]; sources: Source[]; roles: Role[] };
 }
 
 export interface PartyListsBuilt {
   parties: Party[];
   partyMemberships: PartyMembership[];
+  /** 党の役職（代表者がいまの議員のとき。kind: "party"） */
+  roles: Role[];
   sources: Source[];
   /** 止める問題（決められない人など）。あれば取り込みは前回のデータのまま進む */
   problems: string[];
-  /** 人が確かめてほしい注意（読みで突き合わせた人、載らなくなった人、1人も読めなくなった一覧） */
+  /** 人が確かめてほしい注意（読みで突き合わせた人、載らなくなった人、1人も読めなくなった一覧、代表者の変化） */
   notes: string[];
   /** 党ごとの人数、一覧に残っている元議員など（取り込みの記録の行に出す） */
   summary: string[];
@@ -87,6 +107,11 @@ const SLUG_OF_HOUSE: Record<House, string> = { 衆議院: "shugiin", 参議院: 
 /** 一覧の1ページの出典の ID（衆参で別のページなら院ごと） */
 export const partyListSourceId = (slug: string, house: House | null) =>
   house === null ? `src-party-${slug}` : `src-party-${slug}-${SLUG_OF_HOUSE[house]}`;
+/** 代表者のページの出典の ID */
+export const partyLeaderSourceId = (slug: string) => `src-party-${slug}-leader`;
+/** 党の役職（代表者）の ID */
+export const partyLeaderRoleId = (slug: string, personId: string) =>
+  `role-party-${slug}-${personId}`;
 
 interface Candidate {
   person: Person;
@@ -175,10 +200,10 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     return undefined;
   };
 
-  // 出典（一覧のページごと）。中身が前回と同じなら前回の取得日のまま。所属の日付にもこの取得日を使う
+  // 出典（一覧のページごとと、代表者のページ）。中身が前回と同じなら前回の取得日のまま。所属・役職の日付にもこの取得日を使う
   const sources = keepUnchangedSources(
-    input.lists.flatMap(({ site, pages }) =>
-      pages.map(
+    input.lists.flatMap(({ site, pages, leader }) => [
+      ...pages.map(
         (p): Source => ({
           id: partyListSourceId(site.slug, p.page.house),
           url: p.page.url,
@@ -189,15 +214,31 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
           licenseId: "party-site",
         }),
       ),
-    ),
+      {
+        id: partyLeaderSourceId(site.slug),
+        url: leader.page.url,
+        title: `${site.name}の${leader.label}（代表者）`,
+        publisher: site.name,
+        retrievedAt: leader.retrievedOn,
+        // 中身は、読んだ肩書きと氏名（ページのほかの部分が変わっても、取得日を進めない）
+        raw: {
+          ...leader.raw,
+          contentSha256: digest({ title: leader.page.title, name: leader.page.name }),
+        },
+        licenseId: "party-site",
+      },
+    ]),
     input.prev.sources,
   );
   const sourceById = new Map(sources.map((s) => [s.id, s]));
 
   const parties: Party[] = [];
   const partyMemberships: PartyMembership[] = [];
+  const roles: Role[] = [];
   const listedAnywhere = new Set<string>();
-  for (const { site, pages } of input.lists) {
+  const prevPartyById = new Map(input.prev.parties.map((p) => [p.id, p]));
+  const prevRoleById = new Map(input.prev.roles.map((r) => [r.id, r]));
+  for (const { site, pages, leader } of input.lists) {
     const listName = partyListName(site.name);
     const pageSources = pages.map((p) => {
       const s = sourceById.get(partyListSourceId(site.slug, p.page.house));
@@ -210,6 +251,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const byKana = new Map<string, string>();
     /** 当てた人 → 一覧の表記（一覧の2人が同じ議員に当たったことに気づくため） */
     const listedAs = new Map<string, string>();
+    /** 一覧の表記（比べる形）→ 当てたいまの議員（代表者が一覧のだれかを決めるため） */
+    const servingByListedName = new Map<string, string>();
     for (const { p, s } of pageSources)
       for (const e of p.page.members) {
         const r = match(e, p.page.house, listName);
@@ -227,6 +270,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         listedAs.set(id, e.name);
         listed.set(id, s);
         if (r.byKana) byKana.set(id, e.name);
+        if (!r.c.former)
+          for (const n of [e.name, ...e.altNames]) servingByListedName.set(comparableName(n), id);
       }
     for (const id of listed.keys()) listedAnywhere.add(id);
     /** 載らなくなった人の終わりの日：その人の院のページ（院で分かれていなければ、ただ1つのページ）の取得日 */
@@ -301,6 +346,9 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
 
     const first = pageSources[0]?.s;
     if (!first) throw new Error(`一覧のページがない：${site.name}`);
+    const leaderSource = sourceById.get(partyLeaderSourceId(site.slug));
+    if (!leaderSource) throw new Error(`代表者の出典がない：${site.name}`);
+    const leaderValue = { title: leader.page.title, name: leader.page.name };
     parties.push({
       id: site.id,
       slug: site.slug,
@@ -308,10 +356,51 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       shortName: site.shortName,
       colorToken: site.colorToken,
       officialUrl: { value: site.officialUrl, sourceId: first.id },
-      // 代表者は、別に取り込む（まだ取り込んでいない）
-      leader: { value: null, sourceId: first.id, note: "代表者は、まだ取り込んでいません" },
+      leader: { value: leaderValue, sourceId: leaderSource.id },
       memberListSourceIds: pageSources.map(({ s }) => s.id),
     });
+    const before = prevPartyById.get(site.id)?.leader.value;
+    if (before && (before.title !== leaderValue.title || before.name !== leaderValue.name))
+      notes.push(
+        `${site.name}の代表者が変わった（${before.title} ${before.name} → ${leaderValue.title} ${leaderValue.name}）。党のサイトの代表者のページを確かめる`,
+      );
+
+    // 代表者がその党の一覧に載っているいまの議員なら、党の役職にする（一覧と同じ人に決める）
+    const leaderNames = [leader.page.name].map(comparableName);
+    const leaderPerson = leaderNames.map((n) => servingByListedName.get(n)).find(Boolean);
+    if (leaderPerson) {
+      const id = partyLeaderRoleId(site.slug, leaderPerson);
+      const prevRole = prevRoleById.get(id);
+      const same =
+        prevRole !== undefined && prevRole.to === null && prevRole.title === leaderValue.title;
+      roles.push({
+        id,
+        personId: leaderPerson,
+        kind: "party",
+        title: leaderValue.title,
+        orgId: site.id,
+        from: same && prevRole ? prevRole.from : leaderSource.retrievedAt,
+        to: null,
+        sourceId: leaderSource.id,
+        note:
+          same && prevRole?.note
+            ? prevRole.note
+            : `就任日ではなく、${leaderSource.title}で確かめた日`,
+      });
+      summary.push(
+        `${site.name} 代表者：${leaderValue.title} ${leaderValue.name}（一覧に載っている議員）`,
+      );
+    } else {
+      // 一覧に載っていないが、氏名が同じいまの議員がいれば、人が確かめる（一覧の表記と違う書き方のときなど）
+      const sameName = candidates.filter((c) => !c.former && leaderNames.includes(c.nameKey));
+      if (sameName.length > 0)
+        notes.push(
+          `${site.name}の代表者「${leaderValue.name}」は、${listName}に載っていないが、氏名が同じ議員（${sameName.map((c) => c.person.id).join("、")}）がいる。党の役職は作らなかったので確かめる`,
+        );
+      summary.push(
+        `${site.name} 代表者：${leaderValue.title} ${leaderValue.name}（一覧に載っている議員ではないので、党の役職は作らない）`,
+      );
+    }
   }
 
   // 終わった所属が、今回は作らなかった出典（一覧のページの分け方が変わったときなど）を指していれば、前回の出典を残す
@@ -353,5 +442,5 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         .join("、")}）`,
     );
 
-  return { parties, partyMemberships, sources, problems, notes, summary };
+  return { parties, partyMemberships, roles, sources, problems, notes, summary };
 }
