@@ -8,6 +8,8 @@
 
 /** 日本国憲法（e-Gov 法令検索） */
 export const CONSTITUTION_URL = "https://laws.e-gov.go.jp/law/321CONSTITUTION";
+/** 条文を e-Gov 法令検索（法令 API）で確かめた日 */
+export const CONSTITUTION_CHECKED_ON = "2026-12-12";
 
 export interface SeatThreshold {
   id: "majority" | "repass" | "amendment";
@@ -37,7 +39,8 @@ export function seatThresholds(total: number, isShugiin: boolean): SeatThreshold
     {
       id: "majority",
       label: "本会議の議決",
-      requirement: "出席議員の過半数",
+      // 条文は「この憲法に特別の定のある場合を除いては」。除名・資格争訟・秘密会は出席議員の3分の2以上
+      requirement: "出席議員の過半数（憲法に特別の定めがある場合を除く）",
       assumption: "全員が出席したとき",
       article: "日本国憲法第56条第2項",
       seats: majorityOf(total),
@@ -57,7 +60,7 @@ export function seatThresholds(total: number, isShugiin: boolean): SeatThreshold
     {
       id: "amendment",
       label: "憲法改正の発議",
-      requirement: "総議員の3分の2以上",
+      requirement: "各議院の総議員の3分の2以上",
       assumption: "総議員を定数とみたとき",
       article: "日本国憲法第96条第1項",
       seats: twoThirdsOf(total),
@@ -65,8 +68,8 @@ export function seatThresholds(total: number, isShugiin: boolean): SeatThreshold
   ];
 }
 
-/** 選んだ会派の合計と、基準との差の文（色や良し悪しの言葉は使わない） */
+/** 選んだ会派の合計と、基準との差の文（色や良し悪しの言葉は使わず、多い・少ないを同じ形で書く） */
 export function gapText(sum: number, seats: number): string {
-  if (sum === seats) return `${seats}とちょうど同じ`;
-  return sum < seats ? `${seats}まであと${seats - sum}` : `${seats}より${sum - seats}多い`;
+  if (sum === seats) return `${seats}と同じ`;
+  return sum < seats ? `${seats}より${seats - sum}少ない` : `${seats}より${sum - seats}多い`;
 }

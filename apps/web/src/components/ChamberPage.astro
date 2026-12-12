@@ -281,7 +281,12 @@ const breadcrumbs = [
       </section>
     </div>
 
-    {isAll && <SeatThresholds chamber={chamber} view={view} c={c} seatSourceId={seatSourceId} />}
+    {
+      // 憲法の基準なので、国会の院のときだけ
+      isAll && chamber.assemblyId === "kokkai" && (
+        <SeatThresholds chamber={chamber} view={view} c={c} seatSourceId={seatSourceId} />
+      )
+    }
 
     <section class="card" id="members" aria-labelledby="members-h">
       <h2 id="members-h" class="card-title">

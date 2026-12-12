@@ -7,7 +7,12 @@
 import type { Chamber } from "@gikai-lens/schema";
 import type { ChamberView } from "../lib/chamber-view.ts";
 import type { Citations } from "../lib/citations.ts";
-import { CONSTITUTION_URL, seatThresholds } from "../lib/seat-thresholds.ts";
+import { formatDate } from "../lib/format.ts";
+import {
+  CONSTITUTION_CHECKED_ON,
+  CONSTITUTION_URL,
+  seatThresholds,
+} from "../lib/seat-thresholds.ts";
 import Cite from "./Cite.astro";
 
 interface Props {
@@ -31,7 +36,7 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
       <thead>
         <tr>
           <th scope="col">基準</th>
-          <th scope="col" class="num">議席数の目安</th>
+          <th scope="col" class="seats">議席数の目安</th>
           <th scope="col">根拠</th>
         </tr>
       </thead>
@@ -43,11 +48,11 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
                 {t.label}
                 <span class="sub small requirement">{t.requirement}</span>
               </th>
-              <td class="num">
-                {t.seats}
-                <span class="sub small">（{t.assumption}）</span>
+              <td class="seats" data-th="議席数の目安">
+                <span class="num">{t.seats}</span>
+                <span class="sub small assumption">{t.assumption}</span>
               </td>
-              <td>
+              <td data-th="根拠">
                 <a href={CONSTITUTION_URL} rel="noopener">
                   {t.article}
                 </a>
@@ -58,6 +63,9 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
       </tbody>
     </table>
   </div>
+  <p class="small sub">
+    条文は、e-Gov 法令検索の日本国憲法（{formatDate(CONSTITUTION_CHECKED_ON)}確認）によります。
+  </p>
 
   <div class="picker" data-picker hidden>
     <fieldset>
@@ -82,7 +90,7 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
       <ul class="gaps small" data-picker-gaps></ul>
     </div>
     <p class="small sub">
-      会派の人数は「会派別の人数」と同じです。選んだ会派はページの URL に入るので、そのまま共有できます。
+      合計は、選んだ会派の人数を足したもので、採決の結果を表すものではありません。会派の人数は「会派別の人数」と同じです。選んだ会派はページの URL に入るので、そのまま共有できます。
     </p>
   </div>
 </section>
@@ -156,14 +164,47 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
   .thresholds tbody th {
     font-weight: 600;
   }
-  .thresholds .num {
+  .thresholds .seats {
     text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
-  .requirement {
+  .thresholds .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .requirement,
+  .assumption {
     display: block;
     font-weight: 400;
+  }
+  /* 狭い画面では、行ごとに縦に並べる（列が細くなって折れ続けないように） */
+  @media (max-width: 599px) {
+    .thresholds thead {
+      display: none;
+    }
+    .thresholds tr,
+    .thresholds th,
+    .thresholds td {
+      display: block;
+      padding: 0;
+      border: none;
+    }
+    .thresholds tr {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .thresholds td {
+      text-align: left;
+      margin-top: 4px;
+    }
+    .thresholds td::before {
+      content: attr(data-th) "：";
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+    .thresholds .assumption {
+      display: inline;
+      margin-left: 6px;
+    }
   }
   .picker {
     margin-top: 16px;
