@@ -351,7 +351,6 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     if (!first) throw new Error(`一覧のページがない：${site.name}`);
     const leaderSource = sourceById.get(partyLeaderSourceId(site.slug));
     if (!leaderSource) throw new Error(`代表者の出典がない：${site.name}`);
-    // 前回と肩書きが同じで、氏名が空白や字体だけの違いなら、前回の表記のままにする（変わったとみない）
     // 氏名はページの表記のまま入れる（空白や字体だけが変わったときも、新しい表記にする）
     const before = prevPartyById.get(site.id)?.leader.value;
     const leaderValue = { title: leader.page.title, name: leader.page.name };

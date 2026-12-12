@@ -168,6 +168,10 @@ describe("党の代表者を読む", () => {
       expect(() =>
         parseKomeiLeader(`<table><tr><th>代表</th><td>${word}</td></tr></table>`, U),
       ).toThrow("氏名を読めません");
+    // 空白なしで書いた氏名に「予定」が含まれても止めない
+    expect(parseKomeiLeader("<table><tr><th>代表</th><td>伊予定夫</td></tr></table>", U).name).toBe(
+      "伊予定夫",
+    );
   });
 
   it("チームみらい・社民：肩書きのすぐあとの氏名だけを読む（あいだに別の人の欄があれば読まない）", () => {
