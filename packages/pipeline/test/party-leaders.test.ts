@@ -145,6 +145,26 @@ describe("党の代表者を読む", () => {
     expect(parseRikkenLeader(html, U)).toEqual({ title: "代表", name: "架空一郎", kana: null });
   });
 
+  it("氏名が空・「空席」などなら止める（空の氏名を政党のデータに入れない）", () => {
+    expect(() => parseKomeiLeader("<table><tr><th>代表</th><td></td></tr></table>", U)).toThrow(
+      "「代表」の氏名を読めません",
+    );
+    expect(() => parseKomeiLeader("<table><tr><th>代表</th><td>空席</td></tr></table>", U)).toThrow(
+      "空席",
+    );
+    expect(() => parseJiminLeader(JSON.stringify([{ post: "総裁" }]), U)).toThrow(
+      "氏名を読めません",
+    );
+    expect(() => parseKyosanLeader("<p>幹部会委員長 ―<br /></p>", U)).toThrow("氏名を読めません");
+  });
+
+  it("チームみらい・社民：肩書きのすぐあとの氏名だけを読む（あいだに別の人の欄があれば読まない）", () => {
+    const mirai = `<span class="hero-leader-title">党首</span></span><p>準備中</p><span class="hero-leader-title">幹事長</span></span><h2 class="hero-leader-name">見本 花子</h2>`;
+    expect(() => parseMiraiLeader(mirai, U)).toThrow("見つかりません");
+    const shamin = `<div class="member"><div class="elect-info"><span class="elected-times">現1期<strong>・党首</strong></span></div></div><div class="member"><div class="elect-info"><span class="elected-times">現1期</span></div><div class="member-name"><span class="name-kan x">見本花子</span> <span class="name-ruby x">みほん はなこ</span></div></div>`;
+    expect(() => parseShaminLeader(shamin, U)).toThrow("見つかりません");
+  });
+
   it("どの党も代表者の読み方を持ち、一覧と同じページから読む党は追加の取得をしない", async () => {
     for (const s of PARTY_SITES) expect(s.leader.label).not.toBe("");
     // 一覧と同じページから読む党（いのち・社民・みらい・民主改革の会）は、一覧の URL だけを取得する

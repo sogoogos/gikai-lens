@@ -183,7 +183,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     },
     // 代表は、一覧のページが読み込む2つ目の JSON の「ボードメンバー」にある
     leader: {
-      label: "参政党の議員",
+      label: "議員",
       read: async (get) => {
         const url = "https://sanseito.jp/member/";
         const [, secondary] = sanseiJsonUrls(await get(url), url);

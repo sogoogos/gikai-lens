@@ -22,11 +22,17 @@ export interface LeaderPage extends LeaderRead {
 }
 
 const squeeze = (s: string) => cellText(s).replace(/\s+/g, " ").trim();
-const leader = (title: string, name: string, kana: string | null = null): LeaderRead => ({
-  title,
-  name: squeeze(name),
-  kana: kana === null || squeeze(kana) === "" ? null : squeeze(kana),
-});
+/** 氏名の欄にあっても、人の名前ではない語（党首が交代する時期の空席など） */
+const NOT_A_NAME = /^(空席|欠員|未定|不在|調整中|[-‐－―—ー─・…\s]*)$/;
+/** 読んだ代表者。氏名が空・「空席」などなら止める（空の氏名を政党のデータに入れない） */
+const leader = (title: string, name: string, kana: string | null, url: string): LeaderRead => {
+  const n = squeeze(name);
+  if (NOT_A_NAME.test(n))
+    throw new Error(
+      `「${title}」の氏名を読めません（「${n}」。空席か、ページの作りが変わった）: ${url}`,
+    );
+  return { title, name: n, kana: kana === null || squeeze(kana) === "" ? null : squeeze(kana) };
+};
 
 /** ちょうど1人のときだけ返す */
 function single(found: LeaderRead[], what: string, url: string): LeaderRead {
@@ -49,7 +55,7 @@ export function parseInochiLeader(html: string, url: string): LeaderRead {
       ...part.matchAll(
         /<p class="member-link-hover[^"]*"><a [^>]*>\s*<strong>([\s\S]*?)<\/strong>[\s　]*（([\s\S]*?)）\s*<\/a><\/p>/g,
       ),
-    ].map((m) => leader("代表", m[1] ?? "", m[2] ?? "")),
+    ].map((m) => leader("代表", m[1] ?? "", m[2] ?? "", url)),
     "「代表」の欄の人",
     url,
   );
@@ -59,7 +65,7 @@ export function parseInochiLeader(html: string, url: string): LeaderRead {
 export function parseKomeiLeader(html: string, url: string): LeaderRead {
   return single(
     [...html.matchAll(/<th>\s*代表\s*<\/th>\s*<td>([\s\S]*?)<\/td>/g)].map((m) =>
-      leader("代表", m[1] ?? ""),
+      leader("代表", m[1] ?? "", null, url),
     ),
     "党概要の表の「代表」",
     url,
@@ -75,7 +81,7 @@ export function parseKokuminLeader(html: string, url: string): LeaderRead {
   const part = end < 0 ? rest : rest.slice(0, end);
   return single(
     [...part.matchAll(/<dt>\s*代表\s*<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) =>
-      leader("代表", m[1] ?? ""),
+      leader("代表", m[1] ?? "", null, url),
     ),
     "執行役員の「代表」",
     url,
@@ -94,7 +100,7 @@ export function parseSanseiLeader(secondary: string, url: string): LeaderRead {
           typeof r.役職 === "string" &&
           r.役職.split(/[、,]/).some((t) => t.trim() === "党代表"),
       )
-      .map((r) => leader("党代表", typeof r.名前大 === "string" ? r.名前大 : "")),
+      .map((r) => leader("党代表", typeof r.名前大 === "string" ? r.名前大 : "", null, url)),
     "ボードメンバーの「党代表」",
     url,
   );
@@ -105,9 +111,10 @@ export function parseShaminLeader(html: string, url: string): LeaderRead {
   return single(
     [
       ...html.matchAll(
-        /<span class="elected-times">[^<]*<strong>・党首<\/strong><\/span>[\s\S]*?<span class="name-kan[^"]*">([\s\S]*?)<\/span>\s*<span class="name-ruby[^"]*">([\s\S]*?)<\/span>/g,
+        // 同じカードの中（当選回数の欄のすぐあとの氏名の欄）だけ
+        /<span class="elected-times">[^<]*<strong>・党首<\/strong><\/span>\s*<\/div>\s*<div class="member-name">\s*<span class="name-kan[^"]*">([^<]*)<\/span>\s*<span class="name-ruby[^"]*">([^<]*)<\/span>/g,
       ),
-    ].map((m) => leader("党首", m[1] ?? "", m[2] ?? "")),
+    ].map((m) => leader("党首", m[1] ?? "", m[2] ?? "", url)),
     "「党首」とある人",
     url,
   );
@@ -125,6 +132,7 @@ export function parseJiminLeader(json: string, url: string): LeaderRead {
           "総裁",
           typeof r.name === "string" ? r.name : "",
           typeof r.kana_split === "string" ? r.kana_split : null,
+          url,
         ),
       ),
     "党役員の「総裁」",
@@ -137,11 +145,12 @@ export function parseMiraiLeader(html: string, url: string): LeaderRead {
   return single(
     [
       ...html.matchAll(
-        /<span class="hero-leader-title">([\s\S]*?)<\/span>[\s\S]*?<h2 class="hero-leader-name">([\s\S]*?)<\/h2>/g,
+        // 肩書きの欄のすぐあとの氏名の欄だけ（あいだに別の肩書きが来る形は読まない）
+        /<span class="hero-leader-title">([^<]*)<\/span>(?:\s*<\/span>)*\s*<h2 class="hero-leader-name">([^<]*)<\/h2>/g,
       ),
     ]
       .filter((m) => squeeze(m[1] ?? "") === "党首")
-      .map((m) => leader("党首", m[2] ?? "")),
+      .map((m) => leader("党首", m[2] ?? "", null, url)),
     "トップページの「党首」",
     url,
   );
@@ -173,7 +182,7 @@ export function parseChudoLeader(html: string, url: string): LeaderRead {
     throw new Error(`プロフィールの「役職」の欄が「中道改革連合 代表」ではありません: ${url}`);
   const title = /<title>([^<]*?)\s*\(([^)]*)\)\s*\|/.exec(html);
   if (!title) throw new Error(`プロフィールの題名から氏名を読めません: ${url}`);
-  return leader("代表", title[1] ?? "", title[2] ?? "");
+  return leader("代表", title[1] ?? "", title[2] ?? "", url);
 }
 
 /** 日本維新の会：役員・議員のページの「常任役員」の欄で、役職の欄の1つ目が「代表」の人 */
@@ -189,7 +198,7 @@ export function parseIshinLeader(html: string, url: string): LeaderRead {
         const block = /<li class="block">([\s\S]*?)<\/li>/.exec(m[3] ?? "")?.[1] ?? "";
         return squeeze(block.split(/<br\s*\/?>/)[0] ?? "") === "代表";
       })
-      .map((m) => leader("代表", m[1] ?? "", m[2] ?? "")),
+      .map((m) => leader("代表", m[1] ?? "", m[2] ?? "", url)),
     "常任役員の「代表」",
     url,
   );
@@ -199,7 +208,7 @@ export function parseIshinLeader(html: string, url: string): LeaderRead {
 export function parseKyosanLeader(html: string, url: string): LeaderRead {
   return single(
     [...html.matchAll(/幹部会委員長[ 　]+○?([^<\s、（]+)\s*<br/g)].map((m) =>
-      leader("幹部会委員長", m[1] ?? ""),
+      leader("幹部会委員長", m[1] ?? "", null, url),
     ),
     "「幹部会委員長」",
     url,
@@ -215,7 +224,7 @@ export function parseHoshuLeader(html: string, url: string): LeaderRead {
           .split("・")
           .includes("代表"),
       )
-      .map((m) => leader("代表", m[2] ?? "")),
+      .map((m) => leader("代表", m[2] ?? "", null, url)),
     "肩書きが「代表」の人",
     url,
   );
@@ -232,7 +241,7 @@ export function parseMinshuKaikakuLeader(html: string, url: string): LeaderRead 
       const m = /^(.+?)（([ぁ-ゖー]+)・([ぁ-ゖー]+)）$/.exec(heading);
       const role = /役職：([^<]*)/.exec(part)?.[1] ?? "";
       if (!m || !role.split(/[・、,]/).some((t) => t.trim() === "代表")) return [];
-      return [leader("代表", m[1] ?? "", `${m[2]} ${m[3]}`)];
+      return [leader("代表", m[1] ?? "", `${m[2]} ${m[3]}`, url)];
     }),
     "「役職：代表」の人",
     url,
@@ -249,7 +258,9 @@ export function parseRikkenLeader(html: string, url: string): LeaderRead {
       const cells = [...(row[1] ?? "").matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) =>
         squeeze(c[1] ?? ""),
       );
-      return cells[0] === "代表" && cells.length >= 2 ? [leader("代表", cells.at(-1) ?? "")] : [];
+      return cells[0] === "代表" && cells.length >= 2
+        ? [leader("代表", cells.at(-1) ?? "", null, url)]
+        : [];
     }),
     "執行役員の表の「代表」",
     url,

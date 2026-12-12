@@ -567,6 +567,87 @@ describe("党の代表者", () => {
     ]);
   });
 
+  it("一覧の表記が違っても、議員の氏名か読みで決める。同じ党に同姓同名の2人がいれば決めずに注意に出す", () => {
+    // 一覧は「かくう 一郎」、代表者のページは「架空 一郎」
+    const kana = buildPartyLists(
+      input(
+        [page([listed("かくう 一郎", "かくう いちろう", "衆議院")], null)],
+        {},
+        leaderPage("架空 一郎"),
+      ),
+    );
+    expect(kana.roles.map((r) => r.personId)).toEqual(["m1"]);
+    expect(kana.notes.filter((n) => n.includes("代表者"))).toEqual([]);
+    // 衆参の一覧に同姓同名の2人（m1・m5）
+    const homonym = buildPartyLists(
+      input(
+        [
+          page([listed("架空 一郎", null, "衆議院")], "衆議院"),
+          page([listed("架空 一郎", null, "参議院")], "参議院"),
+        ],
+        {},
+        leaderPage("架空 一郎"),
+      ),
+    );
+    expect(homonym.problems).toEqual([]);
+    expect(homonym.roles).toEqual([]);
+    expect(homonym.notes).toEqual([
+      "A党の代表者「架空 一郎」に当たる議員がA党の所属国会議員の一覧に2人（m1、m5）いて決められないので、党の役職は作らなかった。確かめる",
+    ]);
+  });
+
+  it("空白などの表記だけの違いでは、代表者が変わったとみない（前回の表記のまま、出典の取得日も進めない）", () => {
+    const first = buildPartyLists(
+      input([listPage("2026-12-12")], {}, leaderPage("架空 一郎", "代表", "2026-12-12")),
+    );
+    const prev = {
+      parties: first.parties,
+      partyMemberships: first.partyMemberships,
+      sources: first.sources,
+      roles: first.roles,
+    };
+    const spaced = buildPartyLists(
+      input([listPage("2026-12-20")], prev, leaderPage("架空一郎", "代表", "2026-12-20")),
+    );
+    expect(spaced.parties[0]?.leader.value).toEqual({ title: "代表", name: "架空 一郎" });
+    expect(spaced.notes).toEqual([]);
+    expect(spaced.sources.find((s) => s.id === "src-party-a-leader")?.retrievedAt).toBe(
+      "2026-12-12",
+    );
+  });
+
+  it("国会議員でなかった代表者が、あとで議員として一覧に載ったら、役職はその日から始める", () => {
+    const people = [...PEOPLE, person("m6", "党外 太郎", "とうがい たろう")];
+    const first = buildPartyLists({
+      ...input([listPage("2026-12-12")], {}, leaderPage("党外 太郎", "代表", "2026-12-12")),
+      people,
+    });
+    expect(first.roles).toEqual([]);
+    const next = buildPartyLists({
+      ...input(
+        [
+          page(
+            [listed("架空 一郎", null, "衆議院"), listed("党外 太郎", null, "衆議院")],
+            null,
+            "2026-12-20",
+          ),
+        ],
+        {
+          parties: first.parties,
+          partyMemberships: first.partyMemberships,
+          sources: first.sources,
+          roles: first.roles,
+        },
+        leaderPage("党外 太郎", "代表", "2026-12-20"),
+      ),
+      people,
+      memberships: [...MEMBERSHIPS, membership("m6", "衆議院")],
+    });
+    // 代表者のページの取得日は前回のまま（2026-12-12）だが、役職は一覧に載った日から
+    expect(next.sources.find((s) => s.id === "src-party-a-leader")?.retrievedAt).toBe("2026-12-12");
+    expect(next.roles.map((r) => [r.personId, r.from])).toEqual([["m6", "2026-12-20"]]);
+  });
+
   it("同じ代表者なら役職の始まりの日と出典の取得日は前回のまま。代表者が変われば注意に出し、新しい役職にする", () => {
     const first = buildPartyLists(
       input([listPage("2026-12-12")], {}, leaderPage("架空 一郎", "代表", "2026-12-12")),
