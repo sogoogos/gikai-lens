@@ -782,9 +782,9 @@ if (droppedReports > 0)
 const fundReportSourceIds = new Set(fundReports.map((r) => r.sourceId));
 const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSourceIds.has(s.id));
 
-// 10e. 政党への所属（政党の公式サイトの所属国会議員の一覧。決定事項33）。
+// 10e. 政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ。決定事項33）。
 //      利用条件の問い合わせの返事を待っている党があるあいだは取得しない。失敗しても止めず、前回のデータのまま進む
-console.log("\n政党への所属（政党の公式サイトの所属国会議員の一覧）：");
+console.log("\n政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ）：");
 const party = await buildPartyListsOrKeepPrevious(
   fetcher,
   repoRoot,
@@ -798,6 +798,7 @@ const party = await buildPartyListsOrKeepPrevious(
         parties: prevDs.parties,
         partyMemberships: prevDs.partyMemberships,
         sources: prevDs.sources,
+        roles: prevDs.roles,
       }
     : null,
 );
@@ -852,6 +853,7 @@ const assembled = assembleKokkaiDataset({
       ...cab.roles,
       ...iin.roles,
       ...san.committees.roles,
+      ...party.roles,
     ],
     speechStats: sp.speechStats,
     parties: party.parties,

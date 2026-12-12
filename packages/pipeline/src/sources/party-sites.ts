@@ -8,6 +8,24 @@
  */
 import type { ColorToken } from "@gikai-lens/schema";
 import {
+  chudoLeaderPageUrl,
+  type LeaderPage,
+  type LeaderRead,
+  parseChudoLeader,
+  parseHoshuLeader,
+  parseInochiLeader,
+  parseIshinLeader,
+  parseJiminLeader,
+  parseKokuminLeader,
+  parseKomeiLeader,
+  parseKyosanLeader,
+  parseMinshuKaikakuLeader,
+  parseMiraiLeader,
+  parseRikkenLeader,
+  parseSanseiLeader,
+  parseShaminLeader,
+} from "./party-leaders.ts";
+import {
   type GetText,
   type House,
   type ListPage,
@@ -55,6 +73,8 @@ export interface PartySite {
   terms: PartyTerms;
   /** 一覧を読む（ページの数は党による） */
   read: (get: GetText) => Promise<ListPage[]>;
+  /** 代表者（党首）を読む。label は出典の題名に使うページの名前 */
+  leader: { label: string; read: (get: GetText) => Promise<LeaderPage> };
 }
 
 const DEFAULT_INTERVAL = 3000;
@@ -81,6 +101,16 @@ const onePage =
     { url, house: null, rawUrl: url, members: parse(await get(url), url) },
   ];
 
+/** 1つのページから代表者を読む党（一覧と同じページのこともある。取得は1日1回で、同じ日は使い回す） */
+const leaderOn = (
+  label: string,
+  url: string,
+  parse: (html: string, url: string) => LeaderRead,
+): PartySite["leader"] => ({
+  label,
+  read: async (get) => ({ url, rawUrl: url, ...parse(await get(url), url) }),
+});
+
 export const PARTY_SITES: readonly PartySite[] = [
   {
     id: "party-inochi",
@@ -93,6 +123,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     minIntervalMs: DEFAULT_INTERVAL,
     terms: { status: "none" },
     read: onePage("https://inochinoto.jp/member/", parseInochiPage),
+    leader: leaderOn("所属構成員", "https://inochinoto.jp/member/", parseInochiLeader),
   },
   {
     id: "party-komei",
@@ -112,6 +143,7 @@ export const PARTY_SITES: readonly PartySite[] = [
       },
       parseKomeiResult,
     ),
+    leader: leaderOn("党概要", "https://www.komei.or.jp/about/outline/", parseKomeiLeader),
   },
   {
     id: "party-kokumin",
@@ -130,6 +162,7 @@ export const PARTY_SITES: readonly PartySite[] = [
       },
       parseKokuminPage,
     ),
+    leader: leaderOn("党役員", "https://new-kokumin.jp/about/board-member", parseKokuminLeader),
   },
   {
     id: "party-sansei",
@@ -148,6 +181,15 @@ export const PARTY_SITES: readonly PartySite[] = [
       const members = parseSanseiJson(await get(primary), await get(secondary), url);
       return [{ url, house: null, rawUrl: primary, members }];
     },
+    // 代表は、一覧のページが読み込む2つ目の JSON の「ボードメンバー」にある
+    leader: {
+      label: "議員",
+      read: async (get) => {
+        const url = "https://sanseito.jp/member/";
+        const [, secondary] = sanseiJsonUrls(await get(url), url);
+        return { url, rawUrl: secondary, ...parseSanseiLeader(await get(secondary), secondary) };
+      },
+    },
   },
   {
     id: "party-shamin",
@@ -160,6 +202,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     minIntervalMs: DEFAULT_INTERVAL,
     terms: { status: "none" },
     read: onePage("https://sdp.or.jp/member/", parseShaminPage),
+    leader: leaderOn("国会議員情報など", "https://sdp.or.jp/member/", parseShaminLeader),
   },
   {
     id: "party-jimin",
@@ -177,6 +220,15 @@ export const PARTY_SITES: readonly PartySite[] = [
       const json = "https://www.jimin.jp/member/data/member.json";
       return [{ url, house: null, rawUrl: json, members: parseJiminJson(await get(json), json) }];
     },
+    // 党役員のページも、スクリプトで JSON を読み込んで表示する
+    leader: {
+      label: "党役員",
+      read: async (get) => {
+        const url = "https://www.jimin.jp/member/officer/";
+        const json = "https://www.jimin.jp/member/data/officer.json";
+        return { url, rawUrl: json, ...parseJiminLeader(await get(json), json) };
+      },
+    },
   },
   {
     id: "party-mirai",
@@ -190,6 +242,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     terms: { status: "none" },
     // 一覧のページはなく、トップページの「国会議員団」の欄に衆参の議員が載っている
     read: onePage("https://team-mir.ai/", parseMiraiTop),
+    leader: leaderOn("トップページ", "https://team-mir.ai/", parseMiraiLeader),
   },
   {
     id: "party-chudo",
@@ -203,6 +256,15 @@ export const PARTY_SITES: readonly PartySite[] = [
     minIntervalMs: 10_000,
     terms: { status: "none" },
     read: onePage("https://craj.jp/members/", parseChudoPage),
+    // 党の基本情報のページに代表はない。メニューの「所属議員・役員」が代表のプロフィールのページを指す
+    leader: {
+      label: "代表のプロフィール",
+      read: async (get) => {
+        const list = "https://craj.jp/members/";
+        const url = chudoLeaderPageUrl(await get(list), list);
+        return { url, rawUrl: url, ...parseChudoLeader(await get(url), url) };
+      },
+    },
   },
   {
     id: "party-ishin",
@@ -222,6 +284,7 @@ export const PARTY_SITES: readonly PartySite[] = [
       },
       parseIshinPage,
     ),
+    leader: leaderOn("役員・議員", "https://o-ishin.jp/member/directorate/", parseIshinLeader),
   },
   {
     id: "party-kyosan",
@@ -234,6 +297,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     minIntervalMs: DEFAULT_INTERVAL,
     terms: { status: "pending", inquiredOn: "2026-12-11" },
     read: onePage("https://www.jcp.or.jp/giin/", parseKyosanGiin),
+    leader: leaderOn("中央委員会の機構と人事", "https://www.jcp.or.jp/yakuin/", parseKyosanLeader),
   },
   {
     id: "party-hoshu",
@@ -246,6 +310,7 @@ export const PARTY_SITES: readonly PartySite[] = [
     minIntervalMs: DEFAULT_INTERVAL,
     terms: { status: "none" },
     read: onePage("https://hoshuto.jp/member/parliament/", parseHoshuPage),
+    leader: leaderOn("メンバー", "https://hoshuto.jp/member/", parseHoshuLeader),
   },
   {
     id: "party-minshu-kaikaku",
@@ -265,6 +330,11 @@ export const PARTY_SITES: readonly PartySite[] = [
     },
     // 独自のサイトはなく、公式の note の記事「議員紹介」が所属議員の一覧
     read: onePage("https://note.com/drp_japan2026/n/na56baf0ab77f", parseMinshuKaikakuNote),
+    leader: leaderOn(
+      "議員紹介",
+      "https://note.com/drp_japan2026/n/na56baf0ab77f",
+      parseMinshuKaikakuLeader,
+    ),
   },
   {
     id: "party-rikken",
@@ -290,6 +360,7 @@ export const PARTY_SITES: readonly PartySite[] = [
       }
       return out;
     },
+    leader: leaderOn("党役員", "https://cdp-japan.jp/about/officers", parseRikkenLeader),
   },
 ];
 
