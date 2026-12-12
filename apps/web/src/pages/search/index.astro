@@ -66,11 +66,17 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
   const load = () => {
     // ビルド後に Pagefind が生成するファイル（開発サーバーでは存在しない）
     const url = "/pagefind/pagefind.js";
-    pagefind ??= import(/* @vite-ignore */ url).then(async (pf: Pagefind) => {
-      // termSimilarity を上げて、「第3区」で「第32区」より「第3区」が上に来るようにする
-      await pf.options({ excerptLength: 24, ranking: { termSimilarity: 8 } });
-      return pf;
-    });
+    pagefind ??= import(/* @vite-ignore */ url)
+      .then(async (pf: Pagefind) => {
+        // termSimilarity を上げて、「第3区」で「第32区」より「第3区」が上に来るようにする
+        await pf.options({ excerptLength: 24, ranking: { termSimilarity: 8 } });
+        return pf;
+      })
+      .catch((e: unknown) => {
+        // 失敗を持ち続けず、次の検索で読み直す
+        pagefind = null;
+        throw e;
+      });
     return pagefind;
   };
 
@@ -78,8 +84,15 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
   let titles: Promise<SearchEntry[]> | null = null;
   const loadTitles = () => {
     titles ??= fetch("/search-titles.json")
-      .then((r) => (r.ok ? (r.json() as Promise<SearchEntry[]>) : []))
-      .catch(() => []);
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<SearchEntry[]>;
+      })
+      .catch(() => {
+        // 失敗を持ち続けず、次の検索で読み直す（この検索は Pagefind の結果だけで並べる）
+        titles = null;
+        return [];
+      });
     return titles;
   };
 
@@ -113,6 +126,8 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
       return;
     }
     status.textContent = "検索中…";
+    // Pagefind と題名の索引を同時に読み込む（ヘッダーの検索欄から来たときは、入力欄に入らずに始まる）
+    const pfLoading = load().catch(() => null);
     const entries = await loadTitles();
     // 氏名・読み・選挙区名などがそのまま合うもの、語で始まるものを先に並べる（#109）
     const hits = rankSearchEntries(entries, q);
@@ -121,7 +136,8 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
     let results: PagefindResult[] = [];
     let pagefindFailed = false;
     try {
-      const pf = await load();
+      const pf = await pfLoading;
+      if (!pf) throw new Error("Pagefind を読み込めない");
       const filters = hits.length > 0 ? { u: { none: hits.map((e) => e.url) } } : undefined;
       ({ results } = await pf.search(q, filters ? { filters } : undefined));
     } catch {
@@ -134,6 +150,10 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
     } catch {
       pagefindFailed = true;
     }
+    // 絞り込みの索引を読めなかったときは、Pagefind が絞り込まずに返すので、読み込んだ分を URL でも除く
+    const first = new Set(hits.map((e) => e.url));
+    const overlap = items.filter((item) => first.has(item.url)).length;
+    items = items.filter((item) => !first.has(item.url));
     if (seq !== latest) return;
     list.append(
       ...shownHits.map((e) => row(e.url, e.title, e.sub, null)),
@@ -142,7 +162,7 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
         return row(item.url, item.meta.title ?? e?.title ?? item.url, e ? e.sub : null, item.excerpt);
       }),
     );
-    const total = hits.length + results.length;
+    const total = hits.length + results.length - overlap;
     if (pagefindFailed)
       status.textContent =
         hits.length === 0
