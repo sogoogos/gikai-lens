@@ -10802,17 +10802,6 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
-    "id": "role-sangiin-naikaku-m486",
-    "personId": "m486",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-naikaku",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-naikaku",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
-  },
-  {
     "id": "role-sangiin-naikaku-m499",
     "personId": "m499",
     "kind": "committee",
@@ -10855,6 +10844,17 @@
     "to": null,
     "sourceId": "src-sangiin-iin-naikaku",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
+  },
+  {
+    "id": "role-sangiin-naikaku-m690",
+    "personId": "m690",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-naikaku",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-naikaku",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
   },
   {
     "id": "role-sangiin-naikaku-m484",
@@ -11539,6 +11539,17 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
+    "id": "role-sangiin-gaiko-boei-m528",
+    "personId": "m528",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-gaiko-boei",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-gaiko-boei",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
+  },
+  {
     "id": "role-sangiin-gaiko-boei-m563",
     "personId": "m563",
     "kind": "committee",
@@ -11592,17 +11603,6 @@
     "to": null,
     "sourceId": "src-sangiin-iin-gaiko-boei",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-gaiko-boei-m673",
-    "personId": "m673",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-gaiko-boei",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-gaiko-boei",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
   },
   {
     "id": "role-sangiin-gaiko-boei-m702",
@@ -12067,17 +12067,6 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
-    "id": "role-sangiin-bunkyo-kagaku-m529",
-    "personId": "m529",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-bunkyo-kagaku",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-bunkyo-kagaku",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
-  },
-  {
     "id": "role-sangiin-bunkyo-kagaku-m531",
     "personId": "m531",
     "kind": "committee",
@@ -12087,6 +12076,17 @@
     "to": null,
     "sourceId": "src-sangiin-iin-bunkyo-kagaku",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
+  },
+  {
+    "id": "role-sangiin-bunkyo-kagaku-m581",
+    "personId": "m581",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-bunkyo-kagaku",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-bunkyo-kagaku",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
   },
   {
     "id": "role-sangiin-bunkyo-kagaku-m586",
@@ -12276,6 +12276,17 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
+    "id": "role-sangiin-kosei-rodo-m486",
+    "personId": "m486",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-kosei-rodo",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-kosei-rodo",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
+  },
+  {
     "id": "role-sangiin-kosei-rodo-m519",
     "personId": "m519",
     "kind": "committee",
@@ -12329,17 +12340,6 @@
     "to": null,
     "sourceId": "src-sangiin-iin-kosei-rodo",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-kosei-rodo-m690",
-    "personId": "m690",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-kosei-rodo",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-kosei-rodo",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
   },
   {
     "id": "role-sangiin-kosei-rodo-m693",
@@ -12804,6 +12804,17 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
+    "id": "role-sangiin-keizai-sangyo-m529",
+    "personId": "m529",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-keizai-sangyo",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-keizai-sangyo",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
+  },
+  {
     "id": "role-sangiin-keizai-sangyo-m534",
     "personId": "m534",
     "kind": "committee",
@@ -12813,17 +12824,6 @@
     "to": null,
     "sourceId": "src-sangiin-iin-keizai-sangyo",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-keizai-sangyo-m581",
-    "personId": "m581",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-keizai-sangyo",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-keizai-sangyo",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
   },
   {
     "id": "role-sangiin-keizai-sangyo-m631",
@@ -13035,17 +13035,6 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
-    "id": "role-sangiin-kokudo-kotsu-m528",
-    "personId": "m528",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-kokudo-kotsu",
-    "from": "2026-12-10",
-    "to": null,
-    "sourceId": "src-sangiin-iin-kokudo-kotsu",
-    "note": "就任日ではなく、委員名簿（2026-12-10現在）で確かめた日"
-  },
-  {
     "id": "role-sangiin-kokudo-kotsu-m551",
     "personId": "m551",
     "kind": "committee",
@@ -13066,6 +13055,17 @@
     "to": null,
     "sourceId": "src-sangiin-iin-kokudo-kotsu",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
+  },
+  {
+    "id": "role-sangiin-kokudo-kotsu-m673",
+    "personId": "m673",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "sangiin-kokudo-kotsu",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-kokudo-kotsu",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
   },
   {
     "id": "role-sangiin-kokudo-kotsu-m699",
@@ -14190,6 +14190,17 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
+    "id": "role-sangiin-kessan-m690",
+    "personId": "m690",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "sangiin-kessan",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-kessan",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
+  },
+  {
     "id": "role-sangiin-kessan-m638",
     "personId": "m638",
     "kind": "committee",
@@ -14199,6 +14210,28 @@
     "to": null,
     "sourceId": "src-sangiin-iin-kessan",
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
+  },
+  {
+    "id": "role-sangiin-kessan-m679",
+    "personId": "m679",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "sangiin-kessan",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-kessan",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
+  },
+  {
+    "id": "role-sangiin-kessan-m530",
+    "personId": "m530",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "sangiin-kessan",
+    "from": "2026-12-11",
+    "to": null,
+    "sourceId": "src-sangiin-iin-kessan",
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
   },
   {
     "id": "role-sangiin-kessan-m523",
@@ -14269,17 +14302,6 @@
   {
     "id": "role-sangiin-kessan-m686",
     "personId": "m686",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-kessan",
-    "from": "2026-12-09",
-    "to": null,
-    "sourceId": "src-sangiin-iin-kessan",
-    "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-kessan-m690",
-    "personId": "m690",
     "kind": "committee",
     "title": "委員",
     "orgId": "sangiin-kessan",
@@ -14401,28 +14423,6 @@
   {
     "id": "role-sangiin-kessan-m549",
     "personId": "m549",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-kessan",
-    "from": "2026-12-09",
-    "to": null,
-    "sourceId": "src-sangiin-iin-kessan",
-    "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-kessan-m679",
-    "personId": "m679",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "sangiin-kessan",
-    "from": "2026-12-09",
-    "to": null,
-    "sourceId": "src-sangiin-iin-kessan",
-    "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
-  },
-  {
-    "id": "role-sangiin-kessan-m530",
-    "personId": "m530",
     "kind": "committee",
     "title": "委員",
     "orgId": "sangiin-kessan",
@@ -17435,19 +17435,19 @@
     "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
   },
   {
-    "id": "role-sangiin-shohizei-shienkin-m612",
-    "personId": "m612",
+    "id": "role-sangiin-shohizei-shienkin-m581",
+    "personId": "m581",
     "kind": "committee",
     "title": "委員",
     "orgId": "sangiin-shohizei-shienkin",
-    "from": "2026-12-09",
+    "from": "2026-12-11",
     "to": null,
     "sourceId": "src-sangiin-iin-shohizei-shienkin",
-    "note": "就任日ではなく、委員名簿（2026-12-09現在）で確かめた日"
+    "note": "就任日ではなく、委員名簿（2026-12-11現在）で確かめた日"
   },
   {
-    "id": "role-sangiin-shohizei-shienkin-m626",
-    "personId": "m626",
+    "id": "role-sangiin-shohizei-shienkin-m612",
+    "personId": "m612",
     "kind": "committee",
     "title": "委員",
     "orgId": "sangiin-shohizei-shienkin",
