@@ -12,6 +12,7 @@ import Header from "../components/Header.astro";
 import SampleBanner from "../components/SampleBanner.astro";
 import Seo, { type Crumb } from "../components/Seo.astro";
 import { analyticsEnabled } from "../lib/data.ts";
+import type { PageSearchEntry } from "../lib/search-titles.ts";
 
 interface Props {
   title: string;
@@ -29,9 +30,21 @@ interface Props {
   searchable?: boolean;
   /** 検索結果に出すタイトル（省略時は h1） */
   searchTitle?: string;
+  /**
+   * 検索の、題名だけの索引に載せる1件（題名・説明・探すときの語。#109）。searchable のときだけ書き出し、
+   * ビルドの後処理が /search-titles.json に集める
+   */
+  searchEntry?: PageSearchEntry;
 }
 
-const { breadcrumbs = [], updatedAt, searchable = false, searchTitle, ...seo } = Astro.props;
+const {
+  breadcrumbs = [],
+  updatedAt,
+  searchable = false,
+  searchTitle,
+  searchEntry,
+  ...seo
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -68,6 +81,7 @@ const { breadcrumbs = [], updatedAt, searchable = false, searchTitle, ...seo } =
       id="main"
       data-pagefind-body={searchable ? "" : undefined}
       data-pagefind-meta={searchable && searchTitle ? `title:${searchTitle.replace(/,/g, "、")}` : undefined}
+      data-search-entry={searchable && searchEntry ? JSON.stringify(searchEntry) : undefined}
     >
       <slot />
     </main>

@@ -2,6 +2,7 @@
  * astro build のあとに実行する：
  *   1. OGP 画像（既定・議員ごと・レンズごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
+ *   3. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
  *
  * node scripts/postbuild.ts
  */
@@ -22,6 +23,7 @@ const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
+const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -412,9 +414,25 @@ async function* htmlFiles(dir: string): AsyncGenerator<string> {
   }
 }
 
+/** 属性の値の文字参照を戻す（Astro が書き出す形：&quot; &amp; &lt; &gt; &#39;） */
+const unescapeAttr = (s: string) =>
+  s
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
 const urlEntries: { loc: string; lastmod: string | null }[] = [];
+const searchEntries: ReturnType<typeof toSearchEntry>[] = [];
 for await (const file of htmlFiles(dist)) {
   const html = await readFile(file, "utf8");
+  // 検索の題名の索引（検索の対象のページだけが書き出す。noindex のページも検索では探せる）
+  const entry = /<main\b[^>]*\sdata-search-entry="([^"]*)"/.exec(html)?.[1];
+  if (entry !== undefined) {
+    const path = `/${file.slice(dist.length + 1).replace(/index\.html$/, "")}`;
+    searchEntries.push(toSearchEntry(path, JSON.parse(unescapeAttr(entry))));
+  }
   const head = html.slice(0, html.indexOf("</head>"));
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(head)?.[1];
   const robotsTag = /<meta name="robots"[^>]*>/.exec(head)?.[0] ?? "";
@@ -441,3 +459,9 @@ await writeFile(join(dist, "sitemap.xml"), sitemap);
 console.log(
   `sitemap.xml：${urlEntries.length} URL（lastmod あり ${urlEntries.filter((u) => u.lastmod).length}）`,
 );
+
+// ---------------------------------------------------------------- search-titles.json
+
+searchEntries.sort((a, b) => (a.url < b.url ? -1 : 1));
+await writeFile(join(dist, "search-titles.json"), JSON.stringify(searchEntries));
+console.log(`search-titles.json：${searchEntries.length}件`);
