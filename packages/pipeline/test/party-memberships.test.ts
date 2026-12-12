@@ -596,7 +596,7 @@ describe("党の代表者", () => {
     ]);
   });
 
-  it("空白などの表記だけの違いでは、代表者が変わったとみない（前回の表記のまま、出典の取得日も進めない）", () => {
+  it("空白などの表記だけが変わったら、値は新しい表記にし、代表者が変わったとは注意に出さない（役職は続く）", () => {
     const first = buildPartyLists(
       input([listPage("2026-12-12")], {}, leaderPage("架空 一郎", "代表", "2026-12-12")),
     );
@@ -609,11 +609,41 @@ describe("党の代表者", () => {
     const spaced = buildPartyLists(
       input([listPage("2026-12-20")], prev, leaderPage("架空一郎", "代表", "2026-12-20")),
     );
-    expect(spaced.parties[0]?.leader.value).toEqual({ title: "代表", name: "架空 一郎" });
+    expect(spaced.parties[0]?.leader.value).toEqual({ title: "代表", name: "架空一郎" });
     expect(spaced.notes).toEqual([]);
     expect(spaced.sources.find((s) => s.id === "src-party-a-leader")?.retrievedAt).toBe(
-      "2026-12-12",
+      "2026-12-20",
     );
+    expect(spaced.roles.map((r) => [r.personId, r.from])).toEqual([["m1", "2026-12-12"]]);
+  });
+
+  it("読みで決めたら注意に出す。氏名がそのまま合う人がいれば、読みで合う別の人より先に決める", () => {
+    const people = [
+      ...PEOPLE,
+      person("m7", "森 ようすけ", "もり ようすけ"),
+      person("m8", "森 陽介", "もり ようすけ"),
+    ];
+    const memberships = [...MEMBERSHIPS, membership("m7", "衆議院"), membership("m8", "参議院")];
+    const run = (members: ListedMember[], l: FetchedLeaderPage) =>
+      buildPartyLists({ ...input([page(members, null)], {}, l), people, memberships });
+    // 代表者のページは「森 洋介（もり ようすけ）」、一覧の議員は「森 ようすけ」だけ → 読みで決めて注意に出す
+    const leader = leaderPage("森 洋介");
+    const byKana = run([listed("森 ようすけ", null, "衆議院")], {
+      ...leader,
+      page: { ...leader.page, kana: "もり ようすけ" },
+    });
+    expect(byKana.roles.map((r) => r.personId)).toEqual(["m7"]);
+    expect(byKana.notes).toEqual([
+      "A党の代表者「森 洋介」は、氏名の表記が違うので読みで一覧の議員（森 ようすけ、m7）に決めた",
+    ]);
+    // 一覧に「森 ようすけ」と「森 陽介」がいて、代表者のページが「森 陽介（もり ようすけ）」→ そのまま合う m8
+    const exact = leaderPage("森 陽介");
+    const both = run([listed("森 ようすけ", null, "衆議院"), listed("森 陽介", null, "参議院")], {
+      ...exact,
+      page: { ...exact.page, kana: "もり ようすけ" },
+    });
+    expect(both.roles.map((r) => r.personId)).toEqual(["m8"]);
+    expect(both.notes).toEqual([]);
   });
 
   it("国会議員でなかった代表者が、あとで議員として一覧に載ったら、役職はその日から始める", () => {

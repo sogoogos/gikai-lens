@@ -22,8 +22,12 @@ export interface LeaderPage extends LeaderRead {
 }
 
 const squeeze = (s: string) => cellText(s).replace(/\s+/g, " ").trim();
-/** 氏名の欄にあっても、人の名前ではない語（党首が交代する時期の空席など） */
-const NOT_A_NAME = /^(空席|欠員|未定|不在|調整中|[-‐－―—ー─・…\s]*)$/;
+/**
+ * 氏名の欄にあっても、人の名前ではないもの（党首が交代する時期の空席など）。
+ * 空・記号や括弧だけ、「なし」、空席などの語を含むもの（「（空席）」「現在空席」「空席（1月に選出予定）」「欠員中」）
+ */
+const NOT_A_NAME =
+  /^[-‐－―—ー─・…()（）\s]*$|^(なし|無し)$|空席|欠員|未定|不在|調整中|選出中|選任中|募集中|予定/;
 /** 読んだ代表者。氏名が空・「空席」などなら止める（空の氏名を政党のデータに入れない） */
 const leader = (title: string, name: string, kana: string | null, url: string): LeaderRead => {
   const n = squeeze(name);

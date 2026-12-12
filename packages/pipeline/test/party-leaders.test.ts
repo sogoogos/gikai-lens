@@ -156,6 +156,18 @@ describe("党の代表者を読む", () => {
       "氏名を読めません",
     );
     expect(() => parseKyosanLeader("<p>幹部会委員長 ―<br /></p>", U)).toThrow("氏名を読めません");
+    for (const word of [
+      "（空席）",
+      "現在空席",
+      "空席（1月に選出予定）",
+      "欠員中",
+      "なし",
+      "（調整中）",
+      "選出中",
+    ])
+      expect(() =>
+        parseKomeiLeader(`<table><tr><th>代表</th><td>${word}</td></tr></table>`, U),
+      ).toThrow("氏名を読めません");
   });
 
   it("チームみらい・社民：肩書きのすぐあとの氏名だけを読む（あいだに別の人の欄があれば読まない）", () => {

@@ -223,11 +223,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         // 中身は、読んだ肩書きと氏名（ページのほかの部分が変わっても、取得日を進めない）
         raw: {
           ...leader.raw,
-          // 空白や字体だけの違いでは変わったとみない
-          contentSha256: digest({
-            title: leader.page.title,
-            name: comparableName(leader.page.name),
-          }),
+          contentSha256: digest({ title: leader.page.title, name: leader.page.name }),
         },
         licenseId: "party-site",
       },
@@ -356,13 +352,9 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const leaderSource = sourceById.get(partyLeaderSourceId(site.slug));
     if (!leaderSource) throw new Error(`代表者の出典がない：${site.name}`);
     // 前回と肩書きが同じで、氏名が空白や字体だけの違いなら、前回の表記のままにする（変わったとみない）
+    // 氏名はページの表記のまま入れる（空白や字体だけが変わったときも、新しい表記にする）
     const before = prevPartyById.get(site.id)?.leader.value;
-    const leaderValue =
-      before &&
-      before.title === leader.page.title &&
-      comparableName(before.name) === comparableName(leader.page.name)
-        ? before
-        : { title: leader.page.title, name: leader.page.name };
+    const leaderValue = { title: leader.page.title, name: leader.page.name };
     parties.push({
       id: site.id,
       slug: site.slug,
@@ -373,27 +365,27 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       leader: { value: leaderValue, sourceId: leaderSource.id },
       memberListSourceIds: pageSources.map(({ s }) => s.id),
     });
-    if (before && before !== leaderValue)
-      notes.push(
-        `${site.name}の代表者が変わった（${before.title} ${before.name} → ${leaderValue.title} ${leaderValue.name}）。党のサイトの代表者のページを確かめる`,
-      );
-
-    // 代表者がその党の一覧に載っているいまの議員なら、党の役職にする。決め方は、一覧の表記・議員の氏名
-    // （衆議院・参議院の表記）のどちらかがそのまま合うか、読みが同じで、かなの入った表記の漢字がもう一方に含まれるか。
-    // 2人以上が当たれば、読みで絞り、それでも決まらなければ役職を作らずに注意に出す（同姓同名の議員がいるため）
+    // 代表者がその党の一覧に載っているいまの議員なら、党の役職にする。決め方は、まず一覧の表記か議員の氏名
+    // （衆議院・参議院の表記）がそのまま合う人。いなければ、読みが同じで、かなの入った表記の漢字がもう一方に含まれる人
+    // （読みで決めたら注意に出す）。2人以上が当たれば読みで絞り、それでも決まらなければ役職を作らずに注意に出す
     const leaderKey = comparableName(leader.page.name);
     const leaderKana = leader.page.kana === null ? "" : kanaKey(leader.page.kana);
     const servingListed = [...listed.keys()].filter((id) => pool.get(id)?.former === false);
-    let found = servingListed.filter((id) => {
-      const c = pool.get(id) as Candidate;
-      return (
-        servingByListedName.get(leaderKey)?.has(id) === true ||
-        c.nameKey === leaderKey ||
-        (leaderKana !== "" &&
-          c.kanaKey === leaderKana &&
-          kanjiCompatible(leader.page.name, c.person.name.value ?? ""))
-      );
-    });
+    const exact = servingListed.filter(
+      (id) =>
+        servingByListedName.get(leaderKey)?.has(id) === true || pool.get(id)?.nameKey === leaderKey,
+    );
+    const leaderByKana = exact.length === 0;
+    let found = leaderByKana
+      ? servingListed.filter((id) => {
+          const c = pool.get(id) as Candidate;
+          return (
+            leaderKana !== "" &&
+            c.kanaKey === leaderKana &&
+            kanjiCompatible(leader.page.name, c.person.name.value ?? "")
+          );
+        })
+      : exact;
     if (found.length > 1 && leaderKana !== "")
       found = found.filter((id) => pool.get(id)?.kanaKey === leaderKana);
     const leaderPerson = found.length === 1 ? found[0] : undefined;
@@ -428,6 +420,10 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       summary.push(
         `${site.name} 代表者：${leaderValue.title} ${leaderValue.name}（一覧に載っている議員）`,
       );
+      if (leaderByKana && !same)
+        notes.push(
+          `${site.name}の代表者「${leaderValue.name}」は、氏名の表記が違うので読みで一覧の議員（${peopleById.get(leaderPerson)?.name.value}、${leaderPerson}）に決めた`,
+        );
     } else if (found.length > 1) {
       notes.push(
         `${site.name}の代表者「${leaderValue.name}」に当たる議員が${listName}に${found.length}人（${found.join("、")}）いて決められないので、党の役職は作らなかった。確かめる`,
@@ -446,6 +442,20 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         `${site.name} 代表者：${leaderValue.title} ${leaderValue.name}（一覧に載っている議員ではないので、党の役職は作らない）`,
       );
     }
+    // 代表者が変わったら注意に出す（肩書きか氏名が違う、または党の役職の人が違う。空白や字体だけの違いは出さない）
+    const prevLeaderRole = input.prev.roles.find((r) => r.orgId === site.id && r.to === null);
+    const changed =
+      before !== null &&
+      before !== undefined &&
+      (before.title !== leaderValue.title ||
+        comparableName(before.name) !== comparableName(leaderValue.name) ||
+        (prevLeaderRole !== undefined &&
+          leaderPerson !== undefined &&
+          prevLeaderRole.personId !== leaderPerson));
+    if (changed && before)
+      notes.push(
+        `${site.name}の代表者が変わった（${before.title} ${before.name} → ${leaderValue.title} ${leaderValue.name}）。党のサイトの代表者のページを確かめる`,
+      );
   }
 
   // 終わった所属が、今回は作らなかった出典（一覧のページの分け方が変わったときなど）を指していれば、前回の出典を残す
