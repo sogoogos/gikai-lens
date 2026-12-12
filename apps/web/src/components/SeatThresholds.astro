@@ -1,0 +1,210 @@
+---
+/**
+ * 議席の基準（過半数・3分の2。#122）と、選んだ会派の合計。院のトップ（レンズ「すべて」）に出す。
+ * 基準の数と条文は JavaScript なしでも読める表にし、会派を選んで合計を出す部分は JavaScript があるときだけ出す。
+ * 選んだ会派は URL（?kaiha=会派の slug をカンマ区切り）に入れる。与党・野党の区別や、法令にない言葉（安定多数など）は使わない
+ */
+import type { Chamber } from "@gikai-lens/schema";
+import type { ChamberView } from "../lib/chamber-view.ts";
+import type { Citations } from "../lib/citations.ts";
+import { CONSTITUTION_URL, seatThresholds } from "../lib/seat-thresholds.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  chamber: Chamber;
+  view: ChamberView;
+  c: Citations;
+  seatSourceId: string | null;
+}
+const { chamber, view, c, seatSourceId } = Astro.props;
+const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin");
+---
+
+<section class="card" id="thresholds" aria-labelledby="h-thresholds" data-thresholds>
+  <h2 id="h-thresholds" class="card-title">議席の基準</h2>
+  <p class="small sub">
+    定数{view.seatTotal}{seatSourceId && <Cite c={c} sourceId={seatSourceId} />}から計算した目安です。欠員{view.vacancies > 0 ? `（いま${view.vacancies}）` : ""}や、出席した議員の数によって変わります。
+  </p>
+  <div class="table-wrap">
+    <table class="thresholds">
+      <caption class="visually-hidden">{chamber.name}の議席の基準</caption>
+      <thead>
+        <tr>
+          <th scope="col">基準</th>
+          <th scope="col" class="num">議席数の目安</th>
+          <th scope="col">根拠</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          thresholds.map((t) => (
+            <tr data-threshold={t.seats} data-label={t.label}>
+              <th scope="row">
+                {t.label}
+                <span class="sub small requirement">{t.requirement}</span>
+              </th>
+              <td class="num">
+                {t.seats}
+                <span class="sub small">（{t.assumption}）</span>
+              </td>
+              <td>
+                <a href={CONSTITUTION_URL} rel="noopener">
+                  {t.article}
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="picker" data-picker hidden>
+    <fieldset>
+      <legend class="legend">会派を選んで合計を見る</legend>
+      <ul class="choices">
+        {
+          view.factions.map(({ faction, count }) => (
+            <li>
+              <label>
+                <input type="checkbox" value={faction.slug} data-count={count} />
+                <span class={`swatch bg-${faction.colorToken}`} aria-hidden="true" />
+                {faction.shortName}
+                <span class="sub num">{count}人</span>
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+    </fieldset>
+    <div aria-live="polite">
+      <p class="result" data-picker-result></p>
+      <ul class="gaps small" data-picker-gaps></ul>
+    </div>
+    <p class="small sub">
+      会派の人数は「会派別の人数」と同じです。選んだ会派はページの URL に入るので、そのまま共有できます。
+    </p>
+  </div>
+</section>
+
+<script>
+  import { gapText } from "../lib/seat-thresholds.ts";
+
+  const PARAM = "kaiha";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-thresholds]")) {
+    const picker = root.querySelector<HTMLElement>("[data-picker]");
+    const result = root.querySelector<HTMLElement>("[data-picker-result]");
+    const gaps = root.querySelector<HTMLElement>("[data-picker-gaps]");
+    if (!picker || !result || !gaps) continue;
+    const boxes = [...root.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
+    const rows = [...root.querySelectorAll<HTMLElement>("tr[data-threshold]")].map((tr) => ({
+      seats: Number(tr.dataset.threshold),
+      label: tr.dataset.label ?? "",
+    }));
+    picker.hidden = false;
+
+    // URL に入っている会派を選んだ状態にする（知らない slug は無視する）
+    const selected = new Set(
+      (new URL(location.href).searchParams.get(PARAM) ?? "").split(",").filter(Boolean),
+    );
+    for (const b of boxes) b.checked = selected.has(b.value);
+
+    const update = (writeUrl: boolean) => {
+      const chosen = boxes.filter((b) => b.checked);
+      const sum = chosen.reduce((s, b) => s + Number(b.dataset.count), 0);
+      result.textContent =
+        chosen.length === 0
+          ? "会派を選ぶと、合計と、それぞれの基準との差を出します。"
+          : `選んだ${chosen.length}会派の合計：${sum}人`;
+      gaps.replaceChildren(
+        ...(chosen.length === 0
+          ? []
+          : rows.map((r) => {
+              const li = document.createElement("li");
+              li.textContent = `${r.label}：${gapText(sum, r.seats)}`;
+              return li;
+            })),
+      );
+      if (!writeUrl) return;
+      const url = new URL(location.href);
+      if (chosen.length > 0) url.searchParams.set(PARAM, chosen.map((b) => b.value).join(","));
+      else url.searchParams.delete(PARAM);
+      history.replaceState(history.state, "", url);
+    };
+    for (const b of boxes) b.addEventListener("change", () => update(true));
+    update(false);
+  }
+</script>
+
+<style>
+  .thresholds {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .thresholds th,
+  .thresholds td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .thresholds thead th {
+    font-size: 13px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+  .thresholds tbody th {
+    font-weight: 600;
+  }
+  .thresholds .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .requirement {
+    display: block;
+    font-weight: 400;
+  }
+  .picker {
+    margin-top: 16px;
+    display: grid;
+    gap: 8px;
+  }
+  .picker fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .legend {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .choices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0 12px;
+  }
+  .choices label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .choices input {
+    width: 20px;
+    height: 20px;
+  }
+  .result {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .gaps {
+    margin: 0;
+    padding-left: 1.2em;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

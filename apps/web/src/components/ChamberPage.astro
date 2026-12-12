@@ -32,6 +32,7 @@ import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
 import OfficialCountSource from "./OfficialCountSource.astro";
 import SeatChart from "./SeatChart.astro";
+import SeatThresholds from "./SeatThresholds.astro";
 import SourceList from "./SourceList.astro";
 
 interface Props {
@@ -279,6 +280,8 @@ const breadcrumbs = [
         )}
       </section>
     </div>
+
+    {isAll && <SeatThresholds chamber={chamber} view={view} c={c} seatSourceId={seatSourceId} />}
 
     <section class="card" id="members" aria-labelledby="members-h">
       <h2 id="members-h" class="card-title">
