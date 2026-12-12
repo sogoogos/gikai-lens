@@ -1,7 +1,8 @@
 /**
  * 実データのデータセット（data/normalized/）を組み立てる。
  * 国会・院・都道府県・選挙区・郵便番号・選挙の党派別の結果と、衆議院の議員・会派・委員会・役職。
- * 内閣の役職は衆議院議員の分だけ（首相官邸の名簿）。参議院の議員・会派・委員会、政党、政党の役職は、出典の利用条件や出典が決まるまで空。
+ * 内閣の役職は首相官邸の名簿から。政党と政党への所属は政党の公式サイトの一覧から（決定事項33。利用条件の問い合わせの返事が
+ * そろうまでは空）。政党の役職（代表者）は、まだ取り込んでいないので空。
  */
 import type {
   Assembly,
@@ -12,6 +13,8 @@ import type {
   FundReport,
   Membership,
   PageLastmod,
+  Party,
+  PartyMembership,
   Person,
   PoliticalOrganization,
   Role,
@@ -127,10 +130,18 @@ export function assembleKokkaiDataset(args: {
     politicalOrganizations?: PoliticalOrganization[];
     /** 資金管理団体の収支報告書の読み取り結果（別の手順で取り込み、夜間の取り込みは前回のものを引き継ぐ） */
     fundReports?: FundReport[];
+    /** 政党と政党への所属（政党の公式サイトの所属国会議員の一覧。決定事項33） */
+    parties?: Party[];
+    partyMemberships?: PartyMembership[];
   };
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
+  const parties = args.members?.parties ?? [];
+  const partiesNote =
+    parties.length > 0
+      ? "政党と政党への所属（政党の公式サイトの所属国会議員の一覧）。政党の役職は準備中（空）。"
+      : "政党、政党の役職は準備中（空）。";
   // 作成日は出典の取得日のうち最も新しい日（出典が変わらなければ変わらない）
   const generatedAt =
     sources
@@ -145,8 +156,8 @@ export function assembleKokkaiDataset(args: {
       // 参議院の議員のデータは、日本時間の夜間に始まった取り込みで初めて入る（決定事項32）。入るまでは準備中と書く
       description: `公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、${
         (args.members?.memberships ?? []).some((m) => m.chamberId === CHAMBER_IDS.sangiin)
-          ? "衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。政党、政党の役職は準備中（空）。"
-          : "衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。"
+          ? `衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。${partiesNote}`
+          : `衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会は準備中（空）。${partiesNote}`
       }`,
       lastPersonNumber: args.members?.lastPersonNumber ?? 0,
     },
@@ -154,9 +165,9 @@ export function assembleKokkaiDataset(args: {
     assemblies: [KOKKAI],
     prefectures: districts.prefectures,
     chambers,
-    parties: [],
-    // 政党への所属は、政党の公式サイトから別の手順で取り込む（決定事項33。各党の返事が来るまで取り込まない）
-    partyMemberships: [],
+    // 政党への所属は、政党の公式サイトの一覧から（決定事項33。利用条件の問い合わせの返事がそろうまで空）
+    parties,
+    partyMemberships: args.members?.partyMemberships ?? [],
     elections: args.elections?.elections ?? [],
     electionResults: args.elections?.electionResults ?? [],
     candidateResults: args.elections?.candidateResults ?? [],
