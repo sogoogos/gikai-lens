@@ -32,7 +32,8 @@ interface Props {
   searchTitle?: string;
   /**
    * 検索の、題名だけの索引に載せる1件（題名・説明・探すときの語。#109）。searchable のときだけ書き出し、
-   * ビルドの後処理が /search-titles.json に集める
+   * ビルドの後処理が /search-titles.json に集める。あわせて Pagefind の絞り込み（u：ページの URL）を付け、
+   * 検索のページが、先に並べたページを Pagefind の結果から除けるようにする
    */
   searchEntry?: PageSearchEntry;
 }
@@ -82,6 +83,7 @@ const {
       data-pagefind-body={searchable ? "" : undefined}
       data-pagefind-meta={searchable && searchTitle ? `title:${searchTitle.replace(/,/g, "、")}` : undefined}
       data-search-entry={searchable && searchEntry ? JSON.stringify(searchEntry) : undefined}
+      data-pagefind-filter={searchable && searchEntry ? `u:${Astro.url.pathname}` : undefined}
     >
       <slot />
     </main>

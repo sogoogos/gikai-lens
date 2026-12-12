@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  NAME_VARIANTS,
   normalizeSearchKey,
   rankSearchEntries,
   type SearchEntry,
@@ -98,5 +99,39 @@ describe("検索の題名の索引", () => {
     expect(
       toSearchEntry("/x/", { title: "x", sub: "", keys: ["架空", "架 空", " "] }).keys,
     ).toEqual(["架空"]);
+  });
+});
+
+describe("検索の題名の索引：字体・漢数字・読みの順", () => {
+  it("氏名の字体（髙・﨑・濵・澤など）をそろえて比べる。表は取り込みの突き合わせと同じ", async () => {
+    expect(normalizeSearchKey("髙橋 一郎")).toBe(normalizeSearchKey("高橋一郎"));
+    expect(normalizeSearchKey("岩\uFA11 花子")).toBe("岩崎花子");
+    expect(normalizeSearchKey("濵田")).toBe("浜田");
+    expect(normalizeSearchKey("葛\u{E0100}城")).toBe("葛城");
+    const { VARIANTS } = await import("../../../packages/pipeline/src/util/japanese-name.ts");
+    expect(NAME_VARIANTS).toEqual(VARIANTS);
+  });
+
+  it("区の前の漢数字を数字にする（「岡山一区」「東京都第二十五区」）", () => {
+    expect(normalizeSearchKey("岡山一区")).toBe("岡山1区");
+    expect(normalizeSearchKey("東京都第二十五区")).toBe("東京25区");
+    expect(normalizeSearchKey("東京十区")).toBe("東京10区");
+    expect(normalizeSearchKey("北海道十二区")).toBe("北海道12区");
+    // 区の前でなければそのまま（氏名の「一郎」など）
+    expect(normalizeSearchKey("架空 一郎")).toBe("架空一郎");
+  });
+
+  it("同じ順位の中の議員は、議員の一覧と同じ読みの順（姓と名のあいだの空白も効く）", () => {
+    const m = (url: string, name: string, kana: string) =>
+      toSearchEntry(url, { title: name, sub: "", keys: [name, kana], sort: kana });
+    const ranked = rankSearchEntries(
+      [
+        m("/a/", "山田 一郎", "やまだ いちろう"),
+        m("/b/", "山 花子", "やま はなこ"),
+        m("/c/", "八巻 次郎", "やまき じろう"),
+      ],
+      "やま",
+    );
+    expect(ranked.map((e) => e.url)).toEqual(["/b/", "/c/", "/a/"]);
   });
 });

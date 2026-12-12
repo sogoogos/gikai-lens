@@ -24,6 +24,7 @@ const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
+const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -414,24 +415,18 @@ async function* htmlFiles(dir: string): AsyncGenerator<string> {
   }
 }
 
-/** 属性の値の文字参照を戻す（Astro が書き出す形：&quot; &amp; &lt; &gt; &#39;） */
-const unescapeAttr = (s: string) =>
-  s
-    .replace(/&quot;|&#34;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-
 const urlEntries: { loc: string; lastmod: string | null }[] = [];
 const searchEntries: ReturnType<typeof toSearchEntry>[] = [];
 for await (const file of htmlFiles(dist)) {
   const html = await readFile(file, "utf8");
   // 検索の題名の索引（検索の対象のページだけが書き出す。noindex のページも検索では探せる）
-  const entry = /<main\b[^>]*\sdata-search-entry="([^"]*)"/.exec(html)?.[1];
-  if (entry !== undefined) {
+  const found = searchEntryFromHtml(html);
+  if (found) {
     const path = `/${file.slice(dist.length + 1).replace(/index\.html$/, "")}`;
-    searchEntries.push(toSearchEntry(path, JSON.parse(unescapeAttr(entry))));
+    // 検索のページは、先に並べたページを Pagefind の結果から除くのに、この URL を使う（同じでなければ重なって出る）
+    if (found.filterUrl !== path)
+      throw new Error(`検索の絞り込みの URL（${found.filterUrl}）がページの URL（${path}）と違う`);
+    searchEntries.push(toSearchEntry(path, found.entry));
   }
   const head = html.slice(0, html.indexOf("</head>"));
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(head)?.[1];

@@ -50,7 +50,10 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
 
   type PagefindData = { url: string; excerpt: string; meta: { title?: string } };
   type PagefindResult = { data: () => Promise<PagefindData> };
-  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }>; options: (o: object) => Promise<void> };
+  type Pagefind = {
+    search: (q: string, o?: { filters?: object }) => Promise<{ results: PagefindResult[] }>;
+    options: (o: object) => Promise<void>;
+  };
 
   const form = document.querySelector<HTMLFormElement>("[data-search-form]");
   const input = document.querySelector<HTMLInputElement>("#q");
@@ -97,8 +100,12 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
     return li;
   }
 
+  /** いちばん新しい検索の番号（前の検索の結果が、あとから混ざらないように） */
+  let latest = 0;
+
   async function run(q: string) {
     if (!list || !status) return;
+    const seq = ++latest;
     list.replaceChildren();
     if (hint) hint.hidden = normalizePostal(q) === null;
     if (!q.trim()) {
@@ -106,30 +113,44 @@ const placeholder = examples.length > 0 ? `例：${examples.join("、")}` : unde
       return;
     }
     status.textContent = "検索中…";
+    const entries = await loadTitles();
+    // 氏名・読み・選挙区名などがそのまま合うもの、語で始まるものを先に並べる（#109）
+    const hits = rankSearchEntries(entries, q);
+    const byUrl = new Map(entries.map((e) => [e.url, e]));
+    // 残りは Pagefind の結果。先に並べたページは、絞り込み（ページの URL）で除く。件数も重ならずに数えられる
+    let results: PagefindResult[] = [];
+    let pagefindFailed = false;
     try {
-      const [pf, entries] = await Promise.all([load(), loadTitles()]);
-      // 氏名・読み・選挙区名などがそのまま合うもの、語で始まるものを先に並べる（#109）
-      const hits = rankSearchEntries(entries, q);
-      const byUrl = new Map(entries.map((e) => [e.url, e]));
-      const first = new Set(hits.map((e) => e.url));
-      const { results } = await pf.search(q);
-      const items = await Promise.all(results.slice(0, MAX).map((r) => r.data()));
-      const rest = items.filter((item) => !first.has(item.url));
-      const shown = [
-        ...hits.map((e) => row(e.url, e.title, e.sub, null)),
-        ...rest.map((item) => {
-          const e = byUrl.get(item.url);
-          return row(item.url, item.meta.title ?? e?.title ?? item.url, e ? e.sub : null, item.excerpt);
-        }),
-      ];
-      list.append(...shown.slice(0, MAX));
-      // 件数：先に並べたものと、Pagefind の結果のうち重ならないもの（読み込んだ分で重なりを数える）
-      const total = hits.length + results.length - (items.length - rest.length);
+      const pf = await load();
+      const filters = hits.length > 0 ? { u: { none: hits.map((e) => e.url) } } : undefined;
+      ({ results } = await pf.search(q, filters ? { filters } : undefined));
+    } catch {
+      pagefindFailed = true;
+    }
+    const shownHits = hits.slice(0, MAX);
+    let items: PagefindData[] = [];
+    try {
+      items = await Promise.all(results.slice(0, MAX - shownHits.length).map((r) => r.data()));
+    } catch {
+      pagefindFailed = true;
+    }
+    if (seq !== latest) return;
+    list.append(
+      ...shownHits.map((e) => row(e.url, e.title, e.sub, null)),
+      ...items.map((item) => {
+        const e = byUrl.get(item.url);
+        return row(item.url, item.meta.title ?? e?.title ?? item.url, e ? e.sub : null, item.excerpt);
+      }),
+    );
+    const total = hits.length + results.length;
+    if (pagefindFailed)
+      status.textContent =
+        hits.length === 0
+          ? "検索を読み込めませんでした。時間をおいて、もう一度お試しください。"
+          : `${hits.length}件（名前・読み・選挙区名などが合うものだけを表示しています。本文の検索は読み込めませんでした）`;
+    else
       status.textContent =
         total === 0 ? "見つかりませんでした。" : `${total}件${total > MAX ? `（上位${MAX}件を表示）` : ""}`;
-    } catch {
-      status.textContent = "検索の準備ができませんでした（サイトをビルドしたあとで使えます）。";
-    }
   }
 
   form?.addEventListener("submit", (e) => {

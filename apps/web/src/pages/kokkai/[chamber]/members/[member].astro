@@ -244,6 +244,8 @@ const breadcrumbs = [
     title: `${name}（${kana}）${label}`,
     sub: `${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}`,
     keys: [person.name.value, person.nameKana.value].filter((k): k is string => Boolean(k)),
+    // 同じ順位の中は、議員の一覧と同じ読みの順に並べる
+    ...(person.nameKana.value ? { sort: person.nameKana.value } : {}),
   }}
   ogImage={`/og/members/${person.id}.png`}
   updatedAt={lastmodOf(`member:${person.id}`)}
