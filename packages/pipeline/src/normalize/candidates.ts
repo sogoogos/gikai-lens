@@ -517,7 +517,9 @@ export const pastKey = (r: Pick<CandidateResult, "electionId" | "sourceId" | "lo
 
 /**
  * 過去の回の候補者を、いまの議員と確かなときだけ結ぶ（決定事項26）：
- * - 名前：読み（ルビ）が分かれば、名前が合い、読みがふりがなと同じ。分からなければ、名前（字体の違いを除く）が同じ
+ * - 名前：読み（ルビ）が分かれば、名前が合い、読みがふりがなと同じ。分からなければ（比例代表の名簿にはルビがない）、
+ *   直近の回の突き合わせと同じく、姓・名ごとに、届出の漢字などの部分が氏名に、かなの部分がふりがなに合う
+ *   （「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104）
  * - 院の議員の中で1人に決まる。区・ブロックが、その議員のいまの区・ブロックと同じ比例代表のブロックにある
  * - 当選回数と矛盾しない（結んだ当選の回数が、衆議院のサイトの当選回数を超えない）。
  *   「新」の候補者として結んだ回より前に、結んだ当選がない
@@ -552,7 +554,7 @@ export function linkPastResults(input: LinkPastInput): {
       if (!nameMatches({ name: r.name, reading }, p)) return false;
       return reading
         ? toHiragana(comparableName(reading)) === toHiragana(comparableName(p.nameKana.value ?? ""))
-        : comparableName(r.name) === comparableName(p.name.value ?? "");
+        : true;
     });
     if (hits.length === 1) {
       const id = (hits[0] as Person).id;

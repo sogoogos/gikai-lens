@@ -327,6 +327,54 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
     expect(newAfterWin.candidateResults.map((x) => x.personId)).toEqual([null, null, "m1"]);
   });
 
+  it("読みがない行は、かなを交ぜた届出の名前でも、漢字の部分が氏名に、かなの部分がふりがなに合えば結ぶ（#104）", () => {
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "架空 いちろう" }),
+      result({ electionId: "e2", districtId: "blk", kind: "pr-block", name: "かくう 一郎" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual(["m1", "m1", "m1"]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it("読みがない行で、かなの部分がふりがなと違う・漢字の部分が氏名と違うときは結ばない", () => {
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "架空 かずお" }),
+      result({ electionId: "e2", districtId: "blk", kind: "pr-block", name: "加空 いちろう" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual([null, null, "m1"]);
+  });
+
+  it("かなの届出の名前が2人の議員に合うときは結ばない", () => {
+    const two = [...people, person("m2", "架空 市郎", "かくう いちろう")];
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "かくう いちろう" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      people: two,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3), membership("m2", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual([null, "m1"]);
+    expect(r.warnings[0]).toContain("合う議員が 2人いるので結ばない");
+  });
+
   it("比例復活の比例代表の行は、名前の書き方が違っても、落選した小選挙区の行と同じ議員に結ぶ", () => {
     const rows = [
       result({ electionId: "e1", elected: false, dualCandidacy: true, prWinner: true }),
