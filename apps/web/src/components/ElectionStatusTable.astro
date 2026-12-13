@@ -74,12 +74,21 @@ const year = (d: string) => `${d.slice(0, 4)}年`;
     display: block;
     white-space: nowrap;
   }
+  /* 棒は決まった幅で描く（列の幅に合わせると、列ごとに1人あたりの長さが変わるため） */
   .bar {
     display: block;
-    width: 100%;
-    min-width: 36px;
+    width: 40px;
+    /* サイト共通の svg の max-width（列の幅まで）で縮まないように */
+    min-width: 40px;
+    max-width: none;
     height: 6px;
     margin-top: 4px;
+  }
+  @media (min-width: 600px) {
+    .bar {
+      width: 120px;
+      min-width: 120px;
+    }
   }
   .bar rect {
     fill: var(--accent);
