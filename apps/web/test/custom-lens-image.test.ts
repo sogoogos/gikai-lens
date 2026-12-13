@@ -10,9 +10,9 @@ describe("画像に入れる、選んだ条件の行", () => {
     expect(conditionLines(EMPTY_CONDITIONS, labelOf)).toEqual(["条件なし（議員全員）"]);
   });
 
-  it("項目の順（会派・年代・当選回数…）に、値を「・」でつなぐ", () => {
+  it("項目の順（会派・年代・当選回数…）に、値を「、」でつなぐ（名前の中の「・」と見分けるため）", () => {
     const c = { ...EMPTY_CONDITIONS, decade: [40, 50], faction: ["a", "b"] };
-    expect(conditionLines(c, labelOf)).toEqual(["会派：A会・B会", "年代：40代・50代"]);
+    expect(conditionLines(c, labelOf)).toEqual(["会派：A会、B会", "年代：40代、50代"]);
   });
 });
 

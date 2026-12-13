@@ -20,7 +20,10 @@ export const CONDITION_LABELS: Record<keyof Conditions, string> = {
   exBureaucrat: "元官僚",
 };
 
-/** 選んだ条件を「項目：値・値」の行にする。条件がなければ「条件なし（議員全員）」 */
+/**
+ * 選んだ条件を「項目：値、値」の行にする。条件がなければ「条件なし（議員全員）」。
+ * 値は「、」で区切る（委員会などの名前の中に「・」があるため）
+ */
 export function conditionLines(
   c: Conditions,
   labelOf: (key: keyof Conditions, value: string) => string,
@@ -29,7 +32,7 @@ export function conditionLines(
     .filter((key) => c[key].length > 0)
     .map(
       (key) =>
-        `${CONDITION_LABELS[key]}：${(c[key] as (string | number)[]).map((v) => labelOf(key, String(v))).join("・")}`,
+        `${CONDITION_LABELS[key]}：${(c[key] as (string | number)[]).map((v) => labelOf(key, String(v))).join("、")}`,
     );
   return lines.length > 0 ? lines : ["条件なし（議員全員）"];
 }

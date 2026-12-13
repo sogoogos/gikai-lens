@@ -185,7 +185,7 @@ const imageData = {
   chamberSlug: chamber.slug,
   title: `${chamber.name}：条件を組み合わせて議員を見る`,
   sample: isSample,
-  refDateLine: `基準日：${formatDate(refDate)}（データの作成日）。人数・年代・当選回数・会派・委員会は、この日の時点のものです。`,
+  refDateLine: `基準日：${formatDate(refDate)}（データの作成日）。年代はこの日の年齢です。会派・当選回数・委員会などは、出典の取得日の時点のものです。`,
   sources: sourceLines(c.list().map(({ source }) => source)),
 };
 
@@ -614,8 +614,9 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     const saveStatus = root.querySelector<HTMLElement>("[data-save-status]");
     const labelOf = (key: keyof Conditions, value: string) =>
       boxes.find((b) => b.name === key && b.value === value)?.dataset.label ?? value;
+    let busy = false;
     saveButton?.addEventListener("click", async () => {
-      if (!last || !svg) return;
+      if (!last || !svg || busy) return;
       const data = JSON.parse(saveButton.dataset.image ?? "{}") as {
         chamberSlug: string;
         title: string;
@@ -625,15 +626,21 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       };
       const { c, text, byFaction } = last;
       const px = (v: string) => Number.parseFloat(v) || 0;
+      // 色の移り変わり（transition）の途中の色を写さないよう、読むあいだは止めて、移り変わったあとの色を読む
       const look = (el: Element | null) => {
         if (!el) return { fill: "none", stroke: "none", strokeWidth: 0, dash: [] as number[] };
+        const style = (el as HTMLElement | SVGElement).style;
+        const before = style.transition;
+        style.transition = "none";
         const st = getComputedStyle(el);
-        return {
+        const out = {
           fill: st.fill,
           stroke: st.stroke,
           strokeWidth: px(st.strokeWidth),
           dash: st.strokeDasharray === "none" ? [] : st.strokeDasharray.split(/[ ,]+/).map(px),
         };
+        style.transition = before;
+        return out;
       };
       // 凡例：画面の議席図の下の凡例と同じ（出ている項目だけ）
       const legend = [...root.querySelectorAll<HTMLElement>(".legend li")]
@@ -676,14 +683,24 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         factions,
         refDateLine: data.refDateLine,
         sources: data.sources,
-        url: location.href,
+        // 条件だけを入れた URL（解析用のパラメータやページ内の位置は入れない）
+        url: (() => {
+          const u = new URL(location.pathname, location.origin);
+          u.search = formatConditions(c);
+          return u.href;
+        })(),
       };
-      saveButton.disabled = true;
+      // disabled にするとフォーカスが外れるので、作っているあいだは押しても何もしない
+      busy = true;
+      saveButton.setAttribute("aria-busy", "true");
       if (saveStatus) saveStatus.textContent = "画像を作っています…";
       try {
         const family = getComputedStyle(document.body).fontFamily;
         const sample = imageText(model);
-        await Promise.all([400, 700].map((w) => document.fonts.load(`${w} 24px ${family}`, sample)));
+        // フォントを読み込めなくても、控えの字で描く
+        await Promise.allSettled(
+          [400, 700].map((w) => document.fonts.load(`${w} 24px ${family}`, sample)),
+        );
         const canvas = document.createElement("canvas");
         drawImage(canvas, model, family);
         const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/png"));
@@ -695,11 +712,14 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-        if (saveStatus) saveStatus.textContent = "画像を保存しました。";
+        if (saveStatus)
+          saveStatus.textContent =
+            "画像を作り、保存を始めました。ブラウザのダウンロードの表示を確かめてください。";
       } catch {
         if (saveStatus) saveStatus.textContent = "画像を作れませんでした。";
       } finally {
-        saveButton.disabled = false;
+        busy = false;
+        saveButton.removeAttribute("aria-busy");
       }
     });
   }
