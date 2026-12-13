@@ -17,7 +17,7 @@
     "@gikai-lens/core": "workspace:*",
     "@gikai-lens/schema": "workspace:*",
     "astro": "^7.4.14",
-    "preact": "~11.2.0"
+    "preact": "~11.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
