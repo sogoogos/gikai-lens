@@ -90,8 +90,8 @@ const seatAttrs = (s: (typeof view.seats)[number]): Record<string, string> => {
     "data-c-v": vr.via ?? "",
     "data-c-r": vr.region ?? "",
     "data-c-cm": committeesOf(m.personId).join(" "),
-    "data-c-x": exb === undefined || exb === null ? "" : exb ? "1" : "0",
-    "data-c-href": s.member.href,
+    // 元官僚の条件を出さない院（固定のレンズが準備中）では、議員ごとの判定を書き出さない
+    "data-c-x": !exBureaucratShown || exb === undefined || exb === null ? "" : exb ? "1" : "0",
   };
 };
 
@@ -218,15 +218,15 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       <section class="card chart-card" aria-labelledby="chart-h">
         <h2 id="chart-h" class="visually-hidden">議席図</h2>
         <SeatChart view={view} seatAttrs={seatAttrs} showStates />
-        <p class="summary" aria-live="polite" data-custom-summary>
+        <p class="summary" aria-live="polite" data-custom-summary data-needs-js hidden>
           条件を選ぶと、該当する議員の人数と割合を出します。
         </p>
         <p class="small sub">
-          割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。年代は、{formatDate(refDate)}（データの作成日）の年齢で、生年が年だけの議員で年代をまたぐ人は、データなしにします。
+          割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。年代は{formatDate(refDate)}（データの作成日）の年齢です。生年が年だけで年代をまたぐ議員は、またぐ年代をすべて選んだときは該当、どれも選んでいないときは非該当、一部だけを選んだときはデータなしにします。生年が分からない議員もデータなしです。性別・政党・経歴などは、議員ごとのデータがそろっていないので、条件にしていません。
         </p>
       </section>
 
-      <section class="card" aria-labelledby="form-h">
+      <section class="card" aria-labelledby="form-h" data-needs-js hidden>
         <h2 id="form-h" class="card-title">条件</h2>
         <form class="conditions" data-custom-form>
           <fieldset>
@@ -355,7 +355,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       </section>
     </div>
 
-    <section class="card" aria-labelledby="factions-h">
+    <section class="card" aria-labelledby="factions-h" data-needs-js hidden>
       <h2 id="factions-h" class="card-title">会派別の該当数</h2>
       <ul class="rows">
         {
@@ -374,7 +374,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       </ul>
     </section>
 
-    <section class="card" aria-labelledby="list-h">
+    <section class="card" aria-labelledby="list-h" data-needs-js hidden>
       <h2 id="list-h" class="card-title">該当する議員<span data-list-count></span></h2>
       <ul class="members" data-custom-list></ul>
       <details class="unknown" data-unknown-wrap hidden>
@@ -432,10 +432,14 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           district: d.district ?? "",
           times: d.times ?? "",
           color: d.color ?? "neutral",
-          href: d.cHref ?? a.getAttribute("href") ?? "",
+          href: a.getAttribute("href") ?? "",
+          // 読みが同じ議員は、議員の ID の番号の順（議員の一覧と同じ）
+          idNumber: Number(/^seat-m(\d+)$/.exec(a.id)?.[1] ?? 0),
         };
       },
     );
+    // スクリプトが動いたときだけ、選択欄・人数・一覧を出す
+    for (const el of root.querySelectorAll<HTMLElement>("[data-needs-js]")) el.hidden = false;
     const summary = root.querySelector<HTMLElement>("[data-custom-summary]");
     const centerParts = [
       ...(root.querySelector<HTMLElement>(".center")?.querySelectorAll<HTMLElement>(
@@ -506,6 +510,10 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           "class",
           r === true ? `seat fill-${s.color}` : r === null ? "seat unknown" : "seat dim",
         );
+        // 席のカードに判定を出す（固定のレンズのページと同じ）
+        if (active)
+          s.a.dataset.result = `選んだ条件：${r === true ? "該当" : r === null ? "データなし" : "非該当"}`;
+        else delete s.a.dataset.result;
       }
       const known = seats.length - unknown;
       const text = active
@@ -528,7 +536,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         if (u) u.textContent = row.unknown > 0 ? `（データなし${row.unknown}）` : "";
       }
       const byKana = (a: (typeof seats)[number], b: (typeof seats)[number]) =>
-        collator.compare(a.kana, b.kana);
+        collator.compare(a.kana, b.kana) || a.idNumber - b.idNumber;
       list?.replaceChildren(...hits.sort(byKana).map(item));
       if (listCount) listCount.textContent = `（${hits.length}人）`;
       if (unknownWrap) unknownWrap.hidden = unknowns.length === 0;
@@ -542,9 +550,12 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       return c;
     };
 
-    // URL の条件で始める（知らない値は捨てる）
+    // URL の条件で始める（知らない値は捨てる）。選んでいる値がある、開閉できる欄は開いておく
     write(parseConditions(location.search, allowed));
-    render();
+    const started = render();
+    for (const d of form.querySelectorAll<HTMLDetailsElement>("details[data-count-for]")) {
+      if ((started[d.dataset.countFor as keyof Conditions] as unknown[]).length > 0) d.open = true;
+    }
     form.addEventListener("change", () => {
       const c = render();
       const url = new URL(location.href);
@@ -602,12 +613,10 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     font-weight: 700;
     margin-bottom: 4px;
   }
+  /* 開閉の印（三角）が出るように、summary の表示は既定（list-item）のまま */
   .conditions summary {
     cursor: pointer;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    padding: 12px 0;
   }
   .long fieldset + fieldset {
     margin-top: 8px;

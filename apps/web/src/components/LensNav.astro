@@ -35,6 +35,16 @@ const { chamber, lenses, current } = Astro.props;
   </ul>
 </nav>
 
+<script>
+  // 横に送る並びで、いま開いているレンズが画面の外にあれば、見える位置まで送る（狭い画面で最後の項目が隠れないように）
+  for (const list of document.querySelectorAll<HTMLElement>(".lens-nav ul")) {
+    const current = list.querySelector<HTMLElement>("[aria-current='page']");
+    if (!current || list.scrollWidth <= list.clientWidth) continue;
+    const right = current.offsetLeft + current.offsetWidth;
+    if (right > list.clientWidth) list.scrollLeft = right - list.clientWidth + 8;
+  }
+</script>
+
 <style>
   .lens-nav ul {
     display: flex;

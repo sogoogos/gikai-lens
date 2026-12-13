@@ -59,8 +59,15 @@ describe("条件を掛け合わせるレンズの判定", () => {
   });
 
   it("当選回数の区分（1回は固定のレンズ「当選1回」と同じ）", () => {
-    expect([1, 5, 6, 9, 10, 18].map(timesBucketOf)).toEqual(["1", "5", "6-9", "6-9", "10+", "10+"]);
-    expect(matchMember(member({ times: 12 }), cond({ times: ["10+"] }))).toBe(true);
+    expect([1, 5, 6, 9, 10, 18].map(timesBucketOf)).toEqual([
+      "1",
+      "5",
+      "6-9",
+      "6-9",
+      "10plus",
+      "10plus",
+    ]);
+    expect(matchMember(member({ times: 12 }), cond({ times: ["10plus"] }))).toBe(true);
   });
 
   it("元官僚：該当・非該当", () => {
@@ -73,7 +80,7 @@ describe("条件と URL", () => {
   const allowed = {
     faction: ["kakuu", "mihon"],
     decade: ["40", "50", "60"],
-    times: ["1", "2", "10+"],
+    times: ["1", "2", "10plus"],
     via: ["district", "pr"],
     region: ["p13", "tokyo"],
     committee: ["yosan", "kessan"],
@@ -84,16 +91,16 @@ describe("条件と URL", () => {
     const c = cond({
       faction: ["mihon", "kakuu"],
       decade: [60, 40],
-      times: ["10+"],
+      times: ["10plus"],
       committee: ["kessan"],
     });
     const search = formatConditions(c);
-    expect(search).toBe("?kaiha=mihon,kakuu&nendai=60,40&kaisu=10%2B&iinkai=kessan");
+    expect(search).toBe("?kaiha=mihon,kakuu&nendai=60,40&kaisu=10plus&iinkai=kessan");
     expect(parseConditions(search, allowed)).toEqual(
       cond({
         faction: ["kakuu", "mihon"],
         decade: [40, 60],
-        times: ["10+"],
+        times: ["10plus"],
         committee: ["kessan"],
       }),
     );

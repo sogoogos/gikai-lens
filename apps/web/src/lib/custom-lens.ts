@@ -54,7 +54,8 @@ export const TIMES_BUCKETS = [
   { key: "4", label: "4回", min: 4, max: 4 },
   { key: "5", label: "5回", min: 5, max: 5 },
   { key: "6-9", label: "6〜9回", min: 6, max: 9 },
-  { key: "10+", label: "10回以上", min: 10, max: Number.POSITIVE_INFINITY },
+  // URL の値に「+」を使わない（手で書いた URL では空白として読まれるため）
+  { key: "10plus", label: "10回以上", min: 10, max: Number.POSITIVE_INFINITY },
 ] as const;
 
 export const timesBucketOf = (n: number) =>

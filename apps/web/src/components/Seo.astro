@@ -42,6 +42,8 @@ const {
 } = Astro.props;
 
 const canonical = new URL(canonicalPath ?? path, siteConfig.siteUrl).href;
+// 共有するときの URL は、canonical を別のページに向けたときも、このページ自身にする
+const ogUrl = new URL(path, siteConfig.siteUrl).href;
 const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).href;
 // サンプルデータのビルドは検索に載せない
 const robots = isSample || noindex ? "noindex, nofollow" : "index, follow";
@@ -80,7 +82,7 @@ if (breadcrumbs.length > 0) {
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{!notFound && <meta property="og:url" content={canonical} />}
+{!notFound && <meta property="og:url" content={ogUrl} />}
 <meta property="og:type" content={ogType} />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:image" content={ogImageUrl} />
