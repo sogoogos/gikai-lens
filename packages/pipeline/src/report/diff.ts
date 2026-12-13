@@ -57,6 +57,56 @@ export function changedFields(a: object, b: object): string[] {
   );
 }
 
+/** 会派の項目の名前（差分の報告に出す） */
+const FACTION_FIELDS: Record<string, string> = {
+  name: "名前",
+  shortName: "略称",
+  slug: "URL",
+  partyIds: "政党",
+  colorToken: "色",
+  sourceId: "出典",
+  womenCount: "女性の数",
+  validFrom: "できた日",
+  validTo: "なくなった日",
+};
+
+type SourcedLike = { value: unknown; sourceId?: string; note?: string };
+const isSourced = (x: unknown): x is SourcedLike =>
+  typeof x === "object" && x !== null && "value" in x;
+const show = (x: unknown) =>
+  x === null || x === undefined ? "なし" : typeof x === "object" ? JSON.stringify(x) : String(x);
+
+/**
+ * 変わった項目を、何がどう変わったかの文にする。出典付きの値（value・note）は、値が変わったのか、
+ * 注記（「〇日現在」など）だけが変わったのかを分けて書く（注記だけなら、値が変わったように読めないように）
+ */
+export function describeFieldChanges(
+  a: object,
+  b: object,
+  labels: Record<string, string> = {},
+): string[] {
+  return changedFields(a, b).map((k) => {
+    const label = labels[k] ?? k;
+    const x = (a as Record<string, unknown>)[k];
+    const y = (b as Record<string, unknown>)[k];
+    // 出典付きの値（前回か今回のどちらかにない場合も含む）
+    if ((isSourced(x) || x === undefined) && (isSourced(y) || y === undefined)) {
+      const xv = x?.value;
+      const yv = y?.value;
+      if (canonicalJson(xv ?? null) !== canonicalJson(yv ?? null))
+        return `${label}が ${show(xv)} → ${show(yv)}${y?.note && y.note !== x?.note ? `（${y.note}）` : ""}`;
+      if (x === undefined || y === undefined) return `${label}が変わった`;
+      if (x.note !== y.note)
+        return `${label}の注記が「${show(x.note)}」→「${show(y.note)}」（${label}は変わらない）`;
+      return `${label}の出典が変わった`;
+    }
+    const primitive = (v: unknown) =>
+      v === null || ["string", "number", "boolean"].includes(typeof v);
+    if (primitive(x) && primitive(y)) return `${label}が ${show(x)} → ${show(y)}`;
+    return `${label}が変わった`;
+  });
+}
+
 const LIMIT = 30;
 /** 最後に数え直してからこの日数を超えた議員を、差分レポートに出す（数え直すのは7日ごと） */
 export const STALE_SPEECH_DAYS = 21;
@@ -359,9 +409,27 @@ export function diffReport(
       ? []
       : [
           ...fa.added.map((f) => `- 追加：${f.name}（${f.id}）`),
-          ...fa.changed.map(
-            ([a, b]) => `- ${b.name}：${changedFields(a, b).join("・")} が変わった`,
-          ),
+          // 同じ院で同じ変わり方の会派はまとめる（院の資料の「〇日現在」が進んだだけの晩に、会派の数だけ並べない）。
+          // 衆参で同じ名前の会派があるので、院の名前を添える
+          ...(() => {
+            const chamberName = new Map(
+              [...p.chambers, ...next.chambers].map((c) => [c.id, c.name]),
+            );
+            const groups = new Map<string, { chamber: string; text: string; names: string[] }>();
+            for (const [a, b] of fa.changed) {
+              const text = describeFieldChanges(a, b, FACTION_FIELDS).join("、");
+              const chamber = chamberName.get(b.chamberId) ?? b.chamberId;
+              const key = `${b.chamberId}|${text}`;
+              const g = groups.get(key) ?? { chamber, text, names: [] };
+              g.names.push(b.name);
+              groups.set(key, g);
+            }
+            return [...groups.values()].map(({ chamber, text, names }) =>
+              names.length > 3
+                ? `- ${chamber}の${names.length}会派（${names.join("、")}）：${text}`
+                : names.map((n) => `- ${chamber}の${n}：${text}`).join("\n"),
+            );
+          })(),
           ...fa.removed.map((f) => `- 削除：${f.name}（${f.id}）`),
         ],
   );
