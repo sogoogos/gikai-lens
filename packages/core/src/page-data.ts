@@ -156,6 +156,18 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         })),
     });
   }
+  // 地図のタイルは、区ごとのいまの議員の会派の色を出すので、区の議員と会派（名前・色）も中身に入れる
+  const factionById = new Map(ds.factions.map((f) => [f.id, f]));
+  const memberOfDistrict = new Map<string, { personId: string; faction: unknown }>();
+  for (const chamber of ds.chambers)
+    for (const m of currentMemberships(ds, chamber.id, refDate)) {
+      if (!m.districtId.value) continue;
+      const f = factionById.get(affiliationAt(m, refDate)?.factionId ?? "");
+      memberOfDistrict.set(m.districtId.value, {
+        personId: m.personId,
+        faction: f ? { id: f.id, shortName: f.shortName, colorToken: f.colorToken } : null,
+      });
+    }
   out.set(
     "map",
     ds.prefectures.map((p) => ({
@@ -164,6 +176,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       districts: ds.districts
         .filter((d) => d.prefCodes.includes(p.code) && !d.abolished)
         .map((d) => d.id),
+      smdMembers: ds.districts
+        .filter((d) => d.prefCodes.includes(p.code) && !d.abolished && d.kind === "single-member")
+        .map((d) => ({ districtId: d.id, member: memberOfDistrict.get(d.id) ?? null })),
     })),
   );
 
