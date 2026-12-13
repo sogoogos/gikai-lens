@@ -138,13 +138,14 @@ const label = isAll
   {
     (showStates || (!isAll && !view.official)) && (
       <>
-        <li>
+        {/* showStates（条件を組み合わせるページ）では、スクリプトが動いて条件を選べるときだけ出す */}
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="fill-c1" /></svg>該当（会派の色）
         </li>
-        <li>
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>非該当
         </li>
-        <li>
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>データなし
         </li>
       </>
@@ -369,6 +370,9 @@ const label = isAll
     display: inline-flex;
     align-items: center;
     gap: 4px;
+  }
+  .legend li[hidden] {
+    display: none;
   }
   .legend svg {
     width: 16px;

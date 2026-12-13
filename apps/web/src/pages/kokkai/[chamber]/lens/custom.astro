@@ -221,7 +221,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         <p class="summary" aria-live="polite" data-custom-summary data-needs-js hidden>
           条件を選ぶと、該当する議員の人数と割合を出します。
         </p>
-        <p class="small sub">
+        <p class="small sub" data-needs-js hidden>
           割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。年代は{formatDate(refDate)}（データの作成日）の年齢です。生年が年だけで年代をまたぐ議員は、またぐ年代をすべて選んだときは該当、どれも選んでいないときは非該当、一部だけを選んだときはデータなしにします。生年が分からない議員もデータなしです。性別・政党・経歴などは、議員ごとのデータがそろっていないので、条件にしていません。
         </p>
       </section>
