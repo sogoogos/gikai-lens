@@ -89,6 +89,32 @@ export function nameMatches(
 }
 
 /**
+ * ルビのない過去の行の名前の比べ方（決定事項26・#104）：名前全体が氏名と同じか、姓と名に分かれていて、
+ * それぞれが氏名の同じ部分と同じか、全部かなで、ふりがなの同じ部分と同じときだけ合う。
+ * nameMatches の、部分の前後だけを見る比べ方（「かくう太郎」が「架空 健太郎」に合う、など）は使わない
+ */
+export function pastNameMatches(
+  candidateName: string,
+  person: Pick<Person, "name" | "nameKana">,
+): boolean {
+  const name = person.name.value ?? "";
+  const kana = person.nameKana.value ?? "";
+  if (!strip(name) || !strip(kana)) return false;
+  if (strip(candidateName) === strip(name)) return true;
+  const cParts = partsOf(candidateName);
+  const nParts = partsOf(name);
+  const kParts = partsOf(kana);
+  if (cParts.length !== 2 || nParts.length !== 2 || kParts.length !== 2) return false;
+  return cParts.every((c, i) => {
+    const part = strip(c);
+    if (part === strip(nParts[i] as string)) return true;
+    return (
+      [...part].every(isKanaChar) && toHiragana(part) === toHiragana(strip(kParts[i] as string))
+    );
+  });
+}
+
+/**
  * 党派別の表での名前。候補者の表の括弧書きは、党派別の表にある党派（第46回の「（自由民主党）」など）はその党派に、
  * 無所属は「無所属」に、ほかは「諸派」にまとめて集計されている
  */
@@ -518,8 +544,8 @@ export const pastKey = (r: Pick<CandidateResult, "electionId" | "sourceId" | "lo
 /**
  * 過去の回の候補者を、いまの議員と確かなときだけ結ぶ（決定事項26）：
  * - 名前：読み（ルビ）が分かれば、名前が合い、読みがふりがなと同じ。分からなければ（比例代表の名簿にはルビがない）、
- *   直近の回の突き合わせと同じく、姓・名ごとに、届出の漢字などの部分が氏名に、かなの部分がふりがなに合う
- *   （「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104）
+ *   名前全体が氏名と同じか、姓・名それぞれが、氏名の同じ部分と同じか、全部かなでふりがなの同じ部分と同じ
+ *   （「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104。pastNameMatches）
  * - 院の議員の中で1人に決まる。区・ブロックが、その議員のいまの区・ブロックと同じ比例代表のブロックにある
  * - 当選回数と矛盾しない（結んだ当選の回数が、衆議院のサイトの当選回数を超えない）。
  *   「新」の候補者として結んだ回より前に、結んだ当選がない
@@ -551,10 +577,11 @@ export function linkPastResults(input: LinkPastInput): {
     const hits = people.filter((p) => {
       const m = memberOf.get(p.id) as Membership;
       if (blockOf(m.districtId.value ?? "") !== block) return false;
-      if (!nameMatches({ name: r.name, reading }, p)) return false;
-      return reading
-        ? toHiragana(comparableName(reading)) === toHiragana(comparableName(p.nameKana.value ?? ""))
-        : true;
+      if (!reading) return pastNameMatches(r.name, p);
+      return (
+        nameMatches({ name: r.name, reading }, p) &&
+        toHiragana(comparableName(reading)) === toHiragana(comparableName(p.nameKana.value ?? ""))
+      );
     });
     if (hits.length === 1) {
       const id = (hits[0] as Person).id;
@@ -566,11 +593,12 @@ export function linkPastResults(input: LinkPastInput): {
   });
 
   // 比例復活の比例代表の行は、比例代表の名簿にルビがなく、届出の名前の書き方が小選挙区と違うことがあるので、
-  // 落選した小選挙区の行（取り込みで突き合わせたもの）と同じ議員に合わせる
+  // 名前より先に、落選した小選挙区の行（ルビで確かめたもの）と同じ議員に合わせる。
+  // 名前で合う議員と食い違えば、どちらとも結ばない
   const proposedTo = new Map<number, string>();
   for (const [id, idx] of proposals) for (const i of idx) proposedTo.set(i, id);
   input.candidateResults.forEach((r, i) => {
-    if (r.electionId === input.latestElectionId || !r.lostInDistrictId || proposedTo.has(i)) return;
+    if (r.electionId === input.latestElectionId || !r.lostInDistrictId) return;
     const losers = input.candidateResults.flatMap((x, j) =>
       x.electionId === r.electionId &&
       x.districtId === r.lostInDistrictId &&
@@ -580,7 +608,19 @@ export function linkPastResults(input: LinkPastInput): {
         : [],
     );
     const owner = losers.length === 1 ? proposedTo.get(losers[0] as number) : undefined;
-    if (owner) proposals.set(owner, [...(proposals.get(owner) ?? []), i]);
+    const byName = proposedTo.get(i);
+    if (!owner || owner === byName) return;
+    if (byName) {
+      proposals.set(
+        byName,
+        (proposals.get(byName) ?? []).filter((x) => x !== i),
+      );
+      warnings.push(
+        `${r.electionId}：比例代表の「${r.name}」は、名前で合う議員 ${byName} と、落選した小選挙区の行の議員 ${owner} が違うので結ばない`,
+      );
+      return;
+    }
+    proposals.set(owner, [...(proposals.get(owner) ?? []), i]);
   });
 
   // 議員ごとに、矛盾がないか確かめる
