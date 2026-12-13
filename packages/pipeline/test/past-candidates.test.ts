@@ -327,6 +327,119 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
     expect(newAfterWin.candidateResults.map((x) => x.personId)).toEqual([null, null, "m1"]);
   });
 
+  it("読みがない行は、かなを交ぜた届出の名前でも、漢字の部分が氏名に、かなの部分がふりがなに合えば結ぶ（#104）", () => {
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "架空 いちろう" }),
+      result({ electionId: "e2", districtId: "blk", kind: "pr-block", name: "かくう 一郎" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual(["m1", "m1", "m1"]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it("読みがない行で、かなの部分がふりがなと違う・漢字の部分が氏名と違うときは結ばない", () => {
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "架空 かずお" }),
+      result({ electionId: "e2", districtId: "blk", kind: "pr-block", name: "加空 いちろう" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual([null, null, "m1"]);
+  });
+
+  it("かなの届出の名前が2人の議員に合うときは結ばない", () => {
+    const two = [...people, person("m2", "架空 市郎", "かくう いちろう")];
+    const rows = [
+      result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "かくう いちろう" }),
+      latest,
+    ];
+    const r = linkPastResults({
+      ...base,
+      people: two,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3), membership("m2", "d1", 3)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual([null, "m1"]);
+    expect(r.warnings[0]).toContain("合う議員が 2人いるので結ばない");
+  });
+
+  it("読みがない行は、部分の前後だけが合う名前（姓と名に分かれていない・かなと漢字が交じった部分）では結ばない", () => {
+    const kenta = [person("m1", "架空 健太郎", "かくう けんたろう")];
+    const unsplit = linkPastResults({
+      ...base,
+      people: kenta,
+      candidateResults: [
+        result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "かくう太郎" }),
+        result({ electionId: "e3", name: "架空 健太郎", personId: "m1" }),
+      ],
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(unsplit.candidateResults.map((x) => x.personId)).toEqual([null, "m1"]);
+
+    const yuki = [person("m1", "架空 勇気子", "かくう ゆうきこ")];
+    const mixed = linkPastResults({
+      ...base,
+      people: yuki,
+      candidateResults: [
+        result({ electionId: "e1", districtId: "blk", kind: "pr-block", name: "架空 ゆう子" }),
+        result({ electionId: "e3", name: "架空 勇気子", personId: "m1" }),
+      ],
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 3)],
+    });
+    expect(mixed.candidateResults.map((x) => x.personId)).toEqual([null, "m1"]);
+  });
+
+  it("比例復活の比例代表の行は、名前で合う議員と、落選した小選挙区の行の議員が違えば結ばない", () => {
+    const two = [...people, person("m2", "見本 二郎", "みほん じろう")];
+    const rows = [
+      result({ electionId: "e1", elected: false, dualCandidacy: true, prWinner: true }),
+      result({
+        electionId: "e1",
+        districtId: "blk",
+        kind: "pr-block",
+        name: "見本 二郎",
+        status: null,
+        votes: null,
+        dualCandidacy: true,
+        lostInDistrictId: "d1",
+        sourceId: "src-pr",
+      }),
+      latest,
+      result({
+        electionId: "e3",
+        districtId: "blk",
+        kind: "pr-block",
+        name: "見本 二郎",
+        personId: "m2",
+      }),
+    ];
+    const r = linkPastResults({
+      ...base,
+      people: two,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [membership("m1", "d1", 2), membership("m2", "blk", 2)],
+    });
+    expect(r.candidateResults.map((x) => x.personId)).toEqual(["m1", null, "m1", "m2"]);
+    expect(r.warnings).toContain(
+      "e1：比例代表の「見本 二郎」は、名前で合う議員 m2 と、落選した小選挙区の行の議員 m1 が違うので結ばない",
+    );
+  });
+
   it("比例復活の比例代表の行は、名前の書き方が違っても、落選した小選挙区の行と同じ議員に結ぶ", () => {
     const rows = [
       result({ electionId: "e1", elected: false, dualCandidacy: true, prWinner: true }),
