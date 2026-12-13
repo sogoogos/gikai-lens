@@ -6,7 +6,8 @@ import { urls } from "../lib/urls.ts";
 interface Props {
   chamber: Chamber;
   lenses: Lens[];
-  current: Lens;
+  /** いま開いているレンズ（条件を組み合わせるページでは null） */
+  current: Lens | null;
 }
 const { chamber, lenses, current } = Astro.props;
 ---
@@ -18,13 +19,19 @@ const { chamber, lenses, current } = Astro.props;
         <li>
           <a
             href={urls.lens(chamber, l)}
-            aria-current={l.id === current.id ? "page" : undefined}
+            aria-current={l.id === current?.id ? "page" : undefined}
           >
             {l.label}
           </a>
         </li>
       ))
     }
+    {/* 条件を掛け合わせて絞り込むページ（#119） */}
+    <li>
+      <a href={urls.customLens(chamber)} aria-current={current === null ? "page" : undefined}>
+        条件を組み合わせる
+      </a>
+    </li>
   </ul>
 </nav>
 

@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import {
+  type Conditions,
+  EMPTY_CONDITIONS,
+  formatConditions,
+  hasConditions,
+  type MemberAttrs,
+  matchMember,
+  parseConditions,
+  timesBucketOf,
+} from "../src/lib/custom-lens.ts";
+
+// 架空の議員の値
+const member = (over: Partial<MemberAttrs> = {}): MemberAttrs => ({
+  faction: "kakuu",
+  age: [55, 55],
+  times: 1,
+  via: "district",
+  region: "p13",
+  committees: ["yosan"],
+  exBureaucrat: false,
+  ...over,
+});
+const cond = (over: Partial<Conditions>): Conditions => ({ ...EMPTY_CONDITIONS, ...over });
+
+describe("条件を掛け合わせるレンズの判定", () => {
+  it("条件がなければ、全員が該当", () => {
+    expect(hasConditions(EMPTY_CONDITIONS)).toBe(false);
+    expect(matchMember(member(), EMPTY_CONDITIONS)).toBe(true);
+  });
+
+  it("同じ項目の中は「または」、項目どうしは「かつ」", () => {
+    const m = member();
+    expect(matchMember(m, cond({ faction: ["mihon", "kakuu"] }))).toBe(true);
+    expect(matchMember(m, cond({ faction: ["mihon"] }))).toBe(false);
+    expect(matchMember(m, cond({ faction: ["kakuu"], times: ["2"] }))).toBe(false);
+    expect(matchMember(m, cond({ faction: ["kakuu"], times: ["1"], via: ["district"] }))).toBe(
+      true,
+    );
+    expect(matchMember(m, cond({ committee: ["kessan", "yosan"] }))).toBe(true);
+    expect(matchMember(m, cond({ committee: ["kessan"] }))).toBe(false);
+  });
+
+  it("値がない項目はデータなし。どれかが非該当なら非該当", () => {
+    const m = member({ times: null, exBureaucrat: null });
+    expect(matchMember(m, cond({ times: ["1"] }))).toBeNull();
+    expect(matchMember(m, cond({ exBureaucrat: ["yes"] }))).toBeNull();
+    // 非該当の項目があれば、ほかがデータなしでも非該当
+    expect(matchMember(m, cond({ times: ["1"], faction: ["mihon"] }))).toBe(false);
+  });
+
+  it("年代：年齢の幅がまたぐ年代がすべて選ばれていれば該当、どれもなければ非該当、ほかはデータなし", () => {
+    const straddle = member({ age: [69, 70] });
+    expect(matchMember(straddle, cond({ decade: [60, 70] }))).toBe(true);
+    expect(matchMember(straddle, cond({ decade: [70] }))).toBeNull();
+    expect(matchMember(straddle, cond({ decade: [50] }))).toBe(false);
+    expect(matchMember(member({ age: null }), cond({ decade: [50] }))).toBeNull();
+    expect(matchMember(member(), cond({ decade: [50] }))).toBe(true);
+  });
+
+  it("当選回数の区分（1回は固定のレンズ「当選1回」と同じ）", () => {
+    expect([1, 5, 6, 9, 10, 18].map(timesBucketOf)).toEqual(["1", "5", "6-9", "6-9", "10+", "10+"]);
+    expect(matchMember(member({ times: 12 }), cond({ times: ["10+"] }))).toBe(true);
+  });
+
+  it("元官僚：該当・非該当", () => {
+    expect(matchMember(member({ exBureaucrat: true }), cond({ exBureaucrat: ["yes"] }))).toBe(true);
+    expect(matchMember(member({ exBureaucrat: true }), cond({ exBureaucrat: ["no"] }))).toBe(false);
+  });
+});
+
+describe("条件と URL", () => {
+  const allowed = {
+    faction: ["kakuu", "mihon"],
+    decade: ["40", "50", "60"],
+    times: ["1", "2", "10+"],
+    via: ["district", "pr"],
+    region: ["p13", "tokyo"],
+    committee: ["yosan", "kessan"],
+    exBureaucrat: ["yes", "no"],
+  };
+
+  it("URL に書き、読み直すと同じ条件になる（並びは選べる値の順）", () => {
+    const c = cond({
+      faction: ["mihon", "kakuu"],
+      decade: [60, 40],
+      times: ["10+"],
+      committee: ["kessan"],
+    });
+    const search = formatConditions(c);
+    expect(search).toBe("?kaiha=mihon,kakuu&nendai=60,40&kaisu=10%2B&iinkai=kessan");
+    expect(parseConditions(search, allowed)).toEqual(
+      cond({
+        faction: ["kakuu", "mihon"],
+        decade: [40, 60],
+        times: ["10+"],
+        committee: ["kessan"],
+      }),
+    );
+  });
+
+  it("知らない値・空・重なりは捨てる。条件がなければ空の検索部分", () => {
+    expect(parseConditions("?kaiha=kakuu,xxx,kakuu,&kanryo=maybe", allowed)).toEqual(
+      cond({ faction: ["kakuu"] }),
+    );
+    expect(formatConditions(EMPTY_CONDITIONS)).toBe("");
+  });
+});

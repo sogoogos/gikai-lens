@@ -23,6 +23,8 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** このページのデータ更新日（sitemap の lastmod に使う） */
   updatedAt?: string | null;
+  /** canonical に書く URL のパス（省略時はこのページ。条件つきのページを、もとのページへ向けるとき） */
+  canonicalPath?: string;
 }
 
 const {
@@ -36,9 +38,10 @@ const {
   breadcrumbs = [],
   jsonLd = [],
   updatedAt = null,
+  canonicalPath,
 } = Astro.props;
 
-const canonical = new URL(path, siteConfig.siteUrl).href;
+const canonical = new URL(canonicalPath ?? path, siteConfig.siteUrl).href;
 const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).href;
 // サンプルデータのビルドは検索に載せない
 const robots = isSample || noindex ? "noindex, nofollow" : "index, follow";
