@@ -203,18 +203,19 @@ describe("サンプルデータ生成器", () => {
       (m) => m.chamberId === "kokkai-shugiin" && m.to === null && m.districtId.value,
     );
     const smd = current.find((m) => kindOf.get(m.districtId.value ?? "") === "single-member");
-    const pr = current.find((m) => kindOf.get(m.districtId.value ?? "") !== "single-member");
-    if (!smd || !pr) throw new Error("サンプルに見本がない");
+    // 比例代表の側は全員を書き換える（1人だけだと、ブロックごとにあとから入った1人が残る取り違えを見逃すため）
+    const prs = current.filter((m) => kindOf.get(m.districtId.value ?? "") !== "single-member");
+    if (!smd || prs.length === 0) throw new Error("サンプルに見本がない");
     const otherFaction = ds.factions.find(
       (f) =>
         f.chamberId === "kokkai-shugiin" &&
         f.id !== smd.affiliations.find((a) => a.value)?.value?.factionId,
     );
     if (!otherFaction) throw new Error("サンプルに見本がない");
-    const withFaction = (target: Membership, factionId: string) => ({
+    const withFaction = (targets: Membership[], factionId: string) => ({
       ...ds,
       memberships: ds.memberships.map((m) =>
-        m.id === target.id
+        targets.some((t) => t.id === m.id)
           ? {
               ...m,
               affiliations: m.affiliations.map((a) =>
@@ -224,16 +225,18 @@ describe("サンプルデータ生成器", () => {
           : m,
       ),
     });
-    const renamed = (target: Membership) => ({
+    const renamed = (targets: Membership[]) => ({
       ...ds,
       people: ds.people.map((p) =>
-        p.id === target.personId ? { ...p, name: { ...p.name, value: "架空 改名" } } : p,
+        targets.some((t) => t.personId === p.id)
+          ? { ...p, name: { ...p.name, value: "架空 改名" } }
+          : p,
       ),
     });
-    expect(mapOf(withFaction(smd, otherFaction.id))).not.toBe(base);
-    expect(mapOf(renamed(smd))).not.toBe(base);
-    expect(mapOf(withFaction(pr, otherFaction.id))).toBe(base);
-    expect(mapOf(renamed(pr))).toBe(base);
+    expect(mapOf(withFaction([smd], otherFaction.id))).not.toBe(base);
+    expect(mapOf(renamed([smd]))).not.toBe(base);
+    expect(mapOf(withFaction(prs, otherFaction.id))).toBe(base);
+    expect(mapOf(renamed(prs))).toBe(base);
   });
 
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {
