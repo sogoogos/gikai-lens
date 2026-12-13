@@ -7155,7 +7155,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m48",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "1ページ"
   },
@@ -7213,7 +7213,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m72",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "3ページ"
   },
@@ -7272,7 +7272,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m77",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "4ページ"
   },
@@ -7286,7 +7286,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m420",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "4ページ"
   },
@@ -7596,7 +7596,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m168",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "8ページ"
   },
@@ -8809,7 +8809,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m169",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "22ページ"
   },
@@ -16148,7 +16148,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m267",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "4ページ"
   },
@@ -16473,7 +16473,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m168",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "7ページ"
   },
@@ -16873,7 +16873,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m232",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "13ページ"
   },
@@ -17197,7 +17197,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m456",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "17ページ"
   },
@@ -18098,7 +18098,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m231",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "26ページ"
   },
@@ -18432,7 +18432,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m424",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "32ページ"
   },
@@ -18865,7 +18865,7 @@
     "votes": 87534,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m200",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "89行目"
   },
@@ -19106,7 +19106,7 @@
     "votes": 109949,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m217",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "197行目"
   },
@@ -19589,7 +19589,7 @@
     "votes": 95093,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m139",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "362行目"
   },
@@ -19632,7 +19632,7 @@
     "votes": 74287,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m375",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "392行目"
   },
@@ -22323,7 +22323,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m199",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "1322行目"
   },
@@ -22557,6 +22557,20 @@
     "personId": "m303",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "1394行目"
+  },
+  {
+    "electionId": "election-shugiin-48",
+    "districtId": "shugiin-27-4",
+    "kind": "single-member",
+    "name": "ミノベ テルオ",
+    "party": "日本維新の会",
+    "status": "new",
+    "votes": 72446,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m400",
+    "sourceId": "src-soumu-shugiin-48-candidates-single",
+    "locator": "1400行目"
   },
   {
     "electionId": "election-shugiin-48",
@@ -23028,7 +23042,7 @@
     "votes": 72838,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m224",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "1493行目"
   },
@@ -23042,7 +23056,7 @@
     "votes": 120189,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m358",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "1502行目"
   },
@@ -24490,7 +24504,7 @@
     "votes": 98008,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m373",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "2021行目"
   },
@@ -24716,7 +24730,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m215",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "12行目"
   },
@@ -24833,7 +24847,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m77",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "243行目"
   },
@@ -25213,7 +25227,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m286",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "446行目"
   },
@@ -25830,7 +25844,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m232",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "673行目"
   },
@@ -26566,7 +26580,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-26-2",
-    "personId": null,
+    "personId": "m199",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "1035行目"
   },
@@ -26729,7 +26743,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m185",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "1113行目"
   },
@@ -27002,7 +27016,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m405",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "1346行目"
   },
@@ -33987,7 +34001,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m168",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "8ページ"
   },
@@ -34177,7 +34191,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m333",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "11ページ"
   },
@@ -35573,7 +35587,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m185",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "25ページ"
   },
@@ -42683,7 +42697,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m168",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "7ページ"
   },
@@ -44496,7 +44510,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m185",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "26ページ"
   },
@@ -51278,7 +51292,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m426",
     "sourceId": "src-soumu-shugiin-45-winners-pr",
     "locator": "1ページ"
   },
