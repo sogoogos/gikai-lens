@@ -26,6 +26,8 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** このページのデータ更新日（page-lastmod.json） */
   updatedAt?: string | null;
+  /** canonical に書く URL のパス（省略時はこのページ） */
+  canonicalPath?: string;
   /** サイト内検索（Pagefind）の対象にする */
   searchable?: boolean;
   /** 検索結果に出すタイトル（省略時は h1） */

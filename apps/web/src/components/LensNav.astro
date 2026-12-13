@@ -6,7 +6,8 @@ import { urls } from "../lib/urls.ts";
 interface Props {
   chamber: Chamber;
   lenses: Lens[];
-  current: Lens;
+  /** いま開いているレンズ（条件を組み合わせるページでは null） */
+  current: Lens | null;
 }
 const { chamber, lenses, current } = Astro.props;
 ---
@@ -18,15 +19,31 @@ const { chamber, lenses, current } = Astro.props;
         <li>
           <a
             href={urls.lens(chamber, l)}
-            aria-current={l.id === current.id ? "page" : undefined}
+            aria-current={l.id === current?.id ? "page" : undefined}
           >
             {l.label}
           </a>
         </li>
       ))
     }
+    {/* 条件を掛け合わせて絞り込むページ（#119） */}
+    <li>
+      <a href={urls.customLens(chamber)} aria-current={current === null ? "page" : undefined}>
+        条件を組み合わせる
+      </a>
+    </li>
   </ul>
 </nav>
+
+<script>
+  // 横に送る並びで、いま開いているレンズが画面の外にあれば、見える位置まで送る（狭い画面で最後の項目が隠れないように）
+  for (const list of document.querySelectorAll<HTMLElement>(".lens-nav ul")) {
+    const current = list.querySelector<HTMLElement>("[aria-current='page']");
+    if (!current || list.scrollWidth <= list.clientWidth) continue;
+    const right = current.offsetLeft + current.offsetWidth;
+    if (right > list.clientWidth) list.scrollLeft = right - list.clientWidth + 8;
+  }
+</script>
 
 <style>
   .lens-nav ul {

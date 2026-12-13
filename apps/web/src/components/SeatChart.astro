@@ -12,8 +12,12 @@ import { formatPercent } from "../lib/format.ts";
 
 interface Props {
   view: ChamberView;
+  /** 席（議員のいる席）に足す属性（条件を掛け合わせるレンズが、絞り込みに使う値を書き出す。#119） */
+  seatAttrs?: (s: ChamberView["seats"][number]) => Record<string, string>;
+  /** 「すべて」のレンズでも、凡例に該当・非該当・データなしを出す（条件を掛け合わせるレンズ） */
+  showStates?: boolean;
 }
-const { view } = Astro.props;
+const { view, seatAttrs, showStates = false } = Astro.props;
 const isAll = view.lens.predicate === "all";
 const pct = ratio(view.tally);
 
@@ -78,6 +82,7 @@ const label = isAll
             id={`seat-${s.member.person.id}`}
             aria-label={s.member.person.name.value ?? "データなし"}
             {...tipOf(s)}
+            {...(seatAttrs ? seatAttrs(s) : {})}
           >
             <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)} />
           </a>
@@ -131,15 +136,16 @@ const label = isAll
     )
   }
   {
-    !isAll && !view.official && (
+    (showStates || (!isAll && !view.official)) && (
       <>
-        <li>
+        {/* showStates（条件を組み合わせるページ）では、スクリプトが動いて条件を選べるときだけ出す */}
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="fill-c1" /></svg>該当（会派の色）
         </li>
-        <li>
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>非該当
         </li>
-        <li>
+        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>データなし
         </li>
       </>
@@ -364,6 +370,9 @@ const label = isAll
     display: inline-flex;
     align-items: center;
     gap: 4px;
+  }
+  .legend li[hidden] {
+    display: none;
   }
   .legend svg {
     width: 16px;

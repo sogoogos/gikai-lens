@@ -1,0 +1,691 @@
+---
+/**
+ * 条件を掛け合わせて絞り込む議場レンズ（カスタムレンズ。#119）。
+ * 議席図の席に、絞り込みに使う値（会派・年齢の幅・当選回数・選出方法・地域・委員会・元官僚）を書き出し、
+ * 下の script が、選んだ条件で席の強調・人数・会派別の内訳・該当する議員の一覧を書き換える。閲覧時にサーバーの処理はしない。
+ * 条件は URL に入れる。条件つきの URL は検索エンジンに載せず、canonical は議席図のページにする。
+ * 性別・政党・世襲・経歴は、議員ごとのデータがそろっていないので条件に入れない（#26・#25・#19・#27）
+ */
+import { ageRange } from "@gikai-lens/core";
+import type { Chamber, Membership } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import CiteList from "../../../../components/CiteList.astro";
+import LensNav from "../../../../components/LensNav.astro";
+import SeatChart from "../../../../components/SeatChart.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { buildChamberView, lensesFor, shownLensesFor } from "../../../../lib/chamber-view.ts";
+import { Citations } from "../../../../lib/citations.ts";
+import { TIMES_BUCKETS, timesBucketOf } from "../../../../lib/custom-lens.ts";
+import {
+  assemblyById,
+  currentMembers,
+  currentRolesOf,
+  districtOf,
+  ds,
+  factionOf,
+  factionSourceIds,
+  get,
+  hasMemberData,
+  personById,
+  prefByCode,
+  refDate,
+} from "../../../../lib/data.ts";
+import { formatDate } from "../../../../lib/format.ts";
+import { memberRowSourceIds } from "../../../../lib/member-table.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug && hasMemberData(c))
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const allLens = lensesFor(chamber).find((l) => l.predicate === "all");
+if (!allLens) throw new Error(`「すべて」レンズがない: ${chamber.id}`);
+const view = buildChamberView(chamber, allLens);
+const members = currentMembers(chamber);
+const isShugiin = chamber.id === "kokkai-shugiin";
+// 元官僚は、固定のレンズが準備中でない院だけで条件にする
+const exBureaucratShown = lensesFor(chamber).some(
+  (l) => l.predicate === "ex-bureaucrat" && !l.pending,
+);
+
+/** 選出方法と地域（衆議院の小選挙区は都道府県、比例代表はブロック、参議院は選挙区） */
+const viaAndRegion = (m: Membership) => {
+  const d = districtOf(m);
+  if (!d) return { via: null, region: null, label: null };
+  if (d.kind === "single-member") {
+    const code = d.prefCodes[0] ?? "";
+    return { via: "district", region: `p${code}`, label: prefByCode.get(code)?.name ?? code };
+  }
+  if (d.kind === "councillor-prefectural")
+    return { via: "district", region: d.slug, label: d.name };
+  return { via: "pr", region: d.slug, label: d.name };
+};
+const committeeSlug = new Map(ds.committees.map((c) => [c.id, c.slug]));
+const committeesOf = (personId: string) =>
+  currentRolesOf(personId)
+    .filter((r) => r.kind === "committee" && r.orgId !== null)
+    .map((r) => committeeSlug.get(r.orgId as string))
+    .filter((x): x is string => Boolean(x));
+
+/** 席に書き出す値（属性の名前は data-c-*） */
+const seatAttrs = (s: (typeof view.seats)[number]): Record<string, string> => {
+  if (!s.member) return {};
+  const m = s.member.membership;
+  const person = s.member.person;
+  const age = ageRange(person.birthDate.value, refDate);
+  const vr = viaAndRegion(m);
+  const exb = person.exBureaucrat.value?.isExBureaucrat;
+  return {
+    "data-c-f": factionOf(m)?.slug ?? "",
+    "data-c-age": age ? `${age.min}-${age.max}` : "",
+    "data-c-t": m.timesElected.value === null ? "" : String(m.timesElected.value),
+    "data-c-v": vr.via ?? "",
+    "data-c-r": vr.region ?? "",
+    "data-c-cm": committeesOf(m.personId).join(" "),
+    // 元官僚の条件を出さない院（固定のレンズが準備中）では、議員ごとの判定を書き出さない
+    "data-c-x": !exBureaucratShown || exb === undefined || exb === null ? "" : exb ? "1" : "0",
+  };
+};
+
+// 選べる値（いまの議員にあるものだけ）
+const factionOptions = view.factions.map(({ faction, count }) => ({
+  value: faction.slug,
+  label: faction.shortName,
+  count,
+  colorToken: faction.colorToken,
+}));
+const decades = [
+  ...new Set(
+    members.flatMap((m) => {
+      const age = ageRange(get(personById, m.personId).birthDate.value, refDate);
+      if (!age) return [];
+      const out: number[] = [];
+      for (let d = Math.floor(age.min / 10) * 10; d <= Math.floor(age.max / 10) * 10; d += 10)
+        out.push(d);
+      return out;
+    }),
+  ),
+].sort((a, b) => a - b);
+const timesPresent = new Set(
+  members.flatMap((m) =>
+    m.timesElected.value === null ? [] : [timesBucketOf(m.timesElected.value)],
+  ),
+);
+const timesOptions = TIMES_BUCKETS.filter((b) => timesPresent.has(b.key));
+const viaOptions = [
+  { value: "district", label: isShugiin ? "小選挙区" : "選挙区" },
+  { value: "pr", label: "比例代表" },
+];
+const regionMap = new Map<string, { label: string; via: string }>();
+for (const m of members) {
+  const vr = viaAndRegion(m);
+  if (vr.region && vr.label && vr.via) regionMap.set(vr.region, { label: vr.label, via: vr.via });
+}
+const regionOrder = (key: string) => {
+  const d = ds.districts.find((x) => x.slug === key);
+  return key.startsWith("p") ? key : `z${d?.prefCodes[0] ?? "99"}${key}`;
+};
+const regionGroups = viaOptions.map((v) => ({
+  label: v.value === "pr" ? "比例代表" : isShugiin ? "小選挙区（都道府県）" : "選挙区",
+  options: [...regionMap]
+    .filter(([, r]) => r.via === v.value)
+    .sort(([a], [b]) => (regionOrder(a) < regionOrder(b) ? -1 : 1))
+    .map(([value, r]) => ({ value, label: r.label })),
+}));
+const committeeCounts = new Map<string, number>();
+for (const m of members)
+  for (const c of committeesOf(m.personId))
+    committeeCounts.set(c, (committeeCounts.get(c) ?? 0) + 1);
+const committeeOptions = ds.committees
+  .filter((c) => c.chamberId === chamber.id && committeeCounts.has(c.slug))
+  .map((c) => ({ value: c.slug, label: c.name, count: committeeCounts.get(c.slug) ?? 0 }));
+const exbOptions = [
+  { value: "yes", label: "該当" },
+  { value: "no", label: "非該当" },
+];
+
+/** URL から読むときに受け付ける値 */
+const allowed = {
+  faction: factionOptions.map((o) => o.value),
+  decade: decades.map(String),
+  times: timesOptions.map((o) => o.key),
+  via: viaOptions.map((o) => o.value),
+  region: regionGroups.flatMap((g) => g.options.map((o) => o.value)),
+  committee: committeeOptions.map((o) => o.value),
+  exBureaucrat: exBureaucratShown ? exbOptions.map((o) => o.value) : [],
+};
+
+// 出典：席の議員（氏名・会派・選挙区・当選回数）、年齢（生年）、元官僚、委員会、会派
+const c = new Citations();
+const memberIds = [
+  ...new Set(
+    members.flatMap((m) => [
+      ...memberRowSourceIds(m, "age-70-plus"),
+      ...(exBureaucratShown ? memberRowSourceIds(m, "ex-bureaucrat") : []),
+      ...currentRolesOf(m.personId)
+        .filter((r) => r.kind === "committee")
+        .map((r) => r.sourceId),
+    ]),
+  ),
+];
+c.add(...memberIds, ...factionSourceIds(chamber));
+
+const title = `${chamber.name}：条件を組み合わせて議員を見る｜議会レンズ`;
+const description = `${chamber.name}の議員を、会派・年代・当選回数・選出方法・地域・委員会${exBureaucratShown ? "・元官僚" : ""}の条件を組み合わせて絞り込み、議席図で見ます。`;
+const breadcrumbs = [
+  { name: "トップ", href: "/" },
+  { name: assembly.name, href: `${assembly.urlBase}/` },
+  { name: chamber.name, href: urls.chamber(chamber) },
+  { name: "条件を組み合わせる", href: urls.customLens(chamber) },
+];
+const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.chamber(x));
+---
+
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  noindex
+  canonicalPath={urls.chamber(chamber)}
+  ogImage={urls.ogLens(chamber, allLens)}
+>
+  <div class="container page" data-custom-lens data-allowed={JSON.stringify(allowed)}>
+    <ChamberTabs chamber={chamber} hrefFor={tabHref} />
+    <header class="head">
+      <h1>{chamber.name}：条件を組み合わせる</h1>
+      <p class="sub">
+        条件を選ぶと、すべてに当てはまる議員の席が強調されます。同じ項目の中は「または」、項目どうしは「かつ」で絞り込みます。
+      </p>
+    </header>
+
+    <LensNav chamber={chamber} lenses={shownLensesFor(chamber)} current={null} />
+
+    <noscript>
+      <p class="card small">
+        条件を組み合わせるには JavaScript が必要です。<a href={urls.chamber(chamber)}>議席図</a>と、それぞれの条件のレンズのページは、JavaScript なしでも見られます。
+      </p>
+    </noscript>
+
+    <div class="grid">
+      <section class="card chart-card" aria-labelledby="chart-h">
+        <h2 id="chart-h" class="visually-hidden">議席図</h2>
+        <SeatChart view={view} seatAttrs={seatAttrs} showStates />
+        <p class="summary" aria-live="polite" data-custom-summary data-needs-js hidden>
+          条件を選ぶと、該当する議員の人数と割合を出します。
+        </p>
+        <p class="small sub" data-needs-js hidden>
+          割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。年代は{formatDate(refDate)}（データの作成日）の年齢です。生年が年だけで年代をまたぐ議員は、またぐ年代をすべて選んだときは該当、どれも選んでいないときは非該当、一部だけを選んだときはデータなしにします。生年が分からない議員もデータなしです。性別・政党・経歴などは、議員ごとのデータがそろっていないので、条件にしていません。
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="form-h" data-needs-js hidden>
+        <h2 id="form-h" class="card-title">条件</h2>
+        <form class="conditions" data-custom-form>
+          <fieldset>
+            <legend>会派</legend>
+            <ul class="choices">
+              {
+                factionOptions.map((o) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" name="faction" value={o.value} />
+                      <span class={`swatch bg-${o.colorToken}`} aria-hidden="true" />
+                      {o.label}
+                      <span class="sub num">{o.count}人</span>
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+          <fieldset>
+            <legend>年代</legend>
+            <ul class="choices">
+              {
+                decades.map((d) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" name="decade" value={d} />
+                      {d}代
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+          <fieldset>
+            <legend>当選回数</legend>
+            <ul class="choices">
+              {
+                timesOptions.map((o) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" name="times" value={o.key} />
+                      {o.label}
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+          <fieldset>
+            <legend>選出方法</legend>
+            <ul class="choices">
+              {
+                viaOptions.map((o) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" name="via" value={o.value} />
+                      {o.label}
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+          <details class="long" data-count-for="region">
+            <summary>地域<span class="sub small" data-selected-count></span></summary>
+            {
+              regionGroups.map((g) => (
+                <fieldset>
+                  <legend>{g.label}</legend>
+                  <ul class="choices">
+                    {g.options.map((o) => (
+                      <li>
+                        <label>
+                          <input type="checkbox" name="region" value={o.value} />
+                          {o.label}
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
+              ))
+            }
+          </details>
+          <details class="long" data-count-for="committee">
+            <summary>委員会<span class="sub small" data-selected-count></span></summary>
+            <fieldset>
+              <legend class="visually-hidden">委員会</legend>
+              <ul class="choices">
+                {
+                  committeeOptions.map((o) => (
+                    <li>
+                      <label>
+                        <input type="checkbox" name="committee" value={o.value} />
+                        {o.label}
+                        <span class="sub num">{o.count}人</span>
+                      </label>
+                    </li>
+                  ))
+                }
+              </ul>
+            </fieldset>
+          </details>
+          {
+            exBureaucratShown && (
+              <fieldset>
+                <legend>元官僚</legend>
+                <ul class="choices">
+                  {exbOptions.map((o) => (
+                    <li>
+                      <label>
+                        <input type="checkbox" name="exBureaucrat" value={o.value} />
+                        {o.label}
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+            )
+          }
+          <p class="actions">
+            <button type="button" class="btn" data-custom-clear>条件をすべて外す</button>
+          </p>
+          <p class="small sub">選んだ条件はページの URL に入るので、そのまま共有できます。</p>
+        </form>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="factions-h" data-needs-js hidden>
+      <h2 id="factions-h" class="card-title">会派別の該当数</h2>
+      <ul class="rows">
+        {
+          factionOptions.map((o) => (
+            <li data-faction-row={o.value}>
+              <span class={`swatch bg-${o.colorToken}`} aria-hidden="true" />
+              <span class="name">{o.label}</span>
+              <span class="value num">
+                <span data-faction-matched>{o.count}</span>
+                <span class="sub small"> 人 / {o.count}人</span>
+                <span class="sub small" data-faction-unknown></span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="list-h" data-needs-js hidden>
+      <h2 id="list-h" class="card-title">該当する議員<span data-list-count></span></h2>
+      <ul class="members" data-custom-list></ul>
+      <details class="unknown" data-unknown-wrap hidden>
+        <summary>データなし<span data-unknown-count></span></summary>
+        <p class="small sub">選んだ条件の判定に要るデータがなく、該当・非該当を判定していない議員です。</p>
+        <ul class="members" data-custom-unknown></ul>
+      </details>
+      <p class="small sub">
+        議員の値（会派・選挙区・当選回数・生年・委員会{exBureaucratShown ? "・元官僚" : ""}）の出典
+        <CiteList c={c} sourceIds={memberIds} />
+      </p>
+    </section>
+
+    {c.size > 0 && <SourceList c={c} />}
+  </div>
+</Base>
+
+<script>
+  import {
+    type Conditions,
+    EMPTY_CONDITIONS,
+    formatConditions,
+    hasConditions,
+    type MemberAttrs,
+    matchMember,
+    parseConditions,
+  } from "../../../../lib/custom-lens.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-custom-lens]");
+  const form = root?.querySelector<HTMLFormElement>("[data-custom-form]");
+  if (root && form) {
+    const allowed = JSON.parse(root.dataset.allowed ?? "{}") as {
+      [K in keyof Conditions]: string[];
+    };
+    const seats = [...root.querySelectorAll<SVGAElement>("[data-seat-chart] a[data-seat]")].map(
+      (a) => {
+        const d = a.dataset;
+        const age = (d.cAge ?? "").split("-").map(Number);
+        const attrs: MemberAttrs = {
+          faction: d.cF || null,
+          age: d.cAge ? [age[0] ?? 0, age[1] ?? 0] : null,
+          times: d.cT ? Number(d.cT) : null,
+          via: d.cV === "district" || d.cV === "pr" ? d.cV : null,
+          region: d.cR || null,
+          committees: (d.cCm ?? "").split(" ").filter(Boolean),
+          exBureaucrat: d.cX === "1" ? true : d.cX === "0" ? false : null,
+        };
+        return {
+          a,
+          circle: a.querySelector("circle"),
+          attrs,
+          name: d.name ?? "",
+          kana: d.kana ?? "",
+          faction: d.faction ?? "",
+          district: d.district ?? "",
+          times: d.times ?? "",
+          color: d.color ?? "neutral",
+          href: a.getAttribute("href") ?? "",
+          // 読みが同じ議員は、議員の ID の番号の順（議員の一覧と同じ）
+          idNumber: Number(/^seat-m(\d+)$/.exec(a.id)?.[1] ?? 0),
+        };
+      },
+    );
+    // スクリプトが動いたときだけ、選択欄・人数・一覧を出す
+    for (const el of root.querySelectorAll<HTMLElement>("[data-needs-js]")) el.hidden = false;
+    const summary = root.querySelector<HTMLElement>("[data-custom-summary]");
+    const centerParts = [
+      ...(root.querySelector<HTMLElement>(".center")?.querySelectorAll<HTMLElement>(
+        ":scope > .c-label, :scope > .c-big",
+      ) ?? []),
+    ];
+    const svg = root.querySelector<SVGElement>("[data-seat-chart]");
+    const list = root.querySelector<HTMLUListElement>("[data-custom-list]");
+    const unknownWrap = root.querySelector<HTMLDetailsElement>("[data-unknown-wrap]");
+    const unknownList = root.querySelector<HTMLUListElement>("[data-custom-unknown]");
+    const listCount = root.querySelector<HTMLElement>("[data-list-count]");
+    const unknownCount = root.querySelector<HTMLElement>("[data-unknown-count]");
+    const boxes = [...form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
+    const collator = new Intl.Collator("ja");
+    const pct = (n: number, d: number) => (d === 0 ? "—" : `${((n / d) * 100).toFixed(1)}%`);
+
+    const read = (): Conditions => {
+      const c: Conditions = structuredClone(EMPTY_CONDITIONS);
+      for (const b of boxes) {
+        if (!b.checked) continue;
+        const key = b.name as keyof Conditions;
+        if (key === "decade") c.decade.push(Number(b.value));
+        else c[key].push(b.value);
+      }
+      return c;
+    };
+    const write = (c: Conditions) => {
+      for (const b of boxes) {
+        const key = b.name as keyof Conditions;
+        b.checked = (c[key] as (string | number)[]).map(String).includes(b.value);
+      }
+    };
+    const item = (s: (typeof seats)[number]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = s.href;
+      a.textContent = s.name;
+      const sub = document.createElement("span");
+      sub.className = "sub small";
+      sub.textContent = ` ${s.kana}・${s.faction}・${s.district}・${s.times}`;
+      li.append(a, sub);
+      return li;
+    };
+
+    const render = () => {
+      const c = read();
+      const active = hasConditions(c);
+      let matched = 0;
+      let unknown = 0;
+      const byFaction = new Map<string, { matched: number; unknown: number }>();
+      const hits: typeof seats = [];
+      const unknowns: typeof seats = [];
+      for (const s of seats) {
+        const r = active ? matchMember(s.attrs, c) : true;
+        const f = s.attrs.faction ?? "";
+        const row = byFaction.get(f) ?? { matched: 0, unknown: 0 };
+        if (r === true) {
+          matched++;
+          row.matched++;
+          hits.push(s);
+        } else if (r === null) {
+          unknown++;
+          row.unknown++;
+          unknowns.push(s);
+        }
+        byFaction.set(f, row);
+        s.circle?.setAttribute(
+          "class",
+          r === true ? `seat fill-${s.color}` : r === null ? "seat unknown" : "seat dim",
+        );
+        // 席のカードに判定を出す（固定のレンズのページと同じ）
+        if (active)
+          s.a.dataset.result = `選んだ条件：${r === true ? "該当" : r === null ? "データなし" : "非該当"}`;
+        else delete s.a.dataset.result;
+      }
+      const known = seats.length - unknown;
+      const text = active
+        ? `該当 ${matched}人（判定できた${known}人のうち${pct(matched, known)}）${unknown > 0 ? `、データなし ${unknown}人` : ""}`
+        : `条件なし：議員全員（${seats.length}人）`;
+      if (summary) summary.textContent = text;
+      svg?.setAttribute("aria-label", `議席図。${text}。`);
+      // 中央の数字（議席図の部品の要素の文字だけを書き換える。部品の CSS が効くように）
+      const [top, big, bottom] = centerParts;
+      if (top && big && bottom) {
+        top.textContent = active ? "条件に該当" : "議員全員";
+        big.textContent = String(active ? matched : seats.length);
+        bottom.textContent = active ? `${pct(matched, known)}（${known}人中）` : "人";
+      }
+      for (const li of root.querySelectorAll<HTMLElement>("[data-faction-row]")) {
+        const row = byFaction.get(li.dataset.factionRow ?? "") ?? { matched: 0, unknown: 0 };
+        const m = li.querySelector("[data-faction-matched]");
+        const u = li.querySelector("[data-faction-unknown]");
+        if (m) m.textContent = String(row.matched);
+        if (u) u.textContent = row.unknown > 0 ? `（データなし${row.unknown}）` : "";
+      }
+      const byKana = (a: (typeof seats)[number], b: (typeof seats)[number]) =>
+        collator.compare(a.kana, b.kana) || a.idNumber - b.idNumber;
+      list?.replaceChildren(...hits.sort(byKana).map(item));
+      if (listCount) listCount.textContent = `（${hits.length}人）`;
+      if (unknownWrap) unknownWrap.hidden = unknowns.length === 0;
+      unknownList?.replaceChildren(...unknowns.sort(byKana).map(item));
+      if (unknownCount) unknownCount.textContent = `（${unknowns.length}人）`;
+      for (const d of form.querySelectorAll<HTMLElement>("[data-count-for]")) {
+        const n = (c[d.dataset.countFor as keyof Conditions] as unknown[]).length;
+        const span = d.querySelector("[data-selected-count]");
+        if (span) span.textContent = n > 0 ? `（${n}つ選択中）` : "";
+      }
+      return c;
+    };
+
+    // URL の条件で始める（知らない値は捨てる）。選んでいる値がある、開閉できる欄は開いておく
+    write(parseConditions(location.search, allowed));
+    const started = render();
+    for (const d of form.querySelectorAll<HTMLDetailsElement>("details[data-count-for]")) {
+      if ((started[d.dataset.countFor as keyof Conditions] as unknown[]).length > 0) d.open = true;
+    }
+    form.addEventListener("change", () => {
+      const c = render();
+      const url = new URL(location.href);
+      url.search = formatConditions(c);
+      history.replaceState(history.state, "", url);
+    });
+    root.querySelector("[data-custom-clear]")?.addEventListener("click", () => {
+      write(EMPTY_CONDITIONS);
+      form.dispatchEvent(new Event("change"));
+    });
+  }
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 16px;
+  }
+  .head {
+    display: grid;
+    gap: 6px;
+  }
+  .head h1 {
+    font-size: 26px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+  .summary {
+    font-weight: 700;
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .conditions {
+    display: grid;
+    gap: 12px;
+  }
+  .conditions fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .conditions legend,
+  .conditions summary {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  /* 開閉の印（三角）が出るように、summary の表示は既定（list-item）のまま */
+  .conditions summary {
+    cursor: pointer;
+    padding: 12px 0;
+  }
+  .long fieldset + fieldset {
+    margin-top: 8px;
+  }
+  .long legend {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .choices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0 12px;
+  }
+  .choices label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .choices input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .rows li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rows .value {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .members {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .members :global(li) {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .unknown {
+    margin-top: 16px;
+  }
+  .unknown summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+  }
+</style>

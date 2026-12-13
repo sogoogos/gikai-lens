@@ -13,6 +13,8 @@ import { chamberBase, chamberById, get, primaryMembership } from "./data.ts";
 export const urls = {
   chamber: (c: Chamber) => chamberBase(c),
   lens: (c: Chamber, l: Lens) => (l.slug ? `${chamberBase(c)}lens/${l.slug}/` : chamberBase(c)),
+  /** 条件を掛け合わせて絞り込むページ（#119。条件は ?kaiha= などで渡す） */
+  customLens: (c: Chamber) => `${chamberBase(c)}lens/custom/`,
   members: (c: Chamber) => `${chamberBase(c)}members/`,
   member: (p: Person) => {
     const m = primaryMembership(p.id);
