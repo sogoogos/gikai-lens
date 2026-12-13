@@ -11,7 +11,13 @@ import type {
   SpeechStats,
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { changedFields, type DiffInput, diffReport, keyedDiff } from "../src/report/diff.ts";
+import {
+  changedFields,
+  type DiffInput,
+  describeFieldChanges,
+  diffReport,
+  keyedDiff,
+} from "../src/report/diff.ts";
 import { unrenderedBold } from "./markdown-bold.ts";
 
 // 架空の出典・選挙区・郵便番号だけの小さなデータ
@@ -479,5 +485,44 @@ describe("差分", () => {
     expect(md).toContain("- 載った：見本 花子（B党）");
     expect(md).toContain("- 載った：試作 次郎（B党）");
     expect(diffReport(prev, prev)).not.toContain("## 政党の所属");
+  });
+
+  it("会派：注記（〇日現在）だけが変わったときは、値が変わったように書かない。同じ変わり方の会派はまとめる", () => {
+    const faction = (id: string, name: string, women: number, note: string): Faction => ({
+      id,
+      chamberId: "kokkai-sangiin",
+      slug: id,
+      name,
+      shortName: name,
+      partyIds: [],
+      colorToken: "c1",
+      womenCount: { value: women, sourceId: "src-a", note },
+      validFrom: null,
+      validTo: null,
+    });
+    const names = ["甲", "乙", "丙", "丁"];
+    const before = names.map((n, i) => faction(`f${i}`, n, 2, "2026-12-09現在"));
+    const after = names.map((n, i) => faction(`f${i}`, n, 2, "2026-12-10現在"));
+    const md = diffReport(data({ factions: before }), data({ factions: after }));
+    expect(md).toContain(
+      "- 4会派（甲、乙、丙、丁）：女性の数の注記が「2026-12-09現在」→「2026-12-10現在」（女性の数は変わらない）",
+    );
+    expect(md).not.toContain("womenCount");
+    // 値が変わったときは、値の変化を書く（まとめずに会派ごと）
+    const changed = diffReport(
+      data({ factions: [before[0] as Faction] }),
+      data({ factions: [faction("f0", "甲", 3, "2026-12-10現在")] }),
+    );
+    expect(changed).toContain("- 甲：女性の数が 2 → 3");
+    expect(
+      describeFieldChanges(
+        { name: "甲", validTo: null },
+        { name: "甲改", validTo: "2026-12-01" },
+        {
+          name: "名前",
+          validTo: "なくなった日",
+        },
+      ),
+    ).toEqual(["名前が 甲 → 甲改", "なくなった日が なし → 2026-12-01"]);
   });
 });
