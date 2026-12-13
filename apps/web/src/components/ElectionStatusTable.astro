@@ -1,0 +1,89 @@
+---
+import type { Citations } from "../lib/citations.ts";
+/**
+ * 回ごとの当選者の新人・前職・元職の人数（#126）。棒はすべて同じ色・同じ尺度（1人あたり同じ長さ）で、
+ * 増減や区分を色で分けない。区分は総務省の資料（党派別の当選人数の表）のまま
+ */
+import type { ElectionView } from "../lib/elections.ts";
+import { shortName } from "../lib/elections.ts";
+import { formatNumber, formatPercent } from "../lib/format.ts";
+import { STATUS_LABELS, statusShares } from "../lib/status-breakdown.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  chamberName: string;
+  views: ElectionView[];
+  /** 回ごとの当選人数の表の出典（views と同じ順） */
+  seatSourceIds: (string | null)[];
+  /** 区分の名前（「小選挙区・比例代表」など） */
+  kindsText: string;
+  c: Citations;
+}
+const { chamberName, views, seatSourceIds, kindsText, c } = Astro.props;
+const max = Math.max(1, ...views.map((v) => v.total.total));
+const year = (d: string) => `${d.slice(0, 4)}年`;
+---
+
+<section class="card" id="status" aria-labelledby="status-h">
+  <h2 id="status-h" class="card-title">当選者の新人・前職・元職</h2>
+  <p class="small sub">
+    各回の当選者（{kindsText}の合計）のうち、新人・前職・元職の人数です。新・前・元は、総務省の資料の区分（新人・前職・元職）です。棒は、すべて同じ尺度（1人あたり同じ長さ）です。
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="status-h">
+    <table class="data status">
+      <caption class="visually-hidden">{chamberName}の各回の当選者の新人・前職・元職の人数（行：回）</caption>
+      <thead>
+        <tr>
+          <th scope="col">回</th>
+          {STATUS_LABELS.map(([, label]) => <th scope="col" class="num">{label}</th>)}
+          <th scope="col" class="num">当選者</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          views.map((v, i) => (
+            <tr>
+              <th scope="row">
+                <a href={urls.election(v.election)}>{shortName(v.election)}</a>
+                {seatSourceIds[i] && <Cite c={c} sourceId={seatSourceIds[i] as string} />}
+                <span class="year sub small">{year(v.election.date)}</span>
+              </th>
+              {statusShares(v.total, `${v.election.name}：`).map((s) => (
+                <td class="num">
+                  <span class="count">
+                    {formatNumber(s.count)}
+                    <span class="sub small">（{formatPercent(s.percent)}）</span>
+                  </span>
+                  <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" class="bar">
+                    <rect x="0" y="0" width={((s.count / max) * 100).toFixed(2)} height="6" rx="2" />
+                  </svg>
+                </td>
+              ))}
+              <td class="num">{formatNumber(v.total.total)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .status td .count {
+    display: block;
+  }
+  .bar {
+    display: block;
+    width: 100%;
+    min-width: 72px;
+    height: 6px;
+    margin-top: 4px;
+  }
+  .bar rect {
+    fill: var(--accent);
+  }
+  .year {
+    display: block;
+  }
+</style>

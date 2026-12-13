@@ -5,6 +5,7 @@ import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import Cite from "../../../../components/Cite.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
+import ElectionStatusTable from "../../../../components/ElectionStatusTable.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -13,6 +14,7 @@ import {
   colorsFor,
   electionsOf,
   electionView,
+  kindsOf,
   partiesAcross,
   resultsOf,
   shortName,
@@ -59,7 +61,7 @@ const cell = (party: string, i: number) => {
 
 <EntityPage
   title={`${chamber.name}の選挙の結果：党派別の当選者数の変遷（${span}）｜議会レンズ`}
-  description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数。各回の男女・新前元別の人数と得票数へ。`}
+  description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数と、当選者の新人・前職・元職の人数。各回の男女・新前元別の人数と得票数へ。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -159,6 +161,14 @@ const cell = (party: string, i: number) => {
       「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
     </p>
   </section>
+
+  <ElectionStatusTable
+    chamberName={chamber.name}
+    views={views}
+    seatSourceIds={seatSourceIds}
+    kindsText={kindsOf(chamber).map((k) => k.label).join("・")}
+    c={c}
+  />
 
   <ElectionNotes
     chamber={chamber}
