@@ -1,10 +1,12 @@
 ---
 /**
  * 都道府県のタイル地図（静的 SVG）。各タイルは都道府県のページへのリンク。
- * 党派で色を塗り分けない（中立）。同じ内容は地図の下の一覧にもある（読み上げ・タップしやすさのため）。
+ * タイルを1つの会派・党派の色で塗りつぶさない（中立。ほかの当選者が見えなくなるため）。
+ * squaresOf を渡すと、タイルの中に区ごとの小さな四角を並べ、それぞれを色で塗る（全員を同じ扱いで出す）。
+ * 同じ内容は地図の下の一覧と都道府県のページにもある（読み上げ・タップしやすさのため）。
  */
-import type { Prefecture } from "@gikai-lens/schema";
-import { prefTiles } from "../lib/pref-tiles.ts";
+import type { ColorToken, Prefecture } from "@gikai-lens/schema";
+import { prefTiles, squareLayout } from "../lib/pref-tiles.ts";
 import { urls } from "../lib/urls.ts";
 
 interface Props {
@@ -13,11 +15,33 @@ interface Props {
   noteOf: (p: Prefecture) => string;
   /** 読み上げ用の説明（「東京都：衆議院の小選挙区30」など） */
   labelOf: (p: Prefecture) => string;
+  /** タイルに並べる四角（区ごと。色と、マウスを乗せたときの説明）。渡すと、noteOf の文字の代わりに出す */
+  /** 四角：会派の色（colorToken）、会派のデータなし（unknown）、どちらもなければ欠員 */
+  squaresOf?: (
+    p: Prefecture,
+  ) => { colorToken: ColorToken | null; unknown?: boolean; title: string }[];
 }
-const { prefectures, noteOf, labelOf } = Astro.props;
+const { prefectures, noteOf, labelOf, squaresOf } = Astro.props;
 const { tiles, cols, rows, geographic } = prefTiles(prefectures);
 const U = 100;
 const GAP = 6;
+const SQ_GAP = 2;
+/** タイルの中の四角の配置（名前の下の枠に、左上から区の番号の順に並べる） */
+const squaresIn = (t: (typeof tiles)[number]) => {
+  const items = squaresOf?.(t.prefecture) ?? [];
+  const width = t.width * U - GAP - 16;
+  const height = 38;
+  const { size, cols: perRow } = squareLayout(items.length, width, height, SQ_GAP);
+  const used = perRow * (size + SQ_GAP) - SQ_GAP;
+  const x0 = t.col * U + GAP / 2 + 8 + (width - used) / 2;
+  const y0 = t.row * U + 52;
+  return items.map((s, i) => ({
+    ...s,
+    x: x0 + (i % perRow) * (size + SQ_GAP),
+    y: y0 + Math.floor(i / perRow) * (size + SQ_GAP),
+    size,
+  }));
+};
 ---
 
 <div class="map-scroll" data-pref-map-scroll>
@@ -38,12 +62,34 @@ const GAP = 6;
             rx="12"
             class="tile"
           />
-          <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 44} class="t-name" text-anchor="middle">
+          <text
+            x={t.col * U + (t.width * U) / 2}
+            y={t.row * U + (squaresOf ? 38 : 44)}
+            class="t-name"
+            text-anchor="middle"
+          >
             {t.label}
           </text>
-          <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 74} class="t-note" text-anchor="middle">
-            {noteOf(t.prefecture)}
-          </text>
+          {squaresOf ? (
+            squaresIn(t).map((s) => (
+              <rect
+                x={s.x.toFixed(1)}
+                y={s.y.toFixed(1)}
+                width={s.size}
+                height={s.size}
+                rx="1.5"
+                class={
+                  s.unknown ? "sq unknown" : s.colorToken ? `sq fill-${s.colorToken}` : "sq vacant"
+                }
+              >
+                <title>{s.title}</title>
+              </rect>
+            ))
+          ) : (
+            <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 74} class="t-note" text-anchor="middle">
+              {noteOf(t.prefecture)}
+            </text>
+          )}
         </a>
       ))
     }
@@ -100,6 +146,21 @@ const GAP = 6;
   .t-note {
     font-size: 19px;
     fill: var(--text-sub);
+  }
+  .sq {
+    stroke: rgb(30 41 59 / 0.3);
+    stroke-width: 1;
+  }
+  .sq.vacant {
+    fill: #fff;
+    stroke: var(--border-strong);
+    stroke-width: 1;
+  }
+  .sq.unknown {
+    fill: #fff;
+    stroke: var(--text-sub);
+    stroke-width: 1;
+    stroke-dasharray: 2 1.5;
   }
   a:hover .tile,
   a:focus .tile {

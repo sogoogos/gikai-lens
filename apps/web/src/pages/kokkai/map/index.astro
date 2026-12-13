@@ -1,16 +1,117 @@
 ---
 /** 地図から探す：都道府県のタイル地図と、地方ごとの一覧（同じ内容。タップしやすく、読み上げにも向く） */
-import type { Prefecture } from "@gikai-lens/schema";
+import type { ColorToken, Prefecture } from "@gikai-lens/schema";
+import CiteList from "../../../components/CiteList.astro";
 import EntityPage from "../../../components/EntityPage.astro";
 import PrefTileMap from "../../../components/PrefTileMap.astro";
-import { currentDistricts, ds, lastmodOf, shugiin } from "../../../lib/data.ts";
+import SourceList from "../../../components/SourceList.astro";
+import { Citations } from "../../../lib/citations.ts";
+import {
+  currentDistricts,
+  currentMembers,
+  ds,
+  factionOf,
+  factionSourceIds,
+  get,
+  hasMemberData,
+  lastmodOf,
+  personById,
+  shugiin,
+} from "../../../lib/data.ts";
 import { urls } from "../../../lib/urls.ts";
 
-const smdCount = (p: Prefecture) =>
-  currentDistricts.filter(
-    (d) => d.chamberId === shugiin.id && d.kind === "single-member" && d.prefCodes.includes(p.code),
-  ).length;
-const prefectures = [...ds.prefectures].sort((a, b) => a.code.localeCompare(b.code));
+const smdOf = (p: Prefecture) =>
+  currentDistricts
+    .filter(
+      (d) =>
+        d.chamberId === shugiin.id && d.kind === "single-member" && d.prefCodes.includes(p.code),
+    )
+    .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+const smdCount = (p: Prefecture) => smdOf(p).length;
+function prefecturesSorted() {
+  return [...ds.prefectures].sort((a, b) => a.code.localeCompare(b.code));
+}
+
+// 小選挙区ごとの、いまの議員の会派（議席図と同じ色。政党の所属は準備中なので会派で示す）
+const showFactions = hasMemberData(shugiin);
+const smdIds = new Set(
+  currentDistricts
+    .filter((d) => d.chamberId === shugiin.id && d.kind === "single-member")
+    .map((d) => d.id),
+);
+// 小選挙区の議員だけ（比例代表のブロックの議員は入れない）
+const memberByDistrict = new Map(
+  showFactions
+    ? currentMembers(shugiin).flatMap((m) =>
+        m.districtId.value && smdIds.has(m.districtId.value) ? [[m.districtId.value, m]] : [],
+      )
+    : [],
+);
+type Square = {
+  colorToken: ColorToken | null;
+  /** 議員はいるが会派のデータがない（議席図の「データなし」と同じ、白地に点線の枠） */
+  unknown?: boolean;
+  title: string;
+  /** 凡例・読み上げで数える名前（会派の略称・「会派 データなし」・「欠員」） */
+  group: string;
+  factionId: string | null;
+};
+const squaresOf = (p: Prefecture): Square[] =>
+  smdOf(p).map((d) => {
+    const m = memberByDistrict.get(d.id);
+    if (!m) return { colorToken: null, title: `${d.name}：欠員`, group: "欠員", factionId: null };
+    const faction = factionOf(m);
+    const name = get(personById, m.personId).name.value ?? "データなし";
+    const group = faction?.shortName ?? "会派 データなし";
+    return {
+      // 会派のデータがない議員は、欠員とも会派の色とも見分けられるよう、白地に点線の枠にする
+      colorToken: faction?.colorToken ?? null,
+      unknown: !faction,
+      title: `${d.name}：${name}（${group}）`,
+      group,
+      factionId: faction?.id ?? null,
+    };
+  });
+const allSquares = prefecturesSorted().flatMap((p) => squaresOf(p));
+// 凡例：地図に出した四角を数える（小選挙区の議席の多い会派から。同数なら略称の五十音順）
+const legend = [
+  ...allSquares
+    .reduce((acc, s) => {
+      if (s.group === "欠員") return acc;
+      const key = s.factionId ?? s.group;
+      const row = acc.get(key) ?? {
+        group: s.group,
+        colorToken: s.colorToken,
+        unknown: s.unknown ?? false,
+        count: 0,
+      };
+      row.count++;
+      acc.set(key, row);
+      return acc;
+    }, new Map<
+      string,
+      { group: string; colorToken: ColorToken | null; unknown: boolean; count: number }
+    >())
+    .values(),
+].sort((a, b) => b.count - a.count || a.group.localeCompare(b.group, "ja"));
+const vacantCount = allSquares.filter((s) => s.group === "欠員").length;
+const legendOrder = [...legend.map((l) => l.group), "欠員"];
+/** 県ごとの会派別の数（読み上げと、下の一覧の文字に使う。凡例と同じ並び） */
+const breakdownOf = (p: Prefecture) => {
+  const counts = new Map<string, number>();
+  for (const s of squaresOf(p)) counts.set(s.group, (counts.get(s.group) ?? 0) + 1);
+  return [...counts]
+    .sort(([a], [b]) => legendOrder.indexOf(a) - legendOrder.indexOf(b))
+    .map(([g, n]) => `${g} ${n}`)
+    .join("、");
+};
+// 出典：会派の所属（会派別所属議員数）と、議員の選挙区（議員一覧）
+const memberSourceIds = [
+  ...new Set([...memberByDistrict.values()].map((m) => m.districtId.sourceId)),
+];
+const citedIds = showFactions ? [...factionSourceIds(shugiin), ...memberSourceIds] : [];
+const c = new Citations().add(...citedIds);
+const prefectures = prefecturesSorted();
 
 // 地方の区分（都道府県コードの範囲。一覧の見出しに使うだけ）
 const REGIONS: [string, string, string][] = [
@@ -39,7 +140,9 @@ const groups = geographic
     { name: "地図から探す", href: urls.map() },
   ]}
   heading="地図から探す"
-  lead="都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの数字は衆議院の小選挙区の数です。"
+  lead={showFactions
+    ? "都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの中の四角は衆議院の小選挙区で、色はその区の議員のいまの会派です。"
+    : "都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの数字は衆議院の小選挙区の数です。"}
   updatedAt={lastmodOf("map")}
 >
   <section class="card" aria-labelledby="map-h">
@@ -47,8 +150,41 @@ const groups = geographic
     <PrefTileMap
       prefectures={prefectures}
       noteOf={(p) => `${smdCount(p)}区`}
-      labelOf={(p) => `${p.name}（衆議院の小選挙区 ${smdCount(p)}）`}
+      labelOf={(p) =>
+        showFactions
+          ? `${p.name}（衆議院の小選挙区 ${smdCount(p)}。会派別：${breakdownOf(p)}）`
+          : `${p.name}（衆議院の小選挙区 ${smdCount(p)}）`}
+      squaresOf={showFactions ? squaresOf : undefined}
     />
+    {
+      showFactions && (
+        <>
+          <ul class="legend small" aria-label="色と会派">
+            {legend.map(({ group, colorToken, unknown, count }) => (
+              <li>
+                <span
+                  class={unknown || !colorToken ? "swatch unknown-swatch" : `swatch bg-${colorToken}`}
+                  aria-hidden="true"
+                />
+                {group}
+                <span class="sub num">{count}</span>
+              </li>
+            ))}
+            {vacantCount > 0 && (
+              <li>
+                <span class="swatch vacant-swatch" aria-hidden="true" />
+                欠員
+                <span class="sub num">{vacantCount}</span>
+              </li>
+            )}
+          </ul>
+          <p class="small sub note">
+            四角は区の番号の順に左上から並べています。色は議席図と同じ会派の色で、政党ではありません（政党の所属は準備中です）。数字は小選挙区の議席の数です。都道府県ごとの会派別の数は、下の一覧にも文字で書いています。会派と議員の出典
+            <CiteList c={c} sourceIds={citedIds} />
+          </p>
+        </>
+      )
+    }
     <p class="small sub note">
       {geographic ? "都道府県をおおよその位置に同じ大きさで並べた図で、面積や人口は表していません。" : ""}
       郵便番号から自分の選挙区を調べるときは<a href={urls.area()}>地元の代表</a>へ。
@@ -63,25 +199,57 @@ const groups = geographic
           {g.prefs.map((p) => (
             <li>
               <a href={urls.prefecture(p)}>{p.name}</a>
+              <span class="sub small breakdown">
+                小選挙区 {smdCount(p)}
+                {showFactions && smdCount(p) > 0 && `（${breakdownOf(p)}）`}
+              </span>
             </li>
           ))}
         </ul>
       </section>
     ))
   }
+  {c.size > 0 && <SourceList c={c} />}
 </EntityPage>
 
 <style>
   .note {
     margin-top: 12px;
   }
-  .prefs {
+  .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px 16px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vacant-swatch {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+  }
+  .unknown-swatch {
+    background: #fff;
+    border: 1px dashed var(--text-sub);
+  }
+  .prefs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px 16px;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .prefs li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
   }
   .prefs a {
     display: inline-flex;
