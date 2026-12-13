@@ -56,12 +56,18 @@ const seatRows =
       })
     : [];
 
-// 出典の一覧：文章の根拠（法令など）、データの出典、定数の表の出典の順。データの出典は重ねない
+// 出典の一覧：文章の根拠（法令など）、データの出典、定数の表の出典の順。
+// データの出典は重ねない。文章の根拠と同じ URL（同じ法令）なら、文章の根拠の番号を使う（条を書いた題名のほうを出す）
 type Listed = Pick<GlossarySource, "title" | "url" | "publisher" | "retrievedAt">;
 const listed: Listed[] = [...f.sources];
 const numberOfDataset = new Map<string, number>();
 const addDataset = (s: Source | null) => {
   if (!s || numberOfDataset.has(s.id)) return;
+  const same = f.sources.findIndex((x) => x.url === s.url);
+  if (same >= 0) {
+    numberOfDataset.set(s.id, same + 1);
+    return;
+  }
   listed.push(s);
   numberOfDataset.set(s.id, listed.length);
 };
@@ -116,7 +122,7 @@ const houseSites = [
   ]}
   noindex={f.draft}
   updatedAt={f.updatedAt}
-  searchable
+  searchable={!f.draft}
   searchEntry={{ title: f.term, sub: f.summary, keys: [f.term, f.reading] }}
 >
   <div class="container page">

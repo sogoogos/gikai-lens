@@ -68,7 +68,10 @@ export type GlossaryPage = (typeof GLOSSARY_PAGES)[number];
 
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD で書く（引用符で囲む）");
 
-/** 根拠の出典（法令・公式の説明）。取得日は、運営者が内容を確かめた日 */
+/**
+ * 根拠の出典（法令・公式の説明）。取得日は、出典を開いて説明と突き合わせた日。
+ * 説明を直したときや、出典を確かめ直したとき（法令の改正のあとなど）に変える。運営者が下書きを確定するだけなら変えない
+ */
 export const GlossarySource = z.strictObject({
   title: z.string().min(1),
   url: z.string().regex(/^https:\/\/[^\s]+$/, "https の URL"),

@@ -9,6 +9,7 @@ interface Props {
 const { slugs } = Astro.props;
 ---
 
+{slugs.length > 0 && (
 <p class="glossary-links small sub" data-pagefind-ignore>
   用語の解説：{
     slugs.map((s, i) => (
@@ -19,9 +20,17 @@ const { slugs } = Astro.props;
     ))
   }
 </p>
+)}
 
 <style>
   .glossary-links {
     margin: 12px 0 0;
+  }
+  /* 押せる範囲を高さ24px以上にし、語の途中で折り返さない */
+  .glossary-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    white-space: nowrap;
   }
 </style>

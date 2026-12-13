@@ -21,7 +21,23 @@ sources:
     url: https://laws.e-gov.go.jp/law/322AC1000000079
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
+  - title: 国会法 第54条の2
+    url: https://laws.e-gov.go.jp/law/322AC1000000079
+    publisher: デジタル庁（e-Gov 法令検索）
+    retrievedAt: "2026-12-14"
   - title: 国会法 第56条
+    url: https://laws.e-gov.go.jp/law/322AC1000000079
+    publisher: デジタル庁（e-Gov 法令検索）
+    retrievedAt: "2026-12-14"
+  - title: 国会法 第102条の6
+    url: https://laws.e-gov.go.jp/law/322AC1000000079
+    publisher: デジタル庁（e-Gov 法令検索）
+    retrievedAt: "2026-12-14"
+  - title: 国会法 第102条の13
+    url: https://laws.e-gov.go.jp/law/322AC1000000079
+    publisher: デジタル庁（e-Gov 法令検索）
+    retrievedAt: "2026-12-14"
+  - title: 国会法 第124条の3
     url: https://laws.e-gov.go.jp/law/322AC1000000079
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
@@ -41,3 +57,5 @@ pages: [committees]
 ## 議会レンズでは
 
 委員会のページと、議員のページの「所属委員会」に、委員名簿に載っている委員と役職を載せています。
+
+委員会の一覧には、参議院の調査会と、憲法審査会・政治倫理審査会などの審査会も並べています。これらは、国会法では委員会とは別に設けられています（第54条の2・第102条の6・第102条の13・第124条の3）。

@@ -25,7 +25,7 @@ const hasDraft = ordered.some((e) => e.data.draft);
   heading="用語解説"
   lead="議員と政治資金のページに出てくる言葉を、根拠の法令などとあわせて短く説明します。"
   noindex={hasDraft}
-  searchable
+  searchable={!hasDraft}
 >
   {hasDraft && <DraftNotice />}
   <ul class="list">
@@ -34,6 +34,7 @@ const hasDraft = ordered.some((e) => e.data.draft);
         <li class="card">
           <a href={urls.glossary(e.id as Parameters<typeof urls.glossary>[0])}>{e.data.term}</a>
           <span class="sub small">（{e.data.reading}）</span>
+          {e.data.draft && <span class="draft-badge small">下書き</span>}
           <p class="small sub">{e.data.summary}</p>
         </li>
       ))
@@ -55,8 +56,20 @@ const hasDraft = ordered.some((e) => e.data.draft);
     }
   }
   .list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     font-weight: 700;
     font-size: 16px;
+  }
+  /* 運営者の確認前の語（DraftNotice と同じ点線の枠） */
+  .draft-badge {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border: 1px dashed var(--text-sub);
+    border-radius: 999px;
+    color: var(--text-sub);
+    white-space: nowrap;
   }
   .list p {
     margin: 6px 0 0;
