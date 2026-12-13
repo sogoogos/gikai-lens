@@ -505,7 +505,7 @@ describe("差分", () => {
     const after = names.map((n, i) => faction(`f${i}`, n, 2, "2026-12-10現在"));
     const md = diffReport(data({ factions: before }), data({ factions: after }));
     expect(md).toContain(
-      "- 4会派（甲、乙、丙、丁）：女性の数の注記が「2026-12-09現在」→「2026-12-10現在」（女性の数は変わらない）",
+      "- kokkai-sangiinの4会派（甲、乙、丙、丁）：女性の数の注記が「2026-12-09現在」→「2026-12-10現在」（女性の数は変わらない）",
     );
     expect(md).not.toContain("womenCount");
     // 値が変わったときは、値の変化を書く（まとめずに会派ごと）
@@ -513,7 +513,22 @@ describe("差分", () => {
       data({ factions: [before[0] as Faction] }),
       data({ factions: [faction("f0", "甲", 3, "2026-12-10現在")] }),
     );
-    expect(changed).toContain("- 甲：女性の数が 2 → 3");
+    // 値と注記の両方が変わったら、新しい注記も添える
+    expect(changed).toContain("- kokkai-sangiinの甲：女性の数が 2 → 3（2026-12-10現在）");
+    // 前回はなかった項目、値がオブジェクトのとき
+    expect(
+      describeFieldChanges(
+        { leader: { value: { title: "代表", name: "架空 一郎" }, sourceId: "s" } },
+        {
+          leader: { value: { title: "代表", name: "見本 花子" }, sourceId: "s" },
+          womenCount: { value: 2, sourceId: "s" },
+        },
+        { leader: "代表者", womenCount: "女性の数" },
+      ),
+    ).toEqual([
+      '代表者が {"title":"代表","name":"架空 一郎"} → {"title":"代表","name":"見本 花子"}',
+      "女性の数が なし → 2",
+    ]);
     expect(
       describeFieldChanges(
         { name: "甲", validTo: null },

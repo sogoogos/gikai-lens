@@ -73,7 +73,8 @@ const FACTION_FIELDS: Record<string, string> = {
 type SourcedLike = { value: unknown; sourceId?: string; note?: string };
 const isSourced = (x: unknown): x is SourcedLike =>
   typeof x === "object" && x !== null && "value" in x;
-const show = (x: unknown) => (x === null || x === undefined ? "なし" : String(x));
+const show = (x: unknown) =>
+  x === null || x === undefined ? "なし" : typeof x === "object" ? JSON.stringify(x) : String(x);
 
 /**
  * 変わった項目を、何がどう変わったかの文にする。出典付きの値（value・note）は、値が変わったのか、
@@ -88,9 +89,13 @@ export function describeFieldChanges(
     const label = labels[k] ?? k;
     const x = (a as Record<string, unknown>)[k];
     const y = (b as Record<string, unknown>)[k];
-    if (isSourced(x) && isSourced(y)) {
-      if (canonicalJson(x.value) !== canonicalJson(y.value))
-        return `${label}が ${show(x.value)} → ${show(y.value)}`;
+    // 出典付きの値（前回か今回のどちらかにない場合も含む）
+    if ((isSourced(x) || x === undefined) && (isSourced(y) || y === undefined)) {
+      const xv = x?.value;
+      const yv = y?.value;
+      if (canonicalJson(xv ?? null) !== canonicalJson(yv ?? null))
+        return `${label}が ${show(xv)} → ${show(yv)}${y?.note && y.note !== x?.note ? `（${y.note}）` : ""}`;
+      if (x === undefined || y === undefined) return `${label}が変わった`;
       if (x.note !== y.note)
         return `${label}の注記が「${show(x.note)}」→「${show(y.note)}」（${label}は変わらない）`;
       return `${label}の出典が変わった`;
@@ -404,17 +409,25 @@ export function diffReport(
       ? []
       : [
           ...fa.added.map((f) => `- 追加：${f.name}（${f.id}）`),
-          // 同じ変わり方の会派はまとめる（院の資料の「〇日現在」が進んだだけの晩に、会派の数だけ並べない）
+          // 同じ院で同じ変わり方の会派はまとめる（院の資料の「〇日現在」が進んだだけの晩に、会派の数だけ並べない）。
+          // 衆参で同じ名前の会派があるので、院の名前を添える
           ...(() => {
-            const groups = new Map<string, string[]>();
+            const chamberName = new Map(
+              [...p.chambers, ...next.chambers].map((c) => [c.id, c.name]),
+            );
+            const groups = new Map<string, { chamber: string; text: string; names: string[] }>();
             for (const [a, b] of fa.changed) {
               const text = describeFieldChanges(a, b, FACTION_FIELDS).join("、");
-              groups.set(text, [...(groups.get(text) ?? []), b.name]);
+              const chamber = chamberName.get(b.chamberId) ?? b.chamberId;
+              const key = `${b.chamberId}|${text}`;
+              const g = groups.get(key) ?? { chamber, text, names: [] };
+              g.names.push(b.name);
+              groups.set(key, g);
             }
-            return [...groups].map(([text, names]) =>
+            return [...groups.values()].map(({ chamber, text, names }) =>
               names.length > 3
-                ? `- ${names.length}会派（${names.join("、")}）：${text}`
-                : names.map((n) => `- ${n}：${text}`).join("\n"),
+                ? `- ${chamber}の${names.length}会派（${names.join("、")}）：${text}`
+                : names.map((n) => `- ${chamber}の${n}：${text}`).join("\n"),
             );
           })(),
           ...fa.removed.map((f) => `- 削除：${f.name}（${f.id}）`),
