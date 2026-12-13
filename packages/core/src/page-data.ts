@@ -156,15 +156,16 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         })),
     });
   }
-  // 地図のタイルは、区ごとのいまの議員の会派の色を出すので、区の議員と会派（名前・色）も中身に入れる
+  // 地図のタイルは、区ごとのいまの議員（氏名は四角の説明に出す）と会派の色を出すので、それも中身に入れる
   const factionById = new Map(ds.factions.map((f) => [f.id, f]));
-  const memberOfDistrict = new Map<string, { personId: string; faction: unknown }>();
+  const memberOfDistrict = new Map<string, { personId: string; name: unknown; faction: unknown }>();
   for (const chamber of ds.chambers)
     for (const m of currentMemberships(ds, chamber.id, refDate)) {
       if (!m.districtId.value) continue;
       const f = factionById.get(affiliationAt(m, refDate)?.factionId ?? "");
       memberOfDistrict.set(m.districtId.value, {
         personId: m.personId,
+        name: nameOf(m.personId),
         faction: f ? { id: f.id, shortName: f.shortName, colorToken: f.colorToken } : null,
       });
     }

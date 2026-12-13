@@ -49,6 +49,8 @@ const memberByDistrict = new Map(
 );
 type Square = {
   colorToken: ColorToken | null;
+  /** 議員はいるが会派のデータがない（議席図の「データなし」と同じ、白地に点線の枠） */
+  unknown?: boolean;
   title: string;
   /** 凡例・読み上げで数える名前（会派の略称・「会派 データなし」・「欠員」） */
   group: string;
@@ -62,8 +64,9 @@ const squaresOf = (p: Prefecture): Square[] =>
     const name = get(personById, m.personId).name.value ?? "データなし";
     const group = faction?.shortName ?? "会派 データなし";
     return {
-      // 会派のデータがない議員は、欠員と見分けられるよう中間の色にする
-      colorToken: faction?.colorToken ?? "neutral",
+      // 会派のデータがない議員は、欠員とも会派の色とも見分けられるよう、白地に点線の枠にする
+      colorToken: faction?.colorToken ?? null,
+      unknown: !faction,
       title: `${d.name}：${name}（${group}）`,
       group,
       factionId: faction?.id ?? null,
@@ -76,11 +79,19 @@ const legend = [
     .reduce((acc, s) => {
       if (s.group === "欠員") return acc;
       const key = s.factionId ?? s.group;
-      const row = acc.get(key) ?? { group: s.group, colorToken: s.colorToken, count: 0 };
+      const row = acc.get(key) ?? {
+        group: s.group,
+        colorToken: s.colorToken,
+        unknown: s.unknown ?? false,
+        count: 0,
+      };
       row.count++;
       acc.set(key, row);
       return acc;
-    }, new Map<string, { group: string; colorToken: ColorToken | null; count: number }>())
+    }, new Map<
+      string,
+      { group: string; colorToken: ColorToken | null; unknown: boolean; count: number }
+    >())
     .values(),
 ].sort((a, b) => b.count - a.count || a.group.localeCompare(b.group, "ja"));
 const vacantCount = allSquares.filter((s) => s.group === "欠員").length;
@@ -149,9 +160,12 @@ const groups = geographic
       showFactions && (
         <>
           <ul class="legend small" aria-label="色と会派">
-            {legend.map(({ group, colorToken, count }) => (
+            {legend.map(({ group, colorToken, unknown, count }) => (
               <li>
-                <span class={`swatch bg-${colorToken ?? "neutral"}`} aria-hidden="true" />
+                <span
+                  class={unknown || !colorToken ? "swatch unknown-swatch" : `swatch bg-${colorToken}`}
+                  aria-hidden="true"
+                />
                 {group}
                 <span class="sub num">{count}</span>
               </li>
@@ -218,6 +232,10 @@ const groups = geographic
   .vacant-swatch {
     background: #fff;
     border: 1px solid var(--border-strong);
+  }
+  .unknown-swatch {
+    background: #fff;
+    border: 1px dashed var(--text-sub);
   }
   .prefs {
     display: grid;

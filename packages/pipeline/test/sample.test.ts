@@ -1,4 +1,4 @@
-import { checkIntegrity, pageDataEntries } from "@gikai-lens/core";
+import { canonicalJson, checkIntegrity, pageDataEntries } from "@gikai-lens/core";
 import { updatePageLastmod } from "@gikai-lens/core/node";
 import { District, Membership, Person, PostalTable } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -193,6 +193,47 @@ describe("サンプルデータ生成器", () => {
     );
     expect(before.get(`member:${unlisted.personId}`)).not.toHaveProperty("partyUnlisted");
     expect(before.get(`member:${inParty.personId}`)).not.toHaveProperty("partyMemberships");
+  });
+
+  it("地図のページの中身は、小選挙区の議員の会派・氏名が変わると変わり、比例代表の議員が変わっても変わらない", () => {
+    const mapOf = (d: typeof ds) => canonicalJson(pageDataEntries(d, SAMPLE_DATE).get("map"));
+    const base = mapOf(ds);
+    const kindOf = new Map(ds.districts.map((d) => [d.id, d.kind]));
+    const current = ds.memberships.filter(
+      (m) => m.chamberId === "kokkai-shugiin" && m.to === null && m.districtId.value,
+    );
+    const smd = current.find((m) => kindOf.get(m.districtId.value ?? "") === "single-member");
+    const pr = current.find((m) => kindOf.get(m.districtId.value ?? "") !== "single-member");
+    if (!smd || !pr) throw new Error("サンプルに見本がない");
+    const otherFaction = ds.factions.find(
+      (f) =>
+        f.chamberId === "kokkai-shugiin" &&
+        f.id !== smd.affiliations.find((a) => a.value)?.value?.factionId,
+    );
+    if (!otherFaction) throw new Error("サンプルに見本がない");
+    const withFaction = (target: Membership, factionId: string) => ({
+      ...ds,
+      memberships: ds.memberships.map((m) =>
+        m.id === target.id
+          ? {
+              ...m,
+              affiliations: m.affiliations.map((a) =>
+                a.value ? { ...a, value: { ...a.value, factionId } } : a,
+              ),
+            }
+          : m,
+      ),
+    });
+    const renamed = (target: Membership) => ({
+      ...ds,
+      people: ds.people.map((p) =>
+        p.id === target.personId ? { ...p, name: { ...p.name, value: "架空 改名" } } : p,
+      ),
+    });
+    expect(mapOf(withFaction(smd, otherFaction.id))).not.toBe(base);
+    expect(mapOf(renamed(smd))).not.toBe(base);
+    expect(mapOf(withFaction(pr, otherFaction.id))).toBe(base);
+    expect(mapOf(renamed(pr))).toBe(base);
   });
 
   it("人の ID が manifest の発番済みの最大の番号を超えたら、参照整合性のエラーにする", () => {

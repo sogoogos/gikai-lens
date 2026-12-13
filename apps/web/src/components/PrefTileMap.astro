@@ -16,7 +16,10 @@ interface Props {
   /** 読み上げ用の説明（「東京都：衆議院の小選挙区30」など） */
   labelOf: (p: Prefecture) => string;
   /** タイルに並べる四角（区ごと。色と、マウスを乗せたときの説明）。渡すと、noteOf の文字の代わりに出す */
-  squaresOf?: (p: Prefecture) => { colorToken: ColorToken | null; title: string }[];
+  /** 四角：会派の色（colorToken）、会派のデータなし（unknown）、どちらもなければ欠員 */
+  squaresOf?: (
+    p: Prefecture,
+  ) => { colorToken: ColorToken | null; unknown?: boolean; title: string }[];
 }
 const { prefectures, noteOf, labelOf, squaresOf } = Astro.props;
 const { tiles, cols, rows, geographic } = prefTiles(prefectures);
@@ -75,7 +78,9 @@ const squaresIn = (t: (typeof tiles)[number]) => {
                 width={s.size}
                 height={s.size}
                 rx="1.5"
-                class={s.colorToken ? `sq fill-${s.colorToken}` : "sq vacant"}
+                class={
+                  s.unknown ? "sq unknown" : s.colorToken ? `sq fill-${s.colorToken}` : "sq vacant"
+                }
               >
                 <title>{s.title}</title>
               </rect>
@@ -150,6 +155,12 @@ const squaresIn = (t: (typeof tiles)[number]) => {
     fill: #fff;
     stroke: var(--border-strong);
     stroke-width: 1;
+  }
+  .sq.unknown {
+    fill: #fff;
+    stroke: var(--text-sub);
+    stroke-width: 1;
+    stroke-dasharray: 2 1.5;
   }
   a:hover .tile,
   a:focus .tile {
