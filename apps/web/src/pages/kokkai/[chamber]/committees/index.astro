@@ -3,6 +3,7 @@ import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import { assemblyById, ds, get, hasMemberData, memberDataPending } from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -68,6 +69,7 @@ const kinds = [
       );
     })
   )}
+  <GlossaryLinks slugs={["iinkai"]} />
 </EntityPage>
 
 <style>

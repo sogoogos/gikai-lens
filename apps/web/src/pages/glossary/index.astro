@@ -1,0 +1,64 @@
+---
+/** 用語解説の一覧（#121。仕様 10-2） */
+import { getCollection } from "astro:content";
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import DraftNotice from "../../components/DraftNotice.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { checkGlossaryEntries, GLOSSARY } from "../../lib/glossary.ts";
+import { urls } from "../../lib/urls.ts";
+
+const entries = await getCollection("glossary");
+checkGlossaryEntries(entries);
+// GLOSSARY の順に並べる
+const ordered = GLOSSARY.flatMap((g) => entries.filter((e) => e.id === g.slug));
+// 下書き（運営者の確認前）の説明が載っているあいだは、一覧も検索エンジンに載せない
+const hasDraft = ordered.some((e) => e.data.draft);
+---
+
+<EntityPage
+  title={`用語解説｜${siteConfig.name}`}
+  description="会派・小選挙区・比例代表・資金管理団体・収支報告書など、議員と政治資金のページに出てくる言葉の短い説明。根拠の法令へのリンク付き。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "用語解説", href: urls.glossary() },
+  ]}
+  heading="用語解説"
+  lead="議員と政治資金のページに出てくる言葉を、根拠の法令などとあわせて短く説明します。"
+  noindex={hasDraft}
+  searchable
+>
+  {hasDraft && <DraftNotice />}
+  <ul class="list">
+    {
+      ordered.map((e) => (
+        <li class="card">
+          <a href={urls.glossary(e.id as Parameters<typeof urls.glossary>[0])}>{e.data.term}</a>
+          <span class="sub small">（{e.data.reading}）</span>
+          <p class="small sub">{e.data.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+</EntityPage>
+
+<style>
+  .list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 768px) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .list a {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .list p {
+    margin: 6px 0 0;
+  }
+</style>

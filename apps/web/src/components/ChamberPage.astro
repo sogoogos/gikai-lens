@@ -28,6 +28,7 @@ import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
 import CiteList from "./CiteList.astro";
 import FactionBars from "./FactionBars.astro";
+import GlossaryLinks from "./GlossaryLinks.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
 import OfficialCountSource from "./OfficialCountSource.astro";
@@ -257,6 +258,7 @@ const breadcrumbs = [
           </p>
         )}
         <p class="small skip"><a href="#members">議席図と同じ内容を表で見る</a></p>
+        <GlossaryLinks slugs={lens.predicate === "first-term" ? ["teisu", "kaiha", "tosen-kaisu"] : ["teisu", "kaiha"]} />
       </section>
 
       <section class="card">

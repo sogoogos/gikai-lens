@@ -4,6 +4,7 @@ import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import {
   assemblyById,
   currentMembers,
@@ -75,6 +76,7 @@ const pending = !hasMemberData(chamber);
         }
       </tbody>
     </table>
+    <GlossaryLinks slugs={["kaiha"]} />
   </section>
   )}
 </EntityPage>

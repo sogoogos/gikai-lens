@@ -1,0 +1,27 @@
+---
+/** ページに出てくる用語から、用語解説へのリンク（#121） */
+import { type GlossarySlug, glossaryTerm } from "../lib/glossary.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  slugs: GlossarySlug[];
+}
+const { slugs } = Astro.props;
+---
+
+<p class="glossary-links small sub" data-pagefind-ignore>
+  用語の解説：{
+    slugs.map((s, i) => (
+      <>
+        {i > 0 && "・"}
+        <a href={urls.glossary(s)}>{glossaryTerm(s)}</a>
+      </>
+    ))
+  }
+</p>
+
+<style>
+  .glossary-links {
+    margin: 12px 0 0;
+  }
+</style>
