@@ -93,3 +93,25 @@ export function prefTiles(prefectures: Prefecture[]): {
   }));
   return { tiles, cols, rows: Math.ceil(prefectures.length / cols), geographic };
 }
+
+/**
+ * タイルの中に、小選挙区ごとの小さな四角を並べる配置（地図の会派の色分け）。
+ * n 個の四角を、幅 width・高さ height の枠に入る、いちばん大きな四角（14〜4）で並べる。四角のあいだは gap
+ */
+export function squareLayout(
+  n: number,
+  width: number,
+  height: number,
+  gap = 2,
+): { size: number; cols: number; rows: number } {
+  if (n <= 0) return { size: 0, cols: 0, rows: 0 };
+  for (let size = 14; size >= 4; size--) {
+    const cols = Math.min(n, Math.floor((width + gap) / (size + gap)));
+    if (cols < 1) continue;
+    const rows = Math.ceil(n / cols);
+    // 行ごとの数をそろえる（12個なら 11＋1 ではなく 6＋6）
+    if (rows * (size + gap) - gap <= height) return { size, cols: Math.ceil(n / rows), rows };
+  }
+  const cols = Math.max(1, Math.floor((width + gap) / (4 + gap)));
+  return { size: 4, cols, rows: Math.ceil(n / cols) };
+}
