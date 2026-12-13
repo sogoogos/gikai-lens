@@ -28,7 +28,7 @@ const year = (d: string) => `${d.slice(0, 4)}年`;
 <section class="card" id="status" aria-labelledby="status-h">
   <h2 id="status-h" class="card-title">当選者の新人・前職・元職</h2>
   <p class="small sub">
-    各回の当選者（{kindsText}の合計）のうち、新人・前職・元職の人数です。新・前・元は、総務省の資料の区分（新人・前職・元職）です。棒は、すべて同じ尺度（1人あたり同じ長さ）です。
+    各回の当選者（{kindsText}の合計）のうち、新人・前職・元職の人数と、当選者に占める割合です。新・前・元は、総務省の資料の区分（新人・前職・元職）です。棒は、すべて同じ尺度（1人あたり同じ長さ）です。割合は小数第1位までに四捨五入しているので、足しても100%にならないことがあります。
   </p>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="status-h">
     <table class="data status">
@@ -51,10 +51,8 @@ const year = (d: string) => `${d.slice(0, 4)}年`;
               </th>
               {statusShares(v.total, `${v.election.name}：`).map((s) => (
                 <td class="num">
-                  <span class="count">
-                    {formatNumber(s.count)}
-                    <span class="sub small">（{formatPercent(s.percent)}）</span>
-                  </span>
+                  <span class="count">{formatNumber(s.count)}</span>
+                  <span class="pct sub small">{formatPercent(s.percent)}</span>
                   <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" class="bar">
                     <rect x="0" y="0" width={((s.count / max) * 100).toFixed(2)} height="6" rx="2" />
                   </svg>
@@ -70,13 +68,16 @@ const year = (d: string) => `${d.slice(0, 4)}年`;
 </section>
 
 <style>
-  .status td .count {
+  /* 割合は数の下の行に出す（狭い画面でも表が画面の幅に収まるように） */
+  .status td .count,
+  .status td .pct {
     display: block;
+    white-space: nowrap;
   }
   .bar {
     display: block;
     width: 100%;
-    min-width: 72px;
+    min-width: 36px;
     height: 6px;
     margin-top: 4px;
   }
