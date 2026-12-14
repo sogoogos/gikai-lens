@@ -1,18 +1,17 @@
 ---
 /** 用語解説の一覧（#121。仕様 10-2） */
-import { getCollection } from "astro:content";
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DraftNotice from "../../components/DraftNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
-import { checkGlossaryEntries, GLOSSARY } from "../../lib/glossary.ts";
+import { glossaryEntries } from "../../lib/glossary-entries.ts";
 import { urls } from "../../lib/urls.ts";
 
-const entries = await getCollection("glossary");
-checkGlossaryEntries(entries);
-// GLOSSARY の順に並べる
-const ordered = GLOSSARY.flatMap((g) => entries.filter((e) => e.id === g.slug));
+// サイトに出す語（公開のサイトは運営者が確かめた語だけ。サンプルのビルドは下書きも）
+const ordered = await glossaryEntries();
 // 下書き（運営者の確認前）の説明が載っているあいだは、一覧も検索エンジンに載せない
 const hasDraft = ordered.some((e) => e.data.draft);
+// まだ1語も確かめていないとき（公開のサイト）は、中身のないページなので検索エンジンに載せない
+const empty = ordered.length === 0;
 ---
 
 <EntityPage
@@ -24,10 +23,15 @@ const hasDraft = ordered.some((e) => e.data.draft);
   ]}
   heading="用語解説"
   lead="議員と政治資金のページに出てくる言葉を、根拠の法令などとあわせて短く説明します。"
-  noindex={hasDraft}
-  searchable={!hasDraft}
+  noindex={hasDraft || empty}
+  searchable={!hasDraft && !empty}
 >
   {hasDraft && <DraftNotice />}
+  {empty && (
+    <section class="card">
+      <p>用語解説は準備中です。</p>
+    </section>
+  )}
   <ul class="list">
     {
       ordered.map((e) => (

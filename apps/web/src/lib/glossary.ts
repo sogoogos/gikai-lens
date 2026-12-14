@@ -51,6 +51,19 @@ export function checkGlossaryEntries(entries: { id: string; data: { term: string
 }
 
 /**
+ * サイトに出す語（GLOSSARY の順）。公開のサイト（実データのビルド）には、運営者が確かめた語（draft: false）だけを出す。
+ * サンプルのビルドでは、確かめるために下書きも「下書き」の表示つきで出す（決定事項6。#121）
+ */
+export function shownGlossary<T extends { id: string; data: { draft: boolean } }>(
+  entries: T[],
+  sample: boolean,
+): T[] {
+  return GLOSSARY.flatMap((g) => entries.filter((e) => e.id === g.slug)).filter(
+    (e) => sample || !e.data.draft,
+  );
+}
+
+/**
  * 関連するページ（院ごとのページは、データのある院の分を出す）。
  * chamber：院の議席図、lens-first-term：院のレンズ「当選1回」
  */

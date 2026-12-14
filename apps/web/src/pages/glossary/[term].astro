@@ -1,9 +1,9 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
 /**
  * 用語解説の1語のページ（#121。仕様 10-2）。文章は docs/glossary/{slug}.md。
- * 下書きのあいだは「下書き」と出し、検索エンジンに載せない（決定事項6）
+ * 公開のサイトには運営者が確かめた語だけを出す。サンプルのビルドでは、下書きも「下書き」と出し、検索エンジンに載せない（決定事項6）
  */
+import { type CollectionEntry, render } from "astro:content";
 import { seatCountAt } from "@gikai-lens/core";
 import type { Source } from "@gikai-lens/schema";
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
@@ -11,17 +11,12 @@ import DraftNotice from "../../components/DraftNotice.astro";
 import Base from "../../layouts/Base.astro";
 import { chambers, ds, isSample, refDate, sourceById } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
-import {
-  checkGlossaryEntries,
-  type GlossaryPage,
-  type GlossarySource,
-  glossaryTerm,
-} from "../../lib/glossary.ts";
+import { type GlossaryPage, type GlossarySource, glossaryTerm } from "../../lib/glossary.ts";
+import { glossaryEntries } from "../../lib/glossary-entries.ts";
 import { urls } from "../../lib/urls.ts";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("glossary");
-  checkGlossaryEntries(entries);
+  const entries = await glossaryEntries();
   return entries.map((entry) => ({ params: { term: entry.id }, props: { entry } }));
 }
 
@@ -57,7 +52,9 @@ const seatRows =
     : [];
 
 // 出典の一覧：文章の根拠（法令など）、データの出典、定数の表の出典の順。
-// データの出典は重ねない。文章の根拠と同じ URL（同じ法令）なら、文章の根拠の番号を使う（条を書いた題名のほうを出す）
+// データの出典は重ねない。文章の根拠と同じ URL（同じ法令）なら、文章の根拠の番号を使う（条を書いた題名のほうを出す）。
+// 同じ法令の条を2つ以上書いたページでは、最初の1件の番号になる（いまは定数のページだけで、表の数は第4条のもの）。
+// そうしたページで表を出すときは、表の数の条を先に書く
 type Listed = Pick<GlossarySource, "title" | "url" | "publisher" | "retrievedAt">;
 const listed: Listed[] = [...f.sources];
 const numberOfDataset = new Map<string, number>();
@@ -100,6 +97,9 @@ function pageLinks(page: GlossaryPage): { href: string; label: string }[] {
   }
 }
 const links = f.pages.flatMap(pageLinks);
+// 関連する用語は、サイトに出している語だけ
+const shownSlugs = new Set((await glossaryEntries()).map((e) => e.id));
+const related = f.related.filter((slug) => shownSlugs.has(slug));
 
 const path = urls.glossary(entry.id as Parameters<typeof urls.glossary>[0]);
 const citesLaw = f.sources.some((s) => s.url.startsWith("https://laws.e-gov.go.jp/"));
@@ -176,14 +176,14 @@ const houseSites = [
     </article>
 
     {
-      (f.related.length > 0 || links.length > 0) && (
+      (related.length > 0 || links.length > 0) && (
         <section class="card" aria-labelledby="related-h" data-pagefind-ignore>
           <h2 id="related-h" class="card-title">関連</h2>
-          {f.related.length > 0 && (
+          {related.length > 0 && (
             <>
               <h3 class="small sub">ほかの用語</h3>
               <ul class="pills">
-                {f.related.map((slug) => (
+                {related.map((slug) => (
                   <li>
                     <a class="pill" href={urls.glossary(slug)}>
                       {glossaryTerm(slug)}

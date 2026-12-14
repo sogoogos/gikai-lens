@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkGlossaryEntries, GLOSSARY, GlossaryFrontmatter } from "../src/lib/glossary.ts";
+import {
+  checkGlossaryEntries,
+  GLOSSARY,
+  GlossaryFrontmatter,
+  shownGlossary,
+} from "../src/lib/glossary.ts";
 
 /**
  * 用語解説（#121）。docs/glossary/*.md の項目（frontmatter）は、ビルドのときに GlossaryFrontmatter で検査する。
@@ -70,6 +75,24 @@ describe("checkGlossaryEntries", () => {
     );
     const renamed = all.map((e, i) => (i === 0 ? { ...e, data: { term: "別の名前" } } : e));
     expect(() => checkGlossaryEntries(renamed)).toThrow(/語が違う/);
+  });
+});
+
+describe("shownGlossary", () => {
+  // 1つ目だけ確かめた語、ほかは下書き。並びは GLOSSARY と逆にしておく
+  const entries = GLOSSARY.map((g, i) => ({ id: g.slug, data: { draft: i !== 0 } })).reverse();
+
+  it("公開のサイト（実データのビルド）には、確かめた語だけを出す", () => {
+    expect(shownGlossary(entries, false).map((e) => e.id)).toEqual([GLOSSARY[0].slug]);
+  });
+
+  it("サンプルのビルドには下書きも出し、GLOSSARY の順に並べる", () => {
+    expect(shownGlossary(entries, true).map((e) => e.id)).toEqual(GLOSSARY.map((g) => g.slug));
+  });
+
+  it("まだ1語も確かめていなければ、公開のサイトには何も出さない", () => {
+    const drafts = GLOSSARY.map((g) => ({ id: g.slug, data: { draft: true } }));
+    expect(shownGlossary(drafts, false)).toEqual([]);
   });
 });
 
