@@ -65,6 +65,12 @@ describe("国会会議録の API", () => {
     expect(stanceOf({ label: "架空委員長", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "架空委員長代理", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "議長（架空一郎君）", speakerPosition: null })).toBe("presiding");
+    // 地方で開く公聴会などの座長と、委員長の代わりに議事を進める理事も議事進行
+    expect(stanceOf({ label: "架空座長", speakerPosition: null })).toBe("presiding");
+    expect(stanceOf({ label: "架空座長代理", speakerPosition: null })).toBe("presiding");
+    expect(stanceOf({ label: "理事（架空一郎君）", speakerPosition: null })).toBe("presiding");
+    // 「理事」が付いていても、議事を進める書き方でなければ議員としての発言
+    expect(stanceOf({ label: "架空理事", speakerPosition: null })).toBe("member");
     expect(stanceOf({ label: "架空国務大臣", speakerPosition: "甲大臣" })).toBe("government");
     expect(stanceOf({ label: "架空副大臣", speakerPosition: null })).toBe("government");
     expect(stanceOf({ label: "架空委員", speakerPosition: null })).toBe("member");
