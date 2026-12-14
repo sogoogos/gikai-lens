@@ -67,7 +67,10 @@ jobs:
         run: pnpm dlx @lhci/cli@0.16.1 autorun
 
       # 公開（deploy.yml）は実データでビルドする。夜間の更新の Pull Request などで、実データのビルドが通らなくなっていないかをマージの前に確かめる
+      # 解析のトークンは仮の値（このビルドの出力は公開しない）。公開と同じく解析のビーコンを入れ、
+      # その配信元が CSP の script-src にあるかをビルドの後処理で確かめる（#56）
       - name: ビルド（実データ。公開と同じ）
         run: pnpm build
         env:
           DATA_DIR: data/normalized
+          CF_WEB_ANALYTICS_TOKEN: ci-placeholder
