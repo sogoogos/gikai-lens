@@ -155,7 +155,7 @@ describe("世襲の登録：公職と続柄の確かめ（#46）", () => {
         ],
       }),
     ).toEqual([]);
-    const offices = SPECIAL_WARDS_WITH_TOKYO.map((w) => `${w}区長`);
+    const offices = ["中央区長", "港区長", "北区長"];
     expect(problems({ offices })).toEqual(
       offices.map((o) => expect.stringContaining(`「${o}」は国会議員・首長・閣僚ではない`)),
     );
@@ -180,6 +180,9 @@ describe("世襲の登録：公職と続柄の確かめ（#46）", () => {
       "太政大臣",
       "左大臣",
       "右大臣",
+      "元内大臣",
+      "前宮内大臣",
+      "元太政大臣",
       ...[
         "党",
         "ネクスト",
@@ -194,6 +197,8 @@ describe("世襲の登録：公職と続柄の確かめ（#46）", () => {
       "架空県議会議員・架空大臣",
       "衆議院議員、架空大臣",
       "衆議院議員 架空大臣",
+      "衆議院議員･架空大臣",
+      "衆議院議員､架空大臣",
     ];
     expect(problems({ offices })).toEqual(
       offices.map((o) => expect.stringContaining(`「${o}」は国会議員・首長・閣僚ではない`)),

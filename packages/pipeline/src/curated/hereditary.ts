@@ -108,9 +108,9 @@ const NOT_OFFICE_WORDS = [
   "シャドウ",
   "シャドー",
 ];
-const NOT_OFFICE = new RegExp(`副大臣$|^(内|宮内|太政|左|右)大臣$|${NOT_OFFICE_WORDS.join("|")}`);
+const NOT_OFFICE = new RegExp(`副大臣$|(内|太政|左|右)大臣$|${NOT_OFFICE_WORDS.join("|")}`);
 /** 1つの欄に公職を2つ以上書いたもの（かっこの中の「・」などは数えない。「国務大臣（沖縄・北方対策担当）」） */
-const SEVERAL_OFFICES = /[・、，,;；/／\s　]/;
+const SEVERAL_OFFICES = /[・･、､，,;；/／\s　]/;
 const withoutParens = (o: string): string => {
   const t = o.replace(/（[^（）]*）/g, "");
   return t === o ? t : withoutParens(t);
