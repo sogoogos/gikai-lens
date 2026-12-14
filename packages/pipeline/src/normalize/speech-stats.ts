@@ -37,7 +37,16 @@ export interface MemberSpeechStats {
   source: Source;
   /** 読みは同じで氏名が違うため数えなかった発言の件数 */
   nameMismatches: number;
+  /**
+   * 「議員として」に数えた発言のうち、冒頭が「役（…君）」の書き方のものの、役の部分ごとの件数。
+   * 議事を進める役の書き方（「委員長（…君）」など）と同じ形なので、見落とした議事進行の役がないかを確かめるのに使う
+   * （応答の原本を残さないので、役の名前と件数だけを出す。氏名と本文は出さない）
+   */
+  roleLabels: Record<string, number>;
 }
+
+/** 冒頭が「役（氏名君）」の書き方のときの、役の部分 */
+const ROLE_LABEL = /^([^（）]+)（[^（）]+君）$/;
 
 /** 件数を確かめられないときの記録（件数は null） */
 export function unknownSpeechStats(
@@ -56,6 +65,7 @@ export function unknownSpeechStats(
     },
     source: sourceOf(m.person, m.membership, m.until, m.alias),
     nameMismatches: 0,
+    roleLabels: {},
   };
 }
 
@@ -98,13 +108,17 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     mine.push(r);
   }
   const counts = { total: 0, asMember: 0, asGovernment: 0, presiding: 0, meetings: 0 };
+  const roleLabels: Record<string, number> = {};
   // 会議ごとの、いちばん初めの発言（発言番号がいちばん小さいもの）
   const firstInMeeting = new Map<string, SpeechRecord>();
   for (const r of mine) {
     counts.total++;
     const s = stanceOf(r);
-    if (s === "member") counts.asMember++;
-    else if (s === "government") counts.asGovernment++;
+    if (s === "member") {
+      counts.asMember++;
+      const role = ROLE_LABEL.exec(r.label)?.[1];
+      if (role) roleLabels[role] = (roleLabels[role] ?? 0) + 1;
+    } else if (s === "government") counts.asGovernment++;
     else counts.presiding++;
     const f = firstInMeeting.get(r.issueID);
     if (!f || r.speechOrder < f.speechOrder) firstInMeeting.set(r.issueID, r);
@@ -132,6 +146,7 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
         `読みが同じで氏名の表記が違う発言（${nameMismatches}件）があり、本人のものか確かめるまで数えていない`,
       ),
       nameMismatches,
+      roleLabels,
     };
   const value = { ...counts };
   // 別の人の発言かどうかは確かめていないので、言い切らない
@@ -163,5 +178,6 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     },
     source: sourceOf(m.person, m.membership, m.until, m.alias),
     nameMismatches,
+    roleLabels,
   };
 }

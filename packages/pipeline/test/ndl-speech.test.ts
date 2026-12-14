@@ -5,6 +5,7 @@ import {
   MAX_FAILURES_BEFORE_FIRST_SUCCESS,
   MAX_MEMBERS_PER_RUN,
   RUN_BUDGET,
+  roleLabelNote,
 } from "../src/build/speech-stats.ts";
 import { speakerAliases } from "../src/curated/speech-speaker.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
@@ -167,6 +168,35 @@ describe("議員ごとの発言件数", () => {
       retrievedAt: "2026-12-07",
       licenseId: "pdl-1.0",
     });
+  });
+});
+
+describe("「議員として」に数えた「役（…君）」の書き方", () => {
+  it("役の部分ごとに数える（議事進行の役・ふつうの書き方は数えない）。夜間の PR の本文には役と件数だけを出す", () => {
+    const records = parseSpeechPage(
+      {
+        numberOfRecords: 5,
+        speechRecord: [
+          rec({ issueID: "A", speech: "○架空団長（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "B", speech: "○架空団長（架空一郎君）　次に…" }),
+          rec({ issueID: "C", speech: "○年長者（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "D", speech: "○委員長（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "E", speech: "○架空一郎君　質問します。" }),
+        ],
+      },
+      "x",
+    ).records;
+    const r = buildSpeechStats({
+      person: M1,
+      membership: membership("m1"),
+      records,
+      until: "2026-12-07",
+    });
+    expect(r.roleLabels).toEqual({ 架空団長: 2, 年長者: 1 });
+    expect(roleLabelNote(r.roleLabels)).toBe(
+      "国会での発言件数：今回数え直した議員の「議員として」に数えた発言に、冒頭が「役（…君）」の書き方のものがある（架空団長 2件、年長者 1件）。議事を進める役なら、ndl-speech.ts の PRESIDING に足す",
+    );
+    expect(roleLabelNote({})).toBeNull();
   });
 });
 
