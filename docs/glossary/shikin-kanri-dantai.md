@@ -13,6 +13,10 @@ sources:
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
+  - title: 政治資金規正法 第19条の7（国会議員関係政治団体）
+    url: https://laws.e-gov.go.jp/law/323AC1000000194
+    publisher: デジタル庁（e-Gov 法令検索）
+    retrievedAt: "2026-12-14"
 related: [kokkai-giin-kankei-seiji-dantai, shushi-hokokusho, seito-kofukin]
 pages: [data-sources]
 ---
@@ -21,7 +25,7 @@ pages: [data-sources]
 
 指定したときは、その政治団体の届出先である都道府県の選挙管理委員会または総務大臣に届け出ます（第19条第2項）。
 
-国会議員にかかわる政治団体は、資金管理団体のほかにもあります（国会議員関係政治団体を参照）。
+国会議員にかかわる政治団体には、資金管理団体のほかにも、国会議員やその候補者が代表者であるほかの政治団体、国会議員などを推薦・支持する団体の一部、国会議員などが代表者である政党の支部などがあります（第19条の7）。
 
 ## 議会レンズでは
 

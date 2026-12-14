@@ -3,6 +3,7 @@
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DraftNotice from "../../components/DraftNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
+import { GLOSSARY } from "../../lib/glossary.ts";
 import { glossaryEntries } from "../../lib/glossary-entries.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -12,6 +13,8 @@ const ordered = await glossaryEntries();
 const hasDraft = ordered.some((e) => e.data.draft);
 // まだ1語も確かめていないとき（公開のサイト）は、中身のないページなので検索エンジンに載せない
 const empty = ordered.length === 0;
+// 一覧は、すべての語を確かめるまで検索エンジンに載せない（語の少ない一覧を載せない。仕様 10-3）。語のページは、確かめたものから載せる
+const incomplete = ordered.length < GLOSSARY.length;
 ---
 
 <EntityPage
@@ -23,7 +26,7 @@ const empty = ordered.length === 0;
   ]}
   heading="用語解説"
   lead="議員と政治資金のページに出てくる言葉を、根拠の法令などとあわせて短く説明します。"
-  noindex={hasDraft || empty}
+  noindex={hasDraft || incomplete}
   searchable={!hasDraft && !empty}
 >
   {hasDraft && <DraftNotice />}
@@ -32,6 +35,7 @@ const empty = ordered.length === 0;
       <p>用語解説は準備中です。</p>
     </section>
   )}
+  {!empty && (
   <ul class="list">
     {
       ordered.map((e) => (
@@ -44,6 +48,7 @@ const empty = ordered.length === 0;
       ))
     }
   </ul>
+  )}
 </EntityPage>
 
 <style>
