@@ -108,3 +108,65 @@ describe("世襲の登録（data/curated/hereditary/）", () => {
     ]);
   });
 });
+
+describe("世襲の登録：公職と続柄の確かめ（#46）", () => {
+  const problems = (rel: Record<string, unknown>) =>
+    applyCuratedHereditary(PEOPLE, [{ file: "m1.json", json: record({}, rel) }]).problems;
+
+  it("国会議員・首長・閣僚は通る", () => {
+    expect(
+      problems({
+        offices: [
+          "衆議院議員",
+          "参議院議員",
+          "貴族院議員",
+          "内閣総理大臣",
+          "国務大臣",
+          "国務大臣（架空庁長官）",
+          "内閣官房長官",
+          "架空大臣",
+          "架空県知事",
+          "東京都知事",
+          "架空市長",
+          "津市長",
+          "架空町長",
+          "架空村長",
+          "世田谷区長",
+          "東京都北区長",
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it("副市長などの副首長、政令指定都市の区長、政党・影の内閣の役職は止める", () => {
+    const offices = [
+      "架空市副市長",
+      "架空町副町長",
+      "架空村副村長",
+      "架空区副区長",
+      "架空市北区長",
+      "架空党第三地区長",
+      "架空党架空市長",
+      "ネクスト架空大臣",
+      "影の架空大臣",
+      "次の内閣架空大臣",
+      "架空県副知事",
+      "架空副大臣",
+    ];
+    expect(problems({ offices })).toEqual(
+      offices.map((o) => expect.stringContaining(`「${o}」は国会議員・首長・閣僚ではない`)),
+    );
+  });
+
+  it("続柄は表にあるものだけ。表にない続柄は、親等に何を書いても止める", () => {
+    expect(problems({ relation: "甥", degree: 3 })).toEqual([]);
+    expect(problems({ relation: "曽祖父", degree: 3 })).toEqual([]);
+    for (const degree of [1, 2, 3])
+      expect(problems({ relation: "従兄", degree })).toEqual([
+        expect.stringContaining("続柄「従兄」が表（RELATION_DEGREES）にない"),
+      ]);
+    expect(problems({ relation: "甥", degree: 2 })).toEqual([
+      expect.stringContaining("続柄「甥」は3親等"),
+    ]);
+  });
+});
