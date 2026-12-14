@@ -47,6 +47,17 @@ export interface MemberSpeechStats {
 
 /** 冒頭が「役（氏名君）」の書き方のときの、役の部分 */
 const ROLE_LABEL = /^([^（）]+)（[^（）]+君）$/;
+/**
+ * 「役（…君）」の書き方でも、議事を進める役ではないと分かっているもの（数えない。毎晩出て、新しい役が埋もれないように）。
+ * 他院の議員（法案の提出者などとして答える）・委員以外の議員・発議者・証人
+ */
+const NOT_PRESIDING_ROLES = new Set([
+  "衆議院議員",
+  "参議院議員",
+  "委員以外の議員",
+  "発議者",
+  "証人",
+]);
 
 /** 件数を確かめられないときの記録（件数は null） */
 export function unknownSpeechStats(
@@ -117,7 +128,11 @@ export function buildSpeechStats(m: MemberSpeeches): MemberSpeechStats {
     if (s === "member") {
       counts.asMember++;
       const role = ROLE_LABEL.exec(r.label)?.[1];
-      if (role) roleLabels[role] = (roleLabels[role] ?? 0) + 1;
+      // 役の部分に議員の氏名が入る書き方（「氏名（…君）」）は数えない（本文の1行に氏名を出さないため。
+      // 氏名がない議員はここまで来ないが、来ても数えない）
+      const name = noSpace(m.person.name.value ?? "");
+      if (role && !NOT_PRESIDING_ROLES.has(role) && name !== "" && !noSpace(role).includes(name))
+        roleLabels[role] = (roleLabels[role] ?? 0) + 1;
     } else if (s === "government") counts.asGovernment++;
     else counts.presiding++;
     const f = firstInMeeting.get(r.issueID);

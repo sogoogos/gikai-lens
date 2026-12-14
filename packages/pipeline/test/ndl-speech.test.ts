@@ -175,13 +175,17 @@ describe("「議員として」に数えた「役（…君）」の書き方", (
   it("役の部分ごとに数える（議事進行の役・ふつうの書き方は数えない）。夜間の PR の本文には役と件数だけを出す", () => {
     const records = parseSpeechPage(
       {
-        numberOfRecords: 5,
+        numberOfRecords: 8,
         speechRecord: [
           rec({ issueID: "A", speech: "○架空団長（架空一郎君）　ただいまから…" }),
           rec({ issueID: "B", speech: "○架空団長（架空一郎君）　次に…" }),
           rec({ issueID: "C", speech: "○年長者（架空一郎君）　ただいまから…" }),
           rec({ issueID: "D", speech: "○委員長（架空一郎君）　ただいまから…" }),
           rec({ issueID: "E", speech: "○架空一郎君　質問します。" }),
+          // 議事を進める役ではないと分かっているもの、役の部分に議員の氏名が入るものは数えない
+          rec({ issueID: "F", speech: "○衆議院議員（架空一郎君）　お答えします。" }),
+          rec({ issueID: "G", speech: "○委員以外の議員（架空一郎君）　質問します。" }),
+          rec({ issueID: "H", speech: "○架空一郎（かくういちろう君）　…" }),
         ],
       },
       "x",
@@ -271,6 +275,36 @@ const src = (personId: string) => ({
   publisher: "国立国会図書館",
   retrievedAt: "2026-12-01",
   licenseId: "pdl-1.0" as const,
+});
+
+describe("発言件数の取得の手順：「役（…君）」の書き方の1行", () => {
+  it("今回数え直した議員の分を合わせて、件数の多い順に出す", async () => {
+    const people = [M1, person("m2", "見本 花子", "みほん はなこ")];
+    const { fetcher } = fakeFetcher((speaker) =>
+      speaker === "かくういちろう"
+        ? {
+            numberOfRecords: 2,
+            nextRecordPosition: null,
+            speechRecord: [
+              rec({ issueID: "A", speech: "○架空団長（架空一郎君）　…" }),
+              rec({ issueID: "B", speech: "○年長者（架空一郎君）　…" }),
+            ],
+          }
+        : one({
+            speaker: "見本花子",
+            speakerYomi: "みほんはなこ",
+            speech: "○架空団長（見本花子君）　…",
+          }),
+    );
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    });
+    expect(r.refreshed).toBe(2);
+    expect(r.roleNote).toContain("（架空団長 2件、年長者 1件）");
+  });
 });
 
 describe("発言件数の取得の手順", () => {
