@@ -76,7 +76,7 @@ export interface PendingNightly {
  * - 議員プロフィールの出典（読み取った事実のハッシュ）が main と違い、マージ前のデータの側で取得し直したもの
  *   （取得日が main より新しいもの）。main の側だけが変わったとき（別の PR をマージしたときなど）は数えない
  * - main にいない議員の出典（新しい議員）
- * - 議長・副議長に就いている議員。肩書はプロフィールの見出しからしか分からず、出典のハッシュに入らないため
+ * - 議長・副議長に就いている議員（肩書はプロフィールの見出しからしか分からないので、main と同じく毎晩取り直す）
  */
 export function pendingProfileChanges(prevSources: Source[], pending: PendingNightly): Set<string> {
   const prev = new Map(prevSources.map((s) => [s.id, s]));

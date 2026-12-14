@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,6 +9,7 @@ import {
   profileDue,
   readPendingNightly,
 } from "../src/build/shugiin-members.ts";
+import { keepUnchangedSources } from "../src/normalize/kokkai-dataset.ts";
 import {
   buildShugiinMembers,
   type Fetched,
@@ -587,7 +589,7 @@ describe("議員プロフィールを取得し直す日", () => {
         src("m2", "e", "2026-12-09"), // マージ前のデータの側で取得し直して、生年などが変わった
         src("m3", "x", "2026-12-09"), // main の側が新しい（別の PR をマージした）ので数えない
         src("m4", "f"), // main にいない
-        src("m5", "h"), // 出典は同じだが、議長になった（肩書は出典のハッシュに入らない）
+        src("m5", "h"), // 出典は同じだが、議長に就いている（議長・副議長は毎晩取り直す）
         { ...src("m9", "g"), id: "src-other" }, // プロフィールでない出典は見ない
       ],
       roles: [chamberRole("m5", null), chamberRole("m6", "2026-12-01")],
@@ -800,6 +802,52 @@ describe("議長・副議長", () => {
     const q1 = next.profiles.get(P1);
     if (q1) q1.parsed = { ...q1.parsed, headingTitle: "衆議院議長" };
     expect(buildShugiinMembers(next).roles[0]?.from).toBe("2026-11-11");
+  });
+
+  it("就任して肩書が付いたら、プロフィールの出典は新しい記録になり、取得日が役職の始まりの日と同じになる（#47）", () => {
+    const first = buildShugiinMembers(input());
+    expect(first.roles).toEqual([]);
+    const next = input({
+      prev: {
+        lastPersonNumber: first.lastPersonNumber,
+        people: first.people,
+        memberships: first.memberships,
+        factions: first.factions,
+        roles: first.roles,
+      },
+    });
+    const q1 = next.profiles.get(P1);
+    if (!q1) throw new Error("fixture");
+    next.profiles.set(P1, {
+      ...q1,
+      parsed: { ...q1.parsed, headingTitle: "衆議院議長" },
+      raw: { path: "data/raw/y", sha256: "1".repeat(64) },
+      retrievedOn: "2026-12-14",
+    });
+    const r = buildShugiinMembers(next);
+    const sources = keepUnchangedSources(r.sources, first.sources);
+    const profile = sources.find((x) => x.id === "src-shugiin-profile-m1");
+    expect(r.roles[0]?.from).toBe("2026-12-14");
+    expect(profile?.retrievedAt).toBe("2026-12-14");
+    expect(profile?.raw?.path).toBe("data/raw/y");
+    // 肩書が外れたときも、新しい記録になる
+    expect(profileDigest(profileOf({ headingTitle: "衆議院議長" }))).not.toBe(
+      profileDigest(profileOf({})),
+    );
+  });
+
+  it("肩書のない議員のハッシュは、肩書を入れる前と同じ（全員の出典が入れ替わらない）", () => {
+    const f = profileOf({});
+    const before = createHash("sha256")
+      .update(
+        JSON.stringify({
+          birth: f.birth?.date ?? null,
+          lastTerm: f.electedTerms?.at(-1) ?? null,
+          ministries: f.ministries,
+        }),
+      )
+      .digest("hex");
+    expect(profileDigest(f)).toBe(before);
   });
 });
 

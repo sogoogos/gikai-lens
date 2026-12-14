@@ -41,6 +41,18 @@ describe("出典の取得日", () => {
     ).toBe("2026-02-01");
   });
 
+  it("ハッシュが同じでも、記録に書く題名・発行者・利用条件が変わったら新しい記録（#47）", () => {
+    const prev = [src("src-a", "a", "2026-01-01")];
+    const next = (o: Partial<Source>) => [{ ...src("src-a", "a", "2026-02-01"), ...o }];
+    expect(keepUnchangedSources(next({}), prev)).toEqual(prev);
+    for (const o of [
+      { title: "議員プロフィール（架空 二郎）" },
+      { publisher: "架空の発行者2" },
+      { licenseId: "shugiin" as const },
+    ])
+      expect(keepUnchangedSources(next(o), prev)[0]).toEqual(next(o)[0]);
+  });
+
   it("データの日付は出典の取得日のうち最も新しい日", () => {
     const ds = assembleKokkaiDataset({
       sources: [src("src-a", "a", "2026-01-01"), src("src-b", "b", "2026-03-01")],

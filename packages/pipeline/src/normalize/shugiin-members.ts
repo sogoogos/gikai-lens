@@ -126,14 +126,18 @@ function dayBefore(date: string): string {
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 /**
- * 議員プロフィールのうち、データに使う部分（生年月日・最後に当選した回）のハッシュ。
+ * 議員プロフィールのうち、データに使う部分（生年月日・最後に当選した回・府省庁・議長などの肩書）のハッシュ。
  * 前回のデータから作った場合も同じ値になるので、取得し直さなかった日に出典の記録が変わらない
+ * （前回のデータから作るのは肩書のない議員だけ。議長・副議長は毎回取得する）。
+ * 肩書は、就任して付いたときや外れたときに出典を新しい記録にするために入れる（役職の始まりの日より前の
+ * 取得日の記録が残らないように。#47）。肩書のない議員はキーを入れず、これまでのハッシュのままにする
  */
 export const profileDigest = (f: ProfileFacts) =>
   digest({
     birth: acceptedBirth(f),
     lastTerm: f.electedTerms?.at(-1) ?? null,
     ministries: f.ministries,
+    ...(f.headingTitle ? { headingTitle: f.headingTitle } : {}),
   });
 
 /**
