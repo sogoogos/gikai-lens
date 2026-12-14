@@ -84,7 +84,7 @@ const entrances: Entrance[] = [
         </p>
         {
           fundsPending && (
-            <p class="small sub">
+            <p class="small sub funds-note">
               政治資金（資金管理団体の収支報告書）は準備中です（<a href={urls.about("data-sources")}>データの出典</a>）。
             </p>
           )
@@ -208,6 +208,9 @@ const entrances: Entrance[] = [
   .lead {
     margin-top: 12px;
     max-width: 36em;
+  }
+  .funds-note {
+    margin: 8px 0 0;
   }
   .preview {
     display: grid;

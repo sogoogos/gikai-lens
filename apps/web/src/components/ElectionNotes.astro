@@ -62,4 +62,9 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
     display: grid;
     gap: 6px;
   }
+  /* 表の党派名の印から飛んだ先（出典の一覧と同じ） */
+  .notes li:target {
+    background: var(--accent-soft);
+    border-radius: 6px;
+  }
 </style>

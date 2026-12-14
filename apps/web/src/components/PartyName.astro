@@ -1,7 +1,10 @@
 ---
 /**
  * 表の党派名。「政党等所属」「諸派」など説明のある区分の名前には、「この結果の見方」の説明へ飛ぶ印を付ける（#108）。
- * 説明は ElectionNotes.astro が、ページに出てくる区分の名前の分だけ出す
+ * 説明は ElectionNotes.astro が、ページに出てくる区分の名前の分だけ出す。
+ * 名前の最後の1字と印は改行しないまとまりにし、狭い画面で印だけが次の行に落ちないようにする
+ * （改行させない字 U+2060 を置くだけでは、Chrome は印の前で改行した）。
+ * 読み上げの名前は「説明」だけにする（行見出しが「諸派 説明」と読まれる。党派名を2回読ませない）
  */
 import { LABEL_NOTES } from "../lib/elections.ts";
 
@@ -10,11 +13,28 @@ interface Props {
 }
 const { name } = Astro.props;
 const note = LABEL_NOTES[name];
+const chars = [...name];
+const last = chars.pop();
 ---
 
-{name}{note && <a class="note-mark" href={`#${note.id}`} aria-label={`「${name}」の説明`}>※</a>}
+{
+  note ? (
+    <>
+      {chars.join("")}
+      <span class="keep">
+        {last}
+        <a class="note-mark" href={`#${note.id}`} aria-label="説明">※</a>
+      </span>
+    </>
+  ) : (
+    name
+  )
+}
 
 <style>
+  .keep {
+    white-space: nowrap;
+  }
   .note-mark {
     display: inline-flex;
     align-items: center;
@@ -22,7 +42,9 @@ const note = LABEL_NOTES[name];
     min-width: 24px;
     min-height: 24px;
     margin-left: 2px;
-    text-decoration: none;
+    /* 色だけでなく下線でもリンクと分かるように（まわりの文字の色とのコントラストが 3:1 に届かないため） */
+    text-decoration: underline;
+    text-underline-offset: 3px;
     font-weight: normal;
   }
 </style>
