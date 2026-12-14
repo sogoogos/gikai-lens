@@ -62,8 +62,14 @@ jobs:
           untracked="$(git ls-files --others --exclude-standard -- data/schema)"
           if [ -n "$untracked" ]; then echo "リポジトリにない新しいファイル：$untracked"; exit 1; fi
 
+      # 生成しなくなったファイルが残っていても気づけるよう、生成の前に data/sample を空にする。
+      # 生成は前回の page-lastmod.json を読む（ページの更新日を引き継ぐ）ので、それだけ残す
       - name: サンプルデータが生成器の出力と一致するか
         run: |
+          cp data/sample/page-lastmod.json "$RUNNER_TEMP/page-lastmod.json"
+          rm -rf data/sample
+          mkdir -p data/sample
+          cp "$RUNNER_TEMP/page-lastmod.json" data/sample/page-lastmod.json
           pnpm data:sample
           git diff --exit-code -- data/sample
           untracked="$(git ls-files --others --exclude-standard -- data/sample)"

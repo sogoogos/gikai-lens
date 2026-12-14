@@ -2,7 +2,7 @@
  * data/ を外部から使う人向けに JSON Schema を書き出す（data/schema/）。
  *   pnpm data:json-schema
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
   CuratedHereditary,
@@ -23,15 +23,17 @@ const schemas: Record<string, z.ZodType> = {
   "curated/speech-speaker/{id}.json": CuratedSpeechSpeaker,
 };
 
+const written = new Set<string>();
 for (const [file, schema] of Object.entries(schemas)) {
-  const name = file
+  const name = `${file
     .replace(/[{}]/g, "")
     .replace(/\//g, "__")
-    .replace(/\.json$/, "");
+    .replace(/\.json$/, "")}.schema.json`;
   const json = z.toJSONSchema(schema, { unrepresentable: "any" });
-  await writeFile(
-    join(outDir, `${name}.schema.json`),
-    `${JSON.stringify({ title: file, ...json }, null, 2)}\n`,
-  );
+  await writeFile(join(outDir, name), `${JSON.stringify({ title: file, ...json }, null, 2)}\n`);
+  written.add(name);
 }
+// 書き出さなくなったスキーマ（名前を変えた・なくしたもの）は消す。CI の「JSON Schema が最新か」で消えたことに気づける（#53）
+for (const name of await readdir(outDir))
+  if (name.endsWith(".schema.json") && !written.has(name)) await rm(join(outDir, name));
 console.log(`data/schema/ に ${Object.keys(schemas).length} 件の JSON Schema を書き出しました`);

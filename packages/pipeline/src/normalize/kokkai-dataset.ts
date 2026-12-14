@@ -138,6 +138,8 @@ export function manifestDescription(args: {
   const m = args.members;
   const hasSangiin = (m?.memberships ?? []).some((x) => x.chamberId === CHAMBER_IDS.sangiin);
   const roles = "役職（議長・副議長、委員会の役職、内閣の役職）";
+  // 政党の役職は、党の代表者だけを載せる（決定事項29・33）
+  const hasPartyLeaders = (m?.parties ?? []).some((p) => p.leader.value !== null);
   const items = [
     "国会の院・都道府県・選挙区・郵便番号",
     "選挙の党派別の結果",
@@ -153,13 +155,16 @@ export function manifestDescription(args: {
     ...((m?.parties ?? []).length > 0
       ? ["政党と政党への所属（政党の公式サイトの所属国会議員の一覧）"]
       : []),
+    ...(hasPartyLeaders ? ["政党の代表者"] : []),
   ];
   const pending = [
     ...(m && !hasSangiin ? ["参議院の議員・会派・委員会"] : []),
     ...((m?.parties ?? []).length > 0 ? [] : ["政党"]),
-    "政党の役職",
+    ...(hasPartyLeaders ? [] : ["政党の役職"]),
   ];
-  return `公式の出典から取得した実データ。${items.join("、")}。${pending.join("、")}は準備中（空）。`;
+  return `公式の出典から取得した実データ。${items.join("、")}。${
+    pending.length > 0 ? `${pending.join("、")}は準備中（空）。` : ""
+  }`;
 }
 
 export function assembleKokkaiDataset(args: {

@@ -102,6 +102,18 @@ describe("manifest.json の説明（#53）", () => {
     );
   });
 
+  it("政党の代表者があれば、政党の役職を準備中と書かない（準備中のものがなければ、その文を書かない）", () => {
+    const party = (leader: boolean) =>
+      ({ leader: { value: leader ? { title: "代表", name: "架空 一郎" } : null } }) as never;
+    const desc = (leader: boolean) =>
+      manifestDescription({
+        members: { memberships: [ms("kokkai-sangiin")], parties: [party(leader)] },
+      });
+    expect(desc(false)).toContain("政党の役職は準備中（空）。");
+    expect(desc(true)).toContain("、政党の代表者。");
+    expect(desc(true)).not.toContain("準備中");
+  });
+
   it("発言件数・資金管理団体・収支報告書・候補者ごとの結果・政党があれば、それも書く", () => {
     const one = [{}] as never[];
     expect(
@@ -112,7 +124,7 @@ describe("manifest.json の説明（#53）", () => {
           speechStats: one,
           politicalOrganizations: one,
           fundReports: one,
-          parties: one,
+          parties: [{ leader: { value: null } }] as never[],
         },
       }),
     ).toBe(
