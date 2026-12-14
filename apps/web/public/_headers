@@ -1,5 +1,6 @@
 # Cloudflare Pages のレスポンスヘッダー
-# CSP の本体は各ページの <meta http-equiv="content-security-policy">（astro.config.mjs）。
+# CSP の本体は各ページの <meta http-equiv="content-security-policy">（astro.config.mjs）。meta の CSP は
+# それより後ろの要素にだけ効くので、ビルドの後処理で head の先頭へ移している（scripts/postbuild.ts。#56）。
 # meta では指定できない frame-ancestors などをここで補う。
 # HSTS は1年。ブラウザが期間中ずっと覚えて取り消しにくいため、サブドメイン（includeSubDomains）と
 # ブラウザへの事前登録（preload）は付けない。http から https への転送は Cloudflare 側で行っている。

@@ -1,8 +1,9 @@
 /**
  * astro build のあとに実行する：
  *   1. OGP 画像（既定・議員ごと・レンズごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
- *   2. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
- *   3. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
+ *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
+ *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
+ *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
  *
  * node scripts/postbuild.ts
  */
@@ -25,6 +26,7 @@ const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
+const { moveCspMetaFirst } = await import("../src/lib/csp-meta.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -405,19 +407,40 @@ console.log(
   `OGP 画像 ${jobs.length}枚を生成（フォント ${fonts.length}ファイル、${((Date.now() - started) / 1000).toFixed(1)}秒）`,
 );
 
-// ---------------------------------------------------------------- sitemap.xml
+// ---------------------------------------------------------------- CSP の meta を head の先頭へ
 
-async function* htmlFiles(dir: string): AsyncGenerator<string> {
+/** dist の中の HTML（indexOnly のときは各ページの index.html だけ。404.html などを除く） */
+async function* htmlFiles(dir: string, indexOnly: boolean): AsyncGenerator<string> {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(p);
-    else if (entry.name === "index.html") yield p;
+    if (entry.isDirectory()) yield* htmlFiles(p, indexOnly);
+    else if (indexOnly ? entry.name === "index.html" : entry.name.endsWith(".html")) yield p;
   }
 }
 
+let cspPages = 0;
+let cspMoved = 0;
+for await (const file of htmlFiles(dist, false)) {
+  const html = await readFile(file, "utf8");
+  let moved: string;
+  try {
+    moved = moveCspMetaFirst(html);
+  } catch (e) {
+    throw new Error(`${file.slice(dist.length + 1)}：${(e as Error).message}`);
+  }
+  cspPages++;
+  if (moved !== html) {
+    await writeFile(file, moved);
+    cspMoved++;
+  }
+}
+console.log(`CSP の meta を head の先頭へ移した：${cspMoved}ページ（HTML ${cspPages}ページ）`);
+
+// ---------------------------------------------------------------- sitemap.xml
+
 const urlEntries: { loc: string; lastmod: string | null }[] = [];
 const searchEntries: ReturnType<typeof toSearchEntry>[] = [];
-for await (const file of htmlFiles(dist)) {
+for await (const file of htmlFiles(dist, true)) {
   const html = await readFile(file, "utf8");
   // 検索の題名の索引（検索の対象のページだけが書き出す。noindex のページも検索では探せる）
   const found = searchEntryFromHtml(html);

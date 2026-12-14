@@ -61,7 +61,8 @@ const {
     {
       /*
         Cloudflare Web Analytics のビーコン（本番のみ）。配信元がファイルを随時更新するため SRI は付けられない。
-        代わりに CSP で送信先を cloudflareinsights.com に限定している（astro.config.mjs）。
+        代わりに CSP で、読み込み元を static.cloudflareinsights.com に、送信先を cloudflareinsights.com に限定している
+        （astro.config.mjs。CSP の meta はビルドの後処理で head の先頭へ移すので、このスクリプトにも効く）。
       */
       analyticsEnabled && (
         <script
