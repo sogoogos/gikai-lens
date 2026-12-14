@@ -830,9 +830,12 @@ describe("議長・副議長", () => {
     expect(r.roles[0]?.from).toBe("2026-12-14");
     expect(profile?.retrievedAt).toBe("2026-12-14");
     expect(profile?.raw?.path).toBe("data/raw/y");
-    // 肩書が外れたときも、新しい記録になる
+    // 肩書が外れたときも、議長から副議長に変わったときも、新しい記録になる
     expect(profileDigest(profileOf({ headingTitle: "衆議院議長" }))).not.toBe(
       profileDigest(profileOf({})),
+    );
+    expect(profileDigest(profileOf({ headingTitle: "衆議院議長" }))).not.toBe(
+      profileDigest(profileOf({ headingTitle: "衆議院副議長" })),
     );
   });
 

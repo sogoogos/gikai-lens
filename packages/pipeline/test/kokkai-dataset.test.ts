@@ -41,11 +41,12 @@ describe("出典の取得日", () => {
     ).toBe("2026-02-01");
   });
 
-  it("ハッシュが同じでも、記録に書く題名・発行者・利用条件が変わったら新しい記録（#47）", () => {
+  it("ハッシュが同じでも、URL や、記録に書く題名・発行者・利用条件が変わったら新しい記録（#47）", () => {
     const prev = [src("src-a", "a", "2026-01-01")];
     const next = (o: Partial<Source>) => [{ ...src("src-a", "a", "2026-02-01"), ...o }];
     expect(keepUnchangedSources(next({}), prev)).toEqual(prev);
     for (const o of [
+      { url: "https://example.com/src-a2" },
       { title: "議員プロフィール（架空 二郎）" },
       { publisher: "架空の発行者2" },
       { licenseId: "shugiin" as const },
