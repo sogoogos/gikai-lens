@@ -7,6 +7,7 @@ import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import ElectionStatusTable from "../../../../components/ElectionStatusTable.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
 import { assemblyById, ds, get, lastmodOf } from "../../../../lib/data.ts";
@@ -124,7 +125,7 @@ const cell = (party: string, i: number) => {
             parties.map((p) => (
               <tr>
                 <th scope="row">
-                  <span class={`swatch bg-${colors.get(p) ?? "neutral"}`} aria-hidden="true" /> {p}
+                  <span class={`swatch bg-${colors.get(p) ?? "neutral"}`} aria-hidden="true" /> <PartyName name={p} />
                 </th>
                 {elections.map((_, i) => {
                   const n = cell(p, i);

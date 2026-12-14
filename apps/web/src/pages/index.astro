@@ -2,7 +2,7 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
-import { currentMembers, ds, hasMemberData, shugiin } from "../lib/data.ts";
+import { currentMembers, ds, fundsOf, hasMemberData, shugiin } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
 
@@ -10,6 +10,8 @@ const all = lensesFor(shugiin).find((l) => l.predicate === "all");
 if (!all) throw new Error("「すべて」レンズがない");
 const view = buildChamberView(shugiin, all);
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
+// 副題に政治資金とあるが、どの議員のページにもまだ政治資金を出していないあいだは、そう書く（#108）
+const fundsPending = ds.people.every((p) => fundsOf(p.id).kind === "pending");
 
 interface Entrance {
   href: string;
@@ -80,6 +82,13 @@ const entrances: Entrance[] = [
         <p class="sub lead">
           議員を、議場・選挙区・人物の各方向から眺めるためのサイトです。すべての値に出典があり、点数やランキングはつけません。自分で見て、自分で決めるための道具です。
         </p>
+        {
+          fundsPending && (
+            <p class="small sub funds-note">
+              政治資金（資金管理団体の収支報告書）は準備中です（<a href={urls.about("data-sources")}>データの出典</a>）。
+            </p>
+          )
+        }
       </div>
       <a class="card preview" href={urls.chamber(shugiin)} aria-label={`${shugiin.name}の議席図を見る`}>
         <svg viewBox="0 0 1000 520" aria-hidden="true">
@@ -199,6 +208,9 @@ const entrances: Entrance[] = [
   .lead {
     margin-top: 12px;
     max-width: 36em;
+  }
+  .funds-note {
+    margin: 8px 0 0;
   }
   .preview {
     display: grid;

@@ -5,6 +5,7 @@ import Cite from "../../../../components/Cite.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
 import { assemblyById, chamberById, ds, get, lastmodOf } from "../../../../lib/data.ts";
@@ -150,7 +151,7 @@ const fmtVotes = (n: number) =>
             view.rows.map((r) => (
               <tr>
                 <th scope="row">
-                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> {r.party}
+                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {r.elected ? (
                   <>
@@ -241,7 +242,7 @@ const fmtVotes = (n: number) =>
             view.rows.map((r) => (
               <tr>
                 <th scope="row">
-                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> {r.party}
+                  <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {kinds.map((k) => {
                   const v = voteCell(r, k.kind);

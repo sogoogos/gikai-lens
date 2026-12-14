@@ -26,12 +26,20 @@ const KIND_LABEL: [DistrictKind, string][] = [
   ["councillor-national-pr", "比例代表"],
 ];
 
-/** 用語の説明（資料の区分の名前） */
-export const LABEL_NOTES: Record<string, string> = {
-  無所属: "政党・政治団体に所属しない候補者。",
-  諸派: "当選人数・得票数の表で、個別の名前を挙げずにまとめられた政治団体。",
-  政党等所属:
-    "小選挙区で、政党の届出ではなく本人または推薦の届出で立候補した候補者のうち、政党等に所属する人（総務省の表の区分）。",
+/**
+ * 用語の説明（資料の区分の名前）。id は「この結果の見方」の説明の行のアンカーで、
+ * 表の党派名に付ける印（components/PartyName.astro）から飛ぶ（#108）
+ */
+export const LABEL_NOTES: Record<string, { id: string; text: string }> = {
+  無所属: { id: "note-mushozoku", text: "政党・政治団体に所属しない候補者。" },
+  諸派: {
+    id: "note-shoha",
+    text: "当選人数・得票数の表で、個別の名前を挙げずにまとめられた政治団体。",
+  },
+  政党等所属: {
+    id: "note-seito-to-shozoku",
+    text: "小選挙区で、政党の届出ではなく本人または推薦の届出で立候補した候補者のうち、政党等に所属する人（総務省の表の区分）。",
+  },
 };
 
 export function electionsOf(chamber: Chamber): Election[] {

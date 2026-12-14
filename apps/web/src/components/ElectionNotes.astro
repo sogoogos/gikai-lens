@@ -45,9 +45,9 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
       }
     </li>
     {
-      terms.map(([label, text]) => (
-        <li>
-          <strong>{label}</strong>：{text}
+      terms.map(([label, note]) => (
+        <li id={note.id}>
+          <strong>{label}</strong>：{note.text}
         </li>
       ))
     }
@@ -61,5 +61,10 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
     padding-left: 1.2em;
     display: grid;
     gap: 6px;
+  }
+  /* 表の党派名の印から飛んだ先（出典の一覧と同じ） */
+  .notes li:target {
+    background: var(--accent-soft);
+    border-radius: 6px;
   }
 </style>

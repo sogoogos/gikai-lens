@@ -67,6 +67,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* ページの中のリンク（出典の番号・説明の印）で飛んだ先が、上に固定したヘッダーに隠れないように */
+  scroll-padding-top: 80px;
 }
 
 body {
