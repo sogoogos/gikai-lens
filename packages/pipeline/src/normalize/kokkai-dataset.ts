@@ -101,9 +101,19 @@ export function keepUnchangedSources(next: Source[], prev: Source[]): Source[] {
   });
 }
 
-/** 同じ出典の中身が同じか（使った部分のハッシュがあればそれで、なければ原本のハッシュで比べる） */
+/**
+ * 同じ出典の中身が同じか（使った部分のハッシュがあればそれで、なければ原本のハッシュで比べる）。
+ * 記録に書く題名・発行者・利用条件が変わったときも、同じとしない（議員プロフィールの題名の氏名など、
+ * ハッシュに入らない値が、古いまま残らないように。#47）
+ */
 export function sameContent(a: Source, b: Source): boolean {
-  if (a.url !== b.url) return false;
+  if (
+    a.url !== b.url ||
+    a.title !== b.title ||
+    a.publisher !== b.publisher ||
+    a.licenseId !== b.licenseId
+  )
+    return false;
   // 原本を保存しない出典（運営者が調べて登録したもの）は、記録そのものが同じなら同じ
   if (!a.raw && !b.raw) return JSON.stringify(a) === JSON.stringify(b);
   if (!a.raw || !b.raw) return false;
