@@ -1,0 +1,28 @@
+---
+/**
+ * 表の党派名。「政党等所属」「諸派」など説明のある区分の名前には、「この結果の見方」の説明へ飛ぶ印を付ける（#108）。
+ * 説明は ElectionNotes.astro が、ページに出てくる区分の名前の分だけ出す
+ */
+import { LABEL_NOTES } from "../lib/elections.ts";
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const note = LABEL_NOTES[name];
+---
+
+{name}{note && <a class="note-mark" href={`#${note.id}`} aria-label={`「${name}」の説明`}>※</a>}
+
+<style>
+  .note-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    margin-left: 2px;
+    text-decoration: none;
+    font-weight: normal;
+  }
+</style>
