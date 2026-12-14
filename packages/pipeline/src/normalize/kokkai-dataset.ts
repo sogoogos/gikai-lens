@@ -121,6 +121,52 @@ export function sameContent(a: Source, b: Source): boolean {
   return key(a.raw) === key(b.raw);
 }
 
+/**
+ * manifest.json の説明（データに入っているもの）。入っていないものは「準備中（空）」と書く。
+ * 参議院の議員のデータは、日本時間の夜間に始まった取り込みで初めて入る（決定事項32）
+ */
+export function manifestDescription(args: {
+  elections?: Partial<Pick<Dataset, "candidateResults">>;
+  members?: {
+    memberships: Membership[];
+    speechStats?: SpeechStats[];
+    politicalOrganizations?: PoliticalOrganization[];
+    fundReports?: FundReport[];
+    parties?: Party[];
+  };
+}): string {
+  const m = args.members;
+  const hasSangiin = (m?.memberships ?? []).some((x) => x.chamberId === CHAMBER_IDS.sangiin);
+  const roles = "役職（議長・副議長、委員会の役職、内閣の役職）";
+  // 政党の役職は、党の代表者だけを載せる（決定事項29・33）
+  const hasPartyLeaders = (m?.parties ?? []).some((p) => p.leader.value !== null);
+  const items = [
+    "国会の院・都道府県・選挙区・郵便番号",
+    "選挙の党派別の結果",
+    ...((args.elections?.candidateResults ?? []).length > 0
+      ? ["衆議院議員総選挙の候補者ごとの結果"]
+      : []),
+    ...(m ? [`${hasSangiin ? "衆議院・参議院" : "衆議院"}の議員・会派・委員会・${roles}`] : []),
+    ...((m?.speechStats ?? []).length > 0 ? ["国会での発言件数"] : []),
+    ...((m?.politicalOrganizations ?? []).length > 0 ? ["議員の資金管理団体"] : []),
+    ...((m?.fundReports ?? []).length > 0
+      ? ["資金管理団体の収支報告書から読み取った区分ごとの合計"]
+      : []),
+    ...((m?.parties ?? []).length > 0
+      ? ["政党と政党への所属（政党の公式サイトの所属国会議員の一覧）"]
+      : []),
+    ...(hasPartyLeaders ? ["政党の代表者"] : []),
+  ];
+  const pending = [
+    ...(m && !hasSangiin ? ["参議院の議員・会派・委員会"] : []),
+    ...((m?.parties ?? []).length > 0 ? [] : ["政党"]),
+    ...(hasPartyLeaders ? [] : ["政党の役職"]),
+  ];
+  return `公式の出典から取得した実データ。${items.join("、")}。${
+    pending.length > 0 ? `${pending.join("、")}は準備中（空）。` : ""
+  }`;
+}
+
 export function assembleKokkaiDataset(args: {
   sources: Source[];
   chambers: Chamber[];
@@ -148,10 +194,6 @@ export function assembleKokkaiDataset(args: {
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
   const parties = args.members?.parties ?? [];
-  const partiesNote =
-    parties.length > 0
-      ? "政党と政党への所属（政党の公式サイトの所属国会議員の一覧）。政党の役職は準備中（空）。"
-      : "政党、政党の役職は準備中（空）。";
   // 作成日は出典の取得日のうち最も新しい日（出典が変わらなければ変わらない）
   const generatedAt =
     sources
@@ -163,12 +205,7 @@ export function assembleKokkaiDataset(args: {
       mode: "real",
       schemaVersion: 1,
       generatedAt,
-      // 参議院の議員のデータは、日本時間の夜間に始まった取り込みで初めて入る（決定事項32）。入るまでは準備中と書く
-      description: `公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、直近の衆議院議員総選挙の候補者ごとの結果、${
-        (args.members?.memberships ?? []).some((m) => m.chamberId === CHAMBER_IDS.sangiin)
-          ? `衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。${partiesNote}`
-          : `衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会は準備中（空）。${partiesNote}`
-      }`,
+      description: manifestDescription(args),
       lastPersonNumber: args.members?.lastPersonNumber ?? 0,
     },
     sources,

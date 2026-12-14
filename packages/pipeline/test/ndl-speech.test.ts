@@ -71,6 +71,11 @@ describe("国会会議録の API", () => {
     // 本会議の委員長報告は「○氏名君」で始まるので、議員としての発言に数える
     expect(stanceOf({ label: "架空一郎君", speakerPosition: null })).toBe("member");
     expect(stanceOf({ label: "架空議員", speakerPosition: null })).toBe("member");
+    // 議長・副議長は肩書の欄にも「議長」「副議長」と入るが、冒頭の書き方で先に議事進行と決める（#53）
+    expect(stanceOf({ label: "議長（架空一郎君）", speakerPosition: "議長" })).toBe("presiding");
+    expect(stanceOf({ label: "副議長（架空二郎君）", speakerPosition: "副議長" })).toBe(
+      "presiding",
+    );
   });
 });
 

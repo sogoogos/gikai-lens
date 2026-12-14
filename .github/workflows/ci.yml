@@ -54,11 +54,26 @@ jobs:
       - name: データの検証（スキーマ・参照整合性・サンプルと実データの混在・ページ更新日）
         run: pnpm data:validate data/sample && pnpm data:validate data/normalized
 
+      # git diff は、まだ追跡していない新しいファイル（新しく足したスキーマなど）に気づかないので、別に確かめる（#53）
       - name: JSON Schema が最新か
-        run: pnpm data:json-schema && git diff --exit-code -- data/schema
+        run: |
+          pnpm data:json-schema
+          git diff --exit-code -- data/schema
+          untracked="$(git ls-files --others --exclude-standard -- data/schema)"
+          if [ -n "$untracked" ]; then echo "リポジトリにない新しいファイル：$untracked"; exit 1; fi
 
+      # 生成しなくなったファイルが残っていても気づけるよう、生成の前に data/sample を空にする。
+      # 生成は前回の page-lastmod.json を読む（ページの更新日を引き継ぐ）ので、それだけ残す
       - name: サンプルデータが生成器の出力と一致するか
-        run: pnpm data:sample && git diff --exit-code -- data/sample
+        run: |
+          cp data/sample/page-lastmod.json "$RUNNER_TEMP/page-lastmod.json"
+          rm -rf data/sample
+          mkdir -p data/sample
+          cp "$RUNNER_TEMP/page-lastmod.json" data/sample/page-lastmod.json
+          pnpm data:sample
+          git diff --exit-code -- data/sample
+          untracked="$(git ls-files --others --exclude-standard -- data/sample)"
+          if [ -n "$untracked" ]; then echo "リポジトリにない新しいファイル：$untracked"; exit 1; fi
 
       - name: ビルド（静的出力・OGP 画像・sitemap・検索インデックス）
         run: pnpm build
