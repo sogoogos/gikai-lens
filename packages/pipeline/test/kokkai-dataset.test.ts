@@ -1,9 +1,10 @@
-import { Chamber, type Source } from "@gikai-lens/schema";
+import { Chamber, type Membership, type Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   assembleKokkaiDataset,
   keepUnchangedSources,
   kokkaiChambers,
+  manifestDescription,
 } from "../src/normalize/kokkai-dataset.ts";
 
 const src = (id: string, sha: string, retrievedAt: string): Source => ({
@@ -87,5 +88,35 @@ describe("院", () => {
       { kind: "councillor-prefectural", count: 5 },
       { kind: "councillor-national-pr", count: 3 },
     ]);
+  });
+});
+
+describe("manifest.json の説明（#53）", () => {
+  const ms = (chamberId: string) => ({ chamberId }) as Membership;
+  it("データに入っているものを並べ、入っていないものは準備中と書く", () => {
+    expect(manifestDescription({})).toBe(
+      "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果。政党、政党の役職は準備中（空）。",
+    );
+    expect(manifestDescription({ members: { memberships: [ms("kokkai-shugiin")] } })).toBe(
+      "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）。参議院の議員・会派・委員会、政党、政党の役職は準備中（空）。",
+    );
+  });
+
+  it("発言件数・資金管理団体・収支報告書・候補者ごとの結果・政党があれば、それも書く", () => {
+    const one = [{}] as never[];
+    expect(
+      manifestDescription({
+        elections: { candidateResults: one },
+        members: {
+          memberships: [ms("kokkai-shugiin"), ms("kokkai-sangiin")],
+          speechStats: one,
+          politicalOrganizations: one,
+          fundReports: one,
+          parties: one,
+        },
+      }),
+    ).toBe(
+      "公式の出典から取得した実データ。国会の院・都道府県・選挙区・郵便番号、選挙の党派別の結果、衆議院議員総選挙の候補者ごとの結果、衆議院・参議院の議員・会派・委員会・役職（議長・副議長、委員会の役職、内閣の役職）、国会での発言件数、議員の資金管理団体、資金管理団体の収支報告書から読み取った区分ごとの合計、政党と政党への所属（政党の公式サイトの所属国会議員の一覧）。政党の役職は準備中（空）。",
+    );
   });
 });
