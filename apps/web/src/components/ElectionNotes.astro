@@ -3,6 +3,7 @@
 import type { Chamber } from "@gikai-lens/schema";
 import { LABEL_NOTES } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
+import GlossaryLinks from "./GlossaryLinks.astro";
 
 interface Props {
   chamber: Chamber;
@@ -51,6 +52,7 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
       ))
     }
   </ul>
+  <GlossaryLinks slugs={isSangiin ? ["hirei-daihyo"] : ["shosenkyoku", "hirei-daihyo", "hirei-fukkatsu"]} />
 </section>
 
 <style>

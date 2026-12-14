@@ -4,6 +4,7 @@ import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gika
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
@@ -35,6 +36,7 @@ import {
 } from "../../../../lib/data.ts";
 import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
+import type { GlossarySlug } from "../../../../lib/glossary.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
 import { confirmedBy, listedPeriodBy, withFormattedDates } from "../../../../lib/notes.ts";
 import { urls } from "../../../../lib/urls.ts";
@@ -214,6 +216,11 @@ const districtShort = district
 
 // 政治資金の数値を載せている議員だけ、題名と説明に「政治資金」を入れる（仕様の10-1 の題名の形）
 const hasFundValues = funds.kind === "report" && funds.report.status === "ok";
+// 「選挙と所属」に出てくる用語の解説（#121）。参議院には小選挙区・比例復活がない
+const electionTerms: GlossarySlug[] =
+  chamber.id === "kokkai-shugiin"
+    ? ["shosenkyoku", "hirei-daihyo", "hirei-fukkatsu", "tosen-kaisu", "kaiha"]
+    : ["hirei-daihyo", "tosen-kaisu", "kaiha"];
 const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・${hasFundValues ? "政治資金・" : ""}委員会｜議会レンズ`;
 const facts = [
   faction?.name,
@@ -476,6 +483,7 @@ const breadcrumbs = [
             </div>
           )
         }
+        <GlossaryLinks slugs={electionTerms} />
       </section>
 
       {
@@ -606,6 +614,7 @@ const breadcrumbs = [
             </ul>
           )
         }
+        <GlossaryLinks slugs={["iinkai"]} />
       </section>
 
       <section class="card" aria-labelledby="h-roles">

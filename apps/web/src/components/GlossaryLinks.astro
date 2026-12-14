@@ -1,0 +1,39 @@
+---
+/** ページに出てくる用語から、用語解説へのリンク（#121）。サイトに出していない語（確認前の下書き）は出さない */
+import { type GlossarySlug, glossaryTerm } from "../lib/glossary.ts";
+import { glossaryEntries } from "../lib/glossary-entries.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  slugs: GlossarySlug[];
+}
+const { slugs } = Astro.props;
+const shown = new Set((await glossaryEntries()).map((e) => e.id));
+const visible = slugs.filter((s) => shown.has(s));
+---
+
+{visible.length > 0 && (
+<p class="glossary-links small sub" data-pagefind-ignore>
+  用語の解説：{
+    visible.map((s, i) => (
+      <>
+        {i > 0 && "・"}
+        <a href={urls.glossary(s)}>{glossaryTerm(s)}</a>
+      </>
+    ))
+  }
+</p>
+)}
+
+<style>
+  .glossary-links {
+    margin: 12px 0 0;
+  }
+  /* 押せる範囲を高さ24px以上にし、語の途中で折り返さない */
+  .glossary-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+/** 用語解説の一覧（#121。仕様 10-2） */
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import DraftNotice from "../../components/DraftNotice.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { GLOSSARY } from "../../lib/glossary.ts";
+import { glossaryEntries } from "../../lib/glossary-entries.ts";
+import { urls } from "../../lib/urls.ts";
+
+// サイトに出す語（公開のサイトは運営者が確かめた語だけ。サンプルのビルドは下書きも）
+const ordered = await glossaryEntries();
+// 下書き（運営者の確認前）の説明が載っているあいだは、一覧も検索エンジンに載せない
+const hasDraft = ordered.some((e) => e.data.draft);
+// まだ1語も確かめていないとき（公開のサイト）は、中身のないページなので検索エンジンに載せない
+const empty = ordered.length === 0;
+// 一覧は、すべての語を確かめるまで検索エンジンに載せない（語の少ない一覧を載せない。仕様 10-3）。語のページは、確かめたものから載せる
+const incomplete = ordered.length < GLOSSARY.length;
+---
+
+<EntityPage
+  title={`用語解説｜${siteConfig.name}`}
+  description="会派・小選挙区・比例代表・資金管理団体・収支報告書など、議員と政治資金のページに出てくる言葉の短い説明。根拠の法令へのリンク付き。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "用語解説", href: urls.glossary() },
+  ]}
+  heading="用語解説"
+  lead="議員と政治資金のページに出てくる言葉を、根拠の法令などとあわせて短く説明します。"
+  noindex={hasDraft || incomplete}
+  searchable={!hasDraft && !empty}
+>
+  {hasDraft && <DraftNotice />}
+  {empty && (
+    <section class="card">
+      <p>用語解説は準備中です。</p>
+    </section>
+  )}
+  {!empty && (
+  <ul class="list">
+    {
+      ordered.map((e) => (
+        <li class="card">
+          <a href={urls.glossary(e.id as Parameters<typeof urls.glossary>[0])}>{e.data.term}</a>
+          <span class="sub small">（{e.data.reading}）</span>
+          {e.data.draft && <span class="draft-badge small">下書き</span>}
+          <p class="small sub">{e.data.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+  )}
+</EntityPage>
+
+<style>
+  .list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 768px) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  /* 運営者の確認前の語（DraftNotice と同じ点線の枠） */
+  .draft-badge {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border: 1px dashed var(--text-sub);
+    border-radius: 999px;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+  .list p {
+    margin: 6px 0 0;
+  }
+</style>

@@ -11,6 +11,7 @@ import type { Chamber, Membership } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import CiteList from "../../../../components/CiteList.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import LensNav from "../../../../components/LensNav.astro";
 import SeatChart from "../../../../components/SeatChart.astro";
 import SourceList from "../../../../components/SourceList.astro";
@@ -381,6 +382,11 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           </p>
           <p class="small sub">選んだ条件はページの URL に入るので、そのまま共有できます。</p>
         </form>
+        <GlossaryLinks
+          slugs={chamber.id === "kokkai-shugiin"
+            ? ["kaiha", "tosen-kaisu", "shosenkyoku", "hirei-daihyo", "hirei-fukkatsu", "iinkai"]
+            : ["kaiha", "tosen-kaisu", "hirei-daihyo", "iinkai"]}
+        />
       </section>
     </div>
 

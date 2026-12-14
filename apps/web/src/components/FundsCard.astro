@@ -23,6 +23,7 @@ import {
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import GlossaryLinks from "./GlossaryLinks.astro";
 
 interface Props {
   funds: MemberFunds;
@@ -258,6 +259,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
       </div>
     )
   }
+  <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho"]} />
 </section>
 
 <style>

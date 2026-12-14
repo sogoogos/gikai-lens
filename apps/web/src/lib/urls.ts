@@ -9,6 +9,7 @@ import type {
   Person,
 } from "@gikai-lens/schema";
 import { chamberBase, chamberById, get, primaryMembership } from "./data.ts";
+import { glossaryUrl } from "./glossary.ts";
 
 export const urls = {
   chamber: (c: Chamber) => chamberBase(c),
@@ -36,6 +37,8 @@ export const urls = {
   prefecture: (p: { code: string }) => `/kokkai/prefectures/${p.code}/`,
   search: () => "/search/",
   about: (page?: string) => (page ? `/about/${page}/` : "/about/"),
+  /** 用語解説（#121）。slug を省くと一覧 */
+  glossary: glossaryUrl,
   /** 共有用の画像。議員のデータがない院（参議院。#20）は、議席図の代わりに「準備中」の画像1枚を使う */
   ogLens: (c: Chamber, l: Lens) => `/og/lens/${c.slug}-${l.slug ?? "all"}.png`,
   ogPending: (c: Chamber) => `/og/pending/${c.slug}.png`,

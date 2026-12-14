@@ -1,0 +1,330 @@
+---
+/**
+ * 用語解説の1語のページ（#121。仕様 10-2）。文章は docs/glossary/{slug}.md。
+ * 公開のサイトには運営者が確かめた語だけを出す。サンプルのビルドでは、下書きも「下書き」と出し、検索エンジンに載せない（決定事項6）
+ */
+import { type CollectionEntry, render } from "astro:content";
+import { seatCountAt } from "@gikai-lens/core";
+import type { Source } from "@gikai-lens/schema";
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import DraftNotice from "../../components/DraftNotice.astro";
+import Base from "../../layouts/Base.astro";
+import { chambers, ds, isSample, refDate, sourceById } from "../../lib/data.ts";
+import { formatDate } from "../../lib/format.ts";
+import { type GlossaryPage, type GlossarySource, glossaryTerm } from "../../lib/glossary.ts";
+import { glossaryEntries } from "../../lib/glossary-entries.ts";
+import { urls } from "../../lib/urls.ts";
+
+export async function getStaticPaths() {
+  const entries = await glossaryEntries();
+  return entries.map((entry) => ({ params: { term: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<"glossary">;
+}
+const { entry } = Astro.props;
+const f = entry.data;
+const { Content } = await render(entry);
+
+/** データセットの出典。実データのビルドでは、ないと止める（サンプルのビルドには実在の出典がない） */
+function datasetSource(id: string): Source | null {
+  const s = sourceById.get(id);
+  if (!s && !isSample) throw new Error(`用語解説 ${entry.id}：出典 ${id} がデータにありません`);
+  return s ?? null;
+}
+
+// 院ごとのいまの定数（show: seat-counts）
+const KIND_LABEL: Record<string, string> = {
+  "single-member": "小選挙区",
+  "pr-block": "比例代表",
+  "councillor-prefectural": "選挙区",
+  "councillor-national-pr": "比例代表",
+};
+const seatRows =
+  f.show === "seat-counts"
+    ? chambers.flatMap((c) => {
+        const v = seatCountAt(c, refDate);
+        const sourceId = c.seatCounts.find((s) => s.value === v)?.sourceId;
+        const source = sourceId ? datasetSource(sourceId) : null;
+        return v ? [{ chamber: c, value: v, source }] : [];
+      })
+    : [];
+
+// 出典の一覧：文章の根拠（法令など）、データの出典、定数の表の出典の順。
+// データの出典は重ねない。文章の根拠と同じ URL（同じ法令）なら、文章の根拠の番号を使う（条を書いた題名のほうを出す）。
+// 同じ法令の条を2つ以上書いたページでは、最初の1件の番号になる（いまは定数のページだけで、表の数は第4条のもの）。
+// そうしたページで表を出すときは、表の数の条を先に書く
+type Listed = Pick<GlossarySource, "title" | "url" | "publisher" | "retrievedAt">;
+const listed: Listed[] = [...f.sources];
+const numberOfDataset = new Map<string, number>();
+const addDataset = (s: Source | null) => {
+  if (!s || numberOfDataset.has(s.id)) return;
+  const same = f.sources.findIndex((x) => x.url === s.url);
+  if (same >= 0) {
+    numberOfDataset.set(s.id, same + 1);
+    return;
+  }
+  listed.push(s);
+  numberOfDataset.set(s.id, listed.length);
+};
+for (const id of f.dataSourceIds) addDataset(datasetSource(id));
+for (const r of seatRows) addDataset(r.source);
+
+// 関連するページ（院ごとのページは、データにある院の分）
+function pageLinks(page: GlossaryPage): { href: string; label: string }[] {
+  switch (page) {
+    case "chamber":
+      return chambers.map((c) => ({ href: urls.chamber(c), label: `${c.name}の議席図` }));
+    case "lens-first-term":
+      return chambers.flatMap((c) =>
+        ds.lenses
+          .filter((l) => l.predicate === "first-term" && l.chamberIds.includes(c.id))
+          .map((l) => ({ href: urls.lens(c, l), label: `${c.name}のレンズ「${l.label}」` })),
+      );
+    case "factions":
+      return chambers.map((c) => ({ href: urls.factions(c), label: `${c.name}の会派` }));
+    case "committees":
+      return chambers.map((c) => ({ href: urls.committees(c), label: `${c.name}の委員会` }));
+    case "districts":
+      return chambers.map((c) => ({ href: urls.districts(c), label: `${c.name}の選挙区` }));
+    case "elections":
+      return chambers.map((c) => ({ href: urls.elections(c), label: `${c.name}の選挙の結果` }));
+    case "map":
+      return [{ href: urls.map(), label: "地図から選挙区を見る" }];
+    case "data-sources":
+      return [{ href: urls.about("data-sources"), label: "データの出典と取り込み方" }];
+  }
+}
+const links = f.pages.flatMap(pageLinks);
+// 関連する用語は、サイトに出している語だけ
+const shownSlugs = new Set((await glossaryEntries()).map((e) => e.id));
+const related = f.related.filter((slug) => shownSlugs.has(slug));
+
+const path = urls.glossary(entry.id as Parameters<typeof urls.glossary>[0]);
+const citesLaw = f.sources.some((s) => s.url.startsWith("https://laws.e-gov.go.jp/"));
+// 院のウェブサイトの情報は、それをもとに整理・整形したことを示す（参議院の回答。決定事項32。SourceList と同じ）
+const houseSites = [
+  ["衆議院", "衆議院のウェブサイト"],
+  ["参議院ホームページ", "参議院ホームページ"],
+]
+  .filter(([publisher]) => listed.some((s) => s.publisher === publisher))
+  .map(([, site]) => site);
+---
+
+<Base
+  title={`${f.term}（${f.reading}）｜用語解説｜${siteConfig.name}`}
+  description={f.summary}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "用語解説", href: urls.glossary() },
+    { name: f.term, href: path },
+  ]}
+  noindex={f.draft}
+  updatedAt={f.updatedAt}
+  searchable={!f.draft}
+  searchEntry={{ title: f.term, sub: f.summary, keys: [f.term, f.reading] }}
+>
+  <div class="container page">
+    {f.draft && <DraftNotice />}
+    <article class="card prose">
+      <h1 data-pagefind-weight="10">
+        {f.term}<span class="reading sub">（{f.reading}）</span>
+      </h1>
+      <Content />
+      {
+        seatRows.length > 0 && (
+          <>
+            <h2>いまの定数</h2>
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">院</th>
+                  <th scope="col">定数</th>
+                  <th scope="col">内訳</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seatRows.map(({ chamber, value, source }) => (
+                  <tr>
+                    <th scope="row">
+                      <a href={urls.chamber(chamber)}>{chamber.name}</a>
+                    </th>
+                    <td class="num">
+                      {value.total}人
+                      {source && (
+                        <sup class="cite">
+                          <a href={`#source-${numberOfDataset.get(source.id)}`} aria-label={`出典${numberOfDataset.get(source.id)}`}>
+                            [{numberOfDataset.get(source.id)}]
+                          </a>
+                        </sup>
+                      )}
+                    </td>
+                    <td>
+                      {value.breakdown
+                        .map((b) => `${KIND_LABEL[b.kind] ?? b.kind} ${b.count}人`)
+                        .join("・")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="small sub">{formatDate(refDate)}（データの作成日）の時点の定数です。</p>
+          </>
+        )
+      }
+    </article>
+
+    {
+      (related.length > 0 || links.length > 0) && (
+        <section class="card" aria-labelledby="related-h" data-pagefind-ignore>
+          <h2 id="related-h" class="card-title">関連</h2>
+          {related.length > 0 && (
+            <>
+              <h3 class="small sub">ほかの用語</h3>
+              <ul class="pills">
+                {related.map((slug) => (
+                  <li>
+                    <a class="pill" href={urls.glossary(slug)}>
+                      {glossaryTerm(slug)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {links.length > 0 && (
+            <>
+              <h3 class="small sub">議会レンズのページ</h3>
+              <ul class="pills">
+                {links.map((l) => (
+                  <li>
+                    <a class="pill" href={l.href}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p class="small">
+            <a href={urls.glossary()}>用語解説の一覧</a>
+          </p>
+        </section>
+      )
+    }
+
+    <section class="card sources" id="sources" aria-labelledby="sources-h" data-pagefind-ignore>
+      <h2 id="sources-h" class="card-title">出典</h2>
+      {
+        listed.length > 0 ? (
+          <ol>
+            {listed.map((s, i) => (
+              <li id={`source-${i + 1}`}>
+                <span class="n num">[{i + 1}]</span>
+                <span>
+                  <a href={s.url} rel="noopener">
+                    {s.title}
+                  </a>
+                  <span class="sub small">
+                    {s.publisher}・取得日 {formatDate(s.retrievedAt)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="small sub">サンプルデータのビルドでは、データの出典を出していません。</p>
+        )
+      }
+      {citesLaw && <p class="small sub">法令の条文は、e-Gov 法令検索で、取得日に施行されていたものを確かめています。</p>}
+      {
+        houseSites.length > 0 && (
+          <p class="small sub">{houseSites.join("・")}の情報は、それをもとに議会レンズが整理・整形して載せています。</p>
+        )
+      }
+      <p class="small sub">
+        説明の誤りを見つけた場合は<a href={urls.about("report")}>誤りの報告</a>からお知らせください。
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+    max-width: 880px;
+  }
+  .prose h1 {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  .reading {
+    font-size: 15px;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .prose :global(h2) {
+    font-size: 18px;
+    margin: 28px 0 10px;
+  }
+  .prose :global(p),
+  .prose :global(ul) {
+    margin: 0 0 12px;
+  }
+  .prose :global(li) {
+    margin-bottom: 4px;
+  }
+  .prose table {
+    margin: 8px 0;
+  }
+  .cite {
+    font-size: 10px;
+    line-height: 0;
+    margin-left: 2px;
+  }
+  .cite a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    vertical-align: middle;
+    color: var(--text-sub);
+  }
+  h3 {
+    margin: 12px 0 8px;
+    font-weight: 400;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .sources ol {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .sources li {
+    display: flex;
+    gap: 8px;
+  }
+  .sources li > span:last-child {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sources .n {
+    color: var(--text-sub);
+  }
+</style>

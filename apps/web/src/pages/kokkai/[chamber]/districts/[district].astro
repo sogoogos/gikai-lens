@@ -1,9 +1,10 @@
 ---
-import type { CandidateResult, District, Election } from "@gikai-lens/schema";
+import type { CandidateResult, District, DistrictKind, Election } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import CandidateResults from "../../../../components/CandidateResults.astro";
 import Cite from "../../../../components/Cite.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -22,6 +23,7 @@ import {
   prefByCode,
 } from "../../../../lib/data.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
+import type { GlossarySlug } from "../../../../lib/glossary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -89,6 +91,15 @@ const kindLabel = {
 } as const;
 
 const isSingle = district.kind === "single-member";
+// 用語の解説（#121）。参議院の選挙区・地方議会の区の用語はまだない
+const DISTRICT_TERMS: Record<DistrictKind, GlossarySlug[]> = {
+  "single-member": ["shosenkyoku", "hirei-fukkatsu"],
+  "pr-block": ["hirei-daihyo", "hirei-fukkatsu"],
+  "councillor-prefectural": [],
+  "councillor-national-pr": ["hirei-daihyo"],
+  local: [],
+};
+const districtTerms = DISTRICT_TERMS[district.kind];
 const title = district.abolished
   ? `${district.name}（廃止）の歴代当選者｜議会レンズ`
   : isSingle
@@ -294,6 +305,7 @@ const thin = members.length === 0 && munis.length === 0;
     }
   </section>
 
+  <GlossaryLinks slugs={districtTerms} />
   <SourceList c={c} />
 </EntityPage>
 
