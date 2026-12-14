@@ -26,7 +26,7 @@ const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
-const { moveCspMetaFirst } = await import("../src/lib/csp-meta.ts");
+const { moveCspMetaFirst, scriptOriginsNotInCsp } = await import("../src/lib/csp-meta.ts");
 
 // ---------------------------------------------------------------- OGP
 
@@ -427,6 +427,12 @@ for await (const file of htmlFiles(dist, false)) {
     moved = moveCspMetaFirst(html);
   } catch (e) {
     throw new Error(`${file.slice(dist.length + 1)}：${(e as Error).message}`);
+  }
+  const missing = scriptOriginsNotInCsp(moved);
+  if (missing.length > 0) {
+    throw new Error(
+      `${file.slice(dist.length + 1)}：読み込むスクリプトの配信元が CSP の script-src にない（${missing.join("、")}）`,
+    );
   }
   cspPages++;
   if (moved !== html) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveCspMetaFirst } from "../src/lib/csp-meta.ts";
+import { moveCspMetaFirst, scriptOriginsNotInCsp } from "../src/lib/csp-meta.ts";
 
 const START = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">';
 const CSP =
@@ -35,5 +35,24 @@ describe("CSP の meta を head の先頭へ移す（#56）", () => {
     expect(() =>
       moveCspMetaFirst(`<!DOCTYPE html><html lang="ja"><head>${SEO}${CSP}</head>${BODY}`),
     ).toThrow("<meta charset>");
+  });
+});
+
+describe("外から読み込むスクリプトの配信元が CSP の script-src にあるか", () => {
+  const page = (scriptSrc: string, scripts: string) =>
+    `${START}<meta http-equiv="content-security-policy" content="default-src 'self'; script-src ${scriptSrc}; connect-src 'self' https://static.example.test">${SEO}${scripts}</head>${BODY}`;
+  const BEACON = '<script defer src="https://static.example.test/beacon.min.js"></script>';
+
+  it("配信元が script-src にあれば空", () => {
+    expect(scriptOriginsNotInCsp(page("'self' https://static.example.test", BEACON))).toEqual([]);
+    expect(scriptOriginsNotInCsp(page("'self'", '<script src="/_astro/a.js"></script>'))).toEqual(
+      [],
+    );
+  });
+
+  it("script-src にない配信元を返す（ほかの指示にあっても数えない）", () => {
+    expect(scriptOriginsNotInCsp(page("'self' 'sha256-abc='", BEACON))).toEqual([
+      "https://static.example.test",
+    ]);
   });
 });
