@@ -115,22 +115,5 @@ export function datasetJsonLd(f: DataFile): Record<string, unknown> {
   };
 }
 
-/**
- * 出典が変わらなくても、取り込み方を直して値が変わることのある表（区割りが使われ始めた日など）は、
- * 同じデータを出しているページの更新日（中身で決めている）も見る
- */
-const SHOWN_ON: Record<string, string> = {
-  seats: "chamber:",
-  districts: "district:",
-  "district-areas": "district:",
-  "election-results": "election:",
-  candidates: "district:",
-};
-
-export function dataFileUpdatedAt(f: DataFile): string {
-  const prefix = SHOWN_ON[f.slug];
-  const pages = prefix
-    ? Object.entries(ds.pageLastmod).flatMap(([k, v]) => (k.startsWith(prefix) ? v.updatedAt : []))
-    : [];
-  return [updatedAtOf(f, resolveSource), ...pages].sort().at(-1) as string;
-}
+/** 表のページの更新日。ほかのページの更新日は、議員などの中身も含んで広すぎるので使わない */
+export const dataFileUpdatedAt = (f: DataFile): string => updatedAtOf(f, resolveSource);

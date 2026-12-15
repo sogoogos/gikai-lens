@@ -176,25 +176,51 @@ describe("データ配布の表（#125、決定事項34）", () => {
   it("数えた期間の始まりが任期の始まりでなければ、発言件数の注記に書く", () => {
     const s = ds.speechStats.find((x) => x.counts.value && !x.counts.note && isServing(x.personId));
     if (!s) throw new Error("発言件数がない");
-    const note =
+    const noteWith = (via: string | undefined, counts: string | undefined) => {
+      const out = buildDataFiles(
+        {
+          ...ds,
+          memberships: ds.memberships.map((m) =>
+            m.personId === s.personId && m.chamberId === s.chamberId
+              ? { ...m, electedVia: { ...m.electedVia, note: via } }
+              : m,
+          ),
+          speechStats: ds.speechStats.map((x) =>
+            x === s ? { ...x, counts: { ...x.counts, note: counts } } : x,
+          ),
+        },
+        refDate,
+        links,
+      );
+      const i = column("speech-counts", "personId", out).indexOf(s.personId);
+      return column("speech-counts", "note", out)[i];
+    };
+    const via =
       "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、架空の議員一覧（2026-12-09現在）で確かめた日";
-    const out = buildDataFiles(
-      {
-        ...ds,
-        memberships: ds.memberships.map((m) =>
-          m.personId === s.personId && m.chamberId === s.chamberId
-            ? { ...m, electedVia: { ...m.electedVia, note } }
-            : m,
-        ),
-      },
-      refDate,
-      links,
-    );
-    const i = column("speech-counts", "personId", out).indexOf(s.personId);
-    expect(column("speech-counts", "note", out)[i]).toBe(
-      "数えた期間の始まりは、議員になった日ではなく、架空の議員一覧（2026-12-09現在）で確かめた日。それより前の発言は数えていない",
-    );
-    expect(column("speech-counts", "note")[i]).toBeNull();
+    const text =
+      "数えた期間の始まりは、議員になった日ではなく、架空の議員一覧（2026-12-09現在）で確かめた日。それより前の発言は数えていない";
+    expect(noteWith(undefined, undefined)).toBeNull();
+    expect(noteWith("繰上補充（2025年）", undefined)).toBeNull();
+    expect(noteWith(via, undefined)).toBe(text);
+    expect(noteWith(via, "もとの注記")).toBe(`もとの注記。${text}`);
+    // 取り込みの文の形が変わって読めないときも、断りを落とさない
+    const other = "在職の始まりの日は、別の書き方の日";
+    expect(noteWith(other, undefined)).toBe(other);
+  });
+
+  it("党派別の結果で、人数か得票数が空の理由を注記に出す", () => {
+    const [first, ...rest] = ds.electionResults;
+    if (!first) throw new Error("結果がない");
+    const changed = {
+      ...first,
+      party: "注記の党",
+      elected: { ...first.elected, value: null, note: "人数がない理由" },
+      votes: { ...first.votes, value: null, note: "得票数がない理由" },
+    };
+    const out = buildDataFiles({ ...ds, electionResults: [changed, ...rest] }, refDate, links);
+    const i = column("election-results", "party", out).indexOf("注記の党");
+    expect(column("election-results", "note", out)[i]).toBe("人数がない理由。得票数がない理由");
+    expect(column("election-results", "elected", out)[i]).toBeNull();
   });
 
   it("区割りが使われ始めた日の出典に、その日の選挙の出典も付ける", () => {
@@ -286,21 +312,24 @@ describe("配る候補者（決定事項34）", () => {
       personId: null,
       sourceId: first.sourceId,
     };
+    // 議員として載せていても、いま在職していない人の落選の行も配らない
+    const former: CandidateResult = { ...loser, name: "辞めた 次郎", personId: "m99999" };
     const before = ds.candidateResults.filter(
       (r) => r.electionId === election.id && !isSharedCandidate(r, isServing),
     ).length;
     const out = buildDataFiles(
-      { ...ds, candidateResults: [...ds.candidateResults, loser] },
+      { ...ds, candidateResults: [...ds.candidateResults, loser, former] },
       refDate,
       links,
     );
     const f = file("candidates", out);
     for (const text of [toCsv(f, ctx), toJson(f, ctx)]) {
       expect(text).not.toContain("配らない 花子");
+      expect(text).not.toContain("辞めた 次郎");
       expect(text).not.toContain("987654321");
     }
     expect(f.notes.join("")).toContain(
-      `${election.name}では、入れていない小選挙区の落選者が${before + 1}人います`,
+      `${election.name}では、入れていない小選挙区の落選者が${before + 2}人います`,
     );
     expect(f.rows).toHaveLength(
       ds.candidateResults.filter((r) => isSharedCandidate(r, isServing)).length,

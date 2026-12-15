@@ -374,14 +374,16 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "注記",
         "件数が空のときの理由や、数えた期間の始まりが任期の始まりではないこと",
         (s) => {
-          const by = servingConfirmedBy(
-            members.find(({ m }) => m.personId === s.personId && m.chamberId === s.chamberId)?.m
-              .electedVia.note,
-          );
+          const via = members.find(
+            ({ m }) => m.personId === s.personId && m.chamberId === s.chamberId,
+          )?.m.electedVia.note;
+          const by = servingConfirmedBy(via);
           const notes = [
             s.counts.note,
-            by &&
-              `数えた期間の始まりは、議員になった日ではなく、${by}で確かめた日。それより前の発言は数えていない`,
+            by
+              ? `数えた期間の始まりは、議員になった日ではなく、${by}で確かめた日。それより前の発言は数えていない`
+              : // 取り込みの文の形が変わって読めないときは、断りが消えないように、そのまま出す
+                via?.includes("始まりの日") && via,
           ].filter((x) => x);
           return notes.join("。") || null;
         },
