@@ -4,7 +4,8 @@
  * 決め方は衆議院（shugiin-members.ts）と同じ：
  * - 人の ID は前回のデータと「ふりがな＋生年月」で突き合わせて引き継ぐ。新しい人には次の連番を付ける
  * - 参議院のサイトに載っていない項目（政党・性別・世襲・経歴）は「データなし」
- * - 前回いた議員が一覧から外れた、会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
+ * - 前回いた議員が一覧から外れたら、在職を終わらせて departed で返す（former-members.ts。決定事項35）
+ * - 会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
  */
 import { createHash } from "node:crypto";
 import { personSlug } from "@gikai-lens/core";
@@ -29,6 +30,8 @@ import {
   type Officer,
   SANGIIN_SITE,
 } from "../sources/sangiin.ts";
+import { dayBefore } from "../util/date.ts";
+import { closeDeparted, membershipId } from "./former-members.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 import { exBureaucratOf, type Fetched, matchPerson } from "./shugiin-members.ts";
 
@@ -51,6 +54,8 @@ export interface SangiinMembersInput {
     memberships: Membership[];
     factions: Faction[];
     roles?: Role[];
+    /** 前回の出典（一覧から外れた議員の紹介ページの URL と、載っていた一覧の取得日を知るため） */
+    sources?: Source[];
   };
   /** 会派名 → URL 用の名前 */
   factionSlugs: Record<string, string>;
@@ -59,6 +64,8 @@ export interface SangiinMembersInput {
 export interface SangiinMembers {
   people: Person[];
   memberships: Membership[];
+  /** 前回いて、今回の一覧にいない議員の、終わらせた在職 */
+  departed: Membership[];
   factions: Faction[];
   /** 院の役職（議長・副議長） */
   roles: Role[];
@@ -66,6 +73,10 @@ export interface SangiinMembers {
   lastPersonNumber: number;
   /** 議員個人の紹介ページの URL → 人の ID（委員名簿の議員を見分けるため） */
   personIdByProfileUrl: Map<string, string>;
+  /** 一覧から外れた議員（前からの元議員を含む）の紹介ページの URL（名簿に残っていても止めないため） */
+  formerProfileUrls: Set<string>;
+  /** 人が確かめる知らせ（夜間の Pull Request の本文に出す） */
+  notes: string[];
   problems: string[];
 }
 
@@ -101,12 +112,6 @@ export function termStart(termEnds: string): string {
   const d = new Date(`${termEnds}T00:00:00Z`);
   d.setUTCFullYear(d.getUTCFullYear() - 6);
   d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-function dayBefore(date: string): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
 
@@ -459,7 +464,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       });
     }
     memberships.push({
-      id: `ms-${id}-sangiin`,
+      id: prevMs?.id ?? membershipId(id, chamberId, input.prev.memberships),
       personId: id,
       chamberId,
       ...placed,
@@ -489,6 +494,27 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     }
   }
 
+  // 前回いて、一覧から外れた議員の在職を終わらせる
+  const prevList = (input.prev.sources ?? []).find((s) => s.id === SANGIIN_SOURCE_IDS.list);
+  const left = closeDeparted({
+    chamberId,
+    asOf,
+    retrievedOn: list.retrievedOn,
+    lastVersionOn: () => prevList?.retrievedAt,
+    prevMemberships: input.prev.memberships,
+    listed: new Set(people.map((p) => p.id)),
+    listSourceId: () => SANGIIN_SOURCE_IDS.list,
+  });
+  problems.push(...left.problems);
+  // 一覧から外れた議員が、役員等一覧や委員名簿にまだ残っていることがある（ページごとに更新の時期が違う）
+  const notes: string[] = [];
+  const profilePrefix = SANGIIN_SOURCE_IDS.profile("");
+  const formerProfileUrls = new Set(
+    (input.prev.sources ?? [])
+      .filter((s) => s.id.startsWith(profilePrefix) && !personIdByProfileUrl.has(s.url))
+      .map((s) => s.url),
+  );
+
   // ---- 議長・副議長（参議院役員等一覧） ----
   const roles: Role[] = [];
   const prevRoles = new Map((input.prev.roles ?? []).map((r) => [r.id, r]));
@@ -497,7 +523,11 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   for (const o of officers.parsed.officers) {
     const personId = personIdByProfileUrl.get(o.profileUrl);
     if (!personId) {
-      problems.push(`${o.title}が議員一覧にいない（${o.profileUrl}）`);
+      if (formerProfileUrls.has(o.profileUrl))
+        notes.push(
+          `参議院役員等一覧の${o.title}は、議員一覧にいないので役職を載せない（一覧の更新の時期が違うとみられる。${o.profileUrl}）`,
+        );
+      else problems.push(`${o.title}が議員一覧にいない（${o.profileUrl}）`);
       continue;
     }
     const roleId = `role-${chamberId}-${o.title === "議長" ? "gicho" : "fukugicho"}-${personId}`;
@@ -517,22 +547,17 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     });
   }
 
-  // 前回いた議員が一覧から外れていないか
-  const now = new Set(people.map((p) => p.id));
-  for (const ms of input.prev.memberships)
-    if (ms.chamberId === chamberId && ms.to === null && !now.has(ms.personId))
-      problems.push(
-        `前回の参議院議員 ${ms.personId} が議員一覧にない（退職・死去など。人が確かめる）`,
-      );
-
   return {
     people,
     memberships,
+    departed: left.departed,
     factions,
     roles,
     sources,
     lastPersonNumber,
     personIdByProfileUrl,
+    formerProfileUrls,
+    notes,
     problems,
   };
 }

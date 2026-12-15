@@ -218,7 +218,13 @@ export async function buildShugiinMembersFromSite(
         ministries: p.exBureaucrat.value?.organizations ?? null,
         factionName: faction.name,
         birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
-        electedTerms: [{ term: Number(election.slug), via: "general" }],
+        // 繰上当選の人は、取得した日と同じ印にする（出典の中身のハッシュが、取得しなかった日に変わらないように）
+        electedTerms: [
+          {
+            term: Number(election.slug),
+            via: ms.electedVia.value === "pr-replacement" ? "replacement" : "general",
+          },
+        ],
         timesElected: m.timesElected,
         asOf: null,
       },

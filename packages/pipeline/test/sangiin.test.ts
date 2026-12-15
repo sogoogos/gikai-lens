@@ -430,6 +430,58 @@ describe("参議院の議員を組み立てる", () => {
     expect(again.lastPersonNumber).toBe(500);
   });
 
+  it("一覧から外れた議員の在職を終わらせ、役員等一覧にまだ残っていても止めない（決定事項35）", () => {
+    const first = buildSangiinMembers(input());
+    const prev = {
+      lastPersonNumber: first.lastPersonNumber,
+      people: first.people,
+      memberships: first.memberships,
+      factions: first.factions,
+      roles: first.roles,
+      sources: first.sources,
+    };
+    const next = { ...input(), prev };
+    // 3人目（議長。会派に属さない議員）が一覧と人数の表から外れ、役員等一覧だけが前のまま
+    next.list.parsed = { asOf: "2026-12-16", members: next.list.parsed.members.slice(0, 2) };
+    const fc = next.factionCounts.parsed;
+    next.factionCounts.parsed = {
+      ...fc,
+      asOf: "2026-12-16",
+      total: fc.total - 1,
+      vacancies: fc.vacancies + 1,
+      factions: fc.factions.map((f) =>
+        f.name === "各派に属しない議員"
+          ? {
+              ...f,
+              byTerm: Object.fromEntries(
+                Object.keys(f.byTerm).map((k) => [k, { pr: 0, district: 0 }]),
+              ) as typeof f.byTerm,
+            }
+          : f,
+      ),
+    };
+    const b = buildSangiinMembers(next);
+    expect(b.problems).toEqual([]);
+    expect(b.memberships.map((m) => m.personId)).toEqual(["m466", "m467"]);
+    expect(b.departed).toMatchObject([
+      {
+        id: "ms-m468-sangiin",
+        to: "2026-12-15",
+        end: {
+          sourceId: SANGIIN_SOURCE_IDS.list,
+          note: "議員でなくなった日ではなく、参議院の議員一覧（2026-12-16現在）に載っていないことを確かめた日の前日",
+        },
+      },
+    ]);
+    expect(b.roles).toEqual([]);
+    expect(b.notes).toEqual([
+      expect.stringContaining("参議院役員等一覧の議長は、議員一覧にいない"),
+    ]);
+    // 前回のデータにもいない人なら、これまでどおり止める
+    const unknown = buildSangiinMembers({ ...next, prev: { ...prev, sources: [] } });
+    expect(unknown.problems).toEqual([expect.stringContaining("議長が議員一覧にいない")]);
+  });
+
   it("選挙区の名前をそろえる", () => {
     expect(councillorDistrictKey("鳥取県・島根県選挙区")).toBe("鳥取・島根");
     expect(councillorDistrictKey("北海道選挙区")).toBe("北海道");
@@ -450,11 +502,12 @@ describe("参議院の委員会を組み立てる", () => {
       { title: "委員", profileUrl: "p9", name: "名簿 だけ", factionShort: "架空" },
     ],
   });
-  const build = (readings: Record<string, string>) =>
+  const build = (readings: Record<string, string>, formerProfileUrls = new Set<string>()) =>
     buildSangiinCommittees({
       indexes: [fetched("i", [{ name: "内閣委員会", kind: "standing" as const, url }])],
       rosters: new Map([[url, roster]]),
       personIdByProfileUrl: new Map([["p1", "m466"]]),
+      formerProfileUrls,
       prevRoles: [],
       readings,
     });
@@ -466,6 +519,13 @@ describe("参議院の委員会を組み立てる", () => {
     expect(b.problems).toEqual([
       expect.stringMatching(/参議院の議員一覧にいない：内閣委員会「名簿 だけ」/),
     ]);
+  });
+
+  it("議員一覧から外れた議員が名簿に残っているだけなら、止めずに知らせる（決定事項35）", () => {
+    const b = build({ 内閣委員会: "ないかく" }, new Set(["p9"]));
+    expect(b.problems).toEqual([]);
+    expect(b.roles.map((r) => r.personId)).toEqual(["m466"]);
+    expect(b.notes).toEqual([expect.stringContaining("「名簿 だけ」が残っている")]);
   });
 
   it("読みがなの決まっていない委員会は止める", () => {
@@ -514,14 +574,28 @@ describe("参議院のサイトは日本時間の夜間（0時〜6時）にだ�
       personId: "m1",
       chamberId: "kokkai-shugiin",
     };
+    // 元議員と、元議員だけが使う出典は、ここでは返さない（元議員の手順で引き継ぐ。決定事項35）
+    const former = {
+      ...b.memberships[0],
+      id: "ms-m400-sangiin",
+      personId: "m400",
+      to: "2026-10-01",
+    };
+    const formerSource = {
+      ...(b.sources[0] as (typeof b.sources)[number]),
+      id: SANGIIN_SOURCE_IDS.profile("m400"),
+    };
     const kept = previousSangiin({
-      people: b.people,
-      memberships: [...b.memberships, shugiinMember] as typeof b.memberships,
+      people: [...b.people, { ...(b.people[0] as (typeof b.people)[number]), id: "m400" }],
+      memberships: [...b.memberships, shugiinMember, former] as typeof b.memberships,
       factions: b.factions,
       committees: c.committees,
       roles: [...b.roles, ...c.roles],
-      sources: [...b.sources, ...c.sources],
+      sources: [...b.sources, formerSource, ...c.sources],
     });
+    expect(kept.members.people.map((p) => p.id)).toEqual(["m466", "m467", "m468"]);
+    expect(kept.members.departed).toEqual([]);
+    expect(kept.members.sources.some((s) => s.id === formerSource.id)).toBe(false);
     expect(kept.fetched).toBe(0);
     expect(kept.members.memberships.map((m) => m.personId)).toEqual(["m466", "m467", "m468"]);
     expect(kept.members.roles.map((r) => r.title)).toEqual(["議長"]);

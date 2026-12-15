@@ -9,7 +9,7 @@
 - 実データ：`data/normalized/`（`pnpm data:build` で作成。サイトが読むのはここだけ）
 - 架空のサンプルデータ：`data/sample/`（`pnpm data:sample` で生成。CC0）
 - 取得した原本：`data/raw/`（Git の対象外。公開リポジトリには入れない）
-- 運営者が出典を調べて登録するデータ：`data/curated/`（世襲・外字の書き起こし・会議録での読み。手順は [data/curated/README.md](../data/curated/README.md)）
+- 運営者が出典を調べて登録するデータ：`data/curated/`（世襲・外字の書き起こし・会議録での読み・在職の終わりの日。手順は [data/curated/README.md](../data/curated/README.md)）
 - 一度だけ取得する参照データ：`data/reference/`（e-Stat の町丁・字の名前の一覧 `estat-2020-towns.json`。`pnpm data:fetch:estat-towns`）
 - JSON Schema：`data/schema/`（`pnpm data:json-schema` で生成）
 - スキーマ：`packages/schema`（zod。サイトと取り込みで共用）
@@ -68,6 +68,18 @@
 決定事項32（取り込む事実と、出典の示し方）。通称の扱いは決定事項16、元官僚は決定事項23、女性のレンズは決定事項21。
 
 - 参議院ホームページの取得は、取り込みが参議院の手順に入った時刻が日本時間の0時〜6時のときだけ行う。夜間の取り込みの予定の時刻は GitHub の側で遅れることがあるため、時刻を確かめてから取得する。
+
+## 在職が終わった議員
+
+決定事項35。処理は `packages/pipeline/src/normalize/former-members.ts`。
+
+- 衆議院・参議院の組み立て（`buildShugiinMembers`・`buildSangiinMembers`）は、前回いて今回の一覧にいない議員の在職を終わらせ、`departed` で返す。読み落としでないことは、一覧の人数と会派別の人数の表の照らし合わせで確かめる（合わなければ、これまでどおり止まる）。1つの院で一度に10人を超えて外れたら止める（`MAX_DEPARTURES`。総選挙・通常選挙のあとの在職の切り替えは、まだ作っていない）。
+- `buildFormerMembers` が、両院の `departed` と、前回のデータの元議員・終わった在職をまとめる。議員一覧は毎晩中身が入れ替わるので、元議員の値の出典は、載っていたときの版の記録を別の ID（`src-shugiin-giin-list-1-20261214` のように取得日を付ける）で残す。終わりの日の出典（`Membership.end`）は、載っていないことを確かめた今回の一覧か、運営者が登録した資料。
+- 外れた議員と、その晩に初めて出てきた人が同じ人かもしれないとき（氏名かふりがなが同じ、または姓か名のふりがなが同じで生年が矛盾しない）は止める。ID と URL が変わってしまうのを防ぐため。同じ人なら `data/normalized/people/{ID}.json` の氏名とふりがなを直し、別の人なら在職の終わりを登録すると進む。
+- 終わらせた晩の Pull Request の本文に、登録するファイルの名前を出す。マージするまでは毎晩 main から作り直す。登録（`data/curated/departures/`）は、あとからでも次の晩に反映される。
+- 同じ院に戻った人の在職には、`ms-m123-shugiin-2` のように番号を付ける。
+- 整合性の検査（`checkIntegrity`）は、在職の終わりの日に出典があること、会派の所属・委員会などの役職が在職の終わりより後に続いていないことを確かめる。
+- 院を移った人の、前の議員ページの URL からの 301 の転送は、ビルドのあと（`apps/web/scripts/postbuild.ts`）に `dist/_redirects` へ足す。
 
 ## 国会での発言件数
 

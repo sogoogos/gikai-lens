@@ -5,7 +5,8 @@
  *   読みがなは人が決める（readings）。新しい委員会ができたら、読みがなを足すまで止まる
  * - 役職は「いまの名簿」の写しとして持つ（委員の差し替えが多いので、過去の所属の履歴は持たない）。
  *   始まりの日は就任日ではなく、委員名簿で初めて確かめた日（前回からある役職はその日のまま）
- * - 名簿の議員が衆議院の議員一覧にいなければ止める
+ * - 名簿の議員が衆議院の議員一覧にいなければ止める。一覧から外れた議員が名簿に残っているだけなら、
+ *   役職を載せずに知らせる（決定事項35）
  */
 import { createHash } from "node:crypto";
 import { kanaToRomajiSlug } from "@gikai-lens/core";
@@ -19,7 +20,7 @@ export interface ShugiinCommitteesInput {
   list: Fetched<ListedCommittee[]>;
   /** 委員名簿（キーは委員名簿のページの URL） */
   rosters: Map<string, Fetched<CommitteeRoster>>;
-  /** 衆議院の議員（今回の取り込みのもの） */
+  /** 衆議院の議員（今回の取り込みのもの）と、一覧から外れた議員（在職が終わった人） */
   people: Person[];
   memberships: Membership[];
   /** 前回の役職 */
@@ -32,6 +33,8 @@ export interface ShugiinCommittees {
   committees: Committee[];
   roles: Role[];
   sources: Source[];
+  /** 人が確かめる知らせ（夜間の Pull Request の本文に出す） */
+  notes: string[];
   problems: string[];
 }
 
@@ -44,6 +47,7 @@ const noSpace = (s: string) => s.replace(/[\s　]/g, "");
 
 export function buildShugiinCommittees(input: ShugiinCommitteesInput): ShugiinCommittees {
   const problems: string[] = [];
+  const notes: string[] = [];
   const chamberId = CHAMBER_IDS.shugiin;
   const sources: Source[] = [
     {
@@ -64,9 +68,12 @@ export function buildShugiinCommittees(input: ShugiinCommitteesInput): ShugiinCo
       .map((m) => m.personId),
   );
   const personByKey = new Map<string, Person>();
+  /** 一覧から外れた議員。ページごとに更新の時期が違うので、名簿にまだ残っていることがある */
+  const formerKeys = new Set<string>();
   for (const p of input.people) {
-    if (!current.has(p.id)) continue;
-    personByKey.set(`${noSpace(p.name.value ?? "")}|${p.nameKana.value ?? ""}`, p);
+    const key = `${noSpace(p.name.value ?? "")}|${p.nameKana.value ?? ""}`;
+    if (current.has(p.id)) personByKey.set(key, p);
+    else formerKeys.add(key);
   }
   const prevRoles = new Map(input.prevRoles.map((r) => [r.id, r]));
 
@@ -119,6 +126,12 @@ export function buildShugiinCommittees(input: ShugiinCommitteesInput): ShugiinCo
     const seen = new Set<string>();
     for (const m of r.members) {
       const person = personByKey.get(`${noSpace(m.name)}|${m.nameKana}`);
+      if (!person && formerKeys.has(`${noSpace(m.name)}|${m.nameKana}`)) {
+        notes.push(
+          `委員名簿（${c.name}）に、衆議院の議員一覧にいない「${m.name}」が残っているので、役職を載せない（名簿の更新の時期が違うとみられる）`,
+        );
+        continue;
+      }
       if (!person) {
         problems.push(
           `委員名簿の議員が衆議院の議員一覧にいない：${c.name}「${m.name}（${m.nameKana}）」`,
@@ -144,7 +157,7 @@ export function buildShugiinCommittees(input: ShugiinCommitteesInput): ShugiinCo
       });
     }
   }
-  return { committees, roles, sources, problems };
+  return { committees, roles, sources, notes, problems };
 }
 
 const digestOf = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");

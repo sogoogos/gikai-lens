@@ -156,7 +156,7 @@ export interface CandidateResultsInput extends ElectionCandidatesInput {
   /** この選挙の党派別の結果（得票数・当選人数の照らし合わせ用） */
   partyResults: ElectionPartyResult[];
   people: Person[];
-  /** 衆議院の在職（いまの議員） */
+  /** 衆議院の在職（いまの議員と、在職が終わった人） */
   memberships: Membership[];
 }
 
@@ -345,7 +345,10 @@ export function buildCandidateResults(input: CandidateResultsInput): CandidateRe
   const blockDistrict = new Map(
     input.districts.filter((d) => d.kind === "pr-block").map((d) => [d.name, d]),
   );
-  const current = input.memberships.filter((m) => m.to === null);
+  // いまの議員と、この選挙で当選して在職が終わった人（当選した結果は変わらないので、結んだままにする。決定事項35）
+  const current = input.memberships.filter(
+    (m) => m.to === null || m.electionId === input.electionId,
+  );
   const { singles, prRows, problems } = matchElection(input, {
     singleDistrict: (name) => singleDistrict.get(name),
     blockDistrict: (block) => blockDistrict.get(`${block}ブロック`),
@@ -533,7 +536,7 @@ export interface LinkPastInput {
   electionOrder: string[];
   districts: District[];
   people: Person[];
-  /** 衆議院の在職（いまの議員） */
+  /** 衆議院の在職（いまの議員と、在職が終わった人） */
   memberships: Membership[];
 }
 
@@ -542,7 +545,7 @@ export const pastKey = (r: Pick<CandidateResult, "electionId" | "sourceId" | "lo
   `${r.electionId}|${r.sourceId}|${r.locator}|${r.name}`;
 
 /**
- * 過去の回の候補者を、いまの議員と確かなときだけ結ぶ（決定事項26）：
+ * 過去の回の候補者を、いまの議員（と、在職が終わった人の当選した回）と確かなときだけ結ぶ（決定事項26・35）：
  * - 名前：読み（ルビ）が分かれば、名前が合い、読みがふりがなと同じ。分からなければ（比例代表の名簿にはルビがない）、
  *   名前全体が氏名と同じか、姓・名それぞれが、氏名の同じ部分と同じか、全部かなでふりがなの同じ部分と同じ
  *   （「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104。pastNameMatches）
@@ -563,8 +566,12 @@ export function linkPastResults(input: LinkPastInput): {
     const d = districtById.get(id);
     return d?.kind === "pr-block" ? d.id : (d?.parentId ?? null);
   };
-  const current = input.memberships.filter((m) => m.to === null);
-  const memberOf = new Map(current.map((m) => [m.personId, m]));
+  // いまの議員と、在職が終わった人。同じ人の在職が2つあれば、新しいほう
+  const memberOf = new Map(
+    [...input.memberships]
+      .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
+      .map((m) => [m.personId, m]),
+  );
   const people = input.people.filter((p) => memberOf.has(p.id));
   const order = new Map(input.electionOrder.map((id, i) => [id, i]));
 
@@ -675,8 +682,13 @@ export function linkPastResults(input: LinkPastInput): {
       warnings.push(`議員 ${personId}：過去の回を結ばない（${reasons.join("、")}）`);
       continue;
     }
-    if (idx.length === 0) continue;
-    for (const i of idx) out[i] = { ...(out[i] as CandidateResult), personId };
+    // 在職が終わった人の落選の行は結ばない（過去の回の落選者は、いまの議員だけを記録する。決定事項25）
+    const kept = idx.filter((i) => {
+      const r = out[i] as CandidateResult;
+      return m.to === null || r.elected || r.prWinner === true;
+    });
+    if (kept.length === 0) continue;
+    for (const i of kept) out[i] = { ...(out[i] as CandidateResult), personId };
     linkedPeople++;
   }
   return { candidateResults: out, linkedPeople, warnings };

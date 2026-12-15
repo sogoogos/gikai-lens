@@ -653,7 +653,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "資料で図形などになっている字を、字形を見て書き起こした名前なら true",
         (r) => r.transcribed === true,
       ],
-      ["personId", "議員ID", `${MEMBER_ID}。本人と確かめられた国会議員だけ`, (r) => r.personId],
+      [
+        "personId",
+        "議員ID",
+        `${MEMBER_ID}。本人と確かめられた国会議員（在職が終わった人を含む）だけ`,
+        (r) => r.personId,
+      ],
     ],
     (r) => [r.sourceId],
   );

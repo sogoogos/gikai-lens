@@ -145,7 +145,11 @@ const PEOPLE = [
   person("m3", "外字 三郎", "がいじ さぶろう"),
   person("m4", "退任 四郎", "たいにん しろう"),
 ];
-const build = (roster: CabinetRoster, prevRoles: Role[] = []) =>
+const build = (
+  roster: CabinetRoster,
+  prevRoles: Role[] = [],
+  memberships = PEOPLE.map((p) => membership(p.id)),
+) =>
   buildCabinetRoles({
     rosters: [
       {
@@ -159,7 +163,7 @@ const build = (roster: CabinetRoster, prevRoles: Role[] = []) =>
       },
     ],
     people: PEOPLE,
-    memberships: PEOPLE.map((p) => membership(p.id)),
+    memberships,
     prevRoles,
   });
 
@@ -184,6 +188,16 @@ describe("内閣の役職を組み立てる", () => {
     expect(r.sources.map((s) => [s.id, s.publisher, s.licenseId])).toEqual([
       ["src-kantei-meibo-daijin", "首相官邸", "pdl-1.0"],
     ]);
+  });
+
+  it("議員一覧から外れた人が名簿に残っているだけなら、止めずに役職を載せないで知らせる（決定事項35）", () => {
+    const memberships = PEOPLE.map((p) => membership(p.id)).map((m) =>
+      m.personId === "m2" ? { ...m, to: "2026-12-01" } : m,
+    );
+    const r = build(parseCabinetRoster(ROSTER, "x"), [], memberships);
+    expect(r.problems).toEqual([]);
+    expect(r.roles.map((x) => x.personId)).toEqual(["m1", "m3"]);
+    expect(r.notes).toEqual([expect.stringContaining("衆議院の議員一覧から外れている")]);
   });
 
   it("前回と同じ役職は始まりの日を引き継ぐ。衆議院の議員一覧にいない人は止める", () => {

@@ -108,6 +108,9 @@ export function describeFieldChanges(
 }
 
 const LIMIT = 30;
+/** 出典の ID を除いた中身（値が同じかを比べるため） */
+const withoutSourceIds = (x: unknown) =>
+  JSON.stringify(x, (k, v) => (k === "sourceId" || k === "sourceIds" ? undefined : v));
 /** 最後に数え直してからこの日数を超えた議員を、差分レポートに出す（数え直すのは7日ごと） */
 export const STALE_SPEECH_DAYS = 21;
 const more = (n: number) => (n > LIMIT ? [`- ほか ${n - LIMIT}件`] : []);
@@ -337,8 +340,20 @@ export function diffReport(
   );
   const factionName = new Map([...p.factions, ...next.factions].map((f) => [f.id, f.shortName]));
   const districtName = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
-  const pe = keyedDiff(p.people, next.people, (x) => x.id);
   const ms = keyedDiff(p.memberships, next.memberships, (x) => x.id);
+  /** この取り込みで在職が終わった人（議員一覧から外れた人。決定事項35） */
+  const justLeft = new Set(
+    ms.changed.flatMap(([a, b]) => (a.to === null && b.to !== null ? [b.personId] : [])),
+  );
+  const people = keyedDiff(p.people, next.people, (x) => x.id);
+  // 在職が終わった人は、値の出典が載っていたときの一覧に替わるだけなので、値が同じなら人の変更に数えない
+  const pe = {
+    ...people,
+    changed: people.changed.filter(
+      ([a, b]) => !justLeft.has(b.id) || withoutSourceIds(a) !== withoutSourceIds(b),
+    ),
+  };
+  const houseName = new Map([...p.chambers, ...next.chambers].map((c) => [c.id, c.name]));
   const fa = keyedDiff(p.factions, next.factions, (x) => x.id);
   const msOf = new Map(next.memberships.map((m) => [m.personId, m]));
   const where = (id: string) => {
@@ -374,6 +389,18 @@ export function diffReport(
                 }`,
             ),
             ...ms.changed.map(([a, b]) => {
+              const who = `${personName.get(b.personId) ?? b.personId}（${b.personId}）`;
+              const house = houseName.get(b.chamberId) ?? b.chamberId;
+              const d = b.districtId.value;
+              const district = d ? `、${districtName.get(d) ?? d}` : "";
+              if (a.to === null && b.to !== null)
+                return `- 在職が終わった：${who}${house}議員${district}。${b.to} まで${
+                  b.end?.note ? `（${b.end.note}）` : ""
+                }`;
+              if (a.to !== null && b.to !== null && a.to !== b.to)
+                return `- ${who}：${house}の在職の終わりの日 ${a.to} → ${b.to}${
+                  b.end?.note ? `（${b.end.note}）` : ""
+                }`;
               const fields = changedFields(a, b);
               const fa0 = lastFaction(a);
               const fa1 = lastFaction(b);

@@ -243,6 +243,25 @@ describe("名簿の行を、いまの衆議院議員に結び付ける", () => {
     expect(r.warnings.join("\n")).toContain("団体名の外字を議員の氏名で補った（架花子後援会）");
   });
 
+  it("名簿の時点のあとに議員でなくなった人の団体も結ぶ。同じ氏名のいまの議員がいれば、いまの議員を優先する（決定事項35）", () => {
+    const build = (former: string) =>
+      buildFundOrgs({
+        rows: [row("架空　一郎", "架空１", { minister: "架空会" })],
+        people: [person("m1", former), person("m2", "架空 一郎")],
+        memberships: [
+          membership("m1", "shugiin-01-1", "2026-12-15"),
+          ...(former === "架空 一郎" ? [] : [membership("m2", "shugiin-01-1")]),
+        ],
+        districts,
+        sourceId: "src-soumu-fund-org-list",
+      });
+    const r = build("架空 一郎");
+    expect(r.orgs.map((o) => o.personId)).toEqual(["m1"]);
+    expect(r.warnings).toEqual([]);
+    expect(r.withoutOrg).toEqual([]);
+    expect(build("見本 一郎").orgs.map((o) => o.personId)).toEqual(["m2"]);
+  });
+
   it("選挙区が合わなければ注意を出し、届出先が都道府県名でなければ止める", () => {
     const r = buildFundOrgs({
       rows: [

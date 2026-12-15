@@ -11,3 +11,10 @@ export function jstDate(at: Date | string | number = Date.now()): string {
   if (Number.isNaN(t)) throw new Error(`日時として読めない：${String(at)}`);
   return new Date(t + JST_OFFSET_MS).toISOString().slice(0, 10);
 }
+
+/** 前の日（YYYY-MM-DD） */
+export function dayBefore(date: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}

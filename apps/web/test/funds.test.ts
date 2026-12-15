@@ -194,7 +194,7 @@ describe("名簿にない議員の文", () => {
     expect(rosterAsOf(title)).toBe("令和8年3月31日");
     expect(noOrgText(title)).toContain("総務省の政治団体名簿（令和8年3月31日時点）");
     expect(noOrgText(title)).toContain(
-      "名簿の時点よりあとに議員になった人や、資金管理団体を指定した人は",
+      "名簿の時点より前に議員でなくなった人、あとに議員になった人や、あとに資金管理団体を指定した人は",
     );
   });
   it("題名から時点を読めなければ、時点を書かない", () => {

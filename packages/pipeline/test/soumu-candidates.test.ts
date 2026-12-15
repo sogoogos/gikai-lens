@@ -675,6 +675,28 @@ describe("候補者ごとの結果を作る", () => {
     expect(r.warnings).toEqual([expect.stringContaining("架空県第2区：いまの議員がいない")]);
   });
 
+  it("当選したあとに在職が終わった人も、この選挙の結果には結んだままにする（決定事項35）", () => {
+    const left = buildCandidateResults({
+      ...input,
+      memberships: memberships.map((m) => ({ ...m, to: "2026-12-15" })),
+    });
+    expect(left.problems).toEqual([]);
+    expect(left.candidateResults.map((x) => x.personId)).toEqual(["m1", "m2", null, "m2", "m3"]);
+    expect(left.warnings).toEqual([expect.stringContaining("架空県第2区：いまの議員がいない")]);
+    // 補欠選挙で当選した後任は、総選挙の当選人とは結ばない
+    const successor = { ...ms("m9", "d1", "district"), electionId: null } as Membership;
+    const replaced = buildCandidateResults({
+      ...input,
+      people: [...people, person("m9", "後任 九郎", "こうにん くろう")],
+      memberships: [
+        ...memberships.map((m) => (m.personId === "m1" ? { ...m, to: "2026-12-15" } : m)),
+        successor,
+      ],
+    });
+    expect(replaced.problems).toEqual([]);
+    expect(replaced.candidateResults[0]?.personId).toBe("m1");
+  });
+
   it("党派別の表と得票数・当選人数が合わない、当選人と議員の名前が合わないときは止める", () => {
     const r = buildCandidateResults({
       ...input,

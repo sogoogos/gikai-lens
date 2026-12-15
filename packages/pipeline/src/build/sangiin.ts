@@ -15,6 +15,7 @@ import type {
 } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { sourceIdsOf } from "../normalize/former-members.ts";
 import { sameContent } from "../normalize/kokkai-dataset.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import { buildSangiinCommittees, type SangiinCommittees } from "../normalize/sangiin-committees.ts";
@@ -287,6 +288,7 @@ export async function buildSangiinFromSite(
     indexes,
     rosters,
     personIdByProfileUrl: members.personIdByProfileUrl,
+    formerProfileUrls: members.formerProfileUrls,
     prevRoles: prev.roles,
     readings: SANGIIN_COMMITTEE_READINGS,
   });
@@ -338,21 +340,30 @@ export function previousSangiin(prev: {
   const committees = prev.committees.filter((c) => c.chamberId === chamberId);
   const committeeIds = new Set(committees.map((c) => c.id));
   const sources = (prefix: string) => prev.sources.filter((s) => s.id.startsWith(prefix));
+  const people = prev.people.filter((p) => ids.has(p.id));
+  const factions = prev.factions.filter((f) => f.chamberId === chamberId);
+  const roles = prev.roles.filter((r) => r.kind === "chamber" && r.orgId === chamberId);
+  // いまの議員のデータが使う出典だけ（元議員だけが使う出典は、元議員の手順で引き継ぐ）
+  const used = sourceIdsOf([people, memberships, factions, roles]);
   return {
     members: {
-      people: prev.people.filter((p) => ids.has(p.id)),
+      people,
       memberships,
-      factions: prev.factions.filter((f) => f.chamberId === chamberId),
-      roles: prev.roles.filter((r) => r.kind === "chamber" && r.orgId === chamberId),
-      sources: sources("src-sangiin-").filter((s) => !s.id.startsWith("src-sangiin-iin-")),
+      departed: [],
+      factions,
+      roles,
+      sources: sources("src-sangiin-").filter((s) => used.has(s.id)),
       lastPersonNumber: 0,
       personIdByProfileUrl: new Map(),
+      formerProfileUrls: new Set(),
+      notes: [],
       problems: [],
     },
     committees: {
       committees,
       roles: prev.roles.filter((r) => r.kind === "committee" && committeeIds.has(r.orgId ?? "")),
       sources: sources("src-sangiin-iin-"),
+      notes: [],
       problems: [],
     },
     fetched: 0,
