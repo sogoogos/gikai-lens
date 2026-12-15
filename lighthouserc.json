@@ -14,7 +14,9 @@
         "http://localhost/area/",
         "http://localhost/about/editorial-policy/",
         "http://localhost/kokkai/map/",
-        "http://localhost/kokkai/prefectures/01/"
+        "http://localhost/kokkai/prefectures/01/",
+        "http://localhost/data/",
+        "http://localhost/data/candidates/"
       ],
       "numberOfRuns": 1
     },

@@ -1,0 +1,34 @@
+---
+/** データ配布のダウンロードのボタン（CSV・JSON） */
+import { downloadsOf } from "../lib/data-download.ts";
+import type { DataFile } from "../lib/data-files.ts";
+
+interface Props {
+  file: DataFile;
+}
+const { file } = Astro.props;
+---
+
+<ul class="downloads">
+  {
+    downloadsOf(file).map((d) => (
+      <li>
+        <a class="btn" href={d.href} type={d.type} download aria-label={`${file.name}の${d.label}をダウンロード（${d.size}）`}>
+          {d.label}
+          <span class="sub small num">{d.size}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

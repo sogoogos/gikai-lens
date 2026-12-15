@@ -1,0 +1,41 @@
+---
+/** データ配布の、出典ごとの利用条件の一覧 */
+import type { SourceGroup } from "../lib/data-download.ts";
+import { formatNumber } from "../lib/format.ts";
+import { licenseTerms } from "../lib/license-terms.ts";
+
+interface Props {
+  groups: SourceGroup[];
+}
+const { groups } = Astro.props;
+---
+
+<ul class="terms">
+  {
+    groups.map((g) => {
+      const t = licenseTerms(g.licenseId);
+      return (
+        <li>
+          <strong>{g.publisher}</strong>
+          <span class="sub small">（出典 <span class="num">{formatNumber(g.count)}</span>件）</span>
+          <p class="small">
+            {t.url ? <a href={t.url} rel="noopener">{t.name}</a> : t.name}：{t.text}
+          </p>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .terms {
+    display: grid;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .terms p {
+    margin: 4px 0 0;
+  }
+</style>

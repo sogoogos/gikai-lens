@@ -179,7 +179,9 @@ PDL1.0・政府標準利用規約・CC BY 4.0 は、出典の記載と、加工�
 
 ## データの形式
 
-データは JSON で、[GitHub のリポジトリ](https://github.com/sogoogos/gikai-lens/tree/main/data)にあります。形式は JSON Schema で確認できます。すべての値は出典とセットで記録しています。
+サイトに載せているデータは、「[データの配布](https://gikai-lens.org/data/)」のページで、CSV と JSON にして配っています。項目の説明と、利用条件もあります。
+
+サイトを作るもとのデータは JSON で、[GitHub のリポジトリ](https://github.com/sogoogos/gikai-lens/tree/main/data)にあります。形式は JSON Schema で確認できます。すべての値は出典とセットで記録しています。
 
 ## 取り込みの仕組みの詳しい説明
 

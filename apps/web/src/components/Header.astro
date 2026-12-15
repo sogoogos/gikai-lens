@@ -13,7 +13,7 @@ const nav = [
   {
     href: urls.members(shugiin),
     label: "議員を探す",
-    match: (p: string) => p.includes("/members/"),
+    match: (p: string) => p.startsWith("/kokkai/") && p.includes("/members/"),
   },
   {
     href: urls.map(),

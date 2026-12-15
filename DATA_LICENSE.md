@@ -35,5 +35,6 @@
 
 ## このプロジェクトで作ったもの
 
+- データのうち、議会レンズが整理・整形した部分（項目の形・ID・出典の対応付けなど）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。もとのデータは、上の出典ごとの利用条件に従ってください。サイトの[データの配布](https://gikai-lens.org/data/)で、CSV と JSON にして配っています（docs/plan.md の決定事項34）
 - データの構造（スキーマ、`data/schema/`）：MIT
 - サイト独自の文章（用語解説・編集方針など）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)

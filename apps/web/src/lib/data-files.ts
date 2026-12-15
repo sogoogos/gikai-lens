@@ -1,0 +1,669 @@
+/**
+ * データ配布ページ（/data/。#125、決定事項34）で配る表。サイトの表示と同じデータから、ビルド時に作る。
+ *
+ * 配るのは、サイトに出しているデータだけ。次のものは配らない：
+ * - 準備中の項目（世襲・政治資金・政党）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
+ * - 直近の総選挙で落選した候補者のうち、比例復活でも、いまの議員でもない人（多くは私人。件数と理由だけを書く）
+ */
+import { affiliationAt, compareKana, currentMemberships, within } from "@gikai-lens/core";
+import type {
+  CandidateResult,
+  Dataset,
+  District,
+  DistrictKind,
+  ElectedVia,
+  Election,
+  Person,
+  Source,
+} from "@gikai-lens/schema";
+
+export type CellValue = string | number | boolean | null;
+
+export interface DataColumn {
+  /** JSON の項目名 */
+  key: string;
+  /** CSV の見出し */
+  label: string;
+  description: string;
+}
+
+export interface DataFile {
+  /** ページとファイルの名前（/data/{slug}/・/data/{slug}.csv） */
+  slug: string;
+  name: string;
+  description: string;
+  columns: DataColumn[];
+  rows: { cells: CellValue[]; sourceIds: string[] }[];
+  /** 使うときに知っておくこと */
+  notes: string[];
+}
+
+export interface DataFileLinks {
+  member: (p: Person) => string;
+  district: (d: District) => string;
+  election: (e: Election) => string;
+}
+
+const KIND: Record<DistrictKind, string> = {
+  "single-member": "小選挙区",
+  "pr-block": "比例代表（ブロック）",
+  "councillor-prefectural": "選挙区（参議院）",
+  "councillor-national-pr": "比例代表（全国）",
+  local: "選挙区",
+};
+const VIA: Record<ElectedVia, string> = {
+  district: "選挙区",
+  pr: "比例代表",
+  "pr-revival": "比例代表（比例復活）",
+  "pr-replacement": "比例代表（繰上当選）",
+};
+const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
+const ROLE_KIND = { cabinet: "内閣", committee: "委員会など", chamber: "院" } as const;
+const COMMITTEE_KIND = {
+  standing: "常任委員会",
+  special: "特別委員会",
+  research: "調査会",
+  council: "審査会",
+  other: "そのほか",
+} as const;
+
+type ColumnOf<T> = [key: string, label: string, description: string, get: (x: T) => CellValue];
+
+function table<T>(
+  meta: Pick<DataFile, "slug" | "name" | "description" | "notes">,
+  items: T[],
+  columns: ColumnOf<T>[],
+  sourcesOf: (x: T) => (string | undefined)[],
+): DataFile {
+  return {
+    ...meta,
+    columns: columns.map(([key, label, description]) => ({ key, label, description })),
+    rows: items.map((x) => ({
+      cells: columns.map(([, , , get]) => get(x)),
+      sourceIds: [...new Set(sourcesOf(x).filter((id): id is string => id !== undefined))],
+    })),
+  };
+}
+
+/** 配る候補者か（当選人・比例復活の人・議員として載せている人）。決定事項34 */
+export function isSharedCandidate(r: CandidateResult): boolean {
+  return r.elected || r.prWinner === true || r.personId !== null;
+}
+
+const MEMBER_ID = "議員の ID。ほかの表の「議員ID」と同じもので、変わりません";
+const DISTRICT_ID = "選挙区の ID。「国政選挙の選挙区」の表の「選挙区ID」と同じものです";
+
+export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLinks): DataFile[] {
+  const index = <T extends { id: string }>(xs: T[]) => new Map(xs.map((x) => [x.id, x]));
+  const people = index(ds.people);
+  const chambers = index(ds.chambers);
+  const factions = index(ds.factions);
+  const districts = index(ds.districts);
+  const committees = index(ds.committees);
+  const elections = index(ds.elections);
+  const prefs = new Map(ds.prefectures.map((p) => [p.code, p]));
+  const must = <T>(m: Map<string, T>, id: string): T => {
+    const v = m.get(id);
+    if (v === undefined) throw new Error(`データ配布：見つからない ID（${id}）`);
+    return v;
+  };
+  const chamberOrder = new Map(ds.chambers.map((c, i) => [c.id, i]));
+  const byChamber = (a: string, b: string) =>
+    (chamberOrder.get(a) ?? 0) - (chamberOrder.get(b) ?? 0);
+  const prefNames = (codes: string[]) =>
+    codes.length > 0 ? codes.map((c) => must(prefs, c).name).join("、") : null;
+
+  // 並びは、院ごとの五十音順（件数や当選回数の順にはしない。編集原則2）
+  const members = ds.chambers
+    .flatMap((c) => currentMemberships(ds, c.id, refDate))
+    .map((m) => ({ m, p: must(people, m.personId) }))
+    .sort(
+      (a, b) =>
+        byChamber(a.m.chamberId, b.m.chamberId) ||
+        compareKana(a.p.nameKana.value ?? "", b.p.nameKana.value ?? ""),
+    );
+  const memberOrder = new Map(members.map(({ p }, i) => [p.id, i]));
+  const affiliationOf = (m: (typeof members)[number]["m"]) => {
+    const value = affiliationAt(m, refDate);
+    return value
+      ? {
+          faction: must(factions, value.factionId),
+          sourceId: m.affiliations.find((a) => a.value === value)?.sourceId,
+        }
+      : null;
+  };
+  const chamberName = (id: string) => must(chambers, id).name;
+
+  const memberFile = table(
+    {
+      slug: "members",
+      name: "国会議員の一覧",
+      description:
+        "いま在職している国会議員の一覧。氏名・ふりがな・生年月日・会派・選挙区・当選の方法・当選回数と、元官僚に当たるか。",
+      notes: [
+        "基準日に在職している議員だけです。",
+        "政党への所属・性別・世襲・政治資金は、サイトでも準備中か「データなし」のため、入れていません。",
+      ],
+    },
+    members,
+    [
+      ["personId", "議員ID", MEMBER_ID, ({ p }) => p.id],
+      ["chamber", "院", "衆議院・参議院", ({ m }) => chamberName(m.chamberId)],
+      ["name", "氏名", "院の議員一覧の表記", ({ p }) => p.name.value],
+      ["nameKana", "ふりがな", "院の議員一覧の表記", ({ p }) => p.nameKana.value],
+      [
+        "birthDate",
+        "生年月日",
+        "YYYY-MM-DD。資料に年や年月だけがあるときは YYYY・YYYY-MM",
+        ({ p }) => p.birthDate.value,
+      ],
+      [
+        "faction",
+        "会派",
+        "基準日の会派（政党ではありません）",
+        ({ m }) => affiliationOf(m)?.faction.name ?? null,
+      ],
+      [
+        "factionShort",
+        "会派の略称",
+        "院の表記",
+        ({ m }) => affiliationOf(m)?.faction.shortName ?? null,
+      ],
+      ["districtId", "選挙区ID", DISTRICT_ID, ({ m }) => m.districtId.value],
+      [
+        "district",
+        "選挙区",
+        "選出された選挙区か、比例代表のブロック",
+        ({ m }) => (m.districtId.value ? must(districts, m.districtId.value).name : null),
+      ],
+      [
+        "electedVia",
+        "当選の方法",
+        Object.values(VIA).join("・"),
+        ({ m }) => (m.electedVia.value ? VIA[m.electedVia.value] : null),
+      ],
+      [
+        "timesElected",
+        "当選回数",
+        "いまの院での当選回数（院の表記）",
+        ({ m }) => m.timesElected.value,
+      ],
+      [
+        "exBureaucrat",
+        "元官僚",
+        "中央省庁に採用されて職員として勤務した経歴が、出典で確かめられれば true。経歴に書かれていなければ false",
+        ({ p }) => p.exBureaucrat.value?.isExBureaucrat ?? null,
+      ],
+      [
+        "ministries",
+        "勤務した府省庁",
+        "元官僚が true のとき。複数なら「、」で区切る",
+        ({ p }) => p.exBureaucrat.value?.organizations.join("、") || null,
+      ],
+      ["url", "ページ", "議会レンズの議員ページ", ({ p }) => links.member(p)],
+    ],
+    ({ m, p }) => [
+      p.name.sourceId,
+      p.nameKana.sourceId,
+      p.birthDate.sourceId,
+      affiliationOf(m)?.sourceId,
+      affiliationOf(m)?.faction.sourceId,
+      m.districtId.sourceId,
+      m.electedVia.sourceId,
+      m.timesElected.sourceId,
+      p.exBureaucrat.sourceId,
+    ],
+  );
+
+  const factionFile = table(
+    {
+      slug: "factions",
+      name: "国会の会派",
+      description: "衆議院・参議院の会派の一覧。名前・略称・議員数と、院が公表する女性の議員数。",
+      notes: [
+        "会派は国会の中での活動のまとまりで、政党とは違います。",
+        "議員数は、「国会議員の一覧」の会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。",
+      ],
+    },
+    ds.factions
+      .map((f) => ({ f, rows: members.filter(({ m }) => affiliationOf(m)?.faction.id === f.id) }))
+      .filter(({ rows }) => rows.length > 0)
+      .sort((a, b) => byChamber(a.f.chamberId, b.f.chamberId) || compareKana(a.f.name, b.f.name)),
+    [
+      ["chamber", "院", "衆議院・参議院", ({ f }) => chamberName(f.chamberId)],
+      ["name", "会派", "院の表記", ({ f }) => f.name],
+      ["shortName", "会派の略称", "院の表記", ({ f }) => f.shortName],
+      ["members", "議員数", "基準日の人数", ({ rows }) => rows.length],
+      [
+        "women",
+        "女性の議員数",
+        "院が公表した人数。公表がなければ空",
+        ({ f }) => f.womenCount?.value ?? null,
+      ],
+      ["womenNote", "女性の議員数の時点", "院の資料の時点", ({ f }) => f.womenCount?.note ?? null],
+    ],
+    ({ f, rows }) => [
+      f.sourceId,
+      f.womenCount?.sourceId,
+      ...rows.map(({ m }) => affiliationOf(m)?.sourceId),
+    ],
+  );
+
+  const roleFile = table(
+    {
+      slug: "roles",
+      name: "国会議員の委員会と役職",
+      description:
+        "いま在職している国会議員の、所属する委員会・調査会・審査会とその役職、議長・副議長、内閣の役職。1つの役職を1行にしています。",
+      notes: [
+        "基準日の時点の役職です。委員会の所属や役職は日々変わるので、出典の取得日の時点の情報として使ってください。",
+        "政党の役職は、サイトでも準備中のため入れていません。",
+      ],
+    },
+    ds.roles
+      .flatMap((r) =>
+        r.kind !== "party" && within(refDate, r.from, r.to) && memberOrder.has(r.personId)
+          ? [{ ...r, kind: r.kind }]
+          : [],
+      )
+      .sort((a, b) => (memberOrder.get(a.personId) ?? 0) - (memberOrder.get(b.personId) ?? 0)),
+    [
+      ["personId", "議員ID", MEMBER_ID, (r) => r.personId],
+      ["name", "氏名", "院の議員一覧の表記", (r) => must(people, r.personId).name.value],
+      ["kind", "種類", Object.values(ROLE_KIND).join("・"), (r) => ROLE_KIND[r.kind]],
+      [
+        "organization",
+        "委員会・院",
+        "委員会などの名前か、院の名前。内閣の役職では空",
+        (r) =>
+          r.orgId === null
+            ? null
+            : r.kind === "chamber"
+              ? chamberName(r.orgId)
+              : must(committees, r.orgId).name,
+      ],
+      [
+        "organizationChamber",
+        "委員会の院",
+        "委員会などが置かれている院",
+        (r) =>
+          r.kind === "committee" && r.orgId
+            ? chamberName(must(committees, r.orgId).chamberId)
+            : null,
+      ],
+      [
+        "committeeKind",
+        "委員会の種類",
+        Object.values(COMMITTEE_KIND).join("・"),
+        (r) =>
+          r.kind === "committee" && r.orgId ? COMMITTEE_KIND[must(committees, r.orgId).kind] : null,
+      ],
+      ["title", "役職", "出典の表記（委員・理事・委員長・大臣など）", (r) => r.title],
+      [
+        "since",
+        "日付",
+        "役職の始まりの日。「日付の注記」に「就任日ではなく」とあるときは、資料で確かめた日",
+        (r) => r.from,
+      ],
+      ["sinceNote", "日付の注記", "日付が何の日か", (r) => r.note ?? null],
+    ],
+    (r) => [
+      r.sourceId,
+      r.kind === "committee" && r.orgId ? must(committees, r.orgId).sourceId : undefined,
+      must(people, r.personId).name.sourceId,
+    ],
+  );
+
+  const speechFile = table(
+    {
+      slug: "speech-counts",
+      name: "国会での発言件数",
+      description:
+        "いま在職している国会議員の、いまの任期での発言件数。国会会議録の発言の単位で数え、議員として・政府の立場として・議事進行に分けています。",
+      notes: [
+        "質疑の短いやりとりも1件と数えます。件数は立場（大臣・委員長など）によって大きく違い、活動の評価や順位を表すものではありません。",
+        "会議録の公開には数週間かかるので、直近の発言は入っていないことがあります。数えた日は議員によって違います。",
+        "発言の内容は入れていません。発言の著作権は発言者にあります。",
+      ],
+    },
+    ds.speechStats
+      .filter((s) =>
+        members.some(({ m }) => m.personId === s.personId && m.chamberId === s.chamberId),
+      )
+      .sort((a, b) => (memberOrder.get(a.personId) ?? 0) - (memberOrder.get(b.personId) ?? 0)),
+    [
+      ["personId", "議員ID", MEMBER_ID, (s) => s.personId],
+      ["name", "氏名", "院の議員一覧の表記", (s) => must(people, s.personId).name.value],
+      ["chamber", "院", "在職している院", (s) => chamberName(s.chamberId)],
+      ["from", "数えた期間の始まり", "いまの任期の始まり", (s) => s.period.from],
+      ["to", "数えた期間の終わり", "この日に公開されていた会議録で数えた", (s) => s.period.to],
+      ["total", "発言件数", "下の3つの合計", (s) => s.counts.value?.total ?? null],
+      [
+        "asMember",
+        "議員として",
+        "質問・討論、本会議での委員長報告など",
+        (s) => s.counts.value?.asMember ?? null,
+      ],
+      [
+        "asGovernment",
+        "政府の立場として",
+        "大臣・副大臣・大臣政務官などの答弁",
+        (s) => s.counts.value?.asGovernment ?? null,
+      ],
+      ["presiding", "委員長・議長などとして", "議事進行", (s) => s.counts.value?.presiding ?? null],
+      ["meetings", "発言した会議の数", "", (s) => s.counts.value?.meetings ?? null],
+      ["note", "注記", "件数が空のときの理由など", (s) => s.counts.note ?? null],
+    ],
+    (s) => [s.counts.sourceId, must(people, s.personId).name.sourceId],
+  );
+
+  const seatFile = table(
+    {
+      slug: "seats",
+      name: "国会の定数",
+      description:
+        "衆議院・参議院の定数と、小選挙区・比例代表などの選挙の種類ごとの内訳。いまの人数になった日も載せています。",
+      notes: ["いまの定数だけです。過去の定数は入れていません。"],
+    },
+    ds.chambers.flatMap((c) =>
+      c.seatCounts.flatMap((s) =>
+        s.value && within(refDate, s.value.from, s.value.to)
+          ? s.value.breakdown.map((b) => ({ c, s, v: s.value as NonNullable<typeof s.value>, b }))
+          : [],
+      ),
+    ),
+    [
+      ["chamber", "院", "衆議院・参議院", ({ c }) => c.name],
+      ["total", "院の定数", "院の全体の人数（内訳の行ごとに同じ値）", ({ v }) => v.total],
+      ["kind", "選挙の種類", "内訳の種類", ({ b }) => KIND[b.kind]],
+      ["count", "内訳の人数", "その選挙で選ばれる人数", ({ b }) => b.count],
+      ["from", "始まり", "院の定数がこの人数になった日", ({ v }) => v.from],
+      ["note", "注記", "もとになった法律など", ({ s }) => s.note ?? null],
+    ],
+    ({ s }) => [s.sourceId],
+  );
+
+  const districtSort = (a: District, b: District) =>
+    byChamber(a.chamberId, b.chamberId) ||
+    Number(a.abolished ?? false) - Number(b.abolished ?? false);
+  const districtFile = table(
+    {
+      slug: "districts",
+      name: "国政選挙の選挙区",
+      description:
+        "衆議院の小選挙区・比例代表のブロックと、参議院の選挙区・比例代表の一覧。定数と、いまの区割りが使われ始めた日。",
+      notes: [
+        "廃止された区は、過去の選挙の結果を結ぶために入れています。使われた期間は分からないので空にしています。",
+        "小選挙区の区域（市区町村）は、「衆議院小選挙区の区域」の表にあります。",
+      ],
+    },
+    [...ds.districts].sort(districtSort),
+    [
+      ["districtId", "選挙区ID", "選挙区の ID", (d) => d.id],
+      ["chamber", "院", "衆議院・参議院", (d) => chamberName(d.chamberId)],
+      ["kind", "種類", "小選挙区・比例代表など", (d) => KIND[d.kind]],
+      ["name", "選挙区", "選挙区の名前", (d) => d.name],
+      [
+        "prefectures",
+        "都道府県",
+        "複数なら「、」で区切る。全国の比例代表では空",
+        (d) => prefNames(d.prefCodes),
+      ],
+      ["number", "区の番号", "小選挙区の番号", (d) => d.number],
+      [
+        "block",
+        "比例代表のブロック",
+        "小選挙区が属するブロック",
+        (d) => (d.parentId ? must(districts, d.parentId).name : null),
+      ],
+      ["seats", "定数", "参議院は、半数ずつ3年ごとに選ぶ全体の人数", (d) => d.seats.value],
+      [
+        "from",
+        "使われ始めた日",
+        "いまの区割り（参議院は選挙区と議員数）で初めて選挙をした日。区域が変わらなかった区も同じ日になります",
+        (d) => d.validFrom,
+      ],
+      ["abolished", "廃止された区", "いまの区割りにない区なら true", (d) => d.abolished === true],
+      ["url", "ページ", "議会レンズの選挙区のページ", (d) => links.district(d)],
+    ],
+    (d) => [d.seats.sourceId, d.municipalities.sourceId],
+  );
+
+  const areaFile = table(
+    {
+      slug: "district-areas",
+      name: "衆議院小選挙区の区域",
+      description:
+        "衆議院の小選挙区に含まれる市区町村の一覧。市区町村の一部だけが含まれるときは、その区域（法律の文言）も載せています。",
+      notes: [
+        "市区町村の名前とコードは、日本郵便の郵便番号データによります。いまはない市区町村の区域は、法律の名前のまま、コードを空にしています。",
+        "「一部だけ」が true の市区町村は、住所によって選挙区が違います。",
+      ],
+    },
+    ds.districts
+      .filter((d) => d.kind === "single-member" && !d.abolished)
+      .flatMap((d) => (d.municipalities.value ?? []).map((m) => ({ d, m }))),
+    [
+      ["districtId", "選挙区ID", DISTRICT_ID, ({ d }) => d.id],
+      ["district", "選挙区", "選挙区の名前", ({ d }) => d.name],
+      ["municipalityCode", "市区町村コード", "5けた。先頭の 0 も含む文字", ({ m }) => m.code],
+      ["municipality", "市区町村", "市区町村の名前", ({ m }) => m.name],
+      ["partial", "一部だけ", "市区町村の一部だけが含まれるなら true", ({ m }) => m.partial],
+      ["note", "区域の注記", "含まれる町名など", ({ m }) => m.note ?? null],
+    ],
+    ({ d, m }) => [
+      d.municipalities.sourceId,
+      m.sourceId,
+      ...d.prefCodes.map((c) => must(prefs, c).sourceId),
+    ],
+  );
+
+  const electionSort = (a: string, b: string) => {
+    const [x, y] = [must(elections, a), must(elections, b)];
+    return byChamber(x.chamberId, y.chamberId) || (x.date < y.date ? 1 : x.date > y.date ? -1 : 0);
+  };
+  const electionColumns = <T extends { electionId: string }>(): ColumnOf<T>[] => [
+    ["election", "選挙", "選挙の名前", (r) => must(elections, r.electionId).name],
+    ["date", "期日", "投票日", (r) => must(elections, r.electionId).date],
+  ];
+  const electionFile = table(
+    {
+      slug: "election-results",
+      name: "国政選挙の党派別の結果",
+      description:
+        "衆議院議員総選挙と参議院議員通常選挙の、党派ごとの当選者数（新人・前職・元職、男女）と得票数。",
+      notes: [
+        "総務省の速報結果によります。確定した結果と違うことがあります。",
+        "党派の名前は資料の表記のままで、名前の変わった党派や合流した党派をつなげていません。",
+      ],
+    },
+    [...ds.electionResults].sort((a, b) => electionSort(a.electionId, b.electionId)),
+    [
+      ...electionColumns<Dataset["electionResults"][number]>(),
+      ["kind", "種類", "小選挙区・比例代表など", (r) => KIND[r.kind]],
+      ["party", "党派", "資料の表記（無所属・諸派を含む）", (r) => r.party],
+      ["elected", "当選者数", "", (r) => r.elected.value?.total.total ?? null],
+      ["electedNew", "当選者数（新人）", "", (r) => r.elected.value?.new.total ?? null],
+      ["electedIncumbent", "当選者数（前職）", "", (r) => r.elected.value?.incumbent.total ?? null],
+      ["electedFormer", "当選者数（元職）", "", (r) => r.elected.value?.former.total ?? null],
+      ["electedMale", "当選者数（男）", "", (r) => r.elected.value?.total.male ?? null],
+      ["electedFemale", "当選者数（女）", "", (r) => r.elected.value?.total.female ?? null],
+      [
+        "electedByElection",
+        "同時の補欠選挙の当選者数",
+        "通常選挙と合わせて行われた補欠選挙の人数。当選者数には入っていません",
+        (r) => r.elected.value?.concurrentByElection?.total.total ?? null,
+      ],
+      ["votes", "得票数", "按分による小数を含むことがあります", (r) => r.votes.value],
+      [
+        "url",
+        "ページ",
+        "議会レンズの選挙のページ",
+        (r) => links.election(must(elections, r.electionId)),
+      ],
+    ],
+    (r) => [r.elected.sourceId, r.votes.sourceId, must(elections, r.electionId).sourceId],
+  );
+
+  const shared = ds.candidateResults.filter(isSharedCandidate);
+  const left = [
+    ...ds.candidateResults
+      .filter((r) => !isSharedCandidate(r))
+      .reduce(
+        (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),
+        new Map<string, number>(),
+      ),
+  ];
+  const candidateFile = table(
+    {
+      slug: "candidates",
+      name: "衆議院議員総選挙の当選者など",
+      description:
+        "衆議院議員総選挙の当選人と、比例復活で当選した人、いまの国会議員の、届出の名前・党派・得票数・当落。",
+      notes: [
+        "落選した候補者は、比例復活で当選した人と、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです（過去の回は、サイトでも記録していません）。",
+        ...left.map(
+          ([id, n]) =>
+            `${must(elections, id).name}では、ほかに落選した候補者が${n}人います。全員の結果は、出典の資料にあります。`,
+        ),
+        "このため、小選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
+        "総務省の速報結果によります。比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
+      ],
+    },
+    [...shared].sort((a, b) => electionSort(a.electionId, b.electionId)),
+    [
+      ...electionColumns<CandidateResult>(),
+      ["kind", "種類", "小選挙区・比例代表", (r) => KIND[r.kind]],
+      ["districtId", "選挙区ID", DISTRICT_ID, (r) => r.districtId],
+      ["district", "選挙区", "選挙区かブロックの名前", (r) => must(districts, r.districtId).name],
+      ["name", "名前", "届出の名前（ひらがなの通称などを含む）", (r) => r.name],
+      ["party", "党派", "資料の表記", (r) => r.party],
+      [
+        "status",
+        "新前元",
+        "新・前・元。比例代表の資料には書かれていないので空",
+        (r) => (r.status ? STATUS[r.status] : null),
+      ],
+      ["votes", "得票数", "小選挙区だけ。按分による小数を含むことがあります", (r) => r.votes],
+      ["elected", "当選", "この行の選挙（小選挙区か比例代表）で当選したら true", (r) => r.elected],
+      [
+        "prRevival",
+        "比例復活",
+        "小選挙区で落選し、比例代表で当選した人なら true（小選挙区と比例代表の両方の行に付きます）",
+        (r) => r.prWinner === true || r.lostInDistrictId !== undefined,
+      ],
+      [
+        "dualCandidacy",
+        "重複立候補",
+        "小選挙区と比例代表の両方に立候補したら true",
+        (r) => r.dualCandidacy,
+      ],
+      [
+        "transcribed",
+        "書き起こし",
+        "資料で図形などになっている字を、字形を見て書き起こした名前なら true",
+        (r) => r.transcribed === true,
+      ],
+      ["personId", "議員ID", `${MEMBER_ID}。本人と確かめられた国会議員だけ`, (r) => r.personId],
+    ],
+    (r) => [r.sourceId],
+  );
+
+  return [
+    memberFile,
+    factionFile,
+    roleFile,
+    speechFile,
+    seatFile,
+    districtFile,
+    areaFile,
+    electionFile,
+    candidateFile,
+  ].filter((f) => f.rows.length > 0);
+}
+
+// ---------------------------------------------------------------- 書き出し
+
+export interface DataFileContext {
+  /** データの基準日 */
+  refDate: string;
+  /** 架空のサンプルデータか */
+  isSample: boolean;
+  source: (id: string) => Source;
+  /** 利用条件を書いたページの URL */
+  termsUrl: string;
+  /** データごとの説明のページの URL */
+  pageUrl: (f: DataFile) => string;
+  /** 議会レンズが整えた部分の利用条件 */
+  license: { name: string; url: string };
+  publisher: string;
+}
+
+/** 表で使っている出典（初めて出る順） */
+export function sourceIdsOfFile(f: DataFile): string[] {
+  return [...new Set(f.rows.flatMap((r) => r.sourceIds))];
+}
+
+/** 表の更新日：使っている出典のうち、いちばん新しい取得日（中身が変わらない出典の取得日は、前のまま） */
+export function updatedAtOf(f: DataFile, source: (id: string) => Source): string {
+  const last = sourceIdsOfFile(f)
+    .map((id) => source(id).retrievedAt)
+    .sort()
+    .at(-1);
+  if (!last) throw new Error(`データ配布：出典がない（${f.slug}）`);
+  return last;
+}
+
+/** どの CSV にも付ける列（基準日・出典・利用条件） */
+export const COMMON_CSV_COLUMNS = ["基準日", "出典の発行者", "出典のURL", "取得日", "利用条件"];
+
+function csvField(v: CellValue): string {
+  const s = v === null ? "" : String(v);
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/**
+ * CSV（RFC 4180。表計算ソフトで文字化けしないように、BOM 付きの UTF-8）。
+ * 出典が複数の行では、発行者・URL・取得日を同じ順に、半角の空白で区切る
+ */
+export function toCsv(f: DataFile, ctx: DataFileContext): string {
+  const lines: CellValue[][] = [[...f.columns.map((c) => c.label), ...COMMON_CSV_COLUMNS]];
+  for (const r of f.rows) {
+    const ss = r.sourceIds.map(ctx.source);
+    lines.push([
+      ...r.cells,
+      ctx.refDate,
+      ss.map((s) => s.publisher.replace(/\s/g, "")).join(" "),
+      ss.map((s) => s.url).join(" "),
+      ss.map((s) => s.retrievedAt).join(" "),
+      ctx.termsUrl,
+    ]);
+  }
+  return `\uFEFF${lines.map((l) => l.map(csvField).join(",")).join("\r\n")}\r\n`;
+}
+
+/** JSON（説明・項目の定義・出典・利用条件と、行） */
+export function toJson(f: DataFile, ctx: DataFileContext): string {
+  return `${JSON.stringify({
+    name: ctx.isSample ? `${f.name}（架空のサンプルデータ）` : f.name,
+    description: f.description,
+    notes: f.notes,
+    url: ctx.pageUrl(f),
+    publisher: ctx.publisher,
+    sample: ctx.isSample,
+    asOf: ctx.refDate,
+    license: {
+      terms: ctx.termsUrl,
+      arrangedBy: `${ctx.publisher}が整理・整形した部分：${ctx.license.name}（${ctx.license.url}）。もとのデータは、出典ごとの利用条件に従う`,
+    },
+    columns: f.columns,
+    sources: sourceIdsOfFile(f).map((id) => {
+      const { url, title, publisher, retrievedAt, licenseId } = ctx.source(id);
+      return { id, title, publisher, url, retrievedAt, licenseId };
+    }),
+    rows: f.rows.map((r) => ({
+      ...Object.fromEntries(f.columns.map((c, i) => [c.key, r.cells[i]])),
+      sourceIds: r.sourceIds,
+    })),
+  })}\n`;
+}

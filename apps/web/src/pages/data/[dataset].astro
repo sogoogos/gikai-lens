@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from "astro";
+import DataDownloads from "../../components/DataDownloads.astro";
+import DataTerms from "../../components/DataTerms.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { refDate } from "../../lib/data.ts";
+import {
+  dataFiles,
+  dataFileUpdatedAt,
+  datasetJsonLd,
+  sourceGroupsOf,
+} from "../../lib/data-download.ts";
+import { COMMON_CSV_COLUMNS, type DataFile } from "../../lib/data-files.ts";
+import { formatDate, formatNumber } from "../../lib/format.ts";
+import { urls } from "../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  dataFiles.map((file) => ({
+    params: { dataset: file.slug },
+    props: { file },
+  }))) satisfies GetStaticPaths;
+
+const { file } = Astro.props as { file: DataFile };
+---
+
+<EntityPage
+  title={`${file.name}のデータ（CSV・JSON）｜議会レンズ`}
+  description={`${file.description}CSV と JSON で配布。項目の説明・出典・利用条件つき。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "データの配布", href: urls.data() },
+    { name: file.name, href: urls.data(file.slug) },
+  ]}
+  heading={`${file.name}のデータ`}
+  lead={file.description}
+  updatedAt={dataFileUpdatedAt(file)}
+  jsonLd={[datasetJsonLd(file)]}
+  searchable
+>
+  <section class="card" aria-labelledby="download">
+    <h2 id="download" class="card-title">ダウンロード</h2>
+    <p class="small sub count">
+      <span class="num">{formatNumber(file.rows.length)}</span>行・{formatDate(refDate)}の時点。CSV と JSON の中身は同じです。
+    </p>
+    <DataDownloads file={file} />
+  </section>
+
+  <section class="card" aria-labelledby="notes">
+    <h2 id="notes" class="card-title">使うときに知っておくこと</h2>
+    <ul class="notes">
+      {file.notes.map((n) => <li>{n}</li>)}
+      <li>空の欄は「データなし」か、その行に当てはまらない項目です。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="columns">
+    <h2 id="columns" class="card-title">項目</h2>
+    <p class="small sub count">上が CSV の見出し、下の英字が JSON の名前です。</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">項目</th><th scope="col">説明</th></tr>
+        </thead>
+        <tbody>
+          {
+            file.columns.map((col) => (
+              <tr>
+                <td class="label">
+                  {col.label}
+                  <code class="sub">{col.key}</code>
+                </td>
+                <td>{col.description}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small sub more">
+      CSV には、このほかに{COMMON_CSV_COLUMNS.map((x) => `「${x}」`).join("")}の列があります。JSON では、行の <code>sourceIds</code> が、ファイルの中の出典の一覧（<code>sources</code>）の ID を指します。
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="sources">
+    <h2 id="sources" class="card-title">出典と利用条件</h2>
+    <DataTerms groups={sourceGroupsOf(file)} />
+    <p class="small more">
+      どの行がどの出典によるかは、ファイルに書いてあります。議会レンズが整えた部分の条件と、出典の書き方の例は<a
+        href={`${urls.data()}#terms`}>利用条件</a
+      >にあります。
+    </p>
+  </section>
+</EntityPage>
+
+<style>
+  .notes {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+  .label code {
+    display: block;
+    font-size: 12px;
+  }
+  .count {
+    margin: 0 0 12px;
+  }
+  .more {
+    margin: 16px 0 0;
+  }
+</style>
