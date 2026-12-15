@@ -15,7 +15,7 @@ const items = [
     href: urls.members(shugiin),
     label: "議員",
     icon: "person",
-    active: path.includes("/members/"),
+    active: path.startsWith("/kokkai/") && path.includes("/members/"),
   },
   { href: urls.area(), label: "地元", icon: "pin", active: path.startsWith("/area/") },
 ];

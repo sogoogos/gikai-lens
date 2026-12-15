@@ -14,6 +14,7 @@ interface Props {
   searchable?: boolean;
   /** 検索で、見出しのほかに探すときの語（会派・政党の略称など。#109） */
   searchKeys?: string[];
+  jsonLd?: Record<string, unknown>[];
 }
 const { heading, lead, searchKeys = [], ...base } = Astro.props;
 // 検索の題名の索引：題名は見出し、説明は見出しの下の文

@@ -1,0 +1,151 @@
+---
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import DataDownloads from "../../components/DataDownloads.astro";
+import DataTerms from "../../components/DataTerms.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { isSample, refDate } from "../../lib/data.ts";
+import { dataFiles, dataFileUpdatedAt, sourceGroupsOf } from "../../lib/data-download.ts";
+import { COMMON_CSV_COLUMNS } from "../../lib/data-files.ts";
+import { formatDate, formatNumber } from "../../lib/format.ts";
+import { urls } from "../../lib/urls.ts";
+
+const updatedAt = dataFiles.map(dataFileUpdatedAt).sort().at(-1) ?? null;
+---
+
+<EntityPage
+  title="データの配布（CSV・JSON）｜議会レンズ"
+  description="議会レンズに載せている国会議員・会派・委員会・選挙区・選挙の結果・発言件数のデータを、CSV と JSON で配っています。項目の説明・出典・利用条件つき。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "データの配布", href: urls.data() },
+  ]}
+  heading="データの配布"
+  lead={`サイトに載せているデータを、CSV と JSON で配っています（${formatDate(refDate)}の時点）`}
+  updatedAt={updatedAt}
+  searchable
+  searchKeys={["ダウンロード", "CSV", "JSON", "オープンデータ"]}
+>
+  {
+    isSample && (
+      <p class="card small">これは開発用の<strong>架空のサンプルデータ</strong>です。実在の人物・団体・地名とは関係ありません。</p>
+    )
+  }
+  <ul class="files">
+    {
+      dataFiles.map((f) => (
+        <li class="card">
+          <h2 class="name"><a href={urls.data(f.slug)}>{f.name}</a></h2>
+          <p class="small">{f.description}</p>
+          <p class="small sub"><span class="num">{formatNumber(f.rows.length)}</span>行</p>
+          <DataDownloads file={f} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <section class="card text" aria-labelledby="use">
+    <h2 id="use" class="card-title">ファイルの読み方</h2>
+    <ul>
+      <li>CSV と JSON の中身は同じです。項目の意味は、データごとのページにあります。</li>
+      <li>CSV は文字コードが UTF-8（BOM 付き）で、表計算ソフトで開けます。0 で始まるコードは、先頭の 0 が消えることがあります。</li>
+      <li>空の欄は「データなし」か、その行に当てはまらない項目です。0 とは違います。</li>
+      <li>
+        CSV のどの行にも、{COMMON_CSV_COLUMNS.map((c) => `「${c}」`).join("")}が付いています。出典が複数の行では、発行者・URL・取得日を同じ順に、空白で区切っています。
+      </li>
+      <li>行の並びは、院ごとの五十音順か、出典の資料の順です。順位や評価を表すものではありません。</li>
+      <li>ファイルの URL は変わらず、中身はいつも最新のものです。過去の時点のファイルは配っていません。</li>
+    </ul>
+  </section>
+
+  <section class="card text" id="terms" aria-labelledby="terms-h">
+    <h2 id="terms-h" class="card-title">利用条件</h2>
+    <h3>議会レンズが整えた部分</h3>
+    <p>
+      項目の形・ID・出典の対応付けなど、議会レンズが整理・整形した部分は、<a
+        href={siteConfig.contentLicense.url}
+        rel="noopener">{siteConfig.contentLicense.name}</a
+      >で使えます。「議会レンズ」の名前と URL を書き、加工したときはそのことも書けば、商用も含めて自由に使えます。
+    </p>
+    <h3>もとのデータ</h3>
+    <p>もとのデータは、出典ごとの利用条件に従ってください。どの行がどの出典によるかは、ファイルに書いてあります。</p>
+    <DataTerms groups={sourceGroupsOf(dataFiles)} />
+    <h3>出典の書き方の例</h3>
+    <p class="example">
+      総務省「第51回衆議院議員総選挙 速報結果」をもとに議会レンズ（{siteConfig.siteUrl}/）が整理・整形したデータを使用
+    </p>
+    <p>
+      議会レンズが整理・整形したもので、国や各院が作ったデータではありません。国や各院が作ったように見える書き方はしないでください。
+    </p>
+  </section>
+
+  <section class="card text" aria-labelledby="left">
+    <h2 id="left" class="card-title">入れていないもの</h2>
+    <ul>
+      <li>サイトで準備中の項目（世襲・政治資金・政党への所属）と、値がまだない項目（性別・本人申告の特徴）。</li>
+      <li>直近の総選挙の小選挙区で落選した候補者のうち、比例復活でも、いまの国会議員でもない人の結果。多くはいまは私人のためです。過去の回で当選した人は、その回の行には入っています。</li>
+      <li>郵便番号と選挙区の対応。大きいので、あとから足す予定です。<a href={urls.area()}>郵便番号から調べる</a>ページは使えます。</li>
+    </ul>
+    <p>
+      データの集め方と確かめ方は<a href={urls.about("data-sources")}>データの出典</a>に、誤りを見つけたときの知らせ方は<a
+        href={urls.about("report")}>誤りを報告する</a
+      >にあります。
+    </p>
+  </section>
+</EntityPage>
+
+<style>
+  .files {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .files li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .files p,
+  .name {
+    margin: 0;
+  }
+  .name {
+    font-size: 16px;
+  }
+  /* 押しやすいように、見出しのリンクの高さを確保する */
+  .name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .text h3 {
+    font-size: 14px;
+    margin: 20px 0 8px;
+  }
+  .text p,
+  .text li {
+    font-size: 14px;
+  }
+  .text > p {
+    margin: 0 0 12px;
+  }
+  .text > ul {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+  .text > .example {
+    padding: 12px 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .files {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

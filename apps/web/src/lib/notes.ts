@@ -27,6 +27,17 @@ export function listedPeriodBy(note: string | undefined): { from: string; to: st
   return m?.[1] && m[2] ? { from: m[1], to: m[2] } : null;
 }
 
+/**
+ * 在職の始まりの日が「議員になった日」ではなく、資料で確かめた日のとき（繰上補充・補欠選挙）、その資料の名前。
+ * 「繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（…）で確かめた日」→「参議院の議員一覧（…）」
+ */
+export function servingConfirmedBy(note: string | undefined): string | null {
+  return (
+    /(?:^|。)在職の始まりの日は、議員になった日ではなく、(.+)で確かめた日$/.exec(note ?? "")?.[1] ??
+    null
+  );
+}
+
 /** 資料の時点の注記（「2026-09-28現在」）の日付 */
 export function asOfDate(note: string | undefined): string | null {
   return /^(\d{4}-\d{2}-\d{2})現在$/.exec(note ?? "")?.[1] ?? null;

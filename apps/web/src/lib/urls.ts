@@ -39,6 +39,9 @@ export const urls = {
   about: (page?: string) => (page ? `/about/${page}/` : "/about/"),
   /** 用語解説（#121）。slug を省くと一覧 */
   glossary: glossaryUrl,
+  /** データ配布（#125）。slug を省くと一覧 */
+  data: (slug?: string) => (slug ? `/data/${slug}/` : "/data/"),
+  dataFile: (slug: string, format: "csv" | "json") => `/data/${slug}.${format}`,
   /** 共有用の画像。議員のデータがない院（参議院。#20）は、議席図の代わりに「準備中」の画像1枚を使う */
   ogLens: (c: Chamber, l: Lens) => `/og/lens/${c.slug}-${l.slug ?? "all"}.png`,
   ogPending: (c: Chamber) => `/og/pending/${c.slug}.png`,
