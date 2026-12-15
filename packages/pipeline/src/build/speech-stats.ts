@@ -133,6 +133,20 @@ export interface SpeechStatsBuild {
   refreshed: number;
   /** 上限や取得の失敗が続いたため、次の日以降に回した人数 */
   deferred: number;
+  /**
+   * 「議員として」に数えた発言のうち、冒頭が「役（…君）」の書き方のものがあれば、役の名前と件数（夜間の Pull Request の本文に出す）。
+   * 見落とした議事進行の役（年長の委員・団長など）がないかを確かめるため。氏名と本文は出さない
+   */
+  roleNote: string | null;
+}
+
+/** 役の名前ごとの件数を、夜間の Pull Request の本文に出す1行にする */
+export function roleLabelNote(counts: Record<string, number>): string | null {
+  const entries = Object.entries(counts).sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1));
+  if (entries.length === 0) return null;
+  return `国会での発言件数：今回数え直した議員の「議員として」に数えた発言に、冒頭が「役（…君）」の書き方のものがある（${entries
+    .map(([role, n]) => `${role} ${n}件`)
+    .join("、")}）。議事を進める役なら、ndl-speech.ts の PRESIDING に足す`;
 }
 
 export async function buildSpeechStatsFromApi(
@@ -155,6 +169,7 @@ export async function buildSpeechStatsFromApi(
   if (fetcher.intervalFor(NDL.host) < NDL.minIntervalMs)
     throw new Error(`国会会議録検索システムへの間隔が ${NDL.minIntervalMs} ミリ秒より短い`);
   const warnings: string[] = [];
+  const roleCounts: Record<string, number> = {};
   const prevStats = new Map(ctx.prev.speechStats.map((s) => [s.personId, s]));
   const prevSources = new Map(ctx.prev.sources.map((s) => [s.id, s]));
   const personById = new Map(ctx.people.map((p) => [p.id, p]));
@@ -302,6 +317,8 @@ export async function buildSpeechStatsFromApi(
       continue;
     }
     refreshed++;
+    for (const [role, n] of Object.entries(built.roleLabels))
+      roleCounts[role] = (roleCounts[role] ?? 0) + n;
     if (built.nameMismatches > 0)
       warnings.push(`${who}：読みが同じで氏名が違う発言 ${built.nameMismatches}件を数えていない`);
     const prev = prevStats.get(person.id);
@@ -324,5 +341,6 @@ export async function buildSpeechStatsFromApi(
     requests,
     refreshed,
     deferred: Math.max(0, due.length - toCount.size) + stopped,
+    roleNote: roleLabelNote(roleCounts),
   };
 }

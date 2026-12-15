@@ -5,6 +5,7 @@ import {
   MAX_FAILURES_BEFORE_FIRST_SUCCESS,
   MAX_MEMBERS_PER_RUN,
   RUN_BUDGET,
+  roleLabelNote,
 } from "../src/build/speech-stats.ts";
 import { speakerAliases } from "../src/curated/speech-speaker.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
@@ -65,6 +66,12 @@ describe("国会会議録の API", () => {
     expect(stanceOf({ label: "架空委員長", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "架空委員長代理", speakerPosition: null })).toBe("presiding");
     expect(stanceOf({ label: "議長（架空一郎君）", speakerPosition: null })).toBe("presiding");
+    // 地方で開く公聴会などの座長と、委員長の代わりに議事を進める理事も議事進行
+    expect(stanceOf({ label: "架空座長", speakerPosition: null })).toBe("presiding");
+    expect(stanceOf({ label: "架空座長代理", speakerPosition: null })).toBe("presiding");
+    expect(stanceOf({ label: "理事（架空一郎君）", speakerPosition: null })).toBe("presiding");
+    // 「理事」が付いていても、議事を進める書き方でなければ議員としての発言
+    expect(stanceOf({ label: "架空理事", speakerPosition: null })).toBe("member");
     expect(stanceOf({ label: "架空国務大臣", speakerPosition: "甲大臣" })).toBe("government");
     expect(stanceOf({ label: "架空副大臣", speakerPosition: null })).toBe("government");
     expect(stanceOf({ label: "架空委員", speakerPosition: null })).toBe("member");
@@ -164,6 +171,39 @@ describe("議員ごとの発言件数", () => {
   });
 });
 
+describe("「議員として」に数えた「役（…君）」の書き方", () => {
+  it("役の部分ごとに数える（議事進行の役・ふつうの書き方は数えない）。夜間の PR の本文には役と件数だけを出す", () => {
+    const records = parseSpeechPage(
+      {
+        numberOfRecords: 8,
+        speechRecord: [
+          rec({ issueID: "A", speech: "○架空団長（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "B", speech: "○架空団長（架空一郎君）　次に…" }),
+          rec({ issueID: "C", speech: "○年長者（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "D", speech: "○委員長（架空一郎君）　ただいまから…" }),
+          rec({ issueID: "E", speech: "○架空一郎君　質問します。" }),
+          // 議事を進める役ではないと分かっているもの、役の部分に議員の氏名が入るものは数えない
+          rec({ issueID: "F", speech: "○衆議院議員（架空一郎君）　お答えします。" }),
+          rec({ issueID: "G", speech: "○委員以外の議員（架空一郎君）　質問します。" }),
+          rec({ issueID: "H", speech: "○架空一郎（かくういちろう君）　…" }),
+        ],
+      },
+      "x",
+    ).records;
+    const r = buildSpeechStats({
+      person: M1,
+      membership: membership("m1"),
+      records,
+      until: "2026-12-07",
+    });
+    expect(r.roleLabels).toEqual({ 架空団長: 2, 年長者: 1 });
+    expect(roleLabelNote(r.roleLabels)).toBe(
+      "国会での発言件数：今回数え直した議員の「議員として」に数えた発言に、冒頭が「役（…君）」の書き方のものがある（架空団長 2件、年長者 1件）。議事を進める役なら、ndl-speech.ts の PRESIDING に足す",
+    );
+    expect(roleLabelNote({})).toBeNull();
+  });
+});
+
 describe("0件で、読みが同じで氏名の表記が違う発言だけがあるとき", () => {
   it("本人の発言を除いたのかもしれないので、件数をデータなしにする", () => {
     const records = parseSpeechPage(
@@ -235,6 +275,36 @@ const src = (personId: string) => ({
   publisher: "国立国会図書館",
   retrievedAt: "2026-12-01",
   licenseId: "pdl-1.0" as const,
+});
+
+describe("発言件数の取得の手順：「役（…君）」の書き方の1行", () => {
+  it("今回数え直した議員の分を合わせて、件数の多い順に出す", async () => {
+    const people = [M1, person("m2", "見本 花子", "みほん はなこ")];
+    const { fetcher } = fakeFetcher((speaker) =>
+      speaker === "かくういちろう"
+        ? {
+            numberOfRecords: 2,
+            nextRecordPosition: null,
+            speechRecord: [
+              rec({ issueID: "A", speech: "○架空団長（架空一郎君）　…" }),
+              rec({ issueID: "B", speech: "○年長者（架空一郎君）　…" }),
+            ],
+          }
+        : one({
+            speaker: "見本花子",
+            speakerYomi: "みほんはなこ",
+            speech: "○架空団長（見本花子君）　…",
+          }),
+    );
+    const r = await buildSpeechStatsFromApi(fetcher, {
+      people,
+      memberships: people.map((p) => membership(p.id)),
+      prev: { speechStats: [], sources: [] },
+      today: "2026-12-07",
+    });
+    expect(r.refreshed).toBe(2);
+    expect(r.roleNote).toContain("（架空団長 2件、年長者 1件）");
+  });
 });
 
 describe("発言件数の取得の手順", () => {

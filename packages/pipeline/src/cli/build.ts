@@ -748,6 +748,8 @@ console.log(
   `  ${sp.speechStats.length}人（今回数えた ${sp.refreshed}人、上限や取得の失敗のため次の日以降に回した ${sp.deferred}人、ほかは前回の記録）、取得 ${sp.requests}件${problems.length > 0 ? "（ほかの手順で問題があるので取得を省いた）" : ""}`,
 );
 for (const w of sp.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+// 見落とした議事進行の役がないかを、夜間の Pull Request の本文で確かめる（役の名前と件数だけ）
+if (sp.roleNote) reviewNotes.push(sp.roleNote);
 
 // 10b. 世襲：運営者が出典を調べて登録したもの（data/curated/hereditary/。決定事項22）
 const hered = applyCuratedHereditary(
