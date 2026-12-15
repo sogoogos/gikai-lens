@@ -42,6 +42,7 @@ const file = (slug: string, from = files) => {
   if (!f) throw new Error(slug);
   return f;
 };
+const isServing = (id: string) => file("members").rows.some((r) => r.cells[0] === id);
 const column = (slug: string, key: string, from = files) => {
   const f = file(slug, from);
   const i = f.columns.findIndex((c) => c.key === key);
@@ -75,6 +76,7 @@ describe("データ配布の表（#125、決定事項34）", () => {
         expect(r.sourceIds.length, f.slug).toBeGreaterThan(0);
       }
       // 構造化データの説明は50字以上（Google の決まり）
+      for (const c of f.columns) expect(c.description, `${f.slug}.${c.key}`).not.toBe("");
       expect([f.description, ...f.notes].join("").length).toBeGreaterThanOrEqual(50);
     }
   });
@@ -91,6 +93,119 @@ describe("データ配布の表（#125、決定事項34）", () => {
     expect(column("speech-counts", "personId")).toEqual(
       column("members", "personId").filter((id) => ds.speechStats.some((s) => s.personId === id)),
     );
+  });
+
+  it("会派は、議員数の順ではなく、院ごとの名前の順に並べる（編集原則2）", () => {
+    const chambers = column("factions", "chamber");
+    const names = column("factions", "name").filter((_, i) => chambers[i] === chambers[0]);
+    const collator = new Intl.Collator("ja");
+    expect(names.length).toBeGreaterThan(2);
+    expect(names).toEqual([...names].sort((a, b) => collator.compare(String(a), String(b))));
+    const counts = column("factions", "members").filter((_, i) => chambers[i] === chambers[0]);
+    expect(counts).not.toEqual([...counts].sort((a, b) => Number(b) - Number(a)));
+  });
+
+  it("選挙は、院ごとに新しい順", () => {
+    for (const slug of ["election-results", "candidates"]) {
+      const names = new Map(ds.elections.map((e) => [e.name, e.chamberId]));
+      const dates = column(slug, "date").filter(
+        (_, i) => names.get(String(column(slug, "election")[i])) === "kokkai-shugiin",
+      );
+      expect(new Set(dates).size, slug).toBeGreaterThan(1);
+      expect(dates).toEqual([...dates].sort().reverse());
+    }
+  });
+
+  it("比例復活の印は、小選挙区と比例代表の両方の行に付く", () => {
+    const kinds = column("candidates", "kind").filter(
+      (_, i) => column("candidates", "prRevival")[i],
+    );
+    expect(kinds.filter((k) => k === "小選挙区").length).toBeGreaterThan(0);
+    expect(kinds.filter((k) => k === "小選挙区")).toHaveLength(kinds.length / 2);
+  });
+
+  it("終わった役職・在職していない人の役職・過去の定数・廃止された区の区域は入れない", () => {
+    const role = ds.roles.find((r) => r.to === null && r.kind === "committee");
+    const chamber = ds.chambers[0];
+    const seat = chamber?.seatCounts[0];
+    const district = ds.districts.find((d) => d.kind === "single-member" && !d.abolished);
+    if (!role || !chamber || !seat?.value || !district) throw new Error("サンプルにない");
+    const out = buildDataFiles(
+      {
+        ...ds,
+        roles: [
+          ...ds.roles,
+          { ...role, id: "role-x", title: "終わった役職", from: "2000-01-01", to: "2000-12-31" },
+          { ...role, id: "role-y", title: "議員でない人の役職", personId: "m99999" },
+        ],
+        chambers: ds.chambers.map((c) =>
+          c === chamber
+            ? {
+                ...c,
+                seatCounts: [
+                  {
+                    ...seat,
+                    value: {
+                      from: "1990-01-01",
+                      to: "1999-12-31",
+                      total: 999,
+                      breakdown: [{ kind: "single-member" as const, count: 999 }],
+                    },
+                  },
+                  ...c.seatCounts,
+                ],
+              }
+            : c,
+        ),
+        districts: [
+          ...ds.districts,
+          { ...district, id: "shugiin-x", name: "廃止区", abolished: true as const },
+        ],
+      },
+      refDate,
+      links,
+    );
+    const titles = column("roles", "title", out);
+    expect(titles).not.toContain("終わった役職");
+    expect(titles).not.toContain("議員でない人の役職");
+    expect(column("seats", "total", out)).not.toContain(999);
+    expect(column("districts", "name", out)).toContain("廃止区");
+    expect(column("district-areas", "district", out)).not.toContain("廃止区");
+  });
+
+  it("数えた期間の始まりが任期の始まりでなければ、発言件数の注記に書く", () => {
+    const s = ds.speechStats.find((x) => x.counts.value && !x.counts.note && isServing(x.personId));
+    if (!s) throw new Error("発言件数がない");
+    const note =
+      "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、架空の議員一覧（2026-12-09現在）で確かめた日";
+    const out = buildDataFiles(
+      {
+        ...ds,
+        memberships: ds.memberships.map((m) =>
+          m.personId === s.personId && m.chamberId === s.chamberId
+            ? { ...m, electedVia: { ...m.electedVia, note } }
+            : m,
+        ),
+      },
+      refDate,
+      links,
+    );
+    const i = column("speech-counts", "personId", out).indexOf(s.personId);
+    expect(column("speech-counts", "note", out)[i]).toBe(
+      "数えた期間の始まりは、議員になった日ではなく、架空の議員一覧（2026-12-09現在）で確かめた日。それより前の発言は数えていない",
+    );
+    expect(column("speech-counts", "note")[i]).toBeNull();
+  });
+
+  it("区割りが使われ始めた日の出典に、その日の選挙の出典も付ける", () => {
+    const election = ds.elections.find((e) => e.chamberId === "kokkai-shugiin");
+    if (!election) throw new Error("選挙がない");
+    const out = buildDataFiles(
+      { ...ds, districts: ds.districts.map((d) => ({ ...d, validFrom: election.date })) },
+      refDate,
+      links,
+    );
+    expect(file("districts", out).rows[0]?.sourceIds).toContain(election.sourceId);
   });
 
   it("会派の議員数の合計は、会派のある議員の数と同じ", () => {
@@ -143,12 +258,15 @@ describe("配る候補者（決定事項34）", () => {
     personId: null,
     sourceId: "src-x",
   };
-  it("当選人・比例復活の人・いまの議員だけ", () => {
-    expect(isSharedCandidate(base)).toBe(false);
-    expect(isSharedCandidate({ ...base, dualCandidacy: true })).toBe(false);
-    expect(isSharedCandidate({ ...base, elected: true })).toBe(true);
-    expect(isSharedCandidate({ ...base, prWinner: true })).toBe(true);
-    expect(isSharedCandidate({ ...base, personId: "m1" })).toBe(true);
+  const serving = (id: string) => id === "m1";
+  it("当選人・比例復活の人・いまの国会議員だけ", () => {
+    expect(isSharedCandidate(base, serving)).toBe(false);
+    expect(isSharedCandidate({ ...base, dualCandidacy: true }, serving)).toBe(false);
+    expect(isSharedCandidate({ ...base, elected: true }, serving)).toBe(true);
+    expect(isSharedCandidate({ ...base, prWinner: true }, serving)).toBe(true);
+    expect(isSharedCandidate({ ...base, personId: "m1" }, serving)).toBe(true);
+    // 議員として載せていても、いま在職していなければ配らない
+    expect(isSharedCandidate({ ...base, personId: "m2" }, serving)).toBe(false);
   });
 
   it("配らない落選者は、名前も得票数も出さず、人数を書く", () => {
@@ -169,7 +287,7 @@ describe("配る候補者（決定事項34）", () => {
       sourceId: first.sourceId,
     };
     const before = ds.candidateResults.filter(
-      (r) => r.electionId === election.id && !isSharedCandidate(r),
+      (r) => r.electionId === election.id && !isSharedCandidate(r, isServing),
     ).length;
     const out = buildDataFiles(
       { ...ds, candidateResults: [...ds.candidateResults, loser] },
@@ -182,9 +300,11 @@ describe("配る候補者（決定事項34）", () => {
       expect(text).not.toContain("987654321");
     }
     expect(f.notes.join("")).toContain(
-      `${election.name}では、ほかに落選した候補者が${before + 1}人います`,
+      `${election.name}では、入れていない小選挙区の落選者が${before + 1}人います`,
     );
-    expect(f.rows).toHaveLength(ds.candidateResults.filter(isSharedCandidate).length);
+    expect(f.rows).toHaveLength(
+      ds.candidateResults.filter((r) => isSharedCandidate(r, isServing)).length,
+    );
   });
 });
 
@@ -229,6 +349,35 @@ describe("CSV と JSON", () => {
       rows: [{ cells: ['1,"2"\n3', null, false], sourceIds: [ds.sources[0]?.id ?? ""] }],
     };
     expect(parseCsv(toCsv(f, ctx))[1]?.slice(0, 3)).toEqual(['1,"2"\n3', "", "false"]);
+  });
+
+  it("出典が複数の行では、発行者・URL・取得日が同じ順に並ぶ。行の終わりは CRLF", () => {
+    const f = {
+      slug: "x",
+      name: "x",
+      description: "",
+      notes: [],
+      columns: [{ key: "a", label: "あ", description: "" }],
+      rows: [{ cells: [1], sourceIds: ["s2", "s1"] }],
+    };
+    const two = (id: string): Source => ({
+      ...source(ds.sources[0]?.id ?? ""),
+      id,
+      publisher: `架空 発行者 ${id}`,
+      url: `https://example.com/${id}/`,
+      retrievedAt: id === "s2" ? "2026-02-02" : "2026-01-01",
+    });
+    const csv = toCsv(f, { ...ctx, source: two });
+    expect(parseCsv(csv)[1]).toEqual([
+      "1",
+      refDate,
+      "架空発行者s2 架空発行者s1",
+      "https://example.com/s2/ https://example.com/s1/",
+      "2026-02-02 2026-01-01",
+      ctx.termsUrl,
+    ]);
+    expect(csv.split("\r\n")).toHaveLength(3);
+    expect(csv.replaceAll("\r\n", "")).not.toContain("\n");
   });
 
   it("更新日は、使っている出典のいちばん新しい取得日", () => {

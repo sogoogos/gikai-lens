@@ -71,10 +71,10 @@ export interface SourceGroup {
   count: number;
 }
 
-/** 表の出典を、発行者と利用条件ごとにまとめる（多い順ではなく、初めて出る順） */
-export function sourceGroupsOf(f: DataFile): SourceGroup[] {
+/** 表（いくつでも）の出典を、重ねずに、発行者と利用条件ごとにまとめる（多い順ではなく、初めて出る順） */
+export function sourceGroupsOf(files: DataFile[]): SourceGroup[] {
   const groups = new Map<string, SourceGroup>();
-  for (const id of sourceIdsOfFile(f)) {
+  for (const id of new Set(files.flatMap(sourceIdsOfFile))) {
     const { publisher, licenseId } = resolveSource(id);
     const key = `${publisher}|${licenseId}`;
     const g = groups.get(key) ?? { publisher, licenseId, count: 0 };
@@ -115,4 +115,22 @@ export function datasetJsonLd(f: DataFile): Record<string, unknown> {
   };
 }
 
-export const dataFileUpdatedAt = (f: DataFile): string => updatedAtOf(f, resolveSource);
+/**
+ * 出典が変わらなくても、取り込み方を直して値が変わることのある表（区割りが使われ始めた日など）は、
+ * 同じデータを出しているページの更新日（中身で決めている）も見る
+ */
+const SHOWN_ON: Record<string, string> = {
+  seats: "chamber:",
+  districts: "district:",
+  "district-areas": "district:",
+  "election-results": "election:",
+  candidates: "district:",
+};
+
+export function dataFileUpdatedAt(f: DataFile): string {
+  const prefix = SHOWN_ON[f.slug];
+  const pages = prefix
+    ? Object.entries(ds.pageLastmod).flatMap(([k, v]) => (k.startsWith(prefix) ? v.updatedAt : []))
+    : [];
+  return [updatedAtOf(f, resolveSource), ...pages].sort().at(-1) as string;
+}

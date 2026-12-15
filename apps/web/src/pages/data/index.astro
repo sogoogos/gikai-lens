@@ -4,24 +4,12 @@ import DataDownloads from "../../components/DataDownloads.astro";
 import DataTerms from "../../components/DataTerms.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import { isSample, refDate } from "../../lib/data.ts";
-import {
-  dataFiles,
-  dataFileUpdatedAt,
-  type SourceGroup,
-  sourceGroupsOf,
-} from "../../lib/data-download.ts";
+import { dataFiles, dataFileUpdatedAt, sourceGroupsOf } from "../../lib/data-download.ts";
 import { COMMON_CSV_COLUMNS } from "../../lib/data-files.ts";
 import { formatDate, formatNumber } from "../../lib/format.ts";
 import { urls } from "../../lib/urls.ts";
 
 const updatedAt = dataFiles.map(dataFileUpdatedAt).sort().at(-1) ?? null;
-// 同じ発行者の出典は、いくつもの表で使う。件数は、いちばん多い表のもの（表ごとの件数は、それぞれのページに出す）
-const groups = new Map<string, SourceGroup>();
-for (const g of dataFiles.flatMap(sourceGroupsOf)) {
-  const key = `${g.publisher}|${g.licenseId}`;
-  const prev = groups.get(key);
-  if (!prev || prev.count < g.count) groups.set(key, g);
-}
 ---
 
 <EntityPage
@@ -59,7 +47,7 @@ for (const g of dataFiles.flatMap(sourceGroupsOf)) {
     <h2 id="use" class="card-title">ファイルの読み方</h2>
     <ul>
       <li>CSV と JSON の中身は同じです。項目の意味は、データごとのページにあります。</li>
-      <li>CSV は文字コードが UTF-8（BOM 付き）で、表計算ソフトでそのまま開けます。</li>
+      <li>CSV は文字コードが UTF-8（BOM 付き）で、表計算ソフトで開けます。0 で始まるコードは、先頭の 0 が消えることがあります。</li>
       <li>空の欄は「データなし」か、その行に当てはまらない項目です。0 とは違います。</li>
       <li>
         CSV のどの行にも、{COMMON_CSV_COLUMNS.map((c) => `「${c}」`).join("")}が付いています。出典が複数の行では、発行者・URL・取得日を同じ順に、空白で区切っています。
@@ -76,11 +64,11 @@ for (const g of dataFiles.flatMap(sourceGroupsOf)) {
       項目の形・ID・出典の対応付けなど、議会レンズが整理・整形した部分は、<a
         href={siteConfig.contentLicense.url}
         rel="noopener">{siteConfig.contentLicense.name}</a
-      >で使えます。「議会レンズ」の名前と URL を書けば、商用も含めて自由に使えます。
+      >で使えます。「議会レンズ」の名前と URL を書き、加工したときはそのことも書けば、商用も含めて自由に使えます。
     </p>
     <h3>もとのデータ</h3>
     <p>もとのデータは、出典ごとの利用条件に従ってください。どの行がどの出典によるかは、ファイルに書いてあります。</p>
-    <DataTerms groups={[...groups.values()]} />
+    <DataTerms groups={sourceGroupsOf(dataFiles)} />
     <h3>出典の書き方の例</h3>
     <p class="example">
       総務省「第51回衆議院議員総選挙 速報結果」をもとに議会レンズ（{siteConfig.siteUrl}/）が整理・整形したデータを使用
@@ -94,7 +82,7 @@ for (const g of dataFiles.flatMap(sourceGroupsOf)) {
     <h2 id="left" class="card-title">入れていないもの</h2>
     <ul>
       <li>サイトで準備中の項目（世襲・政治資金・政党への所属）と、値がまだない項目（性別・本人申告の特徴）。</li>
-      <li>直近の総選挙で落選した候補者のうち、比例復活でも、いまの国会議員でもない人。多くはいまは私人のためです。</li>
+      <li>直近の総選挙の小選挙区で落選した候補者のうち、比例復活でも、いまの国会議員でもない人の結果。多くはいまは私人のためです。過去の回で当選した人は、その回の行には入っています。</li>
       <li>郵便番号と選挙区の対応。大きいので、あとから足す予定です。<a href={urls.area()}>郵便番号から調べる</a>ページは使えます。</li>
     </ul>
     <p>
@@ -116,7 +104,7 @@ for (const g of dataFiles.flatMap(sourceGroupsOf)) {
   .files li {
     display: grid;
     align-content: start;
-    gap: 10px;
+    gap: 8px;
   }
   .files p,
   .name {
@@ -124,6 +112,12 @@ for (const g of dataFiles.flatMap(sourceGroupsOf)) {
   }
   .name {
     font-size: 16px;
+  }
+  /* 押しやすいように、見出しのリンクの高さを確保する */
+  .name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .text h3 {
     font-size: 14px;

@@ -83,7 +83,7 @@ const { file } = Astro.props as { file: DataFile };
 
   <section class="card" aria-labelledby="sources">
     <h2 id="sources" class="card-title">出典と利用条件</h2>
-    <DataTerms groups={sourceGroupsOf(file)} />
+    <DataTerms groups={sourceGroupsOf([file])} />
     <p class="small more">
       どの行がどの出典によるかは、ファイルに書いてあります。議会レンズが整えた部分の条件と、出典の書き方の例は<a
         href={`${urls.data()}#terms`}>利用条件</a

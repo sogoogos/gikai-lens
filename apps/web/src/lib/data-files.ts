@@ -3,7 +3,7 @@
  *
  * 配るのは、サイトに出しているデータだけ。次のものは配らない：
  * - 準備中の項目（世襲・政治資金・政党）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
- * - 直近の総選挙で落選した候補者のうち、比例復活でも、いまの議員でもない人（多くは私人。件数と理由だけを書く）
+ * - 小選挙区で落選した候補者の行のうち、比例復活でも、いまの国会議員でもない人のもの（多くはいまは私人。人数と理由だけを書く）
  */
 import { affiliationAt, compareKana, currentMemberships, within } from "@gikai-lens/core";
 import type {
@@ -16,6 +16,7 @@ import type {
   Person,
   Source,
 } from "@gikai-lens/schema";
+import { servingConfirmedBy } from "./notes.ts";
 
 export type CellValue = string | number | boolean | null;
 
@@ -85,9 +86,15 @@ function table<T>(
   };
 }
 
-/** 配る候補者か（当選人・比例復活の人・議員として載せている人）。決定事項34 */
-export function isSharedCandidate(r: CandidateResult): boolean {
-  return r.elected || r.prWinner === true || r.personId !== null;
+/**
+ * 配る候補者か（当選人・比例復活の人・いまの国会議員）。決定事項34。
+ * 議員として載せているだけでは配らない（辞めた議員などを載せるようになっても、落選の行を配らないように）
+ */
+export function isSharedCandidate(
+  r: CandidateResult,
+  isServing: (personId: string) => boolean,
+): boolean {
+  return r.elected || r.prWinner === true || (r.personId !== null && isServing(r.personId));
 }
 
 const MEMBER_ID = "議員の ID。ほかの表の「議員ID」と同じもので、変わりません";
@@ -319,7 +326,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       slug: "speech-counts",
       name: "国会での発言件数",
       description:
-        "いま在職している国会議員の、いまの任期での発言件数。国会会議録の発言の単位で数え、議員として・政府の立場として・議事進行に分けています。",
+        "いま在職している国会議員の、いまの任期に入ってからの発言件数。国会会議録の発言の単位で数え、議員として・政府の立場として・議事進行に分けています。",
       notes: [
         "質疑の短いやりとりも1件と数えます。件数は立場（大臣・委員長など）によって大きく違い、活動の評価や順位を表すものではありません。",
         "会議録の公開には数週間かかるので、直近の発言は入っていないことがあります。数えた日は議員によって違います。",
@@ -335,7 +342,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ["personId", "議員ID", MEMBER_ID, (s) => s.personId],
       ["name", "氏名", "院の議員一覧の表記", (s) => must(people, s.personId).name.value],
       ["chamber", "院", "在職している院", (s) => chamberName(s.chamberId)],
-      ["from", "数えた期間の始まり", "いまの任期の始まり", (s) => s.period.from],
+      [
+        "from",
+        "数えた期間の始まり",
+        "ふつうは、いまの任期の始まり。繰上補充や補欠選挙で議員になった人は、議員一覧で確かめた日のことがあります（「注記」に書いています）",
+        (s) => s.period.from,
+      ],
       ["to", "数えた期間の終わり", "この日に公開されていた会議録で数えた", (s) => s.period.to],
       ["total", "発言件数", "下の3つの合計", (s) => s.counts.value?.total ?? null],
       [
@@ -351,8 +363,29 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         (s) => s.counts.value?.asGovernment ?? null,
       ],
       ["presiding", "委員長・議長などとして", "議事進行", (s) => s.counts.value?.presiding ?? null],
-      ["meetings", "発言した会議の数", "", (s) => s.counts.value?.meetings ?? null],
-      ["note", "注記", "件数が空のときの理由など", (s) => s.counts.note ?? null],
+      [
+        "meetings",
+        "発言した会議の数",
+        "同じ会議での発言は、何件でも1つと数える",
+        (s) => s.counts.value?.meetings ?? null,
+      ],
+      [
+        "note",
+        "注記",
+        "件数が空のときの理由や、数えた期間の始まりが任期の始まりではないこと",
+        (s) => {
+          const by = servingConfirmedBy(
+            members.find(({ m }) => m.personId === s.personId && m.chamberId === s.chamberId)?.m
+              .electedVia.note,
+          );
+          const notes = [
+            s.counts.note,
+            by &&
+              `数えた期間の始まりは、議員になった日ではなく、${by}で確かめた日。それより前の発言は数えていない`,
+          ].filter((x) => x);
+          return notes.join("。") || null;
+        },
+      ],
     ],
     (s) => [s.counts.sourceId, must(people, s.personId).name.sourceId],
   );
@@ -426,7 +459,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ["abolished", "廃止された区", "いまの区割りにない区なら true", (d) => d.abolished === true],
       ["url", "ページ", "議会レンズの選挙区のページ", (d) => links.district(d)],
     ],
-    (d) => [d.seats.sourceId, d.municipalities.sourceId],
+    (d) => [
+      d.seats.sourceId,
+      d.municipalities.sourceId,
+      // 使われ始めた日は、初めて使われた選挙の期日（附則の経過措置。#49）
+      ds.elections.find((e) => e.chamberId === d.chamberId && e.date === d.validFrom)?.sourceId,
+    ],
   );
 
   const areaFile = table(
@@ -438,6 +476,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       notes: [
         "市区町村の名前とコードは、日本郵便の郵便番号データによります。いまはない市区町村の区域は、法律の名前のまま、コードを空にしています。",
         "「一部だけ」が true の市区町村は、住所によって選挙区が違います。",
+        "市区町村コードには 0 で始まるものがあります。表計算ソフトで開くと先頭の 0 が消えることがあるので、文字の列として読み込んでください。",
       ],
     },
     ds.districts
@@ -446,7 +485,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     [
       ["districtId", "選挙区ID", DISTRICT_ID, ({ d }) => d.id],
       ["district", "選挙区", "選挙区の名前", ({ d }) => d.name],
-      ["municipalityCode", "市区町村コード", "5けた。先頭の 0 も含む文字", ({ m }) => m.code],
+      [
+        "municipalityCode",
+        "市区町村コード",
+        "5けたの文字（0 で始まるものがあります）",
+        ({ m }) => m.code,
+      ],
       ["municipality", "市区町村", "市区町村の名前", ({ m }) => m.name],
       ["partial", "一部だけ", "市区町村の一部だけが含まれるなら true", ({ m }) => m.partial],
       ["note", "区域の注記", "含まれる町名など", ({ m }) => m.note ?? null],
@@ -482,12 +526,42 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ...electionColumns<Dataset["electionResults"][number]>(),
       ["kind", "種類", "小選挙区・比例代表など", (r) => KIND[r.kind]],
       ["party", "党派", "資料の表記（無所属・諸派を含む）", (r) => r.party],
-      ["elected", "当選者数", "", (r) => r.elected.value?.total.total ?? null],
-      ["electedNew", "当選者数（新人）", "", (r) => r.elected.value?.new.total ?? null],
-      ["electedIncumbent", "当選者数（前職）", "", (r) => r.elected.value?.incumbent.total ?? null],
-      ["electedFormer", "当選者数（元職）", "", (r) => r.elected.value?.former.total ?? null],
-      ["electedMale", "当選者数（男）", "", (r) => r.elected.value?.total.male ?? null],
-      ["electedFemale", "当選者数（女）", "", (r) => r.elected.value?.total.female ?? null],
+      [
+        "elected",
+        "当選者数",
+        "この種類（小選挙区・比例代表など）での当選者の合計",
+        (r) => r.elected.value?.total.total ?? null,
+      ],
+      [
+        "electedNew",
+        "当選者数（新人）",
+        "総務省の資料の「新」",
+        (r) => r.elected.value?.new.total ?? null,
+      ],
+      [
+        "electedIncumbent",
+        "当選者数（前職）",
+        "総務省の資料の「前」か「現」",
+        (r) => r.elected.value?.incumbent.total ?? null,
+      ],
+      [
+        "electedFormer",
+        "当選者数（元職）",
+        "総務省の資料の「元」",
+        (r) => r.elected.value?.former.total ?? null,
+      ],
+      [
+        "electedMale",
+        "当選者数（男）",
+        "当選者数のうち男性",
+        (r) => r.elected.value?.total.male ?? null,
+      ],
+      [
+        "electedFemale",
+        "当選者数（女）",
+        "当選者数のうち女性",
+        (r) => r.elected.value?.total.female ?? null,
+      ],
       [
         "electedByElection",
         "同時の補欠選挙の当選者数",
@@ -501,14 +575,21 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "議会レンズの選挙のページ",
         (r) => links.election(must(elections, r.electionId)),
       ],
+      [
+        "note",
+        "注記",
+        "当選者数か得票数が空のときの理由",
+        (r) => [r.elected.note, r.votes.note].filter((x) => x).join("。") || null,
+      ],
     ],
     (r) => [r.elected.sourceId, r.votes.sourceId, must(elections, r.electionId).sourceId],
   );
 
-  const shared = ds.candidateResults.filter(isSharedCandidate);
+  const isServing = (personId: string) => memberOrder.has(personId);
+  const shared = ds.candidateResults.filter((r) => isSharedCandidate(r, isServing));
   const left = [
     ...ds.candidateResults
-      .filter((r) => !isSharedCandidate(r))
+      .filter((r) => !isSharedCandidate(r, isServing))
       .reduce(
         (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),
         new Map<string, number>(),
@@ -521,12 +602,13 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "衆議院議員総選挙の当選人と、比例復活で当選した人、いまの国会議員の、届出の名前・党派・得票数・当落。",
       notes: [
-        "落選した候補者は、比例復活で当選した人と、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです（過去の回は、サイトでも記録していません）。",
+        "小選挙区で落選した候補者は、比例復活で当選した人と、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです（過去の回は、サイトでも記録していません）。比例代表だけに立候補して落選した人も、入れていません。",
         ...left.map(
           ([id, n]) =>
-            `${must(elections, id).name}では、ほかに落選した候補者が${n}人います。全員の結果は、出典の資料にあります。`,
+            `${must(elections, id).name}では、入れていない小選挙区の落選者が${n}人います。過去の回で当選した人は、その回の行には入っています。小選挙区の候補者全員の結果は、出典の資料にあります。`,
         ),
         "このため、小選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
+        "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
         "総務省の速報結果によります。比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
       ],
     },
@@ -537,7 +619,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ["districtId", "選挙区ID", DISTRICT_ID, (r) => r.districtId],
       ["district", "選挙区", "選挙区かブロックの名前", (r) => must(districts, r.districtId).name],
       ["name", "名前", "届出の名前（ひらがなの通称などを含む）", (r) => r.name],
-      ["party", "党派", "資料の表記", (r) => r.party],
+      [
+        "party",
+        "党派",
+        "この選挙のときに届け出た党派（資料の表記）。その後の入党・離党や、党名の変更は表しません",
+        (r) => r.party,
+      ],
       [
         "status",
         "新前元",
