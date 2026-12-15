@@ -24,6 +24,7 @@ import {
 } from "../../../../lib/data.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import type { GlossarySlug } from "../../../../lib/glossary.ts";
+import { withFormattedDates } from "../../../../lib/notes.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -62,6 +63,13 @@ const partialOf = (e: Election) => isSingle && e.id !== latestWithResults?.id;
 const mapFrom =
   currentDistricts.find((d) => d.chamberId === district.chamberId && d.kind === district.kind)
     ?.validFrom ?? null;
+// 始まりの日は、初めて使われた選挙の期日（附則の経過措置。施行日ではない）
+const mapElection = ds.elections.find(
+  (e) => e.chamberId === district.chamberId && e.date === mapFrom,
+);
+const mapFromText = mapFrom
+  ? `（${formatDate(mapFrom)}${mapElection ? `の${mapElection.name}` : ""}から）`
+  : "";
 const beforeMap = (e: Election) => district.abolished || (mapFrom !== null && e.date < mapFrom);
 // 歴代当選者：回ごとの当選人と、比例代表で当選した落選者（比例復活）
 const history = resultElections.map((e) => {
@@ -132,7 +140,7 @@ const thin = members.length === 0 && munis.length === 0;
       <section class="card">
         <h2 class="card-title">廃止された区</h2>
         <p class="small">
-          この区は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}にはありません。
+          この区は、いまの区割り{mapFromText}にはありません。
           {lastElection && `取り込んでいる総選挙のうち、${lastElection.name}（${formatDate(lastElection.date)}）まで、この名前の区がありました。`}
           区域は載せていません。
         </p>
@@ -218,7 +226,7 @@ const thin = members.length === 0 && munis.length === 0;
             <li>この区は、いまの区割りにはありません。</li>
           ) : (
             history.some(({ e }) => beforeMap(e)) && (
-              <li>＊は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}より前の区割りで行われた回です。同じ名前の区でも、区域が今と違う場合があります。</li>
+              <li>＊は、いまの区割り{mapFromText}より前の区割りで行われた回です。同じ名前の区でも、区域が今と違う場合があります。</li>
             )
           )}
           <li>取り込んでいる総選挙（{shortName(resultElections.at(-1) as Election)}から）のうち、この名前の区があった回です。補欠選挙は含みません。</li>
@@ -241,7 +249,7 @@ const thin = members.length === 0 && munis.length === 0;
             <CandidateResults district={district} election={e} results={resultsOf(e)} c={c} embedded partial={partialOf(e)} />
           </details>
         ))}
-        {!district.abolished && pastElections.some((e) => beforeMap(e)) && <p class="small sub">＊は、いまの区割り{mapFrom ? `（${formatDate(mapFrom)}から）` : ""}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p>}
+        {!district.abolished && pastElections.some((e) => beforeMap(e)) && <p class="small sub">＊は、いまの区割り{mapFromText}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p>}
       </section>
     )
   }
@@ -283,7 +291,7 @@ const thin = members.length === 0 && munis.length === 0;
       ) : (
         district.municipalities.note && (
           <p class="small">
-            {district.municipalities.note}
+            {withFormattedDates(district.municipalities.note, formatDate)}
             <Cite c={c} sourceId={district.municipalities.sourceId} />
           </p>
         )

@@ -68,8 +68,13 @@ describe("出典の取得日", () => {
 });
 
 describe("院", () => {
-  it("第四条の定数と内訳、今の内容になった日", () => {
-    const since = (date: string) => ({ date, lawTitle: null, lawNum: null });
+  it("第四条の定数と内訳。始まりは、施行日ではなく定数がその人数になった日", () => {
+    const since = (from: string) => ({
+      date: "2019-12-01",
+      lawTitle: "架空の改正法",
+      lawNum: "架空第一号",
+      applied: { from, electionId: null, note: `附則により、${from}から` },
+    });
     const chambers = kokkaiChambers(
       {
         shugiin: { total: 10, singleMember: 6, pr: 4 },
@@ -83,7 +88,9 @@ describe("院", () => {
       value: { from: "2020-01-01", total: 10 },
       sourceId: "src-law",
       locator: "第四条第一項",
+      note: "定数は架空の改正法（架空第一号）による（2019-12-01施行。附則により、2020-01-01から）",
     });
+    expect(chambers[1]?.seatCounts[0]?.value?.from).toBe("2021-01-01");
     expect(chambers[1]?.seatCounts[0]?.value?.breakdown).toEqual([
       { kind: "councillor-prefectural", count: 5 },
       { kind: "councillor-national-pr", count: 3 },

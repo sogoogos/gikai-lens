@@ -3,6 +3,7 @@ import {
   buildKokkaiDistricts,
   checkKokkaiDistricts,
   type KokkaiDistrictsInput,
+  type Since,
 } from "../src/normalize/kokkai-districts.ts";
 import {
   contentSince,
@@ -11,6 +12,12 @@ import {
   mainProvisionArticle,
 } from "../src/sources/egov-law.ts";
 import { buildCoverage } from "../src/sources/koshoku/resolve.ts";
+import {
+  type Application,
+  applicationOf,
+  applicationProblems,
+  REVIEWED_APPLICATIONS,
+} from "../src/sources/koshoku/reviewed-application.ts";
 import {
   type ChamberSeats,
   parseCouncillorDistricts,
@@ -26,6 +33,39 @@ const rev = (id: string, date: string | null, status = "PreviousEnforced"): LawR
   amendment_law_title: `改正法${id}`,
   amendment_law_num: `架空${id}号`,
   current_revision_status: status,
+});
+
+describe("附則の経過措置の登録（#49）", () => {
+  it("改正法の番号と部分で引く。登録がなければ null（取り込みを止める）", () => {
+    expect(applicationOf("令和四年法律第八十九号", "singles")?.from).toBe("2024-10-27");
+    // 参議院の定数は、選挙ではなく附則の日付で決まる（2022-07-25 までは245人）
+    expect(applicationOf("平成三十年法律第七十五号", "sangiinSeats")).toMatchObject({
+      from: "2022-07-26",
+      electionId: null,
+    });
+    expect(applicationOf("平成三十年法律第七十五号", "singles")).toBeNull();
+    expect(applicationOf("架空第一号", "singles")).toBeNull();
+    expect(applicationOf(null, "singles")).toBeNull();
+  });
+
+  it("注記に、使われ始めた日が書いてある", () => {
+    for (const a of Object.values(REVIEWED_APPLICATIONS).flatMap((x) => Object.values(x)))
+      expect(a.note).toMatch(new RegExp(`${a.from}(の|から)`));
+  });
+
+  it("選挙の期日と名前が、取り込んだ選挙と違えば知らせる", () => {
+    const a: Application = {
+      from: "2030-01-01",
+      electionId: "election-x",
+      note: "附則により、2030-01-01の架空の選挙から",
+    };
+    const e = { id: "election-x", name: "架空の選挙", date: "2030-01-01" };
+    expect(applicationProblems([a, { ...a, electionId: null }], [e])).toEqual([]);
+    expect(applicationProblems([a], [{ ...e, date: "2030-01-02" }])).toHaveLength(1);
+    expect(applicationProblems([a], [{ ...e, name: "別の選挙" }])).toHaveLength(1);
+    // 同じ登録を使う部分が複数あっても、1つにまとめる
+    expect(applicationProblems([a, a], [])).toEqual([expect.stringContaining("election-x はない")]);
+  });
 });
 
 describe("法令のその部分が今の内容になった改正", () => {
@@ -137,7 +177,12 @@ describe("サイトが読む形の選挙区と郵便番号", () => {
       municipalityCode: "02301",
     },
   ];
-  const since = { date: "2020-01-01", lawTitle: "架空の改正法", lawNum: "架空第一号" };
+  const since = (from: string): Since => ({
+    date: "2019-12-01",
+    lawTitle: "架空の改正法",
+    lawNum: "架空第一号",
+    applied: { from, electionId: null, note: `附則により、${from}の架空の選挙から` },
+  });
   const input: KokkaiDistrictsInput = {
     singles,
     blocks,
@@ -145,7 +190,12 @@ describe("サイトが読む形の選挙区と郵便番号", () => {
     seats,
     index,
     towns,
-    since: { singles: since, blocks: since, councillor: since, nationalPr: since },
+    since: {
+      singles: since("2020-01-01"),
+      blocks: since("2020-01-02"),
+      councillor: since("2020-01-03"),
+      nationalPr: since("2020-01-04"),
+    },
     sourceIds: { law: "src-law", japanpost: "src-jp", hokkaidoBureau: "src-hkd" },
   };
   const out = buildKokkaiDistricts(input);
@@ -173,6 +223,19 @@ describe("サイトが読む形の選挙区と郵便番号", () => {
       name: "東北ブロック",
     });
     expect(byId.get("sangiin-national")?.seats.value).toBe(1);
+  });
+
+  it("始まりは、施行日ではなく初めて使われた選挙の日（附則の経過措置。#49）", () => {
+    const from = (id: string) => byId.get(id)?.validFrom;
+    expect([
+      from("shugiin-01-1"),
+      from("shugiin-block-tohoku"),
+      from("sangiin-01"),
+      from("sangiin-national"),
+    ]).toEqual(["2020-01-01", "2020-01-02", "2020-01-03", "2020-01-04"]);
+    expect(byId.get("shugiin-block-tohoku")?.municipalities.note).toContain(
+      "架空の改正法（架空第一号）による（2019-12-01施行。附則により、2020-01-02の架空の選挙から）",
+    );
   });
 
   it("区割りの市区町村：一部だけなら法律の文言、今はない区域はコードなし", () => {

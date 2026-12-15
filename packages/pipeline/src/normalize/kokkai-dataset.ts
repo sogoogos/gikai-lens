@@ -22,7 +22,7 @@ import type {
   SpeechStats,
 } from "@gikai-lens/schema";
 import type { ChamberSeats } from "../sources/koshoku/tables.ts";
-import { CHAMBER_IDS, type KokkaiDistricts, type Since } from "./kokkai-districts.ts";
+import { CHAMBER_IDS, type KokkaiDistricts, type Since, sinceNote } from "./kokkai-districts.ts";
 import { kokkaiLenses, PENDING_LENSES } from "./lenses.ts";
 
 export const KOKKAI: Assembly = {
@@ -50,7 +50,7 @@ export function kokkaiChambers(
       seatCounts: [
         {
           value: {
-            from: since.shugiin.date,
+            from: since.shugiin.applied.from,
             to: null,
             total: seats.shugiin.total,
             breakdown: [
@@ -60,6 +60,7 @@ export function kokkaiChambers(
           },
           sourceId: lawSourceId,
           locator: "第四条第一項",
+          note: sinceNote("定数", since.shugiin),
         },
       ],
     },
@@ -73,7 +74,7 @@ export function kokkaiChambers(
       seatCounts: [
         {
           value: {
-            from: since.sangiin.date,
+            from: since.sangiin.applied.from,
             to: null,
             total: seats.sangiin.total,
             breakdown: [
@@ -83,6 +84,7 @@ export function kokkaiChambers(
           },
           sourceId: lawSourceId,
           locator: "第四条第二項",
+          note: sinceNote("定数", since.sangiin),
         },
       ],
     },
