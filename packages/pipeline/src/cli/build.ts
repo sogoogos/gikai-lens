@@ -464,7 +464,7 @@ const sinceOf = async (
     reviewNotes.push(
       r.unreadable.includes(u)
         ? `公職選挙法の${label}：施行前の版（${u.law_revision_id}）を読めず、変わるかを確かめられない`
-        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ?? "日付は未定"}施行）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめ、初めて使われる選挙まで前の版を使い続ける取り込み方を用意する`,
+        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ? `${u.amendment_enforcement_date}施行` : "施行日は未定"}）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめる。施行のあとの選挙から使われる改正なら、その選挙まで前の版を使い続ける取り込み方を用意する`,
     );
   }
   return result;

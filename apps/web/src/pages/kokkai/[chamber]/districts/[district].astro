@@ -80,7 +80,8 @@ const history = resultElections.map((e) => {
 const lastElection = resultElections[0];
 
 // 出典番号は画面に出る順（廃止された区の説明 → 現職議員 → 候補者ごとの結果 → 歴代当選者・過去の回 → 区域）。
-// 区割りの始まりの選挙は、小選挙区では歴代当選者の注、比例代表では過去の回の注に先に出る
+// 区割りの始まりの選挙は、小選挙区では歴代当選者の注、比例代表では過去の回の注に先に出る。
+// どちらの注もない区（いまの区割りで新しくできた区など）では、区域の注記があるときだけ出る
 const marked = pastElections.some(beforeMap);
 const c = new Citations()
   .add(...(district.abolished ? mapSources : []))
@@ -89,7 +90,8 @@ const c = new Citations()
   .add(...(marked && district.kind === "single-member" ? mapSources : []))
   .add(...pastElections.flatMap((e) => resultsOf(e).map((r) => r.sourceId)))
   .add(...(marked ? mapSources : []))
-  .add(district.seats.sourceId, district.municipalities.sourceId, ...mapSources);
+  .add(district.seats.sourceId, district.municipalities.sourceId)
+  .add(...(munis.length === 0 && district.municipalities.note ? mapSources : []));
 const personLink = (r: CandidateResult) => {
   const p = r.personId ? personById.get(r.personId) : undefined;
   return p ? urls.member(p) : null;
