@@ -33,6 +33,7 @@ export type DistrictKind = z.infer<typeof DistrictKind>;
 /** ある期間の定数。区割り・定数の変更に備えて期間付きで持つ */
 export const SeatCountPeriod = z
   .strictObject({
+    /** 定数がこの人数になった日。条文の施行日ではない（附則の経過措置） */
     from: IsoDate,
     to: IsoDate.nullable(),
     total: z.int().positive(),

@@ -20,6 +20,7 @@ import {
   type Reason,
   resolveTown,
 } from "../sources/koshoku/resolve.ts";
+import type { Application } from "../sources/koshoku/reviewed-application.ts";
 import {
   type ChamberSeats,
   type CouncillorDistrictRow,
@@ -48,9 +49,12 @@ export const BLOCK_SLUGS: Record<string, string> = {
 
 /** 法令のその部分が今の内容になった改正 */
 export interface Since {
+  /** 条文の施行日 */
   date: string;
   lawTitle: string | null;
   lawNum: string | null;
+  /** 実際に使われ始めた日と、その根拠（附則の経過措置。sources/koshoku/reviewed-application.ts） */
+  applied: Application;
 }
 
 export interface KokkaiDistrictsInput {
@@ -93,10 +97,10 @@ const AMBIGUITY: Partial<Record<Reason, PostalAmbiguity>> = {
 export const singleMemberId = (key: string) => `shugiin-${key}`;
 const prefCodeOf = (name: string) => prefByName(name).code;
 
-function sinceNote(what: string, s: Since): string {
+export function sinceNote(what: string, s: Since): string {
   return s.lawTitle && s.lawNum
-    ? `${what}は${s.lawTitle}（${s.lawNum}）による（${s.date} 施行）`
-    : `${what}は ${s.date} 施行の版による`;
+    ? `${what}は${s.lawTitle}（${s.lawNum}）による（${s.date}施行。${s.applied.note}）`
+    : `${what}は${s.date}施行の版による（${s.applied.note}）`;
 }
 
 function coverageText(c: Coverage): string | null {
@@ -192,7 +196,7 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
         locator: "別表第二",
         note: `${b.prefNames.join("・")}の全域。${sinceNote("ブロックと議員数", since.blocks)}`,
       },
-      validFrom: since.blocks.date,
+      validFrom: since.blocks.applied.from,
       validTo: null,
     };
   });
@@ -220,7 +224,7 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
         locator: "別表第一",
         note: sinceNote("区割り", since.singles),
       },
-      validFrom: since.singles.date,
+      validFrom: since.singles.applied.from,
       validTo: null,
     };
   });
@@ -252,7 +256,7 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
         locator: "別表第三",
         note: `${c.prefNames.join("・")}の全域。${sinceNote("選挙区と議員数", since.councillor)}`,
       },
-      validFrom: since.councillor.date,
+      validFrom: since.councillor.applied.from,
       validTo: null,
     };
   });
@@ -277,7 +281,7 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
       locator: "第十二条第二項",
       note: `全国が1つの選挙区。${sinceNote("議員数", since.nationalPr)}`,
     },
-    validFrom: since.nationalPr.date,
+    validFrom: since.nationalPr.applied.from,
     validTo: null,
   };
 

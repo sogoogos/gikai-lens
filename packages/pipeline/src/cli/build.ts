@@ -75,6 +75,7 @@ import {
   CHAMBER_IDS,
   checkKokkaiDistricts,
   type Since,
+  sinceNote,
 } from "../normalize/kokkai-districts.ts";
 import {
   appendixTable,
@@ -115,6 +116,12 @@ import {
   unmatchedTownRefs,
   usesCensusTowns,
 } from "../sources/koshoku/resolve.ts";
+import {
+  type Application,
+  applicationOf,
+  applicationProblems,
+  type LawPart,
+} from "../sources/koshoku/reviewed-application.ts";
 import { REVIEWED_UNMATCHED_TOWNS, TOWN_ALIASES } from "../sources/koshoku/reviewed-towns.ts";
 import {
   KOSHOKU_LAW_ID,
@@ -411,8 +418,27 @@ const titled = (node: LawNode, title: string): LawNode => {
     throw new Error(`${title} ではありません`);
   return node;
 };
+/** 附則の経過措置の登録から、使われ始めた日を決める。登録がなければ止める */
+const applied = (
+  label: string,
+  s: Omit<Since, "applied">,
+  part: LawPart,
+  unreadable: LawRevision[] = [],
+): Application => {
+  const a = applicationOf(s.lawNum, part);
+  check(
+    a !== null,
+    `${label}：${s.lawTitle}（${s.lawNum}、${s.date} 施行）の附則の経過措置を確かめていない。いつの選挙から使われるかを附則で確かめ、REVIEWED_APPLICATIONS に登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。まだ使われていない改正なら、いまの議員が選ばれた区割り・定数は前の版のほうなので、取り込み方も見直す${
+      unreadable.length > 0
+        ? `。読めなかった版がある（${unreadable.map((r) => r.law_revision_id).join("、")}）ので、この改正で変わったのではないかもしれない。登録する前に、取り込み直して確かめる`
+        : ""
+    }`,
+  );
+  return a ?? { from: s.date, electionId: null, note: "未確認" };
+};
 const sinceOf = async (
   label: string,
+  part: LawPart,
   elm: string,
   canonical: (node: LawNode) => string,
   expected: string,
@@ -425,52 +451,66 @@ const sinceOf = async (
     `${label}：取得できるいちばん古い版（${r.since.amendment_enforcement_date}）まで同じ内容で、いつからの内容か分からない`,
   );
   const s = r.since;
-  console.log(
-    `${label}：${s.amendment_law_title}（${s.amendment_law_num}）による（${s.amendment_enforcement_date} 施行）`,
-  );
-  for (const u of r.upcoming) {
-    console.log(
-      `  ！ 施行前の改正で変わる：${u.amendment_law_title}（${u.amendment_law_num}、施行 ${u.amendment_enforcement_date ?? "未定"}）`,
-    );
-  }
-  return {
+  const law = {
     date: s.amendment_enforcement_date ?? "",
     lawTitle: s.amendment_law_title,
     lawNum: s.amendment_law_num,
   };
+  // 施行前の版が読めなくても、いつの改正で今の内容になったかには関係しない
+  const unreadable = r.unreadable.filter((u) => !r.upcoming.includes(u));
+  const result: Since = { ...law, applied: applied(label, law, part, unreadable) };
+  console.log(`${label}：${sinceNote("今の内容", result)}`);
+  for (const u of r.upcoming) {
+    reviewNotes.push(
+      r.unreadable.includes(u)
+        ? `公職選挙法の${label}：施行前の版（${u.law_revision_id}）を読めず、変わるかを確かめられない`
+        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ? `${u.amendment_enforcement_date}施行` : "施行日は未定"}）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめる。施行のあとの選挙から使われる改正なら、その選挙まで前の版を使い続ける取り込み方を用意する`,
+    );
+  }
+  return result;
 };
 console.log("\n今の内容になった改正：");
 const since = {
   singles: await sinceOf(
     "別表第一（小選挙区）",
+    "singles",
     "AppdxTable[1]",
     (n) => JSON.stringify(parseSingleMemberDistricts(titled(n, "別表第一"))),
     JSON.stringify(singles),
   ),
   blocks: await sinceOf(
     "別表第二（比例代表ブロック）",
+    "blocks",
     "AppdxTable[2]",
     (n) => JSON.stringify(parsePrBlocks(titled(n, "別表第二"))),
     JSON.stringify(blocks),
   ),
   councillor: await sinceOf(
     "別表第三（参議院選挙区）",
+    "councillor",
     "AppdxTable[3]",
     (n) => JSON.stringify(parseCouncillorDistricts(titled(n, "別表第三"))),
     JSON.stringify(councillor),
   ),
   shugiinSeats: await sinceOf(
     "第四条第一項（衆議院の定数）",
+    "shugiinSeats",
     "MainProvision-Article_4",
     (n) => JSON.stringify(parseSeatsArticle(n).shugiin),
     JSON.stringify(seats.shugiin),
   ),
   sangiinSeats: await sinceOf(
     "第四条第二項（参議院の定数）",
+    "sangiinSeats",
     "MainProvision-Article_4",
     (n) => JSON.stringify(parseSeatsArticle(n).sangiin),
     JSON.stringify(seats.sangiin),
   ),
+};
+// 比例代表（全国）の議員数は第四条第二項にある。使われ始めた日は、参議院の定数（日付で決まる）とは別に、選挙で決まる
+const nationalPr: Since = {
+  ...since.sangiinSeats,
+  applied: applied("第四条第二項（参議院の比例代表の議員数）", since.sangiinSeats, "nationalPr"),
 };
 console.log(`（版ごとの取得 ${fetchedElements} 件。同じ日に取得済みのものは再利用）`);
 
@@ -512,7 +552,7 @@ const out = buildKokkaiDistricts({
   seats,
   index,
   towns,
-  since: { ...since, nationalPr: since.sangiinSeats },
+  since: { ...since, nationalPr },
   sourceIds: {
     law: "src-egov-koshoku",
     japanpost: "src-japanpost-ken-all",
@@ -542,6 +582,11 @@ console.log("\n選挙の党派別の結果（総務省の速報結果）：");
 const pdfText = await readCuratedPdfText(join(repoRoot, "data/curated/pdf-text"));
 const el = await buildElections(fetcher, repoRoot, pdfText);
 for (const p of el.problems) problems.push(p);
+for (const p of applicationProblems(
+  [...Object.values(since), nationalPr].map((s) => s.applied),
+  el.elections,
+))
+  problems.push(p);
 for (const e of el.elections) {
   const rs = el.electionResults.filter((r) => r.electionId === e.id);
   const seats = rs.reduce((n, r) => n + (r.elected.value?.total.total ?? 0), 0);

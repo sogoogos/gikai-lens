@@ -123,7 +123,12 @@ export const District = z.strictObject({
   seats: sourced(z.int().positive()),
   /** 区域（廃止された区は、分からないので null） */
   municipalities: sourced(z.array(DistrictMunicipality)),
-  /** この区割りがいつからか（廃止された区は、分からないので null） */
+  /**
+   * いまの区割り（参議院は選挙区と議員数）が使われ始めた日。国会では、初めて使われた選挙の期日で、
+   * 条文の施行日ではない（附則の経過措置）。別表ごとの日なので、区域が変わらなかった区も同じ日になる。
+   * 参議院は半数ずつ選ぶので、seats の全員がそろうのはこの日ではなく、院の定数（SeatCountPeriod）の from の日。
+   * 廃止された区は、分からないので null
+   */
   validFrom: IsoDate.nullable(),
   validTo: IsoDate.nullable(),
   /**

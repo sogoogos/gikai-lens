@@ -59,6 +59,8 @@ export interface ContentSince {
   reachedOldest: boolean;
   /** 施行前の版のうち、内容が変わるもの（改定が決まっている） */
   upcoming: LawRevision[];
+  /** 読めなかった版（違う内容として扱った）。あれば、since は本当の改正より新しいかもしれない */
+  unreadable: LawRevision[];
 }
 
 /**
@@ -81,13 +83,18 @@ export async function contentSince(
     if ((cur?.amendment_enforcement_date ?? "") > (prev?.amendment_enforcement_date ?? ""))
       throw new Error(`改正の履歴が新しい順になっていません: ${cur?.law_revision_id}`);
   }
-  const safeLoad = (id: string) => load(id).catch((e: unknown) => `読めない版: ${String(e)}`);
+  const unreadable: LawRevision[] = [];
+  const safeLoad = (r: LawRevision) =>
+    load(r.law_revision_id).catch((e: unknown) => {
+      unreadable.push(r);
+      return `読めない版: ${String(e)}`;
+    });
   const now = await load(current.law_revision_id);
 
   let since = current;
   let reachedOldest = true;
   for (const r of revisions.slice(currentIdx + 1)) {
-    if ((await safeLoad(r.law_revision_id)) !== now) {
+    if ((await safeLoad(r)) !== now) {
       reachedOldest = false;
       break;
     }
@@ -96,9 +103,9 @@ export async function contentSince(
   const upcoming: LawRevision[] = [];
   for (const r of revisions.slice(0, currentIdx)) {
     if (r.current_revision_status !== "UnEnforced") continue;
-    if ((await safeLoad(r.law_revision_id)) !== now) upcoming.push(r);
+    if ((await safeLoad(r)) !== now) upcoming.push(r);
   }
-  return { since, reachedOldest, upcoming };
+  return { since, reachedOldest, upcoming, unreadable };
 }
 
 /** 人が読むための法令ページの URL（出典として表示する） */
