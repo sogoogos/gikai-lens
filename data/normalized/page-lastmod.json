@@ -1,11 +1,11 @@
 {
   "chamber:kokkai-sangiin": {
-    "hash": "28b826eec04e19cd380e852db886f7884f12693f5ed65b1efec60fe00c45e2d8",
-    "updatedAt": "2026-12-14"
+    "hash": "310cdde34e2cd3af7ae9b887757d46d82cd45d440faf30301c3b8563e9efc563",
+    "updatedAt": "2026-12-16"
   },
   "chamber:kokkai-shugiin": {
-    "hash": "228a1b638f79ad6f7a9162cef5ddff156566791a8e029dea2cb05bb6eed2f682",
-    "updatedAt": "2026-12-08"
+    "hash": "9d02b0a5f513e346bef06010108f60e3f309fdccc074a7c2cd64c54e087768d2",
+    "updatedAt": "2026-12-16"
   },
   "committee:sangiin-bunkyo-kagaku": {
     "hash": "9548b5feab7321d64fd5252958e97f278409b54b87fb7c37ef3fb846f308ce2f",
@@ -24,8 +24,8 @@
     "updatedAt": "2026-12-13"
   },
   "committee:sangiin-giin-unei": {
-    "hash": "5395e21b8955f2a76efdc33b2460c91fd0ed1b154fa4be7943fef0d09f154921",
-    "updatedAt": "2026-12-11"
+    "hash": "092403002b95268dcee22b0bfb9c2a33f9560851b2c7cf190dc9af4228bfcee6",
+    "updatedAt": "2026-12-16"
   },
   "committee:sangiin-gyosei-kanshi": {
     "hash": "db89fb1e907cfa9a35549398ba44f973cc05285ab0ba6479e45dc623be37285b",
@@ -116,8 +116,8 @@
     "updatedAt": "2026-12-11"
   },
   "committee:sangiin-shohizei-shienkin": {
-    "hash": "2d5148cfb69ae91e80c88f4770861a4c7122464c41cf73d4db1f5da8f95682a1",
-    "updatedAt": "2026-12-13"
+    "hash": "276c845be7546a270cc751a802ef78ab4e7de5094084e50fcbfa613fdc8a1656",
+    "updatedAt": "2026-12-16"
   },
   "committee:sangiin-somu": {
     "hash": "90b974e5d75eadb5a45d517ae8fd894d982a0cf739ebef13994e505bd6b00060",
@@ -240,1472 +240,1472 @@
     "updatedAt": "2026-12-07"
   },
   "district:sangiin-01": {
-    "hash": "c3091d0b3ba008955340d862458f52c62642666b3050c880241e0981f9ab9f24",
-    "updatedAt": "2026-12-11"
+    "hash": "94b602704c5d0156b906985fe89953ec865fbd94d2e788b0fe69c8e68bd50057",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-02": {
-    "hash": "6278bab3db1678e3b8e3456b6e18ba9a5993fae2525a2a3b9018bf2c8efddd49",
-    "updatedAt": "2026-12-11"
+    "hash": "a4c07d91f12bd9020d88e3c47aa6f5ff195970348c2d7c46daf44e2beec57991",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-03": {
-    "hash": "b950fcdee84863bab33897f03b2b9457a7dee10ca61d8da3e26dd9a733d2b303",
-    "updatedAt": "2026-12-11"
+    "hash": "5b16413dcffbb7cfc008eccd2f19b939407eef36594d75e4ab0a1b3baf0db35a",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-04": {
-    "hash": "0287fea23d2822b159bfd3853d90a8a2019e4ea0a5f93a44aa8fe4ba0c6d1499",
-    "updatedAt": "2026-12-11"
+    "hash": "9e23df5f5e0d57613032c756558fc0fd16cdeceeb2f4766f2d0cc7a082ef1ff2",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-05": {
-    "hash": "804b187df45758f2376ab49417bd295d164229cdc1e6e9b2808b3768343a1670",
-    "updatedAt": "2026-12-11"
+    "hash": "e16af9e62b2f021a738e11f66f99d6447a58fd8888b76b432909d95b86fb4793",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-06": {
-    "hash": "316dcaf376d30233d91ea7c565187898d92773ef08f90d26ee8a72bb14bcd475",
-    "updatedAt": "2026-12-11"
+    "hash": "2bb0de14e249b485be5eb9676fdb9284f4a08584808a4afb26230c5e6d99ad93",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-07": {
-    "hash": "72c43917a017b21285f9ffefd2d81402499724eaab94757dd9998674a979240b",
-    "updatedAt": "2026-12-11"
+    "hash": "5ac3b09941f6bfea58646db457de4ae8273413c4d4520178b4e3b2d4262d4706",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-08": {
-    "hash": "a0ecfee9a0e8eab2bd9f4d8b5725add01a2dc9b6a906ebe768aa03caeea99524",
-    "updatedAt": "2026-12-11"
+    "hash": "9b41d0add7ac292e2536658fe1198032950d76389c26fa6dd70836163be949bb",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-09": {
-    "hash": "f8fb4ab928a1d61efa5d279ccf758875bdb0363667a2101c44abf0ef68ac5644",
-    "updatedAt": "2026-12-11"
+    "hash": "f97ce6cace5fa28272697a746211465b2b9ff7be2460e82ba781e6c007e06bb7",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-10": {
-    "hash": "81896999a7db31fa3756311d24f83cc32cafb2bfa8850d3eb11ab35ab036f3a6",
-    "updatedAt": "2026-12-11"
+    "hash": "454d4400950938dba9eeeb4e65e510cfad74cf71f49e15743bb2bacb2f64527f",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-11": {
-    "hash": "7c86679240400ae64785e0ed5552f83b1e46bde968d926aaeb3411d6742d2a69",
-    "updatedAt": "2026-12-11"
+    "hash": "6cb9cea00c8a26df66689e4f64b4f9de86af9edbd888045488ad6b76dd6a6515",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-12": {
-    "hash": "d688fa2800c1dda6a0fc1bdd6157c8d60fae028c0017672d21ce96b4fdea42b1",
-    "updatedAt": "2026-12-11"
+    "hash": "e38720a926eacdafc2344408def2b7a1a8f2c8e3bd7b0914eabb24319c75d5f5",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-13": {
-    "hash": "e5777a159a5acae2b7a38eb070f6b4f869d8574fd8e6b01fbc14fb731ee8dd69",
-    "updatedAt": "2026-12-11"
+    "hash": "9b83c704748ac7023071c94307c0313333329dc0a7201365a987cd44916bbb10",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-14": {
-    "hash": "d30b74ea5296c34bf341762a9e2d528f73e959230facf84a52156d23cbb9b1bc",
-    "updatedAt": "2026-12-11"
+    "hash": "b8e9bff1702bc5ba68cd2ac2e04519f98697a06cfd8fd033877e60d3e5df09e4",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-15": {
-    "hash": "260e3d5ea807df847b233df75655f8615ff98e7377827f5b1b60d2ff1cb368bc",
-    "updatedAt": "2026-12-11"
+    "hash": "01e708ff32de466491f7faee0c93277f8045f8737c7b350ff839ab6b764119ed",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-16": {
-    "hash": "a2f59f0be2fff0a6e70843190fe8830601ecca44f0a617e5f65d7520e66c4871",
-    "updatedAt": "2026-12-11"
+    "hash": "4900f3f4e37b86ea6c153488bfed90b1934915f81875b25941ea9e80c6e6228c",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-17": {
-    "hash": "c5d6212395475bae23f48cf45267250b8515c8db42b97c531973c317a8df7aa7",
-    "updatedAt": "2026-12-11"
+    "hash": "d476495ab5c4654283a07044b871045485808c259abfc038c31e905d1ff5d03a",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-18": {
-    "hash": "615ac56c022676a84729f5b6545999db6bc3d93b3c989e90c3e98b0377d39b16",
-    "updatedAt": "2026-12-11"
+    "hash": "dc9d525d72f59e96dd0cc9b26128a0917db4b958c39bdc2b634cfeb2545afbe6",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-19": {
-    "hash": "119f806942c19512ed180f793d39c20365650ecf4b1bc6172a7ac87817da517c",
-    "updatedAt": "2026-12-11"
+    "hash": "127cb57ba2922b14db1c573232b4c96b5b5faa18fc8904e6f3af91956b9ea149",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-20": {
-    "hash": "8c67d970a35e4e13fcf515d73d7d83619984bda1c9958983b7be49390a619308",
-    "updatedAt": "2026-12-11"
+    "hash": "bbf4af3645878e5ba6c029a4f396fab4fead1eefa877e034d51aac41afb792e5",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-21": {
-    "hash": "315c4fd4c97bc47c68d4b9e0b2f8eff4d253e11e1a4cc8a723f2c7fcaef1f047",
-    "updatedAt": "2026-12-11"
+    "hash": "fbccf9d5673052e0bdbb84f9a05de33f20b1c3cf884e2c26e367e17a78170981",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-22": {
-    "hash": "6531b2244e8823e53747c0adfa058587f11a3bb8a37b748dc3f898bda6330394",
-    "updatedAt": "2026-12-11"
+    "hash": "1cbc373a05966de1aa79b1dd7769750af91382070eaca33249a53ab8874259a7",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-23": {
-    "hash": "5c040d13a4bdbaa82ca1eec37104554e4dd0bed7dcc16f7a70a16ffe9d4268e3",
-    "updatedAt": "2026-12-11"
+    "hash": "4ddc32e87ee09fa7a8cf70945717df9b255aa698b46334f20434f01ad8aabd13",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-24": {
-    "hash": "38b15d9256d43c3126f9ca0d85894420dd58b4ff9205c1e3915994f61b8eaaee",
-    "updatedAt": "2026-12-11"
+    "hash": "37364f28a3036b4c74de7e2e21ce976da0205aec113827f191aefa905063782b",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-25": {
-    "hash": "80854115ea24bdb5c265e76b0ece62f7d28520bf217df92fde812389c3618e66",
-    "updatedAt": "2026-12-11"
+    "hash": "e97fbb80af8f22b2c4837bc90ff56fe3f4acf9a1036915552d2e8ba2f422dcdf",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-26": {
-    "hash": "b2d73313c0ba25e9145b98b46f653a533b72a5b40c9e2b530e0591485702ac7d",
-    "updatedAt": "2026-12-11"
+    "hash": "33db7d3c962e28a0f87f200d46fc9fcee742699c62a0bd08013521455d2c1629",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-27": {
-    "hash": "87343cecae6ff1a770237fda27c47eb1b6f5a4c429de11f3856ee8e7dbb28e12",
-    "updatedAt": "2026-12-11"
+    "hash": "87d5d9db7ce7c477a15839c17e9de8bc44b4ebd8eab60f1cdd2ebfcdd592ba18",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-28": {
-    "hash": "e2128eca7acdd453ca0c3660d1141b7626b77951e90a4cf0f17cb249a67e5a0f",
-    "updatedAt": "2026-12-11"
+    "hash": "bba588a204b78dde22dc5cce64f10aea4656bd9bfd9e0dd283a9460f225df112",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-29": {
-    "hash": "ced1f1cc3c8dba048421fe0ea8314eda824fe2aaba20f4c1c19d39e23d4b8623",
-    "updatedAt": "2026-12-11"
+    "hash": "747921ce0371caf855d0c879fb088c205aa32de14229ead761847ef53ef772e5",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-30": {
-    "hash": "e9b9b5d8566359fc280972610d42b3a12718eef430cec0c2d34db2643b6a3811",
-    "updatedAt": "2026-12-11"
+    "hash": "721c4f8999da4b2b6a4ccae1668a70b2d0d357ea4fd73a21814816a9fc38b8cb",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-31-32": {
-    "hash": "dc8e14018e555e50c682dc8ee33a1abec518f25db7602899bd1e6a770b728811",
-    "updatedAt": "2026-12-11"
+    "hash": "44f87f22e8d1fc710095dc0709e7b87520f3a146fee7a31a4abe9c1abdf9d1b1",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-33": {
-    "hash": "e2a251836f1097ed91452787a4800dc3ad65cb5e248f69cea8c062da28b74551",
-    "updatedAt": "2026-12-11"
+    "hash": "09a40534beab422ba995659981044dabb60a594d77b809ff30d65f14f8f50c9c",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-34": {
-    "hash": "346b7401445fc0487803e9b591fe430e100b45c4b204325224bf12109bfb684e",
-    "updatedAt": "2026-12-11"
+    "hash": "776086fc1fac45a230f82f5c8b187e2c0917dfb168a5b0eef62ec8548903a3f3",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-35": {
-    "hash": "cc09971588bb44ea55f122858da3f8e97aea236c91c37eaf0b5a53e31d4c4a0a",
-    "updatedAt": "2026-12-11"
+    "hash": "ff719b1f4f2f81de856ab5f0f73498569f4bf012ca71f6657783ffac0261b248",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-36-39": {
-    "hash": "31b4ba081be87c2735cb6d2925d60c20bc1a00b3b02a189c56ab53f4deaad99c",
-    "updatedAt": "2026-12-11"
+    "hash": "e15ff77d99fddd2933bc74a1680ad360678db48ca93a94008d05a98648eb9390",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-37": {
-    "hash": "73661e7ed90fcfe210d8a978ca81c123a5ee5eada712689383a3aad0d1120bce",
-    "updatedAt": "2026-12-11"
+    "hash": "a4408a3dfeb79eef0496e1eb5242c2c76e3189c5f25a90225b2aab46b877b29e",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-38": {
-    "hash": "2c85b6fa8e9a2fc9660dd316af983b53078b87a329b0f066602ec1ed87645f30",
-    "updatedAt": "2026-12-11"
+    "hash": "22200f3342f755106e03b2323bdfa6624d0736ad4e4417d4f7aa533ece3ed313",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-40": {
-    "hash": "8fd8921ad64d8023af51e6bc2443b80e63bfb650ffd7493ebd5b8787883b5826",
-    "updatedAt": "2026-12-11"
+    "hash": "dd52c9c0f0081cbc4fa92b1563d26f6c3201e01b5c6c5c1579db0f506dc129c0",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-41": {
-    "hash": "09c41f1504405430998daf6329bda64bd5970c94b09d65187c02982f17161a62",
-    "updatedAt": "2026-12-11"
+    "hash": "5979c70809edd4b13335b3c1211ad1aacca12a4a71bc61d050d9ec4d4495f5ca",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-42": {
-    "hash": "ea850127856ff306ec91ca2cc41f74f18e5b737c16f4bc1e93c14b89f54ba8a4",
-    "updatedAt": "2026-12-11"
+    "hash": "12c7bf8b018d59592f326183f674d459da48f96b97274d31c24c68456996e560",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-43": {
-    "hash": "157ed4cf7c7bd31d5cfb06e4cf609322f5ed2a55bf50a72dcb3b350695ea3e87",
-    "updatedAt": "2026-12-11"
+    "hash": "79c2623c5fa23c13b63fd42275ce1edfe3268219a4896b5d892d8992556443f6",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-44": {
-    "hash": "1781f3545153df92c0075ce606eb0fd3e094cdc9be0cb5d4dc1bdfcbd8093b9e",
-    "updatedAt": "2026-12-11"
+    "hash": "e4bf16bd0dc5c855319cd686946febb8e8c1f46c40335b0e459e57d713de54e0",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-45": {
-    "hash": "5c6e9e3a9db90ac83cd90bc11801f13059ac86f931cabf62d540bcd4007f5703",
-    "updatedAt": "2026-12-11"
+    "hash": "7696841b46096708aa34b2d9f57a3b8e7cfe40c17961841926d4dbd7138f32e3",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-46": {
-    "hash": "2ccf613268584bf2266333f81168725d94a8d8256de584ccea6c159ef3a74e3c",
-    "updatedAt": "2026-12-11"
+    "hash": "fdf4009384bf429659cefd42df579982a9148d7e8a7f4e36a8608a29560f242f",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-47": {
-    "hash": "c93418425bf1dd03877db378839d27e16963758e9904dc14ed716a6323220eb5",
-    "updatedAt": "2026-12-11"
+    "hash": "c734bf83feb992346672ba67ea9627ba77d158a9c79f063cea5a2ec91eda5db6",
+    "updatedAt": "2026-12-16"
   },
   "district:sangiin-national": {
-    "hash": "fe196ea4e3edfdb5bb3e44878d2fabb76f0eb3e357d57fadc144adf2e57ff6ac",
-    "updatedAt": "2026-12-11"
+    "hash": "f089abc515b437d57670a62db0f9809c4aeedc2273eaaba4d51bd4ad7b080191",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-1": {
-    "hash": "d6eb2c9ecfb996afc55eb2ccbfcdecfc1b6b387ec23fa511dda9841b7a39077b",
-    "updatedAt": "2026-12-08"
+    "hash": "a71431dfd5a877b5a249916cbc1c6f9fd40b0c67933855f72c78af62e5a4a79f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-10": {
-    "hash": "02ac35af2762dca93111ad93f2975e6c188bc2c04e1872f7607e7003dc8c3e1a",
-    "updatedAt": "2026-12-08"
+    "hash": "f9f7378a74826230928223f9ad3950dde0519e17313cad0c895b41d9d02b08f0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-11": {
-    "hash": "7e055bf8d8049bc42f0c397bca122cf8acf49f0f5858dc088afdbd7267bf9ff0",
-    "updatedAt": "2026-12-08"
+    "hash": "6983065838796d9a4c64ae02244f05af7d9c909a3db88b858a08ae854233dc9f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-12": {
-    "hash": "33e66bae9884513e168773e48daaa6d237d2b10e96f0db14deb8e61d280bd9f1",
-    "updatedAt": "2026-12-08"
+    "hash": "9a142024f205073372e659286e1f2694ee7e527faf5a1560a52cadd11ffa53cf",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-2": {
-    "hash": "f5147e19efb88a9b4313b61fbb0b9c18843d386d70dfc839d9cfc28faf152cc4",
-    "updatedAt": "2026-12-08"
+    "hash": "75f4c7ab2a2c1140e3b040e0c4f1cb3e9474038e9161a3da5d09ec297f3f34b0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-3": {
-    "hash": "f27af2673cb2dbf793b9cac801ef121fa76b6181ba3bf1f5d2d2ca86231a1ee5",
-    "updatedAt": "2026-12-08"
+    "hash": "d3c410b87e2618212873985588dbcbe9eac98042be801d5961bd6b161bb77530",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-4": {
-    "hash": "af83d11e3c3dbf1a2aa3ce7a70b814f01dd77e1fbd7fa477a7542143b3767dc3",
-    "updatedAt": "2026-12-08"
+    "hash": "12ed7d905c2f59187f5a4912a948e1d3b98b4f20709837dac681a05250538182",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-5": {
-    "hash": "db5e7204291944a870d6ae36de8fb1d4e5f5f2380b70cede968c7a597d361a32",
-    "updatedAt": "2026-12-08"
+    "hash": "3f9390d30f499c96d1bb2eef44f1c3d20678b0d9278a9ce0c84460d0a03fe760",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-6": {
-    "hash": "ab019fc6f6c3e3b86d0eed5dfa5b43a8f2b258f9160279dce4bc72f267ac904f",
-    "updatedAt": "2026-12-08"
+    "hash": "e9db82ca4ddc5b700953c7594400fae599e4a3405d1f578de61205e0e5b4595e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-7": {
-    "hash": "c9aa1e877353b9089b42e43cfb78a279e0a073e02166bfdeeb36ae1ae93444b2",
-    "updatedAt": "2026-12-08"
+    "hash": "343d7a5ba6191b29ff2a244087694e1d4773d5798b9fac7ea5291f15f33ce233",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-8": {
-    "hash": "f27351bdafaacf631c2d2cc2b0ec0a4eb2f81410dcaa031babb03b9fec695a00",
-    "updatedAt": "2026-12-08"
+    "hash": "3c4056f3c6a490f740b6e5afc5531dfd6514f877d61f984e24e298b7711961c9",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-01-9": {
-    "hash": "4f554bf254f7d5945e2482177a8bea218b3814c91442bfca0aa32ba0b377fe84",
-    "updatedAt": "2026-12-08"
+    "hash": "927bfb03558b628b04946cc08821038c802008f5f8b37138b031c6055635ae7c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-02-1": {
-    "hash": "1680b85e21700f9e2f0a385fe3ad97339ad45a5edf4063bb110823f61230dd14",
-    "updatedAt": "2026-12-08"
+    "hash": "d3ff3d25aff9e98f4b4c9dab83548e73578eeeda683eb8d0fffbc5e81a80f85a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-02-2": {
-    "hash": "b224726a66c0d427ad684f001d674017e2709ef07202009b3306924cd3ce0175",
-    "updatedAt": "2026-12-08"
+    "hash": "4c1c86be707399cd0ad8aea7318e0935d0c67af293c6d204e81c4f65858b73e0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-02-3": {
-    "hash": "cdcf39ee0bff9cdf5cd35f87e8dee71ae59df40990e40104a57ff3da2f3458d5",
-    "updatedAt": "2026-12-08"
+    "hash": "6fc0b0fdb6840bc618586a2946127dbfd514d74ffbcb5017bb9578665c8fe7c1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-02-4": {
     "hash": "534d7a13816d57af6e763b3dccfc23209244febc35a4fa7c1e30a95d98bcd6a3",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-03-1": {
-    "hash": "04668b4add162b4184cf8f2c55b27c9d128f4b85ef5e7c90f23dbb8318f13a96",
-    "updatedAt": "2026-12-14"
+    "hash": "ee461b9ab1a340c490c725577509569e1bc40b936cbe16b01c90cebcce894f52",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-03-2": {
-    "hash": "5a6ed2f45f615b8ccc185c42e33e91aba26d2b1ac4f432e7be0084179ae2bf4c",
-    "updatedAt": "2026-12-08"
+    "hash": "28716476420f4d80b3fa267f7014d5c618abdd97dbfb1e79adda2b27874c89da",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-03-3": {
-    "hash": "d2de53400f0e890af9402ba253f57338e0e165f957707d5285f8372195404b92",
-    "updatedAt": "2026-12-08"
+    "hash": "82974c92c7ebd447d73ce8ad4b0d6404aac7b34fcda07726cdb0bb5758257dd3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-03-4": {
     "hash": "e569259f9711ca35509c0186e771e22f5cf4fc804e2f8eb1d29490f789364e70",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-04-1": {
-    "hash": "29ff11927b20aab7b8915ccfaedfd5b1a1373c72b53391e039ed2e1189feefd1",
-    "updatedAt": "2026-12-08"
+    "hash": "ec559d34e6447ca31b97bf8d5404d5e20b6075fec917803887afc4582e6d92b7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-04-2": {
-    "hash": "b030e6cd43694958e80d7281a5ce648d69c417d8894cd3b7e2897d999a4d2d20",
-    "updatedAt": "2026-12-08"
+    "hash": "e4f6edd5f65568aa95e31ac73d16b3720802b3d38757e67da3666d439ed7c7ea",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-04-3": {
-    "hash": "13ad0e9e585a12ba742603295cbce2995769fcdc1c25986aa60db0e5ae2049dd",
-    "updatedAt": "2026-12-08"
+    "hash": "a90f221370c59872028024f4d288e318742be122073e60619358778fb031a04f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-04-4": {
-    "hash": "34e2b713867470e847da7a2dd323eafa3eea03a6cb4605ba66473781138dfd17",
-    "updatedAt": "2026-12-08"
+    "hash": "f40433a1d27237cfa735bbbf48f299d9613630612287d2ce5c4d9fabba4f0eed",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-04-5": {
-    "hash": "9471a8cf5d0f033bfb67e9601418514549caed54a601a6a569cc6f8708ba7f7e",
-    "updatedAt": "2026-12-08"
+    "hash": "cbf46adda614b59c2e722021e0b5f4d400aa53b5264cecd9e4d4cd13f212ecec",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-04-6": {
     "hash": "790703316a794e14e20f6ba6265c50c67e7d5f45f498da7b45758ac1b020172e",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-05-1": {
-    "hash": "8883c961311c23e0756c82effccc527dade821ce3d8165ff720f7185f2a91ca4",
-    "updatedAt": "2026-12-08"
+    "hash": "5e6269a10ed9d444b6e6ba6b5b4d962d7aad4dec3ed2b698a90b5e7bcdf7b181",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-05-2": {
-    "hash": "d222156a308e1889d85e128b3ff75e15fc5751cedee8a23a08890fd186dfd3e8",
-    "updatedAt": "2026-12-08"
+    "hash": "df8ba70a9688b4816e0e80181b976faa6f53d9e7276c79258df2873d620787d6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-05-3": {
-    "hash": "e32fab676216798d60edc02126d3ceed78467e4b14f6cb627bf6a3065b7c4318",
-    "updatedAt": "2026-12-08"
+    "hash": "5a2763eb6dd105209226648479647ee3b603bad19396c91c3d7a2688b22cce4d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-06-1": {
-    "hash": "0800908c25538120d415363bee93ab7994adeeb050c89aa9d45c81c760c990d2",
-    "updatedAt": "2026-12-08"
+    "hash": "c9efa813d15f23fa113adea3243bb47e703a4bbdd9f599d4e519ad38a4361d22",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-06-2": {
-    "hash": "945fea00d2df1e172effcaaa1e687bd14a1605409fd273ebb1f16ebefecf6491",
-    "updatedAt": "2026-12-14"
+    "hash": "1c27127fddb2b2683cc5f0852a22f9030fbc31b709f49d56df869393cb72d7e4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-06-3": {
-    "hash": "ad39abe411c52b164755cade7668eba9a0bba3d1ff8a961d552a4f4ca0686af6",
-    "updatedAt": "2026-12-08"
+    "hash": "255260d6e6c0a75e1cff36c5f9c84524fdccdbd2dc631be6a75285c2bd9ba284",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-07-1": {
-    "hash": "a69ea5b39ca5b40d9de59d7c1d92f6f9cafececa2a16c174fed642b6f5ca8600",
-    "updatedAt": "2026-12-08"
+    "hash": "a05295f6c5de5b1ad974afb7018bb969b8f86a4d86534167e6de222efda23f3c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-07-2": {
-    "hash": "b9a9521fe7abbb98aa523694bdbff9c360a610377a877c5d8396433d7ec9443c",
-    "updatedAt": "2026-12-08"
+    "hash": "04d88027bc609e23969f72905f8d3a7c58e9438e74365dabc95ce6e0e46df3ca",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-07-3": {
-    "hash": "5197311695c7fe54ea1d964ce46a773452f73bcc939d575997c8c5c11cfd6646",
-    "updatedAt": "2026-12-08"
+    "hash": "b733a45d2dc26845a292e0de5ee1badacc26b77fa162484ce92a444e54cb8a1d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-07-4": {
-    "hash": "950cb198738de2c34be9d7364ed592feeb3fe8a694c4faba049044b37aa96002",
-    "updatedAt": "2026-12-08"
+    "hash": "bedc461a63bd444e37670ace6d82ec527141de92a4cb6f0452ff3ffcc4ddf4a1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-07-5": {
     "hash": "2486a12a6576b95b13cedb1c4a7ed538ba6383076e1537535e557b039637ca6a",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-08-1": {
-    "hash": "d9c2fc45b04d955c57bbfa1000fb4c10ecfb97a047a8ba4fd206a945ecb2da74",
-    "updatedAt": "2026-12-08"
+    "hash": "8f60d81aafd70ffc4f13b95c95de705f849305610c5622ebc902b838e089c30d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-2": {
-    "hash": "0c04ba97ab239af2c787dc36e0606f5658891e0ec8180d4674a51740e5f55373",
-    "updatedAt": "2026-12-08"
+    "hash": "e7cd722c9e3109ca48e65ce834a3b9a1e7e0fc9e8ff7909302cfc0e56abd0719",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-3": {
-    "hash": "5312a311bdfb0fd313ab0f39c7c1b377b001ff86362495d176fc8693f48e6c2d",
-    "updatedAt": "2026-12-08"
+    "hash": "007a20f778aef7d0b7fd22bfc0947f7a51fff7fe0d34fce7791ea058228bff27",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-4": {
-    "hash": "c516830de723f6f08ba0c210f00c6e92a1821ae11076e21b7bb9fdc9bee4d6ac",
-    "updatedAt": "2026-12-08"
+    "hash": "f0e393b7bcd4661e745e7b712e1a22a3222a9fd85c7517f251abd32ff6f5e79d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-5": {
-    "hash": "2de7bd6eccc6c782afbe552569dde249e5b192c9d3c53e400a195781b54c5b8d",
-    "updatedAt": "2026-12-08"
+    "hash": "905ed4dab09eea84df404ab6135210d8fd7e696c5424ff4e553a2784141dfdea",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-6": {
-    "hash": "cbba42862f961e9dcaef5da5bb1312b7e954b0e6e18c3f1b6925637f5c952d1a",
-    "updatedAt": "2026-12-08"
+    "hash": "450cab65a9fe0fd79f83112dbeb9cee2692d4edb255950a6a05dd0908546870d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-08-7": {
-    "hash": "3ea0cd9ef87eaabe9a282d027506dee0bd5a1cb6d8005eb6c5de713221c84c40",
-    "updatedAt": "2026-12-08"
+    "hash": "c6ae6973cddf3d36479115039ee9eab6ba7820fdc399b6f3e4b19ef1c4b27b8f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-09-1": {
-    "hash": "dcd17e7c173fb654af079dd0b3797f4b6239f3417e53eddc28f65d9196fd50d4",
-    "updatedAt": "2026-12-08"
+    "hash": "d968a3c781b7fac81590f44361cf5f79b5e6bd04815b4cd8d0c1ab488cc1e7a0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-09-2": {
-    "hash": "5b12b4b2f718a6f0df5e6267b045cec6121775c52b3688c03b12bf8eef4454d6",
-    "updatedAt": "2026-12-08"
+    "hash": "1d2f89787d05b0ae87833ab8c169f53fb3802308c330046e8f5f9c3bd2e6aa8f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-09-3": {
-    "hash": "6d7f75019cd51ad4c98d2894fe3db52df8561d00330f880e3d941c3e27ffcbc2",
-    "updatedAt": "2026-12-08"
+    "hash": "9a11a18280eda9435b2a169afa3197bf2e906cb1b8b9b5a571615fc274bd3a02",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-09-4": {
-    "hash": "dbc6b3ca4d30f6d15784eec234f0b635ec82a3cf46d12cb22df2591570b44a1d",
-    "updatedAt": "2026-12-08"
+    "hash": "7cbd177d439e3b9b18e5c74c3ce595244d2e3fe700e40e176af8b7778e47d295",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-09-5": {
-    "hash": "e373af76a4f4ee065f3633b7b2b49f42f583abd338224151bb87314ffa5dba3c",
-    "updatedAt": "2026-12-08"
+    "hash": "a3fc14a1390ec76ca4cfec95491fd1331c995cba4e4bf5e4b4a919f5f49f4e11",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-10-1": {
-    "hash": "dfb5327830611df3709633d4e7fd290bc125ca87bd1798646644cc57f5453395",
-    "updatedAt": "2026-12-08"
+    "hash": "f56d8d56b5791504cc3bfd1efbc88217bc0a8c412f46a65aa3e2a11103438d68",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-10-2": {
-    "hash": "00112faa07097e96dbe5dc74fa4046d10e814e516b8d5beb0f5bab79cf0df8b6",
-    "updatedAt": "2026-12-08"
+    "hash": "6a72f111ac25e593b40ebb4e9f77a4a7bfac30eb3db0571f8b3d3582c776e69d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-10-3": {
-    "hash": "1407f4d819050732f6a98d436c858c784dd3653da78d8503d4b9bbad12a29c29",
-    "updatedAt": "2026-12-08"
+    "hash": "986897f5319e9c4ceec727337afdbaa7a286bf3616e3114df9746f0bd40751f0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-10-4": {
-    "hash": "3156efc8b54a3481de9dafeee30c5e5c6be4114ecfee84cbbd9d28165af9c31a",
-    "updatedAt": "2026-12-08"
+    "hash": "9b6755c9e8b75fd8c266430dc8ddac6ce121838b59bc77d3a92b6d40be0b5272",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-10-5": {
-    "hash": "b5b71e0a168adfa8b5318d974282d4b376321cd1e4e7100b1287797045425c81",
-    "updatedAt": "2026-12-08"
+    "hash": "e20caf19dafd4d556197a748d5ee056f220123ceb4156609b9d7d8629a5d63e8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-1": {
-    "hash": "fec2bc09b1b234deaae58265b4e15df4673fc9ec3e967eb7b7bd8f4640ed6c55",
-    "updatedAt": "2026-12-08"
+    "hash": "72c3792fc53f5fdd4f8ba1d36a934712dcd20584f2e2a08f8ae77f38e2a12698",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-10": {
-    "hash": "43c916cca43d5d6d0ad0784efdc689ae48e84af897c1d66df279bb4f32030535",
-    "updatedAt": "2026-12-08"
+    "hash": "23a32a3180045093fc9f1a39c7624b8baea3ed60ae68f9bdd4b6159a3f8af339",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-11": {
-    "hash": "48f5d0ba8676b2f41694dde77f584c84227e90bb4f95eb5596c9c816d4325d08",
-    "updatedAt": "2026-12-08"
+    "hash": "aa52c8b7c2818847f23bcb22bab53986447310444cfcef3f163c09786b7dfc96",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-12": {
-    "hash": "66b0bb527de90605fb01178d07946d36a335d9a8b61eb91059d3b39255953c93",
-    "updatedAt": "2026-12-08"
+    "hash": "a9314b07c576fe57c2dc80c55e2452535c3cd2182fee1ab563675beca4b9efb0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-13": {
-    "hash": "4d5d1daed8da35351be4ba42577050f20f9311c268db35730d50a38d5c26b073",
-    "updatedAt": "2026-12-08"
+    "hash": "d712a04e90a802f88fa66458b3fd8b2b6e3dfa1831292f9024049fbd05b8b979",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-14": {
-    "hash": "87e9365c826f904de442fb542c1999ac8904d2e12f10cb0cdb0b6d98fbb1a429",
-    "updatedAt": "2026-12-08"
+    "hash": "46352dfed058bb24c9211a03f1388a6eb8d613b75bdaf4051635d34ea8a0ddd5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-15": {
-    "hash": "9fbfd2ac8573655c939ecee03b6dfcd7f36300df25c2a6f80cd795d88dc14fc6",
-    "updatedAt": "2026-12-08"
+    "hash": "221638bcd82ba8acbc20d071631cf5d8aa857da4f80e07042044ee3ada8ffc68",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-16": {
-    "hash": "2c6f066bcdd978f43cd8567fe46b9fd598a56410903121be335643c51310a350",
-    "updatedAt": "2026-12-08"
+    "hash": "1886f566e6bfd039169ed23576da7389ca41b9294a530c2faa080164a57615ed",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-2": {
-    "hash": "25f71bce83acbcec63fd6bd90eb3f837e51c578d1ee08c372100f4f5041ddfd9",
-    "updatedAt": "2026-12-08"
+    "hash": "e0b9f46c198a0a134551438b41c0fbb92d8d4d92f99a560a3058505b98ef13dc",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-3": {
-    "hash": "902f4ba7e31f18147b57101a520d761251b763ec55b5644804fc2cbe93dc6169",
-    "updatedAt": "2026-12-14"
+    "hash": "a76de56ed87d0e5d1c6d8284bc224e479035b8f2f36aa4f585d2ebd6f8194507",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-4": {
-    "hash": "a1564c654c7db0c7bdb58fef81b932131dc29fc656ac4ce475e4b9f0ab70873b",
-    "updatedAt": "2026-12-14"
+    "hash": "78f7edc6f70089b4a894103dfa054a30e9016037f8040cea63874b7776ecee40",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-5": {
-    "hash": "ecb12f966c5e6c415581d759b93a20c43d8b4380d5c305741212d5216026d4dd",
-    "updatedAt": "2026-12-08"
+    "hash": "7de9b05287cb84ed60950e296bcfd48caeca6c43f8c324ff563912673e538e8b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-6": {
-    "hash": "b894942304b8fbbb7e9607be5fce7f23717ef1b798058720b56e0a9febbb0885",
-    "updatedAt": "2026-12-08"
+    "hash": "430071aee3e7ca6f09ccf22ccbfe0b2fb7a47af07e6dd44985d75a206a13d576",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-7": {
-    "hash": "bc1ea52be5740131976f38a23e829cc3fdbfa4a51ca206fc6cca6256c94b47e7",
-    "updatedAt": "2026-12-08"
+    "hash": "c9bdb9aacf9670ed27e00f55f1586aa5ba33cc9b67171012327213798bdfadbd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-8": {
-    "hash": "f08bfc7412d561e351af53ba959264cb2b9aa84b586c5f84eb994edd39440efc",
-    "updatedAt": "2026-12-08"
+    "hash": "101f6ff85936e1ae93033f8da2c50c995b55b740e40871beb4870e3562fbefad",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-11-9": {
-    "hash": "256807bc393a09d008759e0b0ad0761e960452c8f760e872c93b1c5dfe34c6d3",
-    "updatedAt": "2026-12-08"
+    "hash": "3a5f35d9f9566996bede1e21ba75ea5f281b5160709efd5891bccb279dd4f483",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-1": {
-    "hash": "a4e8d65000ac8e41bc8b344e2bd63608ddce379bf440684a9421e14f65141c0c",
-    "updatedAt": "2026-12-08"
+    "hash": "18b9b3bbb2469e466d0c11e0604feffeb6cbdd485640d6ff23f4076ae90995e9",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-10": {
-    "hash": "f6e1dd1d73a0a3febe23e4594d9c557f45dbc7f2063b187fa1e6937c731bb099",
-    "updatedAt": "2026-12-08"
+    "hash": "20e882445fc07171e85612314585719a586943aa9fda197b7564f7e7a7996bb9",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-11": {
-    "hash": "51f294a6474e534222ce016b434ae45576d77acc3bb46cc4419ea8021bb79e12",
-    "updatedAt": "2026-12-08"
+    "hash": "c25c9697b9db98459fb01357d3cf47a95c7f9b045781fc2a149799a4a2c73ffe",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-12": {
-    "hash": "52f85a9a675e89ce82b7c07306e86d8dd0f16b849748c2af3bebfa9ba380784a",
-    "updatedAt": "2026-12-08"
+    "hash": "3a8f18561058d504155cdc7f66b1eba8b7473dec9ccb9359f902a57859539f2b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-13": {
-    "hash": "f25de071aed7764e8b0445b9122e7bb13ab76390f9f138acc2cc76bb87236372",
-    "updatedAt": "2026-12-08"
+    "hash": "67bab283ba95a2ff9f8eb5f2e0e1aece8bbc8331105858406cadd822ed83092f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-14": {
-    "hash": "02be01b0db01526393739531160fc01003487e6fa9086cdd93e5f5bf98e6c401",
-    "updatedAt": "2026-12-08"
+    "hash": "30b83242808d6fd609b7af905f9e2e98fbfded9f994ed7ab8c8c79a249eb88d4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-2": {
-    "hash": "c595590088aded7c060457b57f07c9260d31a359e7f7903e17e710c4233145c2",
-    "updatedAt": "2026-12-08"
+    "hash": "b570ff7cc3061ca0b8ddca7f80aab0866e3b798428aa99373506feed02f1b5ce",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-3": {
-    "hash": "0f7fc372b22eaf0751d08ad8ea8302dffbcea1e81fa49819e29a818b7e9cd3ef",
-    "updatedAt": "2026-12-08"
+    "hash": "79869f025011c26aae0cf7d197632ce8c91b5c85663c6cde1b9e9cd2f3d78916",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-4": {
-    "hash": "e8162dbade88b6f6cad6bdfa0430bf3da498230840642738b386c70902c2ed39",
-    "updatedAt": "2026-12-08"
+    "hash": "5b736b18481f6e805571d0a55689046330f56b03dd543bb55e5cc6098755f03b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-5": {
-    "hash": "518b483882f40cf77b0047af5a02c2ce78236c53fcb2058b8a0d7d17ac78bb00",
-    "updatedAt": "2026-12-08"
+    "hash": "5eb89e20b78f1a9e233addd4db1977c28de76b30335f0a32bea4270af0411290",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-6": {
-    "hash": "4d48cc23bb74826666edc8ad9a9009dc9eb105f8049efa36cff6b4a537e6caa2",
-    "updatedAt": "2026-12-08"
+    "hash": "751a9648d07fbbbf1c3786746874f3f4fcdf33773d3081ea2b3e4d61f33ce43b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-7": {
-    "hash": "2a6243e97f9a222a54284f78d745dd40674e2e29be622c21735ad20cfc2181b2",
-    "updatedAt": "2026-12-08"
+    "hash": "928e644cd27dd46b0ab8fe0b6d7f8d633e1f52d5acc4b57f03bc419d8c960a87",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-8": {
-    "hash": "d00d415a393a18b73db545b432b67434ffe601bc3113c11fcdb9ca8fab4b1850",
-    "updatedAt": "2026-12-08"
+    "hash": "0920f35b53ddce74f927e68608ebbf34b2eb7f7b733af91fa5143b3e5e30b492",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-12-9": {
-    "hash": "1a9478898c1c73959bfb037fa52553f37830fee2de253fc0df2e77fe5e5857af",
-    "updatedAt": "2026-12-08"
+    "hash": "ad7956ffc3259349a97ef6d3ba2bb862d4d69f9a8a09ee07f1dcea9a942775b1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-1": {
-    "hash": "45ffab752a5738d230525899c28d75eefe6a32c25b0929d64daff9bf6c2982b2",
-    "updatedAt": "2026-12-08"
+    "hash": "85c415c45eeb343ec423f8021ccfcbf0019f8a05191ccafb51379d28584653d1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-10": {
-    "hash": "66f7edf58f48f428a7ea6c7a5b949e98cf01967234aa74ffd4c8100b010579b4",
-    "updatedAt": "2026-12-08"
+    "hash": "d3334b89279476b6e822251ca715ab81e45bc15c2ecc2a9f95c091ae34880b1d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-11": {
-    "hash": "a8ae5bfe1cd32ed9e2b9140a03d1a46c01eb11868aea5f46ac3e851af3dd51ba",
-    "updatedAt": "2026-12-08"
+    "hash": "10788645b9a2810d04d53a1af10162d52cf86143d20e0e49aa04b49e48efbf37",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-12": {
-    "hash": "fee64c4184fe0ab8011e320421bb049c81cefdfe82e9219f2ede796e44e4b9ca",
-    "updatedAt": "2026-12-08"
+    "hash": "0d6d0b77f4e6eefc7d7767335f119af31291bf96187e5825c9ae0ac887c6a87f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-13": {
-    "hash": "697b6ca0b1111153eab7772d98d95d8e41645ca3ca0bd501d1875495ca567aa5",
-    "updatedAt": "2026-12-08"
+    "hash": "722103e5b6b5c4ef6bea69f5c47598f726a63b6311a421dfd102024ec30cc569",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-14": {
-    "hash": "eac4265266e42ea3059472dfdc12c1aebf27a522d13596c78d70e01896c11075",
-    "updatedAt": "2026-12-08"
+    "hash": "acbdaa9525ec0a72d249da86ec089f1efd875a36145363b74b92daf51d3442c7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-15": {
-    "hash": "df6ebabac915ee44597a4ca0345be7486e7a044530dc1b1db1f1c47bc2925020",
-    "updatedAt": "2026-12-08"
+    "hash": "52d705b4433a97ff6465a2227888637af48d479ce462e188a1b04aa3bbb67d59",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-16": {
-    "hash": "d3008a2f519af40041e19bd23dfc7182bba89040fb4b0c46f07d944219023820",
-    "updatedAt": "2026-12-08"
+    "hash": "36ec01e6337aaa254e71dcfa83ca4011c7cb41e157187de787cf969748367531",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-17": {
-    "hash": "49aefb370f9901adecf2aad3b10a7a73fa2f45270b20c745f224ba11af7a6695",
-    "updatedAt": "2026-12-08"
+    "hash": "a96d0dd4905a44d3c2bceeac688159512a74f8a994ed19a936f9bfdb19a73dd7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-18": {
-    "hash": "34776ddcd52cdf581d66b266e3df6058be2b39866df5546d9ff8dd631486ae82",
-    "updatedAt": "2026-12-08"
+    "hash": "13149d9a3e78ca3c9dc8903ded6cac8bbacf7ad37688a221aa9326d4df60ef21",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-19": {
-    "hash": "88a727571d5859dfdfcd1368c546b8d45e25edcbc2f63ec4de7e2c59f2e56501",
-    "updatedAt": "2026-12-08"
+    "hash": "5dea54660b8a3428903460c7f4951dbf1cd1acc5600dee4bf91133ba73b594df",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-2": {
-    "hash": "7155b761c600432b6fd2f30324f6c27a5711a427a3b6e3f34ce9d40870502e7f",
-    "updatedAt": "2026-12-08"
+    "hash": "467a08e93c0806b1da94646f173f5b90bf00f1c5fdc20c27e87173d0f6b0f134",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-20": {
-    "hash": "a84814b56ebdb6dcad2cb5057b86170293f71090c6e93896625418d5740f83c3",
-    "updatedAt": "2026-12-08"
+    "hash": "029c6dcc43f720b693e08d4744f2e260db1e0252deba7a0abdd375919a4011cf",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-21": {
-    "hash": "470937d7028f8da64c66202230313c995b29601c713ef17f7562a91e2b0344e8",
-    "updatedAt": "2026-12-08"
+    "hash": "4a4a8d72c4e05ca65b5b8d691dfb8930c37a29788a062723f2239f0ed1ec642e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-22": {
-    "hash": "05fe89a0b20cc70dbf548d5f8269f120ce812028f5699248e756bd5fe7aa0a53",
-    "updatedAt": "2026-12-08"
+    "hash": "c97165637147a247576902cb9ed9746f42e8d0745d49c03542571a0ea88fc5fb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-23": {
-    "hash": "3ae43b5ec66db1a2cf36f0fdd2d2e75c7fcae9f8861d3febfcdcc793487cb802",
-    "updatedAt": "2026-12-08"
+    "hash": "46e14b3598f31d6302bf5c4e020bcf0118018e9ac642e5b9df0d213a745998f7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-24": {
-    "hash": "54c2fd709c3abfc8b1443aeece23b4ed1788e6c2d05261473f9f58806a0c01db",
-    "updatedAt": "2026-12-08"
+    "hash": "ec3dbc791107e8d42a794cf8e24cad2ff3ca11c1b1084c7e6f809579c7c8820f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-25": {
-    "hash": "1cc476ba8059ab5a55b263072fb90022d4aac7294ac7891d4a879151f9aa7858",
-    "updatedAt": "2026-12-08"
+    "hash": "e8abd351aa5dc95b08dd078bd203b49ea4010fe870f620793d8443ac65537fd3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-26": {
-    "hash": "ce47902f91b83008805d423110578d6bf3a97cd0cf96621d71194ff6e2ead3e3",
-    "updatedAt": "2026-12-08"
+    "hash": "c6fd0b57bc42b4918cda79b2e2abde0804414478e300b1ab0e4eafd6c6e31a3a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-27": {
-    "hash": "dbb93921e013e4c7f3ded47d402c31bb6e6b28843dba09ab4a72099dc449731e",
-    "updatedAt": "2026-12-08"
+    "hash": "57568bf05c5f3c65dc3bfdff67ad498b4552c32570df39fcf8befa8b643d4959",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-28": {
-    "hash": "7566e51e9da5c307e101d577446da5ca3ebe857f6d2a9ba5f634c4747d964641",
-    "updatedAt": "2026-12-08"
+    "hash": "6ee72e2fff71cfa69fc265c80a5aea063bdc701c6bfb83dae1995c4154b4be76",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-29": {
-    "hash": "ba842b0b820d650f994cc92338bcbd43af89426e3ab6b78d8dc86d3dc9163f77",
-    "updatedAt": "2026-12-08"
+    "hash": "5601c687d63959988aa2b82b2e575ab6efb236af9d596d076d979c076747307b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-3": {
-    "hash": "00899fc0bb7715385270cada2dd5eabde6330066104e891439b3c66e47f4d65f",
-    "updatedAt": "2026-12-08"
+    "hash": "8e03192cf933afac3fd8efd23768eeec36f9bd2cd1e7d26c38cd9cdf1e203511",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-30": {
-    "hash": "649cafeef909d06df7d780c68197890c262036ee7722643291918314ea790809",
-    "updatedAt": "2026-12-08"
+    "hash": "2fafb6b2d91fa51a4fa0851a036a921d3231aeb80a769939e3853384940a21ac",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-4": {
-    "hash": "8ebb64202b94c113c96a825f3025db8b6f60782183cf11d70d8c3b3cc3d7411c",
-    "updatedAt": "2026-12-08"
+    "hash": "8366335bbb2b10db0cbe0190a01432825749a810ddcfa96915df39f4bf99acdd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-5": {
-    "hash": "464f3f1588751c6e87e15dbe955d243c7b1f0284903cb9974382bc7732f59bf0",
-    "updatedAt": "2026-12-08"
+    "hash": "df0cf97a59838e13bb469d176cb2b1a299e5ee592d9a92b96f28aa0fe7459316",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-6": {
-    "hash": "84c0b22d2a5ddb724a3d6b644b11f68d6defb39fa808bb48f6e6adf8727568ac",
-    "updatedAt": "2026-12-08"
+    "hash": "81ae9225d3e0beae7568e4c9997a8d107a129756208b9f3f58cd8972afcda26b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-7": {
-    "hash": "b3dba6c8ccfb902b93d3c173925ed656fc5747c7e9141b621f64f0643b4f58d0",
-    "updatedAt": "2026-12-08"
+    "hash": "8b37563f83a614c0ad58582a81e679b257be5c1603ca76db0cae19d3d66651b7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-8": {
-    "hash": "4ea0d7806678e3392c030f5eb2ce1bcd3eb9901c9cf1af1c7019627a7dc32597",
-    "updatedAt": "2026-12-08"
+    "hash": "786cce3a34a589bca4879b056d2613e0ea836d0dd5ec490953e1419c60f8ed82",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-13-9": {
-    "hash": "b47753d182b7ab8a566318352947e8f71c1a61528a74a6375339ef5d8cb321a1",
-    "updatedAt": "2026-12-08"
+    "hash": "5a2a86a14a38bdfbfe8444aef95085dbd46b6f265b23f9080a2fcf36fc2be769",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-1": {
-    "hash": "6dc190706c634e675a84b92a65185157dde71493879a57dd684414b060e3923c",
-    "updatedAt": "2026-12-08"
+    "hash": "3f09e6304360e50545c8ad75f5149410585f37fcdcb540bf88a48a502bd2f711",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-10": {
-    "hash": "97b9bfadd2f982e9d5a82b6931ac8428c499f111b9de374ad5ee9e61d1174716",
-    "updatedAt": "2026-12-08"
+    "hash": "c939b5d516f3c5560e61c9aa9ec3a02182d2541600f014478604805e06a1b06d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-11": {
-    "hash": "0994891b471b77a888e0bb5a9bdd5432d37032f65610bbdb05e9515bff3652b2",
-    "updatedAt": "2026-12-08"
+    "hash": "38b9f8ac89db79b54727d52a9070ce02bfb84961e117f1451b998ae041d9353a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-12": {
-    "hash": "539e8e841032c30e9da69529858928ca53ed8a51363d8564727205aa88129514",
-    "updatedAt": "2026-12-08"
+    "hash": "4054b09b471e99b6d31d9ae12b604ee7a6e9bd06fe41300e5dfd22761871cc17",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-13": {
-    "hash": "705a60b5716dfda14303cdd33f0c31b5eb01658f71ab3d27933a72be7a864e0d",
-    "updatedAt": "2026-12-08"
+    "hash": "3536c49a7112abd807a0e62a87ebe402b8ce89e84ed72f0204be276062c8af53",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-14": {
-    "hash": "6eb12e38e771da2db974c5c3fa620295adc6aff223a8d700c1d4136723c4cf3a",
-    "updatedAt": "2026-12-08"
+    "hash": "79622b69274c5b36f5db947b522a39fb0e232419d5514cd883ef3aa312c33769",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-15": {
-    "hash": "8ce1d29887d2b4fe24455dfeb5dd740399e537fb8d1a87920d3b67858ada2c49",
-    "updatedAt": "2026-12-08"
+    "hash": "422d815d90da9fdc5301835a9a0492ec685b9788eed10a33284d760a716a93d7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-16": {
-    "hash": "1d3ea153131baa869dad81cacf131e35eac3f51169bbd3a63d6daecdadd0b377",
-    "updatedAt": "2026-12-08"
+    "hash": "d6d69d93dcbd1fa854e3afcac1aa2c607b91946f7192780a2de0fa015a7f0413",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-17": {
-    "hash": "5dc9a1cbdd4a577205d71ff70363dcb4c1e544e4768acc2d06abad660eed10f7",
-    "updatedAt": "2026-12-08"
+    "hash": "96ccf5194ebb37b4707b4ffbdfb17515ef7f3c1b56f2b251215459edb73770dd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-18": {
-    "hash": "cb6fee31748b7891bddf9c45ecac7b318b0e1f4b74a9b4078209d4451dd50b8f",
-    "updatedAt": "2026-12-08"
+    "hash": "b253d52dc3538cdcc711c3e980abbeb2c1d85ab3ad7bf91e456420bd70ff6b4a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-19": {
-    "hash": "fbe984202f5276473dfe625df5f21851c9643a6a66fee92e4c8b713d4981eb77",
-    "updatedAt": "2026-12-08"
+    "hash": "107d63c2ffd4bb87b2b522b41a0b4de546574e1564f64499cb4742972708fafb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-2": {
-    "hash": "094266aa13801f41ca655f112371f6e2fa5835a5daa82d05ff4ffd22c95fbecd",
-    "updatedAt": "2026-12-08"
+    "hash": "8d2302d4dc0cb17529963d0c872c8e4bf47c6818e7f888d51fc0909e81d0aa7d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-20": {
-    "hash": "43e10cb2f61e3cfb14891590461443b2b74549b63e682b42942fbd82b235f815",
-    "updatedAt": "2026-12-08"
+    "hash": "fa2f6167abbc6d9395d41b6df752ff3b0dc2f7edb2524248bd93d9a8cee39b49",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-3": {
-    "hash": "b4f310f6a960035ff9bb69f6c027c6b2115ad889e6680a44fbdad91b63b05779",
-    "updatedAt": "2026-12-08"
+    "hash": "0c136f8a3873ea1de62d5a46b20a19ce6f3080a160f93418e6f2218313370b87",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-4": {
-    "hash": "e239d29a1aec9f1888f977bd67368dea3717bb21aa775f48e770f4c516bf5ba5",
-    "updatedAt": "2026-12-08"
+    "hash": "56ec80f95ca470034f9e6ea3d049f69d69bc458ea566a79092fa3bd308904fe8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-5": {
-    "hash": "d05bf7d45e959090c1cdbec6c913d3490506e13babc69a748ddaea414f72af40",
-    "updatedAt": "2026-12-08"
+    "hash": "9112f68c4a88810c93225b548377af03d45215ed2bdf874a2b48b351fd62c0e0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-6": {
-    "hash": "f53d26e70415b65ef74e163553337d8bfe2fda7dcea7e190edb61a4f9838e8ab",
-    "updatedAt": "2026-12-08"
+    "hash": "2f15e7f56971cd12042a4404d0de08ce6ce05d23310f5051906d434e3dd33e21",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-7": {
-    "hash": "ab836e06c3c01e52e284268eee1d889e075f0000a7eb3efcfcf84014484c14d5",
-    "updatedAt": "2026-12-08"
+    "hash": "1cd5a22cee07679bfb724b15f17e9a20920ef183d6f13bd312bfd1a2204c212b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-8": {
-    "hash": "524bbd851d3fc39bf71ced3601f3a92047b7ac9823b469c1010e93a4ccf036de",
-    "updatedAt": "2026-12-08"
+    "hash": "6ff1230b68e0e2281df1e0312e5ef22824a8ff5d9c7c9b6e0c7a305a1a3cb50e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-14-9": {
-    "hash": "d6581ce44ce64ea12ddc13f95277d497289f6caff118a0a051980f1ad576b543",
-    "updatedAt": "2026-12-08"
+    "hash": "e9ca29c04f8467d6adeef6f09599f00f04c969966be52d98d7d316caac3a33f3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-1": {
-    "hash": "e71a5b1f6ad77aa4c38a18ea00d00a9865d8fc4542b3b8281143214b2db95dbf",
-    "updatedAt": "2026-12-08"
+    "hash": "b4c7648444ac1ceb377a5df81bf8c61f4e343e4d42f601656aeefea0bb20c44f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-2": {
-    "hash": "7515e52a51c440426eed4aa75c64f08688cccadc3afc57bc093c1f98e874e647",
-    "updatedAt": "2026-12-08"
+    "hash": "8eb3dc8fad65404799266107d95052d2a3e9882466824aa68aa19b56048a3c85",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-3": {
-    "hash": "1f670e0044d155e9ff1f59213d185cd993462cb60f8e5b9095a151ab964836ba",
-    "updatedAt": "2026-12-08"
+    "hash": "ba1b26bdbfc71b76f3458406fc008c4e9245403365a085b37270738990212435",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-4": {
-    "hash": "7635e07e8d275344c4a3bbcc046d7c7d691c3d2ecd048f9682b14e2d25b385e6",
-    "updatedAt": "2026-12-08"
+    "hash": "0cefa5c8534eb58580f1afa25fddeedef0e4c8fce7f971e366159398f01f2ccd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-5": {
-    "hash": "5e5b549a1f52434120e0fe4c10125cb4632e912d5b4552ef6b4fe0a6a93c9159",
-    "updatedAt": "2026-12-08"
+    "hash": "e2e61f504872b9f0b16645f3831c2f002001701aa5b13a469d57c58dd1080ee6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-15-6": {
     "hash": "b5e29f7f4dae393e33ea1141b67caa4aa60e6db3264f99431ab9fe38a75216d7",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-16-1": {
-    "hash": "183195c3425fb5d122c1481385bb72b1816120c25d47258f95323d55d6404d79",
-    "updatedAt": "2026-12-08"
+    "hash": "75843bddd63cb5edb9716e16763424c650873626d584a8d9a7e3470732b5689b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-16-2": {
-    "hash": "d105e43ad536f2073ccc3ba850944f32e0c67e5353514b7df7ec10704c8bc596",
-    "updatedAt": "2026-12-08"
+    "hash": "00f5dc3a6bb964c7b76967eb4db4bc94c4a365e4e8789b3a69c8c617c55f6c2c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-16-3": {
-    "hash": "c3ab36a575c6596cb843cd3e20ba79e23655751fd65f1cb3981b2a6518d26e60",
-    "updatedAt": "2026-12-08"
+    "hash": "b74382951d7e6cf0c4c88707fa79040f98f94489e6f976df21640910c3703c92",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-17-1": {
-    "hash": "ac36c6461b946edd60e5d1de6e275237206dda170eeb5e4565bfb5a1c48673be",
-    "updatedAt": "2026-12-08"
+    "hash": "a5edd050d794280d95d840d9c2b214168e8b2ce08c5c55d4e08c4c62ca250bc0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-17-2": {
-    "hash": "507673ce47b452b3e5754d4a82b617ff9f3d4bdc0fbb3c5e64fd47253e062f05",
-    "updatedAt": "2026-12-08"
+    "hash": "c33ed8e7f0002127d1c370523a16edf68c6c7e2f26fe4e98b11b4d318f816ca6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-17-3": {
-    "hash": "4ef70fc06e60f16a0d0b5acca4e73f61c4ede358c14035abdc42d9d0f83426b4",
-    "updatedAt": "2026-12-08"
+    "hash": "e5e2de164feac8f1f2a037764b343f07d2198d23a073c1696e31efae1aa3ec1c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-18-1": {
-    "hash": "daa7d324907bcf4913af4c1f823ef0bf70e563dd2b7b2ed318f75c1799fe13db",
-    "updatedAt": "2026-12-08"
+    "hash": "afb4acd567f89ce1337ecf1e99c4162f36dba7ea4af12bb0b04f0561d6ea65cb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-18-2": {
-    "hash": "4043c2bd038db3992a177cb6c7f3e823a61a4cd29bf3260491297b44d61e0e16",
-    "updatedAt": "2026-12-08"
+    "hash": "802fb384d93e8b364ba6e08ee2c7c27840599706fda4c9d31252c1dd5f8a208f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-18-3": {
     "hash": "fa95f31ec4bcae7670bde60d7a3af9252e9eef86080f70bde761b39d2040c122",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-19-1": {
-    "hash": "1477cfd8fe185fbf113423310f9a7ca6e38ee476ac5f31730b5980babe7a41ee",
-    "updatedAt": "2026-12-08"
+    "hash": "7ba29c6f39117ac37a1ecaa402cb534bb297704eb139246f81776b61d8f10444",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-19-2": {
-    "hash": "46e5e9177217df5f81025192d669fa1d4a615913864fade339ee8e1823025348",
-    "updatedAt": "2026-12-08"
+    "hash": "30013e72df70e616e98437843bfc98cfbf0fc4102d8014132b80f7efbc7a6943",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-19-3": {
     "hash": "9b84d3c8705644c05f8b91d5a9e4a961eb10b80e25a8c65142386314d1e89baf",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-20-1": {
-    "hash": "1516880e619ccd8ae79de3e9e79345e23daaa55113dd0c2acee443b98e365a11",
-    "updatedAt": "2026-12-08"
+    "hash": "e04f536ec95ba859d936dbe95cadf210ce34db326ea897ba537d1a3c885d0158",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-20-2": {
-    "hash": "0aff36a58b7083a88521b375692ee4f82fe64a924661afda43d15696c6222689",
-    "updatedAt": "2026-12-08"
+    "hash": "7c7fa4e4f414130a92a6856c3271217c366623be894aaa6351ae26660656c174",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-20-3": {
-    "hash": "9ffa9d5687584fcf725355eb68d7da25fa35c3b17f766c861dc0e032983eb4e4",
-    "updatedAt": "2026-12-08"
+    "hash": "41435401f8fb8e40572b20779f0e097cc01b5f4ff6753b597ded88f98327ead8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-20-4": {
-    "hash": "26a56edd8e2d850fdf61d3b0992c1a959e25fb58c89364d6ef95bb1eea8208ec",
-    "updatedAt": "2026-12-08"
+    "hash": "111aaa6cb693dd7304dbd39e75be8b2bd246c465e0bf9ae76fe333f348aedeaf",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-20-5": {
-    "hash": "19361fe3d0e51e7afb64839e61babf2da976a7639e5c929d4b163597d4167e20",
-    "updatedAt": "2026-12-08"
+    "hash": "781602d2b0e63443d2734e4e0f696cc73973585f81c468e1231d782bef1a64d2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-21-1": {
-    "hash": "bdb481eac0f9febb7a9c957025a2649658aa35f8067ed59881ca1b171f2f0dac",
-    "updatedAt": "2026-12-08"
+    "hash": "59a89a82a6558ca9c82d092920479381a882096056c162a762f19b9124b5f3ad",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-21-2": {
-    "hash": "f109705d5ece11439586fb2c228ccc21982b70b592191f5bda807a2910d5ac9d",
-    "updatedAt": "2026-12-08"
+    "hash": "867113a17a43e2c7f752c144693e58929ad5b1363f7b942ab1bf9db73dd296c2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-21-3": {
-    "hash": "76b9b5f0d0b6e3bafc107a265207612fb8a36c41e9a96031df08a03a6e59cc12",
-    "updatedAt": "2026-12-08"
+    "hash": "67a79db20853e5b942390aac716bbe82860f89f4b3a934dbdff94ce8bc8c9faa",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-21-4": {
-    "hash": "fa2a41e84ad15ad9bb8db87bbeb08d6e9b23806bde7125204b20c3f656472c8e",
-    "updatedAt": "2026-12-08"
+    "hash": "35b821a387e7f1535d9928ae69a2ac29db45f9f38a6fdb93730804e533e09370",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-21-5": {
-    "hash": "a2959cd91fabfccaebeacbb49a6ebb0864611ead4777f890445e4d232db7d86e",
-    "updatedAt": "2026-12-08"
+    "hash": "95bf521840b9890b603d3add3978070c9ab99d7c1825cb555541b665bdda5f46",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-1": {
-    "hash": "5f4ce1f876ac8c07638ad7fabc0a6ba97cb20467d9ed60c74692e08b52d63dc8",
-    "updatedAt": "2026-12-08"
+    "hash": "bce154c3fdb2f12e6c885caaa37d53f93836c10a2c15f73904b273524a8964f0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-2": {
-    "hash": "9edfd377631bc5d255236e73783b19237f0eef4eb4c6767cd73a3860c38c9188",
-    "updatedAt": "2026-12-08"
+    "hash": "62d7f96fa405d78168feec1473b0ba3cffdba1d01441c72536d69a6c03016a1d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-3": {
-    "hash": "59097dc3177293e0c1cd256d925bb63842cfe1e713f76a1b274ad35e04bbe858",
-    "updatedAt": "2026-12-08"
+    "hash": "8191aed917fed054848a788800aada526200b8f688e30072b95030400907126a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-4": {
-    "hash": "790483d395c631632157758c5c1725986966d5a039837664e5ccfdb79bf8eede",
-    "updatedAt": "2026-12-08"
+    "hash": "5e67cee5fa2ee042f6e69db1c94849c4bc0f91e22beae61bc2bf86833cec94e7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-5": {
-    "hash": "665a1532785d7b0ed7203e1b45e66e75779ef23b5bb17186cf4ccb023553e0f5",
-    "updatedAt": "2026-12-08"
+    "hash": "9b60e2b9307a81e4a3ab02273226c9d475320ebe8d16dbf6484e6a38c6ce12f2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-6": {
-    "hash": "23a386eec26a2789f0cf0035175a60cb4b25e2c2e2d24856346d9de7040c3304",
-    "updatedAt": "2026-12-08"
+    "hash": "3af241aae67a872eb6ee74692be6f5e75e764cc7cf4094fcfab6fa40ac9a5b20",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-7": {
-    "hash": "027a87a0a3832773e197ded3822fe9a27059293aa4dc4e02e828adb19d55514a",
-    "updatedAt": "2026-12-08"
+    "hash": "9703eeebd7f11c276168d9e5819d6f3f75df929ebf949cebe59e5ddadba3e050",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-22-8": {
-    "hash": "3889a26174e27dbbbfd58f93b03ff3c33ea8ca2427d983515ac8c6076fa59574",
-    "updatedAt": "2026-12-08"
+    "hash": "7902dca362497b8d9709e51cf418e3441361d75fe0d45dcec4006feae26351c4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-1": {
-    "hash": "80d434b7d5654cd3cad1e41f38d30a89b28ff6e84118c6ea793c2be68f334904",
-    "updatedAt": "2026-12-08"
+    "hash": "04ba81177a8a5bc50155f698fc87b01f5f637e5341a9b7a008274bb6ef79df2e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-10": {
-    "hash": "8ee1cdee411e80f264e86cd0e8988971ae1c47301aacee9e5574e7ced2d9bb2b",
-    "updatedAt": "2026-12-08"
+    "hash": "e260653fd66c5827f5ab2ad6e11566202554612fe88124e36132f95d6cb16ad4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-11": {
-    "hash": "c28b0a8280fa9bbcd315a67d251ee692a5dfa8b7eb1b73c9f33ea212936dd71e",
-    "updatedAt": "2026-12-08"
+    "hash": "235842600a7f5d42dacff279e96a54597391ce7034e20589c67159ac3854d349",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-12": {
-    "hash": "02eace95c794eb166588b3923ff681d9f4b1b486e1418864d8d2fa79dd373b6a",
-    "updatedAt": "2026-12-08"
+    "hash": "75edcc37abad8bfc2b1367ed47756a3812cfff37fc6efd64a14a9d1bfb2c11f9",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-13": {
-    "hash": "1e723c6159c0d2b31b27a68170528c6c0b11daefcfb28a88379522b30d203d6c",
-    "updatedAt": "2026-12-08"
+    "hash": "132f0510e9418d3f618a068ef6915457ececc5e0460170c6988e80d69f880321",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-14": {
-    "hash": "f0304926c22db09f4d5b47ab4e84f6877f972d8e426b64fca82796d9937832a3",
-    "updatedAt": "2026-12-08"
+    "hash": "a577a7ab3e3d920ce646bafe28c537f2287a719475a70001e9380bde827971a6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-15": {
-    "hash": "c7a985f757d822f4ba462a467231f103303f474c70304d2986ad2de33df1e462",
-    "updatedAt": "2026-12-08"
+    "hash": "d99325fc189209eddb4e0ba513d19d89f3a5fe0553e0101048b7ec8e567e900b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-16": {
-    "hash": "541432ce3dac7c98a05747fbeaa5858fae30773f5523322edc8f193ea9d2d1a8",
-    "updatedAt": "2026-12-08"
+    "hash": "78d31f06871c492d60944562b7227a49f1204d0ae9fc4b0ff92a2e7fdf6ed65f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-2": {
-    "hash": "65f534307915f1a90616ff529f19af513f282860a0dcb2302ce513c312157e1b",
-    "updatedAt": "2026-12-08"
+    "hash": "69013b0491c3e87e0daa4812ee72e39128b140f8185d01ae57b626064fe3091b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-3": {
-    "hash": "cc4af2a762d6d4805c57ff12e4680f1f99e27a33b465b26a4e23dc7d8e052c0a",
-    "updatedAt": "2026-12-08"
+    "hash": "a47da7c3172c8d04686e3ad49fdc812c54f65ab4828872cad64b5ceedf584866",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-4": {
-    "hash": "0591aabfe7e3e6e6a14605fcc50e59fe9c5387126792644746e8eba0ab025253",
-    "updatedAt": "2026-12-08"
+    "hash": "3e195aaecdbec02a9460369ba3076ee67c5f7c5f1ec377b11f10a91a93b93493",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-5": {
-    "hash": "76e1b15c91ee2637bf5fcbe89189d32d3a3cb062656bee81ab8e4e335bcb16d5",
-    "updatedAt": "2026-12-08"
+    "hash": "060b34f8c0f817e67b195b6dd6dc41db882f335b9a7aace94498f1213b9d3da3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-6": {
-    "hash": "b311a84ccd874da688167f5325ae63c856d4a260c9260a90b4b04a2ff0d23903",
-    "updatedAt": "2026-12-08"
+    "hash": "fbb0ff0e9cd9b60864960560f9ef5878fba333022aaa74f07ce00fe7befd3c8e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-7": {
-    "hash": "4736978b10f9c546acee0d445fd6ea1e0c904e3f1f654086035b614b381d2832",
-    "updatedAt": "2026-12-08"
+    "hash": "cdd2fc3fe185b0db547bc3a3ffc008b8f0a6efa95f8a00899b72676c49083e5d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-8": {
-    "hash": "0bba3816896626eaf4e5801de775d18abf78ab61fa23b4e806c8028f0bd0a047",
-    "updatedAt": "2026-12-08"
+    "hash": "908b83d0359ea730baa2ca9c08ede874ba434c47a216724ccc38af130d7aaf67",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-23-9": {
-    "hash": "7e33eca700114096d1d1b5d2957233361a9070791cbf23df1adbc89c746fc29e",
-    "updatedAt": "2026-12-08"
+    "hash": "e9b35f7130bcee66d12681d0c38038c16a9a20fa7652db191b1c80f001154112",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-24-1": {
-    "hash": "200a867783080f4f9af69286d1e13fb029223d42944802391f6472f9e7e928ea",
-    "updatedAt": "2026-12-08"
+    "hash": "938115f34c384622e6678fafc81e524ac59f7b662e555f4dee2f89e8d6b63582",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-24-2": {
-    "hash": "d31a4ab3f1053e550f460db82ddca6df92e47de5b970f897fd70d0486785d622",
-    "updatedAt": "2026-12-08"
+    "hash": "61160bc8d94b8011e714c6f08a9345dabd5a6d780c4544fcdeacd4ef02179d91",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-24-3": {
-    "hash": "2536eead6a5332dc23678e5acb6b81d37dd470618fd60fc7cc7e9235aa3b6f6f",
-    "updatedAt": "2026-12-08"
+    "hash": "b992e89972fcc0872ced4d37f3a883a6579aa293fcd01cd4c78984fc483830cf",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-24-4": {
-    "hash": "73c250c92e522226fb6153ecceb111bdf5c0c24e5bc4724374daf60139be8841",
-    "updatedAt": "2026-12-08"
+    "hash": "4653693e6bb02730c0b6bb4b76a50e901b8bfc0f8161cc907f4725e9384a54de",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-24-5": {
     "hash": "a33e240ff4531c2eb5788ac32ade59ea39610a5bee4866dc868397412e87beba",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-25-1": {
-    "hash": "4cc3c411d2ecf9697c346209052010ab5cb5a8a34ee17e26d52f5f6d610af1b7",
-    "updatedAt": "2026-12-08"
+    "hash": "906463cc8fee711b820faa4e07f32e7555eb26158910fee3f83a777adb741c44",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-25-2": {
-    "hash": "6b0922e07329912b6eba1e8c4df1be71b1c230d1733f2e9e26b190fc90d87b3f",
-    "updatedAt": "2026-12-08"
+    "hash": "fc2b87427d3ce35b5533cc917b3219bf704f4575fe0b34c3b810ebc50722c76a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-25-3": {
-    "hash": "c51739d361680c58883e454dab53c83c9e853693f2a91c95d5fbe2784381dabe",
-    "updatedAt": "2026-12-08"
+    "hash": "b5d01e32ec5bab6609cb7bc04ffd6dc23f09d87fd86122cfc50cb850a7961982",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-25-4": {
     "hash": "5253aaa1eb0465e7f41a5e620bf8c4d1e178502e0356179ad029e7c11d2fd8c3",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-26-1": {
-    "hash": "16928970a72377d342fb163d4ce9b84ab8acd9c952be6fbf5276f759ce4e1ca7",
-    "updatedAt": "2026-12-08"
+    "hash": "3adf2c0c9ad84c6c872b679d44cb80d22ff3d897919c189695ed9cf44ccb1523",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-26-2": {
-    "hash": "b0a6cfbc186cb7d0554993d050a4e2661a631d7a4e9ee956c367f09ea917b18c",
-    "updatedAt": "2026-12-14"
+    "hash": "b77934e4f6a50b7af18a679812b007a5d38c09494c8a937ee3ad28e0c59de5fd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-26-3": {
-    "hash": "36d58a80119f437f7431a1a354c624841813380a7805c127deb47cbe4550c6a1",
-    "updatedAt": "2026-12-08"
+    "hash": "ba5d0f74402b86c6534a26ecf3c9759494d047378bdadc39022560ec1695563d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-26-4": {
-    "hash": "d030df0ca4193c98de80e891b6a5ba4d938bc39fc5f86f5fa77e01a52429c423",
-    "updatedAt": "2026-12-08"
+    "hash": "280d30eeef4e142f7fa8bfbf64760fbdf8663c1b7c656c0eee49d036d0f43ac8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-26-5": {
-    "hash": "2691da7e1cfd346f56be4680f2e8ff71e9620b3892f8473c13e47efa439931d5",
-    "updatedAt": "2026-12-08"
+    "hash": "8ac5ab9ec5674d4be3b797c276d6535fde8dfcd008fbd715875a3838f5011fc0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-26-6": {
-    "hash": "033bb9600df95d91974e6221f04ebb29fac8f542cdab205631565a35f21f94eb",
-    "updatedAt": "2026-12-08"
+    "hash": "c650e2f5d1747e00163604f3d6f7d0b28b0c811b82d7a3d6946eba9ba71942bd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-1": {
-    "hash": "c30bdaba93fb228578489b26db83b85cf69a13dc999303a8a7b47572360c36cf",
-    "updatedAt": "2026-12-08"
+    "hash": "8fc374f913cbcdb3629fa3e5390c22180d1335bb68ee093b45955000a5a7c339",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-10": {
-    "hash": "7379642f2d2f1097f00ad865178f92084b0de9d41cda7f6281e0b9824e6d1d4e",
-    "updatedAt": "2026-12-08"
+    "hash": "95e22800a501f1f497a711e09c7173d26bc7a3b9851cefdfc398df52263d902b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-11": {
-    "hash": "ce30a460ab30c84e960ac59ca5d3b9bdc01cd49bc29c032192d41e154e26cf95",
-    "updatedAt": "2026-12-08"
+    "hash": "19ed40027b6d9aaf9cb2f67b402b709220071d4818f9d003a758fbfad0b968b1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-12": {
-    "hash": "edf61ae94a7b52cfbb73dcae99d926446a5842b3fb5026ac7a6f9aecf64c587c",
-    "updatedAt": "2026-12-08"
+    "hash": "5e496c0ee2f96fe3816e642657d0aff943b1a291924b35272237b2cbea1d6dd4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-13": {
-    "hash": "0a96661fbcfd89c104faefaaa7b26a94c772238ae0f792a0819fa034edfa8e2a",
-    "updatedAt": "2026-12-08"
+    "hash": "efa0fa0292c5c8cbc54b7690bfec24267fd6a6421aa0b55b4dce70b2f747f6b5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-14": {
-    "hash": "1f687161022fa8918e672b439d63cd7e9f707d859fb926cfb93db436d8313b01",
-    "updatedAt": "2026-12-08"
+    "hash": "fa875f3448c0975a5f2116da615441def9292a286074edcb1e7e5baf259ffc8c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-15": {
-    "hash": "d4b11dd7a80312d50a3a807c41bc2b0f4c7f7bbeea3bb7f15f1d1dc69702dc5b",
-    "updatedAt": "2026-12-08"
+    "hash": "23acd57cfbea0fad00057243b0925b0c1c98eb71c339389d2dc869360e3ea6a1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-16": {
-    "hash": "935e3a453336a7fb3b38dec32878b1aaf7902a3ddf850ee8129b958917657f7b",
-    "updatedAt": "2026-12-08"
+    "hash": "d57d2186602f97f13a7edd27d94222e2eb833b05158877db7eb4219606ab1aa7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-17": {
-    "hash": "2496243ea6357f4e1d9f057ab5c3acf9a883c16af0c5e7df8abb08425ab9efa2",
-    "updatedAt": "2026-12-08"
+    "hash": "194c4354fd361f766edf9dabe5e5947fa13f824e9284a9ca7ab8d603d08f4b7a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-18": {
-    "hash": "bfdfdff0487d31505eec9aa262639662f3b99e4a21de3d67f47362a495d9a880",
-    "updatedAt": "2026-12-08"
+    "hash": "b1cca61b970e1e1c0bb48248a3200d9622b0dadfae3ae984c8f59ec82f732d35",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-19": {
-    "hash": "777439f4c29bff0a96fd5a2e4c5430bd53d9b0eacd54ea5bf396e7990c57b43c",
-    "updatedAt": "2026-12-08"
+    "hash": "8e94c29c7f2bce172a5b2532a123663447143400033280a7f32b2c6818fe4605",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-2": {
-    "hash": "fc8bee2b5ed4882ba8c1df938a3e9c404ef3ae3cc845af4fdfc68765810818a5",
-    "updatedAt": "2026-12-08"
+    "hash": "f6e7d483305ba187d07baebdf608528d699ace4c1535223fb1cf5e239902eaf8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-3": {
-    "hash": "4fdd52c5cd2ae5228984bd31cdaaa5dbfd463292dcf8973b21da8ae0e638516c",
-    "updatedAt": "2026-12-08"
+    "hash": "f76a8491225094f503385297a0aaf709de912226fa34a1907e54d42616ae5bfb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-4": {
-    "hash": "3ad3432fe95fa9f6ae3049eaeca32f5a92422889ae265ddc64466bba9aa8fbb9",
-    "updatedAt": "2026-12-14"
+    "hash": "efc337f56a830ca33daa95ac34570776116263a1d396348c6dd197bb98244379",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-5": {
-    "hash": "5eb0582cf4a6e54d3d7b0d2801604ddc5ea23a91f3f02534851abcb2ee52ecc0",
-    "updatedAt": "2026-12-08"
+    "hash": "fa31ac88e1699de0e689501a21479bc88bf7c5c8476bd273689fe03e9b112cf6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-6": {
-    "hash": "802febf4fa3dba54de33ffb3eb8afcec7a62030a5adebd258bef916f828fec9a",
-    "updatedAt": "2026-12-08"
+    "hash": "d2cd58868d313fd6cce34515e49ec90bf73da2742e89a92b8d115f20f19b0c65",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-7": {
-    "hash": "5cc4ab96d7d93abe0ae3ed998ddca28871dddc9975b6d00155878b98820fbfb2",
-    "updatedAt": "2026-12-08"
+    "hash": "e695fa3d274d04e39d93a476ecd1d4d8ddad9081b330f0583a3486b83e8586a5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-8": {
-    "hash": "895c95e6064926735d02d7b9d2f37c441dca897dc32d06974130ef30b929a1c9",
-    "updatedAt": "2026-12-08"
+    "hash": "a83cae303d99a41dc4509dd7ae05a03d86df50cf581530a6eeb1859ff6a6a4ef",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-27-9": {
-    "hash": "071c39e6032798e4709cd7918d3f2cf503ec1d0ec4128dd349319e558eee3a37",
-    "updatedAt": "2026-12-08"
+    "hash": "41f6282b83fa47b0ecdba2618ceaaf9740d0951d477fad3a5d90a15fc9fcea85",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-1": {
-    "hash": "5eec54171eb437d4a700c1faa70b4fec86e796783429dc7e1fd87e90dfb5e336",
-    "updatedAt": "2026-12-08"
+    "hash": "8349b84c8a330ca1eecdabf61dbaaadaa583bab549ffde32a1c0fce82926d01b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-10": {
-    "hash": "50499b1da48d56d8721ba6a3ef74f854dcbd8a3867cf2fc578b96a1a0114b74f",
-    "updatedAt": "2026-12-08"
+    "hash": "ad59c9d9298a1c2ab0c4b01d6e52d44e503938f6acdce3ab12ff0575744965a9",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-11": {
-    "hash": "ef15a7386ad8ecf6ec826f8871e8e52f413f982834b528596e80a6b98e995b57",
-    "updatedAt": "2026-12-08"
+    "hash": "6d1044808837526a57d794c27f2fbec2c7eb309a2fbddd4a6271c2634d91f9b0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-12": {
-    "hash": "a796f63a5a92f14b1a6b4052cecc5ed7adf6afa58572a253c4504d5c2decd688",
-    "updatedAt": "2026-12-08"
+    "hash": "d73b59d2d0e3c67c230dbb86c5c9afaef1c8b92e4421757f687c2bf39a33fbcd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-2": {
-    "hash": "2ff97d0e6bc2db150eafe99c28a411569034d3158d7033bfbcb8e548b5af247f",
-    "updatedAt": "2026-12-08"
+    "hash": "92da3752f0b2261a16c4932cb10cc6758f04189423c3f67ba2a79340a4491fa0",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-3": {
-    "hash": "6aa73860be7b273a3a3b272eef100890abe3adcb73cf9fa786dc2e24af7cc38a",
-    "updatedAt": "2026-12-14"
+    "hash": "6ff2d54d0234d50c0d177080623a20c50f89019680ead988fac23122147d0ee7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-4": {
-    "hash": "60b2a438832cd868bd4bec1d8e4aebaa19ddfb1e538b12775493b295e64f5201",
-    "updatedAt": "2026-12-14"
+    "hash": "d42699948b7c04abd39ee3200ea1bbe38d4cb910a71d0217a843f14fad1d0ac3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-5": {
-    "hash": "00dfb732d30371712ef95877f74872adbce0ae485fc7a20d31674cecc57a98c9",
-    "updatedAt": "2026-12-08"
+    "hash": "c39a7135b9637d6787e88c168d820bf6237e2f73d200a1102e54b1f9925707dd",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-6": {
-    "hash": "492cc26c8742d1df74ef01c2fe8d78f14aed9470dca4b92515f2fe4191583f26",
-    "updatedAt": "2026-12-08"
+    "hash": "7b1c8006bdf0ee31e937a0d9b2fd32a8c8f2d3a01264e655ebd2f95a39d0e71b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-7": {
-    "hash": "d26a50caa3f666eb2ee83c16a82fef572799c82619c84fc66e4b3599e6a56e10",
-    "updatedAt": "2026-12-08"
+    "hash": "d1a71808d8ae4324e1268a4f5d866241f650f4ae80786c9ccad5a3fac32d75fb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-8": {
-    "hash": "43ce6ca5d3e037ef28e087f310972150d91a72564e2ab978913a1d6bcc7fd153",
-    "updatedAt": "2026-12-08"
+    "hash": "122d113d23cb63f64ac98e35bdc41621183314b56f362edc6ca2618ed0ddcc45",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-28-9": {
-    "hash": "f55da8b1150de682522dd3193c31f76f810de985b6515f731bde9a9c3df983b8",
-    "updatedAt": "2026-12-08"
+    "hash": "18b0042efc86cba61184772b850e449c5262b7a24cd14ffe4c832e6dfcc05263",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-29-1": {
-    "hash": "f626820ad23b22bcbd2523aeb067d2fa0e99cd6afd4fca4d0871128703ea8463",
-    "updatedAt": "2026-12-08"
+    "hash": "719f354ae18843f236f02c966f03a958ca68615245494e028e9c80e474f080c8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-29-2": {
-    "hash": "c26d8eee7e0e422428a1c05f500ed33134c42d7af0ba60e477608b97cede7e91",
-    "updatedAt": "2026-12-08"
+    "hash": "0dcae4a5333cde2ffae2e205cc98447e83668475ea50ffb94873f7a76241f3e1",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-29-3": {
-    "hash": "3a38293b921ca7f754f794e4359ff44081e7b2b18f694ed36739bef46af4334c",
-    "updatedAt": "2026-12-08"
+    "hash": "4f749a4d66f9318c3436f7d2071eae8ad084fb776b0a2efb67feb6ce4a924c21",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-29-4": {
     "hash": "ac8d54147233b8e0953ba1e9807481039086cceb029b3c526f66133a2167852c",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-30-1": {
-    "hash": "537f83cff859f9db853d9ba9a0c68fe16a044641af13e1bf6320800036250968",
-    "updatedAt": "2026-12-08"
+    "hash": "99fdb3f6a54c5ea65d99dd200d38f64aa5e348f0ed4965794c0f03f93c5a2453",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-30-2": {
-    "hash": "48e728ad254e9cd5eab4dd52684f47940ee64181eec018f3e2c2e36226c264b4",
-    "updatedAt": "2026-12-08"
+    "hash": "08cc8d824a13dbd47271af94fa57d2589ea2c1430bcc2960b862ff0dcda61ad6",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-30-3": {
     "hash": "13d5ffdd87c41fe81631e028fdd765213ff5f2e1c706ac11d1c9cc3427ec12e1",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-31-1": {
-    "hash": "5b9319f89057e3a4955bbbb818638c20b8f8dea168c09b1ad70d5a979d544848",
-    "updatedAt": "2026-12-08"
+    "hash": "5da3a8c5ed6a21d2c6b742477cc7f6d58bb4e54eb7e43785df84c3d78621e377",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-31-2": {
-    "hash": "9561eb79b7357a932f1f2b58c18757dd775f1660c013bebeb8b08d55d69dba5d",
-    "updatedAt": "2026-12-08"
+    "hash": "3ae2df87980bdfcee23f3fdc4b78bd9a23adc97e54901ede75285023f9485d03",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-32-1": {
-    "hash": "dff34e6e2fe57e4f003566bece98c5cae2939c3f8d6b54f5e9f99192f0c31203",
-    "updatedAt": "2026-12-08"
+    "hash": "84070e841ac13ea67907e6b101b190a0e40af7f41afa10396a824c3119f0df2f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-32-2": {
-    "hash": "e64c3e8e7fa11499e21ced756bca6ca2124f9c35494b1441622eae9779399cb5",
-    "updatedAt": "2026-12-08"
+    "hash": "0cec3cf75494f5b5d24e5664f0b0aa4ceb647a026c64430eeffd8332d9fb1c7d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-33-1": {
-    "hash": "869e6201a32d487b35e63605b289f8f8dd5582a3a399776c8508fcb9142d02ef",
-    "updatedAt": "2026-12-08"
+    "hash": "0dc7d2e1b219fa82aeff7115014080a7f0e3303fd4442c26723574a5b0b2d9e7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-33-2": {
-    "hash": "95c1d190108fdbbb49ff9941f1cf2dc4ec3b05fdfb9548ad411a6e97d890f32a",
-    "updatedAt": "2026-12-08"
+    "hash": "bbcae2d78295aac607c9ab90b90481154d73262a102c0890d54d2607a2e539e5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-33-3": {
-    "hash": "7ffaea05d6a3acb4e89fe250d8880a9f64e75a552300df79534c9b890f14932c",
-    "updatedAt": "2026-12-08"
+    "hash": "44f2e1b2b70cc427e0f5f108b0ee8211773624e0a847e7686c8637b0a4fbddfc",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-33-4": {
-    "hash": "ffd7fbf6fe680518faab461f2d4200fb81a263001bc9ca027717112ae7e7c229",
-    "updatedAt": "2026-12-08"
+    "hash": "930f669d8db11d09233d4689d2f1e671368441e38eff41c3f2fe0adacc6d58d2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-33-5": {
     "hash": "24ed25b2f276efa79d9a635709e46e11bc923b4d3f1b5f171f3d271c960a76c4",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-34-1": {
-    "hash": "7d8a76e39e91f14b90e7de59d6f9a0833de7469237b4df6ba9c0e787847a280c",
-    "updatedAt": "2026-12-08"
+    "hash": "f43235305b75a12d9a9afb58818481d5fb941eceb039fc5ac0f140a637fc89e4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-2": {
-    "hash": "63c509ae2e62cfc2f081ce9df56c9c7100723da37496d2d2204e4b515840ce25",
-    "updatedAt": "2026-12-08"
+    "hash": "8f45a291afe0f93c4b665350fb39b151b3b1cb332daa0619d7ee8794a7b918a3",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-3": {
-    "hash": "21d6e9fce52aff5b843aff365ff3c18587ec77666cbf32e87eee550381b1ff3b",
-    "updatedAt": "2026-12-08"
+    "hash": "1279792619f96ee0969eb0b909a84a418fda76db799a78f962bbcba289a78f13",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-4": {
-    "hash": "68eb5813d74328f941363ba5e9ae522c1593b834fadef6beea778ea6bbf4668f",
-    "updatedAt": "2026-12-08"
+    "hash": "1f1882d10de98e8f4769edeccc9e95cf3863d2978e678484e30b643d10a99c0b",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-5": {
-    "hash": "8d6698a647752cc28a3c9ee95bceeac917bb8e0093d1c06be12f915cdc14d1a6",
-    "updatedAt": "2026-12-08"
+    "hash": "b8a8e476d995c5d8e79256ceaf2b1ce3e551c4af853a354ad53276e9eea9616c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-6": {
-    "hash": "040adedd78143e6b2f0699f2fb2193962cc2f35f33504b7d25e79da0f947a34e",
-    "updatedAt": "2026-12-08"
+    "hash": "8be6f58a7b5e21e48eba5e2d9804ef6489797fa37ab75a05b4cfe52cd594be78",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-34-7": {
     "hash": "9bbc4087462834e0a25f485cbdff29f0ed5b59511588bb7dd7aa22dc9d194c03",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-35-1": {
-    "hash": "de719f5bc4cf0931a29ce11cbf3699c932415c5ce168666ab89772a749a9020b",
-    "updatedAt": "2026-12-08"
+    "hash": "3af2483afbe529f4b3674fa42f117128bf974a853fe560791d334c679635460c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-35-2": {
-    "hash": "bff478621d20982afc72adb64bb6525929ab852a16f133c234e0241196e61cf0",
-    "updatedAt": "2026-12-08"
+    "hash": "dcef3b4b0fbb1e293338c4f02616926f6f8499f2cb1a72731753f79eb240b0b5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-35-3": {
-    "hash": "9169521dd6064dfd44cdbde2351517fdd985ae6cb56dbe8205a8a74efa4c9b5a",
-    "updatedAt": "2026-12-08"
+    "hash": "7fb27ee5758b19e801b9f5395214feff8ef3bb1b1dd3de5a042418a0779f1cc2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-35-4": {
     "hash": "a993ce745e39f442686a9297bcb94d986fc47092a3f1f3a11296b1cc4e715590",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-36-1": {
-    "hash": "3b8b9a555bb1fe12b8eada690eaab5f04c8aa264ca8208f74015e43fcbc172ef",
-    "updatedAt": "2026-12-08"
+    "hash": "f41b515c574e3c22c4a94784e5fb21d52c12f879642ae91754e44f0c15485920",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-36-2": {
-    "hash": "ac6d7543781be692660dd68ed72ebf08be35ec8eba68fb2b9c9489c06a93bbd1",
-    "updatedAt": "2026-12-08"
+    "hash": "f1b5470e5a9cb03f94c5c3688677da3bc240b0f419c1afe26d71f518924b24e7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-36-3": {
     "hash": "f5e2cb325d292ffc66f349edc9407e34e17eadeccca240026b5db95c6c2794cb",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-37-1": {
-    "hash": "b3d7ff5169e8cafeb192691bca1b2d1a1732d344fbf404851155092cb78c5a98",
-    "updatedAt": "2026-12-08"
+    "hash": "a098adde557c09a615585fcaffc7ab8c461f48fa4b47b2798025857771126171",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-37-2": {
-    "hash": "5af306f578bff9809057531dbefe7a92d9d66ca3f286f09eb5898efecc477799",
-    "updatedAt": "2026-12-08"
+    "hash": "44be03ec3fa18abea22a20d90fabfa2b4cb91ce2de0793a222b4dbffbe5b7945",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-37-3": {
-    "hash": "db853d96954a26cb2b2e934c1ce49d1cadffbfe301e69a629fb7f84b8b8a7fde",
-    "updatedAt": "2026-12-08"
+    "hash": "532d5e55a11a1c15494bb3907861cf6149f336e5bc7c13080adf0c2c43b4660a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-38-1": {
-    "hash": "30864daf5c0d1b8a5c568cba197cca022267f3c0ef98826c99b06101216a00f6",
-    "updatedAt": "2026-12-08"
+    "hash": "1611ee9f0f5c61c579f862183bffd498cb86370c13c6a43302f86e77551a4c73",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-38-2": {
-    "hash": "ccc8bfd2a73683e1a27c593c8d1979a6e16dcaa3d4a94ca47e6a2cc0d6c579fd",
-    "updatedAt": "2026-12-08"
+    "hash": "c67349474f8795d128cd3ba5e40ddbdc65da6ec9f54eb17ce26ae86f4e62df2c",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-38-3": {
-    "hash": "5bea123574c8de9dba9afbc0a89b2e23e34d95212473bb861c1e85345dd06764",
-    "updatedAt": "2026-12-08"
+    "hash": "691f979afbc72ebea9d7bc9a86a7127bca8db68ba1fbe2dd9d21d6081f0734fb",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-38-4": {
     "hash": "659408a64e3d20143881c13b0243821a4eaef38d4c1dbf10d452998908a3db1a",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-39-1": {
-    "hash": "76a8d7249160008852922d1885298dabdd8f945734a97bf7edb3aa24e83d885c",
-    "updatedAt": "2026-12-08"
+    "hash": "5f01f90e2e0d5f4f97573cd53638c74e50c92c4935faf7af583776bf28a89484",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-39-2": {
-    "hash": "6d019bc8b83e1d0fcc64c22ba6056f0a9d9793389c089878a4f63a93cff791f6",
-    "updatedAt": "2026-12-08"
+    "hash": "c5516e1b50146a43bd95dda4904d0a86374e5dca8ab62f1294843ff526ee51dc",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-39-3": {
     "hash": "a0ed7d6f650fcb4607ee4e9c964e2f466b33fa466463b25414dedd4c913b72f9",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-40-1": {
-    "hash": "7edcd22961a0f5222ce101a77e6f2cd221eabe524c83f6ba718c0281b19d8c1d",
-    "updatedAt": "2026-12-08"
+    "hash": "016cf08b37854735a279dc915ea047ba4d8cd6570cc411ef8bcc9df98d51bf5e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-10": {
-    "hash": "1f44c40f5ab610b8e1210e3114678629121de903c272ace3a7c3376c57b74eff",
-    "updatedAt": "2026-12-08"
+    "hash": "db2b67dff3c5161422279a908da31ba4b6eb81ca1b8630f7604984f10a06d2a2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-11": {
-    "hash": "c2c255f98c2dbaaab87d6598d811a23bb81bf4f5180547db30619f31e8b9b260",
-    "updatedAt": "2026-12-08"
+    "hash": "b3390e5090105f57ac48a5e637095619f1e97f78f9c1f5c19569047b934a56a4",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-2": {
-    "hash": "5f5c7fae991654671d8a96e188ffd0e9e09b93a33425d6723db2b9cc254f5cc2",
-    "updatedAt": "2026-12-08"
+    "hash": "c156fd01da8b7d66596c4036be0e3e1a5a542653099ee921b038bd4ee86dcfd7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-3": {
-    "hash": "2640b3f1550fef1de4552333388c673a5ea2f099e00542db87cbc9a0924f733b",
-    "updatedAt": "2026-12-08"
+    "hash": "4d65540293fa2f23faf10d7be27f82c60554da465430eea97fd278fac6c1005d",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-4": {
-    "hash": "5079191086068e3adb483694b3f2f28b3e55a4fb35d52579ba40b0ec41888b8b",
-    "updatedAt": "2026-12-08"
+    "hash": "eecbfc3fb76920b36a90b37bcfa90b42ceb11bd8d3285e34f70d4f8845dec980",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-5": {
-    "hash": "7ccc018340ca59b2fe369e34b4007dd913850a63254471f622c68ac5dfeab8fc",
-    "updatedAt": "2026-12-08"
+    "hash": "247fe2b9aa4fd39dd612a68238a0fa91822b731ca39dc07e9ab56f7a67e88dec",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-6": {
-    "hash": "11d35220fa68f83c7daa83a46d29bb4e7c480184b1c0d3b67832e0611fc672ef",
-    "updatedAt": "2026-12-08"
+    "hash": "a81604c1945fbbb75983209a6fa212ac3daa0e75e5631bdaddcd0e71baf39677",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-7": {
-    "hash": "ceda47793fbbd94877c63fb83b4c162308075996f782611cebb80d39f0cbb37d",
-    "updatedAt": "2026-12-08"
+    "hash": "869fbb86b5b66a3d8608d3250c3a7cdd7291721a624ac614f526625ac91b4aa5",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-8": {
-    "hash": "922976e27c6d98f49f9da2d0f3f37f36e02ea9cc4828687272a655f2b8410068",
-    "updatedAt": "2026-12-08"
+    "hash": "adea228dd02c4bde4da326d2cd5ca64d370a5ab9b32d441bd3217df77e0acf07",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-40-9": {
-    "hash": "31772549ef54f8e292b295fdd69af0842891dd99a17a84040f733a9ece9502e0",
-    "updatedAt": "2026-12-08"
+    "hash": "95c1f6b14c3ba8e9dc8550220aad9481d06d03c7238d8463e56cd5f3ad27f942",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-41-1": {
-    "hash": "9afcd586cab723bbb64622c23e8929f98f56695285a22343e00fca429882ef05",
-    "updatedAt": "2026-12-08"
+    "hash": "fb105d07fefdaeba5810439dadb8d6bdcca320c1e12f9153437560fc8b304f23",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-41-2": {
-    "hash": "9f889ae0934dbe38fc371ba4a88f5b16affaf6dffbcceb9a3310ac26c5fa0632",
-    "updatedAt": "2026-12-08"
+    "hash": "33ca83deb4e53165f156eec5b0526b04495e9a1cbfbe072b0904ac8d112a8307",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-41-3": {
     "hash": "90817622d0dfc9137c776ed880270260b27629a307e960021bd4d8f302496f4f",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-42-1": {
-    "hash": "7972c351bb7bfc556e5fb91acefd0e4872992182a39e4c5d5273a8ffc3bafd53",
-    "updatedAt": "2026-12-08"
+    "hash": "f5356f039da082647f5c407983577c6b73fa2757fcdcb454b87ab1c324c2a017",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-42-2": {
-    "hash": "b8c4e91d5cba40bddf86082a5137a57229be5dbf0bd57d1f32b1cef9e1f98d7d",
-    "updatedAt": "2026-12-08"
+    "hash": "6d0d6e90280b30411350e1707c9c339f84d9b9979d5892c0c55213d000df1390",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-42-3": {
-    "hash": "ab22377e0927abcbd06ef0cb2c316549964ecb42a2c0913080d73cf99c513cfa",
-    "updatedAt": "2026-12-08"
+    "hash": "1c0a517d115e3bd905a9391eb6e99cc16e6695ab2f02b565e5afd41fcc715833",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-42-4": {
     "hash": "474c8531d06dfdd26f4adca7966def9557db604f4c71d73ab77158266cd1dbe6",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-43-1": {
-    "hash": "1f2d2be12ca2f04bc5de66bb2031923a84606a8d6b3f5abe4a7103dd358b0f24",
-    "updatedAt": "2026-12-08"
+    "hash": "acdd086a2a98de2e9940c7f55cfad3da8988fe942bcb8628485780d45a8e7583",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-43-2": {
-    "hash": "4c4984cb1d72ff59abd22609e5e1692ad8d6061c68b6d83bf5a2d06816da85d5",
-    "updatedAt": "2026-12-08"
+    "hash": "ca2176609f228ba8f62f160fe9b6c9d4dd39f768e983e08aafe05ef4f7fd5ae2",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-43-3": {
-    "hash": "bdf3a06d58e2c2c3200517d9b6ed9b1960d85aef9b7c3f4f5d49aa1abd602b1f",
-    "updatedAt": "2026-12-08"
+    "hash": "1843cb283f1661b2a72ccecd8b2b40d16d0d20559694b8d6061d2cb7c7dd8ec7",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-43-4": {
-    "hash": "2d887c83b4fb768d544b8e0d1da736e05bfd429066c3b5e836863045a34e34c7",
-    "updatedAt": "2026-12-08"
+    "hash": "98d463890a4345d0ff9447db9660818f6463f9a9f74d8f993478d29d361d5553",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-43-5": {
     "hash": "be7eba95e79ecb73b2576df0679cc34be92da2ca3fb7b06433039a73bae995bd",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-44-1": {
-    "hash": "e4510fc3cdce82aff6833b9eb9f57166faef84c4ff67e9d6c67065ddebf55293",
-    "updatedAt": "2026-12-08"
+    "hash": "efedb56d1120430ec2558ab75b2ba44b224286a4db5a331647e4673d7312741a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-44-2": {
-    "hash": "70a9b76ae0daf1b4b1d26dd4af265a014debffe13feae09c1612ab61e9080f74",
-    "updatedAt": "2026-12-08"
+    "hash": "aa5596a7e0b0934b7feedb455711866212713429f9b3f0bde8039afa55fdb95a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-44-3": {
-    "hash": "2d1ec47bd1f1356ed2cd86466ea0d8404ec25830a9935b11c968823aefd0af86",
-    "updatedAt": "2026-12-08"
+    "hash": "1be40eb5ee99618630c4522ca8d4c568932942dac1e280a5e46e3fce68c68e86",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-45-1": {
-    "hash": "1d133026da3d7fde8443810a00723de1c0abb521fcc3bf88b84d172ba887958f",
-    "updatedAt": "2026-12-08"
+    "hash": "fe3a50f96dadb52ab011e458bb7226875746f96b96e49c3d478ee7a671940a53",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-45-2": {
-    "hash": "d02265105d0e120f7c811c7542705503e3c5b71bfcac5a4db8bd38d52689744e",
-    "updatedAt": "2026-12-08"
+    "hash": "9c829ec06a5b761365de839183fc2fa572d5565481668b3152e1b9750b57ab11",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-45-3": {
-    "hash": "cc8945e69d0296e706aec7ec45e4fe21456d4d9907d68a3dfe5d98e37da22e32",
-    "updatedAt": "2026-12-14"
+    "hash": "cafcaed3a7ebc96e6d7be356b423c4684a0733e9974e167862fb77c658dd5a80",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-46-1": {
-    "hash": "1f3aac7b316246e31c3a3aeecab8d6d2e9c40875d14456f6d24d0430aa51abcf",
-    "updatedAt": "2026-12-08"
+    "hash": "95219b76c3e33f556ee00b1b3bda35bcddc85fdca4ea8559f1fb446e7ff845ae",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-46-2": {
-    "hash": "4be263f9d2f96c96097376065053881abe30d92f6e0ed1d289fc26d41296d57a",
-    "updatedAt": "2026-12-08"
+    "hash": "603b03a22b9b9306d88175047a1219acac4622a983cd4d3b7d994ab67e93189f",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-46-3": {
-    "hash": "31631a6585ea1783185879ba37d8c846e16b2ff4becc929104db8f1da0f663e4",
-    "updatedAt": "2026-12-08"
+    "hash": "471e33e0e20c4646357c9a63e30563d5dd41fba9a0ded07e62d819499df33602",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-46-4": {
-    "hash": "e535e36dd997d98003bafdbeed3b30793e5ace133594ba8effb043c67bb39a27",
-    "updatedAt": "2026-12-08"
+    "hash": "e52ba275d7f0a4385614943bc72fdc4c87ac521b3b520ae2e69456b436b602f8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-46-5": {
     "hash": "986dcc3bfba86db3bff746eb286d9fc50bbf77f8b2510069ccd65e59d05e085e",
     "updatedAt": "2026-12-08"
   },
   "district:shugiin-47-1": {
-    "hash": "2dce2ed290ced056dc3a00b8ad66dd7e33870b63f992271d8c14e38a359cc7fb",
-    "updatedAt": "2026-12-08"
+    "hash": "b585cf1c60875dbf52248ae31511cacb73b73788985bbb08fbd12b00716f9af8",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-47-2": {
-    "hash": "36c13e261f7202953d411c2ff26eb25aee64b710f6ae171f11d4cec4847cd032",
-    "updatedAt": "2026-12-08"
+    "hash": "94d873cc0e6bde8f504d3419a941ed99f8f3301c2f58802a07eeeb7a3895fa4e",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-47-3": {
-    "hash": "75ec63869e9ae4ea4972c8d977b7181a90c30f55ed204d6c18829b671805e33e",
-    "updatedAt": "2026-12-08"
+    "hash": "821d1273360b7a49f402b1ec63a9c6cc6b973972205972db29a54eb44f462475",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-47-4": {
-    "hash": "c85772ac8c4178808532ab2737271523d9522c4ad50c196d3f2f73c50e2cf839",
-    "updatedAt": "2026-12-08"
+    "hash": "2c55b9cbdb89a8188ce3e828c0a6f4507d6582215697701e816e15b147a9d179",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-chugoku": {
-    "hash": "12dbdb78826965b347801875042890ba8606dbdc6fbe3b27687e4b2b3eff677e",
-    "updatedAt": "2026-12-14"
+    "hash": "47ffe02063570c20374faf19f8fe2c2bf97aae9bc9af924983e1080c4717a6ed",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-hokkaido": {
-    "hash": "afccc55056fe5854eead3896731c15e119b65be4dc2f7fab3a905b3ae17c1863",
-    "updatedAt": "2026-12-14"
+    "hash": "ad5d04991db0f6ffa9dc54c035baecbed9162f6d4d25df4d7f51c753bf406cbf",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-hokuriku-shinetsu": {
-    "hash": "9622a099362d02b8219463b1702b6ff3fa04a2512934f45271773ea716f822e7",
-    "updatedAt": "2026-12-14"
+    "hash": "0c65f8f228bba044c4f80991dec7263d7824488ee1d6d1f1672210ab46bbc704",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-kinki": {
-    "hash": "029a051b20da95b6581f02a28ee41835fc2d723115dc22dede6819adb9b173c0",
-    "updatedAt": "2026-12-14"
+    "hash": "f2f412395e51d0b2e338a518b105719374a6589201ddbe0b1402e6d71cabeb88",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-kita-kanto": {
-    "hash": "25773ffdce3deec223822b2e11a129d807098fd3a1ff05c4a36cb825dde0ccf3",
-    "updatedAt": "2026-12-14"
+    "hash": "30d7beeaad6dfe0a94038b8db0058c1b042ac634f7e64f1af82b99376c9dcfca",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-kyushu": {
-    "hash": "0bcfee1733cc5789c77efa364509d242bcbaf23de294c304a55dbc034dc7ec5e",
-    "updatedAt": "2026-12-14"
+    "hash": "a92a596c32d1e9875d105b1b71b3163d5f032d7c47399cd4112d53c561214832",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-minami-kanto": {
-    "hash": "67cefc18a27aa91ba22020393704c675f777d3df12ea006957e093aeacd4c489",
-    "updatedAt": "2026-12-14"
+    "hash": "3ab6e035643cc8cc0c8ecfa29a315a16ae5178c13fc1d9fb1fdb2f46d53b7007",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-shikoku": {
-    "hash": "56268d404ba36ab0e25ee44cf94529b5e4d91e4e930e3fef59d674f11a2c2d72",
-    "updatedAt": "2026-12-08"
+    "hash": "45d3e09c09935969fd871a6ac1c09c3204911672e4a02f2dbcacb3c880b9a6ba",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-tohoku": {
-    "hash": "dc7880ab51aed60a4d56436431e35b5f72ce363bf5ecd7689a865ae3c6342143",
-    "updatedAt": "2026-12-14"
+    "hash": "207ab99a2751a6b1aa676973c89734115f510db135e8f58b49162e79b3dd790a",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-tokai": {
-    "hash": "36abeffb2d71518c6ee05da1fc7654ac86f0649323778e14fb572b2884a430d2",
-    "updatedAt": "2026-12-08"
+    "hash": "86bc0137cb46c6722adc44490da663bcd46f0917caa8f1e66f4fc94699bb3e10",
+    "updatedAt": "2026-12-16"
   },
   "district:shugiin-block-tokyo": {
-    "hash": "c4ed9d17104e1e6ff4571d671eddf910fd6f77fb6a5c79dd8866d095080d3b6e",
-    "updatedAt": "2026-12-14"
+    "hash": "8672821a7ab50d783f3a84f01351e4eda3a6d8f2a08546ae063de125346bed13",
+    "updatedAt": "2026-12-16"
   },
   "election:election-sangiin-21": {
     "hash": "891314c289c1ec652d99cf56e21db45fea04fe6eb6bad4aa663a88e0152d7b91",
@@ -1772,56 +1772,56 @@
     "updatedAt": "2026-12-07"
   },
   "faction:sangiin-hoshu": {
-    "hash": "c14309b2b5e388d00c3214ebe788935f4736db7602f648f72bd6780664e1a24f",
-    "updatedAt": "2026-12-14"
+    "hash": "61a0540c92dcb3a29439030e742c8e965a93b528482d81f154a76fab41e02ee9",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-independent": {
-    "hash": "1e393f0a8ba24004ffe391e2d6b4f3d2f6dc2a9a905b719ffc62b14f1b22ce32",
-    "updatedAt": "2026-12-14"
+    "hash": "371189dd72ea763830853910589c4ae05eb8eee6471e18eee3649f7bd6f1e312",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-inochi": {
-    "hash": "5f80dc93219caa9ff9e29e8c62efe1a9b6defc8e02f4537dc26786af0443861d",
-    "updatedAt": "2026-12-14"
+    "hash": "bdf41996e8aef45b613cf1a781c10cc5156550ce551792dbc47bc4f80fd0e0da",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-ishin": {
-    "hash": "e376c70fd2182f870ebfb301389a10b5a76c2c2c1342e22d5ce89d543aaccebb",
-    "updatedAt": "2026-12-14"
+    "hash": "68f524521a14d61dbc3a96d1535de1f629cca553dc4d52a9e000d95bd34f6ee9",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-jimin": {
-    "hash": "bcff99f720d662d3acd238b7c3594e67d5a8d9a76fc92df3fe3e9bdd76fed897",
-    "updatedAt": "2026-12-14"
+    "hash": "a33ec0c76df72b9c87e69e2370f32217fd22a2b4e9b4776c4608fbb058248af9",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-kokumin": {
-    "hash": "78bd1a7233b49828441372b0be3588b50b571915be3178e7213c1a6e128aa945",
-    "updatedAt": "2026-12-14"
+    "hash": "8d67c19fc47139aa5378833a6bcc89fcf033e1d51401d820f183d76ca48cfe10",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-komei": {
-    "hash": "623a8ddb8841146e55cd24987ef5f8e759f91319ee15753026fd7d1657cdcceb",
-    "updatedAt": "2026-12-14"
+    "hash": "aa027c2b04a48588d51b3c980cdab0ad0075a1e250ad09d12d3700b1f62dde07",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-kyosan": {
-    "hash": "ae25a81267cd04bd605b3aaebff65a719d51d20cda56402273dc99335f2f337f",
-    "updatedAt": "2026-12-14"
+    "hash": "0c6794fa0d838f0ccb2ed730557ef9fce5399896ea8af6df14401fb6a80d128c",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-mirai": {
-    "hash": "b8d72a5602cce4781d0cb981a462f4b3c62e1f33764e577d0a4b769b3c7dd90d",
-    "updatedAt": "2026-12-14"
+    "hash": "9172a02363a3dbf9c38d30bf1da0dd8b3c3309c8e60f65b3b292621a331f1a54",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-okinawa": {
-    "hash": "a83dc55c6c5341b5e6b52fda17924606d2c2a3ffe56facae23e65cf18b16d1b8",
-    "updatedAt": "2026-12-14"
+    "hash": "ad38a254acaa33ef6da0d2174394719969db7697425f859567125366d865da7d",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-rikken": {
-    "hash": "4b2b6ebfcfad638d0aef94c28801ae4ba85bc3128d4cb703990302d7b5a6f2a6",
-    "updatedAt": "2026-12-14"
+    "hash": "99881a14ab7189e639e145501856bd90f01894334b0a2aaf1729b7855f800546",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-sansei": {
-    "hash": "9292689f49ea2e815f5ba3bc08c3e2e194ff5b7ef08bf324f2ddf50f1a16a5b8",
-    "updatedAt": "2026-12-14"
+    "hash": "2afb1a46694ad9e5e757f8559ca6614442f00a04b829dfb9e989da2ab697f58a",
+    "updatedAt": "2026-12-16"
   },
   "faction:sangiin-shamin": {
-    "hash": "2e7756b880332c077ba90899b67557a06670a43385482ed7dc9abd4c5adc8ba3",
-    "updatedAt": "2026-12-14"
+    "hash": "ef12a546469f35f43f41a2bfe7d4300ede79dcd537986bb9ccc9fafb61c03cb9",
+    "updatedAt": "2026-12-16"
   },
   "faction:shugiin-chudo": {
     "hash": "6cd576763c8238ead2c0be6394b94d864b4425fb0cb66567ab956c104afb0fb0",
@@ -1884,8 +1884,8 @@
     "updatedAt": "2026-12-15"
   },
   "member:m103": {
-    "hash": "7e78af757adcf64bb0a6f7eb9076e82240721fccca0256facf2fa1fb73c39c92",
-    "updatedAt": "2026-12-08"
+    "hash": "55796ae9c8dda06fd63a14cef39a4f4b65fec77e16dc218bcbcdb77ba333f094",
+    "updatedAt": "2026-12-16"
   },
   "member:m104": {
     "hash": "4728960623815883e5cdb82882d01699272b9c8c2f545c39db9763197be97dee",
@@ -1904,8 +1904,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m108": {
-    "hash": "e1df047a4937d88d32375500f660ce7123c530d773d9071d581e25fb558eca7c",
-    "updatedAt": "2026-12-08"
+    "hash": "038cbd912a028a2b3fd7b9ee56f85fc44a10d6a487e985f863cd73899bf6ffdc",
+    "updatedAt": "2026-12-16"
   },
   "member:m109": {
     "hash": "95bdb5054851ae9af7ab6d17af6743a817b69a144b3f26fa00454c1084f2f52b",
@@ -1920,28 +1920,28 @@
     "updatedAt": "2026-12-08"
   },
   "member:m111": {
-    "hash": "fdc2e27bb90823590843ebd5d19a8ac36dca5e21e139684b80c6d2a00a8d596c",
-    "updatedAt": "2026-12-08"
+    "hash": "b4115ff045eeffa143a2380537f1df180bbd0314c4d256ae5de572c30686103f",
+    "updatedAt": "2026-12-16"
   },
   "member:m112": {
     "hash": "7830d4ea036b5d9554c1c0cee8028d934d93048d870d628246651b1946ae5660",
     "updatedAt": "2026-12-08"
   },
   "member:m113": {
-    "hash": "c685552bc9ddde6de03bb03d9a608b8d4666f70f839a99aafb531b106c8312b1",
-    "updatedAt": "2026-12-08"
+    "hash": "6f879656a9a7f01a363ac76b71c4c5f46baaa4cd2a00cc56e92c9f66b65b6f4c",
+    "updatedAt": "2026-12-16"
   },
   "member:m114": {
     "hash": "231fd13dc20cacfc8797bf7ed9532210005ad99b7fc0f945ef5aec845c0ae24a",
     "updatedAt": "2026-12-08"
   },
   "member:m115": {
-    "hash": "41be6390a24fae13b0ef12ebee7f47aaf546a70fd35ebe2b84c2242633bed723",
-    "updatedAt": "2026-12-08"
+    "hash": "809e612f27609855bc3fe31108461af2c0b2ef92499548a028b76cd95f68a7cf",
+    "updatedAt": "2026-12-16"
   },
   "member:m116": {
-    "hash": "2f04678068dfb27ef7b837cf685793cee764db118449a6f0baa438dcbc2d54b8",
-    "updatedAt": "2026-12-08"
+    "hash": "8e1dc3b3273d04c19c24b56d2a5f18c0c5b91138c6694b0338a8795e2dceca23",
+    "updatedAt": "2026-12-16"
   },
   "member:m117": {
     "hash": "e569bb89b4b996bf606cc17a3cf370bebab2d0752b6cf5564675d6105acc6092",
@@ -1968,8 +1968,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m122": {
-    "hash": "b3ddcfc3dd86a43caa32aae676f6cdf252eb86e7a109d3508404a2218cee7a89",
-    "updatedAt": "2026-12-08"
+    "hash": "f25bacc70d2632e93dbde51b29de45ec4c3b0806b348573b210c7602c2386988",
+    "updatedAt": "2026-12-16"
   },
   "member:m123": {
     "hash": "5bec5bf5cabe4060da44a736d65682e32d7c29fd26400fefbef6dd2bbbab6d4a",
@@ -1980,20 +1980,20 @@
     "updatedAt": "2026-12-08"
   },
   "member:m125": {
-    "hash": "bf255e455b71870f8b07d9532370d51567e2ef977563673f2144c035132bc611",
-    "updatedAt": "2026-12-08"
+    "hash": "2bf286c7fc1098f173d17920bac5e91c41b5f6a3cf83085de1ac650d0be9bb47",
+    "updatedAt": "2026-12-16"
   },
   "member:m126": {
     "hash": "6beb0f86bb322ac7d70bebcc4c730fecacf0ea2ad85e214480f371d2e36cc7de",
     "updatedAt": "2026-12-08"
   },
   "member:m127": {
-    "hash": "a2b3a86ed0a8853194eed335bfab31febdc080dde0a558e77d33ab2d37a21b0a",
-    "updatedAt": "2026-12-08"
+    "hash": "f032c2c360760f4eaaedce01d978d73b9c7281365313f447ea802bbb5b1e4378",
+    "updatedAt": "2026-12-16"
   },
   "member:m128": {
-    "hash": "78d8916c30e1b06e54ce71a5f58681710cf82b7b7d696cd3d66f4fb82c3e560b",
-    "updatedAt": "2026-12-08"
+    "hash": "d65784afdf76b330ae0090c8989b731721691caa061e1bf4d38acc613601f86e",
+    "updatedAt": "2026-12-16"
   },
   "member:m129": {
     "hash": "1e35d8b79c5dd3b7eac21cc7cb78b5a398d35762eaa6b0ddb68c045d5a058b75",
@@ -2004,8 +2004,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m130": {
-    "hash": "a813a808368bd4270451bd8c4be7b37e1450b09bf78bfc31f5a02e5e60f7a7c8",
-    "updatedAt": "2026-12-08"
+    "hash": "77c9a65ba1b2aa880b99197df8fe0fa075b101901e63ce70edadc592146f550d",
+    "updatedAt": "2026-12-16"
   },
   "member:m131": {
     "hash": "4d4bc1e2b010a059f602aa6c342459c6a89c0bdaa603ceeb8741840e2d317fb0",
@@ -2024,20 +2024,20 @@
     "updatedAt": "2026-12-08"
   },
   "member:m135": {
-    "hash": "a7e0a7d4c852a0eebd1e8dbfbfc1d86b3282eada518c80facbd292223bd12a66",
-    "updatedAt": "2026-12-08"
+    "hash": "2bb1e72e4bd38f01d8f4a7073c14e5a521b5cb2d620fb0a6047c75e056a28e00",
+    "updatedAt": "2026-12-16"
   },
   "member:m136": {
-    "hash": "8059f6df001c3655c1c4c1da76ef1436e6a06cc0fd29a92d3fd0c16d2d5bdd57",
-    "updatedAt": "2026-12-08"
+    "hash": "f30ed8abb870e17a27ddd20dc8af6d3313f7dbf053ae5a0f925072e781af39ea",
+    "updatedAt": "2026-12-16"
   },
   "member:m137": {
-    "hash": "90d4bd84d42b7199bb6baababb62e234ea9a6e7b1e5a58f1a68cd39669709f2c",
-    "updatedAt": "2026-12-08"
+    "hash": "a8b054f4e2446b252d12efc7332926daf35cf4423af743df130c365811478a49",
+    "updatedAt": "2026-12-16"
   },
   "member:m138": {
-    "hash": "eb8270b192f7a6800574236d3fe1ff80045c169d2e2480193ced3d726acb11fe",
-    "updatedAt": "2026-12-08"
+    "hash": "6b598c491c0036726cc4b70d65af26daa920935fd467b381f7f8522325ec7a6d",
+    "updatedAt": "2026-12-16"
   },
   "member:m139": {
     "hash": "545b5b41134eba222e265bc7e58d3f4177a6d35e6119cfed19a3b7ec699ee8ee",
@@ -2076,8 +2076,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m147": {
-    "hash": "aad9ecb6601fde8feb40aa1b3be7d81791defcf7f27c28d49bf8fe9f88596c45",
-    "updatedAt": "2026-12-08"
+    "hash": "9ff37618cf03a4ef42a1df973a02c4b0deda2bbb1e1226fd0fa41d76e7ab9dfb",
+    "updatedAt": "2026-12-16"
   },
   "member:m148": {
     "hash": "eb8cc9c66e386d1b6c8584002b85106244f151b9628f257d8018dcea7649e71c",
@@ -2092,8 +2092,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m150": {
-    "hash": "aac995c5a628948ad63b852290f3a5949639d36a40073888ac983cbb7a63c8ee",
-    "updatedAt": "2026-12-08"
+    "hash": "57e04b553874a97b1da135fab0108256c80d23160f8954e0802418d54435ce52",
+    "updatedAt": "2026-12-16"
   },
   "member:m151": {
     "hash": "c5aaaf5f16db85e3d14b49f062b102d54ca0495ba595d3df3138611e7ac5b58f",
@@ -2104,12 +2104,12 @@
     "updatedAt": "2026-12-08"
   },
   "member:m153": {
-    "hash": "aaf4685a5c1942fdee3380897613d2181f44a6c4b097ce0a35fb196225a15395",
-    "updatedAt": "2026-12-08"
+    "hash": "4f9e85ad43d55d048899ee81b1730dd77989d4b84fabc039838254ed0488b224",
+    "updatedAt": "2026-12-16"
   },
   "member:m154": {
-    "hash": "772d7d32113230c1310def6f5bf8584b815fc8a850f78f256ac6b36ed15ea682",
-    "updatedAt": "2026-12-08"
+    "hash": "cb939a7c8927647603625da655e8cd404263af19c9e4690aa2f8f0dc6db81f7e",
+    "updatedAt": "2026-12-16"
   },
   "member:m155": {
     "hash": "93390ea848189cc18a2435f89967f03fdadb8019e2dc72aadae0e36921f007d3",
@@ -2140,8 +2140,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m161": {
-    "hash": "7e28973dcbf695b3d7cd6eed9e6d1b32b17990540f211584c817a68bd4273d8d",
-    "updatedAt": "2026-12-08"
+    "hash": "f4e75c4097cbf02ffbc2d1116ce3488275cf9b4851e8cf447128ffe02a9f281e",
+    "updatedAt": "2026-12-16"
   },
   "member:m162": {
     "hash": "423dfc5905da24dcae9d2644bd2e118d8451fdbaa2d1d46865103a872e917132",
@@ -2188,8 +2188,8 @@
     "updatedAt": "2026-12-08"
   },
   "member:m172": {
-    "hash": "bdd869bfe8ad952dbd7a126553590a57f775a5b45c61bf336d2217bf5ded7e8a",
-    "updatedAt": "2026-12-08"
+    "hash": "90ef6262f3ed6b57fd578f5d7d9389a4bd5dbca1badb35b73d12c88d756eee6b",
+    "updatedAt": "2026-12-16"
   },
   "member:m173": {
     "hash": "8d4775b679e557c70e95c5620a8bc96230f9ff0b237811ffced71b76de95f97d",
@@ -2208,24 +2208,24 @@
     "updatedAt": "2026-12-08"
   },
   "member:m177": {
-    "hash": "9d3f369e37441080339b3d2551f550308bc80dc42469c06e6d251dbc9f4c33dd",
-    "updatedAt": "2026-12-08"
+    "hash": "fce17b22481f57131de643068870449f1e3a520b8ff9c22af9894c3bf01618ef",
+    "updatedAt": "2026-12-16"
   },
   "member:m178": {
     "hash": "deacf6a50ea5c28258dbab7e146a7a6a20e2841e7d2b259636a5d974370ebd3d",
     "updatedAt": "2026-12-08"
   },
   "member:m179": {
-    "hash": "9972fbb300d54a809f0cf3cbc5fd55a77372519773784f00dc111d81191f8489",
-    "updatedAt": "2026-12-08"
+    "hash": "5469984d67e86cc466df140a9e7bdc4f6af6dbfc7c98c0416bd2b61cde8d708a",
+    "updatedAt": "2026-12-16"
   },
   "member:m18": {
     "hash": "cf9b5b7a7cd04b6be245f8cf08af53be4f63bcf6c50cb13258b8a99f9979b459",
     "updatedAt": "2026-12-08"
   },
   "member:m180": {
-    "hash": "bb75254e6917a501e8f0a1fb2c71d601d8ba880036be4fe41621f3e40a6ad081",
-    "updatedAt": "2026-12-08"
+    "hash": "c26921e82eab9acaacd70f73ebeef5929339ccbedd6fcc35db3ea21db0a2d756",
+    "updatedAt": "2026-12-16"
   },
   "member:m181": {
     "hash": "7929440727280779fdb3ebd8e38a2c0b235861df2bcc17d51bc85fe4dfd898fa",
@@ -3932,8 +3932,8 @@
     "updatedAt": "2026-12-12"
   },
   "member:m565": {
-    "hash": "5b79dc7e6df89deb6e2f92b864b7f11ef73c39aaa8cfdb2b524c412edf4a6182",
-    "updatedAt": "2026-12-12"
+    "hash": "09be208c1fbc697e8e65a0bb9778dcde39499b852ad261422cda7471a68868d5",
+    "updatedAt": "2026-12-16"
   },
   "member:m566": {
     "hash": "0c7eea65b3db13f98a3ffec7c59f81d765da315cdd79b0e03360eb586bcf5cce",
@@ -4004,8 +4004,8 @@
     "updatedAt": "2026-12-12"
   },
   "member:m581": {
-    "hash": "2a943dc65723b7cc07b3f19851651d3baf9846e1e20206f00fdba28d4b1873f3",
-    "updatedAt": "2026-12-13"
+    "hash": "53205baa922100984a15749ed1d2583fcae4d3de790cda84fdece0eefd8b988d",
+    "updatedAt": "2026-12-16"
   },
   "member:m582": {
     "hash": "87f4dac7e9884ba2dbf9a8018827030d1a7b4d862227607ed99ea2089e41c73a",
@@ -4204,8 +4204,8 @@
     "updatedAt": "2026-12-13"
   },
   "member:m626": {
-    "hash": "33d6bb7e346664669d8fc94da43e193a8665d10d3de8abb2e41fae8bde97fc24",
-    "updatedAt": "2026-12-13"
+    "hash": "8a6f1914046195791377cbad60ed43ecc47000eb9da6e9e35c1f069a2e7a4066",
+    "updatedAt": "2026-12-16"
   },
   "member:m627": {
     "hash": "f1c58443d39ebf9f27d73b4038c52956759dc05b303cab87de3a355c4bb6aaaa",
@@ -4296,8 +4296,8 @@
     "updatedAt": "2026-12-13"
   },
   "member:m647": {
-    "hash": "82d73843aa8f7c1e361da08fefaa6b96a720b2cad8f5df55a1bfa154643ba514",
-    "updatedAt": "2026-12-13"
+    "hash": "d31cb5caf7ad66e34a63d14e0fc3c39a9fc050da41d52f895165f6b6ec40301d",
+    "updatedAt": "2026-12-16"
   },
   "member:m648": {
     "hash": "598dcfb33f37a4a3e5029698bff495db826245c16aeb9a65e00b2c77503fbeed",
