@@ -419,11 +419,20 @@ const titled = (node: LawNode, title: string): LawNode => {
   return node;
 };
 /** 附則の経過措置の登録から、使われ始めた日を決める。登録がなければ止める */
-const applied = (label: string, s: Omit<Since, "applied">, part: LawPart): Application => {
+const applied = (
+  label: string,
+  s: Omit<Since, "applied">,
+  part: LawPart,
+  unreadable: LawRevision[] = [],
+): Application => {
   const a = applicationOf(s.lawNum, part);
   check(
     a !== null,
-    `${label}：${s.lawTitle}（${s.lawNum}、${s.date} 施行）の附則の経過措置を確かめていない。いつの選挙から使われるかを附則で確かめ、REVIEWED_APPLICATIONS に登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。まだ使われていない改正なら、いまの議員が選ばれた区割り・定数は前の版のほうなので、取り込み方も見直す`,
+    `${label}：${s.lawTitle}（${s.lawNum}、${s.date} 施行）の附則の経過措置を確かめていない。いつの選挙から使われるかを附則で確かめ、REVIEWED_APPLICATIONS に登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。まだ使われていない改正なら、いまの議員が選ばれた区割り・定数は前の版のほうなので、取り込み方も見直す${
+      unreadable.length > 0
+        ? `。読めなかった版がある（${unreadable.map((r) => r.law_revision_id).join("、")}）ので、この改正で変わったのではないかもしれない。登録する前に、取り込み直して確かめる`
+        : ""
+    }`,
   );
   return a ?? { from: s.date, electionId: null, note: "未確認" };
 };
@@ -447,11 +456,15 @@ const sinceOf = async (
     lawTitle: s.amendment_law_title,
     lawNum: s.amendment_law_num,
   };
-  const result: Since = { ...law, applied: applied(label, law, part) };
+  // 施行前の版が読めなくても、いつの改正で今の内容になったかには関係しない
+  const unreadable = r.unreadable.filter((u) => !r.upcoming.includes(u));
+  const result: Since = { ...law, applied: applied(label, law, part, unreadable) };
   console.log(`${label}：${sinceNote("今の内容", result)}`);
   for (const u of r.upcoming) {
-    console.log(
-      `  ！ 施行前の改正で変わる：${u.amendment_law_title}（${u.amendment_law_num}、施行 ${u.amendment_enforcement_date ?? "未定"}）`,
+    reviewNotes.push(
+      r.unreadable.includes(u)
+        ? `公職選挙法の${label}：施行前の版（${u.law_revision_id}）を読めず、変わるかを確かめられない`
+        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ?? "日付は未定"}施行）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめ、初めて使われる選挙まで前の版を使い続ける取り込み方を用意する`,
     );
   }
   return result;

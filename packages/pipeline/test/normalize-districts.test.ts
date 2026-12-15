@@ -36,13 +36,23 @@ const rev = (id: string, date: string | null, status = "PreviousEnforced"): LawR
 });
 
 describe("附則の経過措置の登録（#49）", () => {
+  // 附則を読んで確かめた値。変えるときは、附則と選挙の期日を確かめ直す
+  it("登録した表（改正法の番号・部分・使われ始めた日・初めて使われた選挙）", () => {
+    const rows = Object.entries(REVIEWED_APPLICATIONS).flatMap(([lawNum, parts]) =>
+      Object.entries(parts).map(([part, a]) => [lawNum, part, a.from, a.electionId]),
+    );
+    expect(rows).toEqual([
+      ["平成二十八年法律第四十九号", "shugiinSeats", "2017-10-22", "election-shugiin-48"],
+      ["平成三十年法律第七十五号", "councillor", "2019-07-21", "election-sangiin-25"],
+      ["平成三十年法律第七十五号", "nationalPr", "2019-07-21", "election-sangiin-25"],
+      ["平成三十年法律第七十五号", "sangiinSeats", "2022-07-26", null],
+      ["令和四年法律第八十九号", "singles", "2024-10-27", "election-shugiin-50"],
+      ["令和四年法律第八十九号", "blocks", "2024-10-27", "election-shugiin-50"],
+    ]);
+  });
+
   it("改正法の番号と部分で引く。登録がなければ null（取り込みを止める）", () => {
     expect(applicationOf("令和四年法律第八十九号", "singles")?.from).toBe("2024-10-27");
-    // 参議院の定数は、選挙ではなく附則の日付で決まる（2022-07-25 までは245人）
-    expect(applicationOf("平成三十年法律第七十五号", "sangiinSeats")).toMatchObject({
-      from: "2022-07-26",
-      electionId: null,
-    });
     expect(applicationOf("平成三十年法律第七十五号", "singles")).toBeNull();
     expect(applicationOf("架空第一号", "singles")).toBeNull();
     expect(applicationOf(null, "singles")).toBeNull();
@@ -97,6 +107,8 @@ describe("法令のその部分が今の内容になった改正", () => {
       return "X";
     });
     expect(broken.since.law_revision_id).toBe("d");
+    expect(broken.unreadable.map((x) => x.law_revision_id)).toEqual(["c"]);
+    expect(same.unreadable).toEqual([]);
   });
   it("施行済みの版が新しい順でなければ止める", async () => {
     const bad = [rev("d", "2026-01-01", "CurrentEnforced"), rev("x", "2027-01-01")];

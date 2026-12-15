@@ -69,10 +69,10 @@ describe("出典の取得日", () => {
 
 describe("院", () => {
   it("第四条の定数と内訳。始まりは、施行日ではなく定数がその人数になった日", () => {
-    const since = (from: string) => ({
+    const since = (from: string, lawNum: string) => ({
       date: "2019-12-01",
       lawTitle: "架空の改正法",
-      lawNum: "架空第一号",
+      lawNum,
       applied: { from, electionId: null, note: `附則により、${from}から` },
     });
     const chambers = kokkaiChambers(
@@ -80,7 +80,7 @@ describe("院", () => {
         shugiin: { total: 10, singleMember: 6, pr: 4 },
         sangiin: { total: 8, pr: 3, prefectural: 5 },
       },
-      { shugiin: since("2020-01-01"), sangiin: since("2021-01-01") },
+      { shugiin: since("2020-01-01", "架空第一号"), sangiin: since("2021-01-01", "架空第二号") },
       "src-law",
     );
     for (const c of chambers) expect(Chamber.safeParse(c).success).toBe(true);
@@ -90,7 +90,11 @@ describe("院", () => {
       locator: "第四条第一項",
       note: "定数は架空の改正法（架空第一号）による（2019-12-01施行。附則により、2020-01-01から）",
     });
-    expect(chambers[1]?.seatCounts[0]?.value?.from).toBe("2021-01-01");
+    expect(chambers[1]?.seatCounts[0]).toMatchObject({
+      value: { from: "2021-01-01", total: 8 },
+      locator: "第四条第二項",
+      note: "定数は架空の改正法（架空第二号）による（2019-12-01施行。附則により、2021-01-01から）",
+    });
     expect(chambers[1]?.seatCounts[0]?.value?.breakdown).toEqual([
       { kind: "councillor-prefectural", count: 5 },
       { kind: "councillor-national-pr", count: 3 },
