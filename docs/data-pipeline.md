@@ -83,9 +83,9 @@
 - 登録は、その院の一覧から外れたあとにする。一覧にまだ載っているうちに参議院の在職を登録すると、衆議院の側が同じ ID につながり、参議院の側に新しい ID が付く（知らせが出るので、マージせずに、参議院の一覧から外れるのを待つ）。
 - 参議院を取得しない晩（日中に始まった取り込み）に、登録した人が衆議院の一覧に載っていたら止める。参議院の一覧を見ないと在職を終わらせられず、両院で在職中になるため。夜間の取り込みまで待つ。
 - 同じ人に2つの ID が付いてしまったとき、ID を1つにまとめる手順（前からの ID を残す）：
-  1. あとから付いた ID（例 `m711`）のデータを `data/normalized/` から除く：`people/m711.json`、在職（`memberships.json`）、役職（`roles.json`）、発言件数（`speech-stats.json`）、その人だけの出典（`src-shugiin-profile-m711`・`src-ndl-speech-m711` など）。候補者ごとの結果・資金管理団体にその ID があれば、候補者は `personId` を null に、団体は除く。`manifest.json` の `lastPersonNumber` は減らさない（ID を使い回さない）。
-  2. 前からの ID の、外れた院の在職を `data/curated/departures/` に登録する。
-  3. `pnpm data:lastmod data/normalized` と `pnpm data:validate data/normalized` を動かし、Pull Request にする。マージした次の晩に、前からの ID につながる。
+  1. あとから付いた ID（例 `m711`）のデータを `data/normalized/` から除く：`people/m711.json`、在職（`memberships.json`）、役職（`roles.json`）、発言件数（`speech-stats.json`）、その人だけの出典（`src-shugiin-profile-m711`・`src-ndl-speech-m711` など）。候補者ごとの結果・資金管理団体・収支報告書の読み取り結果（`fund-reports.json`）・政党への所属（`party-memberships.json`）にその ID があれば、候補者は `personId` を null に、ほかは除く。残っていれば、手順3のデータの検証で分かる。`manifest.json` の `lastPersonNumber` は減らさない（ID を使い回さない）。
+  2. 前からの ID の、外れた院の在職を `data/curated/departures/` に登録する。あとから付いた ID に `data/curated/` の登録（世襲・会議録での読み・在職の終わり）があれば、前からの ID に付け替える（データの検証では気づけず、残っていると次の晩の取り込みが止まる）。
+  3. `pnpm data:lastmod data/normalized` と `pnpm data:validate data/normalized` を動かし、Pull Request にする。マージした次の晩に、前からの ID につながる。新しい院での会派の所属・役職の「確かめた日」と、繰上当選・補欠選挙の人の在職の始まり（発言件数を数え始める日）は、つながった晩の日になる。あとから付いた ID で確かめた日に戻すなら、その晩の Pull Request で直す。
   4. あとから付いた ID のページを公開していたら、`apps/web/public/_redirects` に 301 の転送を足す（つながったあとの URL が分かってから）。
 - 議員一覧で確かめた日（在職の終わり、繰上当選・補欠選挙の在職の始まり、会派の変化）は、一覧の「〇日現在」。ただし、前の版の一覧を初めて取得した日より前の日付なら、今回の取得日を使い、注記に「〇日取得」と書く（`listConfirmedOn`。衆議院の一覧は、日付が何か月も変わらないことがある）。
 - 元議員の世襲は、いまの議員と同じく毎晩「まだ登録していない」に戻してから登録を反映する。元議員が使う出典は、そのあとの記録から集める（`sourcesFor`）。

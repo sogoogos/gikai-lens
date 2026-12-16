@@ -285,7 +285,7 @@ export function buildFormerMembers(input: FormerMembersInput): FormerMembers {
       const who = `議員一覧から外れた ${p.name.value}（${p.id}）と、新しく載った ${n.name.value}`;
       if (registeredIds.has(m.id))
         notes.push(
-          `${who}（${n.id}）は、同じ人かもしれないが、${p.name.value} の在職の終わりが登録されているので、別の人として進めた。院を移った同じ人なら、マージせずに、氏名・ふりがな・生年が両院の資料で合っているかを確かめる（合わないので、同じ ID につながらなかった）`,
+          `${who}（${n.id}）は、同じ人かもしれないが、${p.name.value} の在職の終わりが登録されているので、別の人として進めた。院を移った同じ人なら、マージせずに、main の data/normalized/people/${p.id}.json のふりがなと生年を新しい院の資料の書き方に直して pnpm data:lastmod data/normalized を動かす（どちらかが合わないので、同じ ID につながらなかった）。次の晩に同じ ID につながる`,
         );
       else
         problems.push(
