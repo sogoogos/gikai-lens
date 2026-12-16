@@ -3,7 +3,7 @@ import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DataDownloads from "../../components/DataDownloads.astro";
 import DataTerms from "../../components/DataTerms.astro";
 import EntityPage from "../../components/EntityPage.astro";
-import { isSample, refDate } from "../../lib/data.ts";
+import { isSample, partyDataPending, refDate } from "../../lib/data.ts";
 import { dataFiles, dataFileUpdatedAt, sourceGroupsOf } from "../../lib/data-download.ts";
 import { COMMON_CSV_COLUMNS } from "../../lib/data-files.ts";
 import { formatDate, formatNumber } from "../../lib/format.ts";
@@ -81,7 +81,8 @@ const updatedAt = dataFiles.map(dataFileUpdatedAt).sort().at(-1) ?? null;
   <section class="card text" aria-labelledby="left">
     <h2 id="left" class="card-title">入れていないもの</h2>
     <ul>
-      <li>サイトで準備中の項目（世襲・政治資金・政党への所属）と、値がまだない項目（性別・本人申告の特徴）。</li>
+      <li>サイトで準備中の項目（世襲・政治資金）と、値がまだない項目（性別・本人申告の特徴）。</li>
+      <li>政党への所属と政党の役職（代表者）。{partyDataPending ? "サイトでも準備中です。" : "利用条件を問い合わせている政党があるためです。議員のページと政党のページでは見られます。"}</li>
       <li>直近の総選挙の小選挙区で落選した候補者のうち、比例復活でも、いまの国会議員でもない人の結果。多くはいまは私人のためです。過去の回で当選した人は、その回の行には入っています。</li>
       <li>郵便番号と選挙区の対応。大きいので、あとから足す予定です。<a href={urls.area()}>郵便番号から調べる</a>ページは使えます。</li>
     </ul>

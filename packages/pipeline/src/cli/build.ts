@@ -6,7 +6,7 @@
  *   衆議院の委員会と役職：衆議院のウェブサイト（委員名簿。議長・副議長は議員プロフィールの見出しから）
  *   内閣の役職：首相官邸のウェブサイト（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官の名簿）
  *   国会議員の発言件数：国会会議録検索システムの検索用 API（議員ごとに7日ごと。決定事項24）
- *   政党への所属：政党の公式サイトの所属国会議員の一覧（決定事項33。利用条件の問い合わせの返事がそろうまでは取得しない）
+ *   政党への所属：政党の公式サイトの所属国会議員の一覧（決定事項33・40）
  *   pnpm data:build
  * 結果は data/normalized/ に、サイトが読む形で書き出す（--out で別の場所に。例 --out data/work/normalized）。
  * --prev <dir>：前回のデータ（既定 data/normalized）。人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ。
@@ -867,7 +867,7 @@ const fundReportSourceIds = new Set(fundReports.map((r) => r.sourceId));
 const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSourceIds.has(s.id));
 
 // 10e. 政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ。決定事項33）。
-//      利用条件の問い合わせの返事を待っている党があるあいだは取得しない。失敗しても止めず、前回のデータのまま進む
+//      失敗しても止めず、前回のデータのまま進む（決定事項40。返事を待つと決めた党があれば、どの党も取得しない）
 console.log("\n政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ）：");
 const party = await buildPartyListsOrKeepPrevious(
   fetcher,
