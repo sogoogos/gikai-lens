@@ -3,6 +3,7 @@
  * 取得の条件は docs/plan.md の決定事項32（決定事項19と同じ条件。同じホストへの間隔は3秒以上。夜間の取り込みだけで取得する）。
  * 議員個人の紹介ページは、一覧の内容が前回と同じ議員は議員ごとに週1回だけ取得する（衆議院と同じ）。
  */
+import { electedYearsOf } from "@gikai-lens/core";
 import type {
   Committee,
   District,
@@ -127,6 +128,31 @@ export function pendingCouncillorProfiles(
   return out;
 }
 
+/**
+ * 紹介ページを取得しない日に、前回のデータから作る紹介ページの内容（出典の中身のハッシュが、取得した日と同じになるように）。
+ * 当選した年をまだ取り込んでいなければ空（決定事項39）
+ */
+export function previousCouncillorProfile(
+  m: Pick<ListedCouncillor, "name" | "nameKana" | "termEnds">,
+  p: Pick<Person, "birthDate" | "exBureaucrat">,
+  ms: Pick<Membership, "electedIn">,
+  timesElected: number,
+  factionName: string,
+): CouncillorProfile {
+  return {
+    name: m.name,
+    nameKana: m.nameKana,
+    factionName,
+    electionKind: "通常選挙",
+    electedFrom: "",
+    electedYears: electedYearsOf(ms.electedIn?.value),
+    timesElected,
+    termEnds: m.termEnds,
+    birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
+    ministries: p.exBureaucrat.value?.organizations ?? null,
+  };
+}
+
 export async function buildSangiinFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
@@ -221,18 +247,7 @@ export async function buildSangiinFromSite(
     if (!same) return null;
     return {
       url: m.profileUrl,
-      parsed: {
-        name: m.name,
-        nameKana: m.nameKana,
-        factionName: faction.name,
-        electionKind: "通常選挙",
-        electedFrom: "",
-        electedYears: [],
-        timesElected: times,
-        termEnds: m.termEnds,
-        birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
-        ministries: p.exBureaucrat.value?.organizations ?? null,
-      },
+      parsed: previousCouncillorProfile(m, p, ms, times, faction.name),
       raw: { path: src.raw.path, sha256: src.raw.sha256 },
       retrievedOn: src.retrievedAt,
       fromPrevious: true,

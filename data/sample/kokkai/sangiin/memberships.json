@@ -18,6 +18,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -46,6 +54,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -78,6 +103,38 @@
       "value": 9,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1975
+        },
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -106,6 +163,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -138,6 +203,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -166,6 +245,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -198,6 +300,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -226,6 +342,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -258,6 +391,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -286,6 +433,35 @@
     },
     "timesElected": {
       "value": 8,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -318,6 +494,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -346,6 +536,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -378,6 +585,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -406,6 +621,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -438,6 +661,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -466,6 +715,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -498,6 +755,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -526,6 +800,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -558,6 +840,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -586,6 +876,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -618,6 +925,38 @@
       "value": 9,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1978
+        },
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -646,6 +985,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -678,6 +1037,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -706,6 +1085,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -738,6 +1125,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -766,6 +1170,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -798,6 +1225,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -826,6 +1261,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -858,6 +1304,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -886,6 +1352,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -918,6 +1392,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -946,6 +1437,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -978,6 +1480,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1006,6 +1522,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1038,6 +1565,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1066,6 +1604,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1098,6 +1650,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1126,6 +1689,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1158,6 +1744,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1186,6 +1783,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1218,6 +1835,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1246,6 +1871,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1278,6 +1923,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1306,6 +1977,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1338,6 +2017,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1366,6 +2059,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1398,6 +2102,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1426,6 +2141,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1458,6 +2187,41 @@
       "value": 10,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1972
+        },
+        {
+          "year": 1978
+        },
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1486,6 +2250,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1518,6 +2293,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1546,6 +2329,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1578,6 +2369,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1606,6 +2408,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1638,6 +2454,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1666,6 +2502,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1698,6 +2551,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1726,6 +2593,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1758,6 +2645,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1786,6 +2687,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1818,6 +2733,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1846,6 +2772,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1878,6 +2824,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1906,6 +2860,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1938,6 +2900,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -1966,6 +2948,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -1998,6 +2988,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2026,6 +3033,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2058,6 +3082,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2086,6 +3118,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2118,6 +3158,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2146,6 +3194,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2178,6 +3243,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2206,6 +3291,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2238,6 +3346,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2266,6 +3391,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2298,6 +3437,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2326,6 +3491,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2358,6 +3534,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2386,6 +3573,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2418,6 +3613,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2446,6 +3664,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2478,6 +3710,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2506,6 +3746,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2538,6 +3786,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2566,6 +3837,35 @@
     },
     "timesElected": {
       "value": 8,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2598,6 +3898,35 @@
       "value": 8,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2626,6 +3955,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2666,6 +4006,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2694,6 +4051,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2726,6 +4094,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2754,6 +4148,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2786,6 +4194,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2814,6 +4245,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2846,6 +4291,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2874,6 +4327,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2906,6 +4379,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2934,6 +4421,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -2966,6 +4467,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -2994,6 +4503,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3026,6 +4549,38 @@
       "value": 9,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1978
+        },
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3054,6 +4609,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3086,6 +4661,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3114,6 +4706,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3146,6 +4749,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3174,6 +4785,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3206,6 +4828,38 @@
       "value": 9,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1978
+        },
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3234,6 +4888,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3266,6 +4928,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3294,6 +4979,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3326,6 +5025,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3354,6 +5061,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3386,6 +5101,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3414,6 +5143,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3446,6 +5183,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3474,6 +5234,35 @@
     },
     "timesElected": {
       "value": 8,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3506,6 +5295,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3534,6 +5334,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3566,6 +5389,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3594,6 +5425,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3626,6 +5471,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3654,6 +5507,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3686,6 +5559,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3714,6 +5595,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3746,6 +5641,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3774,6 +5692,35 @@
     },
     "timesElected": {
       "value": 8,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3806,6 +5753,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3834,6 +5798,38 @@
     },
     "timesElected": {
       "value": 9,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1975
+        },
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3866,6 +5862,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3894,6 +5901,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3926,6 +5941,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -3954,6 +5992,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -3986,6 +6047,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4014,6 +6083,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4046,6 +6123,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4074,6 +6162,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4106,6 +6202,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4134,6 +6250,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4166,6 +6296,38 @@
       "value": 9,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1978
+        },
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4194,6 +6356,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4226,6 +6396,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4254,6 +6441,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4286,6 +6484,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4314,6 +6532,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4346,6 +6575,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4374,6 +6611,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4406,6 +6657,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4434,6 +6711,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4466,6 +6754,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4494,6 +6802,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4526,6 +6845,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4554,6 +6881,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4586,6 +6936,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4614,6 +6987,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4646,6 +7030,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4674,6 +7084,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4706,6 +7124,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4734,6 +7160,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4766,6 +7206,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4794,6 +7245,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4826,6 +7288,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4854,6 +7339,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4886,6 +7388,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4914,6 +7436,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -4946,6 +7482,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -4974,6 +7521,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5006,6 +7567,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5034,6 +7621,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5066,6 +7664,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5094,6 +7709,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5126,6 +7749,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5154,6 +7791,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5186,6 +7834,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5214,6 +7879,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5246,6 +7919,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5274,6 +7955,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5306,6 +7998,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5334,6 +8049,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5366,6 +8095,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5394,6 +8143,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5426,6 +8192,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5454,6 +8237,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5486,6 +8283,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5514,6 +8334,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5546,6 +8377,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5574,6 +8413,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5606,6 +8453,35 @@
       "value": 8,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5634,6 +8510,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5666,6 +8556,35 @@
       "value": 8,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5694,6 +8613,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5726,6 +8668,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5754,6 +8710,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5786,6 +8750,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5814,6 +8789,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5846,6 +8832,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5874,6 +8874,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -5906,6 +8920,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5936,6 +8967,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -5964,6 +9006,26 @@
     },
     "timesElected": {
       "value": 5,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6004,6 +9066,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6032,6 +9111,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6064,6 +9151,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6094,6 +9189,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6122,6 +9240,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6162,6 +9288,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6190,6 +9327,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6222,6 +9373,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6250,6 +9418,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6282,6 +9464,35 @@
       "value": 8,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6310,6 +9521,35 @@
     },
     "timesElected": {
       "value": 8,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1981
+        },
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6342,6 +9582,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6370,6 +9618,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6402,6 +9658,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6430,6 +9700,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6462,6 +9749,35 @@
       "value": 8,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1984
+        },
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6490,6 +9806,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6522,6 +9852,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6550,6 +9888,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6582,6 +9934,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6610,6 +9979,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6642,6 +10034,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6670,6 +10073,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6702,6 +10119,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6730,6 +10161,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6762,6 +10201,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6790,6 +10237,32 @@
     },
     "timesElected": {
       "value": 7,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1987
+        },
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6822,6 +10295,23 @@
       "value": 4,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6850,6 +10340,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6882,6 +10386,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6910,6 +10422,20 @@
     },
     "timesElected": {
       "value": 3,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -6942,6 +10468,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -6970,6 +10504,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7002,6 +10559,17 @@
       "value": 2,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7030,6 +10598,14 @@
     },
     "timesElected": {
       "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7062,6 +10638,26 @@
       "value": 5,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7090,6 +10686,23 @@
     },
     "timesElected": {
       "value": 4,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7122,6 +10735,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7150,6 +10786,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7182,6 +10829,32 @@
       "value": 7,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1990
+        },
+        {
+          "year": 1996
+        },
+        {
+          "year": 2002
+        },
+        {
+          "year": 2008
+        },
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7210,6 +10883,29 @@
     },
     "timesElected": {
       "value": 6,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7242,6 +10938,14 @@
       "value": 1,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7270,6 +10974,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [
@@ -7302,6 +11017,20 @@
       "value": 3,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2014
+        },
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7332,6 +11061,29 @@
       "value": 6,
       "sourceId": "src-sample-members"
     },
+    "electedIn": {
+      "value": [
+        {
+          "year": 1993
+        },
+        {
+          "year": 1999
+        },
+        {
+          "year": 2005
+        },
+        {
+          "year": 2011
+        },
+        {
+          "year": 2017
+        },
+        {
+          "year": 2023
+        }
+      ],
+      "sourceId": "src-sample-members"
+    },
     "affiliations": [
       {
         "value": {
@@ -7360,6 +11112,17 @@
     },
     "timesElected": {
       "value": 2,
+      "sourceId": "src-sample-members"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "year": 2020
+        },
+        {
+          "year": 2026
+        }
+      ],
       "sourceId": "src-sample-members"
     },
     "affiliations": [

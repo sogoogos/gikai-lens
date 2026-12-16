@@ -143,6 +143,7 @@ function endMembership(m: Membership, to: string, end: NonNullable<Membership["e
     districtId: m.districtId,
     electedVia: m.electedVia,
     timesElected: m.timesElected,
+    ...(m.electedIn ? { electedIn: m.electedIn } : {}),
     affiliations: m.affiliations.map((a, j) =>
       j === i && a.value ? { ...a, value: { ...a.value, to } } : a,
     ),

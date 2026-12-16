@@ -343,6 +343,10 @@ export function diffReport(
   const factionName = new Map([...p.factions, ...next.factions].map((f) => [f.id, f.shortName]));
   const districtName = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
   const ms = keyedDiff(p.memberships, next.memberships, (x) => x.id);
+  /** 当選した回（決定事項39）が入っただけの在職。取り込みを始めた週は多いので、1行にまとめる */
+  const onlyElectedInFilled = (a: object, b: object) =>
+    !("electedIn" in a) && changedFields(a, b).join() === "electedIn";
+  const filled = ms.changed.filter(([a, b]) => onlyElectedInFilled(a, b));
   /** この取り込みで在職が終わった人（議員一覧から外れた人。決定事項35） */
   const justLeft = new Set(
     ms.changed.flatMap(([a, b]) => (a.to === null && b.to !== null ? [b.personId] : [])),
@@ -392,7 +396,13 @@ export function diffReport(
           houseName.get(m.chamberId) ?? m.chamberId
         }議員${d ? `、${districtName.get(d) ?? d}` : ""}。院を移った人・議員に戻った人`;
       }),
-    ...ms.changed.map(([a, b]) => {
+    ...(filled.length > 0
+      ? [
+          `- 当選した回を取り込んだ：${filled.length}人（議員個人のページを読み直した人。ほかの項目は変わっていない）`,
+        ]
+      : []),
+    ...ms.changed.flatMap(([a, b]) => {
+      if (onlyElectedInFilled(a, b)) return [];
       const who = `${personName.get(b.personId) ?? b.personId}（${b.personId}）`;
       const house = houseName.get(b.chamberId) ?? b.chamberId;
       const d = b.districtId.value;

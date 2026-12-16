@@ -128,11 +128,12 @@ export const SHUGIIN_SOURCE_IDS = {
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 /**
- * 議員プロフィールのうち、データに使う部分（生年月日・最後に当選した回・府省庁・議長などの肩書）のハッシュ。
+ * 議員プロフィールのうち、データに使う部分（生年月日・当選した回・府省庁・議長などの肩書）のハッシュ。
  * 前回のデータから作った場合も同じ値になるので、取得し直さなかった日に出典の記録が変わらない
  * （前回のデータから作るのは肩書のない議員だけ。議長・副議長は毎回取得する）。
  * 肩書は、就任して付いたときや外れたときに出典を新しい記録にするために入れる（役職の始まりの日より前の
- * 取得日の記録が残らないように。#47）。肩書のない議員はキーを入れず、これまでのハッシュのままにする
+ * 取得日の記録が残らないように。#47）。肩書のない議員はキーを入れず、これまでのハッシュのままにする。
+ * 当選した回の全部が分からないとき（取り込む前の記録から作ったとき）も、キーを入れない
  */
 export const profileDigest = (f: ProfileFacts) =>
   digest({
@@ -140,7 +141,12 @@ export const profileDigest = (f: ProfileFacts) =>
     lastTerm: f.electedTerms?.at(-1) ?? null,
     ministries: f.ministries,
     ...(f.headingTitle ? { headingTitle: f.headingTitle } : {}),
+    ...(allTerms(f) ? { electedTerms: f.electedTerms } : {}),
   });
+
+/** 当選した回がすべてそろっていれば、その一覧（前回のデータから作ったときは、最後の回だけのことがある） */
+export const allTerms = (f: Pick<ProfileFacts, "electedTerms" | "timesElected">) =>
+  f.electedTerms && f.electedTerms.length === f.timesElected ? f.electedTerms : null;
 
 /**
  * 元官僚（決定事項23）：経歴に書かれた府省庁での勤務。書かれていなければ「非該当」。
@@ -559,6 +565,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
           ? { note: `ほかに参議院議員として${m.councillorTimesElected}回当選` }
           : {}),
       },
+      ...(allTerms(f) ? { electedIn: { value: allTerms(f), sourceId: profileSourceId } } : {}),
       affiliations,
     });
   }

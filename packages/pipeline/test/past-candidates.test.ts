@@ -81,6 +81,15 @@ describe("候補者別得票数（小選挙区）の Excel（第48回）", () =>
     expect(JSON.stringify(rows)).not.toMatch(/壱郎|会社員|男|50/);
   });
 
+  it("姓の中の大きいカタカナ（「仮ツ置」の「ツ」）は、漢字のまとまりの一部としてルビを当てる（#104）", () => {
+    const rows = [...singleSheet.rows];
+    rows[4] = row2([null, "かりつおき　いちろう"]);
+    rows[5] = row2(["当", "仮　ツ　置　　一　郎", "男", 50, "Ａ党", "前", "会社員", 9000]);
+    const withPua = { ...pdfTextFixes(undefined, "").fixes, chars: new Map([[PUA, "辻"]]) };
+    const r = parseSingleMemberCandidatesSheet([{ ...singleSheet, rows }], withPua)[0];
+    expect([r?.name, r?.reading]).toEqual(["仮ツ置 一郎", "かりつおきいちろう"]);
+  });
+
   it("外字の登録がなければ止める", () => {
     expect(() => parseSingleMemberCandidatesSheet([singleSheet])).toThrow("U+E060");
   });
@@ -273,6 +282,11 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
   const base = {
     latestElectionId: "e3",
     electionOrder: ["e1", "e2", "e3"],
+    electionTerms: new Map([
+      ["e1", 1],
+      ["e2", 2],
+      ["e3", 3],
+    ]),
     districts,
     people,
   };
@@ -571,6 +585,185 @@ describe("外字・文字になっていない名前の書き起こし（data/cu
     expect(unusedPdfTextFixes(entry, fixes)).toEqual([
       expect.stringContaining("外字 E060 の登録が、記録する名前・党派に使われていない"),
       expect.stringContaining("名前の書き起こしが、どの行にも当たらない"),
+    ]);
+  });
+});
+
+describe("衆議院のサイトの「当選した回」で、過去の回を確かめて結ぶ（#104、決定事項39）", () => {
+  const twoBlocks = [
+    district("blk", "pr-block", "架空ブロック", null),
+    district("d1", "single-member", "架空県第1区", "blk"),
+    district("d2", "single-member", "架空県第2区", "blk"),
+    district("blk2", "pr-block", "別ブロック", null),
+    district("f1", "single-member", "別県第1区", "blk2"),
+    district("f2", "single-member", "別県第2区", "blk2"),
+  ];
+  function district(id: string, kind: District["kind"], name: string, parentId: string | null) {
+    return { id, kind, name, parentId, chamberId: "kokkai-shugiin" } as District;
+  }
+  const member = (
+    id: string,
+    districtId: string,
+    won: (number | [number, "by-election" | "replacement"])[],
+  ): Membership => ({
+    ...membership(id, districtId, won.length),
+    electedIn: {
+      value: won.map((w) =>
+        typeof w === "number" ? { term: w, via: "general" as const } : { term: w[0], via: w[1] },
+      ),
+      sourceId: "src-a",
+    },
+  });
+  const link = (
+    rows: CandidateResult[],
+    memberships: Membership[],
+    o: { people?: Person[]; readings?: [CandidateResult, string][] } = {},
+  ) => {
+    const r = linkPastResults({
+      candidateResults: [...rows, result({ electionId: "e3", personId: "m1" })],
+      readings: new Map((o.readings ?? []).map(([row, reading]) => [pastKey(row), reading])),
+      latestElectionId: "e3",
+      electionOrder: ["e1", "e2", "e3"],
+      electionTerms: new Map([
+        ["e1", 1],
+        ["e2", 2],
+        ["e3", 3],
+      ]),
+      districts: twoBlocks,
+      people: o.people ?? [person("m1", "架空 一郎", "かくう いちろう")],
+      memberships,
+    });
+    return {
+      ids: r.candidateResults.slice(0, -1).map((x) => x.personId),
+      warnings: r.warnings,
+      missing: r.missing,
+    };
+  };
+  const pr = (o: Partial<CandidateResult>) =>
+    result({ kind: "pr-block", districtId: "blk2", status: null, votes: null, ...o });
+
+  it("いまと別のブロックの当選も、当選した回で名前が合えば結ぶ。当選した回でなければ結ばない", () => {
+    const rows = [pr({ electionId: "e1" }), pr({ electionId: "e2" })];
+    expect(link(rows, [member("m1", "d1", [1, 2, 3])])).toEqual({
+      ids: ["m1", "m1"],
+      warnings: [],
+      missing: [],
+    });
+    expect(link(rows, [member("m1", "d1", [2, 3])]).ids).toEqual([null, "m1"]);
+    // 繰上当選・補欠選挙の回は、総選挙の当選人の行とは結ばない
+    expect(link(rows, [member("m1", "d1", [[1, "replacement"], 2, 3])]).ids).toEqual([null, "m1"]);
+    // 「当選した回」がまだない議員は、これまでどおり、いまのブロックだけ
+    expect(link(rows, [membership("m1", "d1", 3)]).ids).toEqual([null, null]);
+  });
+
+  it("別のブロックの行は、読みが同じでも、漢字の部分が違えば結ばない。いまのブロックなら、読みで結ぶ", () => {
+    const away = result({ districtId: "f1", name: "架空 市郎", status: "new" });
+    const home = { ...away, districtId: "d2" };
+    const m = [member("m1", "d1", [1, 3])];
+    expect(link([away], m, { readings: [[away, "かくういちろう"]] }).ids).toEqual([null]);
+    expect(link([home], m, { readings: [[home, "かくういちろう"]] }).ids).toEqual(["m1"]);
+  });
+
+  it("当選した回の落選、当選のあとの「新」、当選より前の「前」「元」は、同じブロックで名前が合っても結ばない", () => {
+    const lost = (status: CandidateResult["status"]) =>
+      result({ electionId: "e2", districtId: "d2", elected: false, status });
+    expect(link([lost("incumbent")], [member("m1", "d1", [1, 2, 3])]).ids).toEqual([null]);
+    expect(link([lost("new")], [member("m1", "d1", [1, 3])]).ids).toEqual([null]);
+    expect(link([lost("former")], [member("m1", "d1", [3])]).ids).toEqual([null]);
+    expect(link([lost("incumbent")], [member("m1", "d1", [1, 3])]).ids).toEqual(["m1"]);
+    expect(link([lost("new")], [member("m1", "d1", [3])]).ids).toEqual(["m1"]);
+  });
+
+  it("別のブロックの落選は、そのブロックで当選した回があるときだけ結ぶ", () => {
+    const won = result({ electionId: "e1", districtId: "f1", status: "new" });
+    const lost = result({ electionId: "e2", districtId: "f2", elected: false });
+    expect(link([won, lost], [member("m1", "d1", [1, 3])]).ids).toEqual(["m1", "m1"]);
+    expect(link([lost], [member("m1", "d1", [1, 3])]).ids).toEqual([null]);
+  });
+
+  it("同じ回に同じ名前の当選人が2人いれば、いまのブロックの人。どちらも別のブロックなら結ばず、知らせる", () => {
+    const at = (districtId: string) => result({ electionId: "e1", districtId, status: "new" });
+    const m = [member("m1", "d1", [1, 3])];
+    expect(link([at("d2"), at("f1")], m).ids).toEqual(["m1", null]);
+    const both = link([at("f1"), at("f2")], m);
+    expect(both.ids).toEqual([null, null]);
+    expect(both.warnings).toEqual(["議員 m1：e1 は同じ名前の候補者が2人以上いるので結ばない"]);
+    expect(both.missing).toEqual(["議員 m1：第1回で当選しているが、当選人の行と結べていない"]);
+    // 小選挙区の当選と比例代表の当選も、1人の結果としては合わない
+    expect(link([at("f1"), pr({ electionId: "e1" })], m).ids).toEqual([null, null]);
+    // 決められない回があっても、ほかの回は結ぶ
+    expect(
+      link(
+        [at("f1"), pr({ electionId: "e1" }), pr({ electionId: "e2" })],
+        [member("m1", "d1", [1, 2, 3])],
+      ).ids,
+    ).toEqual([null, null, "m1"]);
+    // どちらが本人か決まらないブロックの落選も結ばない
+    const lost = result({ electionId: "e2", districtId: "f2", elected: false });
+    expect(link([at("f1"), at("f2"), lost], m).ids).toEqual([null, null, null]);
+  });
+
+  it("同じ回に、別のブロックに漢字も合う人、いまのブロックに読みだけが同じ人がいれば、どちらとも結ばない", () => {
+    const m = [member("m1", "d1", [1, 3])];
+    const away = result({ electionId: "e1", districtId: "f1", status: "new" });
+    const home = result({ electionId: "e1", districtId: "d2", name: "かくう 市郎", status: "new" });
+    const readings: [CandidateResult, string][] = [
+      [away, "かくういちろう"],
+      [home, "かくういちろう"],
+    ];
+    const r = link([home, away], m, { readings });
+    expect(r.ids).toEqual([null, null]);
+    expect(r.warnings).toHaveLength(1);
+    // いまのブロックの人だけなら、読みで結ぶ
+    expect(link([home], m, { readings }).ids).toEqual(["m1"]);
+  });
+
+  it("比例復活の小選挙区の行と比例代表の行は、同じブロックのときだけ1人とみる", () => {
+    const m = [member("m1", "d1", [1, 3])];
+    const lost = result({
+      electionId: "e1",
+      districtId: "f1",
+      status: "new",
+      elected: false,
+      prWinner: true,
+      dualCandidacy: true,
+    });
+    const won = (districtId: string) => pr({ electionId: "e1", districtId, dualCandidacy: true });
+    expect(link([lost, won("blk2")], m).ids).toEqual(["m1", "m1"]);
+    // 別のブロックなら2人いるので、いまのブロックの行だけにする
+    expect(link([lost, won("blk")], m).ids).toEqual([null, "m1"]);
+  });
+
+  it("同じ名前の議員が2人いれば、その行のブロックの議員。どちらのブロックでもなければ結ばない", () => {
+    const people = [
+      person("m1", "架空 一郎", "かくう いちろう"),
+      person("m2", "架空 一郎", "かくう いちろう"),
+    ];
+    const ms = [member("m1", "d1", [1, 3]), member("m2", "f1", [1, 3])];
+    const rows = [
+      result({ electionId: "e1", districtId: "d2", status: "new" }),
+      result({ electionId: "e1", districtId: "f2", status: "new" }),
+    ];
+    expect(link(rows, ms, { people }).ids).toEqual(["m1", "m2"]);
+    const elsewhere = [member("m1", "d1", [1, 3]), member("m2", "d1", [1, 3])];
+    expect(link([rows[1] as CandidateResult], elsewhere, { people }).ids).toEqual([null]);
+  });
+
+  it("当選した回の当選人が見つからなければ知らせる。補欠選挙・繰上当選と、取り込んでいない回は知らせない", () => {
+    const terms = (won: Parameters<typeof member>[2]) =>
+      link([], [member("m1", "d1", won)]).missing;
+    expect(terms([2, 3])).toEqual(["議員 m1：第2回で当選しているが、当選人の行と結べていない"]);
+    expect(terms([[1, "by-election"], [2, "replacement"], 3])).toEqual([]);
+    const outside = member("m1", "d1", [3]);
+    outside.electedIn?.value?.unshift({ term: 0, via: "general" });
+    expect(link([], [outside]).missing).toEqual([]);
+  });
+
+  it("長音の書き方が違う届出の名前（「イチロー」と「いちろう」）も、かなの部分が合えば結ぶ", () => {
+    const row = pr({ electionId: "e1", districtId: "blk", name: "かくう イチロー" });
+    expect(link([row], [member("m1", "d1", [1, 3])]).ids).toEqual(["m1"]);
+    expect(link([{ ...row, name: "かくう イチーロ" }], [member("m1", "d1", [1, 3])]).ids).toEqual([
+      null,
     ]);
   });
 });

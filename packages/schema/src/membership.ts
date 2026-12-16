@@ -21,6 +21,19 @@ export const Affiliation = z.strictObject({
 });
 export type Affiliation = z.infer<typeof Affiliation>;
 
+/**
+ * その院で当選した回（決定事項39）。衆議院のサイトは総選挙の回次（第46回なら 46。補欠選挙・繰上当選は、その回の
+ * 総選挙の後の任期中）を、参議院のサイトは当選した年を載せているので、そのまま持つ
+ */
+export const ElectedIn = z.union([
+  z.strictObject({
+    term: z.int().positive(),
+    via: z.enum(["general", "by-election", "replacement"]),
+  }),
+  z.strictObject({ year: z.int().min(1946).max(2200) }),
+]);
+export type ElectedIn = z.infer<typeof ElectedIn>;
+
 /** ある院での在職 */
 export const Membership = z.strictObject({
   id: EntityId,
@@ -40,6 +53,11 @@ export const Membership = z.strictObject({
   electedVia: sourced(ElectedVia),
   /** その院での当選回数（公式の表記どおり） */
   timesElected: sourced(z.int().positive()),
+  /**
+   * その院で当選した回（古い順。数は当選回数と同じ）。議員個人のページをまだ読み直していないあいだは書かない
+   * （当選した回を取り込む前の記録）
+   */
+  electedIn: sourced(z.array(ElectedIn).min(1)).optional(),
   affiliations: z.array(sourced(Affiliation)).min(1),
 });
 export type Membership = z.infer<typeof Membership>;
