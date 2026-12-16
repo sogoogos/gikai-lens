@@ -128,6 +128,31 @@ export function pendingCouncillorProfiles(
   return out;
 }
 
+/**
+ * 紹介ページを取得しない日に、前回のデータから作る紹介ページの内容（出典の中身のハッシュが、取得した日と同じになるように）。
+ * 当選した年をまだ取り込んでいなければ空（決定事項39）
+ */
+export function previousCouncillorProfile(
+  m: Pick<ListedCouncillor, "name" | "nameKana" | "termEnds">,
+  p: Pick<Person, "birthDate" | "exBureaucrat">,
+  ms: Pick<Membership, "electedIn">,
+  timesElected: number,
+  factionName: string,
+): CouncillorProfile {
+  return {
+    name: m.name,
+    nameKana: m.nameKana,
+    factionName,
+    electionKind: "通常選挙",
+    electedFrom: "",
+    electedYears: electedYearsOf(ms.electedIn?.value),
+    timesElected,
+    termEnds: m.termEnds,
+    birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
+    ministries: p.exBureaucrat.value?.organizations ?? null,
+  };
+}
+
 export async function buildSangiinFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
@@ -222,18 +247,7 @@ export async function buildSangiinFromSite(
     if (!same) return null;
     return {
       url: m.profileUrl,
-      parsed: {
-        name: m.name,
-        nameKana: m.nameKana,
-        factionName: faction.name,
-        electionKind: "通常選挙",
-        electedFrom: "",
-        electedYears: electedYearsOf(ms.electedIn?.value),
-        timesElected: times,
-        termEnds: m.termEnds,
-        birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
-        ministries: p.exBureaucrat.value?.organizations ?? null,
-      },
+      parsed: previousCouncillorProfile(m, p, ms, times, faction.name),
       raw: { path: src.raw.path, sha256: src.raw.sha256 },
       retrievedOn: src.retrievedAt,
       fromPrevious: true,

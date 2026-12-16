@@ -1,5 +1,5 @@
 ---
-import { electedInText, evaluateLens } from "@gikai-lens/core";
+import { electedInLabels, evaluateLens } from "@gikai-lens/core";
 import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
@@ -413,12 +413,19 @@ const breadcrumbs = [
           <dd class="num">
             {membership.electedIn ? (
               <>
-                {membership.electedIn.value ? electedInText(membership.electedIn.value) : NO_DATA}
+                {membership.electedIn.value
+                  ? electedInLabels(membership.electedIn.value).map((label, i, all) => (
+                      <span class="elected-in">{i < all.length - 1 ? `${label}・` : label}</span>
+                    ))
+                  : NO_DATA}
                 {membership.electedIn.note && <span class="sub small">{noteOf(membership.electedIn)}</span>}
                 <Cite c={c} sourceId={membership.electedIn.sourceId} />
               </>
             ) : current ? (
-              <span class="sub">準備中</span>
+              <>
+                準備中
+                <span class="sub small">（議員個人のページから、順に取り込んでいます）</span>
+              </>
             ) : (
               NO_DATA
             )}
@@ -926,6 +933,10 @@ const breadcrumbs = [
 </Base>
 
 <style>
+  /* 「第49回」の途中で折り返さない */
+  .elected-in {
+    display: inline-block;
+  }
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

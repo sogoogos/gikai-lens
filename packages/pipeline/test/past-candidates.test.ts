@@ -688,6 +688,13 @@ describe("衆議院のサイトの「当選した回」で、過去の回を確�
     ]);
     // 小選挙区の当選と比例代表の当選も、1人の結果としては合わない
     expect(link([at("f1"), pr({ electionId: "e1" })], m).ids).toEqual([null, null]);
+    // 決められない回があっても、ほかの回は結ぶ
+    expect(
+      link(
+        [at("f1"), pr({ electionId: "e1" }), pr({ electionId: "e2" })],
+        [member("m1", "d1", [1, 2, 3])],
+      ).ids,
+    ).toEqual([null, null, "m1"]);
     // どちらが本人か決まらないブロックの落選も結ばない
     const lost = result({ electionId: "e2", districtId: "f2", elected: false });
     expect(link([at("f1"), at("f2"), lost], m).ids).toEqual([null, null, null]);
@@ -706,6 +713,16 @@ describe("衆議院のサイトの「当選した回」で、過去の回を確�
     expect(link(rows, ms, { people }).ids).toEqual(["m1", "m2"]);
     const elsewhere = [member("m1", "d1", [1, 3]), member("m2", "d1", [1, 3])];
     expect(link([rows[1] as CandidateResult], elsewhere, { people }).ids).toEqual([null]);
+  });
+
+  it("当選した回の当選人が見つからなければ知らせる。補欠選挙・繰上当選と、取り込んでいない回は知らせない", () => {
+    const terms = (won: Parameters<typeof member>[2]) =>
+      link([], [member("m1", "d1", won)]).warnings;
+    expect(terms([2, 3])).toEqual(["議員 m1：第2回で当選しているが、当選人の行と結べていない"]);
+    expect(terms([[1, "by-election"], [2, "replacement"], 3])).toEqual([]);
+    const outside = member("m1", "d1", [3]);
+    outside.electedIn?.value?.unshift({ term: 0, via: "general" });
+    expect(link([], [outside]).warnings).toEqual([]);
   });
 
   it("長音の書き方が違う届出の名前（「イチロー」と「いちろう」）も、かなの部分が合えば結ぶ", () => {

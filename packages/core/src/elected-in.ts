@@ -14,18 +14,20 @@ export const electedTermsOf = (electedIn: readonly ElectedIn[] | null | undefine
 export const electedYearsOf = (electedIn: readonly ElectedIn[] | null | undefined) =>
   (electedIn ?? []).flatMap((x) => ("year" in x ? [x.year] : []));
 
-/** 画面・配布データに出す文：「第46回・第47回・第48回の後の繰上当選」「2016年・2022年」 */
-export function electedInText(electedIn: readonly ElectedIn[]): string {
-  return electedIn
-    .map((x) => {
-      if ("year" in x) return `${x.year}年`;
-      const round = `第${x.term}回`;
-      if (x.via === "by-election") return `${round}の後の補欠選挙`;
-      if (x.via === "replacement") return `${round}の後の繰上当選`;
-      return round;
-    })
-    .join("・");
+/** 画面に出す、当選した回1つずつの文：「第46回」「第48回の後の繰上当選」「2016年」 */
+export function electedInLabels(electedIn: readonly ElectedIn[]): string[] {
+  return electedIn.map((x) => {
+    if ("year" in x) return `${x.year}年`;
+    const round = `第${x.term}回`;
+    if (x.via === "by-election") return `${round}の後の補欠選挙`;
+    if (x.via === "replacement") return `${round}の後の繰上当選`;
+    return round;
+  });
 }
+
+/** 配布データに出す文：「第46回・第47回・第48回の後の繰上当選」「2016年・2022年」 */
+export const electedInText = (electedIn: readonly ElectedIn[]) =>
+  electedInLabels(electedIn).join("・");
 
 /**
  * 候補者の行が、衆議院のサイトの「当選した回」と食い違わないか：

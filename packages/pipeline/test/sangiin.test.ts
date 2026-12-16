@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildSangiinFromSite,
   jstHour,
+  previousCouncillorProfile,
   previousSangiin,
   SANGIIN_HOST_INTERVAL,
   sangiinFetchAllowed,
@@ -424,6 +425,17 @@ describe("参議院の議員を組み立てる", () => {
         .digest("hex"),
     );
     expect(councillorProfileDigest(p.parsed)).not.toBe(councillorProfileDigest(before));
+    // 取り込んだあとは、取得しない日も同じハッシュになる
+    const all = buildSangiinMembers(input());
+    for (const [i, m] of input().list.parsed.members.entries()) {
+      const [person, ms] = [all.people[i], all.memberships[i]];
+      if (!person || !ms) throw new Error("fixture");
+      const times = ms.timesElected.value ?? 0;
+      const source = all.sources.find((s) => s.id === ms.timesElected.sourceId);
+      expect(councillorProfileDigest(previousCouncillorProfile(m, person, ms, times, "会派"))).toBe(
+        source?.raw?.contentSha256,
+      );
+    }
   });
 
   it("ほかの選挙種類、プロフィールと一覧の食い違いは止める", () => {
