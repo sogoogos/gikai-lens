@@ -433,4 +433,16 @@ describe("利用条件", () => {
     for (const id of ["member-site", "party-site", "other"] as const)
       expect(() => licenseTerms(id)).toThrow("確かめていない利用条件");
   });
+
+  it("政党への所属は入れず、理由を書く。まだ取り込んでいないあいだは、議員のページで見られるとは書かない（決定事項40）", () => {
+    const notesOf = (parties: typeof ds.parties) =>
+      buildDataFiles({ ...ds, parties }, refDate, links)
+        .filter((f) => f.slug === "members" || f.slug === "roles")
+        .map((f) => f.notes.filter((n) => n.startsWith("政党")).join());
+    for (const n of notesOf(ds.parties)) expect(n).toContain("問い合わせている政党があるため");
+    for (const n of notesOf([])) {
+      expect(n).toContain("サイトでも準備中のため");
+      expect(n).not.toContain("見られます");
+    }
+  });
 });

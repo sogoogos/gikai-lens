@@ -753,7 +753,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     expect(requested).toEqual([]);
     expect(r).toMatchObject({ parties: [], partyMemberships: [], sources: [], fallback: null });
     expect(r.summary[0]).toBe(
-      "準備中：利用条件の使い方を問い合わせている党がある（A党・B党（まだ問い合わせていない））。どの党のサイトも取得しない",
+      "利用条件の返事を待つと決めた党がある（A党・B党（まだ問い合わせていない））。どの党のサイトも取得せず、前回のデータのまま",
     );
   });
 
@@ -777,6 +777,21 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     expect(r.sources[0]?.raw?.path).toMatch(/^data\/raw\/example\.com\/\d{4}-\d{2}-\d{2}\/list$/);
     expect(r.parties[0]?.leader.value).toEqual({ title: "代表", name: "架空 一郎" });
     expect(r.roles.map((x) => x.personId)).toEqual(["m1"]);
+    expect(new Set(r.sources.map((x) => x.url))).toEqual(new Set(["https://example.com/list"]));
+    // リンク先を規約で決めている党は、一覧も代表者のページも、出典のリンクをそこにする（取得するページは同じ）
+    const top = await buildPartyListsOrKeepPrevious(
+      fetcherWith("架空 一郎").fetcher,
+      mkdtempSync(join(tmpdir(), "party-")),
+      ctx,
+      null,
+      [{ ...s, citeTop: { url: "https://example.com/", listPage: "議員検索" } }],
+    );
+    expect(top.sources.map((x) => x.title)).toEqual([
+      "A党の所属国会議員の一覧（「議員検索」のページ。リンクはトップページ）",
+      "A党の所属議員（代表者。リンクはトップページ）",
+    ]);
+    expect(new Set(top.sources.map((x) => x.url))).toEqual(new Set(["https://example.com/"]));
+    expect(top.sources[0]?.raw?.path).toMatch(/\/list$/);
   });
 
   it("取得や読み取りに失敗したり、決められない人がいたりすれば、前回のデータのまま進み、失敗を返す", async () => {

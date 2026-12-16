@@ -33,7 +33,6 @@ import { urls } from "../../lib/urls.ts";
         // データの順（読みの50音順で書き出している。漢字の党名を並べ替えると読みの順にならない）
         ds.parties.map((p) => (
             <li>
-              <span class={`swatch bg-${p.colorToken}`} aria-hidden="true" />
               <a href={urls.party(p)}>{p.name}</a>
             </li>
           ))

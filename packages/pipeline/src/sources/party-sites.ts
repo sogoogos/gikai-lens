@@ -46,15 +46,16 @@ import {
 } from "./party-lists.ts";
 
 /**
- * サイトの利用条件（決定事項33）。
+ * サイトの利用条件（決定事項33・40）。
  * none：利用規約・著作権・リンクの定めがない。
- * reviewed：党のサイトではない場所（note など）の利用規約を読み、問い合わせずに使えると判断した（確かめた日と要点を書く）。
- * pending：定めがあり、使い方を問い合わせて返事を待っている（inquiredOn が null なら、まだ問い合わせていない）。
+ * reviewed：定めを読み、事実（党名・代表者の氏名）だけを使うのは差し支えないと運営者が判断した（確かめた日と要点を書く）。
+ *   使い方を問い合わせていて、返事がまだなら inquiredOn にその日を書く（決定事項40）。
+ * pending：返事が来るまで載せない。1つでもあれば、どの党のサイトも取得せず、前回のデータのままにする。
  * confirmed：問い合わせて、使ってよいと確かめた（日付と、返事の要点を書く）
  */
 export type PartyTerms =
   | { status: "none" }
-  | { status: "reviewed"; checkedOn: string; summary: string }
+  | { status: "reviewed"; checkedOn: string; inquiredOn?: string; summary: string }
   | { status: "pending"; inquiredOn: string | null }
   | { status: "confirmed"; repliedOn: string; summary: string };
 
@@ -71,6 +72,11 @@ export interface PartySite {
   /** 同じホストへの間隔（robots.txt の Crawl-delay があれば、それ以上） */
   minIntervalMs: number;
   terms: PartyTerms;
+  /**
+   * リンクはトップページへと規約で決めている党だけに書く（書かなければ、読んだページへリンクする）。
+   * listPage は一覧のページの名前（リンク先から一覧を探せるように、出典の題名に書く）
+   */
+  citeTop?: { url: string; listPage: string };
   /** 一覧を読む（ページの数は党による） */
   read: (get: GetText) => Promise<ListPage[]>;
   /** 代表者（党首）を読む。label は出典の題名に使うページの名前 */
@@ -134,7 +140,13 @@ export const PARTY_SITES: readonly PartySite[] = [
     officialUrl: "https://www.komei.or.jp/",
     host: "www.komei.or.jp",
     minIntervalMs: DEFAULT_INTERVAL,
-    terms: { status: "pending", inquiredOn: "2026-12-11" },
+    terms: {
+      status: "reviewed",
+      checkedOn: "2026-12-11",
+      inquiredOn: "2026-12-11",
+      summary:
+        "利用規約は、私的使用などを除く複製を禁じ、リンクは一報をとしている。使うのは党名と代表者の氏名という事実だけで、文章・写真は使わない。リンクすることは、問い合わせのときに知らせた",
+    },
     // 所属議員検索で、衆議院議員・参議院議員だけに絞った結果（80人ずつ表示）
     read: perHouse(
       {
@@ -213,7 +225,14 @@ export const PARTY_SITES: readonly PartySite[] = [
     officialUrl: "https://www.jimin.jp/",
     host: "www.jimin.jp",
     minIntervalMs: DEFAULT_INTERVAL,
-    terms: { status: "pending", inquiredOn: "2026-12-11" },
+    terms: {
+      status: "reviewed",
+      checkedOn: "2026-12-11",
+      inquiredOn: "2026-12-11",
+      summary:
+        "「サイトのご利用について」は、ほかのサイトへの転載を禁じ、リンクはトップページへとしている。使うのは党名と代表者の氏名という事実だけで、文章・写真は使わない。出典のリンクはトップページにする",
+    },
+    citeTop: { url: "https://www.jimin.jp/", listPage: "議員検索" },
     // 一覧のページ（議員検索の国会議員のタブ）は、スクリプトで JSON を読み込んで表示する
     read: async (get) => {
       const url = "https://www.jimin.jp/member/search/?tab=parliament";
@@ -276,7 +295,12 @@ export const PARTY_SITES: readonly PartySite[] = [
     host: "o-ishin.jp",
     minIntervalMs: DEFAULT_INTERVAL,
     // 問い合わせのフォーム・メールがないので、電話で問い合わせる（まだ問い合わせていない）
-    terms: { status: "pending", inquiredOn: null },
+    terms: {
+      status: "reviewed",
+      checkedOn: "2026-12-11",
+      summary:
+        "サイトポリシーは、ほかのサイトへの転載を禁じ、リンクは一報をとしている。使うのは党名と代表者の氏名という事実だけで、文章・写真は使わない。問い合わせのフォーム・メールがないので、リンクすることは運営者が電話で知らせる",
+    },
     read: perHouse(
       {
         衆議院: "https://o-ishin.jp/member/shugiin/",
@@ -295,7 +319,13 @@ export const PARTY_SITES: readonly PartySite[] = [
     officialUrl: "https://www.jcp.or.jp/",
     host: "www.jcp.or.jp",
     minIntervalMs: DEFAULT_INTERVAL,
-    terms: { status: "pending", inquiredOn: "2026-12-11" },
+    terms: {
+      status: "reviewed",
+      checkedOn: "2026-12-11",
+      inquiredOn: "2026-12-11",
+      summary:
+        "「ご利用にあたって」は、著作権法で認められる場合のほかの無断の利用を禁じ、リンクは原則自由としている。使うのは党名と代表者の氏名という事実だけで、文章・写真は使わない",
+    },
     read: onePage("https://www.jcp.or.jp/giin/", parseKyosanGiin),
     leader: leaderOn("中央委員会の機構と人事", "https://www.jcp.or.jp/yakuin/", parseKyosanLeader),
   },
