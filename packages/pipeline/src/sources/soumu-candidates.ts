@@ -7,7 +7,12 @@
  * 表の形が想定と違えば、取り違えないように止める。
  */
 import { unexpectedCandidateChars } from "@gikai-lens/core";
-import { isKanaChar, toHiragana, withoutVariationSelectors } from "../util/japanese-name.ts";
+import {
+  isKanaChar,
+  kanaFlags,
+  toHiragana,
+  withoutVariationSelectors,
+} from "../util/japanese-name.ts";
 import type { PdfGlyph, PdfPage } from "../util/pdf.ts";
 import type { Cell, Sheet } from "../util/xlsx.ts";
 
@@ -251,11 +256,12 @@ function singleColumns(page: PdfPage): Columns[] {
 }
 
 /** 名前の字と、その上のルビから読みを作る（漢字などのまとまりごとに、その上にあるルビを当てる） */
-function readingOf(nameGlyphs: PdfGlyph[], ruby: PdfGlyph[]): string | null {
+function readingOf(name: string, nameGlyphs: PdfGlyph[], ruby: PdfGlyph[]): string | null {
   const chars = nameGlyphs.filter((g) => !isSpace(g.text)).sort((a, b) => a.x - b.x);
+  const flags = kanaFlags(name);
   const segs: { kana: boolean; start: number; text: string; ruby: string }[] = [];
-  for (const g of chars) {
-    const kana = isKana(g.text);
+  for (const [i, g] of chars.entries()) {
+    const kana = flags.length === chars.length ? (flags[i] as boolean) : isKana(g.text);
     const last = segs.at(-1);
     if (last && last.kana === kana) last.text += g.text;
     else segs.push({ kana, start: g.x, text: g.text, ruby: "" });
@@ -355,7 +361,7 @@ export function parseSingleMemberCandidates(
         const read = replaceGaiji(candidateName(nameText(nameGlyphs)), fixes);
         const partyRead = replaceGaiji((ap[2] as string) + wrapped, fixes);
         let name = read.text;
-        let reading = readingOf(nameGlyphs, ruby);
+        let reading = readingOf(name, nameGlyphs, ruby);
         let transcribed = read.replaced || partyRead.replaced;
         // 名前が文字になっていない行（第49回の、外字を含む名前の欄など）は、書き起こしたものを使う
         const key = nameFixKey(pageIndex + 1, where, votes);
@@ -555,12 +561,14 @@ function readingFromRuby(name: string, ruby: string): string | null {
   // まとまりは、かなかどうかの変わり目と、姓と名の間の空白で分ける
   const segs: { kana: boolean; text: string }[] = [];
   let gap = false;
+  const flags = kanaFlags(name);
+  let at = 0;
   for (const ch of name) {
     if (ch === " " || ch === "　") {
       gap = true;
       continue;
     }
-    const kana = isKanaChar(ch);
+    const kana = flags[at++] as boolean;
     const last = segs.at(-1);
     if (last && last.kana === kana && !gap) last.text += ch;
     else segs.push({ kana, text: ch });

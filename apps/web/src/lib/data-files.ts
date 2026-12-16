@@ -6,7 +6,13 @@
  * - 政党への所属と政党の役職（利用条件を問い合わせている政党がある。決定事項40。返事を見て、配るかを決める）
  * - 小選挙区で落選した候補者の行のうち、比例復活でも、いまの国会議員でもない人のもの（多くはいまは私人。人数と理由だけを書く）
  */
-import { affiliationAt, compareKana, currentMemberships, within } from "@gikai-lens/core";
+import {
+  affiliationAt,
+  compareKana,
+  currentMemberships,
+  electedInText,
+  within,
+} from "@gikai-lens/core";
 import type {
   CandidateResult,
   Dataset,
@@ -204,6 +210,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ({ m }) => m.timesElected.value,
       ],
       [
+        "electedIn",
+        "当選した回・年",
+        "いまの院で当選した回。衆議院は総選挙の回（補欠選挙・繰上当選は、その回の総選挙の後の任期中）、参議院は当選した年（院の表記）。空は、まだ取り込んでいない議員",
+        ({ m }) => (m.electedIn?.value ? electedInText(m.electedIn.value) : null),
+      ],
+      [
         "exBureaucrat",
         "元官僚",
         "中央省庁に採用されて職員として勤務した経歴が、出典で確かめられれば true。経歴に書かれていなければ false",
@@ -226,6 +238,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       m.districtId.sourceId,
       m.electedVia.sourceId,
       m.timesElected.sourceId,
+      m.electedIn?.sourceId,
       p.exBureaucrat.sourceId,
     ],
   );

@@ -123,6 +123,8 @@ export const councillorProfileDigest = (f: CouncillorProfile) =>
     ministries: f.ministries,
     termEnds: f.termEnds,
     timesElected: f.timesElected,
+    // 当選した年がそろわないとき（取り込む前の記録から作ったとき）は、キーを入れず、これまでのハッシュのままにする
+    ...(f.electedYears.length === f.timesElected ? { electedYears: f.electedYears } : {}),
   });
 
 /**
@@ -482,6 +484,14 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
         value: prof.fromPrevious && prevMs ? prevMs.timesElected.value : f.timesElected,
         sourceId: profileSourceId,
       },
+      ...(f.electedYears.length === f.timesElected
+        ? {
+            electedIn: {
+              value: f.electedYears.map((year) => ({ year })),
+              sourceId: profileSourceId,
+            },
+          }
+        : {}),
       affiliations,
     });
   }

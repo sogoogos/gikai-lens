@@ -207,6 +207,15 @@ describe("候補者別得票数（小選挙区）", () => {
     expect(JSON.stringify(rows)).not.toContain("見本 花子");
   });
 
+  it("姓の中の大きいカタカナ（「仮ツ置」の「ツ」）の上にまたがるルビも、まとまり全体の読みとして読む（#104）", () => {
+    const glyphs = singlePage.glyphs.map((g) =>
+      // 名前の「ッ」と、そのルビの「っ」
+      g.text === "ッ" ? { ...g, text: "ツ" } : g.text === "っ" ? { ...g, text: "つ" } : g,
+    );
+    const rows = parseSingleMemberCandidates([{ ...singlePage, glyphs }]);
+    expect([rows[2]?.name, rows[2]?.reading]).toEqual(["仮ツ置 次郎", "かりつおきじろう"]);
+  });
+
   it("見出しがそろわない・区の見出しより前に候補者がいる表は止める", () => {
     const noHeader = { ...singlePage, glyphs: singlePage.glyphs.filter((g) => g.y !== 691) };
     expect(() => parseSingleMemberCandidates([noHeader])).toThrow("見出し");

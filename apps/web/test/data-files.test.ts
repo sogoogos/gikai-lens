@@ -86,6 +86,13 @@ describe("データ配布の表（#125、決定事項34）", () => {
       (m) => m.from <= refDate && (m.to === null || refDate <= m.to),
     );
     expect(file("members").rows).toHaveLength(current.length);
+    // 当選した回・年（決定事項39）。まだ取り込んでいない議員は空
+    const electedIn = column("members", "electedIn");
+    expect(electedIn.filter((v) => v === null)).toHaveLength(
+      current.filter((m) => !m.electedIn?.value).length,
+    );
+    expect(electedIn.some((v) => /^第\d+回(・第\d+回)*$/.test(String(v)))).toBe(true);
+    expect(electedIn.some((v) => /^\d{4}年(・\d{4}年)*$/.test(String(v)))).toBe(true);
     const chambers = column("members", "chamber");
     const kana = column("members", "nameKana").filter((_, i) => chambers[i] === chambers[0]);
     const collator = new Intl.Collator("ja");

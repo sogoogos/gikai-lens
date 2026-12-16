@@ -2662,7 +2662,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m20",
     "sourceId": "src-soumu-shugiin-50-candidates-single",
     "locator": "16ページ"
   },
@@ -3010,6 +3010,20 @@
   },
   {
     "electionId": "election-shugiin-50",
+    "districtId": "shugiin-14-9",
+    "kind": "single-member",
+    "name": "中山 のりひろ",
+    "party": "自由民主党",
+    "status": "incumbent",
+    "votes": 52358,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m302",
+    "sourceId": "src-soumu-shugiin-50-candidates-single",
+    "locator": "19ページ"
+  },
+  {
+    "electionId": "election-shugiin-50",
     "districtId": "shugiin-14-10",
     "kind": "single-member",
     "name": "田中 かずのり",
@@ -3320,6 +3334,20 @@
     "elected": true,
     "dualCandidacy": true,
     "personId": "m140",
+    "sourceId": "src-soumu-shugiin-50-candidates-single",
+    "locator": "21ページ"
+  },
+  {
+    "electionId": "election-shugiin-50",
+    "districtId": "shugiin-15-2",
+    "kind": "single-member",
+    "name": "ほそだ 健一",
+    "party": "（無所属）",
+    "status": "incumbent",
+    "votes": 67124,
+    "elected": false,
+    "dualCandidacy": false,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-50-candidates-single",
     "locator": "21ページ"
   },
@@ -6657,7 +6685,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m372",
     "sourceId": "src-soumu-shugiin-50-candidates-single",
     "locator": "41ページ"
   },
@@ -8114,7 +8142,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-13-24",
-    "personId": null,
+    "personId": "m20",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "13ページ"
   },
@@ -9091,7 +9119,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m70",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "23ページ"
   },
@@ -9194,7 +9222,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m246",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "24ページ"
   },
@@ -9590,7 +9618,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m18",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "32ページ"
   },
@@ -9665,7 +9693,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-41-2",
-    "personId": null,
+    "personId": "m372",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "32ページ"
   },
@@ -9736,7 +9764,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m445",
     "sourceId": "src-soumu-shugiin-50-winners-pr",
     "locator": "33ページ"
   },
@@ -11107,7 +11135,7 @@
     "votes": 111262,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m398",
     "sourceId": "src-soumu-shugiin-49-candidates-single",
     "locator": "8ページ"
   },
@@ -12199,7 +12227,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-49-candidates-single",
     "locator": "15ページ"
   },
@@ -12485,7 +12513,7 @@
     "votes": 105426,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-49-candidates-single",
     "locator": "16ページ"
   },
@@ -16769,7 +16797,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-14-9",
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "11ページ"
   },
@@ -17685,7 +17713,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m70",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "23ページ"
   },
@@ -18126,7 +18154,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m14",
     "sourceId": "src-soumu-shugiin-49-winners-pr",
     "locator": "26ページ"
   },
@@ -19846,7 +19874,7 @@
     "votes": 98443,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m398",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "476行目"
   },
@@ -20893,7 +20921,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "815行目"
   },
@@ -21137,7 +21165,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-48-candidates-single",
     "locator": "902行目"
   },
@@ -25168,7 +25196,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m93",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "418行目"
   },
@@ -25403,7 +25431,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-14-9",
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "501行目"
   },
@@ -25477,7 +25505,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m68",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "506行目"
   },
@@ -26004,7 +26032,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-15-2",
-    "personId": null,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "839行目"
   },
@@ -26372,7 +26400,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m70",
     "sourceId": "src-soumu-shugiin-48-winners-pr",
     "locator": "998行目"
   },
@@ -28332,6 +28360,20 @@
     "electionId": "election-shugiin-47",
     "districtId": "shugiin-10-1",
     "kind": "single-member",
+    "name": "上野 ひろし",
+    "party": "（無所属）",
+    "status": "incumbent",
+    "votes": 54530,
+    "elected": false,
+    "dualCandidacy": false,
+    "personId": "m68",
+    "sourceId": "src-soumu-shugiin-47-candidates-single",
+    "locator": "7ページ"
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "districtId": "shugiin-10-1",
+    "kind": "single-member",
     "name": "宮崎 タケシ",
     "party": "民主党",
     "status": "former",
@@ -28711,7 +28753,7 @@
     "votes": 96511,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m398",
     "sourceId": "src-soumu-shugiin-47-candidates-single",
     "locator": "9ページ"
   },
@@ -29054,6 +29096,20 @@
     "elected": true,
     "dualCandidacy": true,
     "personId": "m454",
+    "sourceId": "src-soumu-shugiin-47-candidates-single",
+    "locator": "12ページ"
+  },
+  {
+    "electionId": "election-shugiin-47",
+    "districtId": "shugiin-13-5",
+    "kind": "single-member",
+    "name": "三谷 英弘",
+    "party": "（無所属）",
+    "status": "incumbent",
+    "votes": 44103,
+    "elected": false,
+    "dualCandidacy": false,
+    "personId": "m397",
     "sourceId": "src-soumu-shugiin-47-candidates-single",
     "locator": "12ページ"
   },
@@ -29669,7 +29725,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-47-candidates-single",
     "locator": "16ページ"
   },
@@ -29912,7 +29968,7 @@
     "votes": 70589,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-47-candidates-single",
     "locator": "18ページ"
   },
@@ -33987,7 +34043,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m93",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "8ページ"
   },
@@ -34265,7 +34321,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-14-9",
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "12ページ"
   },
@@ -34383,7 +34439,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m381",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "13ページ"
   },
@@ -35442,7 +35498,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m70",
     "sourceId": "src-soumu-shugiin-47-winners-pr",
     "locator": "24ページ"
   },
@@ -37070,7 +37126,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m68",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "9ページ"
   },
@@ -37456,7 +37512,7 @@
     "votes": 84263,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m398",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "12ページ"
   },
@@ -37873,7 +37929,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m397",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "15ページ"
   },
@@ -38472,7 +38528,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "21ページ"
   },
@@ -38684,7 +38740,7 @@
     "votes": 81537,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m377",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "23ページ"
   },
@@ -39387,6 +39443,20 @@
     "dualCandidacy": true,
     "prWinner": true,
     "personId": "m112",
+    "sourceId": "src-soumu-shugiin-46-candidates-single",
+    "locator": "28ページ"
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "districtId": "shugiin-22-7",
+    "kind": "single-member",
+    "name": "斉木 たけし",
+    "party": "民主党",
+    "status": "incumbent",
+    "votes": 40452,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m181",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "28ページ"
   },
@@ -40519,6 +40589,20 @@
     "elected": true,
     "dualCandidacy": true,
     "personId": "m423",
+    "sourceId": "src-soumu-shugiin-46-candidates-single",
+    "locator": "37ページ"
+  },
+  {
+    "electionId": "election-shugiin-46",
+    "districtId": "shugiin-28-1",
+    "kind": "single-member",
+    "name": "井戸 まさえ",
+    "party": "民主党",
+    "status": "incumbent",
+    "votes": 37584,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m41",
     "sourceId": "src-soumu-shugiin-46-candidates-single",
     "locator": "37ページ"
   },
@@ -42610,7 +42694,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-10-1",
-    "personId": null,
+    "personId": "m68",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "7ページ"
   },
@@ -42683,7 +42767,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m93",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "7ページ"
   },
@@ -42815,7 +42899,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m208",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "8ページ"
   },
@@ -43036,7 +43120,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-14-9",
-    "personId": null,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "11ページ"
   },
@@ -43375,7 +43459,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-13-5",
-    "personId": null,
+    "personId": "m397",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "14ページ"
   },
@@ -44068,7 +44152,7 @@
     "votes": null,
     "elected": true,
     "dualCandidacy": false,
-    "personId": null,
+    "personId": "m70",
     "sourceId": "src-soumu-shugiin-46-winners-pr",
     "locator": "22ページ"
   },
@@ -46875,6 +46959,20 @@
     "electionId": "election-shugiin-45",
     "districtId": "shugiin-13-11",
     "kind": "single-member",
+    "name": "有田 芳生",
+    "party": "新党日本",
+    "status": "new",
+    "votes": 113998,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m20",
+    "sourceId": "src-soumu-shugiin-45-candidates-single",
+    "locator": "14ページ"
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "districtId": "shugiin-13-11",
+    "kind": "single-member",
     "name": "下村 博文",
     "party": "自由民主党",
     "status": "incumbent",
@@ -47407,6 +47505,20 @@
     "elected": true,
     "dualCandidacy": true,
     "personId": "m451",
+    "sourceId": "src-soumu-shugiin-45-candidates-single",
+    "locator": "18ページ"
+  },
+  {
+    "electionId": "election-shugiin-45",
+    "districtId": "shugiin-14-9",
+    "kind": "single-member",
+    "name": "中山 のりひろ",
+    "party": "自由民主党",
+    "status": "new",
+    "votes": 49274,
+    "elected": false,
+    "dualCandidacy": true,
+    "personId": "m302",
     "sourceId": "src-soumu-shugiin-45-candidates-single",
     "locator": "18ページ"
   },
@@ -48389,7 +48501,7 @@
     "elected": false,
     "dualCandidacy": true,
     "prWinner": true,
-    "personId": null,
+    "personId": "m181",
     "sourceId": "src-soumu-shugiin-45-candidates-single",
     "locator": "25ページ"
   },
@@ -49382,7 +49494,7 @@
     "votes": 111183,
     "elected": true,
     "dualCandidacy": true,
-    "personId": null,
+    "personId": "m41",
     "sourceId": "src-soumu-shugiin-45-candidates-single",
     "locator": "32ページ"
   },
@@ -52646,7 +52758,7 @@
     "elected": true,
     "dualCandidacy": true,
     "lostInDistrictId": "shugiin-22-7",
-    "personId": null,
+    "personId": "m181",
     "sourceId": "src-soumu-shugiin-45-winners-pr",
     "locator": "16ページ"
   },

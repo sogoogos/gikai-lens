@@ -343,6 +343,31 @@ describe("差分", () => {
       people: [{ ...moved, name: { value: "架空 壱郎", sourceId: "src-b" } }],
     });
     expect(renamed).toContain("架空 壱郎（m1）：name が変わった");
+    // 当選した回（決定事項39）を取り込んだだけの在職は1行にまとめる。あとで変わったら、1人ずつ出す
+    const people = [person("m1", "架空 一郎"), person("m2", "見本 花子")];
+    const two = ["m1", "m2"].map((id) => membership(id, "shugiin-a"));
+    const withTerms = (term: number) =>
+      two.map((m) => ({
+        ...m,
+        electedIn: { value: [{ term, via: "general" as const }], sourceId: "src-a" },
+      }));
+    const terms = data({ people, memberships: withTerms(51), factions });
+    const md4 = diffReport(data({ people, memberships: two, factions }), terms);
+    expect(md4).toContain("- 当選した回を取り込んだ：2人");
+    expect(md4).not.toContain("electedIn");
+    const md5 = diffReport(terms, { ...terms, memberships: withTerms(50) });
+    expect(md5).toContain("- 架空 一郎：在職の electedIn が変わった");
+    expect(md5).not.toContain("当選した回を取り込んだ");
+    // 当選した回が入った晩に、ほかの項目も変わった人は、まとめずに出す
+    const moved2 = withTerms(51).map((m, i) =>
+      i === 0 ? { ...m, affiliations: membership("m1", "shugiin-b").affiliations } : m,
+    );
+    const md6 = diffReport(
+      data({ people, memberships: two, factions }),
+      data({ people, memberships: moved2, factions }),
+    );
+    expect(md6).toContain("- 当選した回を取り込んだ：1人");
+    expect(md6).toContain("- 架空 一郎：在職の affiliations・electedIn が変わった（会派 甲 → 乙）");
     // 終わりの日を登録して直した晩
     const fixed = { ...ended, to: "2026-12-12", end: { sourceId: "src-a", note: "登録" } };
     expect(diffReport(after, { ...after, memberships: [fixed] })).toContain(

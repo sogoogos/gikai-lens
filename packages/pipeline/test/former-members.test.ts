@@ -122,6 +122,11 @@ describe("議員一覧から外れた議員の在職を終わらせる（決定�
   it("終わらせた在職の項目の並びは、スキーマの順（翌日に並びだけの差分を出さない）", () => {
     const { departed } = close([membership("m1")], []);
     expect(JSON.stringify(departed)).toBe(JSON.stringify(departed.map((m) => Membership.parse(m))));
+    // 当選した回（決定事項39）も残す
+    const electedIn = { value: [{ term: 51, via: "general" as const }], sourceId: profileId("m1") };
+    const kept = close([membership("m1", { electedIn })], []).departed;
+    expect(kept[0]?.electedIn).toEqual(electedIn);
+    expect(JSON.stringify(kept)).toBe(JSON.stringify(kept.map((m) => Membership.parse(m))));
   });
 
   it("別の院の在職・もう終わった在職は触らない", () => {
