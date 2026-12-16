@@ -88,8 +88,9 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   parties: "政党（名前・代表者・公式サイト）",
   partyLists: "政党の所属国会議員の一覧",
   elections: "選挙",
-  electionResults: "選挙の党派別の結果（当選人数・得票数）",
-  candidates: "選挙の候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
+  electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
+  candidates:
+    "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
   districts: "選挙区・区割り",
   members: "議員一覧（会派・選挙区・当選回数）",
   profiles: "議員の経歴・生年月日・性別",
