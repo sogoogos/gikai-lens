@@ -34,6 +34,7 @@ import {
   partyListCheck,
   primaryMembership,
   refDate,
+  resolveSource,
   speechStatsOf,
 } from "../../../../lib/data.ts";
 import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
@@ -46,6 +47,7 @@ import {
   servingConfirmedBy,
   withFormattedDates,
 } from "../../../../lib/notes.ts";
+import { preliminaryNote } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -126,6 +128,12 @@ const pastResults = chamberElections
   }))
   .filter((x) => x.rows.length > 0);
 const firstElection = chamberElections.at(-1);
+/** 得票数を出しているときの、速報結果によることの注記（#106） */
+const votesNote = (rows: CandidateResult[]) =>
+  preliminaryNote(
+    "得票数",
+    rows.filter((r) => r.votes !== null).map((r) => resolveSource(r.sourceId)),
+  );
 // 当選したときの党派（決定事項33）。いまの所属（政党）とは別の項目。院の選挙の結果をまだ取り込んでいなければ準備中
 const electedParties = electedPartiesOf(candidateRows);
 const electedPartyPending = chamberElections.length === 0;
@@ -468,6 +476,7 @@ const breadcrumbs = [
                       );
                     })}
                   </ul>
+                  {votesNote(candidateRows) && <p class="small sub">{votesNote(candidateRows)}</p>}
                 </dd>
               </>
             )
@@ -586,7 +595,7 @@ const breadcrumbs = [
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
             <p class="small sub">
-              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと当選回数で本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。
+              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと当選回数で本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{votesNote(pastResults.flatMap((x) => x.rows))}
             </p>
           </section>
         )

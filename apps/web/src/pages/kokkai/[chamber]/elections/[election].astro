@@ -8,7 +8,14 @@ import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
-import { assemblyById, chamberById, ds, get, lastmodOf } from "../../../../lib/data.ts";
+import {
+  assemblyById,
+  chamberById,
+  ds,
+  get,
+  lastmodOf,
+  resolveSource,
+} from "../../../../lib/data.ts";
 import {
   electionsOf,
   electionView,
@@ -17,6 +24,7 @@ import {
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
+import { preliminaryNote } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -44,6 +52,13 @@ const c = new Citations()
   .add(...seatSourceIds)
   .add(...kinds.map((k) => voteSourceId(k.kind)))
   .add(election.sourceId);
+
+/** 速報結果によるときの注記（#106） */
+const preliminary = preliminaryNote("当選者数", seatSourceIds.map(resolveSource));
+const preliminaryVotes = preliminaryNote(
+  "得票数",
+  kinds.flatMap((k) => voteSourceId(k.kind) ?? []).map(resolveSource),
+);
 
 const date = formatDate(election.date);
 const byKindText = kinds
@@ -106,6 +121,7 @@ const fmtVotes = (n: number) =>
         ))
       }
     </ul>
+    {preliminary && <p class="small sub note">{preliminary}</p>}
     <dl class="facts">
       <div>
         <dt class="sub small">女性</dt>
@@ -280,6 +296,7 @@ const fmtVotes = (n: number) =>
         </tfoot>
       </table>
     </div>
+    {preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
     {
       hasDecimals && (
         <p class="small sub note">

@@ -10,7 +10,7 @@ import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
-import { assemblyById, ds, get, lastmodOf } from "../../../../lib/data.ts";
+import { assemblyById, ds, get, lastmodOf, resolveSource } from "../../../../lib/data.ts";
 import {
   colorsFor,
   electionsOf,
@@ -21,6 +21,7 @@ import {
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
+import { isPreliminary, preliminaryNote } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -51,6 +52,17 @@ const seatSourceIds = elections.map(
   (e) => resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
 );
 const c = new Citations().add(...seatSourceIds, ...elections.map((e) => e.sourceId));
+
+// 速報結果による回の注記（#106）。一部の回だけなら、その回の名前を書く
+const preliminaryRounds = elections.filter((_, i) => {
+  const id = seatSourceIds[i];
+  return id ? isPreliminary(resolveSource(id)) : false;
+});
+const preliminary = preliminaryNote(
+  "当選者数",
+  seatSourceIds.flatMap((id) => (id ? [resolveSource(id)] : [])),
+  preliminaryRounds.length < elections.length ? preliminaryRounds.map(shortName) : [],
+);
 
 /** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
 const cell = (party: string, i: number) => {
@@ -159,7 +171,7 @@ const cell = (party: string, i: number) => {
       </table>
     </div>
     <p class="small sub note">
-      「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
+      {preliminary}「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
     </p>
   </section>
 

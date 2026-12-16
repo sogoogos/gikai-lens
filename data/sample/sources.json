@@ -42,7 +42,7 @@
   {
     "id": "src-sample-election-results",
     "url": "https://example.com/gikai-lens-sample/electionResults",
-    "title": "サンプルデータ（架空）：選挙の党派別の結果（当選人数・得票数）",
+    "title": "サンプルデータ（架空）：選挙 速報結果：党派別の結果（当選人数・得票数）",
     "publisher": "議会レンズ（サンプル）",
     "retrievedAt": "2026-12-01",
     "licenseId": "sample"
@@ -50,7 +50,7 @@
   {
     "id": "src-sample-candidates",
     "url": "https://example.com/gikai-lens-sample/candidates",
-    "title": "サンプルデータ（架空）：選挙の候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
+    "title": "サンプルデータ（架空）：選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
     "publisher": "議会レンズ（サンプル）",
     "retrievedAt": "2026-12-01",
     "licenseId": "sample"

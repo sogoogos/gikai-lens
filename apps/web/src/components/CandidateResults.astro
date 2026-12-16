@@ -8,8 +8,9 @@
  */
 import type { CandidateResult, District, Election } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
-import { districtById, get, personById } from "../lib/data.ts";
+import { districtById, get, personById, resolveSource } from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
+import { preliminaryNote } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 
@@ -37,6 +38,8 @@ const memberLink = (r: CandidateResult) => {
 const lostIn = (r: CandidateResult) =>
   r.lostInDistrictId ? get(districtById, r.lostInDistrictId) : null;
 const sourceIds = [...new Set(rows.map((r) => r.sourceId))];
+/** 得票数・当選人が速報によるときの注記（#106） */
+const preliminary = preliminaryNote(single ? "得票数" : "当選人", sourceIds.map(resolveSource));
 const hasTranscribed = rows.some((r) => r.transcribed);
 const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));
 const hasBracketParty = rows.some((r) => /^（.+）$/.test(r.party));
@@ -53,7 +56,7 @@ const Wrapper = embedded ? "div" : "section";
     )
   }
   <p class="small sub lead">
-    {formatDate(election.date)}執行。{single ? (partial ? "当選人・比例代表で当選した落選者と、いまの議員を、得票の多い順に並べています。" : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}
+    {formatDate(election.date)}執行。{single ? (partial ? "当選人・比例代表で当選した落選者と、いまの議員を、得票の多い順に並べています。" : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}{preliminary}
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>

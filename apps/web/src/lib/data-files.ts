@@ -611,7 +611,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ),
         "このため、小選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
         "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
-        "総務省の速報結果によります。比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
+        "総務省の速報結果によります。確定した結果と違うことがあります。比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
       ],
     },
     [...shared].sort((a, b) => electionSort(a.electionId, b.electionId)),
