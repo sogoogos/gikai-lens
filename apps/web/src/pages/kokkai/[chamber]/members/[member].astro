@@ -8,6 +8,7 @@ import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
+import { CHANGES_SINCE, changesForPerson } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   ageOf,
@@ -217,6 +218,10 @@ const lensResults = lensesFor(chamber)
     lens,
     result: current ? evaluateLens(lens.predicate, { person, membership, refDate }) : null,
   }));
+
+// 最近の変更（決定事項36）。出典は、確かめたときの資料の写しなので、出典番号ではなくその場にリンクを書く
+const CHANGES_SHOWN = 10;
+const changes = changesForPerson(person.id);
 
 const tags = person.selfReportedTags;
 const latestReport = tags
@@ -790,6 +795,40 @@ const breadcrumbs = [
         <FundsCard funds={funds} ctx={fundsCtx} chamber={chamber} c={c} />
       </div>
 
+      <section class="card wide" aria-labelledby="h-changes" data-pagefind-ignore>
+        <h2 id="h-changes" class="card-title">最近の変更</h2>
+        {
+          changes.length === 0 ? (
+            <p class="sub">会派・委員会・役職の変更の記録はありません。</p>
+          ) : (
+            <ul class="changes">
+              {changes.slice(0, CHANGES_SHOWN).map((x) => (
+                <li>
+                  <span class="small sub">{formatDate(x.date)}に確認</span>
+                  <span>
+                    {x.subject &&
+                      (x.subject.href ? <a href={x.subject.href}>{x.subject.name}</a> : x.subject.name)}
+                    {x.subject && "："}
+                    {x.text}
+                    <span class="small sub">
+                      （出典：<a href={x.source.url} rel="noopener">{x.source.title}</a>・取得日 {formatDate(x.source.retrievedAt)}）
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {changes.length > CHANGES_SHOWN && (
+          <p class="small sub">ほかに{changes.length - CHANGES_SHOWN}件あります（古いものは「最近の変更」の月ごとのページで読めます）。</p>
+        )}
+        <p class="small sub">
+          {formatDate(CHANGES_SINCE)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
+            href={urls.changes()}>サイト全体の最近の変更</a
+          >
+        </p>
+      </section>
+
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
         <p class="small sub" data-pagefind-ignore>
@@ -1016,6 +1055,24 @@ const breadcrumbs = [
   }
   .speech-note {
     margin-top: 12px;
+  }
+  .changes {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .changes li {
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: 0 12px;
+  }
+  @media (max-width: 600px) {
+    .changes li {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .former-note {
     margin-bottom: 8px;

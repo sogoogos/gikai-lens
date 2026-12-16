@@ -1,0 +1,57 @@
+---
+import type { ChangeDay } from "../lib/changes.ts";
+/** 会派・委員会のページに出す、その対象の最近の変更（決定事項36）。なければ「ありません」と書く（どのページも同じ項目を出す） */
+import { CHANGES_SINCE } from "../lib/changes-view.ts";
+import { formatDate } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+import ChangeGroups from "./ChangeGroups.astro";
+
+interface Props {
+  days: ChangeDay[];
+  /** 見出しを出さない（委員会のページでは、見出しがどれもその委員会になるため） */
+  headless?: boolean;
+}
+const { days, headless = false } = Astro.props;
+/** 出す日数。残りは「最近の変更」で読む */
+const LATEST_DAYS = 10;
+---
+
+<section class="card" aria-labelledby="h-changes" data-pagefind-ignore>
+  <h2 id="h-changes" class="card-title">最近の変更</h2>
+  {
+    days.length === 0 ? (
+      <p class="sub">変更の記録はありません。</p>
+    ) : (
+      <ul class="days">
+        {days.slice(0, LATEST_DAYS).map((d) => (
+          <li>
+            <p class="small sub">{formatDate(d.date)}に確認</p>
+            <ChangeGroups groups={d.groups} headless={headless} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="small sub note">
+    {formatDate(CHANGES_SINCE)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
+      href={urls.changes()}>サイト全体の最近の変更</a
+    >
+  </p>
+</section>
+
+<style>
+  .days {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .days li {
+    display: grid;
+    gap: 4px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+</style>

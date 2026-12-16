@@ -1,0 +1,52 @@
+---
+import type { GetStaticPaths } from "astro";
+import ChangeDays from "../../components/ChangeDays.astro";
+import ChangesAbout from "../../components/ChangesAbout.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { monthLabel } from "../../lib/changes.ts";
+import { allChangeDays, changeMonths } from "../../lib/changes-view.ts";
+import { urls } from "../../lib/urls.ts";
+
+export const getStaticPaths = (async () =>
+  (await changeMonths()).map((month) => ({
+    params: { month },
+    props: { month },
+  }))) satisfies GetStaticPaths;
+
+const { month } = Astro.props as { month: string };
+const days = (await allChangeDays()).filter((d) => d.date.startsWith(`${month}-`));
+const months = await changeMonths();
+const i = months.indexOf(month);
+const newer = months[i - 1];
+const older = months[i + 1];
+const label = monthLabel(month);
+---
+
+<EntityPage
+  title={`${label}の変更（議員・会派・委員会）と訂正｜議会レンズ`}
+  description={`${label}に確かめた、国会議員・会派・委員会・内閣の役職の公式の資料の変更と、議会レンズの誤りの訂正。出典付き。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "最近の変更", href: urls.changes() },
+    { name: label, href: urls.changes(month) },
+  ]}
+  heading={`${label}の変更`}
+  lead="公式の資料の変更と、議会レンズの誤りの訂正を、日ごとに載せています"
+  updatedAt={days[0]?.date ?? null}
+>
+  <ChangeDays days={days} />
+  <nav class="pager" aria-label="前後の月">
+    {older && <a class="btn" href={urls.changes(older)}>{monthLabel(older)}</a>}
+    {newer && <a class="btn" href={urls.changes(newer)}>{monthLabel(newer)}</a>}
+    <a class="btn" href={urls.changes()}>最近の変更</a>
+  </nav>
+  <ChangesAbout />
+</EntityPage>
+
+<style>
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

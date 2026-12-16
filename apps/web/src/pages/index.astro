@@ -2,8 +2,10 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
+import { allChangeDays } from "../lib/changes-view.ts";
 import { currentMembers, ds, fundsOf, hasMemberData, shugiin } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
+import { formatDate, formatNumber } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
 
 const all = lensesFor(shugiin).find((l) => l.predicate === "all");
@@ -12,6 +14,15 @@ const view = buildChamberView(shugiin, all);
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 // 副題に政治資金とあるが、どの議員のページにもまだ政治資金を出していないあいだは、そう書く（#108）
 const fundsPending = ds.people.every((p) => fundsOf(p.id).kind === "pending");
+
+// 最近の変更（決定事項36）：新しい3日分の件数だけを出し、中身はページで読む
+const recent = (await allChangeDays()).slice(0, 3).map((d) => ({
+  date: d.date,
+  text: [
+    ...(d.count > 0 ? [`公式の資料の変更 ${formatNumber(d.count)}件`] : []),
+    ...(d.corrections.length > 0 ? [`訂正 ${formatNumber(d.corrections.length)}件`] : []),
+  ].join("・"),
+}));
 
 interface Entrance {
   href: string;
@@ -161,6 +172,23 @@ const entrances: Entrance[] = [
       </ul>
     </section>
 
+    {
+      recent.length > 0 && (
+        <section class="card" aria-labelledby="h-recent">
+          <h2 id="h-recent" class="card-title">最近の変更</h2>
+          <ul class="recent">
+            {recent.map((d) => (
+              <li>
+                <a href={`${urls.changes(d.date.slice(0, 7))}#d-${d.date}`}>{formatDate(d.date)}</a>
+                <span class="small sub">{d.text}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="small"><a href={urls.changes()}>最近の変更を見る</a></p>
+        </section>
+      )
+    }
+
     <section class="card" aria-labelledby="h-principles">
       <h2 id="h-principles" class="card-title">このサイトの約束</h2>
       <ul class="principles">
@@ -175,6 +203,22 @@ const entrances: Entrance[] = [
 </Base>
 
 <style>
+  .recent {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .recent li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+  }
+  .recent a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

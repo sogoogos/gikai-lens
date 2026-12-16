@@ -8,6 +8,7 @@ import {
   Assembly,
   CandidateResult,
   Chamber,
+  Change,
   Committee,
   type Dataset,
   District,
@@ -122,6 +123,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ? ((await r("party-memberships.json", z.array(PartyMembership))) ?? [])
     : [];
 
+  // 最近の変更（なくてもよい：変更を記録する前のデータ。決定事項36）
+  const changes = (await readFile(join(dir, "changes.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("changes.json", z.array(Change))) ?? [])
+    : [];
+
   // 郵便番号の表は都道府県ごと（postal/{都道府県コード}.json）
   const postal: PostalTable[] = [];
   for (const pref of prefectures ?? []) {
@@ -233,6 +242,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     speechStats,
     politicalOrganizations,
     fundReports,
+    changes,
     postal,
     pageLastmod,
   };
@@ -250,6 +260,11 @@ export function postalTableJson(t: PostalTable): string {
   const headJson = JSON.stringify(head, null, 2).replace(/\n}$/, "");
   const lines = areas.map((a) => `    ${JSON.stringify(a)}`);
   return `${headJson},\n  "areas": [\n${lines.join(",\n")}\n  ]\n}\n`;
+}
+
+/** 最近の変更は毎晩足していくので、1件を1行に書く（差分を行単位で読めるように、大きさも抑える） */
+function changesJson(changes: Change[]): string {
+  return `[\n${changes.map((c) => `  ${JSON.stringify(c)}`).join(",\n")}\n]\n`;
 }
 
 /**
@@ -318,6 +333,9 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
+  // 最近の変更も、記録があるときだけ書く
+  if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), changesJson(ds.changes));
+  else await rm(join(dir, "changes.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

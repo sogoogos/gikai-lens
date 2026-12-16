@@ -1,0 +1,81 @@
+---
+/** 最近の変更（決定事項36）：まとまり（委員会など）ごとの、加わった人・外れた人。増減を色で分けない */
+import type { ChangeGroup } from "../lib/changes.ts";
+import { formatDate } from "../lib/format.ts";
+
+interface Props {
+  groups: ChangeGroup[];
+  /** 見出しを出さない（その委員会・会派のページの中など） */
+  headless?: boolean;
+  /** 見出しの段（h3 か h4） */
+  level?: 3 | 4;
+}
+const { groups, headless = false, level = 3 } = Astro.props;
+const Heading = `h${level}` as "h3" | "h4";
+---
+
+{
+  groups.map((g) => (
+    <div class="group">
+      {!headless && (
+        <Heading class="heading">{g.href ? <a href={g.href}>{g.heading}</a> : g.heading}</Heading>
+      )}
+      <dl>
+        {g.lines.map((line) => (
+          <div class="line">
+            <dt>{line.label}</dt>
+            <dd>
+              {line.items.map((x, i) => (
+                <>
+                  {i > 0 && "、"}
+                  {x.href ? <a href={x.href}>{x.name}</a> : x.name}
+                  {x.detail && `（${x.detail}）`}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="small sub source">
+        出典：
+        {g.sources.map((s, i) => (
+          <>
+            {i > 0 && "、"}
+            <a href={s.url} rel="noopener">{s.title}</a>（{s.publisher}・取得日 {formatDate(s.retrievedAt)}）
+          </>
+        ))}
+      </p>
+    </div>
+  ))
+}
+
+<style>
+  .group {
+    display: grid;
+    gap: 6px;
+  }
+  .heading {
+    font-size: 15px;
+  }
+  dl {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  /* 短い見出し（加わった・外れた）は名前と同じ行に、長い見出し（会派の異動）は名前の上に置く */
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  dt {
+    flex: none;
+    max-width: 100%;
+    min-width: 4.2em;
+    color: var(--text-sub);
+  }
+  dd {
+    flex: 1 1 12em;
+    margin: 0;
+  }
+</style>

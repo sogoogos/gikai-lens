@@ -222,6 +222,24 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   }
   for (const [id, n] of leaderRoles)
     if (n > 1) err(`政党 ${id}: いまの党の役職（代表者）が ${n}人いる`);
+  // 最近の変更（決定事項36）：人・院があること、日付が古い順で基準日より後でないこと、役職の書き方
+  let lastChange = "";
+  for (const c of ds.changes) {
+    const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : `/${c.personId}`}`;
+    if (c.kind !== "org" && !personIds.has(c.personId)) err(`${where}: 人 ${c.personId} がない`);
+    if (c.chamberId !== null && !chamberIds.has(c.chamberId))
+      err(`${where}: 院 ${c.chamberId} がない`);
+    if (c.date < lastChange) err(`${where}: 日付が古い順に並んでいない`);
+    if (c.source.retrievedAt > c.date)
+      err(`${where}: 資料の取得日 ${c.source.retrievedAt} より前の日付`);
+    lastChange = c.date;
+    if (c.kind !== "role") continue;
+    if (c.from === c.to) err(`${where}: 役職の前と後が同じ`);
+    if ((c.roleKind === "committee") !== (c.committee !== null))
+      err(`${where}: 委員会の名前は、委員会の役職のときだけ書く`);
+    if ((c.roleKind === "cabinet") !== (c.chamberId === null))
+      err(`${where}: 院は、内閣の役職のときだけ書かない`);
+  }
   const speechKeys = new Set<string>();
   for (const s of ds.speechStats) {
     const key = `${s.personId}|${s.chamberId}`;

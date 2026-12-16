@@ -65,6 +65,7 @@ import {
   pastKey,
   recordedCandidateResults,
 } from "../normalize/candidates.ts";
+import { recordChanges } from "../normalize/changes.ts";
 import { buildFormerMembers, shugiinMatchPool } from "../normalize/former-members.ts";
 import {
   assembleKokkaiDataset,
@@ -961,7 +962,18 @@ const draft = recordFundsPublication(
   refDate,
 );
 const today = jstDate();
-const ds = { ...draft, pageLastmod: updatePageLastmod(prevLastmod, draft, refDate, today) };
+// 最近の変更：前回のデータと比べて、公式の資料の変更を足す（決定事項36）。マージするまでは毎晩 main から作り直す
+const recorded = prevDs ? recordChanges(prevDs, draft, today) : { changes: [], notes: [] };
+for (const n of recorded.notes) {
+  reviewNotes.push(n);
+  console.log(`  ！ ${n}`);
+}
+console.log(`\n最近の変更：今回 ${recorded.changes.length}件`);
+const withChanges = { ...draft, changes: [...(prevDs?.changes ?? []), ...recorded.changes] };
+const ds = {
+  ...withChanges,
+  pageLastmod: updatePageLastmod(prevLastmod, withChanges, refDate, today),
+};
 for (const p of checkIntegrity(ds, refDate)) problems.push(`整合性：${p}`);
 for (const p of checkPageLastmod(ds, refDate)) problems.push(`ページ更新日：${p}`);
 

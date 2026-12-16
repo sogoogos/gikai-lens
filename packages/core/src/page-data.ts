@@ -1,4 +1,5 @@
 import type { Dataset } from "@gikai-lens/schema";
+import { changesOfCommittee, changesOfFaction, changesOfPerson } from "./changes.ts";
 import { affiliationAt, currentMemberships, currentPartyMemberships } from "./dataset-helpers.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
@@ -49,6 +50,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         members: current
           .filter((m) => affiliationAt(m, refDate)?.factionId === f.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
+        ...changesData(changesOfFaction(ds.changes, f.id)),
       });
     }
     // 選挙の結果（院の一覧と回ごとのページ）
@@ -75,6 +77,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         roles: ds.roles
           .filter((r) => r.kind === "committee" && r.orgId === c.id)
           .map((r) => ({ ...r, name: nameOf(r.personId) })),
+        ...changesData(changesOfCommittee(ds.changes, c.id)),
       });
     }
   }
@@ -123,6 +126,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       // 政治資金の欄に出すもの。準備中のあいだは入れない（議員のデータは変わっていないので、更新日を進めない。
       // 数値か理由つきの「データなし」を出した日に進む）。読み取った日は数値が変わらなくても進むので含めない
       ...fundsPageData(chamberId ? memberFunds(funds, person.id, chamberId) : null),
+      ...changesData(changesOfPerson(ds.changes, person.id)),
     });
   }
 
@@ -189,6 +193,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   out.set("postal", ds.postal);
   return out;
 }
+
+/** ページに出す最近の変更。なければ何も入れない（記録を始めても、変更のないページの更新日を進めない） */
+const changesData = (changes: Dataset["changes"]) => (changes.length > 0 ? { changes } : {});
 
 /** キー順を固定した JSON（ハッシュ用） */
 export function canonicalJson(value: unknown): string {

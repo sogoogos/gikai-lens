@@ -1,0 +1,59 @@
+---
+import ChangeDays from "../../components/ChangeDays.astro";
+import ChangesAbout from "../../components/ChangesAbout.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { monthLabel } from "../../lib/changes.ts";
+import { allChangeDays, changeMonths } from "../../lib/changes-view.ts";
+import { urls } from "../../lib/urls.ts";
+
+/** このページに出す日数。それより前は月ごとのページで読む */
+const LATEST_DAYS = 14;
+const days = await allChangeDays();
+const months = await changeMonths();
+---
+
+<EntityPage
+  title="最近の変更（議員・会派・委員会）と訂正｜議会レンズ"
+  description="国会議員・会派・委員会・内閣の役職の、公式の資料の変更と、議会レンズの誤りの訂正を、日ごとに出典付きで載せています。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "最近の変更", href: urls.changes() },
+  ]}
+  heading="最近の変更"
+  lead="公式の資料の変更と、議会レンズの誤りの訂正を、日ごとに載せています"
+  updatedAt={days[0]?.date ?? null}
+  searchable
+  searchKeys={["訂正", "更新", "フィード", "RSS", "異動"]}
+>
+  {days.length === 0 && <p class="card sub">変更の記録は、まだありません。</p>}
+  <ChangeDays days={days.slice(0, LATEST_DAYS)} />
+  {
+    months.length > 0 && (
+      <nav class="card" aria-labelledby="months">
+        <h2 id="months" class="card-title">月ごとの変更</h2>
+        <ul class="months">
+          {months.map((m) => (
+            <li><a href={urls.changes(m)}>{monthLabel(m)}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <ChangesAbout />
+</EntityPage>
+
+<style>
+  .months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .months a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

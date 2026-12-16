@@ -1,4 +1,5 @@
 export * from "./age.ts";
+export * from "./changes.ts";
 export * from "./dataset-helpers.ts";
 export * from "./elections.ts";
 export * from "./finance.ts";

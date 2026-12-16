@@ -1,4 +1,5 @@
 import type {
+  Change,
   District,
   Faction,
   Membership,
@@ -85,6 +86,7 @@ const data = (over: Partial<DiffInput>): DiffInput => ({
   politicalOrganizations: [],
   parties: [],
   partyMemberships: [],
+  changes: [],
   ...over,
 });
 
@@ -130,6 +132,32 @@ describe("差分", () => {
     expect(md).toContain("- 削除 〒000-0002 見本市");
     expect(md).toContain("| 01 | 1 | 1 | 1 |");
     expect(md).toContain("自動ではマージしません");
+  });
+
+  it("「最近の変更」に載る分を、種類ごとの件数で出す（前からの分は数えない）", () => {
+    const change = (kind: "member" | "faction"): Change => {
+      const base = {
+        date: "2026-12-16",
+        source: {
+          url: "https://example.com/",
+          title: "一覧",
+          publisher: "架空の院",
+          retrievedAt: "2026-12-16",
+          licenseId: "other" as const,
+        },
+        chamberId: "kokkai-shugiin",
+        personId: "m1",
+      };
+      return kind === "member"
+        ? { kind, ...base, change: "joined" }
+        : { kind, ...base, from: { id: "a", name: "甲" }, to: { id: "b", name: "乙" } };
+    };
+    const old = change("member");
+    const prev = data({ changes: [old] });
+    const md = diffReport(prev, data({ changes: [old, change("faction"), change("faction")] }));
+    expect(md).toContain("## 「最近の変更」に載る分");
+    expect(md).toContain("2件（会派の異動 2）。");
+    expect(diffReport(prev, data({ changes: [old] }))).not.toContain("「最近の変更」に載る分");
   });
 
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
