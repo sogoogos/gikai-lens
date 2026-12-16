@@ -4,6 +4,8 @@ import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import SourceList from "../../../../components/SourceList.astro";
+import SubjectChanges from "../../../../components/SubjectChanges.astro";
+import { changesForCommittee } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
@@ -83,5 +85,6 @@ const c = new Citations().add(...roles.map((r) => r.sourceId));
       </table>
     </div>
   </section>
+  <SubjectChanges days={changesForCommittee(committee.id)} headless />
   <SourceList c={c} />
 </EntityPage>

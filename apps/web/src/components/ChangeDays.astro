@@ -1,0 +1,114 @@
+---
+/** 最近の変更（決定事項36）：日ごとに、公式の資料の変更と、議会レンズの訂正を分けて出す */
+import { render } from "astro:content";
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import type { ChangesDay } from "../lib/changes-view.ts";
+import { formatDate, formatNumber } from "../lib/format.ts";
+import ChangeGroups from "./ChangeGroups.astro";
+
+interface Props {
+  days: ChangesDay[];
+}
+const { days } = Astro.props;
+const shown = await Promise.all(
+  days.map(async (d) => ({
+    ...d,
+    corrections: await Promise.all(
+      d.corrections.map(async (c) => ({
+        id: c.id,
+        data: c.data,
+        Content: (await render(c)).Content,
+      })),
+    ),
+  })),
+);
+const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
+---
+
+{
+  shown.map((d) => (
+    <section class="card day" id={`d-${d.date}`} aria-labelledby={`h-${d.date}`}>
+      <h2 id={`h-${d.date}`} class="card-title">
+        {formatDate(d.date)}
+      </h2>
+      {d.groups.length > 0 && (
+        <div class="block" data-pagefind-ignore>
+          <p class="kind">
+            <span class="pill">公式の資料の変更</span>
+            <span class="small sub">この日の取り込みで確かめたもの（{formatNumber(d.count)}件）</span>
+          </p>
+          <ChangeGroups groups={d.groups} />
+        </div>
+      )}
+      {d.corrections.map(({ id, data, Content }) => (
+        <article class="block correction" id={`c-${id}`}>
+          <p class="kind">
+            <span class="pill">議会レンズの訂正</span>
+            <span class="small sub">このサイトの誤りを直したもの</span>
+          </p>
+          <h3>{data.title}</h3>
+          <div class="text">
+            <Content />
+          </div>
+          {(data.pages.length > 0 || data.pullRequest !== null) && (
+            <p class="small links">
+              {data.pages.map((p) => (
+                <a href={p.href}>{p.label}</a>
+              ))}
+              {data.pullRequest !== null && (
+                <a href={pullUrl(data.pullRequest)} rel="noopener">
+                  直した内容（GitHub）
+                </a>
+              )}
+            </p>
+          )}
+        </article>
+      ))}
+    </section>
+  ))
+}
+
+<style>
+  .day {
+    display: grid;
+    gap: 20px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .day .card-title {
+    margin: 0;
+  }
+  .block {
+    display: grid;
+    gap: 20px;
+  }
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  /* 訂正は、左の線と見出しで公式の資料の変更と見分ける（色だけで分けない） */
+  .correction {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+    gap: 8px;
+    border-left: 3px solid var(--border-strong, #94a3b8);
+    padding-left: 16px;
+  }
+  .correction h3 {
+    font-size: 16px;
+  }
+  .text {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .text :global(p + p),
+  .text :global(p + ul),
+  .text :global(ul + p) {
+    margin-top: 8px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+</style>

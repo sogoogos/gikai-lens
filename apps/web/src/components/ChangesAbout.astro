@@ -1,0 +1,33 @@
+---
+/** 最近の変更の読み方（どのページも同じ説明） */
+import { CHANGES_SINCE } from "../lib/changes-view.ts";
+import { formatDate } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+---
+
+<section class="card text" aria-labelledby="about-changes">
+  <h2 id="about-changes" class="card-title">このページの読み方</h2>
+  <ul>
+    <li>
+      <strong>公式の資料の変更</strong>：議員一覧・会派・委員会・内閣の役職の変更です。毎日の取り込みで、前回のデータと比べて作っています。
+    </li>
+    <li><strong>議会レンズの訂正</strong>：このサイトの誤りを直したものです。公式の資料が変わったわけではありません。</li>
+    <li>日付は、取り込みで確かめた日か、サイトを直した日です。実際に変わった日は、資料からは分からないことが多いので、載せていません。</li>
+    <li>変更の理由は資料に書かれていないので、載せていません。委員の入れ替わりには、一時的な交代も含まれることがあります。</li>
+    <li>サイトを公開した{formatDate(CHANGES_SINCE)}からの記録です。それより前の変更は載せていません。</li>
+    <li>
+      新しい変更は、<a href={urls.changesFeed()}>Atom フィード</a>でも読めます。フィードリーダー（更新を知らせるアプリ）にこの URL を登録してください。
+    </li>
+  </ul>
+</section>
+
+<style>
+  ul {
+    margin: 0;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+</style>

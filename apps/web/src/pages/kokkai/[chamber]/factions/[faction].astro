@@ -4,6 +4,8 @@ import type { GetStaticPaths } from "astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
 import SourceList from "../../../../components/SourceList.astro";
+import SubjectChanges from "../../../../components/SubjectChanges.astro";
+import { changesForFaction } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
@@ -68,5 +70,6 @@ const c = new Citations().addFrom(members.map((m) => m.affiliations));
   <section class="card">
     <MemberTable members={members} caption={`会派「${faction.name}」の所属議員`} captionHidden />
   </section>
+  <SubjectChanges days={changesForFaction(faction.id)} headless />
   <SourceList c={c} />
 </EntityPage>

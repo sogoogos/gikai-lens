@@ -26,6 +26,7 @@ export type DiffInput = Pick<
   | "politicalOrganizations"
   | "parties"
   | "partyMemberships"
+  | "changes"
 >;
 
 export interface KeyedDiff<T> {
@@ -149,6 +150,7 @@ export function diffReport(
     politicalOrganizations: [],
     parties: [],
     partyMemberships: [],
+    changes: [],
   };
   const lines: string[] = [
     "公式の出典から取り込み直した結果、前回のデータから次の点が変わりました。",
@@ -503,6 +505,27 @@ export function diffReport(
               ro.changed.length +
               ro.removed.length,
           ),
+        ],
+  );
+
+  // サイトの「最近の変更」に足す分（決定事項36）。中身は上の会派・役職などの差分と同じなので、件数だけを出す
+  const newChanges = next.changes.slice(p.changes.length);
+  const KIND = {
+    member: "議員一覧",
+    org: "委員会・会派の新設と廃止",
+    faction: "会派の異動",
+    role: "役職",
+  };
+  section(
+    "「最近の変更」に載る分",
+    newChanges.length === 0
+      ? []
+      : [
+          `${newChanges.length}件（${(Object.keys(KIND) as (keyof typeof KIND)[])
+            .map((k) => [KIND[k], newChanges.filter((c) => c.kind === k).length] as const)
+            .filter(([, n]) => n > 0)
+            .map(([label, n]) => `${label} ${n}`)
+            .join("・")}）。マージすると「公式の資料の変更」としてサイトに出る`,
         ],
   );
 

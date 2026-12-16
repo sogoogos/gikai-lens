@@ -15,6 +15,8 @@ import {
   type Assembly,
   type CareerEntry,
   type Chamber,
+  type Change,
+  type ChangeSource,
   type Committee,
   type Dataset,
   type District,
@@ -997,6 +999,14 @@ export function generateSampleDataset(): Dataset {
     // 政治資金（決定事項31）。サンプルは、衆議院のいまの議員全員について数値か理由つきの「データなし」を決めておく
     politicalOrganizations: funds.politicalOrganizations,
     fundReports: funds.fundReports,
+    changes: sampleChanges({
+      memberships,
+      factions,
+      committees,
+      roles,
+      sources,
+      formerId: formers.people[0]?.id ?? "m1",
+    }),
     postal: prefectures.map((p) => ({
       prefCode: p.code,
       sourceId: SRC.postal,
@@ -1071,6 +1081,118 @@ function sampleFormerMembers(ctx: {
       },
     ],
   };
+}
+
+/**
+ * 架空の「最近の変更」（決定事項36）。種類ごとの書き方・日付と月をまたぐ並びを、画面で確かめるためのもの。
+ * 乱数は使わない（ほかのデータを変えないため）
+ */
+function sampleChanges(ctx: {
+  memberships: Membership[];
+  factions: Faction[];
+  committees: Committee[];
+  roles: Role[];
+  sources: Source[];
+  formerId: string;
+}): Change[] {
+  const source = (id: string, date: string): ChangeSource => {
+    const s = ctx.sources.find((x) => x.id === id);
+    if (!s) throw new Error(`サンプルの出典がない：${id}`);
+    return {
+      url: s.url,
+      title: s.title,
+      publisher: s.publisher,
+      retrievedAt: date,
+      licenseId: s.licenseId,
+    };
+  };
+  const named = (x: { id: string; name: string } | undefined) => {
+    if (!x) throw new Error("サンプルの委員会・会派が足りない");
+    return { id: x.id, name: x.name };
+  };
+  const committeeOf = (id: string) => named(ctx.committees.find((c) => c.id === id));
+  const members = (committeeId: string, title: string) =>
+    ctx.roles.filter((r) => r.orgId === committeeId && r.title === title).map((r) => r.personId);
+  const role = (
+    date: string,
+    committeeId: string,
+    personId: string | undefined,
+    from: string | null,
+    to: string | null,
+  ): Change => ({
+    kind: "role",
+    date,
+    source: source(SRC.roles, date),
+    chamberId: committeeId.startsWith("shugiin") ? "kokkai-shugiin" : "kokkai-sangiin",
+    personId: personId ?? "m1",
+    roleKind: "committee",
+    committee: committeeOf(committeeId),
+    from,
+    to,
+  });
+  const shugiin = ctx.memberships.filter((m) => m.chamberId === "kokkai-shugiin" && m.to === null);
+  const outsider = shugiin.find(
+    (m) => !ctx.roles.some((r) => r.personId === m.personId && r.orgId === "shugiin-standing-1"),
+  )?.personId;
+  const mover = shugiin[40];
+  const toFaction = ctx.factions.find((f) => f.id === mover?.affiliations.at(-1)?.value?.factionId);
+  const fromFaction = ctx.factions.find(
+    (f) => f.chamberId === "kokkai-shugiin" && f.id !== toFaction?.id,
+  );
+  const minister = ctx.roles.find((r) => r.kind === "cabinet");
+  const standing = members("shugiin-standing-1", "委員");
+  const special = members("sangiin-special-3", "委員");
+  return [
+    {
+      kind: "faction",
+      date: "2026-10-20",
+      source: source(SRC.members, "2026-10-20"),
+      chamberId: "kokkai-shugiin",
+      personId: mover?.personId ?? "m1",
+      from: named(fromFaction),
+      to: named(toFaction),
+    },
+    {
+      kind: "role",
+      date: "2026-10-20",
+      source: source(SRC.roles, "2026-10-20"),
+      chamberId: null,
+      personId: minister?.personId ?? "m1",
+      roleKind: "cabinet",
+      committee: null,
+      from: null,
+      to: "国務大臣",
+    },
+    {
+      kind: "member",
+      date: "2026-11-16",
+      source: source(SRC.members, "2026-11-16"),
+      chamberId: "kokkai-shugiin",
+      personId: ctx.formerId,
+      change: "left",
+    },
+    role("2026-11-16", "shugiin-standing-1", standing[0], null, "委員"),
+    role("2026-11-16", "shugiin-standing-1", standing[1], null, "委員"),
+    role("2026-11-16", "shugiin-standing-1", ctx.formerId, "委員", null),
+    role("2026-11-16", "shugiin-standing-1", outsider, "理事", null),
+    {
+      kind: "org",
+      date: "2026-12-01",
+      source: source(SRC.roles, "2026-12-01"),
+      chamberId: "kokkai-sangiin",
+      orgKind: "committee",
+      org: committeeOf("sangiin-special-3"),
+      change: "added",
+    },
+    ...special.slice(0, 3).map((id) => role("2026-12-01", "sangiin-special-3", id, null, "委員")),
+    role(
+      "2026-12-01",
+      "sangiin-special-3",
+      members("sangiin-special-3", "委員長")[0],
+      "委員",
+      "委員長",
+    ),
+  ];
 }
 
 /**

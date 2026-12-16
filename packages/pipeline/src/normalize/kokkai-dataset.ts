@@ -235,6 +235,8 @@ export function assembleKokkaiDataset(args: {
     speechStats: args.members?.speechStats ?? [],
     politicalOrganizations: args.members?.politicalOrganizations ?? [],
     fundReports: args.members?.fundReports ?? [],
+    // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
+    changes: [],
     postal: districts.postal,
     pageLastmod,
   };

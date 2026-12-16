@@ -16,7 +16,8 @@
         "http://localhost/kokkai/map/",
         "http://localhost/kokkai/prefectures/01/",
         "http://localhost/data/",
-        "http://localhost/data/candidates/"
+        "http://localhost/data/candidates/",
+        "http://localhost/changes/"
       ],
       "numberOfRuns": 1
     },

@@ -2,6 +2,7 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample } from "../lib/data.ts";
 import { jsonLdText } from "../lib/json-ld.ts";
+import { urls } from "../lib/urls.ts";
 
 export type Crumb = { name: string; href: string };
 
@@ -78,6 +79,7 @@ if (breadcrumbs.length > 0) {
 <meta name="description" content={description} />
 {!notFound && <link rel="canonical" href={canonical} />}
 <meta name="robots" content={robots} data-page-noindex={noindex ? "" : undefined} />
+<link rel="alternate" type="application/atom+xml" title={`${siteConfig.name}：最近の変更`} href={urls.changesFeed()} />
 {updatedAt && <meta name="dcterms.modified" content={updatedAt} />}
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:title" content={title} />
