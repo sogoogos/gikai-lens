@@ -435,7 +435,7 @@ describe("利用条件", () => {
     for (const n of notesOf(ds.parties)) expect(n).toContain("問い合わせている政党があるため");
     for (const n of notesOf([])) {
       expect(n).toContain("サイトでも準備中のため");
-      expect(n).not.toContain("議員のページで見られます");
+      expect(n).not.toContain("見られます");
     }
   });
 });

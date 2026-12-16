@@ -121,7 +121,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   const withoutParties = (what: string) =>
     ds.parties.length === 0
       ? `${what}は、サイトでも準備中のため、入れていません。`
-      : `${what}は、利用条件を問い合わせている政党があるため、入れていません（議員のページで見られます）。`;
+      : `${what}は、利用条件を問い合わせている政党があるため、入れていません（議員のページと政党のページで見られます）。`;
   const byChamber = (a: string, b: string) =>
     (chamberOrder.get(a) ?? 0) - (chamberOrder.get(b) ?? 0);
   const prefNames = (codes: string[]) =>
