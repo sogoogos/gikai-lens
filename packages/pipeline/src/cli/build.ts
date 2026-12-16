@@ -613,7 +613,14 @@ const pending = args.pending
 // 人の突き合わせ（ふりがな＋生年月）は、前回のもう一方の院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
 const currentIn = (chamberId: string, ms: Membership[]) =>
   new Set(ms.filter((m) => m.chamberId === chamberId && m.to === null).map((m) => m.personId));
-const prevSangiin = currentIn(CHAMBER_IDS.sangiin, prevDs?.memberships ?? []);
+// ただし、参議院の議員でなくなったと運営者が登録した人（data/curated/departures/）は相手にする（衆議院へ移った人を、
+// 同じ ID につなぐため。決定事項35）
+const departures = await readCuratedDepartures(join(repoRoot, "data/curated/departures"));
+const confirmedLeft = new Set(departures.map((d) => d.membershipId));
+const prevSangiin = currentIn(
+  CHAMBER_IDS.sangiin,
+  (prevDs?.memberships ?? []).filter((m) => !confirmedLeft.has(m.id)),
+);
 const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
@@ -685,10 +692,10 @@ const former = buildFormerMembers({
     memberships: prevDs?.memberships ?? [],
     sources: prevDs?.sources ?? [],
   },
-  currentPeople: [...shu.people, ...san.members.people],
+  currentPeople: [shu.people, san.members.people],
   departed: [...shu.departed, ...san.members.departed],
   liveSources: [...shu.sources, ...san.members.sources],
-  registered: await readCuratedDepartures(join(repoRoot, "data/curated/departures")),
+  registered: departures,
 });
 for (const p of former.problems) problems.push(`元議員：${p}`);
 reviewNotes.push(...former.notes);
@@ -912,7 +919,7 @@ const prevLastmod = prevDs?.pageLastmod ?? {};
 const assembled = assembleKokkaiDataset({
   sources: keepUnchangedSources(
     // 元議員だけが使う出典（議員一覧の前の版、元議員のプロフィールなど）を足す
-    [...stepSources, ...former.sources.filter((s) => !stepSourceIds.has(s.id))],
+    [...stepSources, ...former.sourcesFor(hered.people).filter((s) => !stepSourceIds.has(s.id))],
     prevSources,
   ),
   chambers: kokkaiChambers(

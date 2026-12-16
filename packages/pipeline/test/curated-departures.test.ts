@@ -30,6 +30,18 @@ describe("在職の終わりの日の登録（data/curated/departures/）", () =
     expect(await readCuratedDepartures("/nonexistent/departures")).toEqual([]);
   });
 
+  it("日が分からないときは、lastDay と source を両方 null にする（片方だけは止める）", async () => {
+    const unknown = { ...entry, lastDay: null, source: null };
+    expect(await readCuratedDepartures(dirWith("ms-m1-shugiin.json", unknown))).toEqual([unknown]);
+    for (const half of [
+      { ...entry, lastDay: null },
+      { ...entry, source: null },
+    ])
+      await expect(readCuratedDepartures(dirWith("ms-m1-shugiin.json", half))).rejects.toThrow(
+        "lastDay と source は、両方書くか、両方 null にする",
+      );
+  });
+
   it("ファイル名が在職の ID と違う、議員でなくなった理由を書いた、などは止める", async () => {
     await expect(readCuratedDepartures(dirWith("ms-m2-shugiin.json", entry))).rejects.toThrow(
       "ファイル名が在職の ID",

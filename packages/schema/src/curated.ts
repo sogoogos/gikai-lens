@@ -123,21 +123,27 @@ export const CuratedSpeechSpeaker = z.strictObject({
 export type CuratedSpeechSpeaker = z.infer<typeof CuratedSpeechSpeaker>;
 
 /**
- * 在職の終わりの日（docs/plan.md の決定事項35。data/curated/departures/{在職のID}.json）。
+ * 在職の終わりの登録（docs/plan.md の決定事項35。data/curated/departures/{在職のID}.json）。
  * 取り込みは、議員一覧から外れたのを確かめた日の前日を終わりの日にする。公式の資料で日が分かったら、運営者が登録して置き換える。
+ * 日が分からなくても、その院の議員でなくなったことを確かめた印として登録できる（lastDay と source を null にする。終わりの日は
+ * 取り込みが決めたまま）。「同じ人かもしれない」で取り込みが止まったときに使う。
  * 議員でなくなった理由は書かない（strictObject なので、欄を足すと止まる）
  */
-export const CuratedDeparture = z.strictObject({
-  /** 在職の ID（data/normalized/kokkai/{院}/memberships.json の id。例：ms-m123-shugiin） */
-  membershipId: EntityId,
-  personId: PersonId,
-  /** 取り違えを防ぐための氏名（データの氏名と空白を除いて同じでなければ止める） */
-  name: z.string().min(1),
-  /** 議員だった最後の日（辞職・死去の日はその日） */
-  lastDay: IsoDate,
-  /** 日が書かれた公式の資料 */
-  source: CuratedSource,
-  /** 運営者が確かめた日 */
-  checkedAt: IsoDate,
-});
+export const CuratedDeparture = z
+  .strictObject({
+    /** 在職の ID（data/normalized/kokkai/{院}/memberships.json の id。例：ms-m123-shugiin） */
+    membershipId: EntityId,
+    personId: PersonId,
+    /** 取り違えを防ぐための氏名（データの氏名と空白を除いて同じでなければ止める） */
+    name: z.string().min(1),
+    /** 議員だった最後の日（辞職・死去の日はその日）。公式の資料で確かめられなければ null */
+    lastDay: IsoDate.nullable(),
+    /** 日が書かれた公式の資料。lastDay が null なら null */
+    source: CuratedSource.nullable(),
+    /** 運営者が確かめた日 */
+    checkedAt: IsoDate,
+  })
+  .refine((d) => (d.lastDay === null) === (d.source === null), {
+    message: "lastDay と source は、両方書くか、両方 null にする",
+  });
 export type CuratedDeparture = z.infer<typeof CuratedDeparture>;

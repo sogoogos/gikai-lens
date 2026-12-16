@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildFormerMembers,
   closeDeparted,
+  listConfirmedOn,
   MAX_DEPARTURES,
   maybeSamePerson,
   membershipId,
@@ -75,6 +76,17 @@ const close = (
     listSourceId: () => LIST,
   });
 
+describe("議員一覧で確かめた日", () => {
+  it("ふつうは一覧の「〇日現在」。前の版を初めて取得した日より前なら、今回の取得日", () => {
+    const on = (asOf: string, lastVersionOn?: string) =>
+      listConfirmedOn({ asOf, retrievedOn: "2026-12-17", lastVersionOn });
+    expect(on("2026-12-16", "2026-12-14")).toEqual({ date: "2026-12-16", label: "2026-12-16現在" });
+    expect(on("2026-12-14", "2026-12-14")).toEqual({ date: "2026-12-14", label: "2026-12-14現在" });
+    expect(on("2026-09-28", "2026-12-07")).toEqual({ date: "2026-12-17", label: "2026-12-17取得" });
+    expect(on("2026-09-28")).toEqual({ date: "2026-09-28", label: "2026-09-28現在" });
+  });
+});
+
 describe("議員一覧から外れた議員の在職を終わらせる（決定事項35）", () => {
   it("終わりの日は、載っていないのを確かめた一覧の日の前日。会派の所属も同じ日で終え、日の決め方を注記する", () => {
     const { departed, problems } = close([membership("m1"), membership("m2")], ["m2"]);
@@ -124,7 +136,10 @@ describe("議員一覧から外れた議員の在職を終わらせる（決定�
         { value: { factionId: "shugiin-ko", from: "2026-12-16", to: null }, sourceId: LIST },
       ],
     });
-    expect(close([m], []).departed[0]?.to).toBe("2026-12-16");
+    const left = close([m], []).departed[0];
+    expect(left?.to).toBe("2026-12-16");
+    // 前日ではないので、注記にもそう書かない
+    expect(left?.end?.note).toMatch(/載っていないことを確かめた日$/);
   });
 
   it("一度に多く外れたら（解散・任期満了など）、1人も終わらせずに止める", () => {
@@ -159,27 +174,29 @@ describe("元議員を残す", () => {
   };
   const live = [source(LIST, "2026-12-16", "b"), source(profileId("m2"), "2026-12-10")];
   const departed = close(prev.memberships, ["m2"]).departed;
+  const hanako = person("m2", "見本 花子", "みほん はなこ", "1970-05");
   const run = (over: Partial<Parameters<typeof buildFormerMembers>[0]> = {}) =>
     buildFormerMembers({
       prev,
-      currentPeople: [person("m2", "見本 花子", "みほん はなこ", "1970-05")],
+      currentPeople: [[hanako], []],
       departed,
       liveSources: live,
       registered: [],
       ...over,
     });
+  const source0: NonNullable<CuratedDeparture["source"]> = {
+    url: "https://example.com/koho",
+    title: "架空の公報",
+    publisher: "衆議院",
+    retrievedAt: "2026-12-17",
+    licenseId: "shugiin",
+  };
   const registration = (over: Partial<CuratedDeparture> = {}): CuratedDeparture => ({
     membershipId: "ms-m1-shugiin",
     personId: "m1",
     name: "架空一郎",
     lastDay: "2026-12-12",
-    source: {
-      url: "https://example.com/koho",
-      title: "架空の公報",
-      publisher: "衆議院",
-      retrievedAt: "2026-12-17",
-      licenseId: "shugiin",
-    },
+    source: source0,
     checkedAt: "2026-12-17",
     ...over,
   });
@@ -195,7 +212,12 @@ describe("元議員を残す", () => {
     expect(m?.districtId.sourceId).toBe(frozen);
     expect(m?.affiliations.every((a) => a.sourceId === frozen)).toBe(true);
     expect(m?.end?.sourceId).toBe(LIST);
-    expect(r.sources.map((s) => [s.id, s.retrievedAt, s.raw?.sha256[0]]).sort()).toEqual([
+    expect(
+      r
+        .sourcesFor(r.people)
+        .map((s) => [s.id, s.retrievedAt, s.raw?.sha256[0]])
+        .sort(),
+    ).toEqual([
       [LIST, "2026-12-16", "b"],
       [frozen, "2026-12-14", "a"],
       [profileId("m1"), "2026-12-10", "0"],
@@ -214,9 +236,9 @@ describe("元議員を残す", () => {
       prev: {
         people: [...first.people, person("m2", "見本 花子", "みほん はなこ", "1970-05")],
         memberships: [...first.memberships, membership("m2")],
-        sources: [...first.sources, source(profileId("m2"), "2026-12-10")],
+        sources: [...first.sourcesFor(first.people), source(profileId("m2"), "2026-12-10")],
       },
-      currentPeople: [person("m2", "見本 花子", "みほん はなこ", "1970-05")],
+      currentPeople: [[hanako], []],
       departed: [],
       liveSources: [source(LIST, "2026-12-20", "c"), source(profileId("m2"), "2026-12-10")],
       registered: [],
@@ -224,12 +246,22 @@ describe("元議員を残す", () => {
     expect(next.people).toEqual(first.people);
     expect(next.memberships).toEqual(first.memberships);
     expect(next.notes).toEqual([]);
-    expect(next.sources.map((s) => s.id).sort()).toEqual(first.sources.map((s) => s.id).sort());
+    expect(
+      next
+        .sourcesFor(next.people)
+        .map((s) => s.id)
+        .sort(),
+    ).toEqual(
+      first
+        .sourcesFor(first.people)
+        .map((s) => s.id)
+        .sort(),
+    );
   });
 
   it("院を移った人は、人はいまの院の記録を使い、前の院の在職だけを残す", () => {
     const r = run({
-      currentPeople: [person("m1"), person("m2", "見本 花子", "みほん はなこ", "1970-05")],
+      currentPeople: [[hanako], [person("m1")]],
     });
     expect(r.people).toEqual([]);
     expect(r.memberships.map((m) => [m.id, m.to])).toEqual([["ms-m1-shugiin", "2026-12-15"]]);
@@ -248,7 +280,7 @@ describe("元議員を残す", () => {
       },
     });
     expect(r.memberships[0]?.affiliations.at(-1)?.value?.to).toBe("2026-12-12");
-    const ids = r.sources.map((s) => s.id);
+    const ids = r.sourcesFor(r.people).map((s) => s.id);
     expect(ids).toContain("src-curated-departure-ms-m1-shugiin");
     // 一覧で確かめた日の出典は使わなくなるので残さない
     expect(ids).not.toContain(LIST);
@@ -257,7 +289,11 @@ describe("元議員を残す", () => {
   it("あとから登録しても、前に終わらせた在職に反映する", () => {
     const first = run();
     const r = buildFormerMembers({
-      prev: { people: first.people, memberships: first.memberships, sources: first.sources },
+      prev: {
+        people: first.people,
+        memberships: first.memberships,
+        sources: first.sourcesFor(first.people),
+      },
       currentPeople: [],
       departed: [],
       liveSources: live,
@@ -276,7 +312,13 @@ describe("元議員を残す", () => {
     expect(problem({ lastDay: "2026-01-01" })).toContain("より前か");
     // 最後の会派の所属の始まり（2026-12-01）より前
     expect(problem({ lastDay: "2026-11-30" })).toContain("より前か");
-    expect(problem({ lastDay: "2026-12-18" })).toContain("より後");
+    // 資料を確かめた日（2026-12-17）より後
+    const late = run({
+      registered: [
+        registration({ lastDay: "2026-12-14", source: { ...source0, retrievedAt: "2026-12-13" } }),
+      ],
+    });
+    expect(late.problems.join()).toContain("資料を確かめた日（2026-12-13）より後");
     const early = run({
       registered: [
         registration({ membershipId: "ms-m2-shugiin", personId: "m2", name: "見本花子" }),
@@ -288,14 +330,110 @@ describe("元議員を残す", () => {
 
   it("外れた議員と新しく載った人が同じ人かもしれなければ止める。終わりの日を登録してあれば止めない", () => {
     const renamed = person("m3", "架空 壱郎", "かくう いちろう");
-    const currentPeople = [person("m2", "見本 花子", "みほん はなこ", "1970-05"), renamed];
+    const currentPeople = [[hanako, renamed], []];
     expect(run({ currentPeople }).problems).toEqual([
       expect.stringContaining("同じ人かもしれない"),
     ]);
     expect(run({ currentPeople, registered: [registration()] }).problems).toEqual([]);
     // まったく違う人が新しく載っただけなら止めない
     const stranger = person("m3", "例示 次郎", "れいじ じろう", "1980-03");
-    expect(run({ currentPeople: [...currentPeople.slice(0, 1), stranger] }).problems).toEqual([]);
+    expect(run({ currentPeople: [[hanako, stranger], []] }).problems).toEqual([]);
+  });
+
+  it("日が分からなくても、議員でなくなったことの確かめとして登録できる（同じ人かもしれないときに進める。終わりの日は取り込みが決めたまま）", () => {
+    const renamed = person("m3", "架空 壱郎", "かくう いちろう");
+    const r = run({
+      currentPeople: [[hanako, renamed], []],
+      registered: [registration({ lastDay: null, source: null })],
+    });
+    expect(r.problems).toEqual([]);
+    expect(r.memberships[0]).toMatchObject({ to: "2026-12-15", end: { sourceId: LIST } });
+    // 日はまだ登録されていないので、知らせは出す
+    expect(r.notes.join()).toContain("公式の資料で日が分かったら");
+  });
+
+  it("登録した日が、一覧に載っていないのを確かめた日より後なら止める（打ち間違い）", () => {
+    const day = (lastDay: string) =>
+      run({
+        registered: [registration({ lastDay, source: { ...source0, retrievedAt: "2027-12-31" } })],
+      }).problems.join();
+    expect(day("2026-12-16")).toBe(""); // 確かめた日の当日まではよい
+    expect(day("2026-12-17")).toContain("確かめた日より後");
+    expect(day("2027-12-12")).toContain("確かめた日より後");
+  });
+
+  it("もう一方の院のいまの議員と同じ人かもしれなければ知らせる（前の晩までに別の ID が付いた人）", () => {
+    // 外れた m1 と同じ氏名・生年の人が、参議院に別の ID でいる
+    const twin = person("m2", "架空 一郎", "かくう いちろう", "1960");
+    const r = run({ currentPeople: [[], [twin]] });
+    expect(r.problems).toEqual([]);
+    expect(r.notes.join()).toContain(
+      "架空 一郎（m1）と、いまの議員 架空 一郎（m2）が、同じ人かもしれない",
+    );
+    // 生年が違えば別の人
+    const other = person("m2", "架空 一郎", "かくう いちろう", "1975-01");
+    expect(run({ currentPeople: [[], [other]] }).notes.join()).not.toContain("同じ人かもしれない");
+  });
+
+  it("新しく載った人が、もう一方の院にまだ載っている議員と同じ人かもしれなければ、マージを待つように知らせる", () => {
+    const noOne = { departed: [], registered: [] };
+    const stillListed = person("m1");
+    const newcomer = person("m3");
+    const r = run({ ...noOne, currentPeople: [[hanako, newcomer], [stillListed]] });
+    expect(r.notes).toEqual([
+      expect.stringContaining("新しく載った 架空 一郎（m3）と、もう一方の院の議員 架空 一郎（m1）"),
+    ]);
+    expect(r.notes[0]).toContain("マージせずに");
+    // 両院に同時に初めて載ったときは、1回だけ知らせる
+    const both = run({ ...noOne, currentPeople: [[newcomer], [person("m4")]] });
+    expect(both.notes).toHaveLength(1);
+    // 前からいる人どうしは、毎晩は知らせない
+    expect(run({ ...noOne, currentPeople: [[hanako], [stillListed]] }).notes).toEqual([]);
+  });
+
+  it("世襲は登録を反映する前に戻す。出典は、登録を反映したあとの記録から集める（差し替え・取り下げで、使われない出典を残さない）", () => {
+    const old = "src-curated-old";
+    const registeredBefore: Person = {
+      ...person("m1"),
+      hereditary: {
+        value: { hasRelative: true, relatives: [] },
+        sourceId: old,
+        note: "運営者が出典で確かめて登録（2026-12-08）",
+      },
+    };
+    const r = run({
+      prev: {
+        ...prev,
+        people: [registeredBefore, hanako],
+        sources: [...prev.sources, source(old, "2026-12-08")],
+      },
+    });
+    expect(r.people[0]?.hereditary).toEqual({
+      value: null,
+      sourceId: profileId("m1"),
+      note: "出典で確かめたものだけを載せる（まだ登録していない）",
+    });
+    expect(r.sourcesFor(r.people).map((s) => s.id)).not.toContain(old);
+    // 登録を反映した人の記録を渡せば、その出典も返す
+    expect(r.sourcesFor([registeredBefore]).map((s) => s.id)).toContain(old);
+  });
+
+  it("在職の終わりの登録を消したら、日はそのまま残して知らせる", () => {
+    const first = run({ registered: [registration()] });
+    const next = buildFormerMembers({
+      prev: {
+        people: first.people,
+        memberships: first.memberships,
+        sources: first.sourcesFor(first.people),
+      },
+      currentPeople: [[], []],
+      departed: [],
+      liveSources: live,
+      registered: [],
+    });
+    expect(next.problems).toEqual([]);
+    expect(next.memberships[0]?.to).toBe("2026-12-12");
+    expect(next.notes).toEqual([expect.stringContaining("ms-m1-shugiin.json に日の登録がない")]);
   });
 });
 

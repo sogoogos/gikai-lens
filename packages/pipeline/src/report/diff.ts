@@ -368,6 +368,54 @@ export function diffReport(
     const words = uncertainRomajiWords(x.nameKana.value ?? "");
     return words.length > 0 ? [`- \`${x.slug}\`（${words.join("・")}）`] : [];
   });
+  const memberLines = [
+    ...pe.added.map(
+      (x) => `- 新しい議員：${x.name.value}（${x.id}${where(x.id)}）URL \`${x.slug}\``,
+    ),
+    ...pe.removed.map((x) => `- 削除：${x.name.value}（${x.id}）`),
+    ...pe.changed.map(
+      ([a, b]) =>
+        `- ${b.name.value}（${b.id}）：${changedFields(a, b).join("・")} が変わった${
+          a.slug !== b.slug
+            ? `（URL が \`${a.slug}\` → \`${b.slug}\`。apps/web/public/_redirects に 301 の転送を足す）`
+            : ""
+        }`,
+    ),
+    // すでにいる人の新しい在職（院を移った・議員に戻った）。新しい人の在職は、上の「新しい議員」に出ている
+    ...ms.added
+      .filter((m) => !pe.added.some((x) => x.id === m.personId))
+      .map((m) => {
+        const d = m.districtId.value;
+        return `- 新しい在職：${personName.get(m.personId) ?? m.personId}（${m.personId}）${
+          houseName.get(m.chamberId) ?? m.chamberId
+        }議員${d ? `、${districtName.get(d) ?? d}` : ""}。院を移った人・議員に戻った人`;
+      }),
+    ...ms.changed.map(([a, b]) => {
+      const who = `${personName.get(b.personId) ?? b.personId}（${b.personId}）`;
+      const house = houseName.get(b.chamberId) ?? b.chamberId;
+      const d = b.districtId.value;
+      const district = d ? `、${districtName.get(d) ?? d}` : "";
+      if (a.to === null && b.to !== null)
+        return `- 在職が終わった：${who}${house}議員${district}。${b.to} まで${
+          b.end?.note ? `（${b.end.note}）` : ""
+        }`;
+      if (a.to !== null && b.to !== null && a.to !== b.to)
+        return `- ${who}：${house}の在職の終わりの日 ${a.to} → ${b.to}${
+          b.end?.note ? `（${b.end.note}）` : ""
+        }`;
+      const fields = changedFields(a, b);
+      const fa0 = lastFaction(a);
+      const fa1 = lastFaction(b);
+      const faction =
+        fa0 !== fa1
+          ? `（会派 ${factionName.get(fa0) ?? fa0} → ${factionName.get(fa1) ?? fa1}）`
+          : "";
+      return `- ${personName.get(b.personId) ?? b.personId}：在職の ${fields.join("・")} が変わった${faction}`;
+    }),
+    ...ms.removed.map(
+      (m) => `- 在職の削除：${personName.get(m.personId) ?? m.personId}（${m.id}）`,
+    ),
+  ];
   section(
     "議員",
     empty(pe) && empty(ms)
@@ -375,52 +423,8 @@ export function diffReport(
       : [
           `人：${count(pe)}、在職：${count(ms)}`,
           "",
-          ...[
-            ...pe.added.map(
-              (x) => `- 新しい議員：${x.name.value}（${x.id}${where(x.id)}）URL \`${x.slug}\``,
-            ),
-            ...pe.removed.map((x) => `- 削除：${x.name.value}（${x.id}）`),
-            ...pe.changed.map(
-              ([a, b]) =>
-                `- ${b.name.value}（${b.id}）：${changedFields(a, b).join("・")} が変わった${
-                  a.slug !== b.slug
-                    ? `（URL が \`${a.slug}\` → \`${b.slug}\`。apps/web/public/_redirects に 301 の転送を足す）`
-                    : ""
-                }`,
-            ),
-            ...ms.changed.map(([a, b]) => {
-              const who = `${personName.get(b.personId) ?? b.personId}（${b.personId}）`;
-              const house = houseName.get(b.chamberId) ?? b.chamberId;
-              const d = b.districtId.value;
-              const district = d ? `、${districtName.get(d) ?? d}` : "";
-              if (a.to === null && b.to !== null)
-                return `- 在職が終わった：${who}${house}議員${district}。${b.to} まで${
-                  b.end?.note ? `（${b.end.note}）` : ""
-                }`;
-              if (a.to !== null && b.to !== null && a.to !== b.to)
-                return `- ${who}：${house}の在職の終わりの日 ${a.to} → ${b.to}${
-                  b.end?.note ? `（${b.end.note}）` : ""
-                }`;
-              const fields = changedFields(a, b);
-              const fa0 = lastFaction(a);
-              const fa1 = lastFaction(b);
-              const faction =
-                fa0 !== fa1
-                  ? `（会派 ${factionName.get(fa0) ?? fa0} → ${factionName.get(fa1) ?? fa1}）`
-                  : "";
-              return `- ${personName.get(b.personId) ?? b.personId}：在職の ${fields.join("・")} が変わった${faction}`;
-            }),
-            ...ms.removed.map(
-              (m) => `- 在職の削除：${personName.get(m.personId) ?? m.personId}（${m.id}）`,
-            ),
-          ].slice(0, LIMIT),
-          ...more(
-            pe.added.length +
-              pe.removed.length +
-              pe.changed.length +
-              ms.changed.length +
-              ms.removed.length,
-          ),
+          ...memberLines.slice(0, LIMIT),
+          ...more(memberLines.length),
           ...(uncertainSlugs.length > 0
             ? [
                 "",

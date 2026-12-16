@@ -19,6 +19,7 @@ import type {
   Role,
   Source,
 } from "@gikai-lens/schema";
+import { unregisteredHereditary } from "../curated/hereditary.ts";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
 import {
   type CouncillorFactionCounts,
@@ -31,7 +32,7 @@ import {
   SANGIIN_SITE,
 } from "../sources/sangiin.ts";
 import { dayBefore } from "../util/date.ts";
-import { closeDeparted, membershipId } from "./former-members.ts";
+import { closeDeparted, firstConfirmed, listConfirmedOn, membershipId } from "./former-members.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 import { exBureaucratOf, type Fetched, matchPerson } from "./shugiin-members.ts";
 
@@ -284,6 +285,13 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   const personIdByProfileUrl = new Map<string, string>();
   const count = new Map<string, number>();
 
+  const prevList = (input.prev.sources ?? []).find((s) => s.id === SANGIIN_SOURCE_IDS.list);
+  // この一覧で確かめた日（新しい議員・会派の変化の日付に使う）
+  const seen = listConfirmedOn({
+    asOf,
+    retrievedOn: list.retrievedOn,
+    lastVersionOn: prevList?.retrievedAt,
+  });
   for (const m of listed) {
     const prof = input.profiles.get(m.profileUrl);
     if (!prof) {
@@ -388,7 +396,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       gender: { ...notListed, note: "参議院のサイトに記載がない" },
       career: [],
       // 世襲：人が出典を調べて登録したもの（data/curated/hereditary/）を、あとで反映する（決定事項22）
-      hereditary: { ...notListed, note: "出典で確かめたものだけを載せる（まだ登録していない）" },
+      hereditary: unregisteredHereditary(profileSourceId),
       // 元官僚：経歴に書かれた府省庁での勤務（決定事項23）
       exBureaucrat:
         prof.fromPrevious && prev
@@ -405,9 +413,9 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     // 在職の始まりは、議員一覧で初めて確かめた日にして、そのことを当選の方法に注記する（2026-12-09 の運営者の決定）。
     // 今回プロフィールを取得していなければ、前回の記録をそのまま使う
     const seat = prof.fromPrevious ? null : seatOf(f.electionKind, m);
-    const firstSeen = prevMs?.from ?? asOf;
+    const first = firstConfirmed(prevMs, seen);
     const viaNote = (what: string) =>
-      `${what}（${f.electedYears.at(-1) ?? "年は不明"}年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（${firstSeen}現在）で確かめた日`;
+      `${what}（${f.electedYears.at(-1) ?? "年は不明"}年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（${first.label}）で確かめた日`;
     const placed: Pick<Membership, "electionId" | "from" | "electedVia"> =
       prof.fromPrevious && prevMs
         ? { electionId: prevMs.electionId, from: prevMs.from, electedVia: prevMs.electedVia }
@@ -415,7 +423,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
           ? {
               // 繰上補充は、その通常選挙の比例代表の名簿から繰り上がって当選する
               electionId: election?.id ?? null,
-              from: firstSeen,
+              from: first.date,
               electedVia: {
                 value: "pr-replacement",
                 sourceId: profileSourceId,
@@ -425,7 +433,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
           : seat === "by-election"
             ? {
                 electionId: null,
-                from: firstSeen,
+                from: first.date,
                 electedVia: {
                   value: "district",
                   sourceId: profileSourceId,
@@ -453,14 +461,14 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       if (lastEntry && last) {
         affiliations[affiliations.length - 1] = {
           ...lastEntry,
-          value: { ...last, to: dayBefore(asOf) },
-          note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、参議院の議員一覧（${asOf}現在）で変わっていたことを確かめた日の前日`,
+          value: { ...last, to: dayBefore(seen.date) },
+          note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、参議院の議員一覧（${seen.label}）で変わっていたことを確かめた日の前日`,
         };
       }
       affiliations.push({
-        value: { factionId: faction.id, from: asOf, to: null },
+        value: { factionId: faction.id, from: seen.date, to: null },
         sourceId: SANGIIN_SOURCE_IDS.list,
-        note: `会派に入った日ではなく、参議院の議員一覧（${asOf}現在）で確かめた日`,
+        note: `会派に入った日ではなく、参議院の議員一覧（${seen.label}）で確かめた日`,
       });
     }
     memberships.push({
@@ -495,7 +503,6 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   }
 
   // 前回いて、一覧から外れた議員の在職を終わらせる
-  const prevList = (input.prev.sources ?? []).find((s) => s.id === SANGIIN_SOURCE_IDS.list);
   const left = closeDeparted({
     chamberId,
     asOf,

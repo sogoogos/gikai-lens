@@ -303,6 +303,12 @@ describe("差分", () => {
       "- 在職が終わった：架空 一郎（m1）kokkai-shugiin議員、架空県第1区。2026-12-15 まで（一覧で確かめた日の前日）",
     );
     expect(md2).not.toContain("name が変わった");
+    // すでにいる人に新しい在職が付いた（院を移った・議員に戻った）
+    const back = { ...membership("m1", "shugiin-a"), id: "ms-m1-shugiin-2" };
+    const md3 = diffReport(after, { ...after, memberships: [ended, back] });
+    expect(md3).toContain("- 新しい在職：架空 一郎（m1）kokkai-shugiin議員、架空県第1区。");
+    // 新しい人の在職は「新しい議員」に出るので、重ねて書かない
+    expect(md).not.toContain("新しい在職");
     // 氏名も変わっていれば、それは出す
     const renamed = diffReport(before, {
       ...after,

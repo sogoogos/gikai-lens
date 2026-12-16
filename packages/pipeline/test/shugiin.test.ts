@@ -6,6 +6,7 @@ import type { District, Election, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   pendingProfileChanges,
+  previousElectedTerms,
   profileDue,
   readPendingNightly,
 } from "../src/build/shugiin-members.ts";
@@ -612,6 +613,22 @@ describe("衆議院の議員と会派を組み立てる", () => {
     expect(again.problems).toEqual([]);
     expect(again.memberships[1]?.from).toBe("2026-09-28");
     expect(again.memberships[1]?.electedVia).toEqual(pr.memberships[1]?.electedVia);
+    // 一覧の日付が古いまま名前が足されたら（前の版の取得日より前の「現在」）、今回の取得日を始まりの日にする。翌晩もその書き方を引き継ぐ
+    const stale = terms("replacement", P2);
+    stale.prev.sources = pr.sources.map((s) => ({ ...s, retrievedAt: "2026-12-01" }));
+    const added = buildShugiinMembers(stale);
+    const note =
+      "繰上当選（第51回総選挙の後）。在職の始まりの日は、議員になった日ではなく、衆議院の議員一覧（2026-12-07取得）で確かめた日";
+    expect(added.memberships[1]).toMatchObject({ from: "2026-12-07", electedVia: { note } });
+    expect(added.memberships[1]?.affiliations[0]).toMatchObject({
+      value: { from: "2026-12-07" },
+      note: "会派に入った日ではなく、衆議院の議員一覧（2026-12-07取得）で確かめた日",
+    });
+    const nextNight = terms("replacement", P2);
+    nextNight.prev = { ...added };
+    const kept = buildShugiinMembers(nextNight);
+    expect(kept.problems).toEqual([]);
+    expect(kept.memberships[1]).toMatchObject({ from: "2026-12-07", electedVia: { note } });
     // 選挙区と当選の方法が合わなければ止める
     expect(buildShugiinMembers(terms("replacement", P1)).problems.join()).toContain(
       "選挙区が合わない",
@@ -679,6 +696,23 @@ describe("議員プロフィールを取得し直す日", () => {
     await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });
     await writeFile(join(dir, "roles.json"), '[{"kind":1}]');
     await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
+  });
+
+  it("繰上当選の人は、取得しない日も「繰上」の印で作り、出典の中身のハッシュが取得した日と同じになる（決定事項35）", () => {
+    const digestOf = (via: "general" | "replacement", from: "fetched" | "previous") => {
+      const value = via === "replacement" ? "pr-replacement" : "pr-revival";
+      const electedTerms =
+        from === "fetched"
+          ? [
+              { term: 49, via: "general" as const },
+              { term: 51, via },
+            ]
+          : previousElectedTerms({ electedVia: { value, sourceId: "src-x" } }, ELECTION);
+      return profileDigest(profileOf({ electedTerms }));
+    };
+    expect(digestOf("replacement", "previous")).toBe(digestOf("replacement", "fetched"));
+    expect(digestOf("general", "previous")).toBe(digestOf("general", "fetched"));
+    expect(digestOf("replacement", "previous")).not.toBe(digestOf("general", "previous"));
   });
 
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {

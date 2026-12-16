@@ -312,6 +312,25 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
     const ended = link("2026-12-15");
     expect(ended.map((x) => x.personId)).toEqual([null, "m1", "m1"]);
     expect(recordedCandidateResults(ended, "e3").map((x) => x.electionId)).toEqual(["e2", "e3"]);
+    // 同じ院に戻った人（在職が2つ）は、新しいほうの在職で見る。並びの順によらない
+    const old = {
+      ...membership("m1", "d1", 1),
+      id: "ms-m1-old",
+      from: "2020-01-01",
+      to: "2024-01-01",
+    };
+    for (const memberships of [
+      [old, membership("m1", "d1", 3)],
+      [membership("m1", "d1", 3), old],
+    ])
+      expect(
+        linkPastResults({
+          ...base,
+          candidateResults: rows,
+          readings: new Map(),
+          memberships,
+        }).candidateResults.map((x) => x.personId),
+      ).toEqual(["m1", "m1", "m1"]);
   });
 
   it("読みが違う、当選回数を超える、「新」の前に当選がある、のどれかなら結ばない", () => {
