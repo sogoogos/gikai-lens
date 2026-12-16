@@ -23,36 +23,36 @@
 
   /*
    * 政党・会派の色と、その縁（決定事項38）。値の決め方は lib/palette.ts（同じ値を書く。テストで確かめる）。
-   * となりに並ぶ会派で、濃い色と淡い色が交互になる
+   * 決めたときの議席図の並びで、濃い色と淡い色が交互になる
    */
-  --c1: #6f8bbb;
-  --c1-line: #637ca7;
-  --c2: #ecd0ad;
-  --c2-line: #897964;
-  --c3: #368a7f;
-  --c3-line: #35887d;
-  --c4: #beb9df;
-  --c4-line: #7b7891;
-  --c5: #b39a4c;
-  --c5-line: #8e7a3c;
-  --c6: #c2e7fd;
-  --c6-line: #6a7e8a;
-  --c7: #ad735e;
-  --c7-line: #a66e5a;
-  --c8: #cce8d6;
-  --c8-line: #6f7e75;
-  --c9: #7a658f;
-  --c9-line: #7a658f;
-  --c10: #cab7aa;
-  --c10-line: #857970;
-  --c11: #576cab;
-  --c11-line: #576cab;
-  --c12: #c9b98a;
-  --c12-line: #857a5b;
-  --neutral: #97a2b1;
-  --neutral-line: #747c87;
+  --c1: #718ebe;
+  --c1-line: #637ca6;
+  --c2: #efd2a9;
+  --c2-line: #897961;
+  --c3: #4d937f;
+  --c3-line: #478775;
+  --c4: #bab0e4;
+  --c4-line: #7e779a;
+  --c5: #ac9547;
+  --c5-line: #8d7a3a;
+  --c6: #b0dcf8;
+  --c6-line: #657e8f;
+  --c7: #a76758;
+  --c7-line: #a76758;
+  --c8: #b4d4bf;
+  --c8-line: #6d8074;
+  --c9: #c3bc7d;
+  --c9-line: #817c52;
+  --c10: #d3af96;
+  --c10-line: #8f7766;
+  --c11: #576baa;
+  --c11-line: #576baa;
+  --c12: #79658f;
+  --c12-line: #79658f;
+  --neutral: #9296a6;
+  --neutral-line: #787b88;
   /* 欠員の席の縁 */
-  --vacant-line: #7f8da0;
+  --vacant-line: #7c8a9d;
 
   --radius-card: 16px;
   --radius-sm: 10px;

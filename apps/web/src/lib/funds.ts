@@ -219,6 +219,7 @@ export function correctionLabels(paths: readonly string[]): string[] {
 }
 
 /** 円グラフ（ドーナツ）の扇形。割合が 0 の項目は描かない。色は項目の並び順に c1〜 */
+/** color は色トークン（c1 など） */
 export type DonutSlice = { key: string; color: string; path: string };
 
 /**
@@ -243,7 +244,7 @@ export function donutSlices(
   let a = 0;
   rows.forEach((x, i) => {
     if (x.amount <= 0) return;
-    const color = colors[i % colors.length] ?? "var(--neutral)";
+    const color = colors[i % colors.length] ?? "neutral";
     const sweep = (x.amount / total) * 2 * Math.PI;
     const path =
       x.amount === total ? `${arc(0, Math.PI)} ${arc(Math.PI, 2 * Math.PI)}` : arc(a, a + sweep);

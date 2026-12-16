@@ -21,24 +21,29 @@ const contrast = (a: string, b: string) => {
   ];
   return (x + 0.05) / (y + 0.05);
 };
-/** 色の見え方が違う人の見え方の近似（Machado ら 2009。1型と2型） */
-const SIMULATE = {
-  normal: [
+/** 色の見え方が違う人の見え方の近似（Machado ら 2009。1型・2型・3型） */
+const SIMULATE = [
+  [
     [1, 0, 0],
     [0, 1, 0],
     [0, 0, 1],
   ],
-  protan: [
+  [
     [0.152286, 1.052583, -0.204868],
     [0.114503, 0.786281, 0.099216],
     [-0.003882, -0.048116, 1.051998],
   ],
-  deutan: [
+  [
     [0.367322, 0.860646, -0.227968],
     [0.280085, 0.672501, 0.047413],
     [-0.01182, 0.04294, 0.968881],
   ],
-} as const;
+  [
+    [1.255528, -0.076749, -0.178779],
+    [-0.078411, 0.930809, 0.147602],
+    [0.004733, 0.691367, 0.3039],
+  ],
+] as const;
 const lab = (c: Rgb): Rgb => {
   const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
   const x = f((0.4124 * c[0] + 0.3576 * c[1] + 0.1805 * c[2]) / 0.95047);
@@ -46,10 +51,10 @@ const lab = (c: Rgb): Rgb => {
   const z = f((0.0193 * c[0] + 0.1192 * c[1] + 0.9505 * c[2]) / 1.08883);
   return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
 };
-/** 色の差（CIE76）。ふつうの見え方・1型・2型のうち、いちばん小さいもの */
+/** 色の差（CIE76）。ふつうの見え方・1型・2型・3型のうち、いちばん小さいもの */
 const difference = (a: string, b: string) =>
   Math.min(
-    ...Object.values(SIMULATE).map((m) => {
+    ...SIMULATE.map((m) => {
       const see = (hex: string) => {
         const v = linear(hex);
         return lab(
@@ -62,13 +67,20 @@ const difference = (a: string, b: string) =>
   );
 
 const tokens = ColorToken.options;
-/** となりに並ぶ組（会派は議員の多い順に c1 から割り当てる。無所属は、衆議院・参議院で並ぶ位置が違う） */
-const NEIGHBOURS = [
-  ...Array.from({ length: 11 }, (_, i) => [`c${i + 1}`, `c${i + 2}`]),
-  ["c6", "neutral"],
-  ["neutral", "c7"],
-  ["neutral", "c8"],
-] as [ColorToken, ColorToken][];
+/**
+ * 色を決めたとき（2026-12-16）の議席図の会派の並び（議員の多い順）。データからは読まない：
+ * 並びは議員の異動で変わり、そのたびに色を付け直すことはしないため（決定事項38）
+ */
+const SEATING: Record<string, ColorToken[]> = {
+  衆議院: ["c1", "c2", "c3", "c4", "c5", "c6", "neutral", "c7", "c8"],
+  参議院: [
+    ...(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "neutral", "c8"] as const),
+    ...(["c11", "c10", "c12", "c9"] as const),
+  ],
+};
+const NEIGHBOURS = Object.entries(SEATING).flatMap(([house, order]) =>
+  order.slice(1).map((b, i) => [house, order[i], b] as [string, ColorToken, ColorToken]),
+);
 
 describe("会派・党派の色（決定事項38）", () => {
   it("どの色トークンにも色があり、global.css と同じ値", () => {
@@ -86,26 +98,34 @@ describe("会派・党派の色（決定事項38）", () => {
     expect(css).toContain(`--vacant-line: ${VACANT_LINE};`);
   });
 
-  it("縁は、白い背景・薄い灰色の背景・薄い緑の背景との明るさの比が 3:1 以上", () => {
+  it("縁（欠員の席の縁も）は、白・薄い灰色・薄い緑の背景との明るさの比が 3:1 以上", () => {
     for (const line of [...tokens.map((t) => PALETTE[t].line), VACANT_LINE])
       for (const bg of ["#ffffff", "#f7f8fa", "#e7f2ee"])
-        if (!(line === VACANT_LINE && bg === "#e7f2ee"))
-          expect(contrast(line, bg), `${line} と ${bg}`).toBeGreaterThanOrEqual(3);
+        expect(contrast(line, bg), `${line} と ${bg}`).toBeGreaterThanOrEqual(3);
   });
 
-  it("となりに並ぶ会派は、明るさの比が 1.4 以上で、色の見え方が違っても差がある", () => {
-    for (const [a, b] of NEIGHBOURS) {
-      expect(contrast(PALETTE[a].fill, PALETTE[b].fill), `${a}×${b}`).toBeGreaterThanOrEqual(1.4);
-      expect(difference(PALETTE[a].fill, PALETTE[b].fill), `${a}×${b}`).toBeGreaterThanOrEqual(20);
+  it("決めたときの議席図の並びで、となりの会派は明るさの比が 1.4 以上で、色の差も大きい", () => {
+    for (const [house, a, b] of NEIGHBOURS) {
+      const name = `${house} ${a}×${b}`;
+      expect(contrast(PALETTE[a].fill, PALETTE[b].fill), name).toBeGreaterThanOrEqual(1.4);
+      expect(difference(PALETTE[a].fill, PALETTE[b].fill), name).toBeGreaterThanOrEqual(20);
     }
   });
 
-  it("どの2色も、色の見え方が違っても同じ色に見えない", () => {
+  it("並びが変わっても見分けられるように、どの2色も、色の見え方が違っても同じ色に見えない", () => {
     tokens.forEach((a, i) => {
       for (const b of tokens.slice(i + 1))
         expect(difference(PALETTE[a].fill, PALETTE[b].fill), `${a}×${b}`).toBeGreaterThanOrEqual(
           10,
         );
     });
+  });
+
+  it("どの色も、欠員の席の白・非該当の席の薄い灰色と見分けられる", () => {
+    for (const t of tokens) {
+      expect(contrast(PALETTE[t].fill, "#ffffff"), t).toBeGreaterThanOrEqual(1.4);
+      expect(difference(PALETTE[t].fill, "#ffffff"), t).toBeGreaterThanOrEqual(18);
+      expect(difference(PALETTE[t].fill, "#eef1f5"), t).toBeGreaterThanOrEqual(13);
+    }
   });
 });
