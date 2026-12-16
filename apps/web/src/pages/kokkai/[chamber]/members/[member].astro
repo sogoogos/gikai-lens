@@ -47,7 +47,7 @@ import {
   servingConfirmedBy,
   withFormattedDates,
 } from "../../../../lib/notes.ts";
-import { preliminaryNote } from "../../../../lib/preliminary.ts";
+import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -130,9 +130,14 @@ const pastResults = chamberElections
 const firstElection = chamberElections.at(-1);
 /** 得票数を出しているときの、速報結果によることの注記（#106） */
 const votesNote = (rows: CandidateResult[]) =>
-  preliminaryNote(
+  preliminaryNoteByRound(
     "得票数",
-    rows.filter((r) => r.votes !== null).map((r) => resolveSource(r.sourceId)),
+    rows
+      .filter((r) => r.votes !== null)
+      .map((r) => ({
+        round: ds.elections.find((e) => e.id === r.electionId)?.name ?? r.electionId,
+        source: resolveSource(r.sourceId),
+      })),
   );
 // 当選したときの党派（決定事項33）。いまの所属（政党）とは別の項目。院の選挙の結果をまだ取り込んでいなければ準備中
 const electedParties = electedPartiesOf(candidateRows);

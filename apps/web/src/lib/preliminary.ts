@@ -23,3 +23,22 @@ export function preliminaryNote(
   const which = rounds.length > 0 ? `${rounds.join("・")}の` : "";
   return `${which}${what}は、${s.publisher}の速報結果によります。確定した結果と違うことがあります。`;
 }
+
+/**
+ * 回ごとの資料をまとめて出す所の注記。速報によるものが一部の回だけなら、その回の名前を書く
+ * （rows は、その場所に出している回の名前と出典）
+ */
+export function preliminaryNoteByRound(
+  what: string,
+  rows: readonly { round: string; source: Titled }[],
+): string | null {
+  const names = (only: boolean) => [
+    ...new Set(rows.filter((r) => isPreliminary(r.source) === only).map((r) => r.round)),
+  ];
+  const rounds = names(false).length > 0 ? names(true) : [];
+  return preliminaryNote(
+    what,
+    rows.map((r) => r.source),
+    rounds,
+  );
+}

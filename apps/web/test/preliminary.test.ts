@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { preliminaryNote } from "../src/lib/preliminary.ts";
+import { preliminaryNote, preliminaryNoteByRound } from "../src/lib/preliminary.ts";
 
 describe("選挙の結果が速報結果によることの注記（#106）", () => {
   const prelim = { title: "第51回衆議院議員総選挙 速報結果：党派別得票数", publisher: "総務省" };
@@ -17,5 +17,21 @@ describe("選挙の結果が速報結果によることの注記（#106）", () 
     expect(preliminaryNote("当選者数", [final, prelim], ["第50回", "第51回"])).toBe(
       "第50回・第51回の当選者数は、総務省の速報結果によります。確定した結果と違うことがあります。",
     );
+  });
+
+  it("回ごとの資料から決める：全部が速報なら回の名前は書かず、確定した回が混ざれば速報の回だけを書く", () => {
+    const row = (round: string, source: typeof prelim) => ({ round, source });
+    expect(preliminaryNoteByRound("得票数", [row("第50回", prelim), row("第51回", prelim)])).toBe(
+      "得票数は、総務省の速報結果によります。確定した結果と違うことがあります。",
+    );
+    expect(
+      preliminaryNoteByRound("得票数", [
+        row("第49回", final),
+        row("第51回", prelim),
+        row("第51回", prelim),
+      ]),
+    ).toBe("第51回の得票数は、総務省の速報結果によります。確定した結果と違うことがあります。");
+    expect(preliminaryNoteByRound("得票数", [row("第49回", final)])).toBeNull();
+    expect(preliminaryNoteByRound("得票数", [])).toBeNull();
   });
 });

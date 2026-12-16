@@ -21,7 +21,7 @@ import {
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
-import { isPreliminary, preliminaryNote } from "../../../../lib/preliminary.ts";
+import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -54,14 +54,12 @@ const seatSourceIds = elections.map(
 const c = new Citations().add(...seatSourceIds, ...elections.map((e) => e.sourceId));
 
 // 速報結果による回の注記（#106）。一部の回だけなら、その回の名前を書く
-const preliminaryRounds = elections.filter((_, i) => {
-  const id = seatSourceIds[i];
-  return id ? isPreliminary(resolveSource(id)) : false;
-});
-const preliminary = preliminaryNote(
+const preliminary = preliminaryNoteByRound(
   "当選者数",
-  seatSourceIds.flatMap((id) => (id ? [resolveSource(id)] : [])),
-  preliminaryRounds.length < elections.length ? preliminaryRounds.map(shortName) : [],
+  elections.flatMap((e, i) => {
+    const id = seatSourceIds[i];
+    return id ? [{ round: shortName(e), source: resolveSource(id) }] : [];
+  }),
 );
 
 /** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
