@@ -4,6 +4,7 @@
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
+ *   5. 院を移った人の前の URL から、いまの URL への 301 の転送を _redirects に足す（決定事項2・35）
  *
  * node scripts/postbuild.ts
  */
@@ -26,6 +27,7 @@ const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
+const { chamberMoveRedirects } = await import("../src/lib/redirects.ts");
 const { moveCspMetaFirst, scriptOriginsNotInCsp } = await import("../src/lib/csp-meta.ts");
 
 // ---------------------------------------------------------------- OGP
@@ -489,3 +491,21 @@ console.log(
 searchEntries.sort((a, b) => (a.url < b.url ? -1 : 1));
 await writeFile(join(dist, "search-titles.json"), JSON.stringify(searchEntries));
 console.log(`search-titles.json：${searchEntries.length}件`);
+
+// ---------------------------------------------------------------- 院を移った人の転送
+
+const moves = chamberMoveRedirects(
+  data.ds.people,
+  data.ds.memberships,
+  (id) => data.chamberBase(data.get(data.chamberById, id)),
+  (id) => data.primaryMembership(id).chamberId,
+);
+if (moves.length > 0) {
+  const file = join(dist, "_redirects");
+  const kept = await readFile(file, "utf8");
+  await writeFile(
+    file,
+    `${kept.trimEnd()}\n\n# 院を移った人（ビルドで足したもの）\n${moves.join("\n")}\n`,
+  );
+}
+console.log(`_redirects：院を移った人の転送 ${moves.length}行`);

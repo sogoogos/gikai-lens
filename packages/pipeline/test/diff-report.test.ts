@@ -282,6 +282,44 @@ describe("差分", () => {
     expect(md).toContain("- 架空 一郎：在職の affiliations が変わった（会派 甲 → 乙）");
     // 長音を読みの区切りで決めた URL はない（みほん）
     expect(md).not.toContain("かなの形だけで決めたもの");
+
+    // 在職が終わった人（決定事項35）：出典が載っていたときの一覧に替わっただけなら、人の変更とは書かない
+    const left = membership("m1", "shugiin-a");
+    const ended = {
+      ...left,
+      to: "2026-12-15",
+      end: { sourceId: "src-a", note: "一覧で確かめた日の前日" },
+    };
+    const moved = person("m1", "架空 一郎");
+    const before = data({ people: [moved], memberships: [left], factions });
+    const after = data({
+      people: [{ ...moved, name: { ...moved.name, sourceId: "src-b" } }],
+      memberships: [ended],
+      factions,
+    });
+    const md2 = diffReport(before, after);
+    expect(md2).toContain("人：追加 0・削除 0・変更 0、在職：追加 0・削除 0・変更 1");
+    expect(md2).toContain(
+      "- 在職が終わった：架空 一郎（m1）kokkai-shugiin議員、架空県第1区。2026-12-15 まで（一覧で確かめた日の前日）",
+    );
+    expect(md2).not.toContain("name が変わった");
+    // すでにいる人に新しい在職が付いた（院を移った・議員に戻った）
+    const back = { ...membership("m1", "shugiin-a"), id: "ms-m1-shugiin-2" };
+    const md3 = diffReport(after, { ...after, memberships: [ended, back] });
+    expect(md3).toContain("- 新しい在職：架空 一郎（m1）kokkai-shugiin議員、架空県第1区。");
+    // 新しい人の在職は「新しい議員」に出るので、重ねて書かない
+    expect(md).not.toContain("新しい在職");
+    // 氏名も変わっていれば、それは出す
+    const renamed = diffReport(before, {
+      ...after,
+      people: [{ ...moved, name: { value: "架空 壱郎", sourceId: "src-b" } }],
+    });
+    expect(renamed).toContain("架空 壱郎（m1）：name が変わった");
+    // 終わりの日を登録して直した晩
+    const fixed = { ...ended, to: "2026-12-12", end: { sourceId: "src-a", note: "登録" } };
+    expect(diffReport(after, { ...after, memberships: [fixed] })).toContain(
+      "- 架空 一郎（m1）：kokkai-shugiinの在職の終わりの日 2026-12-15 → 2026-12-12（登録）",
+    );
   });
 
   it("新しい議員の URL のうち、長音を読みの区切りで決めたものを並べる。URL が変わったら転送を促す", () => {

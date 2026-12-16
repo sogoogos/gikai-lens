@@ -6,6 +6,7 @@ import type { District, Election, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   pendingProfileChanges,
+  previousElectedTerms,
   profileDue,
   readPendingNightly,
 } from "../src/build/shugiin-members.ts";
@@ -492,6 +493,12 @@ describe("衆議院の議員と会派を組み立てる", () => {
       { factionId: "shugiin-ko", from: "2026-09-28", to: "2026-10-14" },
       { factionId: "shugiin-otsu", from: "2026-10-15", to: null },
     ]);
+    // 一覧の日付が前の版の取得日より前なら、今回の取得日（2026-12-07）で決める
+    next.prev.sources = first.sources.map((s) => ({ ...s, retrievedAt: "2026-12-01" }));
+    expect(buildShugiinMembers(next).memberships[0]?.affiliations.map((a) => a.value)).toEqual([
+      { factionId: "shugiin-ko", from: "2026-09-28", to: "2026-12-06" },
+      { factionId: "shugiin-otsu", from: "2026-12-07", to: null },
+    ]);
   });
 
   it("新しい人の ID は、発番済みの最大の番号の次から付ける（データから消えた人の ID を使い回さない）", () => {
@@ -529,7 +536,7 @@ describe("衆議院の議員と会派を組み立てる", () => {
     );
   });
 
-  it("前回の議員が一覧にいなければ止める", () => {
+  it("前回の議員が一覧にいなければ、在職を終わらせて departed で返す（人数が表と合わなければ、これまでどおり止まる）", () => {
     const first = buildShugiinMembers(input());
     const next = input({
       prev: {
@@ -541,9 +548,99 @@ describe("衆議院の議員と会派を組み立てる", () => {
     });
     const list = next.lists[0];
     if (list) list.parsed = { ...list.parsed, members: list.parsed.members.slice(0, 1) };
+    // 一覧だけが減った（読み落としかもしれない）ときは、人数が合わないので止まる
+    expect(buildShugiinMembers(next).problems).toEqual([
+      expect.stringContaining("議員一覧の人数 1 と欠員 1 の合計が定数 3 と合わない"),
+      expect.stringContaining("会派「乙党」の人数"),
+    ]);
+
+    const asOf = "2026-10-15";
+    if (list) list.parsed = { ...list.parsed, asOf };
+    next.factionCounts.parsed = {
+      ...next.factionCounts.parsed,
+      asOf,
+      factions: [
+        { name: "甲党・無所属の会", shortName: "甲", members: 1, women: 0 },
+        { name: "乙党", shortName: "乙", members: 0, women: 0 },
+      ],
+      vacancies: 2,
+    };
     const r = buildShugiinMembers(next);
-    expect(r.problems).toEqual(
-      expect.arrayContaining([expect.stringContaining("前回の衆議院議員 m2 が議員一覧にない")]),
+    expect(r.problems).toEqual([]);
+    expect(r.memberships.map((m) => m.personId)).toEqual(["m1"]);
+    expect(r.departed).toMatchObject([
+      {
+        id: "ms-m2-shugiin",
+        to: "2026-10-14",
+        // 終わりの日の出典は、その人が載っていた五十音の行のページ
+        end: { sourceId: "src-shugiin-giin-list-1" },
+        affiliations: [{ value: { to: "2026-10-14" } }],
+      },
+    ]);
+  });
+
+  it("繰上当選・補欠選挙で入った議員は、在職の始まりを一覧で初めて確かめた日にして注記する（参議院と同じ。決定事項35）", () => {
+    const terms = (via: "by-election" | "replacement", url: string) => {
+      const x = input();
+      const p = x.profiles.get(url);
+      if (!p) throw new Error("fixture");
+      p.parsed = {
+        ...p.parsed,
+        electedTerms: (p.parsed.electedTerms ?? []).map((t) => (t.term === 51 ? { ...t, via } : t)),
+      };
+      return x;
+    };
+    const pr = buildShugiinMembers(terms("replacement", P2));
+    expect(pr.problems).toEqual([]);
+    expect(pr.memberships[1]).toMatchObject({
+      electionId: "election-shugiin-51",
+      from: "2026-09-28",
+      electedVia: {
+        value: "pr-replacement",
+        note: "繰上当選（第51回総選挙の後）。在職の始まりの日は、議員になった日ではなく、衆議院の議員一覧（2026-09-28現在）で確かめた日",
+      },
+    });
+    const by = buildShugiinMembers(terms("by-election", P1));
+    expect(by.problems).toEqual([]);
+    expect(by.memberships[0]).toMatchObject({
+      electionId: null,
+      from: "2026-09-28",
+      electedVia: {
+        value: "district",
+        note: expect.stringContaining("補欠選挙で当選（第51回総選挙の後）"),
+      },
+    });
+    // 次の晩も、始まりの日と注記は変わらない（一覧の日付が進んでも、初めて確かめた日のまま）
+    const next = terms("replacement", P2);
+    next.prev = { ...pr, lastPersonNumber: pr.lastPersonNumber };
+    for (const l of next.lists) l.parsed = { ...l.parsed, asOf: "2026-10-15" };
+    next.factionCounts.parsed = { ...next.factionCounts.parsed, asOf: "2026-10-15" };
+    const again = buildShugiinMembers(next);
+    expect(again.problems).toEqual([]);
+    expect(again.memberships[1]?.from).toBe("2026-09-28");
+    expect(again.memberships[1]?.electedVia).toEqual(pr.memberships[1]?.electedVia);
+    // 一覧の日付が古いまま名前が足されたら（前の版の取得日より前の「現在」）、今回の取得日を始まりの日にする。翌晩もその書き方を引き継ぐ
+    const stale = terms("replacement", P2);
+    stale.prev.sources = pr.sources.map((s) => ({ ...s, retrievedAt: "2026-12-01" }));
+    const added = buildShugiinMembers(stale);
+    const note =
+      "繰上当選（第51回総選挙の後）。在職の始まりの日は、議員になった日ではなく、衆議院の議員一覧（2026-12-07取得）で確かめた日";
+    expect(added.memberships[1]).toMatchObject({ from: "2026-12-07", electedVia: { note } });
+    expect(added.memberships[1]?.affiliations[0]).toMatchObject({
+      value: { from: "2026-12-07" },
+      note: "会派に入った日ではなく、衆議院の議員一覧（2026-12-07取得）で確かめた日",
+    });
+    const nextNight = terms("replacement", P2);
+    nextNight.prev = { ...added };
+    const kept = buildShugiinMembers(nextNight);
+    expect(kept.problems).toEqual([]);
+    expect(kept.memberships[1]).toMatchObject({ from: "2026-12-07", electedVia: { note } });
+    // 選挙区と当選の方法が合わなければ止める
+    expect(buildShugiinMembers(terms("replacement", P1)).problems.join()).toContain(
+      "選挙区が合わない",
+    );
+    expect(buildShugiinMembers(terms("by-election", P2)).problems.join()).toContain(
+      "選挙区が合わない",
     );
   });
 });
@@ -605,6 +702,23 @@ describe("議員プロフィールを取得し直す日", () => {
     await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });
     await writeFile(join(dir, "roles.json"), '[{"kind":1}]');
     await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
+  });
+
+  it("繰上当選の人は、取得しない日も「繰上」の印で作り、出典の中身のハッシュが取得した日と同じになる（決定事項35）", () => {
+    const digestOf = (via: "general" | "replacement", from: "fetched" | "previous") => {
+      const value = via === "replacement" ? "pr-replacement" : "pr-revival";
+      const electedTerms =
+        from === "fetched"
+          ? [
+              { term: 49, via: "general" as const },
+              { term: 51, via },
+            ]
+          : previousElectedTerms({ electedVia: { value, sourceId: "src-x" } }, ELECTION);
+      return profileDigest(profileOf({ electedTerms }));
+    };
+    expect(digestOf("replacement", "previous")).toBe(digestOf("replacement", "fetched"));
+    expect(digestOf("general", "previous")).toBe(digestOf("general", "fetched"));
+    expect(digestOf("replacement", "previous")).not.toBe(digestOf("general", "previous"));
   });
 
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {

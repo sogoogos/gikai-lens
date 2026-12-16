@@ -94,7 +94,10 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
 
   const funds = fundsContext(ds, refDate);
   for (const person of ds.people) {
-    const memberships = ds.memberships.filter((m) => m.personId === person.id);
+    // 在職が2つ以上ある人（院を移った人など）は、ファイルから読んだときと順番が違っても同じ中身にする
+    const memberships = ds.memberships
+      .filter((m) => m.personId === person.id)
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
     const chamberId = primaryChamberOf(memberships);
     const districtIds = new Set(memberships.map((m) => m.districtId.value));
     const factionIds = new Set(

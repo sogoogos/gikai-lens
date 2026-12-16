@@ -1,5 +1,5 @@
 /**
- * 総務省の名簿（現職国会議員の資金管理団体一覧）の行を、いまの衆議院議員に結び付ける（docs/plan.md の決定事項31）。
+ * 総務省の名簿（現職国会議員の資金管理団体一覧）の行を、いまの衆議院議員（と、在職が終わった人）に結び付ける（docs/plan.md の決定事項31）。
  * 氏名で照合し（外字はどの1字にも当たる）、選挙区が名簿と合うかを確かめる。
  * 参議院議員の行は、まだ使わない（政治資金は、まず衆議院議員の資金管理団体から。決定事項31）
  */
@@ -15,7 +15,7 @@ import {
 export interface FundOrgsInput {
   rows: FundOrgRow[];
   people: Person[];
-  /** いまの衆議院の在職 */
+  /** 衆議院の在職（いまの議員と、在職が終わった人） */
   memberships: Membership[];
   districts: District[];
   sourceId: string;
@@ -53,6 +53,10 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
   const personById = new Map(input.people.map((p) => [p.id, p]));
   const districtById = new Map(input.districts.map((d) => [d.id, d]));
   const current = input.memberships.filter((m) => m.to === null);
+  // 名簿は年に1回ほどしか新しくならないので、名簿の時点のあとに議員でなくなった人の団体も結ぶ
+  // （在職中に載せていた団体と収支報告書の読み取り結果を、一覧から外れた日に消さないため。決定事項35）
+  const serving = new Set(current.map((m) => m.personId));
+  const former = input.memberships.filter((m) => m.to !== null && !serving.has(m.personId));
   const nameOf = (m: Membership) => normalizeName(personById.get(m.personId)?.name.value ?? "");
   const orgs: PoliticalOrganization[] = [];
   const matched = new Set<string>();
@@ -66,6 +70,7 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
     const where = `名簿 ${row.page}ページの「${row.name}」（${row.district}）`;
     const re = nameMatcher(row.name);
     let hits = current.filter((m) => re.test(nameOf(m)));
+    if (hits.length === 0) hits = former.filter((m) => re.test(nameOf(m)));
     // 同じ名前の議員が複数いれば、選挙区で選ぶ
     if (hits.length > 1)
       hits = hits.filter((m) => {

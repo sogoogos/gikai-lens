@@ -952,6 +952,17 @@ export function generateSampleDataset(): Dataset {
     },
   });
 
+  // 在職が終わった人（決定事項35）。乱数を使わず、ほかのデータを作り終えてから足す（ほかの議員のデータを変えないため）。
+  // 1人目は議員一覧から外れたのを確かめただけの人、2人目は院を移った人（いまの参議院議員の、前の衆議院での在職。終わりの日は登録したもの）
+  const formers = sampleFormerMembers({
+    people,
+    memberships,
+    shugiinId: shugiin.id,
+    sangiinId: sangiin.id,
+  });
+  people.push(...formers.people);
+  memberships.push(...formers.memberships);
+
   const dataset: Dataset = {
     manifest: {
       mode: "sample",
@@ -996,6 +1007,70 @@ export function generateSampleDataset(): Dataset {
   };
   // 政治資金は衆議院のいまの議員全員がそろっているので、公開した年分として記録した状態にする（実データの取り込みと同じ）
   return recordFundsPublication(dataset, SAMPLE_DATE);
+}
+
+/** 在職が終わった架空の人：衆議院の比例代表の議員だった人と、衆議院から参議院へ移った人 */
+function sampleFormerMembers(ctx: {
+  people: Person[];
+  memberships: Membership[];
+  shugiinId: string;
+  sangiinId: string;
+}): { people: Person[]; memberships: Membership[] } {
+  const base = ctx.memberships.find(
+    (m) => m.chamberId === ctx.shugiinId && m.electedVia.value === "pr" && m.to === null,
+  );
+  const moved = ctx.memberships.find(
+    (m) => m.chamberId === ctx.sangiinId && m.electedVia.value === "pr" && m.to === null,
+  );
+  const person = ctx.people.find((p) => p.id === base?.personId);
+  if (!base || !moved || !person) throw new Error("サンプルの元議員のもとになる議員がいない");
+  const id = `m${Math.max(...ctx.people.map((p) => Number(p.id.slice(1)))) + 1}`;
+  const kana = "かくう もといち";
+  const end = (to: string, note: string) => ({
+    to,
+    end: { sourceId: SRC.members, note },
+    affiliations: base.affiliations
+      .slice(-1)
+      .map((a) => ({ ...a, value: a.value ? { ...a.value, to } : null })),
+  });
+  return {
+    people: [
+      {
+        ...person,
+        id,
+        slug: personSlug(id, kana),
+        name: { ...person.name, value: "架空 元一" },
+        nameKana: { ...person.nameKana, value: kana },
+        hereditary: { value: null, sourceId: SRC.relatives },
+        selfReportedTags: [],
+      },
+    ],
+    memberships: [
+      {
+        ...base,
+        id: `ms-${id}-shugiin`,
+        personId: id,
+        ...end(
+          "2026-11-15",
+          "議員でなくなった日ではなく、衆議院の議員一覧（2026-11-16現在）に載っていないことを確かめた日の前日",
+        ),
+      },
+      {
+        ...base,
+        id: `ms-${moved.personId}-shugiin`,
+        personId: moved.personId,
+        electionId: null,
+        from: "2021-10-31",
+        electedVia: { ...base.electedVia, value: "pr" },
+        timesElected: { ...base.timesElected, value: 1 },
+        ...end("2022-06-21", "運営者が資料で確かめて登録（2026-11-20）"),
+        affiliations: base.affiliations.slice(-1).map((a) => ({
+          ...a,
+          value: a.value ? { ...a.value, from: "2021-10-31", to: "2022-06-21" } : null,
+        })),
+      },
+    ],
+  };
 }
 
 /**

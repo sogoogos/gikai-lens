@@ -13954,5 +13954,73 @@
         "sourceId": "src-sample-members"
       }
     ]
+  },
+  {
+    "id": "ms-m708-shugiin",
+    "personId": "m708",
+    "chamberId": "kokkai-shugiin",
+    "electionId": "shugiin-sample-general-5",
+    "from": "2025-03-16",
+    "to": "2026-11-15",
+    "districtId": {
+      "value": "shugiin-block-1",
+      "sourceId": "src-sample-members"
+    },
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sample-members"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "shugiin-b",
+          "from": "2025-03-16",
+          "to": "2026-11-15"
+        },
+        "sourceId": "src-sample-members"
+      }
+    ],
+    "end": {
+      "sourceId": "src-sample-members",
+      "note": "議員でなくなった日ではなく、衆議院の議員一覧（2026-11-16現在）に載っていないことを確かめた日の前日"
+    }
+  },
+  {
+    "id": "ms-m609-shugiin",
+    "personId": "m609",
+    "chamberId": "kokkai-shugiin",
+    "electionId": null,
+    "from": "2021-10-31",
+    "to": "2022-06-21",
+    "districtId": {
+      "value": "shugiin-block-1",
+      "sourceId": "src-sample-members"
+    },
+    "electedVia": {
+      "value": "pr",
+      "sourceId": "src-sample-members"
+    },
+    "timesElected": {
+      "value": 1,
+      "sourceId": "src-sample-members"
+    },
+    "affiliations": [
+      {
+        "value": {
+          "factionId": "shugiin-b",
+          "from": "2021-10-31",
+          "to": "2022-06-21"
+        },
+        "sourceId": "src-sample-members"
+      }
+    ],
+    "end": {
+      "sourceId": "src-sample-members",
+      "note": "運営者が資料で確かめて登録（2026-11-20）"
+    }
   }
 ]

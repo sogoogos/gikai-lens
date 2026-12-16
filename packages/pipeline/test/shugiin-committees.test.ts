@@ -151,7 +151,12 @@ const LIST: ListedCommittee[] = [
 ];
 
 function build(
-  over: { roster?: CommitteeRoster; prevRoles?: Role[]; readings?: Record<string, string> } = {},
+  over: {
+    roster?: CommitteeRoster;
+    prevRoles?: Role[];
+    readings?: Record<string, string>;
+    memberships?: Membership[];
+  } = {},
 ) {
   const roster = over.roster ?? parseCommitteeRoster(rosterPage(ROWS, SUMMARY), "x");
   return buildShugiinCommittees({
@@ -163,7 +168,7 @@ function build(
       ],
     ]),
     people: PEOPLE,
-    memberships: PEOPLE.map((p) => membership(p.id)),
+    memberships: over.memberships ?? PEOPLE.map((p) => membership(p.id)),
     prevRoles: over.prevRoles ?? [],
     readings: over.readings ?? { 甲委員会: "こう" },
   });
@@ -211,6 +216,18 @@ describe("衆議院の委員会と役職を組み立てる", () => {
       ["m1", "委員長", "2026-11-02"],
       ["m2", "委員", "2026-12-01"],
       ["m3", "理事", "2026-12-01"],
+    ]);
+  });
+
+  it("議員一覧から外れた議員が名簿に残っているだけなら、止めずに役職を載せないで知らせる（決定事項35）", () => {
+    const memberships = PEOPLE.map((p) => membership(p.id));
+    const r = build({
+      memberships: memberships.map((m) => (m.personId === "m2" ? { ...m, to: "2026-12-01" } : m)),
+    });
+    expect(r.problems).toEqual([]);
+    expect(r.roles.map((x) => x.personId)).toEqual(["m1", "m3"]);
+    expect(r.notes).toEqual([
+      expect.stringContaining("委員名簿（甲委員会）に、衆議院の議員一覧にいない「見本 花子」"),
     ]);
   });
 

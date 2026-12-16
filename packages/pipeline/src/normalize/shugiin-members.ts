@@ -4,7 +4,8 @@
  *
  * - 人の ID は前回のデータと「ふりがな＋生年月」で突き合わせて引き継ぐ。新しい人には次の連番を付ける
  * - 衆議院のサイトに載っていない項目（政党・性別・世襲・元官僚・経歴）は「データなし」
- * - 前回いた議員が一覧から外れた、会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
+ * - 前回いた議員が一覧から外れたら、在職を終わらせて departed で返す（former-members.ts。決定事項35）
+ * - 会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
  */
 import { createHash } from "node:crypto";
 import { personSlug } from "@gikai-lens/core";
@@ -18,6 +19,7 @@ import type {
   Role,
   Source,
 } from "@gikai-lens/schema";
+import { unregisteredHereditary } from "../curated/hereditary.ts";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
 import type {
   FactionCountsPage,
@@ -26,6 +28,8 @@ import type {
   ProfileFacts,
 } from "../sources/shugiin.ts";
 import { kanjiNumber, SHUGIIN_SITE } from "../sources/shugiin.ts";
+import { dayBefore } from "../util/date.ts";
+import { closeDeparted, firstConfirmed, listConfirmedOn, membershipId } from "./former-members.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
 /** 取得して読んだページ */
@@ -61,6 +65,8 @@ export interface ShugiinMembersInput {
     factions: Faction[];
     /** 前回の役職（議長・副議長の始まりの日を引き継ぐため） */
     roles?: Role[];
+    /** 前回の出典（一覧から外れた議員が載っていた一覧の取得日を知るため） */
+    sources?: Source[];
   };
   /** 会派名 → URL 用の名前 */
   factionSlugs: Record<string, string>;
@@ -69,6 +75,8 @@ export interface ShugiinMembersInput {
 export interface ShugiinMembers {
   people: Person[];
   memberships: Membership[];
+  /** 前回いて、今回の一覧にいない議員の、終わらせた在職 */
+  departed: Membership[];
   factions: Faction[];
   /** 院の役職（議長・副議長。議員プロフィールの見出しの肩書から） */
   roles: Role[];
@@ -116,12 +124,6 @@ export const SHUGIIN_SOURCE_IDS = {
   factionCounts: "src-shugiin-kaiha",
   profile: (personId: string) => `src-shugiin-profile-${personId}`,
 };
-
-function dayBefore(date: string): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
-}
 
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
@@ -347,8 +349,15 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
   const prevRoles = new Map((input.prev.roles ?? []).map((r) => [r.id, r]));
   const memberCountByFaction = new Map<string, number>();
 
+  const prevSources = new Map((input.prev.sources ?? []).map((s) => [s.id, s]));
   for (const { m, page } of listed) {
     const listSourceId = SHUGIIN_SOURCE_IDS.list(page);
+    // この一覧で確かめた日（新しい議員・会派の変化の日付に使う）
+    const seen = listConfirmedOn({
+      asOf,
+      retrievedOn: fc.retrievedOn,
+      lastVersionOn: prevSources.get(listSourceId)?.retrievedAt,
+    });
     const prof = input.profiles.get(m.profileUrl);
     if (!prof) {
       problems.push(`プロフィールがない：${m.name}（${m.profileUrl}）`);
@@ -397,15 +406,22 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
         );
     }
 
-    // 今の議席を得た選挙（最後に当選した回）。補欠選挙・繰上当選で今の議席を得た議員は、まだ扱えない
+    // 今の議席を得た選挙（最後に当選した回）。繰上当選は、その総選挙の比例代表の名簿から繰り上がる。
+    // 補欠選挙は、選挙のデータとして取り込んでいないので結ばない（参議院と同じ）
     const lastTerm = f.electedTerms?.at(-1);
-    const election =
-      lastTerm?.via === "general" ? electionByTerm.get(String(lastTerm.term)) : undefined;
+    const election = lastTerm ? electionByTerm.get(String(lastTerm.term)) : undefined;
+    const via = lastTerm?.via ?? "general";
     if (!election)
       problems.push(
-        lastTerm && lastTerm.via !== "general"
-          ? `最後の当選が${lastTerm.via === "by-election" ? "補欠選挙" : "繰上当選"}（第${lastTerm.term}回の総選挙の後）：${where}（日付の出典をまだ決めていない）`
-          : `最後に当選した総選挙が分からない：${where}（${lastTerm ? `第${lastTerm.term}回` : "記載なし"}）`,
+        `最後に当選した総選挙が分からない：${where}（${lastTerm ? `第${lastTerm.term}回` : "記載なし"}）`,
+      );
+    // 一覧の選挙区の欄と、当選の方法が合うか（繰上当選は比例代表、補欠選挙は小選挙区）
+    if (
+      (via === "replacement" && m.district.kind !== "pr-block") ||
+      (via === "by-election" && m.district.kind === "pr-block")
+    )
+      problems.push(
+        `最後の当選が${via === "by-election" ? "補欠選挙" : "繰上当選"}なのに、選挙区が合わない：${where}`,
       );
 
     const profileSourceId = SHUGIIN_SOURCE_IDS.profile(id);
@@ -437,7 +453,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       gender: { ...notListed, note: "衆議院のサイトに記載がない" },
       career: [],
       // 世襲：人が出典を調べて登録したもの（data/curated/hereditary/）を、あとで反映する（決定事項22）
-      hereditary: { ...notListed, note: "出典で確かめたものだけを載せる（まだ登録していない）" },
+      hereditary: unregisteredHereditary(profileSourceId),
       // 元官僚：経歴に書かれた府省庁での勤務（決定事項23）。今回プロフィールを取得していなければ前回の記録を使う
       exBureaucrat:
         prof.fromPrevious && prev
@@ -468,7 +484,44 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     const prevMs = input.prev.memberships.find(
       (x) => x.personId === id && x.chamberId === chamberId && x.to === null,
     );
-    if (prevMs && election && prevMs.electionId !== election.id)
+    // 繰上当選・補欠選挙で議席を得た議員は、議員になった日が衆議院のサイトに書かれていない。在職の始まりは、
+    // 議員一覧で初めて確かめた日にして、そのことを当選の方法に注記する（参議院と同じ。決定事項35）。
+    // 今回プロフィールを取得していなければ、前回の記録をそのまま使う
+    const first = firstConfirmed(prevMs, seen);
+    const viaNote = (what: string) =>
+      `${what}（第${lastTerm?.term}回総選挙の後）。在職の始まりの日は、議員になった日ではなく、衆議院の議員一覧（${first.label}）で確かめた日`;
+    const placed: Pick<Membership, "electionId" | "from" | "electedVia"> =
+      prof.fromPrevious && prevMs
+        ? { electionId: prevMs.electionId, from: prevMs.from, electedVia: prevMs.electedVia }
+        : via === "replacement"
+          ? {
+              electionId: election?.id ?? null,
+              from: first.date,
+              electedVia: {
+                value: "pr-replacement",
+                sourceId: profileSourceId,
+                note: viaNote("繰上当選"),
+              },
+            }
+          : via === "by-election"
+            ? {
+                electionId: null,
+                from: first.date,
+                electedVia: {
+                  value: "district",
+                  sourceId: profileSourceId,
+                  note: viaNote("補欠選挙で当選"),
+                },
+              }
+            : {
+                electionId: election?.id ?? null,
+                from: election?.date ?? asOf,
+                electedVia: {
+                  value: m.district.kind === "pr-block" ? "pr" : "district",
+                  sourceId: profileSourceId,
+                },
+              };
+    if (prevMs && prevMs.electionId !== placed.electionId)
       problems.push(
         `最後に当選した総選挙が前回（${prevMs.electionId}）から変わった：${where}（在職の切り替えはまだ作っていない）`,
       );
@@ -480,28 +533,25 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       if (lastEntry && last) {
         affiliations[affiliations.length - 1] = {
           ...lastEntry,
-          value: { ...last, to: dayBefore(asOf) },
-          note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、衆議院の議員一覧（${asOf}現在）で変わっていたことを確かめた日の前日`,
+          value: { ...last, to: dayBefore(seen.date) },
+          note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、衆議院の議員一覧（${seen.label}）で変わっていたことを確かめた日の前日`,
         };
       }
       affiliations.push({
-        value: { factionId: faction.id, from: asOf, to: null },
+        value: { factionId: faction.id, from: seen.date, to: null },
         sourceId: listSourceId,
-        note: `会派に入った日ではなく、衆議院の議員一覧（${asOf}現在）で確かめた日`,
+        note: `会派に入った日ではなく、衆議院の議員一覧（${seen.label}）で確かめた日`,
       });
     }
     memberships.push({
-      id: `ms-${id}-shugiin`,
+      id: prevMs?.id ?? membershipId(id, chamberId, input.prev.memberships),
       personId: id,
       chamberId,
-      electionId: election?.id ?? null,
-      from: election?.date ?? asOf,
+      electionId: placed.electionId,
+      from: placed.from,
       to: null,
       districtId: { value: did, sourceId: listSourceId },
-      electedVia: {
-        value: m.district.kind === "pr-block" ? "pr" : "district",
-        sourceId: profileSourceId,
-      },
+      electedVia: placed.electedVia,
       timesElected: {
         value: m.timesElected,
         sourceId: listSourceId,
@@ -524,14 +574,29 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       );
   }
 
-  // 前回いた議員が一覧から外れていないか
-  const now = new Set(people.map((p) => p.id));
-  for (const ms of input.prev.memberships) {
-    if (ms.chamberId === chamberId && ms.to === null && !now.has(ms.personId))
-      problems.push(
-        `前回の衆議院議員 ${ms.personId} が議員一覧にない（退職・死去など。人が確かめる）`,
-      );
-  }
+  // 前回いて、一覧から外れた議員の在職を終わらせる（出典は、載っていた五十音の行のページ）
+  const prevPeople = new Map(input.prev.people.map((p) => [p.id, p]));
+  const listSourceId = (m: Membership) =>
+    prevPeople.get(m.personId)?.name.sourceId ?? m.districtId.sourceId;
+  const left = closeDeparted({
+    chamberId,
+    asOf,
+    retrievedOn: fc.retrievedOn,
+    lastVersionOn: (m) => prevSources.get(listSourceId(m))?.retrievedAt,
+    prevMemberships: input.prev.memberships,
+    listed: new Set(people.map((p) => p.id)),
+    listSourceId,
+  });
+  problems.push(...left.problems);
 
-  return { people, memberships, factions, roles, sources, lastPersonNumber, problems };
+  return {
+    people,
+    memberships,
+    departed: left.departed,
+    factions,
+    roles,
+    sources,
+    lastPersonNumber,
+    problems,
+  };
 }

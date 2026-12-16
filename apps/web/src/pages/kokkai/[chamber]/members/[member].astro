@@ -24,6 +24,7 @@ import {
   get,
   isCurrent,
   lastmodOf,
+  membershipsOf,
   PARTY_PENDING_NOTE,
   partiesOf,
   partyById,
@@ -38,7 +39,12 @@ import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-part
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import type { GlossarySlug } from "../../../../lib/glossary.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
-import { confirmedBy, listedPeriodBy, withFormattedDates } from "../../../../lib/notes.ts";
+import {
+  confirmedBy,
+  listedPeriodBy,
+  servingConfirmedBy,
+  withFormattedDates,
+} from "../../../../lib/notes.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -67,7 +73,10 @@ const whenServing = current ? "" : "（在職当時）";
 /** 「衆議院議員」、元議員なら「元衆議院議員」。選挙の用語の「前」（直前の任期まで議員）とは区別して、「元」にそろえる */
 const label = memberLabel(chamber.name, current);
 const district = districtOf(membership);
-const age = ageOf(person);
+// 元議員には年齢を出さない（在職が終わった理由はデータになく、亡くなった人の年齢が進むため。決定事項35）
+const age = current ? ageOf(person) : null;
+/** このページの院のほかの在職（院を移った人・議員に戻った人の、前の在職） */
+const otherMemberships = membershipsOf(person.id).filter((m) => m.id !== membership.id);
 const roles = currentRolesOf(person.id);
 const committeeRoles = roles.filter((r) => r.kind === "committee");
 const otherRoles = roles.filter((r) => r.kind !== "committee");
@@ -130,6 +139,13 @@ const kana = person.nameKana.value ?? "";
 const c = new Citations()
   .addFrom(person.name)
   .addFrom(membership)
+  .add(
+    ...otherMemberships.flatMap((m) => [
+      m.districtId.sourceId,
+      m.electedVia.sourceId,
+      m.end?.sourceId,
+    ]),
+  )
   .add(...(partyDataPending ? [] : partyHistory.map((pm) => pm.sourceId)))
   .addFrom(person.birthDate)
   .addFrom(person.career)
@@ -221,7 +237,8 @@ const electionTerms: GlossarySlug[] =
   chamber.id === "kokkai-shugiin"
     ? ["shosenkyoku", "hirei-daihyo", "hirei-fukkatsu", "tosen-kaisu", "kaiha"]
     : ["hirei-daihyo", "tosen-kaisu", "kaiha"];
-const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・${hasFundValues ? "政治資金・" : ""}委員会｜議会レンズ`;
+// 元議員には、いまの委員会・役職を出していないので、題名と説明にも入れない
+const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・${hasFundValues ? "政治資金・" : ""}${current ? "委員会" : "選挙の結果"}｜議会レンズ`;
 const facts = [
   faction?.name,
   district?.name,
@@ -229,7 +246,7 @@ const facts = [
 ]
   .filter(Boolean)
   .join("、");
-const description = `${name}（${kana}）は${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}。経歴・役職・所属委員会${hasFundValues ? "・政治資金（資金管理団体の収支）" : ""}を出典付きで掲載しています。`;
+const description = `${name}（${kana}）は${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}。${current ? "経歴・役職・所属委員会" : "経歴・選挙の結果"}${hasFundValues ? "・政治資金（資金管理団体の収支）" : ""}を出典付きで掲載しています。`;
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
@@ -284,10 +301,14 @@ const breadcrumbs = [
           <dt>選挙区</dt>
           <dd>{district ? <a href={urls.district(district)}>{districtShort}</a> : NO_DATA}</dd>
         </div>
-        <div>
-          <dt>年齢</dt>
-          <dd class="num">{age === null ? NO_DATA : <>{age}<small>歳</small></>}</dd>
-        </div>
+        {
+          current && (
+            <div>
+              <dt>年齢</dt>
+              <dd class="num">{age === null ? NO_DATA : <>{age}<small>歳</small></>}</dd>
+            </div>
+          )
+        }
         <div>
           <dt>当選</dt>
           <dd class="num">
@@ -337,6 +358,20 @@ const breadcrumbs = [
         <dl class="kv">
           <dt>院</dt>
           <dd>{chamber.name}{current ? "" : "（元議員）"}</dd>
+          {
+            !current && membership.to && (
+              <>
+                <dt>在職の終わり</dt>
+                <dd>
+                  {formatDate(membership.to)}
+                  {membership.end?.note && (
+                    <span class="sub small">（{withFormattedDates(membership.end.note, formatDate)}）</span>
+                  )}
+                  {membership.end && <Cite c={c} sourceId={membership.end.sourceId} />}
+                </dd>
+              </>
+            )
+          }
           <dt>選挙区</dt>
           <dd>
             {district ? <a href={urls.district(district)}>{district.name}</a> : NO_DATA}
@@ -433,6 +468,39 @@ const breadcrumbs = [
             )
           }
         </dl>
+        {
+          otherMemberships.length > 0 && (
+            <div class="history">
+              <h3 class="small">これまでの在職</h3>
+              <ul>
+                {otherMemberships.map((m) => {
+                  const d = districtOf(m);
+                  // 始まりの日が、議員になった日ではなく一覧で確かめた日のとき（繰上当選・補欠選挙）
+                  const started = servingConfirmedBy(m.electedVia.note);
+                  return (
+                    <li class="small">
+                      {formatDate(m.from)}〜{m.to ? formatDate(m.to) : "現在"}：{get(chamberById, m.chamberId).name}議員
+                      {d && <>（<a href={urls.district(d)}>{d.name}</a>）</>}
+                      <Cite c={c} sourceId={m.districtId.sourceId} />
+                      {started && (
+                        <>
+                          （始まりの日：議員になった日ではなく、{withFormattedDates(started, formatDate)}で確かめた日）
+                          <Cite c={c} sourceId={m.electedVia.sourceId} />
+                        </>
+                      )}
+                      {m.end && (
+                        <>
+                          {m.end.note && `（終わりの日：${withFormattedDates(m.end.note, formatDate)}）`}
+                          <Cite c={c} sourceId={m.end.sourceId} />
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
         {
           affiliationHistory.length > 1 && (
             <div class="history">
@@ -534,8 +602,11 @@ const breadcrumbs = [
           </dd>
           <dt>年齢</dt>
           <dd class="num">
-            {age === null ? NO_DATA : `${age}歳`}
-            <span class="sub small">（{formatDate(refDate)}時点）</span>
+            {current ? (
+              <>{age === null ? NO_DATA : `${age}歳`}<span class="sub small">（{formatDate(refDate)}時点）</span></>
+            ) : (
+              "在職が終わった議員には出していません"
+            )}
           </dd>
           <dt>性別</dt>
           <dd>
@@ -597,7 +668,9 @@ const breadcrumbs = [
       <section class="card" aria-labelledby="h-committees">
         <h2 id="h-committees" class="card-title">所属委員会</h2>
         {
-          committeeRoles.length === 0 ? (
+          !current ? (
+            <p class="sub">いまの委員名簿の内容だけを載せているため、在職が終わった議員には出していません。</p>
+          ) : committeeRoles.length === 0 ? (
             <p class="sub">{hasCommitteeData ? "委員名簿に名前がありません" : NO_DATA}</p>
           ) : (
             <ul class="list">
@@ -620,7 +693,9 @@ const breadcrumbs = [
       <section class="card" aria-labelledby="h-roles">
         <h2 id="h-roles" class="card-title">役職</h2>
         {
-          otherRoles.length === 0 && missingRoleKinds.length > 0 ? null : otherRoles.length === 0 ? (
+          !current && otherRoles.length === 0 ? (
+            <p class="sub">いまの役職だけを載せているため、在職が終わった議員には出していません。</p>
+          ) : otherRoles.length === 0 && missingRoleKinds.length > 0 ? null : otherRoles.length === 0 ? (
             <p class="sub">掲載している役職はありません</p>
           ) : (
             <ul class="list">
@@ -649,7 +724,7 @@ const breadcrumbs = [
           )
         }
         {
-          missingRoleKinds.length > 0 && (
+          current && missingRoleKinds.length > 0 && (
             <p class="sub small">
               {missingRoleKinds.map((k) => ROLE_KIND_LABEL[k]).join("・")}：準備中（まだ取り込んでいません）
             </p>
@@ -699,6 +774,8 @@ const breadcrumbs = [
                 国会会議録の発言の単位で数えています（質疑の短いやりとりも1件）。件数は立場（大臣・委員長など）によって大きく違います。評価や順位を表すものではありません。発言の内容は会議録でご覧ください。
               </p>
             </>
+          ) : !current ? (
+            <p class="sub">いまの議員だけを数えているため、在職が終わった議員には出していません。</p>
           ) : (
             <p class="sub">
               {NO_DATA}
@@ -766,6 +843,13 @@ const breadcrumbs = [
       </section>
 
       <div class="wide">
+        {
+          !current && (
+            <p class="small sub former-note">
+              在職が終わった議員のページです。在職中に取得した資料の内容を載せています。リンク先のページは、いまは内容が変わっているか、なくなっていることがあります。
+            </p>
+          )
+        }
         <SourceList c={c} />
       </div>
     </div>
@@ -831,7 +915,8 @@ const breadcrumbs = [
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 元議員は年齢を出さないので2つになる */
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     gap: 8px;
     width: 100%;
     margin: 4px 0 0;
@@ -931,6 +1016,9 @@ const breadcrumbs = [
   }
   .speech-note {
     margin-top: 12px;
+  }
+  .former-note {
+    margin-bottom: 8px;
   }
   .kv dt {
     color: var(--text-sub);

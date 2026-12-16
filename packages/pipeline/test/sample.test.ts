@@ -18,6 +18,62 @@ describe("サンプルデータ生成器", () => {
     expect(checkIntegrity(ds, SAMPLE_DATE)).toEqual([]);
   });
 
+  it("在職の終わり：出典があり、会派の所属と役職が在職のあとに続かないことを確かめる（決定事項35）", () => {
+    const ended = ds.memberships.filter((m) => m.to !== null);
+    // サンプルには、一覧から外れた人と、院を移った人（いまは参議院議員）を1人ずつ入れてある
+    expect(ended).toHaveLength(2);
+    const m = ended[0] as Membership;
+    const withMembership = (next: Membership) =>
+      checkIntegrity(
+        { ...ds, memberships: ds.memberships.map((x) => (x.id === m.id ? next : x)) },
+        SAMPLE_DATE,
+      ).join("\n");
+    const { end: _, ...noEnd } = m;
+    expect(withMembership(noEnd)).toContain("その出典（end）がそろっていない");
+    expect(withMembership({ ...m, to: null })).toContain("その出典（end）がそろっていない");
+    expect(withMembership({ ...m, to: "2020-01-01" })).toContain("始まりの日より前");
+    for (const to of [null, "2026-11-30"])
+      expect(
+        withMembership({
+          ...m,
+          affiliations: m.affiliations.map((a) => ({
+            ...a,
+            value: a.value ? { ...a.value, to } : null,
+          })),
+        }),
+      ).toContain("在職の終わり（2026-11-15）より後に続く");
+
+    // 役職：いまの役職を、在職が終わった人・別の院の人に付けると止める。党の代表者は国会議員でなくてもよい
+    const moved = ended[1] as Membership;
+    const roleFor = (kind: "committee" | "chamber" | "cabinet" | "party", personId: string) => {
+      const role = ds.roles.find(
+        (r) =>
+          r.kind === kind &&
+          (kind === "cabinet" || r.orgId?.includes("shugiin") || kind === "party"),
+      );
+      if (!role) throw new Error(`サンプルに ${kind} の役職がない`);
+      return checkIntegrity(
+        { ...ds, roles: ds.roles.map((r) => (r === role ? { ...r, personId } : r)) },
+        SAMPLE_DATE,
+      ).join("\n");
+    };
+    for (const kind of ["committee", "chamber", "cabinet"] as const)
+      expect(roleFor(kind, m.personId), kind).toContain("の役職が続いている");
+    // 衆議院から参議院へ移った人：衆議院の委員会の役職は続けられないが、内閣の役職はよい
+    expect(roleFor("committee", moved.personId)).toContain("の役職が続いている");
+    expect(roleFor("cabinet", moved.personId)).not.toContain("の役職が続いている");
+    expect(roleFor("party", m.personId)).not.toContain("の役職が続いている");
+  });
+
+  it("在職が2つある人のページの中身は、在職の順番が違っても同じ（書き出す前と読み直したあとで更新日がずれない）", () => {
+    const moved = ds.memberships.filter((m) => m.to !== null)[1] as Membership;
+    const key = `member:${moved.personId}`;
+    const reversed = { ...ds, memberships: [...ds.memberships].reverse() };
+    expect(canonicalJson(pageDataEntries(reversed, SAMPLE_DATE).get(key))).toBe(
+      canonicalJson(pageDataEntries(ds, SAMPLE_DATE).get(key)),
+    );
+  });
+
   it("議員の資金管理団体：人がいること、1人に1つ、届出先の都道府県があることを確かめる", () => {
     const org = (id: string, personId: string, prefCode: string | null) => ({
       id,

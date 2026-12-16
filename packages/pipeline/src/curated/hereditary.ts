@@ -118,6 +118,13 @@ const withoutParens = (o: string): string => {
 const isOffice = (o: string) =>
   OFFICE.test(o) && !NOT_OFFICE.test(o) && !SEVERAL_OFFICES.test(withoutParens(o));
 
+/** 世襲の登録を反映する前の値（登録のない議員は、このまま「データなし」） */
+export const unregisteredHereditary = (sourceId: string): Person["hereditary"] => ({
+  value: null,
+  sourceId,
+  note: "出典で確かめたものだけを載せる（まだ登録していない）",
+});
+
 export interface CuratedFile {
   file: string;
   json: unknown;

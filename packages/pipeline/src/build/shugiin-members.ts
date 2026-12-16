@@ -28,6 +28,7 @@ import {
 } from "../normalize/shugiin-members.ts";
 import {
   decodeShiftJis,
+  type ElectedTerm,
   FACTION_COUNTS_URL,
   type ListedMember,
   MEMBER_LIST_PAGES,
@@ -103,6 +104,22 @@ export async function readPendingNightly(dir: string): Promise<PendingNightly> {
     sources: await read("sources.json", z.array(Source)),
     roles: await read("roles.json", z.array(Role)),
   };
+}
+
+/**
+ * 議員プロフィールを取得しない日に、前回のデータから作る「当選した回」（最後の1回だけ）。
+ * 繰上当選の人は、取得した日と同じ印にする（出典の中身のハッシュが、取得しなかった日に変わらないように）
+ */
+export function previousElectedTerms(
+  ms: Pick<Membership, "electedVia">,
+  election: Pick<Election, "slug">,
+): ElectedTerm[] {
+  return [
+    {
+      term: Number(election.slug),
+      via: ms.electedVia.value === "pr-replacement" ? "replacement" : "general",
+    },
+  ];
 }
 
 /** fetcher に設定する、衆議院のサイトへの間隔 */
@@ -218,7 +235,7 @@ export async function buildShugiinMembersFromSite(
         ministries: p.exBureaucrat.value?.organizations ?? null,
         factionName: faction.name,
         birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,
-        electedTerms: [{ term: Number(election.slug), via: "general" }],
+        electedTerms: previousElectedTerms(ms, election),
         timesElected: m.timesElected,
         asOf: null,
       },

@@ -164,6 +164,34 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
     }
+    // 在職の終わり（決定事項35）：出典を必ず書き、会派の所属もその日までに終える（「〜現在」の所属が残らないように）
+    if ((m.to !== null) !== (m.end !== undefined))
+      err(`${where}: 在職の終わりの日と、その出典（end）がそろっていない`);
+    if (m.to !== null) {
+      if (m.to < m.from) err(`${where}: 在職の終わりの日が始まりの日より前`);
+      for (const a of m.affiliations)
+        if (a.value && (a.value.to === null || a.value.to > m.to))
+          err(`${where}: 会派 ${a.value.factionId} の所属が、在職の終わり（${m.to}）より後に続く`);
+    }
+  }
+  // いまの役職（終わりの日がないもの）は、その院で在職中の人だけ。内閣の役職は、どちらかの院で在職中の人だけ。
+  // 党の代表者は、国会議員でなくてもよい
+  const servingIn = new Set(
+    ds.memberships
+      .filter((m) => m.to === null)
+      .flatMap((m) => [m.personId, `${m.personId}|${m.chamberId}`]),
+  );
+  const committeeChamber = new Map(ds.committees.map((c) => [c.id, c.chamberId]));
+  for (const r of ds.roles) {
+    if (r.to !== null || r.kind === "party") continue;
+    const chamberId =
+      r.kind === "chamber"
+        ? r.orgId
+        : r.kind === "committee"
+          ? committeeChamber.get(r.orgId ?? "")
+          : null;
+    if (!servingIn.has(chamberId ? `${r.personId}|${chamberId}` : r.personId))
+      err(`role ${r.id}: 在職が終わった人（${r.personId}）の役職が続いている`);
   }
   // 政党への所属（決定事項33）。同じ人・同じ政党のいまの所属（終わりの日がない）は1つだけ
   const partyKeys = new Set<string>();

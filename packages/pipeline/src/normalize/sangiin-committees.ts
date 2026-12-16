@@ -3,7 +3,8 @@
  * 決め方は衆議院（shugiin-committees.ts）と同じ：
  * - URL 用の名前は、人が決めた読みがな（readings）から作る。新しい委員会ができたら、読みがなを足すまで止まる
  * - 役職は「いまの名簿」の写し。始まりの日は就任日ではなく、委員名簿で初めて確かめた日
- * - 名簿の議員は、議員個人の紹介ページの URL で参議院の議員一覧の議員と結ぶ。いなければ止める
+ * - 名簿の議員は、議員個人の紹介ページの URL で参議院の議員一覧の議員と結ぶ。いなければ止める。
+ *   一覧から外れた議員が名簿に残っているだけなら、役職を載せずに知らせる（決定事項35）
  */
 import { createHash } from "node:crypto";
 import { kanaToRomajiSlug } from "@gikai-lens/core";
@@ -23,6 +24,8 @@ export interface SangiinCommitteesInput {
   rosters: Map<string, Fetched<CouncillorRoster>>;
   /** 議員個人の紹介ページの URL → 人の ID（今回の取り込みの参議院議員） */
   personIdByProfileUrl: Map<string, string>;
+  /** 一覧から外れた議員の紹介ページの URL（名簿に残っていれば、止めずに知らせる） */
+  formerProfileUrls?: ReadonlySet<string>;
   prevRoles: Role[];
   /** 委員会の名前 → 読みがな（URL 用の名前のもと） */
   readings: Record<string, string>;
@@ -32,6 +35,8 @@ export interface SangiinCommittees {
   committees: Committee[];
   roles: Role[];
   sources: Source[];
+  /** 人が確かめる知らせ（夜間の Pull Request の本文に出す） */
+  notes: string[];
   problems: string[];
 }
 
@@ -45,6 +50,7 @@ const INDEX_TITLES = ["委員会", "調査会", "憲法審査会", "政治倫理
 
 export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCommittees {
   const problems: string[] = [];
+  const notes: string[] = [];
   const chamberId = CHAMBER_IDS.sangiin;
   const source = (id: string, f: Fetched<unknown>, title: string): Source => ({
     id,
@@ -101,6 +107,12 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
       const seen = new Set<string>();
       for (const m of r.members) {
         const personId = input.personIdByProfileUrl.get(m.profileUrl);
+        if (!personId && input.formerProfileUrls?.has(m.profileUrl)) {
+          notes.push(
+            `委員名簿（${name}）に、参議院の議員一覧にいない「${m.name}」が残っているので、役職を載せない（名簿の更新の時期が違うとみられる）`,
+          );
+          continue;
+        }
         if (!personId) {
           problems.push(
             `委員名簿の議員が参議院の議員一覧にいない：${name}「${m.name}」（${m.profileUrl}）`,
@@ -129,5 +141,5 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
       }
     }
   });
-  return { committees, roles, sources, problems };
+  return { committees, roles, sources, notes, problems };
 }

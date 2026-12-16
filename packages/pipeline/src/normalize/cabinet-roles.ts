@@ -2,6 +2,7 @@
  * 首相官邸の名簿（閣僚等・副大臣・大臣政務官・内閣総理大臣補佐官）から、内閣の役職（Role kind=cabinet）を作る。
  *
  * - 名簿の「衆議院」「参議院」の人を、その院の議員とふりがな（氏名が文字で書かれていれば氏名も）で照合する。見つからなければ止める。
+ *   議員一覧から外れた人が名簿に残っているだけなら、役職を載せずに知らせる（決定事項35）。
  *   氏名は字体の違い（名簿の「𠮷」と議員一覧の「吉」など）をそろえて比べる
  * - その院の議員のデータがないとき（サンプルなど）は、数えるだけ。議員でない人（院の欄が空）は取り込まない
  * - 退任した人（名簿に在任期間とともに残っている人）は取り込まない（いまの名簿の写しとして持つ）
@@ -17,6 +18,7 @@ import type { Fetched } from "./shugiin-members.ts";
 
 export interface CabinetRolesInput {
   rosters: { kind: RosterKind; page: Fetched<CabinetRoster> }[];
+  /** 両院のいまの議員と、在職が終わった人 */
   people: Person[];
   memberships: Membership[];
   prevRoles: Role[];
@@ -25,6 +27,8 @@ export interface CabinetRolesInput {
 export interface CabinetRoles {
   roles: Role[];
   sources: Source[];
+  /** 人が確かめる知らせ（夜間の Pull Request の本文に出す） */
+  notes: string[];
   problems: string[];
   /** 名簿の参議院議員のうち、参議院の議員のデータがないので取り込んでいない人数 */
   skippedCouncillors: number;
@@ -49,17 +53,22 @@ export function joinTitles(titles: string[]): string {
 
 export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
   const problems: string[] = [];
-  const membersOf = (chamberId: string) => {
-    const current = new Set(
+  const notes: string[] = [];
+  const membersOf = (chamberId: string, serving: boolean) => {
+    const ids = new Set(
       input.memberships
-        .filter((m) => m.chamberId === chamberId && m.to === null)
+        .filter((m) => m.chamberId === chamberId && (m.to === null) === serving)
         .map((m) => m.personId),
     );
-    return input.people.filter((p) => current.has(p.id));
+    return input.people.filter((p) => ids.has(p.id));
   };
   const byHouse = new Map([
-    ["衆議院", membersOf(CHAMBER_IDS.shugiin)],
-    ["参議院", membersOf(CHAMBER_IDS.sangiin)],
+    ["衆議院", membersOf(CHAMBER_IDS.shugiin, true)],
+    ["参議院", membersOf(CHAMBER_IDS.sangiin, true)],
+  ]);
+  const formerByHouse = new Map([
+    ["衆議院", membersOf(CHAMBER_IDS.shugiin, false)],
+    ["参議院", membersOf(CHAMBER_IDS.sangiin, false)],
   ]);
   const prevRoles = new Map(input.prevRoles.map((r) => [r.id, r]));
 
@@ -92,12 +101,15 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
 
     for (const e of entries) {
       const pool = byHouse.get(e.house ?? "") ?? [];
-      const candidates = pool.filter(
-        (p) =>
-          p.nameKana.value === e.nameKana &&
-          (e.name === null || comparableName(p.name.value ?? "") === comparableName(e.name)),
-      );
+      const matches = (p: Person) =>
+        p.nameKana.value === e.nameKana &&
+        (e.name === null || comparableName(p.name.value ?? "") === comparableName(e.name));
+      const candidates = pool.filter(matches);
       const who = `${page.parsed.title}「${e.name ?? "（氏名は画像）"}（${e.nameKana}）」`;
+      if (candidates.length === 0 && (formerByHouse.get(e.house ?? "") ?? []).some(matches)) {
+        notes.push(`${who}は、${e.house}の議員一覧から外れているので、役職を載せない`);
+        continue;
+      }
       if (candidates.length !== 1) {
         problems.push(
           candidates.length === 0
@@ -131,5 +143,5 @@ export function buildCabinetRoles(input: CabinetRolesInput): CabinetRoles {
   const ids = roles.map((r) => r.id);
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (dup.length > 0) problems.push(`同じ名簿に同じ議員が2回：${[...new Set(dup)].join("、")}`);
-  return { roles, sources, problems, skippedCouncillors };
+  return { roles, sources, notes, problems, skippedCouncillors };
 }
