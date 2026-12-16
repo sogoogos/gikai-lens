@@ -21,21 +21,38 @@
   --link: #3a7761;
   --focus: #3a7761;
 
-  /* 政党・会派の色（低彩度。明度にも差をつけ、色だけで区別しない） */
-  --c1: #8fa7cf;
-  --c2: #e3c29f;
-  --c3: #7fb7a2;
-  --c4: #c3b5dc;
-  --c5: #e8d8a8;
-  --c6: #a3c9d9;
-  --c7: #d9a9a0;
-  --c8: #b5c99a;
-  --c9: #a9a3c9;
-  --c10: #cdb7a0;
-  /* 参議院は会派が12（＋会派に属しない議員）あるので2色を足す（明度にも差をつける） */
-  --c11: #b48ead;
-  --c12: #9c9a7e;
-  --neutral: #c5ccd6;
+  /*
+   * 政党・会派の色と、その縁（決定事項38）。値の決め方は lib/palette.ts（同じ値を書く。テストで確かめる）。
+   * となりに並ぶ会派で、濃い色と淡い色が交互になる
+   */
+  --c1: #6f8bbb;
+  --c1-line: #637ca7;
+  --c2: #ecd0ad;
+  --c2-line: #897964;
+  --c3: #368a7f;
+  --c3-line: #35887d;
+  --c4: #beb9df;
+  --c4-line: #7b7891;
+  --c5: #b39a4c;
+  --c5-line: #8e7a3c;
+  --c6: #c2e7fd;
+  --c6-line: #6a7e8a;
+  --c7: #ad735e;
+  --c7-line: #a66e5a;
+  --c8: #cce8d6;
+  --c8-line: #6f7e75;
+  --c9: #7a658f;
+  --c9-line: #7a658f;
+  --c10: #cab7aa;
+  --c10-line: #857970;
+  --c11: #576cab;
+  --c11-line: #576cab;
+  --c12: #c9b98a;
+  --c12-line: #857a5b;
+  --neutral: #97a2b1;
+  --neutral-line: #747c87;
+  /* 欠員の席の縁 */
+  --vacant-line: #7f8da0;
 
   --radius-card: 16px;
   --radius-sm: 10px;
@@ -172,8 +189,8 @@ button {
 
 .swatch {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   flex: none;
   border: 1px solid rgb(30 41 59 / 0.15);
@@ -270,84 +287,110 @@ table.data th {
   background: transparent;
 }
 
-/* 色トークン */
+/* 色トークン。--line は、その色の縁（図の形が白い背景で見えるように） */
 .fill-c1 {
   fill: var(--c1);
+  --line: var(--c1-line);
 }
 .fill-c2 {
   fill: var(--c2);
+  --line: var(--c2-line);
 }
 .fill-c3 {
   fill: var(--c3);
+  --line: var(--c3-line);
 }
 .fill-c4 {
   fill: var(--c4);
+  --line: var(--c4-line);
 }
 .fill-c5 {
   fill: var(--c5);
+  --line: var(--c5-line);
 }
 .fill-c6 {
   fill: var(--c6);
+  --line: var(--c6-line);
 }
 .fill-c7 {
   fill: var(--c7);
+  --line: var(--c7-line);
 }
 .fill-c8 {
   fill: var(--c8);
+  --line: var(--c8-line);
 }
 .fill-c9 {
   fill: var(--c9);
+  --line: var(--c9-line);
 }
 .fill-c10 {
   fill: var(--c10);
+  --line: var(--c10-line);
 }
 .fill-c11 {
   fill: var(--c11);
+  --line: var(--c11-line);
 }
 .fill-c12 {
   fill: var(--c12);
+  --line: var(--c12-line);
 }
 .fill-neutral {
   fill: var(--neutral);
+  --line: var(--neutral-line);
 }
 .bg-c1 {
   background: var(--c1);
+  border-color: var(--c1-line);
 }
 .bg-c2 {
   background: var(--c2);
+  border-color: var(--c2-line);
 }
 .bg-c3 {
   background: var(--c3);
+  border-color: var(--c3-line);
 }
 .bg-c4 {
   background: var(--c4);
+  border-color: var(--c4-line);
 }
 .bg-c5 {
   background: var(--c5);
+  border-color: var(--c5-line);
 }
 .bg-c6 {
   background: var(--c6);
+  border-color: var(--c6-line);
 }
 .bg-c7 {
   background: var(--c7);
+  border-color: var(--c7-line);
 }
 .bg-c8 {
   background: var(--c8);
+  border-color: var(--c8-line);
 }
 .bg-c9 {
   background: var(--c9);
+  border-color: var(--c9-line);
 }
 .bg-c10 {
   background: var(--c10);
+  border-color: var(--c10-line);
 }
 .bg-c11 {
   background: var(--c11);
+  border-color: var(--c11-line);
 }
 .bg-c12 {
   background: var(--c12);
+  border-color: var(--c12-line);
 }
 .bg-neutral {
   background: var(--neutral);
+  border-color: var(--neutral-line);
 }
 
 @media (prefers-reduced-motion: reduce) {

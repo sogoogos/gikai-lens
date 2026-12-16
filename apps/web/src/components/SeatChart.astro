@@ -140,7 +140,7 @@ const label = isAll
       <>
         {/* showStates（条件を組み合わせるページ）では、スクリプトが動いて条件を選べるときだけ出す */}
         <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="fill-c1" /></svg>該当（会派の色）
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat fill-c1" /></svg>該当（会派の色）
         </li>
         <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>非該当
@@ -277,8 +277,8 @@ const label = isAll
     }
   }
   .seat {
-    stroke: rgb(30 41 59 / 0.18);
-    stroke-width: 1;
+    stroke: var(--line, rgb(30 41 59 / 0.18));
+    stroke-width: 2;
     transition: fill 0.25s ease;
   }
   .seat.dim {
@@ -293,7 +293,7 @@ const label = isAll
   }
   .seat.vacant {
     fill: #fff;
-    stroke: var(--border-strong);
+    stroke: var(--vacant-line);
     stroke-width: 1.4;
   }
   a[data-seat]:hover .seat,

@@ -51,7 +51,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
               width={w(isAll ? count : tally.matched)}
               height="8"
               rx="2"
-              class={`fill-${faction.colorToken}`}
+              class={`bar fill-${faction.colorToken}`}
             />
           </svg>
         </li>
@@ -91,6 +91,11 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
     gap: 8px;
     font-size: 14px;
     margin-bottom: 4px;
+  }
+  .bar {
+    stroke: var(--line);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
   }
   .name {
     font-weight: 700;

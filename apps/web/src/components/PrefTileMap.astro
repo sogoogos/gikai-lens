@@ -71,12 +71,13 @@ const squaresIn = (t: (typeof tiles)[number]) => {
             {t.label}
           </text>
           {squaresOf ? (
+            // 縁の太さの分だけ内側に描き、となりの四角とのすき間を残す
             squaresIn(t).map((s) => (
               <rect
-                x={s.x.toFixed(1)}
-                y={s.y.toFixed(1)}
-                width={s.size}
-                height={s.size}
+                x={(s.x + 0.6).toFixed(1)}
+                y={(s.y + 0.6).toFixed(1)}
+                width={(s.size - 1.2).toFixed(1)}
+                height={(s.size - 1.2).toFixed(1)}
                 rx="1.5"
                 class={
                   s.unknown ? "sq unknown" : s.colorToken ? `sq fill-${s.colorToken}` : "sq vacant"
@@ -148,12 +149,12 @@ const squaresIn = (t: (typeof tiles)[number]) => {
     fill: var(--text-sub);
   }
   .sq {
-    stroke: rgb(30 41 59 / 0.3);
-    stroke-width: 1;
+    stroke: var(--line, rgb(30 41 59 / 0.3));
+    stroke-width: 1.2;
   }
   .sq.vacant {
     fill: #fff;
-    stroke: var(--border-strong);
+    stroke: var(--vacant-line);
     stroke-width: 1;
   }
   .sq.unknown {

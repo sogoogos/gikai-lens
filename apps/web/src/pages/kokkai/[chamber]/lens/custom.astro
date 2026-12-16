@@ -657,11 +657,11 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         const slug = li.dataset.factionRow ?? "";
         const row = byFaction.get(slug) ?? { matched: 0, unknown: 0 };
         const swatch = li.querySelector(".swatch");
-        const bg = swatch ? getComputedStyle(swatch).backgroundColor : "none";
+        const mark = swatch ? getComputedStyle(swatch) : null;
         return {
-          fill: bg,
-          stroke: "none",
-          strokeWidth: 0,
+          fill: mark?.backgroundColor ?? "none",
+          stroke: mark?.borderTopColor ?? "none",
+          strokeWidth: 2,
           dash: [],
           text: `${labelOf("faction", slug)} ${row.matched}${row.unknown > 0 ? `（データなし${row.unknown}）` : ""}`,
         };
