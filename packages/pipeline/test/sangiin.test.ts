@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -15,11 +16,13 @@ import { buildSangiinCommittees } from "../src/normalize/sangiin-committees.ts";
 import {
   buildSangiinMembers,
   councillorDistrictKey,
+  councillorProfileDigest,
   SANGIIN_SOURCE_IDS,
   termStart,
 } from "../src/normalize/sangiin-members.ts";
 import type { Fetched } from "../src/normalize/shugiin-members.ts";
 import {
+  type CouncillorProfile,
   findMemberPages,
   listedName,
   parseCommitteeIndex,
@@ -348,6 +351,11 @@ describe("参議院の議員を組み立てる", () => {
       ["election-sangiin-27", "sangiin-31-32", "district"],
       ["election-sangiin-27", "sangiin-13", "district"],
     ]);
+    // 当選した年（決定事項39）。出典は当選回数と同じ、議員個人の紹介ページ
+    expect(b.memberships[0]?.electedIn).toEqual({
+      value: [{ year: 2022 }],
+      sourceId: b.memberships[0]?.timesElected.sourceId,
+    });
     // 通常選挙の議員の在職の始まりは、任期満了の日の6年前の翌日（選挙の日ではない）
     expect(b.memberships.map((m) => m.from)).toEqual(["2022-07-26", "2025-07-29", "2025-07-29"]);
     expect(termStart("2028-07-25")).toBe("2022-07-26");
@@ -398,6 +406,24 @@ describe("参議院の議員を組み立てる", () => {
       electedVia: { value: "district" },
     });
     expect(by?.electedVia.note).toMatch(/^補欠選挙で当選（2025年）/);
+  });
+
+  it("当選した年を取り込む前の記録から作った日は、在職にも中身のハッシュにも入れない（決定事項39）", () => {
+    const x = input();
+    const url = [...x.profiles.keys()][0] as string;
+    const p = x.profiles.get(url) as Fetched<CouncillorProfile>;
+    x.profiles.set(url, { ...p, parsed: { ...p.parsed, electedYears: [] }, fromPrevious: true });
+    const b = buildSangiinMembers(x);
+    expect(b.memberships[0]).not.toHaveProperty("electedIn");
+    expect(b.memberships[1]).toHaveProperty("electedIn");
+    const before = { ...p.parsed, electedYears: [] };
+    const { birth, ministries, termEnds, timesElected } = p.parsed;
+    expect(councillorProfileDigest(before)).toBe(
+      createHash("sha256")
+        .update(JSON.stringify({ birth: birth?.date ?? null, ministries, termEnds, timesElected }))
+        .digest("hex"),
+    );
+    expect(councillorProfileDigest(p.parsed)).not.toBe(councillorProfileDigest(before));
   });
 
   it("ほかの選挙種類、プロフィールと一覧の食い違いは止める", () => {

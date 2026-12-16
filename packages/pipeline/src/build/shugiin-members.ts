@@ -4,6 +4,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { electedTermsOf } from "@gikai-lens/core";
 import {
   type District,
   type Election,
@@ -107,13 +108,15 @@ export async function readPendingNightly(dir: string): Promise<PendingNightly> {
 }
 
 /**
- * 議員プロフィールを取得しない日に、前回のデータから作る「当選した回」（最後の1回だけ）。
+ * 議員プロフィールを取得しない日に、前回のデータから作る「当選した回」（まだ取り込んでいなければ、最後の1回だけ）。
  * 繰上当選の人は、取得した日と同じ印にする（出典の中身のハッシュが、取得しなかった日に変わらないように）
  */
 export function previousElectedTerms(
-  ms: Pick<Membership, "electedVia">,
+  ms: Pick<Membership, "electedVia" | "electedIn">,
   election: Pick<Election, "slug">,
 ): ElectedTerm[] {
+  const known = electedTermsOf(ms.electedIn?.value);
+  if (known.length > 0) return known;
   return [
     {
       term: Number(election.slug),

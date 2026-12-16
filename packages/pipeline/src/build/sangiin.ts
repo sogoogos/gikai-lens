@@ -3,6 +3,7 @@
  * 取得の条件は docs/plan.md の決定事項32（決定事項19と同じ条件。同じホストへの間隔は3秒以上。夜間の取り込みだけで取得する）。
  * 議員個人の紹介ページは、一覧の内容が前回と同じ議員は議員ごとに週1回だけ取得する（衆議院と同じ）。
  */
+import { electedYearsOf } from "@gikai-lens/core";
 import type {
   Committee,
   District,
@@ -227,7 +228,7 @@ export async function buildSangiinFromSite(
         factionName: faction.name,
         electionKind: "通常選挙",
         electedFrom: "",
-        electedYears: [],
+        electedYears: electedYearsOf(ms.electedIn?.value),
         timesElected: times,
         termEnds: m.termEnds,
         birth: p.birthDate.value ? { date: p.birthDate.value, wording: "born" } : null,

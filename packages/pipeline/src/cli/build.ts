@@ -749,6 +749,7 @@ const linked = cand
       readings,
       latestElectionId: cand ? (sc?.electionId ?? "") : "",
       electionOrder: scs.map((e) => e.electionId),
+      electionTerms: new Map(el.elections.map((e) => [e.id, Number(e.slug)])),
       districts: [...shugiinDistricts, ...past.abolishedDistricts],
       people: shugiinPeople,
       memberships: shugiinAll,

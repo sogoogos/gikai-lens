@@ -1,5 +1,5 @@
 ---
-import { evaluateLens } from "@gikai-lens/core";
+import { electedInText, evaluateLens } from "@gikai-lens/core";
 import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
@@ -180,6 +180,8 @@ const c = new Citations()
           : []),
   );
 
+/** 衆議院のサイトは総選挙の回次を、参議院のサイトは年を載せている（決定事項39） */
+const electedInLabel = chamber.slug === "sangiin" ? "当選した年" : "当選した回";
 const electedViaLabel: Record<ElectedVia, string> = {
   district: "選挙区",
   pr: "比例代表",
@@ -407,6 +409,20 @@ const breadcrumbs = [
             {membership.timesElected.note && <span class="sub small">{noteOf(membership.timesElected)}</span>}
             <Cite c={c} sourceId={membership.timesElected.sourceId} />
           </dd>
+          <dt>{electedInLabel}</dt>
+          <dd class="num">
+            {membership.electedIn ? (
+              <>
+                {membership.electedIn.value ? electedInText(membership.electedIn.value) : NO_DATA}
+                {membership.electedIn.note && <span class="sub small">{noteOf(membership.electedIn)}</span>}
+                <Cite c={c} sourceId={membership.electedIn.sourceId} />
+              </>
+            ) : current ? (
+              <span class="sub">準備中</span>
+            ) : (
+              NO_DATA
+            )}
+          </dd>
           <dt>会派</dt>
           <dd>{faction ? <><a href={urls.faction(faction)}>{faction.name}</a>{whenServing}</> : NO_DATA}</dd>
           <dt>政党</dt>
@@ -600,7 +616,7 @@ const breadcrumbs = [
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
             <p class="small sub">
-              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと当選回数で本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{votesNote(pastResults.flatMap((x) => x.rows))}
+              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。{votesNote(pastResults.flatMap((x) => x.rows))}
             </p>
           </section>
         )

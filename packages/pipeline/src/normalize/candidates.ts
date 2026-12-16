@@ -11,6 +11,7 @@
  *   議員とは、確かなときだけ結ぶ（決定事項26。linkPastResults）
  * - どの回も、党派ごとの得票数・当選人数を、党派別の表と照らし合わせる
  */
+import { agreesWithElectedTerms, electedTermsOf } from "@gikai-lens/core";
 import type {
   CandidateResult,
   District,
@@ -20,7 +21,12 @@ import type {
 } from "@gikai-lens/schema";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
 import type { PrWinnerRow, SingleMemberCandidateRow } from "../sources/soumu-candidates.ts";
-import { comparableName, isKanaChar, toHiragana } from "../util/japanese-name.ts";
+import {
+  comparableName,
+  comparableReading,
+  isKanaChar,
+  toHiragana,
+} from "../util/japanese-name.ts";
 
 const strip = comparableName;
 
@@ -90,7 +96,7 @@ export function nameMatches(
 
 /**
  * ルビのない過去の行の名前の比べ方（決定事項26・#104）：名前全体が氏名と同じか、姓と名に分かれていて、
- * それぞれが氏名の同じ部分と同じか、全部かなで、ふりがなの同じ部分と同じときだけ合う。
+ * それぞれが氏名の同じ部分と同じか、全部かなで、ふりがなの同じ部分と同じ（長音の書き方の違いは同じとみる）ときだけ合う。
  * nameMatches の、部分の前後だけを見る比べ方（「かくう太郎」が「架空 健太郎」に合う、など）は使わない
  */
 export function pastNameMatches(
@@ -109,7 +115,8 @@ export function pastNameMatches(
     const part = strip(c);
     if (part === strip(nParts[i] as string)) return true;
     return (
-      [...part].every(isKanaChar) && toHiragana(part) === toHiragana(strip(kParts[i] as string))
+      [...part].every(isKanaChar) &&
+      comparableReading(part) === comparableReading(kParts[i] as string)
     );
   });
 }
@@ -534,6 +541,8 @@ export interface LinkPastInput {
   latestElectionId: string;
   /** 回の古い順 */
   electionOrder: string[];
+  /** 総選挙の回次（第46回なら 46）。衆議院のサイトの「当選した回」と照らし合わせる */
+  electionTerms: ReadonlyMap<string, number>;
   districts: District[];
   people: Person[];
   /** 衆議院の在職（いまの議員と、在職が終わった人） */
@@ -545,15 +554,39 @@ export const pastKey = (r: Pick<CandidateResult, "electionId" | "sourceId" | "lo
   `${r.electionId}|${r.sourceId}|${r.locator}|${r.name}`;
 
 /**
- * 過去の回の候補者を、いまの議員（と、在職が終わった人の当選した回）と確かなときだけ結ぶ（決定事項26・35）：
- * - 名前：読み（ルビ）が分かれば、名前が合い、読みがふりがなと同じ。分からなければ（比例代表の名簿にはルビがない）、
- *   名前全体が氏名と同じか、姓・名それぞれが、氏名の同じ部分と同じか、全部かなでふりがなの同じ部分と同じ
- *   （「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104。pastNameMatches）
- * - 院の議員の中で1人に決まる。区・ブロックが、その議員のいまの区・ブロックと同じ比例代表のブロックにある
+ * 小選挙区と比例代表の行が、1人の人の結果として合わないか。両方に合うのは、小選挙区で落選して
+ * 比例代表で当選した（比例復活）ときだけ
+ */
+const bothWon = (s: CandidateResult | undefined, pr: CandidateResult | undefined) =>
+  s !== undefined && pr !== undefined && (s.elected || !s.dualCandidacy || !pr.dualCandidacy);
+
+/** 当選した総選挙の回（衆議院のサイト）。まだ取り込んでいなければ null */
+const termsOf = (m: Membership) => {
+  const terms = electedTermsOf(m.electedIn?.value);
+  return terms.length > 0 ? terms : null;
+};
+
+/**
+ * 過去の回の候補者を、いまの議員（と、在職が終わった人の当選した回）と確かなときだけ結ぶ（決定事項26・35・39）。
+ *
+ * 衆議院のサイトの「当選した回」が分かる議員：
+ * - 食い違う行（agreesWithElectedTerms）は結ばない
+ * - 当選の行は、名前が合い、その回の当選人の中で1人に決まれば、いまとは別のブロックの行でも結ぶ
+ * - 落選の行は、いまの区・ブロックか、結んだ当選の行と同じ比例代表のブロックにあるときだけ結ぶ
+ *   （当選した回からは、落選した人が本人かどうかは分からないため）
+ *
+ * 「当選した回」がまだない議員（議員個人のページを読み直すまで）：
+ * - 区・ブロックが、その議員のいまの区・ブロックと同じ比例代表のブロックにある
  * - 当選回数と矛盾しない（結んだ当選の回数が、衆議院のサイトの当選回数を超えない）。
- *   「新」の候補者として結んだ回より前に、結んだ当選がない
- * 同じ回の2人以上（同じ名前の別の候補者など）に合う回は結ばない。そのうえで矛盾が1つでもある議員は、過去の回をすべて結ばない
- * （取り違えを避けるため）
+ *   「新」の候補者として結んだ回より前に、結んだ当選がない。矛盾が1つでもあれば、過去の回をすべて結ばない
+ *
+ * どちらも：
+ * - 名前：読み（ルビ）が分かれば、読みがふりがなと同じ（別のブロックの行は、漢字の部分も氏名と合う）。分からなければ
+ *   （比例代表の名簿にはルビがない）、名前全体が氏名と同じか、姓・名それぞれが、氏名の同じ部分と同じか、全部かなで
+ *   ふりがなの同じ部分と同じ（「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104。pastNameMatches）。
+ *   長音の書き方（「コータロー」と「こうたろう」）の違いは同じとみる
+ * - 院の議員の中で1人に決まる。同じ回の2人以上（同じ名前の別の候補者など）に合う回は、いまのブロックの行で1人に
+ *   決まらなければ結ばない
  */
 export function linkPastResults(input: LinkPastInput): {
   candidateResults: CandidateResult[];
@@ -574,30 +607,73 @@ export function linkPastResults(input: LinkPastInput): {
   );
   const people = input.people.filter((p) => memberOf.has(p.id));
   const order = new Map(input.electionOrder.map((id, i) => [id, i]));
+  const homeBlock = (personId: string) =>
+    blockOf((memberOf.get(personId) as Membership).districtId.value ?? "");
+  const isWin = (r: CandidateResult) => r.elected || r.prWinner === true;
 
-  // 1行ごとに、合う議員を探す
+  /** 回ごとに1人に決める：2人以上に合う回は、いまのブロックの行で1人に決まらなければ、どれが本人か決められない */
+  const settle = (personId: string, all: number[]) => {
+    const known = termsOf(memberOf.get(personId) as Membership) !== null;
+    const row = (i: number) => input.candidateResults[i] as CandidateResult;
+    const onePerson = (is: number[]) => {
+      const singles = is.map(row).filter((r) => r.kind === "single-member");
+      const prs = is.map(row).filter((r) => r.kind === "pr-block");
+      if (singles.length > 1 || prs.length > 1) return false;
+      return !known || !bothWon(singles[0], prs[0]);
+    };
+    const idx: number[] = [];
+    const ambiguous: string[] = [];
+    for (const e of new Set(all.map((i) => row(i).electionId))) {
+      const is = all.filter((i) => row(i).electionId === e);
+      const home = is.filter((i) => blockOf(row(i).districtId) === homeBlock(personId));
+      if (onePerson(is)) idx.push(...is);
+      else if (home.length > 0 && onePerson(home)) idx.push(...home);
+      else ambiguous.push(e);
+    }
+    return { idx, ambiguous };
+  };
+
+  // 1行ごとに、合う議員を探す。結んだ当選の行のブロックが落選の行の条件になるので、当選の行を先にみる
   const proposals = new Map<string, number[]>();
-  input.candidateResults.forEach((r, i) => {
-    if (r.electionId === input.latestElectionId) return;
+  const wonBlocks = new Map<string, Set<string | null>>();
+  const propose = (r: CandidateResult, i: number) => {
     const reading = input.readings.get(pastKey(r)) ?? null;
     const block = blockOf(r.districtId);
-    const hits = people.filter((p) => {
-      const m = memberOf.get(p.id) as Membership;
-      if (blockOf(m.districtId.value ?? "") !== block) return false;
-      if (!reading) return pastNameMatches(r.name, p);
-      return (
-        nameMatches({ name: r.name, reading }, p) &&
-        toHiragana(comparableName(reading)) === toHiragana(comparableName(p.nameKana.value ?? ""))
-      );
+    const term = input.electionTerms.get(r.electionId);
+    const atHome = (p: Person) => homeBlock(p.id) === block;
+    const all = people.filter((p) => {
+      const terms = termsOf(memberOf.get(p.id) as Membership);
+      const away = !atHome(p);
+      if (terms && (term === undefined || !agreesWithElectedTerms(r, term, terms))) return false;
+      if (away && !(terms && (isWin(r) || wonBlocks.get(p.id)?.has(block)))) return false;
+      const sameReading =
+        reading === null ||
+        comparableReading(reading) === comparableReading(p.nameKana.value ?? "");
+      return sameReading && ((reading !== null && !away) || pastNameMatches(r.name, p));
     });
+    const hits = all.length > 1 ? all.filter(atHome) : all;
     if (hits.length === 1) {
       const id = (hits[0] as Person).id;
       proposals.set(id, [...(proposals.get(id) ?? []), i]);
-    } else if (hits.length > 1)
+    } else if (all.length > 1)
       warnings.push(
-        `${r.electionId}：候補者「${r.name}」に合う議員が ${hits.length}人いるので結ばない`,
+        `${r.electionId}：候補者「${r.name}」に合う議員が ${all.length}人いるので結ばない`,
       );
-  });
+  };
+  const past = input.candidateResults.flatMap((r, i) =>
+    r.electionId === input.latestElectionId ? [] : [[r, i] as const],
+  );
+  for (const [r, i] of past) if (isWin(r)) propose(r, i);
+  for (const [id, idx] of proposals)
+    wonBlocks.set(
+      id,
+      new Set(
+        settle(id, idx).idx.map((i) =>
+          blockOf((input.candidateResults[i] as CandidateResult).districtId),
+        ),
+      ),
+    );
+  for (const [r, i] of past) if (!isWin(r)) propose(r, i);
 
   // 比例復活の比例代表の行は、比例代表の名簿にルビがなく、届出の名前の書き方が小選挙区と違うことがあるので、
   // 名前より先に、落選した小選挙区の行（ルビで確かめたもの）と同じ議員に合わせる。
@@ -635,19 +711,9 @@ export function linkPastResults(input: LinkPastInput): {
   let linkedPeople = 0;
   for (const [personId, all] of proposals) {
     const m = memberOf.get(personId) as Membership;
-    // 同じ回の小選挙区（または比例代表）の2人以上に合う回は、どれが本人か決められないので結ばない
-    const count = new Map<string, number>();
-    for (const i of all) {
-      const r = out[i] as CandidateResult;
-      const k = `${r.electionId}|${r.kind}`;
-      count.set(k, (count.get(k) ?? 0) + 1);
-    }
-    const ambiguous = new Set(
-      [...count].filter(([, n]) => n > 1).map(([k]) => k.split("|")[0] as string),
-    );
+    const { idx, ambiguous } = settle(personId, all);
     for (const e of ambiguous)
       warnings.push(`議員 ${personId}：${e} は同じ名前の候補者が2人以上いるので結ばない`);
-    const idx = all.filter((i) => !ambiguous.has((out[i] as CandidateResult).electionId));
     const rows = [
       ...idx.map((i) => out[i] as CandidateResult),
       ...out.filter((r) => r.electionId === input.latestElectionId && r.personId === personId),
@@ -660,10 +726,7 @@ export function linkPastResults(input: LinkPastInput): {
       const singles = rs.filter((r) => r.kind === "single-member");
       const prs = rs.filter((r) => r.kind === "pr-block");
       if (singles.length > 1 || prs.length > 1) reasons.push(`${e} で2人以上に合う`);
-      // 小選挙区と比例代表の両方に合うのは、小選挙区で落選して比例代表で当選した（比例復活）ときだけ
-      const s = singles[0];
-      const pr = prs[0];
-      if (s && pr && (s.elected || !s.dualCandidacy || !pr.dualCandidacy))
+      if (bothWon(singles[0], prs[0]))
         reasons.push(`${e} で小選挙区と比例代表の両方に当選として合う`);
     }
     const wins = [...perElection.values()].filter((rs) => rs.some((r) => r.elected)).length;
@@ -690,6 +753,16 @@ export function linkPastResults(input: LinkPastInput): {
     if (kept.length === 0) continue;
     for (const i of kept) out[i] = { ...(out[i] as CandidateResult), personId };
     linkedPeople++;
+  }
+  // 当選した回なのに、取り込んでいる回の当選人の中に見つからない（名前の書き方が大きく違うなど）
+  for (const [personId, m] of memberOf) {
+    for (const t of termsOf(m) ?? []) {
+      if (t.via !== "general") continue;
+      const e = input.electionOrder.find((id) => input.electionTerms.get(id) === t.term);
+      if (!e || e === input.latestElectionId) continue;
+      if (!out.some((r) => r.personId === personId && r.electionId === e && r.elected))
+        warnings.push(`議員 ${personId}：第${t.term}回で当選しているが、当選人の行と結べていない`);
+    }
   }
   return { candidateResults: out, linkedPeople, warnings };
 }

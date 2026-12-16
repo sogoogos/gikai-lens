@@ -171,6 +171,80 @@
         ],
         "additionalProperties": false
       },
+      "electedIn": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "term": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "via": {
+                          "type": "string",
+                          "enum": [
+                            "general",
+                            "by-election",
+                            "replacement"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "term",
+                        "via"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": 1946,
+                          "maximum": 2200
+                        }
+                      },
+                      "required": [
+                        "year"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "sourceId"
+        ],
+        "additionalProperties": false
+      },
       "affiliations": {
         "minItems": 1,
         "type": "array",

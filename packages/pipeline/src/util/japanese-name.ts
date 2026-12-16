@@ -64,3 +64,39 @@ export function isKanaChar(c: string): boolean {
 /** カタカナをひらがなにする */
 export const toHiragana = (s: string) =>
   s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+/**
+ * 名前の1字ずつが、かなか（空白を除いた並び）。「三ツ林」の「ツ」のように、姓や名の中で漢字にはさまれた
+ * 大きいカタカナの ツ・カ・ケ は、小さい「ッ」「ヵ」「ヶ」と同じに、かなとみない（読みのルビが、まとまり全体の上に付くため）
+ */
+export function kanaFlags(name: string): boolean[] {
+  return name
+    .trim()
+    .split(/[\s　]+/)
+    .flatMap((part) => {
+      const chars = [...part];
+      const kana = chars.map(isKanaChar);
+      return chars.map((c, i) =>
+        /^[ツカケ]$/.test(c) && kana[i - 1] === false && kana[i + 1] === false
+          ? false
+          : (kana[i] as boolean),
+      );
+    });
+}
+
+/** 段ごとのひらがな（長音の母音を決めるため）。お段の長音は「う」、え段は「い」と書く */
+const LONG_VOWELS: [string, string][] = [
+  ["あ", "あかがさざただなはばぱまやらわゃぁ"],
+  ["い", "いきぎしじちぢにひびぴみりぃえけげせぜてでねへべぺめれぇ"],
+  ["う", "うくぐすずつづぬふぶぷむゆるゅぅおこごそぞとどのほぼぽもよろをょぉ"],
+];
+
+/** 読みを比べるための形：ひらがなにし、長音の「ー」を前の字に続く母音にする（「コータロー」→「こうたろう」） */
+export function comparableReading(s: string): string {
+  let out = "";
+  for (const c of toHiragana(comparableName(s))) {
+    const prev = out.at(-1);
+    out += c === "ー" && prev ? (LONG_VOWELS.find(([, row]) => row.includes(prev))?.[0] ?? c) : c;
+  }
+  return out;
+}
