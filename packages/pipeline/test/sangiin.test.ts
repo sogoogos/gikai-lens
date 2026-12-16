@@ -430,6 +430,67 @@ describe("参議院の議員を組み立てる", () => {
     expect(again.lastPersonNumber).toBe(500);
   });
 
+  it("会派が変わった日は「〇日現在」。それが前の版の取得日より前なら、今回の取得日で決める", () => {
+    const first = buildSangiinMembers(input());
+    const run = (asOf: string, retrievedAt: string) => {
+      const next = {
+        ...input(),
+        prev: {
+          lastPersonNumber: first.lastPersonNumber,
+          people: first.people,
+          memberships: first.memberships.map((m) => ({
+            ...m,
+            affiliations: m.affiliations.map((a) => ({
+              ...a,
+              value: a.value ? { ...a.value, factionId: "sangiin-mae" } : null,
+            })),
+          })),
+          factions: first.factions,
+          sources: first.sources.map((s) => ({ ...s, retrievedAt })),
+        },
+      };
+      next.list.parsed = { ...next.list.parsed, asOf };
+      next.factionCounts.parsed = { ...next.factionCounts.parsed, asOf };
+      return buildSangiinMembers(next).memberships[0]?.affiliations;
+    };
+    // 取得日は 2026-12-09（fetched）
+    const fresh = run("2026-12-20", "2026-12-09");
+    expect(fresh?.map((a) => [a.value?.from, a.value?.to])).toEqual([
+      ["2026-12-08", "2026-12-19"],
+      ["2026-12-20", null],
+    ]);
+    const stale = run("2026-11-01", "2026-12-08");
+    expect(stale?.map((a) => [a.value?.from, a.value?.to])).toEqual([
+      ["2026-12-08", "2026-12-08"],
+      ["2026-12-09", null],
+    ]);
+    expect(stale?.[1]?.note).toContain("参議院の議員一覧（2026-12-09取得）");
+  });
+
+  it("一覧の「〇日現在」が古いまま名前が消えたら、今回の取得日で終わらせる", () => {
+    const first = buildSangiinMembers(input());
+    const ended = (retrievedAt: string) => {
+      const next = {
+        ...input(),
+        prev: {
+          lastPersonNumber: first.lastPersonNumber,
+          people: first.people,
+          memberships: first.memberships,
+          factions: first.factions,
+          sources: first.sources.map((s) => ({ ...s, retrievedAt })),
+        },
+      };
+      next.list.parsed = { ...next.list.parsed, members: next.list.parsed.members.slice(0, 2) };
+      next.list.retrievedOn = "2026-12-20";
+      return buildSangiinMembers(next).departed[0];
+    };
+    expect(ended("2026-12-15")).toMatchObject({
+      to: "2026-12-19",
+      end: { note: expect.stringContaining("（2026-12-20取得）") },
+    });
+    expect(ended("2026-12-08")?.end?.note).toContain("（2026-12-08現在）");
+  });
+
   it("一覧から外れた議員の在職を終わらせ、役員等一覧にまだ残っていても止めない（決定事項35）", () => {
     const first = buildSangiinMembers(input());
     const prev = {
@@ -595,6 +656,19 @@ describe("参議院のサイトは日本時間の夜間（0時〜6時）にだ�
     });
     expect(kept.members.people.map((p) => p.id)).toEqual(["m466", "m467", "m468"]);
     expect(kept.members.departed).toEqual([]);
+    expect(kept.members.problems).toEqual([]);
+    // 参議院のいまの議員が、今回の衆議院の一覧に載った（人の記録から除いて渡される）なら、両院で在職中にせずに止める
+    const movedOut = previousSangiin({
+      people: b.people.slice(1),
+      memberships: b.memberships,
+      factions: b.factions,
+      committees: c.committees,
+      roles: [...b.roles, ...c.roles],
+      sources: [...b.sources, ...c.sources],
+    });
+    expect(movedOut.members.problems).toEqual([
+      expect.stringMatching(/前回の参議院議員 m466 が、衆議院の議員一覧に載っている.*0時〜6時/),
+    ]);
     expect(kept.members.sources.some((s) => s.id === formerSource.id)).toBe(false);
     expect(kept.fetched).toBe(0);
     expect(kept.members.memberships.map((m) => m.personId)).toEqual(["m466", "m467", "m468"]);

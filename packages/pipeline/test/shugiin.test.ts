@@ -493,6 +493,12 @@ describe("衆議院の議員と会派を組み立てる", () => {
       { factionId: "shugiin-ko", from: "2026-09-28", to: "2026-10-14" },
       { factionId: "shugiin-otsu", from: "2026-10-15", to: null },
     ]);
+    // 一覧の日付が前の版の取得日より前なら、今回の取得日（2026-12-07）で決める
+    next.prev.sources = first.sources.map((s) => ({ ...s, retrievedAt: "2026-12-01" }));
+    expect(buildShugiinMembers(next).memberships[0]?.affiliations.map((a) => a.value)).toEqual([
+      { factionId: "shugiin-ko", from: "2026-09-28", to: "2026-12-06" },
+      { factionId: "shugiin-otsu", from: "2026-12-07", to: null },
+    ]);
   });
 
   it("新しい人の ID は、発番済みの最大の番号の次から付ける（データから消えた人の ID を使い回さない）", () => {

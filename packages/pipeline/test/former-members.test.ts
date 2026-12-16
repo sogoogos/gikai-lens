@@ -7,6 +7,7 @@ import {
   MAX_DEPARTURES,
   maybeSamePerson,
   membershipId,
+  shugiinMatchPool,
 } from "../src/normalize/former-members.ts";
 
 const SHU = "kokkai-shugiin";
@@ -266,6 +267,8 @@ describe("元議員を残す", () => {
     expect(r.people).toEqual([]);
     expect(r.memberships.map((m) => [m.id, m.to])).toEqual([["ms-m1-shugiin", "2026-12-15"]]);
     expect(r.problems).toEqual([]);
+    // 同じ ID の本人を「同じ人かもしれない」とは知らせない
+    expect(r.notes.join()).not.toContain("同じ人かもしれない");
   });
 
   it("登録した終わりの日で置き換え、会派の所属の終わりもそろえる。知らせは出さない", () => {
@@ -334,7 +337,10 @@ describe("元議員を残す", () => {
     expect(run({ currentPeople }).problems).toEqual([
       expect.stringContaining("同じ人かもしれない"),
     ]);
-    expect(run({ currentPeople, registered: [registration()] }).problems).toEqual([]);
+    // 登録があれば、別の人として進めたことを知らせる（院を移った同じ人なのに、つながらなかったときに気づけるように）
+    const confirmed = run({ currentPeople, registered: [registration()] });
+    expect(confirmed.problems).toEqual([]);
+    expect(confirmed.notes).toEqual([expect.stringContaining("別の人として進めた")]);
     // まったく違う人が新しく載っただけなら止めない
     const stranger = person("m3", "例示 次郎", "れいじ じろう", "1980-03");
     expect(run({ currentPeople: [[hanako, stranger], []] }).problems).toEqual([]);
@@ -434,6 +440,21 @@ describe("元議員を残す", () => {
     expect(next.problems).toEqual([]);
     expect(next.memberships[0]?.to).toBe("2026-12-12");
     expect(next.notes).toEqual([expect.stringContaining("ms-m1-shugiin.json に日の登録がない")]);
+  });
+});
+
+describe("衆議院の議員と突き合わせる、前回の人", () => {
+  it("参議院のいまの議員は除く。参議院の在職の終わりを登録した人と、参議院の元議員は残す", () => {
+    const sangiin = (id: string, to: string | null = null) =>
+      membership(id, { id: `ms-${id}-sangiin`, chamberId: SAN, to });
+    const prev = {
+      people: ["m1", "m2", "m3", "m4"].map((id) => person(id)),
+      memberships: [membership("m1"), sangiin("m2"), sangiin("m3"), sangiin("m4", "2026-10-01")],
+    };
+    const ids = (registered: { membershipId: string }[]) =>
+      shugiinMatchPool(prev, registered).map((p) => p.id);
+    expect(ids([])).toEqual(["m1", "m4"]);
+    expect(ids([{ membershipId: "ms-m3-sangiin" }])).toEqual(["m1", "m3", "m4"]);
   });
 });
 

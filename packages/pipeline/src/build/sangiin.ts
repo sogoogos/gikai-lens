@@ -319,7 +319,8 @@ export function sangiinFetchAllowed(now: Date): boolean {
 }
 
 /**
- * 取得してよい時間帯の外では、参議院は取得せず、前回のデータ（参議院の議員・会派・院と委員会の役職・委員会・出典）のまま進む
+ * 取得してよい時間帯の外では、参議院は取得せず、前回のデータ（参議院の議員・会派・院と委員会の役職・委員会・出典）のまま進む。
+ * people は、今回の衆議院の一覧に載った人を除いて渡す
  */
 export function previousSangiin(prev: {
   people: Person[];
@@ -341,6 +342,15 @@ export function previousSangiin(prev: {
   const committeeIds = new Set(committees.map((c) => c.id));
   const sources = (prefix: string) => prev.sources.filter((s) => s.id.startsWith(prefix));
   const people = prev.people.filter((p) => ids.has(p.id));
+  // 人の記録が渡されていない参議院議員は、今回の衆議院の一覧に載った人（衆議院へ移った人。渡す側が除いている）。
+  // 参議院の一覧を見ないと在職を終わらせられず、両院で在職中になるので、参議院を取得する晩まで待つ（決定事項35）
+  const served = new Set(people.map((p) => p.id));
+  const problems = memberships
+    .filter((m) => !served.has(m.personId))
+    .map(
+      (m) =>
+        `前回の参議院議員 ${m.personId} が、衆議院の議員一覧に載っている（院を移った人）。参議院の在職を終わらせるには参議院の一覧が要るので、参議院を取得する時間帯（日本時間 ${SANGIIN_FETCH_HOURS.from}時〜${SANGIIN_FETCH_HOURS.to}時）に始まる取り込みまで待つ`,
+    );
   const factions = prev.factions.filter((f) => f.chamberId === chamberId);
   const roles = prev.roles.filter((r) => r.kind === "chamber" && r.orgId === chamberId);
   // いまの議員のデータが使う出典だけ（元議員だけが使う出典は、元議員の手順で引き継ぐ）
@@ -357,7 +367,7 @@ export function previousSangiin(prev: {
       personIdByProfileUrl: new Map(),
       formerProfileUrls: new Set(),
       notes: [],
-      problems: [],
+      problems,
     },
     committees: {
       committees,

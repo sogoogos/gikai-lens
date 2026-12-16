@@ -180,6 +180,23 @@ export function sameNameAndBirth(a: Person, b: Person): boolean {
   );
 }
 
+/**
+ * 衆議院の議員と突き合わせる、前回の人。同じ読みの別人を同じ人にしないよう、参議院のいまの議員は除く。
+ * ただし、参議院の議員でなくなったと運営者が登録した人は残す（衆議院へ移った人を、同じ ID につなぐため）
+ */
+export function shugiinMatchPool(
+  prev: { people: Person[]; memberships: Membership[] },
+  registered: readonly Pick<CuratedDeparture, "membershipId">[],
+): Person[] {
+  const left = new Set(registered.map((d) => d.membershipId));
+  const serving = new Set(
+    prev.memberships
+      .filter((m) => m.chamberId === CHAMBER_IDS.sangiin && m.to === null && !left.has(m.id))
+      .map((m) => m.personId),
+  );
+  return prev.people.filter((p) => !serving.has(p.id));
+}
+
 export interface FormerMembersInput {
   prev: { people: Person[]; memberships: Membership[]; sources: Source[] };
   /** 今回の一覧で作った、両院のいまの議員（院ごと） */
@@ -263,17 +280,23 @@ export function buildFormerMembers(input: FormerMembersInput): FormerMembers {
       problems.push(`一覧から外れた議員 ${m.personId} が、前回のデータの人にいない`);
       continue;
     }
-    if (registeredIds.has(m.id)) continue;
-    for (const n of newcomers)
-      if (maybeSamePerson(p, n))
-        problems.push(
-          `議員一覧から外れた ${p.name.value}（${p.id}）と、新しく載った ${n.name.value} が、同じ人かもしれない。同じ院で氏名が変わっただけの人なら、data/normalized/people/${p.id}.json の氏名とふりがなを直して pnpm data:lastmod data/normalized を動かす。院を移った人か別の人なら、data/curated/departures/${m.id}.json を登録する（日が分からなければ lastDay と source は null）。次の晩に、院を移った人は同じ ID につながり、別の人は別の ID で進む`,
+    for (const n of newcomers) {
+      if (!maybeSamePerson(p, n)) continue;
+      const who = `議員一覧から外れた ${p.name.value}（${p.id}）と、新しく載った ${n.name.value}`;
+      if (registeredIds.has(m.id))
+        notes.push(
+          `${who}（${n.id}）は、同じ人かもしれないが、${p.name.value} の在職の終わりが登録されているので、別の人として進めた。院を移った同じ人なら、マージせずに、氏名・ふりがな・生年が両院の資料で合っているかを確かめる（合わないので、同じ ID につながらなかった）`,
         );
+      else
+        problems.push(
+          `${who} が、同じ人かもしれない。同じ院で氏名が変わっただけの人なら、data/normalized/people/${p.id}.json の氏名とふりがなを直して pnpm data:lastmod data/normalized を動かす。院を移った人か別の人なら、data/curated/departures/${m.id}.json を登録する（日が分からなければ lastDay と source は null）。次の晩に、院を移った人は同じ ID につながり、別の人は別の ID で進む`,
+        );
+    }
     // 前の晩までに、もう一方の院で別の ID が付いてしまった人
     for (const n of currentPeople)
       if (!isNew(n) && n.id !== p.id && sameNameAndBirth(p, n))
         notes.push(
-          `議員一覧から外れた ${p.name.value}（${p.id}）と、いまの議員 ${n.name.value}（${n.id}）が、同じ人かもしれない（同じ人に2つの ID が付いているおそれ）。マージの前に確かめる`,
+          `議員一覧から外れた ${p.name.value}（${p.id}）と、いまの議員 ${n.name.value}（${n.id}）が、同じ人かもしれない（同じ人に2つの ID が付いているおそれ）。同じ人なら、マージせずに、docs/data-pipeline.md の「在職が終わった議員」にある、ID を1つにまとめる手順で直す。別の人なら、そのままマージしてよい`,
         );
   }
   // 両院の一覧に同時に載っている（前の院の一覧の更新が遅れている、参議院を取得しない晩など）。初めて載った晩だけ知らせる

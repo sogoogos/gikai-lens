@@ -33,7 +33,7 @@ import {
   updatePageLastmod,
   writeDataset,
 } from "@gikai-lens/core/node";
-import { type Membership, Source } from "@gikai-lens/schema";
+import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
@@ -65,7 +65,7 @@ import {
   pastKey,
   recordedCandidateResults,
 } from "../normalize/candidates.ts";
-import { buildFormerMembers } from "../normalize/former-members.ts";
+import { buildFormerMembers, shugiinMatchPool } from "../normalize/former-members.ts";
 import {
   assembleKokkaiDataset,
   keepUnchangedSources,
@@ -610,23 +610,15 @@ const pending = args.pending
       return undefined;
     })
   : undefined;
-// 人の突き合わせ（ふりがな＋生年月）は、前回のもう一方の院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
-const currentIn = (chamberId: string, ms: Membership[]) =>
-  new Set(ms.filter((m) => m.chamberId === chamberId && m.to === null).map((m) => m.personId));
-// ただし、参議院の議員でなくなったと運営者が登録した人（data/curated/departures/）は相手にする（衆議院へ移った人を、
-// 同じ ID につなぐため。決定事項35）
+// 運営者が登録した、在職の終わり（data/curated/departures/。決定事項35）
 const departures = await readCuratedDepartures(join(repoRoot, "data/curated/departures"));
-const confirmedLeft = new Set(departures.map((d) => d.membershipId));
-const prevSangiin = currentIn(
-  CHAMBER_IDS.sangiin,
-  (prevDs?.memberships ?? []).filter((m) => !confirmedLeft.has(m.id)),
-);
 const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
   districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
   elections: el.elections,
   prev: {
     lastPersonNumber: prevDs?.manifest.lastPersonNumber ?? 0,
-    people: (prevDs?.people ?? []).filter((p) => !prevSangiin.has(p.id)),
+    // 人の突き合わせ（ふりがな＋生年月）は、前回の参議院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
+    people: prevDs ? shugiinMatchPool(prevDs, departures) : [],
     memberships: prevDs?.memberships ?? [],
     factions: prevDs?.factions ?? [],
     sources: prevDs?.sources ?? [],
