@@ -32,6 +32,13 @@ const LATEST_DAYS = 10;
       </ul>
     )
   }
+  {
+    days.length > LATEST_DAYS && (
+      <p class="small sub note">
+        ほかに{days.length - LATEST_DAYS}日分あります（古いものは「最近の変更」の月ごとのページで読めます）。
+      </p>
+    )
+  }
   <p class="small sub note">
     {formatDate(CHANGES_SINCE)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
       href={urls.changes()}>サイト全体の最近の変更</a

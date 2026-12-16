@@ -38,6 +38,14 @@ export interface ChangeDay {
 }
 
 const ORDINARY = "委員";
+/**
+ * 院・内閣の役職に載った・載らなくなったの書き方。衆議院の議長・副議長は、名簿ではなく議員プロフィールの見出しで
+ * 確かめているので、「名簿」とは書かない
+ */
+const LISTED = {
+  cabinet: ["名簿に載った", "名簿に載らなくなった"],
+  chamber: ["新しく載った", "載らなくなった"],
+} as const;
 
 const org = (o: ChangeOrg, href: string | null): ChangeItem => ({
   name: o.name,
@@ -87,13 +95,12 @@ function place(
       label: changed ? "役が変わった" : c.from === null ? "加わった" : "外れた",
       item: person(c.personId, title === ORDINARY ? null : title),
     };
+  const cabinet = c.roleKind === "cabinet" || !c.chamberId;
+  const [on, off] = LISTED[cabinet ? "cabinet" : "chamber"];
   return {
-    heading:
-      c.roleKind === "cabinet" || !c.chamberId
-        ? "内閣の役職"
-        : `${l.chamberName(c.chamberId)}の議長・副議長`,
+    heading: cabinet ? "内閣の役職" : `${l.chamberName(c.chamberId ?? "")}の議長・副議長`,
     href: null,
-    label: changed ? "役職が変わった" : c.from === null ? "名簿に載った" : "名簿に載らなくなった",
+    label: changed ? "役職が変わった" : c.from === null ? on : off,
     item: person(c.personId, title),
   };
 }
@@ -164,15 +171,16 @@ export function personChanges(changes: readonly Change[], links: ChangeLinks): P
         },
       ];
     const list = c.roleKind === "cabinet" ? "内閣の役職" : "院の役職";
+    const [on, off] = LISTED[c.roleKind === "cabinet" ? "cabinet" : "chamber"];
     return [
       {
         ...at,
         subject: null,
         text:
           c.from === null
-            ? `${list}：${c.to}として名簿に載った`
+            ? `${list}：${c.to}として${on}`
             : c.to === null
-              ? `${list}：${c.from}として名簿に載らなくなった`
+              ? `${list}：${c.from}として${off}`
               : `${list}：${c.from} → ${c.to}`,
       },
     ];

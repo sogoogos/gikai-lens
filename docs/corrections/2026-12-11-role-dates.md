@@ -2,6 +2,7 @@
 date: "2026-12-11"
 title: 役職の日付の書き方を直しました
 pullRequest: 112
+waitsForData: false
 pages: []
 ---
 

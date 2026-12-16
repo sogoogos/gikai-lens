@@ -10,7 +10,16 @@ import {
   personChanges,
 } from "./changes.ts";
 import { shownCorrections } from "./corrections.ts";
-import { chamberById, committeeById, ds, factionById, get, isSample, personById } from "./data.ts";
+import {
+  chamberById,
+  committeeById,
+  ds,
+  factionById,
+  get,
+  isSample,
+  personById,
+  refDate,
+} from "./data.ts";
 import { urls } from "./urls.ts";
 
 export type Correction = CollectionEntry<"corrections">;
@@ -32,7 +41,9 @@ export const changeLinks: ChangeLinks = {
 let cached: Promise<Correction[]> | undefined;
 /** 議会レンズ側の訂正（新しい順） */
 export function corrections(): Promise<Correction[]> {
-  cached ??= getCollection("corrections").then((entries) => shownCorrections(entries, isSample));
+  cached ??= getCollection("corrections").then((entries) =>
+    shownCorrections(entries, isSample, refDate),
+  );
   return cached;
 }
 

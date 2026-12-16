@@ -133,7 +133,7 @@ describe("最近の変更を、日付と委員会でまとめる（決定事項3
       ["衆議院の議員一覧", "新しく載った：議員1／載らなくなった：議員2"],
       ["衆議院の委員会", "新しくできた：新しい委員会"],
       ["衆議院の会派の異動", "甲党 → 乙党：議員3"],
-      ["衆議院の議長・副議長", "名簿に載った：議員4議長"],
+      ["衆議院の議長・副議長", "新しく載った：議員4議長"],
       ["内閣の役職", "名簿に載らなくなった：議員5国務大臣"],
     ]);
   });
@@ -161,7 +161,10 @@ describe("最近の変更を、日付と委員会でまとめる（決定事項3
 });
 
 describe("議会レンズの訂正（docs/corrections/）", () => {
-  const entry = (id: string, date: string) => ({ id, data: { date } });
+  const entry = (id: string, date: string, waitsForData = false) => ({
+    id,
+    data: { date, waitsForData },
+  });
 
   it("新しい順に並べ、架空の訂正はサンプルのサイトだけに出す", () => {
     const entries = [
@@ -170,20 +173,40 @@ describe("議会レンズの訂正（docs/corrections/）", () => {
       entry("2026-12-16-c", "2026-12-16"),
       entry("2026-12-16-b", "2026-12-16"),
     ];
-    expect(shownCorrections(entries, false).map((e) => e.id)).toEqual([
+    expect(shownCorrections(entries, false, "2026-12-16").map((e) => e.id)).toEqual([
       "2026-12-16-b",
       "2026-12-16-c",
       "2026-12-09-a",
     ]);
-    expect(shownCorrections(entries, true).map((e) => e.id)).toEqual(["sample-2026-11-16-x"]);
+    expect(shownCorrections(entries, true, "2026-12-01").map((e) => e.id)).toEqual([
+      "sample-2026-11-16-x",
+    ]);
   });
 
   it("ファイル名の日付と中の日付が違えば止める", () => {
-    expect(() => shownCorrections([entry("2026-12-09-a", "2026-12-10")], false)).toThrow("日付");
+    expect(() =>
+      shownCorrections([entry("2026-12-09-a", "2026-12-10")], false, "2026-12-16"),
+    ).toThrow("日付");
+  });
+
+  it("データの直しの訂正は、データの基準日がその日付になるまで出さない（直る前に「直しました」と出さない）", () => {
+    const entries = [
+      entry("2026-12-21-a", "2026-12-21", true),
+      entry("2026-12-21-b", "2026-12-21"),
+    ];
+    const ids = (refDate: string) => shownCorrections(entries, false, refDate).map((e) => e.id);
+    expect(ids("2026-12-20")).toEqual(["2026-12-21-b"]);
+    expect(ids("2026-12-21")).toEqual(["2026-12-21-a", "2026-12-21-b"]);
   });
 
   it("形式：サイトの外の URL や、知らない項目は書けない", () => {
-    const ok = { date: "2026-12-09", title: "直しました", pullRequest: 1, pages: [] };
+    const ok = {
+      date: "2026-12-09",
+      title: "直しました",
+      pullRequest: 1,
+      waitsForData: false,
+      pages: [],
+    };
     expect(CorrectionFrontmatter.safeParse(ok).success).toBe(true);
     const page = (href: string) => ({ ...ok, pages: [{ label: "x", href }] });
     expect(CorrectionFrontmatter.safeParse(page("/area/")).success).toBe(true);

@@ -14,7 +14,11 @@ const shown = await Promise.all(
   days.map(async (d) => ({
     ...d,
     corrections: await Promise.all(
-      d.corrections.map(async (c) => ({ data: c.data, Content: (await render(c)).Content })),
+      d.corrections.map(async (c) => ({
+        id: c.id,
+        data: c.data,
+        Content: (await render(c)).Content,
+      })),
     ),
   })),
 );
@@ -28,7 +32,7 @@ const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
         {formatDate(d.date)}
       </h2>
       {d.groups.length > 0 && (
-        <div class="block">
+        <div class="block" data-pagefind-ignore>
           <p class="kind">
             <span class="pill">公式の資料の変更</span>
             <span class="small sub">この日の取り込みで確かめたもの（{formatNumber(d.count)}件）</span>
@@ -36,8 +40,8 @@ const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
           <ChangeGroups groups={d.groups} />
         </div>
       )}
-      {d.corrections.map(({ data, Content }) => (
-        <article class="block correction">
+      {d.corrections.map(({ id, data, Content }) => (
+        <article class="block correction" id={`c-${id}`}>
           <p class="kind">
             <span class="pill">議会レンズの訂正</span>
             <span class="small sub">このサイトの誤りを直したもの</span>
@@ -85,6 +89,7 @@ const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
   }
   /* 訂正は、左の線と見出しで公式の資料の変更と見分ける（色だけで分けない） */
   .correction {
+    scroll-margin-top: calc(var(--header-h) + 16px);
     gap: 8px;
     border-left: 3px solid var(--border-strong, #94a3b8);
     padding-left: 16px;

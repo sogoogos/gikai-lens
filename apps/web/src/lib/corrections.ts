@@ -10,6 +10,11 @@ export const CorrectionFrontmatter = z.strictObject({
   title: z.string().min(1),
   /** 直した Pull Request の番号 */
   pullRequest: z.int().positive().nullable(),
+  /**
+   * 直した内容が、次の夜間の取り込みで出るもの（取り込み方の直しなど）は true。データの基準日が訂正の日付になるまで、
+   * サイトに出さない（まだ直っていないのに「直しました」と出さないため）。画面だけの直しは false で、すぐに出す
+   */
+  waitsForData: z.boolean(),
   /** 直したページ（サイトの中のパス） */
   pages: z.array(
     z.strictObject({ label: z.string().min(1), href: z.string().regex(/^\/(?:[^\s/]+\/)*$/) }),
@@ -24,9 +29,13 @@ const SAMPLE_PREFIX = "sample-";
  * サイトに出す訂正（新しい順。同じ日はファイル名の順）。サンプルと実データの訂正は混ぜない。
  * ファイル名の日付と中の日付が違えば止める（並びと、フィードの ID がずれるため）
  */
-export function shownCorrections<T extends { id: string; data: { date: string } }>(
+export function shownCorrections<
+  T extends { id: string; data: { date: string; waitsForData: boolean } },
+>(
   entries: readonly T[],
   sample: boolean,
+  /** データの基準日 */
+  refDate: string,
 ): T[] {
   for (const e of entries) {
     const named = e.id.startsWith(SAMPLE_PREFIX) ? e.id.slice(SAMPLE_PREFIX.length) : e.id;
@@ -37,6 +46,7 @@ export function shownCorrections<T extends { id: string; data: { date: string } 
   }
   return entries
     .filter((e) => e.id.startsWith(SAMPLE_PREFIX) === sample)
+    .filter((e) => !e.data.waitsForData || e.data.date <= refDate)
     .sort((a, b) =>
       a.data.date !== b.data.date ? (a.data.date < b.data.date ? 1 : -1) : a.id < b.id ? -1 : 1,
     );

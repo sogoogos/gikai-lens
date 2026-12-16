@@ -10,7 +10,8 @@ import { urls } from "../../lib/urls.ts";
 /** フィードに載せる項目の数（古いものは月ごとのページで読む） */
 const MAX_ENTRIES = 50;
 const site = (path: string) => new URL(path, siteConfig.siteUrl).href;
-const tag = (rest: string) => `tag:${new URL(siteConfig.siteUrl).hostname},2026:${rest}`;
+/** 項目の ID のもと。サイトのドメインを変えても、これは変えない（フィードリーダーに、全部が新しい項目に見えてしまうため） */
+const tag = (rest: string) => `tag:gikai-lens.org,2026:${rest}`;
 const link = (name: string, href: string | null) =>
   href ? `<a href="${xmlText(href)}">${xmlText(name)}</a>` : xmlText(name);
 
@@ -36,14 +37,14 @@ const dayHtml = (d: ChangesDay): string =>
 
 export const GET: APIRoute = async () => {
   const entries = (await allChangeDays()).flatMap((d): AtomEntry[] => {
-    const url = site(`${urls.changes(d.date.slice(0, 7))}#d-${d.date}`);
+    const month = urls.changes(d.date.slice(0, 7));
     return [
       ...(d.groups.length > 0
         ? [
             {
               id: tag(`changes:${d.date}`),
               title: `${formatDate(d.date)}に確かめた公式の資料の変更（${formatNumber(d.count)}件）`,
-              url,
+              url: site(`${month}#d-${d.date}`),
               date: d.date,
               html: dayHtml(d),
               category: "公式の資料の変更",
@@ -53,7 +54,7 @@ export const GET: APIRoute = async () => {
       ...d.corrections.map((c) => ({
         id: tag(`corrections:${c.id}`),
         title: `訂正：${c.data.title}`,
-        url,
+        url: site(`${month}#c-${c.id}`),
         date: d.date,
         html: c.rendered?.html ?? "",
         category: "議会レンズの訂正",

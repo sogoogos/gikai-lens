@@ -1,7 +1,12 @@
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkIntegrity, pageDataEntries } from "@gikai-lens/core";
+import {
+  changesOfCommittee,
+  changesOfFaction,
+  checkIntegrity,
+  pageDataEntries,
+} from "@gikai-lens/core";
 import { loadDataset, writeDataset } from "@gikai-lens/core/node";
 import { Change, type Dataset, type Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -186,6 +191,101 @@ describe("最近の変更を記録する（決定事項36）", () => {
     expect(r.notes).toEqual([]);
   });
 
+  it("外れた人の内閣の役職は書かない（内閣の名簿から外れたとは限らない）。名簿が新しくなっていても、委員会の役職の根拠は議員一覧", () => {
+    const ended = membership("m1", "shugiin-ko", {
+      to: "2026-12-15",
+      end: { sourceId: "src-list" },
+    });
+    const r = run(
+      { memberships: [ended, membership("m2")], roles: [] },
+      { roles: [role("m1", "委員"), role("m1", "国務大臣", null, "cabinet")] },
+    );
+    expect(brief(r.changes)).toEqual(["m1 left", "m1 内閣委員会 委員→null"]);
+    expect(r.changes[1]?.source.title).toBe("資料 src-list");
+    expect(r.notes).toEqual([]);
+    // 在職中の人が内閣の名簿から外れたときは書く
+    const resigned = run(
+      { roles: [role("m1", "委員")] },
+      { roles: [role("m1", "委員"), role("m1", "国務大臣", null, "cabinet")] },
+    );
+    expect(brief(resigned.changes)).toEqual(["m1 cabinet 国務大臣→null"]);
+    expect(resigned.changes[0]?.source.title).toBe("資料 src-cabinet");
+  });
+
+  it("名簿の原本が前回と同じなら、委員会の一覧が新しくても、委員が外れたとは記録しない", () => {
+    const sources = base("1").sources.map((s) =>
+      s.id === "src-committee" ? source(s.id, "0", "2026-12-10") : s,
+    );
+    const r = run({ roles: [], sources });
+    expect(r.changes).toEqual([]);
+    expect(r.notes[0]).toContain("1件ある");
+  });
+
+  it("会派の新設の根拠は、会派があるかを決める人数の表（会派名の一覧だけが前のままでも記録する）", () => {
+    const hei = {
+      id: "shugiin-hei",
+      chamberId: SHU,
+      name: "丙党",
+      sourceId: "src-factions",
+      womenCount: { value: 0, sourceId: "src-chamber" },
+    } as Dataset["factions"][number];
+    const sources = base("1").sources.map((s) =>
+      s.id === "src-factions" ? source(s.id, "0", "2026-12-10") : s,
+    );
+    const r = run({ factions: [...base("1").factions, hei], sources });
+    expect(brief(r.changes)).toEqual(["丙党 added"]);
+    expect(r.changes[0]?.source.title).toBe("資料 src-chamber");
+  });
+
+  it("並びは、衆議院・参議院・内閣の順、その中で議員一覧・委員会の新設・会派・役職の順、委員会はデータの順", () => {
+    const san = (id: string) => ({
+      ...membership(id, "sangiin-hei"),
+      id: `ms-${id}-sangiin`,
+      chamberId: SAN,
+    });
+    const people = [...base("1").people, person("m4", "青空 四郎", "あおぞら しろう")];
+    const before = {
+      people,
+      memberships: [membership("m1"), membership("m2"), san("m3")],
+      committees: [
+        committee("shugiin-naikaku", "内閣委員会"),
+        committee("shugiin-aaa", "あ委員会"),
+        committee("sangiin-somu", "総務委員会", SAN),
+      ],
+    };
+    const r = run(
+      {
+        ...before,
+        memberships: [
+          membership("m1", "shugiin-otsu"),
+          membership("m2"),
+          san("m3"),
+          membership("m4"),
+        ],
+        committees: [...before.committees, committee("shugiin-new", "新しい委員会")],
+        roles: [
+          role("m1", "委員"),
+          role("m3", "国務大臣", null, "cabinet"),
+          role("m3", "委員", "sangiin-somu"),
+          role("m2", "委員", "shugiin-aaa"),
+          role("m2", "委員"),
+          role("m2", "議長", SHU, "chamber"),
+        ],
+      },
+      before,
+    );
+    expect(brief(r.changes)).toEqual([
+      "m4 joined",
+      "新しい委員会 added",
+      "m1 甲党→乙党",
+      "m2 内閣委員会 null→委員",
+      "m2 あ委員会 null→委員",
+      "m2 chamber null→議長",
+      "m3 総務委員会 null→委員",
+      "m3 cabinet null→国務大臣",
+    ]);
+  });
+
   it("委員会ができた・なくなった。なくなった委員会の名前は残し、委員が外れた根拠は委員会の一覧にする", () => {
     const added = run({
       committees: [...base("1").committees, committee("shugiin-homu", "法務委員会")],
@@ -292,6 +392,20 @@ describe("最近の変更のデータ", () => {
     expect(errors({ from: "委員", to: "委員" })).toContain("前と後が同じ");
     expect(errors({ committee: null })).toContain("委員会の役職のときだけ");
     expect(errors({ chamberId: null })).toContain("内閣の役職のときだけ");
+  });
+
+  it("委員会・会派のページには、新設・廃止も出す", () => {
+    const added = ds.changes.filter((c) => c.kind === "org");
+    expect(added).toHaveLength(1);
+    expect(changesOfCommittee(added, "sangiin-special-3")).toEqual(added);
+    expect(changesOfCommittee(added, "sangiin-special-1")).toEqual([]);
+    const faction = added.map((c) => ({
+      ...c,
+      orgKind: "faction" as const,
+      org: { id: "shugiin-ko", name: "甲党" },
+    }));
+    expect(changesOfFaction(faction, "shugiin-ko")).toEqual(faction);
+    expect(changesOfCommittee(faction, "shugiin-ko")).toEqual([]);
   });
 
   it("変更のある議員・会派・委員会のページだけ、中身（更新日のもと）が変わる", () => {

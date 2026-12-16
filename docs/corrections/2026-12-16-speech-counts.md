@@ -2,6 +2,7 @@
 date: "2026-12-16"
 title: 国会での発言件数で、議事を進める発言の分け方を直しました
 pullRequest: 155
+waitsForData: true
 pages:
   - label: データの出典（国会での発言件数）
     href: /about/data-sources/

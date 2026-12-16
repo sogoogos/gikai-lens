@@ -2,6 +2,7 @@
 date: "2026-12-16"
 title: 「いまの区割り」がいつからかの誤りを直しました
 pullRequest: 157
+waitsForData: true
 pages:
   - label: 衆議院の選挙区
     href: /kokkai/shugiin/districts/

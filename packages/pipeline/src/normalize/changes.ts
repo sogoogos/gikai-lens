@@ -136,7 +136,8 @@ export function recordChanges(
       // 出典は、委員会の一覧・会派の一覧（なくなったときも、今回の一覧に載っていないことが根拠）
       add(
         `${label}「${x.name}」が${change === "added" ? "できた" : "なくなった"}`,
-        renewed(x.sourceId),
+        // 会派があるかどうかは、人数の表（女性議員数の出典）で決まる。参議院は、会派の名前の一覧とは別の資料
+        renewed("womenCount" in x ? x.womenCount?.sourceId : undefined) ?? renewed(x.sourceId),
         (source) => ({
           kind: "org",
           date,
@@ -207,21 +208,16 @@ export function recordChanges(
   for (const r of prevRoles.values()) {
     if (nextRoles.has(r.id)) continue;
     const chamberId = chamberOf(r);
-    // 議員一覧から外れた人の役職は、名簿がまだ前のままでも載せなくなる。そのときの根拠は議員一覧
-    const left =
-      chamberId === null
-        ? [...leftBy].find(([key]) => key.startsWith(`${r.personId}|`))?.[1]
-        : leftBy.get(`${r.personId}|${chamberId}`);
+    const departed = [...leftBy.keys()].some((key) => key.startsWith(`${r.personId}|`));
+    // 内閣の役職は、議員一覧から外れると載せなくなるだけで、内閣の名簿から外れたとは限らないので、変更として書かない
+    if (r.kind === "cabinet" && departed) continue;
+    // 議員一覧から外れた人の委員会・院の役職は、名簿がまだ前のままでも外れたとみる。根拠は、名簿ではなく議員一覧
+    const left = chamberId === null ? undefined : leftBy.get(`${r.personId}|${chamberId}`);
     // 委員会がなくなって名簿もなくなったときの根拠は、委員会の一覧
-    const list = r.kind === "committee" ? committees.get(r.orgId ?? "")?.sourceId : undefined;
-    roleChange(
-      r,
-      r.title,
-      null,
-      renewed(r.sourceId) ??
-        left ??
-        (nextSources.has(r.sourceId ?? "") ? undefined : renewed(list)),
-    );
+    const list = nextSources.has(r.sourceId ?? "")
+      ? undefined
+      : renewed(committees.get(r.orgId ?? "")?.sourceId);
+    roleChange(r, r.title, null, left ?? renewed(r.sourceId) ?? list);
   }
 
   // 並び：院（内閣は最後）→ 種類 → 委員会の並び → 五十音。順位や評価にならないように、件数などでは並べない

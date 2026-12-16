@@ -222,7 +222,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   }
   for (const [id, n] of leaderRoles)
     if (n > 1) err(`政党 ${id}: いまの党の役職（代表者）が ${n}人いる`);
-  // 最近の変更（決定事項36）：人・院があること、日付が古い順で基準日より後でないこと、役職の書き方
+  // 最近の変更（決定事項36）：人・院があること、日付が古い順で、資料の取得日より前でないこと、役職の書き方
   let lastChange = "";
   for (const c of ds.changes) {
     const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : `/${c.personId}`}`;

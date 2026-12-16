@@ -2,6 +2,7 @@
 date: "2026-12-09"
 title: 議員5人のページの URL のローマ字を直しました
 pullRequest: 69
+waitsForData: false
 pages:
   - label: 衆議院の議員一覧
     href: /kokkai/shugiin/members/
