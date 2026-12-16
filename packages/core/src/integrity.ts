@@ -1,5 +1,6 @@
 import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
+import { agreesWithElectedTerms, electedTermsOf, electedYearsOf } from "./elected-in.ts";
 import { unexpectedCandidateChars } from "./elections.ts";
 import { fundValuesProblems } from "./funds-view.ts";
 
@@ -163,6 +164,18 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       const f = factionById.get(a.value.factionId);
       if (!f) err(`${where}: 会派 ${a.value.factionId} がない`);
       else if (f.chamberId !== m.chamberId) err(`${where}: 会派 ${f.id} が別の院`);
+    }
+    // 当選した回（決定事項39）：当選回数と同じ数を古い順に。衆議院は総選挙の回次、参議院は年
+    if (m.electedIn?.value) {
+      const terms = electedTermsOf(m.electedIn.value).map((x) => x.term);
+      const years = electedYearsOf(m.electedIn.value);
+      const list = terms.length > 0 ? terms : years;
+      if (terms.length > 0 && years.length > 0)
+        err(`${where}: 当選した回に、総選挙の回次と年が混ざっている`);
+      if (m.electedIn.value.length !== m.timesElected.value)
+        err(`${where}: 当選した回の数が、当選回数 ${m.timesElected.value} と違う`);
+      if (list.some((x, i) => i > 0 && x < (list[i - 1] as number)))
+        err(`${where}: 当選した回が古い順になっていない`);
     }
     // 在職の終わり（決定事項35）：出典を必ず書き、会派の所属もその日までに終える（「〜現在」の所属が残らないように）
     if ((m.to !== null) !== (m.end !== undefined))
@@ -355,6 +368,15 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   const winners = new Map<string, number>();
   const seenCandidate = new Set<string>();
   const linked = new Set<string>();
+  // 同じ院の在職が2つあれば、新しいほうの記録でみる
+  const electedTermsByPerson = new Map(
+    [...ds.memberships]
+      .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
+      .flatMap((m) => {
+        const terms = electedTermsOf(m.electedIn?.value);
+        return terms.length > 0 ? [[`${m.personId}|${m.chamberId}`, terms] as const] : [];
+      }),
+  );
   for (const r of ds.candidateResults) {
     const e = electionById.get(r.electionId);
     const d = districtById.get(r.districtId);
@@ -404,6 +426,10 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       if (linked.has(lk))
         err(`${where}: ${r.personId} が同じ選挙・区分で2人の候補者にひも付いている`);
       linked.add(lk);
+      // 衆議院のサイトの「当選した回」と食い違う候補者には結ばない（決定事項39）
+      const terms = electedTermsByPerson.get(`${r.personId}|${e?.chamberId}`);
+      if (e && terms && !agreesWithElectedTerms(r, Number(e.slug), terms))
+        err(`${where}: ${r.personId} の当選した回と食い違う`);
     }
     if (r.elected)
       winners.set(

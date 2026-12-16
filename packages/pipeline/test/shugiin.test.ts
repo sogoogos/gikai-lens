@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { District, Election, Role } from "@gikai-lens/schema";
+import type { District, Election, Membership, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   pendingProfileChanges,
@@ -12,6 +12,7 @@ import {
 } from "../src/build/shugiin-members.ts";
 import { keepUnchangedSources } from "../src/normalize/kokkai-dataset.ts";
 import {
+  allTerms,
   buildShugiinMembers,
   type Fetched,
   factionMatches,
@@ -338,6 +339,17 @@ const profileOf = (o: Partial<ProfileFacts>): ProfileFacts => ({
   asOf: "2026-04",
   ...o,
 });
+/** 「当選した回」を入れる前（決定事項39より前）の、肩書のない議員の中身のハッシュ */
+const digestBefore39 = (f: ProfileFacts) =>
+  createHash("sha256")
+    .update(
+      JSON.stringify({
+        birth: f.birth?.date ?? null,
+        lastTerm: f.electedTerms?.at(-1) ?? null,
+        ministries: f.ministries,
+      }),
+    )
+    .digest("hex");
 const P1 = "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/001.html";
 const P2 = "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/002.html";
 
@@ -430,6 +442,13 @@ describe("衆議院の議員と会派を組み立てる", () => {
       districtId: { value: "shugiin-02-1" },
       electedVia: { value: "district" },
       timesElected: { value: 2 },
+      electedIn: {
+        value: [
+          { term: 50, via: "general" },
+          { term: 51, via: "general" },
+        ],
+        sourceId: "src-shugiin-profile-m1",
+      },
     });
     expect(m1?.affiliations).toEqual([
       expect.objectContaining({
@@ -704,21 +723,57 @@ describe("議員プロフィールを取得し直す日", () => {
     await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
   });
 
-  it("繰上当選の人は、取得しない日も「繰上」の印で作り、出典の中身のハッシュが取得した日と同じになる（決定事項35）", () => {
+  it("取得しない日も、前回のデータの「当選した回」で作り、出典の中身のハッシュが取得した日と同じになる（決定事項35・39）", () => {
     const digestOf = (via: "general" | "replacement", from: "fetched" | "previous") => {
       const value = via === "replacement" ? "pr-replacement" : "pr-revival";
+      const fetchedTerms = [
+        { term: 49, via: "general" as const },
+        { term: 51, via },
+      ];
       const electedTerms =
         from === "fetched"
-          ? [
-              { term: 49, via: "general" as const },
-              { term: 51, via },
-            ]
-          : previousElectedTerms({ electedVia: { value, sourceId: "src-x" } }, ELECTION);
+          ? fetchedTerms
+          : previousElectedTerms(
+              {
+                electedVia: { value, sourceId: "src-x" },
+                electedIn: { value: fetchedTerms, sourceId: "src-x" },
+              },
+              ELECTION,
+            );
       return profileDigest(profileOf({ electedTerms }));
     };
     expect(digestOf("replacement", "previous")).toBe(digestOf("replacement", "fetched"));
     expect(digestOf("general", "previous")).toBe(digestOf("general", "fetched"));
     expect(digestOf("replacement", "previous")).not.toBe(digestOf("general", "previous"));
+  });
+
+  it("「当選した回」を取り込む前の記録からは、最後の回だけを作り、ハッシュも在職のデータも前のままにする（決定事項39）", () => {
+    const last = (value: "pr-replacement" | "pr") =>
+      previousElectedTerms({ electedVia: { value, sourceId: "src-x" } }, ELECTION);
+    expect(last("pr-replacement")).toEqual([{ term: 51, via: "replacement" }]);
+    expect(last("pr")).toEqual([{ term: 51, via: "general" }]);
+    const partial = profileOf({ electedTerms: last("pr") });
+    expect(allTerms(partial)).toBeNull();
+    expect(profileDigest(partial)).toBe(digestBefore39(partial));
+    expect(profileDigest(profileOf({}))).not.toBe(digestBefore39(profileOf({})));
+    // 途中の回だけが違っても、別の中身とみる
+    expect(profileDigest(profileOf({}))).not.toBe(
+      profileDigest(
+        profileOf({
+          electedTerms: [
+            { term: 49, via: "general" },
+            { term: 51, via: "general" },
+          ],
+        }),
+      ),
+    );
+    const x = input();
+    const p1 = x.profiles.get(P1);
+    if (!p1) throw new Error("fixture");
+    x.profiles.set(P1, { ...p1, parsed: partial, fromPrevious: true });
+    const r = buildShugiinMembers(x);
+    expect(r.memberships[0]).not.toHaveProperty("electedIn");
+    expect(r.memberships[1]?.electedIn?.value).toEqual([{ term: 51, via: "general" }]);
   });
 
   it("前回のデータから作ったプロフィールは突き合わせを省き、出典の中身のハッシュは取得した場合と同じ", () => {
@@ -738,7 +793,7 @@ describe("議員プロフィールを取得し直す日", () => {
       parsed: {
         ...p1.parsed,
         electedFrom: "",
-        electedTerms: [{ term: 51, via: "general" }],
+        electedTerms: previousElectedTerms(first.memberships[0] as Membership, ELECTION),
         asOf: null,
       },
       fromPrevious: true,
@@ -953,18 +1008,9 @@ describe("議長・副議長", () => {
     );
   });
 
-  it("肩書のない議員のハッシュは、肩書を入れる前と同じ（全員の出典が入れ替わらない）", () => {
-    const f = profileOf({});
-    const before = createHash("sha256")
-      .update(
-        JSON.stringify({
-          birth: f.birth?.date ?? null,
-          lastTerm: f.electedTerms?.at(-1) ?? null,
-          ministries: f.ministries,
-        }),
-      )
-      .digest("hex");
-    expect(profileDigest(f)).toBe(before);
+  it("肩書のない議員のハッシュには、肩書のキーを入れない（全員の出典が入れ替わらない）", () => {
+    const f = profileOf({ electedTerms: null });
+    expect(profileDigest(f)).toBe(digestBefore39(f));
   });
 });
 

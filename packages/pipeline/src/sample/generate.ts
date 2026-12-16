@@ -37,6 +37,7 @@ import {
 import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
 import { sampleCandidateResults } from "./candidates.ts";
+import { sampleElectedIn } from "./elected-in.ts";
 import {
   sampleElectionCount,
   sampleElectionDate,
@@ -941,6 +942,22 @@ export function generateSampleDataset(): Dataset {
     parties,
     partyMemberships,
   });
+
+  // 当選した回（決定事項39）。候補者ごとの結果と食い違わないように、あとから足す
+  for (const [i, m] of memberships.entries()) {
+    const electedIn = sampleElectedIn(m, {
+      candidateResults: candidates.candidateResults,
+      /** 総選挙の回次（古い順） */
+      rounds: Array.from({ length: SHUGIIN_LAST }, (_, n) => ({
+        id: sampleElectionId("shugiin", n + 1),
+        term: n + 1,
+      })),
+      councillor: m.chamberId === sangiin.id,
+    });
+    if (!electedIn) continue;
+    const { affiliations, ...rest } = m;
+    memberships[i] = { ...rest, electedIn: s(electedIn, "members"), affiliations };
+  }
 
   // 政治資金も別の乱数列で作る（議員のデータに影響させない）
   const funds = sampleFunds(new Rng(SEED + 4), {
