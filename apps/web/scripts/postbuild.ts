@@ -27,6 +27,7 @@ const { urls } = await import("../src/lib/urls.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
+const { PALETTE, VACANT_LINE } = await import("../src/lib/palette.ts");
 const { chamberMoveRedirects } = await import("../src/lib/redirects.ts");
 const { moveCspMetaFirst, scriptOriginsNotInCsp } = await import("../src/lib/csp-meta.ts");
 
@@ -48,21 +49,6 @@ const C = {
   sub: "#5D6B80",
   accent: "#6FAE97",
   link: "#3F7F68",
-};
-const PALETTE: Record<string, string> = {
-  c1: "#8fa7cf",
-  c2: "#e3c29f",
-  c3: "#7fb7a2",
-  c4: "#c3b5dc",
-  c5: "#e8d8a8",
-  c6: "#a3c9d9",
-  c7: "#d9a9a0",
-  c8: "#b5c99a",
-  c9: "#a9a3c9",
-  c10: "#cdb7a0",
-  c11: "#b48ead",
-  c12: "#9c9a7e",
-  neutral: "#c5ccd6",
 };
 
 function frame(...children: Child[]): El {
@@ -121,7 +107,7 @@ function frame(...children: Child[]): El {
   );
 }
 
-function pill(text: string, color?: string): El {
+function pill(text: string, color?: { fill: string; line: string }): El {
   return h(
     "div",
     {
@@ -134,7 +120,14 @@ function pill(text: string, color?: string): El {
       background: C.bg,
       border: `2px solid ${C.border}`,
     },
-    color && h("div", { width: 18, height: 18, borderRadius: 5, background: color }),
+    color &&
+      h("div", {
+        width: 20,
+        height: 20,
+        borderRadius: 5,
+        background: color.fill,
+        border: `2px solid ${color.line}`,
+      }),
     text,
   );
 }
@@ -144,14 +137,10 @@ function seatChartImage(view: ReturnType<typeof buildChamberView>, width: number
   const isAll = view.lens.predicate === "all";
   const circles = view.seats
     .map((s) => {
-      const fill = !s.member
-        ? "#ffffff"
-        : isAll || s.result === true
-          ? (PALETTE[s.colorToken] ?? "#ccc")
-          : s.result === null
-            ? "#ffffff"
-            : "#eef1f5";
-      const stroke = !s.member || s.result === null ? ' stroke="#94a3b8" stroke-width="1.5"' : "";
+      const shown = s.member && (isAll || s.result === true) ? PALETTE[s.colorToken] : null;
+      const fill = shown?.fill ?? (!s.member || s.result === null ? "#ffffff" : "#eef1f5");
+      const line = shown?.line ?? (!s.member || s.result === null ? VACANT_LINE : null);
+      const stroke = line ? ` stroke="${line}" stroke-width="${shown ? 2 : 1.5}"` : "";
       return `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" fill="${fill}"${stroke}/>`;
     })
     .join("");

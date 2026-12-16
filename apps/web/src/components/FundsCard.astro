@@ -51,12 +51,7 @@ const TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
 const income = values ? incomeRows(values) : [];
 const incomeMain = income.filter((r) => !r.sub);
 const tokenOf = new Map(incomeMain.map((r, i) => [r.key, TOKENS[i % TOKENS.length]]));
-const slices = values
-  ? donutSlices(
-      incomeMain,
-      TOKENS.map((t) => `var(--${t})`),
-    )
-  : [];
+const slices = values ? donutSlices(incomeMain, TOKENS) : [];
 const groups = values ? expenditureGroups(values) : [];
 const corrections = report?.corrections ? correctionLabels(report.corrections) : [];
 ---
@@ -128,7 +123,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
                 {slices.length > 0 ? (
                   <svg class="donut" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
                     {slices.map((s) => (
-                      <path d={s.path} fill={s.color} stroke="#fff" stroke-width="0.8" />
+                      <path d={s.path} class={`slice fill-${s.color}`} />
                     ))}
                   </svg>
                 ) : (
@@ -309,6 +304,11 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
   }
   .breakdown h3 {
     margin-bottom: 8px;
+  }
+  .slice {
+    stroke: var(--line);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
   }
   .donut {
     display: block;

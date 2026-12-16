@@ -20,6 +20,11 @@ const { views, max, label = true } = Astro.props;
 const yearMonth = (iso: string) => `${iso.slice(0, 4)}年${Number(iso.slice(5, 7))}月`;
 const W = 1000;
 const H = 24;
+/**
+ * 境目に白い線を引く帯の幅の下限（図の幅 1000 のうち）。白い線は帯の左右の縁を 1px ずつ隠すので、
+ * 幅 390px の画面（棒の幅は約 173px）でも 8px ほどある帯の間だけに引く
+ */
+const GAP_MIN = 46;
 
 const segments = (v: ElectionView) => {
   let x = 0;
@@ -60,6 +65,13 @@ const segments = (v: ElectionView) => {
               </title>
             </rect>
           ))}
+          {/* 党派の境目のすき間。濃い色どうしがとなり合っても分かるように、縁の上に白い線を引く。
+              細い帯は、線で縁や色が隠れるので引かない（縁で分かれる） */}
+          {segments(v)
+            .filter((s, i, all) => i > 0 && Math.min(s.w, all[i - 1]?.w ?? 0) >= GAP_MIN)
+            .map((s) => (
+              <line class="gap" x1={s.x} y1="0" x2={s.x} y2={H} />
+            ))}
         </svg>
         <span class="total num">
           {v.total.total}
@@ -105,10 +117,15 @@ const segments = (v: ElectionView) => {
   .track {
     fill: var(--bg-subtle);
   }
-  /* 党派の境目に白い線（拡大しても太さは変えない） */
+  /* 淡い色の帯の形が見えるように、その色の縁を付ける（拡大しても太さは変えない） */
   .seg {
-    stroke: #fff;
+    stroke: var(--line);
     stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .gap {
+    stroke: #fff;
+    stroke-width: 2;
     vector-effect: non-scaling-stroke;
   }
   .total {
