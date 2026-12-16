@@ -773,6 +773,11 @@ console.log(
   `  過去の回（${scs.length - 1}回）：候補者ごとの結果 ${past.candidateResults.length}行、廃止された区 ${past.abolishedDistricts.length}、過去の回を結んだ議員 ${linked?.linkedPeople ?? 0}人`,
 );
 for (const w of linked?.warnings.slice(0, 30) ?? []) console.log(`  ！ ${w}`);
+reviewNotes.push(
+  ...(linked?.missing ?? []).map(
+    (m) => `過去の総選挙の結果：${m}。議員のページの「これまでの総選挙の結果」に出ない`,
+  ),
+);
 /** 衆議院の在職（いまの議員と、在職が終わった人） */
 const shugiinMemberships = cand?.memberships ?? shugiinAll;
 /** 両院の在職（いまの議員と、在職が終わった人） */

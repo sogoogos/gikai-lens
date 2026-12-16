@@ -586,14 +586,18 @@ const termsOf = (m: Membership) => {
  *   ふりがなの同じ部分と同じ（「伊東 よしたか」のような、かなを交ぜた届出の名前も結べるように。#104。pastNameMatches）。
  *   長音の書き方（「コータロー」と「こうたろう」）の違いは同じとみる
  * - 院の議員の中で1人に決まる。同じ回の2人以上（同じ名前の別の候補者など）に合う回は、いまのブロックの行で1人に
- *   決まらなければ結ばない
+ *   決まらなければ結ばない。別のブロックに漢字も合う行があるのに、いまのブロックの行が読みだけで合う回も結ばない
+ *
+ * missing：当選した回なのに、取り込んでいる回の当選人の行と結べなかったもの（議員のページに結果が出ないので、人が確かめる）
  */
 export function linkPastResults(input: LinkPastInput): {
   candidateResults: CandidateResult[];
   linkedPeople: number;
   warnings: string[];
+  missing: string[];
 } {
   const warnings: string[] = [];
+  const missing: string[] = [];
   const districtById = new Map(input.districts.map((d) => [d.id, d]));
   const blockOf = (id: string) => {
     const d = districtById.get(id);
@@ -611,7 +615,10 @@ export function linkPastResults(input: LinkPastInput): {
     blockOf((memberOf.get(personId) as Membership).districtId.value ?? "");
   const isWin = (r: CandidateResult) => r.elected || r.prWinner === true;
 
-  /** 回ごとに1人に決める：2人以上に合う回は、いまのブロックの行で1人に決まらなければ、どれが本人か決められない */
+  /**
+   * 回ごとに1人に決める：2人以上に合う回は、いまのブロックの行（漢字も合うもの）で1人に決まらなければ、
+   * どれが本人か決められない
+   */
   const settle = (personId: string, all: number[]) => {
     const known = termsOf(memberOf.get(personId) as Membership) !== null;
     const row = (i: number) => input.candidateResults[i] as CandidateResult;
@@ -619,15 +626,21 @@ export function linkPastResults(input: LinkPastInput): {
       const singles = is.map(row).filter((r) => r.kind === "single-member");
       const prs = is.map(row).filter((r) => r.kind === "pr-block");
       if (singles.length > 1 || prs.length > 1) return false;
-      return !known || !bothWon(singles[0], prs[0]);
+      const [s, pr] = [singles[0], prs[0]];
+      // 比例復活の小選挙区の行と比例代表の行は、同じブロックにある
+      return !known || (!bothWon(s, pr) && (!s || !pr || blockOf(s.districtId) === pr.districtId));
     };
+    const person = people.find((p) => p.id === personId) as Person;
     const idx: number[] = [];
     const ambiguous: string[] = [];
     for (const e of new Set(all.map((i) => row(i).electionId))) {
       const is = all.filter((i) => row(i).electionId === e);
       const home = is.filter((i) => blockOf(row(i).districtId) === homeBlock(personId));
+      // 別のブロックの行は漢字も合うものだけなので、いまのブロックの行が読みだけで合っているなら、どちらが本人か決められない
+      const sure =
+        home.length === is.length || home.every((i) => pastNameMatches(row(i).name, person));
       if (onePerson(is)) idx.push(...is);
-      else if (home.length > 0 && onePerson(home)) idx.push(...home);
+      else if (home.length > 0 && sure && onePerson(home)) idx.push(...home);
       else ambiguous.push(e);
     }
     return { idx, ambiguous };
@@ -761,10 +774,10 @@ export function linkPastResults(input: LinkPastInput): {
       const e = input.electionOrder.find((id) => input.electionTerms.get(id) === t.term);
       if (!e || e === input.latestElectionId) continue;
       if (!out.some((r) => r.personId === personId && r.electionId === e && r.elected))
-        warnings.push(`議員 ${personId}：第${t.term}回で当選しているが、当選人の行と結べていない`);
+        missing.push(`議員 ${personId}：第${t.term}回で当選しているが、当選人の行と結べていない`);
     }
   }
-  return { candidateResults: out, linkedPeople, warnings };
+  return { candidateResults: out, linkedPeople, warnings, missing };
 }
 
 /**

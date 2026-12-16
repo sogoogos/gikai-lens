@@ -358,6 +358,16 @@ describe("差分", () => {
     const md5 = diffReport(terms, { ...terms, memberships: withTerms(50) });
     expect(md5).toContain("- 架空 一郎：在職の electedIn が変わった");
     expect(md5).not.toContain("当選した回を取り込んだ");
+    // 当選した回が入った晩に、ほかの項目も変わった人は、まとめずに出す
+    const moved2 = withTerms(51).map((m, i) =>
+      i === 0 ? { ...m, affiliations: membership("m1", "shugiin-b").affiliations } : m,
+    );
+    const md6 = diffReport(
+      data({ people, memberships: two, factions }),
+      data({ people, memberships: moved2, factions }),
+    );
+    expect(md6).toContain("- 当選した回を取り込んだ：1人");
+    expect(md6).toContain("- 架空 一郎：在職の affiliations・electedIn が変わった（会派 甲 → 乙）");
     // 終わりの日を登録して直した晩
     const fixed = { ...ended, to: "2026-12-12", end: { sourceId: "src-a", note: "登録" } };
     expect(diffReport(after, { ...after, memberships: [fixed] })).toContain(
