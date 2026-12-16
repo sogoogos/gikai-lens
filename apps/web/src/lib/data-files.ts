@@ -17,6 +17,7 @@ import type {
   Source,
 } from "@gikai-lens/schema";
 import { servingConfirmedBy } from "./notes.ts";
+import { preliminaryNoteByRound } from "./preliminary.ts";
 
 export type CellValue = string | number | boolean | null;
 
@@ -512,6 +513,18 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ["election", "選挙", "選挙の名前", (r) => must(elections, r.electionId).name],
     ["date", "期日", "投票日", (r) => must(elections, r.electionId).date],
   ];
+  // 速報結果によることの注意（#106）。出典の題名から決め、一部の回だけなら、その回の名前を書く
+  const sources = index(ds.sources);
+  const preliminary = (what: string, rows: { electionId: string; sourceId: string }[]) => {
+    const note = preliminaryNoteByRound(
+      what,
+      rows.map((r) => ({
+        round: must(elections, r.electionId).name,
+        source: must(sources, r.sourceId),
+      })),
+    );
+    return note ? [note] : [];
+  };
   const electionFile = table(
     {
       slug: "election-results",
@@ -519,7 +532,15 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "衆議院議員総選挙と参議院議員通常選挙の、党派ごとの当選者数（新人・前職・元職、男女）と得票数。",
       notes: [
-        "総務省の速報結果によります。確定した結果と違うことがあります。",
+        ...preliminary(
+          "当選者数と得票数",
+          [...ds.electionResults]
+            .sort((a, b) => electionSort(a.electionId, b.electionId))
+            .flatMap((r) => [
+              { electionId: r.electionId, sourceId: r.elected.sourceId },
+              { electionId: r.electionId, sourceId: r.votes.sourceId },
+            ]),
+        ),
         "党派の名前は資料の表記のままで、名前の変わった党派や合流した党派をつなげていません。",
       ],
     },
@@ -611,7 +632,11 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ),
         "このため、小選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
         "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
-        "総務省の速報結果によります。比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
+        ...preliminary(
+          "得票数と当落",
+          [...shared].sort((a, b) => electionSort(a.electionId, b.electionId)),
+        ),
+        "比例代表の得票は党派ごとなので、比例代表の行の得票数は空です。",
       ],
     },
     [...shared].sort((a, b) => electionSort(a.electionId, b.electionId)),
