@@ -15,6 +15,7 @@ import {
   get,
   hasMemberData,
   lastmodOf,
+  partyDataPending,
   personById,
   shugiin,
 } from "../../../lib/data.ts";
@@ -32,7 +33,7 @@ function prefecturesSorted() {
   return [...ds.prefectures].sort((a, b) => a.code.localeCompare(b.code));
 }
 
-// 小選挙区ごとの、いまの議員の会派（議席図と同じ色。政党の所属は準備中なので会派で示す）
+// 小選挙区ごとの、いまの議員の会派（議席図と同じ色。政党ではなく会派で示す）
 const showFactions = hasMemberData(shugiin);
 const smdIds = new Set(
   currentDistricts
@@ -179,7 +180,7 @@ const groups = geographic
             )}
           </ul>
           <p class="small sub note">
-            四角は区の番号の順に左上から並べています。色は議席図と同じ会派の色で、政党ではありません（政党の所属は準備中です）。数字は小選挙区の議席の数です。都道府県ごとの会派別の数は、下の一覧にも文字で書いています。会派と議員の出典
+            四角は区の番号の順に左上から並べています。色は議席図と同じ会派の色で、政党ではありません（政党の所属は{partyDataPending ? "準備中です" : "議員のページに書いています"}）。数字は小選挙区の議席の数です。都道府県ごとの会派別の数は、下の一覧にも文字で書いています。会派と議員の出典
             <CiteList c={c} sourceIds={citedIds} />
           </p>
         </>

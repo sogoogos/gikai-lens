@@ -54,7 +54,10 @@ export interface FetchedLeaderPage {
 
 export interface PartyListsInput {
   lists: {
-    site: Pick<PartySite, "id" | "slug" | "name" | "shortName" | "colorToken" | "officialUrl">;
+    site: Pick<
+      PartySite,
+      "id" | "slug" | "name" | "shortName" | "colorToken" | "officialUrl" | "citeTop"
+    >;
     pages: FetchedListPage[];
     leader: FetchedLeaderPage;
   }[];
@@ -206,8 +209,10 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       ...pages.map(
         (p): Source => ({
           id: partyListSourceId(site.slug, p.page.house),
-          url: p.page.url,
-          title: `${partyListName(site.name)}${p.page.house ? `（${p.page.house}）` : ""}`,
+          url: site.citeTop?.url ?? p.page.url,
+          title: `${partyListName(site.name)}${p.page.house ? `（${p.page.house}）` : ""}${
+            site.citeTop ? `（「${site.citeTop.listPage}」のページ。リンクはトップページ）` : ""
+          }`,
           publisher: site.name,
           retrievedAt: p.retrievedOn,
           raw: { ...p.raw, contentSha256: digest(p.page.members) },
@@ -216,8 +221,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       ),
       {
         id: partyLeaderSourceId(site.slug),
-        url: leader.page.url,
-        title: `${site.name}の${leader.label}（代表者）`,
+        url: site.citeTop?.url ?? leader.page.url,
+        title: `${site.name}の${leader.label}（代表者${site.citeTop ? "。リンクはトップページ" : ""}）`,
         publisher: site.name,
         retrievedAt: leader.retrievedOn,
         // 中身は、読んだ肩書きと氏名（ページのほかの部分が変わっても、取得日を進めない）

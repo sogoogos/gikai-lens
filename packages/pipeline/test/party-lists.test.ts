@@ -488,7 +488,7 @@ describe("いのちの党の所属構成員", () => {
 });
 
 describe("一覧を読む政党", () => {
-  it("ID・URL・色の決まりを守り、利用条件の返事を待つ党があいだは、待っている党を返す", () => {
+  it("ID・URL・色の決まりを守り、利用条件の返事を待って止めている党はない（決定事項40）", () => {
     const ids = PARTY_SITES.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(PARTY_SITES.map((s) => s.slug)).size).toBe(ids.length);
@@ -498,11 +498,21 @@ describe("一覧を読む政党", () => {
       expect(s.colorToken).not.toBe("neutral");
       expect(PARTY_HOST_INTERVALS[s.host]).toBeGreaterThanOrEqual(1000);
     }
-    expect(pendingPartySites().map((s) => s.name)).toEqual([
-      "公明党",
-      "自由民主党",
-      "日本維新の会",
-      "日本共産党",
+    expect(pendingPartySites()).toEqual([]);
+    // 規約に定めのある党は、判断した日と要点を残す。問い合わせて返事のない党は、その日も残す
+    const reviewed = PARTY_SITES.flatMap((s) =>
+      s.terms.status === "reviewed" ? [[s.name, s.terms.inquiredOn ?? null]] : [],
+    );
+    expect(reviewed).toEqual([
+      ["公明党", "2026-12-11"],
+      ["自由民主党", "2026-12-11"],
+      ["日本維新の会", null],
+      ["日本共産党", "2026-12-11"],
+      ["民主改革の会", null],
+    ]);
+    // リンク先を規約でトップページと決めている党だけ、出典のリンクを変える
+    expect(PARTY_SITES.flatMap((s) => (s.citeTop ? [[s.name, s.citeTop.url]] : []))).toEqual([
+      ["自由民主党", "https://www.jimin.jp/"],
     ]);
   });
   it("並びは党名の読みの50音順（政党の一覧のページはこの順のまま出す）", () => {
