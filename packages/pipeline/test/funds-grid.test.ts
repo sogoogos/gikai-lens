@@ -21,7 +21,7 @@ import {
   withoutRules,
 } from "../src/funds/image.ts";
 import type { OcrPage } from "../src/funds/ocr.ts";
-import { gridPage, readRow, sectionOf, singleRows, totalBand } from "../src/funds/rows.ts";
+import { gridPage, hasName, readRow, sectionOf, singleRows, totalBand } from "../src/funds/rows.ts";
 
 // 架空のページ：横長の紙（200dpi の A4 の半分の大きさ）に、罫線の表を描く
 const W = 1170;
@@ -256,6 +256,25 @@ describe("帯に入れる行の高さ", () => {
     expect(singleRows([54], [], 200)).toBe(true);
     expect(singleRows([], [60], 200)).toBe(false);
   });
+
+  it("行のとても低い様式で、つながっても 0.38 インチに届かないときも止める", () => {
+    expect(singleRows([28, 28, 28], [28, 28, 28, 64], 200)).toBe(true);
+    // ほかの行も1行おきにつながっている・明細が1行だけで見出しの行が高い：帯の中の行どうしで比べる
+    expect(singleRows([66, 28], [64, 64, 64], 200)).toBe(false);
+    expect(singleRows([60, 30], [64], 200)).toBe(false);
+    // 帯が1行だけのときは、ほかの行の低いほうと比べる
+    expect(singleRows([56], [28, 64], 200)).toBe(false);
+  });
+});
+
+describe("帯に入れる行の名前", () => {
+  it("どの読みでも3字以上か、どれかで5字以上のときだけ、名前とみる", () => {
+    expect(hasName(["この頁の小計", "こノ頁の小計"])).toBe(false);
+    // 汚れの読み違い
+    expect(hasName(["合計", "人一合計ニ"])).toBe(false);
+    expect(hasName(["架空花この頁の小計", "架空化この頁の小計"])).toBe(true);
+    expect(hasName(["この頁の小計", "架空見本花子この頁の小計"])).toBe(true);
+  });
 });
 
 describe("ページの見分け", () => {
@@ -455,6 +474,14 @@ describe("画像から、送る帯まで", () => {
     // はじめのほうのページになければ、総括表とみない
     const late = await prepare([detail, detail, detail, detail, summary]);
     expect([late.summary, late.duplicates]).toEqual([0, []]);
+  });
+
+  it("合計の行の名前の欄に、名前らしいものが一緒に読めれば送らない", async () => {
+    const g = draw(3, [4, 4, 4, 4, 6]);
+    // 4行目：行の全体では四角5つ（この頁の小計）、名前の欄だけでは4つ（架空の名前）
+    box(g, 1300, 200 + 3 * 60 + 22, 14, 14);
+    const r = await prepare([summary, summary, g, expenditure]);
+    expect([r.income, r.bands]).toEqual([[3], []]);
   });
 
   it("小計の上の罫線が見つからなければ、明細の行が入るので送らない", async () => {

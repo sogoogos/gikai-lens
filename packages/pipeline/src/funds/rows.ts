@@ -17,6 +17,8 @@ const JAPANESE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 const TOTAL_CHARS = new Set("この頁の小計件万円未満のもの合計");
 /** 名前らしいものが書かれているとみる、合計の行に使わない字の数 */
 const NAME_LIKE = 3;
+/** 1つの読みだけでも、名前が書かれているとみる字の数 */
+const NAME_SURE = 5;
 
 /** 合計の行の名前なら、その種類 */
 export function totalLabel(text: string): "subtotal" | "under" | "total" | null {
@@ -25,9 +27,10 @@ export function totalLabel(text: string): "subtotal" | "under" | "total" | null 
   return /合計/.test(text) ? "total" : null;
 }
 
-/** 名前らしいもの（合計の行の名前に使わない字が3字以上）が読めたか */
-export const nameLike = (text: string) =>
-  (text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length >= NAME_LIKE;
+/** 合計の行の名前に使わない、日本語の字の数 */
+const otherChars = (text: string) =>
+  (text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length;
+const nameLike = (text: string) => otherChars(text) >= NAME_LIKE;
 
 export interface RowRead {
   kind: RowKind;
@@ -76,25 +79,41 @@ export function totalBand(
   return { from, to, under: rows.slice(from, to + 1).some((r) => r.kind === "under") };
 }
 
-/** 合計の行とみる高さの上限（インチ）と、同じ表のほかの行の高さ（中央値）に対する割合の上限 */
+/** 合計の行とみる高さの上限（インチ）と、同じ表のほかの行・帯の中のほかの行に対する割合の上限 */
 const MAX_ROW = 0.38;
 const MAX_ROW_RATIO = 1.35;
 
 /**
  * 帯に入れる行の高さが、1行分か。合計の行のすぐ上の罫線を見つけられないと、上の明細の行（名前が載る）とつながって1行に見えるので、
- * 高すぎる行が1つでもあれば送らない。2026-12-17 に361件の489ページで測ると、合計の行は高くて 0.34 インチ・ほかの行の 1.21 倍、
- * 明細の行とつながれば低くても 0.44 インチになる。
- * band は帯に入れる行、others は同じ表のほかの行の高さ（画素）
+ * 高すぎる行が1つでもあれば送らない。band は帯に入れる行、others は同じ表のほかの行の高さ（画素）。次のどれかを超えたら高すぎる：
+ *   - 0.38 インチ
+ *   - ほかの行の低いほう（下から4分の1）の1.35倍（見出しの行が高い表や、1行おきにつながった表があるので、中央値でなく低いほう）
+ *   - 帯の中でいちばん低い行の1.35倍（行のとても低い様式では、つながっても 0.38 インチに届かない）
+ * 2026-12-17 に361件の489ページで測ると、合計の行は高くて 0.34 インチ・ほかの行の低いほうの 1.23 倍・帯の中の 1.10 倍で、
+ * 明細の行とつながれば低くても 0.44 インチになる
  */
 export function singleRows(
   band: readonly number[],
   others: readonly number[],
   dpi: number,
 ): boolean {
-  const sorted = [...others].sort((a, b) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)];
-  const limit = Math.min(MAX_ROW * dpi, median === undefined ? Infinity : median * MAX_ROW_RATIO);
+  const low = [...others].sort((a, b) => a - b)[Math.floor((others.length - 1) / 4)];
+  const limit = Math.min(
+    MAX_ROW * dpi,
+    (low ?? Infinity) * MAX_ROW_RATIO,
+    Math.min(...band) * MAX_ROW_RATIO,
+  );
   return band.length > 0 && band.every((h) => h <= limit);
+}
+
+/**
+ * 帯に入れる行の名前の欄に、名前らしいものが読めるか。reads は同じ欄の何通りかの読み。
+ * 汚れの読み違いで正しい行を止めないよう、どの読みでも3字以上か、どれかの読みで5字以上のときだけ、名前とみる
+ * （合計の行に使わない字だけを数える。「どれかで3字以上」だと、489ページのうち6ページを誤って止める）
+ */
+export function hasName(reads: readonly string[]): boolean {
+  const counts = reads.map(otherChars);
+  return Math.min(...counts) >= NAME_LIKE || Math.max(...counts) >= NAME_SURE;
 }
 
 /** ページの種類 */

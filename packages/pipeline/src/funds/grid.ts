@@ -30,7 +30,7 @@ import {
   DETAIL_HEADINGS,
   type GridPage,
   gridPage,
-  nameLike,
+  hasName,
   type RowRead,
   readRow,
   sectionOf,
@@ -233,8 +233,7 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
     let named = false;
     for (const r of picked) {
       const label = crop(s.text, labelOf(r));
-      if (nameLike(await line(legible(label, DPI), "6")) && nameLike(await line(label, "6")))
-        named = true;
+      if (hasName([await line(legible(label, DPI), "6"), await line(label, "6")])) named = true;
     }
     if (named) continue;
     const rect = { x: from.x, y: from.y, w: Math.max(from.w, to.w), h: to.y + to.h - from.y };
