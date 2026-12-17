@@ -10,6 +10,7 @@ import {
   type LocatedReport,
 } from "../src/build/funds.ts";
 import {
+  type RecheckChange,
   recheckFundReports,
   recheckNotes,
   recheckTargets,
@@ -330,16 +331,16 @@ describe("報告書が差し替わっていないかの確かめ", () => {
   });
 
   it("読み直しの頼みは、届出先と公表の回ごとにまとめる", () => {
-    const changed = (personId: string, year: number) => ({
+    const changed = (personId: string, year: number, change: RecheckChange = "replaced") => ({
       personId,
       year,
       kind: "changed" as const,
-      change: "replaced" as const,
+      change,
       detail: "x",
     });
     expect(
       rereadRequests(
-        [changed("m1", 2025), changed("m2", 2025), changed("m1", 2026)],
+        [changed("m1", 2025), changed("m2", 2025, "unresolved"), changed("m1", 2026, "listed")],
         orgs,
         (y) => `SS${y + 1}1127`,
       ),
@@ -348,9 +349,9 @@ describe("報告書が差し替わっていないかの確かめ", () => {
       {
         office: "minister",
         edition: "SS20261127",
-        items: [{ personId: "m2", change: "replaced" }],
+        items: [{ personId: "m2", change: "unresolved" }],
       },
-      { office: "prefecture", edition: "2026", items: [{ personId: "m1", change: "replaced" }] },
+      { office: "prefecture", edition: "2026", items: [{ personId: "m1", change: "listed" }] },
     ]);
   });
 
