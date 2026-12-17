@@ -1,9 +1,10 @@
 /**
- * 資金管理団体の収支報告書を読み取る（#78・docs/plan.md の決定事項31）。夜間の取り込みとは別に、定期公表のあとに運営者が動かす。
+ * 資金管理団体の収支報告書を読み取る（#78・docs/plan.md の決定事項31・43）。夜間の取り込みとは別に、定期公表のあとに運営者が動かす。
  *
  * 1. 届出先（総務大臣か、都道府県の選挙管理委員会か）の公表の一覧から、衆議院議員の資金管理団体の報告書の PDF を探す
  *    （探し方は届出先ごとに build/fund-offices.ts）
- * 2. PDF を取得し（data/raw には保存しない）、手元の OCR でページを見分け、その2・その13 と、その3〜その6 の合計の帯を作る
+ * 2. PDF を取得し（data/raw には保存しない）、手元で表の罫線を見つけて行ごとに OCR で読み、その2・その13 のページと、
+ *    その3〜その6 の合計の帯（小計・1件10万円未満・合計の行だけ）を作る（funds/grid.ts）
  * 3. Claude に送って読み、照合する。照合がすべて合ったものだけ数値を載せる
  * 4. PDF と画像は、読んだらすぐ消す。出典には URL とハッシュだけを残す
  *
@@ -24,30 +25,18 @@ import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
 import {
   type FundsClient,
-  type IncomeBand,
   readIncomeBands,
+  readSinglePage,
   readSummary,
+  type SinglePageResult,
   type SummaryRead,
   type Usage,
 } from "../funds/extract.ts";
-import { ocr, pageCount, renderPage } from "../funds/ocr.ts";
-import {
-  type BandRead,
-  bandRows,
-  chooseBandRead,
-  classifyPage,
-  findTotalBand,
-  type IncomeSection,
-} from "../funds/pages.ts";
-import { type IncomeBandRead, reconcile } from "../funds/reconcile.ts";
+import { type GridResult, prepareByGrid } from "../funds/grid.ts";
+import { pageCount, renderPage } from "../funds/ocr.ts";
+import type { IncomeSection } from "../funds/pages.ts";
+import { type IncomeBandRead, type Reconciled, reconcile } from "../funds/reconcile.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
-
-/** 見分けに使うページの上の部分（150dpi の A4 横は 1754×1240。その上 25%） */
-const TOP_CROP = { x: 0, y: 0, w: 1754, h: 310 };
-/** 帯を探すときに試す解像度（OCR の読み違いは解像度で変わる） */
-const BAND_DPIS = [200, 150, 250, 175, 300];
-/** その13 が見つからなかったときに読み直す、ページの上の部分（200dpi の A4 横は 2339×1654。その上 40%） */
-const TOP_RETRY = { dpi: 200, crop: { x: 0, y: 0, w: 2339, h: 660 } };
 
 /** 報告書の場所。見つからなければ、その理由 */
 export type LocatedReport =
@@ -146,60 +135,44 @@ function targets(ds: Dataset, ctx: FundsContext) {
     .map((org) => ({ org, done: done.has(org.id) }));
 }
 
-/** PDF からページを見分け、送る画像を作る */
-async function preparePages(pdf: string, dir: string) {
-  const pages = await pageCount(pdf);
-  let summary = 0;
-  let expenditure = 0;
-  const income: { page: number; section: IncomeSection }[] = [];
-  for (let p = 1; p <= pages; p++) {
-    const top = await ocr(await renderPage(pdf, p, 150, join(dir, `top-${p}`), TOP_CROP));
-    const k = classifyPage(top, p);
-    if (k.kind === "summary" && summary === 0) summary = p;
-    else if (k.kind === "income") income.push({ page: p, section: k.section });
-    else if (k.kind === "expenditure") {
-      expenditure = p;
-      break; // 支出の総括表より後ろ（支出の明細・資産等）は使わない
+/** Claude に送る総括表の画像の解像度。はじめの読みで照合が合わなければ、細かい画像でもう1回だけ読む */
+const READ_DPIS = [150, 220] as const;
+
+/**
+ * 送る画像を Claude に読ませ、照合する。はじめの読みで合わなければ、解像度を上げてもう1回だけ読む
+ * （数字の読み違いのため。どちらの読みも、照合がすべて合ったときだけ使う）。
+ * その13 のない報告書は、その2 だけで読む（funds/extract.ts の readSinglePage。value が null なら、支出の内訳が分からない）。
+ * onePage は、収入と支出の内訳がすべて その2 に載っていた（帯は送らない）
+ */
+async function readReport(client: FundsClient, pdf: string, dir: string, grid: GridResult) {
+  const usage: Usage = { inputTokens: 0, outputTokens: 0 };
+  const add = (u: Usage) => {
+    usage.inputTokens += u.inputTokens;
+    usage.outputTokens += u.outputTokens;
+  };
+  let read: { value: SummaryRead; check: Reconciled; onePage: boolean } | null = null;
+  for (const dpi of READ_DPIS) {
+    const page = async (n: number) =>
+      readFile(await renderPage(pdf, n, dpi, join(dir, `read-${n}-${dpi}`)));
+    const s: Omit<SinglePageResult, "sections"> & Partial<SinglePageResult> =
+      grid.expenditure > 0
+        ? await readSummary(client, await page(grid.summary), await page(grid.expenditure))
+        : await readSinglePage(client, await page(grid.summary));
+    add(s.usage);
+    if (!s.value) break;
+    const listed = s.sections ?? null;
+    let income: IncomeBandRead[] = [];
+    if (!listed && grid.bands.length > 0) {
+      const b = await readIncomeBands(client, grid.bands);
+      income = b.value;
+      add(b.usage);
     }
+    const check = reconcile(s.value, income, listed);
+    // 2回目も合わなければ、はじめの読みを記録する
+    if (!read || check.ok) read = { value: s.value, check, onePage: listed !== null };
+    if (check.ok) break;
   }
-  // その13 が見つからなければ、その2 より後ろのページの上の部分を、高い解像度で広く読み直す
-  if (expenditure === 0 && summary > 0)
-    for (let p = summary + 1; p <= pages && expenditure === 0; p++) {
-      const top = await ocr(
-        await renderPage(pdf, p, TOP_RETRY.dpi, join(dir, `retry-${p}`), TOP_RETRY.crop),
-      );
-      if (classifyPage(top, p).kind === "expenditure") expenditure = p;
-    }
-  const bands: IncomeBand[] = [];
-  const skipped: number[] = [];
-  for (const { page, section } of income.filter((x) => x.page > summary)) {
-    // 最初に帯が見つかった解像度で確かめを通れば、それを送る。通らなければ、ほかの解像度でも読み、
-    // 帯の位置が同じで、通らなかった行がどれも目印の行の読み違いと分かるときだけ送る（chooseBandRead）
-    const reads: (BandRead & { dpi: number; band: { y: number; h: number }; width: number })[] = [];
-    for (const dpi of BAND_DPIS) {
-      const full = await ocr(await renderPage(pdf, page, dpi, join(dir, `full-${page}-${dpi}`)));
-      const band = findTotalBand(full, section);
-      if (!band) continue;
-      const rows = bandRows(full, band);
-      reads.push({ dpi, band, width: full.width, top: band.y / full.height, rows });
-      if (reads.length === 1 && rows.every((r) => r.ok)) break;
-    }
-    const chosen = reads[chooseBandRead(reads) ?? -1];
-    if (!chosen) {
-      skipped.push(page);
-      continue;
-    }
-    const crop = { x: 0, y: chosen.band.y, w: chosen.width, h: chosen.band.h };
-    const png = await renderPage(
-      pdf,
-      page,
-      chosen.dpi,
-      join(dir, `total-${page}-${chosen.dpi}`),
-      crop,
-    );
-    bands.push({ page, section, total: await readFile(png) });
-  }
-  return { pages, summary, expenditure, income: income.map((x) => x.page), bands, skipped };
+  return { read, usage };
 }
 
 function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): FundReportValues {
@@ -239,7 +212,8 @@ export function pdfInfoOf(
     ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
     read: {
       summary: p.summary,
-      expenditure: p.expenditure,
+      // 支出が 0 円で、その13 の付いていない報告書では書かない
+      ...(p.expenditure > 0 ? { expenditure: p.expenditure } : {}),
       income: p.income,
       incomeBands: p.bandPages,
     },
@@ -343,69 +317,77 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         throw new Error(
           `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
         );
-      const prepared = await preparePages(pdf, dir);
-      const where = `${hit.note ?? ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れないか、帯に明細の行がかかるので送らない ${prepared.skipped.join(",")}）` : ""}`;
-      if (prepared.summary === 0 || prepared.expenditure === 0) {
-        const note = "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない";
-        reports.push({ ...base, status: "mismatch", sourceId, note });
+      const pages = await pageCount(pdf);
+      const grid = await prepareByGrid(pdf, pages, dir);
+      const bandPages = grid.bands.map((b) => b.page);
+      const skipped = grid.income.filter((p) => !bandPages.includes(p));
+      const where = `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${skipped.length > 0 ? `（合計の行が分からないので送らない ${skipped.join(",")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}`;
+      const mismatch = (note: string, more: Partial<FundReport & FundLog> = {}) => {
+        const { pdf: info, corrections, failedChecks, usage: u } = more;
+        const extra = corrections ? { corrections } : {};
+        reports.push({
+          ...base,
+          status: "mismatch",
+          sourceId,
+          note,
+          ...(info ? { pdf: info } : {}),
+          ...extra,
+        });
         sources.push(source);
-        log({ status: "mismatch", detail: `${note}。${where}` });
+        log({
+          status: "mismatch",
+          detail: `${note}。${where}`,
+          ...extra,
+          ...(failedChecks ? { failedChecks } : {}),
+          ...(u ? { usage: u } : {}),
+        });
+      };
+      if (grid.summary === 0) {
+        mismatch("その2（収支の総括表）のページを見分けられない");
+        continue;
+      }
+      if (grid.duplicates.length > 0) {
+        // 訂正の前と後の両方が付いているなど。どちらを使うか決められない
+        mismatch(`総括表（その2・その13）のページがほかにもある（${grid.duplicates.join("、")}）`);
         continue;
       }
       if (!ctx.client) {
-        log({ status: "dry-run", detail: where, sendable: prepared.skipped.length === 0 });
+        log({ status: "dry-run", detail: where, sendable: skipped.length === 0 });
         continue;
       }
-      const sono2 = await readFile(
-        await renderPage(pdf, prepared.summary, 150, join(dir, "sono2")),
-      );
-      const sono13 = await readFile(
-        await renderPage(pdf, prepared.expenditure, 150, join(dir, "sono13")),
-      );
-      const s = await readSummary(ctx.client, sono2, sono13);
-      let incomeRead: IncomeBandRead[] = [];
-      let u: Usage = s.usage;
-      if (prepared.bands.length > 0) {
-        const b = await readIncomeBands(ctx.client, prepared.bands);
-        incomeRead = b.value;
-        u = {
-          inputTokens: u.inputTokens + b.usage.inputTokens,
-          outputTokens: u.outputTokens + b.usage.outputTokens,
-        };
-      }
+      const { read, usage: u } = await readReport(ctx.client, pdf, dir, grid);
       usage.inputTokens += u.inputTokens;
       usage.outputTokens += u.outputTokens;
-      const r = reconcile(s.value, incomeRead);
+      if (!read) {
+        mismatch("その13（支出の総括表）のページを見分けられない", { usage: u });
+        continue;
+      }
+      const { value, check, onePage } = read;
       const pdfInfo = pdfInfoOf(hit, digest, {
-        ...prepared,
-        bandPages: prepared.bands.map((b) => b.page),
+        ...grid,
+        pages,
+        bandPages,
+        // 内訳がすべて その2 に載っている様式では、収入の内訳も支出の総括表も、そのページ
+        ...(onePage ? { expenditure: grid.summary, bandPages: [grid.summary] } : {}),
       });
-      const corrections =
-        s.value.corrections.length > 0 ? { corrections: s.value.corrections } : {};
-      sources.push(source);
-      if (r.ok && r.sections) {
-        const values = valuesOf(s.value, r.sections);
+      const corrections = value.corrections.length > 0 ? { corrections: value.corrections } : {};
+      if (check.ok && check.sections) {
+        const values = valuesOf(value, check.sections);
         reports.push({ ...base, status: "ok", sourceId, pdf: pdfInfo, values, ...corrections });
+        sources.push(source);
         log({ status: "ok", detail: where, values, ...corrections, usage: u });
       } else {
-        const failed = r.checks.filter((c) => !c.ok);
+        const failed = check.checks.filter((c) => !c.ok);
         const note = [
           failed.length > 0 ? `合わない式：${failed.map((c) => c.label).join("、")}` : "",
-          r.unreadable.length > 0 ? `読めない欄：${r.unreadable.join("、")}` : "",
-          prepared.skipped.length > 0
-            ? `帯を作れず送らなかったページ：${prepared.skipped.join("、")}`
+          check.unreadable.length > 0 ? `読めない欄：${check.unreadable.join("、")}` : "",
+          skipped.length > 0 && !onePage
+            ? `合計の行が分からず送らなかったページ：${skipped.join("、")}`
             : "",
         ]
           .filter(Boolean)
           .join("。");
-        reports.push({ ...base, status: "mismatch", sourceId, pdf: pdfInfo, note, ...corrections });
-        log({
-          status: "mismatch",
-          detail: `${note}。${where}`,
-          failedChecks: failed,
-          ...corrections,
-          usage: u,
-        });
+        mismatch(note, { pdf: pdfInfo, failedChecks: failed, usage: u, ...corrections });
       }
     } catch (e) {
       // 取得や読み取りに失敗したものは書かない（次に動かしたときに読み直す）

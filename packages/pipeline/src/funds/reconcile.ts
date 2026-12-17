@@ -35,7 +35,10 @@ function negatives(x: unknown, path: string[] = []): string[] {
   return [];
 }
 
-/** その3〜その6 の合計の帯の読み取り（どの項目かは、ページを見分けた OCR で決めたもの） */
+/**
+ * その3〜その6 の合計の帯の読み取り（どの項目かは、ページを見分けた OCR で決めたもの）。
+ * -1 は、その行がないか、欄が空欄（「この頁の小計」の行がない様式がある）
+ */
 export interface IncomeBandRead {
   section: IncomeSection;
   pageSubtotal: number;
@@ -43,7 +46,32 @@ export interface IncomeBandRead {
   total: number;
 }
 
-export function reconcile(s: SummaryRead, income: readonly IncomeBandRead[]): Reconciled {
+/**
+ * 1つの項目の合計（円）。決められなければ null。項目が何ページかにまたがるときは、ページの順に渡す。
+ *   - 合計の書かれたページが1つなら、その合計（0 と書かれたページは、合計を最後のページだけに書いた報告書の、途中のページとみる）
+ *   - 何ページかに書かれていれば、最後のページの合計が全部のページの和と同じならそれ（通しの合計）。どのページの合計も
+ *     そのページの分だけなら、その和
+ */
+export function sectionTotal(pages: readonly IncomeBandRead[]): number | null {
+  const part = (x: IncomeBandRead) => Math.max(0, x.pageSubtotal) + Math.max(0, x.under100k);
+  if (pages.some((x) => x.total < -1 || x.pageSubtotal < -1 || x.under100k < -1)) return null;
+  const written = pages.filter((x) => x.total >= 0);
+  const positive = written.filter((x) => x.total > 0);
+  if (written.length === 0) return null;
+  if (positive.length <= 1) return positive[0]?.total ?? 0;
+  const last = positive.at(-1)?.total ?? 0;
+  if (last === pages.reduce((n, x) => n + part(x), 0)) return last;
+  return positive.every((x) => x.total === part(x))
+    ? positive.reduce((n, x) => n + x.total, 0)
+    : null;
+}
+
+/** listed は、収入の (3)〜(6) が総括表のページに載っている様式（東京都の様式）のとき、その金額。あれば帯は使わない */
+export function reconcile(
+  s: SummaryRead,
+  income: readonly IncomeBandRead[],
+  listed: Record<IncomeSection, number> | null = null,
+): Reconciled {
   const checks: Check[] = [];
   const eq = (label: string, stated: number, computed: number | null) =>
     checks.push({
@@ -106,20 +134,22 @@ export function reconcile(s: SummaryRead, income: readonly IncomeBandRead[]): Re
     s.expenditureTotal >= 0 ? s.expenditureTotal : null,
   );
 
-  // 収入の (3)〜(6)：項目ごとに、合計 = ページの小計の和 + 1件10万円未満のもの
-  let sections: Record<IncomeSection, number> | null = { 3: 0, 4: 0, 5: 0, 6: 0 };
-  for (const n of [3, 4, 5, 6] as const) {
+  // 収入の (3)〜(6)：項目ごとに、合計 = ページの小計の和 + 1件10万円未満のもの（小計の行のない様式では、この式は確かめられない。
+  // 次の「本年の収入」の式で確かめる）
+  let sections: Record<IncomeSection, number> | null = listed ?? { 3: 0, 4: 0, 5: 0, 6: 0 };
+  for (const n of listed ? [] : ([3, 4, 5, 6] as const)) {
     const pages = income.filter((x) => x.section === n);
     if (pages.length === 0) continue;
-    const totals = pages.filter((x) => x.total !== -1);
-    const total = totals.at(-1)?.total ?? -2;
-    const under = pages.map((x) => x.under100k).filter((x) => x !== -1);
-    eq(
-      `(${n}) の合計 = この頁の小計 + 1件10万円未満のもの`,
-      total,
-      sum(...pages.map((x) => x.pageSubtotal), ...under),
-    );
-    if (totals.length !== 1 || total < 0) sections = null;
+    const total = sectionTotal(pages);
+    if (total === null || pages.every((x) => x.pageSubtotal !== -1)) {
+      const under = pages.map((x) => x.under100k).filter((x) => x !== -1);
+      eq(
+        `(${n}) の合計 = この頁の小計 + 1件10万円未満のもの`,
+        total ?? -2,
+        sum(...pages.map((x) => x.pageSubtotal), ...under),
+      );
+    }
+    if (total === null) sections = null;
     else if (sections) sections[n] = total;
   }
   eq(
