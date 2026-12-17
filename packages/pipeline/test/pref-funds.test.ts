@@ -381,7 +381,14 @@ describe("都道府県の届出先", () => {
   it("登録のない都道府県・年分は記録しない。一覧を取得できなければ例外にする（次に読み直す）", async () => {
     expect(await open([]).office.locate(org("架空会"), "")).toMatchObject({ kind: "unresolved" });
     const gone = site({ years: { 2025: { pages: [{ url: "https://a.example/gone.html" }] } } });
-    await expect(open([gone]).office.locate(org("架空会"), "")).rejects.toThrow("HTTP 404");
+    await expect(open([gone]).office.locate(org("架空会"), "")).rejects.toThrow(
+      "HTTP 404: https://a.example/gone.html",
+    );
+    // トップページにだけリンクする届出先では、一覧のページの URL を理由に出さない
+    const top = { ...gone, cite: { to: "top" as const, url: "https://a.example/" } };
+    await expect(open([top]).office.locate(org("架空会"), "")).rejects.toThrow(
+      "HTTP 404: （架空都選挙管理委員会の一覧のページ）",
+    );
   });
 
   it("対象は都道府県届出の団体だけ。都道府県を選べる", () => {

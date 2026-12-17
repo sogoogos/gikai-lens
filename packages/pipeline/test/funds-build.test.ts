@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import type Anthropic from "@anthropic-ai/sdk";
+import type { FundReport } from "@gikai-lens/schema";
 import { describe, expect, it, vi } from "vitest";
 import {
   buildFundReports,
@@ -13,6 +14,7 @@ import {
   recheckNotes,
   recheckTargets,
   recheckTurn,
+  rereadRequests,
 } from "../src/build/funds-recheck.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import type { SummaryRead } from "../src/funds/extract.ts";
@@ -188,12 +190,17 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     pages: 3,
     read: { summary: 2, expenditure: 3, income: [] },
   });
-  const report = (personId: string, year: number, sha: string | null) => ({
+  const report = (
+    personId: string,
+    year: number,
+    sha: string | null,
+    status: FundReport["status"] = "ok",
+  ): FundReport => ({
     id: `fund-report-${year}-fund-org-${personId}`,
     orgId: `fund-org-${personId}`,
     personId,
     year,
-    status: "ok" as const,
+    status,
     sourceId: "src-x",
     checkedOn: "2026-12-10",
     ...(sha ? { pdf: pdfOf(sha) } : {}),
@@ -206,74 +213,145 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     filedWith: prefCode ? { kind: "prefecture" as const, prefCode } : { kind: "minister" as const },
     sourceId: "src-x",
   });
+  const ids = (t: ReturnType<typeof recheckTargets>) =>
+    t.map((x) => `${x.org.personId}/${x.report.year}`);
 
-  it("いちばん新しい年分の、PDF を読んだ報告書だけを、届出先ごとにまとめて並べる", () => {
+  it("PDF を読んだ報告書と「見つからない」団体を、届出先ごとにまとめて並べる", () => {
     const data = {
       politicalOrganizations: [
         orgOf("m1", "13"),
         orgOf("m2", null),
         orgOf("m3", "01"),
+        orgOf("m4", "13"),
+        orgOf("m5", "23"),
         orgOf("m10", null),
       ],
       fundReports: [
         report("m1", 2025, "a"),
         report("m1", 2024, "b"),
         report("m2", 2025, "c"),
-        report("m3", 2025, null),
+        // 総括表のページを見分けられなかった団体は、比べるハッシュがない
+        report("m3", 2025, null, "mismatch"),
+        report("m4", 2025, null, "not-found"),
+        report("m5", 2025, null, "not-collected"),
         report("m10", 2025, "d"),
       ],
     };
-    expect(recheckTargets(data, null).map((t) => t.org.personId)).toEqual(["m2", "m10", "m1"]);
+    expect(ids(recheckTargets(data, null, null))).toEqual([
+      "m2/2025",
+      "m10/2025",
+      "m1/2025",
+      "m4/2025",
+    ]);
   });
 
-  it("30日で、全部を1回ずつ確かめる。1日の数はほぼ同じ", () => {
-    const ids = Array.from({ length: 365 }, (_, i) => `m${i + 1}`);
+  it("次の年分を読み始めても、画面に出している年分を確かめ続ける", () => {
     const data = {
-      politicalOrganizations: ids.map((id) => orgOf(id, null)),
-      fundReports: ids.map((id) => report(id, 2025, "a")),
+      politicalOrganizations: [orgOf("m1", null), orgOf("m2", null)],
+      fundReports: [
+        report("m1", 2024, "x"),
+        report("m1", 2025, "a"),
+        report("m2", 2025, "b"),
+        report("m1", 2026, "c"),
+      ],
+    };
+    expect(ids(recheckTargets(data, 2025, null))).toEqual(["m1/2025", "m2/2025", "m1/2026"]);
+  });
+
+  it("30日で、全部を1回ずつ確かめる。1日の数はほぼ同じで、届出先はまとまっている", () => {
+    const people = Array.from({ length: 365 }, (_, i) => `m${i + 1}`);
+    const pref = (i: number) => String((i % 40) + 1).padStart(2, "0");
+    const data = {
+      politicalOrganizations: people.map((id, i) => orgOf(id, pref(i))),
+      fundReports: people.map((id) => report(id, 2025, "a")),
     };
     const days = Array.from({ length: 30 }, (_, i) =>
       new Date(Date.UTC(2026, 11, 20 + i)).toISOString().slice(0, 10),
     );
-    const perDay = days.map((d) => recheckTargets(data, recheckTurn(d)).map((t) => t.org.personId));
-    expect(perDay.flat().sort()).toEqual([...ids].sort());
-    expect(Math.max(...perDay.map((x) => x.length))).toBeLessThanOrEqual(13);
-    expect(Math.min(...perDay.map((x) => x.length))).toBeGreaterThanOrEqual(12);
+    const perDay = days.map((d) => recheckTargets(data, null, recheckTurn(d)));
+    expect(
+      perDay
+        .flat()
+        .map((t) => t.org.personId)
+        .sort(),
+    ).toEqual([...people].sort());
+    for (const day of perDay) {
+      expect([12, 13]).toContain(day.length);
+      // 1つの都道府県に9〜10団体あるので、1晩に読む一覧は3都道府県まで
+      const prefs = new Set(day.map((t) => JSON.stringify(t.org.filedWith)));
+      expect(prefs.size).toBeLessThanOrEqual(3);
+    }
   });
 
-  const check = (sha: string, hit: LocatedReport, respond = () => new Response(BODY)) =>
-    recheckFundReports([{ org: orgOf("m1", "13"), report: report("m1", 2025, sha) }], {
+  const check = (
+    was: FundReport,
+    hit: LocatedReport,
+    respond = () => new Response(BODY),
+    org = orgOf("m1", "13"),
+  ) =>
+    recheckFundReports([{ org, report: was }], {
       fetcher: fetcher(respond),
       officeOf: async () => office(hit),
       personName: () => "架空 一郎",
     });
   const found = { kind: "found" as const, pdfUrl: PDF_URL, source, notLinked: true as const };
+  const orgs = { politicalOrganizations: [orgOf("m1", "13"), orgOf("m2", null)] };
 
-  it("同じ PDF なら何も知らせない。違えば、読み直し方を知らせる", async () => {
-    const data = { politicalOrganizations: [orgOf("m1", "13")] };
-    const same = await check(sha256(BODY), found);
-    expect(same).toEqual([{ personId: "m1", kind: "same" }]);
-    expect(recheckNotes(same, data, () => "架空 一郎")).toEqual([]);
-    const changed = await check("0".repeat(64), {
+  it("同じ PDF なら何も知らせない。違えば、PDF の URL を出さずに知らせる", async () => {
+    const same = await check(report("m1", 2025, sha256(BODY)), found);
+    expect(same).toEqual([{ personId: "m1", year: 2025, kind: "same" }]);
+    expect(recheckNotes(same, orgs, () => "架空 一郎")).toEqual([]);
+    expect(rereadRequests(same, orgs, () => null)).toEqual([]);
+    const changed = await check(report("m1", 2025, "0".repeat(64)), {
       ...found,
       note: "一覧に「令和8年12月1日訂正」とある。",
     });
-    const [note] = recheckNotes(changed, data, () => "架空 一郎");
+    const [note] = recheckNotes(changed, orgs, () => "架空 一郎");
     expect(note).toContain(
-      "PDF が、2026-12-10 に読んだものと違う（一覧に「令和8年12月1日訂正」とある）",
+      "m1の会（2025年分）：PDF が、2026-12-10 に読んだものと違う（一覧に「令和8年12月1日訂正」とある）",
     );
-    expect(note).toContain("office を prefecture、only を m1、redo をオン");
     expect(note).not.toContain(PDF_URL);
   });
 
+  it("読み直しの頼みは、届出先と公表の回ごとにまとめる", () => {
+    const changed = (personId: string, year: number) => ({
+      personId,
+      year,
+      kind: "changed" as const,
+      detail: "x",
+    });
+    expect(
+      rereadRequests(
+        [changed("m1", 2025), changed("m2", 2025), changed("m1", 2026)],
+        orgs,
+        (y) => `SS${y + 1}1127`,
+      ),
+    ).toEqual([
+      { office: "prefecture", edition: "2025", personIds: ["m1"] },
+      { office: "minister", edition: "SS20261127", personIds: ["m2"] },
+      { office: "prefecture", edition: "2026", personIds: ["m1"] },
+    ]);
+  });
+
+  it("「見つからない」団体の報告書が載ったら知らせる。まだなければ知らせない", async () => {
+    const was = report("m1", 2025, null, "not-found");
+    expect(await check(was, found)).toMatchObject([
+      { kind: "changed", detail: "一覧になかった報告書が載った" },
+    ]);
+    const absent = { kind: "absent" as const, status: "not-found" as const, source, note: "x" };
+    expect(await check(was, absent)).toMatchObject([{ kind: "same" }]);
+  });
+
   it("一覧からなくなったら知らせる。取得できなければ、変わったとは言わない", async () => {
-    const gone = await check("a", { kind: "unresolved", detail: "見つからない" });
+    const was = report("m1", 2025, "a");
+    const gone = await check(was, { kind: "unresolved", detail: "見つからない" });
     expect(gone).toMatchObject([
       { kind: "changed", detail: expect.stringContaining("見つからない") },
     ]);
-    const failed = await check("a", found, () => new Response("", { status: 503 }));
+    const failed = await check(was, found, () => new Response("", { status: 503 }));
     expect(failed).toMatchObject([{ kind: "failed" }]);
-    const [note] = recheckNotes(failed, { politicalOrganizations: [orgOf("m1", "13")] }, () => "x");
+    expect(rereadRequests(failed, orgs, () => null)).toEqual([]);
+    const [note] = recheckNotes(failed, orgs, () => "x");
     expect(note).toContain("確かめられなかった");
     expect(note).not.toContain(PDF_URL);
   });

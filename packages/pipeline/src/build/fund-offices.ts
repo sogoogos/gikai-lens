@@ -137,9 +137,20 @@ export function prefectureOffice(args: {
     const load = async () => {
       const rows: PrefRow[] = [];
       for (const page of site.years[year]?.pages ?? []) {
-        const got = await obtain(args.fetcher, args.repoRoot, page.url);
-        const list = parsePrefFundsPage(decodePrefPage(got.body), page, year);
-        for (const r of list.rows) rows.push({ ...r, pageUrl: page.url, pageName: list.pageName });
+        try {
+          const got = await obtain(args.fetcher, args.repoRoot, page.url);
+          const list = parsePrefFundsPage(decodePrefPage(got.body), page, year);
+          for (const r of list.rows)
+            rows.push({ ...r, pageUrl: page.url, pageName: list.pageName });
+        } catch (e) {
+          // 理由は Pull Request の本文に出る。トップページにだけリンクする届出先では、一覧のページの URL を除く
+          const detail = e instanceof Error ? e.message : String(e);
+          throw new Error(
+            site.cite.to === "top"
+              ? detail.replaceAll(page.url, `（${publisherOf(site.prefCode)}の一覧のページ）`)
+              : detail,
+          );
+        }
       }
       return rows;
     };
