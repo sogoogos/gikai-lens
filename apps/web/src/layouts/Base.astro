@@ -12,7 +12,7 @@ import Header from "../components/Header.astro";
 import SampleBanner from "../components/SampleBanner.astro";
 import Seo, { type Crumb } from "../components/Seo.astro";
 import ShareMenu from "../components/ShareMenu.astro";
-import { analyticsEnabled } from "../lib/data.ts";
+import { analyticsEnabled, isSample } from "../lib/data.ts";
 import type { PageSearchEntry } from "../lib/search-titles.ts";
 
 interface Props {
@@ -41,7 +41,7 @@ interface Props {
   searchEntry?: PageSearchEntry;
   /**
    * 「共有」のボタンを出す（#172）。title は共有の文に使う題名（省略時はページの題名）、params は共有する URL に残す条件。
-   * 政治資金の金額は、題名に入れない（決定事項42）
+   * 政治資金の金額は、題名に入れない（決定事項42）。サンプルデータのビルドでは出さない（架空の議員が、本番の URL で共有されるため）
    */
   share?: boolean | { title?: string; params?: readonly string[] };
 }
@@ -55,7 +55,7 @@ const {
   share = false,
   ...seo
 } = Astro.props;
-const shareOptions = share === true ? {} : share;
+const shareOptions = isSample ? false : share === true ? {} : share;
 ---
 
 <!doctype html>
@@ -109,7 +109,7 @@ const shareOptions = share === true ? {} : share;
 </html>
 
 <style>
-  /* パンくずの右に「共有」。パンくずが長いときは、その中で折り返す */
+  /* パンくずの右に「共有」。パンくずが長いときは、その中で折り返す。ボタンの下の余白は打ち消し、行の高さを変えない */
   .page-top {
     display: flex;
     align-items: flex-start;
@@ -117,6 +117,6 @@ const shareOptions = share === true ? {} : share;
     gap: 12px;
   }
   .page-top > :global(.share) {
-    margin: 4px -10px 0 0;
+    margin: 4px -10px -10px 0;
   }
 </style>

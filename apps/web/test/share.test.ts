@@ -42,6 +42,8 @@ describe("共有する URL", () => {
       `${base}?kaiha=a,b`,
     );
     expect(shareUrl(`${base}#main`, "?fbclid=abc")).toBe(base);
+    // もとの URL に付いていても外す
+    expect(shareUrl(`${base}?fbclid=abc&kaiha=z`, "?kaiha=a", ["kaiha"])).toBe(`${base}?kaiha=a`);
   });
   it("条件が空なら付けない。順番は決めた順", () => {
     expect(shareUrl(base, "?b=&a=1", ["a", "b"])).toBe(`${base}?a=1`);

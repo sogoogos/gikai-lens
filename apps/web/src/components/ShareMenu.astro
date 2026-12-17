@@ -79,6 +79,8 @@ const url = new URL(path, siteConfig.siteUrl).href;
       }
     };
 
+    // 押すとすぐ端末の共有の画面が開く端末では、「折りたたみ」ではなく、ふつうのボタンとして読み上げる
+    if (canShare && isTouch()) summary.setAttribute("role", "button");
     copy.hidden = false;
     native.hidden = !canShare;
 
@@ -100,7 +102,7 @@ const url = new URL(path, siteConfig.siteUrl).href;
         status.textContent = "コピーしました";
       } catch {
         // コピーを許していないブラウザでは、選んで写せるように URL を出す
-        status.textContent = link;
+        status.textContent = `コピーできませんでした。この URL を選んで写してください：${link}`;
       }
     });
     native.addEventListener("click", async () => {
@@ -110,6 +112,10 @@ const url = new URL(path, siteConfig.siteUrl).href;
       if (e.key !== "Escape" || !root.open) return;
       root.open = false;
       summary.focus();
+    });
+    // 欄の外へ進んだら閉じる
+    root.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && !root.contains(e.relatedTarget)) root.open = false;
     });
     document.addEventListener("click", (e) => {
       if (root.open && e.target instanceof Node && !root.contains(e.target)) root.open = false;
