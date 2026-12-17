@@ -4,7 +4,7 @@
  *
  *   pnpm data:funds-recheck [--data data/normalized] [--all | --only m1,m5] [--notes 注意.md] [--out 結果.json]
  *
- * --out：読み直しの頼み（届出先・公表の回・議員の ID）を書き出す。夜間のワークフローが Issue にする
+ * --out：読み直しの頼み（届出先・公表の回・議員の ID・変わり方）を書き出す。夜間のワークフローが Issue にする
  * --notes：確かめてほしいことを、ファイルのうしろに足す（夜間の取り込みの Pull Request の本文になる）
  * --all：その日の分だけでなく、全部を確かめる
  */
@@ -69,9 +69,12 @@ const publicationOf = (year: number) =>
     .find((p) => p !== null) ?? null;
 
 const offices = new Map<string, Promise<FundsOffice>>();
+/** 夜間のジョブの時間にかからないように、新しく確かめ始めるのはこの時間まで（全部を確かめるときは止めない） */
+const deadline = Date.now() + 15 * 60_000;
 const results = await recheckFundReports(targets, {
   fetcher,
   personName,
+  timeUp: () => !args.all && Date.now() > deadline,
   officeOf: (org, year) => {
     const key = `${org.filedWith.kind}-${year}`;
     const open = async () => {

@@ -115,7 +115,8 @@ jobs:
       # 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないか（団体の訂正）を確かめる。毎晩12件ほどずつ、30日で
       # 1回りする。PDF はハッシュを比べるためだけに取得し、残さない。Claude の API は使わない（費用はかからない）。
       # 変わっていれば、次のジョブが Issue で知らせる（Pull Request の本文は毎晩作り直すので、そこだけだと見落とすと消える）。
-      # 応答のないサイトがあっても、ジョブの上限の時間にかからないように、20分で打ち切る（打ち切っても取り込みは続ける）
+      # 応答のないサイトがあっても、ジョブの上限の時間にかからないように、15分を過ぎたら新しく確かめ始めず、20分で打ち切る
+      # （打ち切っても取り込みは続ける）
       - name: 収支報告書が差し替わっていないかを確かめる
         run: |
           # 中身がワークフローのコマンド（::error:: など）として読まれないように、出すあいだはコマンドを止める
@@ -225,7 +226,8 @@ jobs:
           gh issue create --title "$title" --body-file "$RUNNER_TEMP/funds-issue.md" || echo "::warning::Issue を作れませんでした"
 
       # 読み取り済みの収支報告書が差し替わっていれば、Issue で知らせる。開いている Issue があれば、そこにコメントを足す。
-      # 取り込みのジョブの結果は、届出先・公表の回・議員の ID の形が合うものだけを使い、文はここで作る
+      # 取り込みのジョブの結果は、届出先・公表の回・議員の ID・変わり方の形が合うものだけを使い、文はここで作る。
+      # 氏名は、main のデータ（取り込みに使ったコミット）から読む
       - name: 収支報告書の差し替えを知らせる
         env:
           GH_TOKEN: ${{ github.token }}
@@ -234,10 +236,11 @@ jobs:
           f="$RUNNER_TEMP/out/funds-recheck.json"
           [ -f "$f" ] || exit 0
           if ! rows=$(jq -r '.changed[]
-              | select((.office == "minister" and (.edition | test("^SS[0-9]{8}$")))
-                  or (.office == "prefecture" and (.edition | test("^20[0-9]{2}$"))))
-              | select(.personIds | (length > 0 and all(test("^m[0-9]+$"))))
-              | [.office, .edition, (.personIds | join(","))] | @tsv' "$f"); then
+              | select((.office == "minister" and (.edition | test("\\ASS[0-9]{8}\\z")))
+                  or (.office == "prefecture" and (.edition | test("\\A20[0-9]{2}\\z"))))
+              | select(.items | (length > 0 and all((.personId | test("\\Am[0-9]+\\z"))
+                  and (.change | IN("replaced", "unresolved", "listed")))))
+              | [.office, .edition, (.items | map(.personId) | join(",")), (.items | map(.change) | join(","))] | @tsv' "$f"); then
             echo "::warning::差し替えの結果を読めませんでした"
             exit 0
           fi
@@ -245,10 +248,19 @@ jobs:
           title="収支報告書の差し替えを読み直す"
           {
             echo "読み取り済みの収支報告書が、届出先のサイトで変わっているのを、夜間の取り込みで見つけました（団体が訂正を届け出たときなど）。いまのデータは、前に読んだ報告書のものです。"
-            while IFS=$'\t' read -r office edition ids; do
+            while IFS=$'\t' read -r office edition ids changes; do
               echo
-              for id in ${ids//,/ }; do
-                echo "- $(jq -r '.name.value // "（氏名なし）"' "data/normalized/people/${id}.json")（${id}）"
+              IFS=, read -ra id_list <<< "$ids"
+              IFS=, read -ra change_list <<< "$changes"
+              for i in "${!id_list[@]}"; do
+                id=${id_list[$i]}
+                name=$(git show "HEAD:data/normalized/people/${id}.json" 2>/dev/null | jq -r '.name.value // empty')
+                case "${change_list[$i]}" in
+                  replaced) what="報告書の PDF が差し替わっている" ;;
+                  listed) what="公表の一覧になかった報告書が載った" ;;
+                  unresolved) what="公表の一覧で報告書を決められなくなった。読み直す前に、一覧を確かめる（都道府県の分は \`packages/pipeline/src/sources/pref-funds.ts\` の登録を直す）" ;;
+                esac
+                echo "- ${name:-（氏名なし）}（${id}）：${what}"
               done
               echo
               echo "Actions の「政治資金の取り込み」を、次の入力で起動すると読み直します（1件およそ 0.002 ドル）。"

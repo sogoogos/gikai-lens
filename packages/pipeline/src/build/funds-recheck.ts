@@ -13,10 +13,16 @@ import { errorDetail, type FundsOffice, type LocatedReport } from "./funds.ts";
 /** 全部の報告書を、この日数で1回りする */
 export const RECHECK_DAYS = 30;
 
+/**
+ * 変わり方（Issue に書く文は、夜間のワークフローで決める）。
+ * replaced：PDF が差し替わっている。unresolved：一覧で報告書を決められなくなった（読み直す前に登録を確かめる）。
+ * listed：一覧になかった報告書が載った
+ */
+export type RecheckChange = "replaced" | "unresolved" | "listed";
+
 export type RecheckResult = { personId: string; year: number } & (
   | { kind: "same" }
-  /** 差し替わっている・一覧からなくなった・なかった報告書が載った */
-  | { kind: "changed"; detail: string }
+  | { kind: "changed"; change: RecheckChange; detail: string }
   | { kind: "failed"; detail: string }
 );
 
@@ -67,11 +73,17 @@ export async function recheckFundReports(
     /** 届出先の一覧を開く（1回の実行で1度だけ） */
     officeOf: (org: PoliticalOrganization, year: number) => Promise<FundsOffice>;
     personName: (personId: string) => string;
+    /** 時間が来たら true。残りは確かめずに終わる（それまでに確かめた分は知らせる） */
+    timeUp?: () => boolean;
   },
 ): Promise<RecheckResult[]> {
   const out: RecheckResult[] = [];
   for (const { org, report } of targets) {
     const of = { personId: org.personId, year: report.year };
+    if (args.timeUp?.()) {
+      out.push({ ...of, kind: "failed", detail: "時間が足りず、確かめていない" });
+      continue;
+    }
     let hit: LocatedReport | null = null;
     try {
       const office = await args.officeOf(org, report.year);
@@ -79,7 +91,7 @@ export async function recheckFundReports(
       if (report.status === "not-found" && hit.kind !== "unresolved") {
         out.push(
           hit.kind === "found"
-            ? { ...of, kind: "changed", detail: "一覧になかった報告書が載った" }
+            ? { ...of, kind: "changed", change: "listed", detail: "一覧になかった報告書が載った" }
             : { ...of, kind: "same" },
         );
         continue;
@@ -88,6 +100,7 @@ export async function recheckFundReports(
         out.push({
           ...of,
           kind: "changed",
+          change: "unresolved",
           detail: `一覧で報告書を決められなくなった（${hit.kind === "absent" ? hit.note : hit.detail}）`,
         });
         continue;
@@ -100,6 +113,7 @@ export async function recheckFundReports(
           : {
               ...of,
               kind: "changed",
+              change: "replaced",
               detail: `PDF が、${report.checkedOn} に読んだものと違う${hit.note ? `（${hit.note.replace(/。$/, "")}）` : ""}`,
             },
       );
@@ -117,7 +131,7 @@ export interface RereadRequest {
   office: "minister" | "prefecture";
   /** minister は定期公表の回（SS20261127）、prefecture は年分（2025） */
   edition: string;
-  personIds: string[];
+  items: { personId: string; change: RecheckChange }[];
 }
 
 export function rereadRequests(
@@ -133,8 +147,8 @@ export function rereadRequests(
     if (r.kind !== "changed" || !office) continue;
     const edition = office === "minister" ? (publicationOf(r.year) ?? "") : String(r.year);
     const key = `${office} ${edition}`;
-    const request = out.get(key) ?? { office, edition, personIds: [] };
-    request.personIds.push(r.personId);
+    const request = out.get(key) ?? { office, edition, items: [] };
+    request.items.push({ personId: r.personId, change: r.change });
     out.set(key, request);
   }
   return [...out.values()];

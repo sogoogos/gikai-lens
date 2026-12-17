@@ -306,6 +306,7 @@ describe("報告書が差し替わっていないかの確かめ", () => {
       ...found,
       note: "一覧に「令和8年12月1日訂正」とある。",
     });
+    expect(changed).toMatchObject([{ change: "replaced" }]);
     const [note] = recheckNotes(changed, orgs, () => "架空 一郎");
     expect(note).toContain(
       "m1の会（2025年分）：PDF が、2026-12-10 に読んだものと違う（一覧に「令和8年12月1日訂正」とある）",
@@ -313,11 +314,27 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     expect(note).not.toContain(PDF_URL);
   });
 
+  it("時間が来たら残りは確かめず、それまでに確かめた分は返す", async () => {
+    const t = { org: orgOf("m1", "13"), report: report("m1", 2025, "0".repeat(64)) };
+    let n = 0;
+    const results = await recheckFundReports([t, t], {
+      fetcher: fetcher(() => new Response(BODY)),
+      officeOf: async () => office(found),
+      personName: () => "架空 一郎",
+      timeUp: () => n++ > 0,
+    });
+    expect(results).toMatchObject([
+      { kind: "changed" },
+      { kind: "failed", detail: "時間が足りず、確かめていない" },
+    ]);
+  });
+
   it("読み直しの頼みは、届出先と公表の回ごとにまとめる", () => {
     const changed = (personId: string, year: number) => ({
       personId,
       year,
       kind: "changed" as const,
+      change: "replaced" as const,
       detail: "x",
     });
     expect(
@@ -327,16 +344,20 @@ describe("報告書が差し替わっていないかの確かめ", () => {
         (y) => `SS${y + 1}1127`,
       ),
     ).toEqual([
-      { office: "prefecture", edition: "2025", personIds: ["m1"] },
-      { office: "minister", edition: "SS20261127", personIds: ["m2"] },
-      { office: "prefecture", edition: "2026", personIds: ["m1"] },
+      { office: "prefecture", edition: "2025", items: [{ personId: "m1", change: "replaced" }] },
+      {
+        office: "minister",
+        edition: "SS20261127",
+        items: [{ personId: "m2", change: "replaced" }],
+      },
+      { office: "prefecture", edition: "2026", items: [{ personId: "m1", change: "replaced" }] },
     ]);
   });
 
   it("「見つからない」団体の報告書が載ったら知らせる。まだなければ知らせない", async () => {
     const was = report("m1", 2025, null, "not-found");
     expect(await check(was, found)).toMatchObject([
-      { kind: "changed", detail: "一覧になかった報告書が載った" },
+      { kind: "changed", change: "listed", detail: "一覧になかった報告書が載った" },
     ]);
     const absent = { kind: "absent" as const, status: "not-found" as const, source, note: "x" };
     expect(await check(was, absent)).toMatchObject([{ kind: "same" }]);
@@ -346,7 +367,7 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     const was = report("m1", 2025, "a");
     const gone = await check(was, { kind: "unresolved", detail: "見つからない" });
     expect(gone).toMatchObject([
-      { kind: "changed", detail: expect.stringContaining("見つからない") },
+      { kind: "changed", change: "unresolved", detail: expect.stringContaining("見つからない") },
     ]);
     const failed = await check(was, found, () => new Response("", { status: 503 }));
     expect(failed).toMatchObject([{ kind: "failed" }]);
