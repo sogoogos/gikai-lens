@@ -41,6 +41,7 @@ for (const m of members) c.add(...memberRowSourceIds(m, null));
 ---
 
 <EntityPage
+  share={!pending}
   title={pending ? `${chamber.name}議員の一覧（準備中）｜議会レンズ` : `${chamber.name}議員の一覧（${members.length}人）｜議会レンズ`}
   description={pending ? `${memberDataPending(chamber)}。` : `${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
   breadcrumbs={[
