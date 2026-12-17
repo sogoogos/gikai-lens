@@ -194,8 +194,10 @@ export function sampleFunds(
         ...base,
         status: "mismatch",
         sourceId: input.sourceIds.reports,
-        pdf,
-        note: "本年の収入の内訳の合計が合わない（サンプル）",
+        // 総括表のページを見分けられなかった団体は、金額を読んでいないので、報告書の情報（pdf）がない
+        ...(i % 20 === 3
+          ? { pdf, note: "本年の収入の内訳の合計が合わない（サンプル）" }
+          : { note: "総括表のページを見分けられない（サンプル）" }),
       });
       return;
     }

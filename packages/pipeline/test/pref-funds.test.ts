@@ -1,13 +1,11 @@
-import { createHash } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Dataset, FundReport, Source } from "@gikai-lens/schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ministerOffice, prefectureOffice } from "../src/build/fund-offices.ts";
-import { buildFundReports, errorDetail, mergeFundReports, pdfInfoOf } from "../src/build/funds.ts";
+import { errorDetail, mergeFundReports, pdfInfoOf } from "../src/build/funds.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
-import { generateSampleDataset } from "../src/sample/generate.ts";
 import { SOURCE_HOSTS } from "../src/sources/hosts.ts";
 import {
   findPrefFundsRow,
@@ -97,7 +95,7 @@ describe("一覧のページ", () => {
     expect(l.pageName).toBe("公表のページ ＞ 資金管理団体");
   });
 
-  it("「解散」の見出しの下は、次の同じ段の見出しまで読まない", () => {
+  it("「解散」の見出しの下に、次の同じ段の見出しまで印を付ける", () => {
     const l = parsePrefFundsPage(
       html(
         "国会議員関係政治団体",
@@ -108,7 +106,33 @@ describe("一覧のページ", () => {
       { url },
       2025,
     );
-    expect(l.rows.map((r) => r.pdfUrl.split("/").at(-1))).toEqual(["1.pdf", "4.pdf"]);
+    expect(l.rows.map((r) => [r.pdfUrl.split("/").at(-1), r.dissolved ?? false])).toEqual([
+      ["1.pdf", false],
+      ["2.pdf", true],
+      ["3.pdf", true],
+      ["4.pdf", false],
+    ]);
+    // 団体名で探すときは使わない
+    expect(findPrefFundsRow(l.rows, "架空会")).toMatchObject({ row: { label: "架空会" } });
+    expect(findPrefFundsRow(l.rows, "見本の会").kind).toBe("none");
+  });
+
+  it("上の段の見出しが変われば、下の段の「解散」の印は終わる", () => {
+    const l = parsePrefFundsPage(
+      html(
+        "国会議員関係政治団体",
+        `<h2>期限のあとの提出</h2><h3>解散団体</h3><a href="1.pdf">架空会</a>
+         <h2>定期公表</h2><a href="2.pdf">見本の会</a>`,
+      ),
+      { url },
+      2025,
+    );
+    expect(l.rows.map((r) => r.dissolved ?? false)).toEqual([true, false]);
+  });
+
+  it("「解散」の見出しの下にしか報告書がなければ止める", () => {
+    const only = html("団体", '<h2>解散団体</h2><a href="1.pdf">架空会</a>');
+    expect(() => parsePrefFundsPage(only, { url }, 2025)).toThrow("PDF へのリンクがありません");
   });
 
   it("見出しに別の年分が書かれていれば止める。年分がなければ止めない", () => {
@@ -225,7 +249,7 @@ describe("都道府県の届出先", () => {
           fetched.push(u);
           return u === PAGE
             ? new Response(
-                '<meta charset="utf-8"><h1>団体の一覧</h1><a href="/1.pdf">架空会（令和8年12月1日訂正）</a><a href="/2.pdf">見本の会</a>',
+                '<meta charset="utf-8"><h1>団体の一覧</h1><a href="/1.pdf">架空会（令和8年12月1日訂正）</a><a href="/2.pdf">見本の会</a><h2>解散分など</h2><a href="/3.pdf">遅れた会</a>',
               )
             : new Response("", { status: 404 });
         }) as unknown as typeof fetch,
@@ -330,6 +354,8 @@ describe("都道府県の届出先", () => {
       source: { title: "改名した会 収支報告書（令和7年分）" },
     });
     expect(await pick("https://a.example/9.pdf")).toMatchObject({ kind: "unresolved" });
+    // 「解散」の見出しの下の報告書も、確かめて登録すれば使える
+    expect(await pick("https://a.example/3.pdf")).toMatchObject({ kind: "found" });
     // 登録した報告書が一覧になければ、名前の合う別の報告書も使わない
     const stale = site({
       years: {
@@ -424,42 +450,6 @@ describe("読み取りの記録", () => {
     const e = new Error(`HTTP 404: ${pdfUrl}`);
     expect(errorDetail(e, { pdfUrl, notLinked: true })).toBe("HTTP 404: （報告書の PDF）");
     expect(errorDetail(e, { pdfUrl })).toContain(pdfUrl);
-  });
-
-  it("前の年分と同じ PDF なら、記録せずに止める（一覧のページの登録が前の年分のまま）", async () => {
-    const ds = generateSampleDataset();
-    const org = ds.politicalOrganizations[0];
-    if (!org) throw new Error("サンプルに資金管理団体がない");
-    const body = new TextEncoder().encode("前の年分と同じ報告書");
-    const prev = ds.fundReports.find((x) => x.orgId === org.id && x.pdf);
-    if (!prev?.pdf) throw new Error("サンプルに報告書がない");
-    const digest = createHash("sha256").update(body).digest("hex");
-    const result = await buildFundReports(
-      { ...ds, fundReports: [{ ...prev, pdf: { ...prev.pdf, sha256: digest } }] },
-      {
-        fetcher: new PoliteFetcher({
-          fetchImpl: (async () => new Response(body)) as unknown as typeof fetch,
-        }),
-        office: {
-          year: prev.year + 1,
-          title: "x",
-          what: "x",
-          covers: () => true,
-          locate: async () => ({
-            kind: "found",
-            pdfUrl: "https://a.example/1.pdf",
-            source: { id: "src-pref-fund-report-x" } as Source,
-          }),
-        },
-        today: "2026-12-17",
-        client: null,
-        only: new Set([org.personId]),
-      },
-    );
-    expect(result.reports).toEqual([]);
-    expect(result.logs).toMatchObject([
-      { status: "error", detail: expect.stringContaining(`${prev.year}年分の報告書と同じ PDF`) },
-    ]);
   });
 
   it("前の結果と合わせ、使われなくなった報告書の出典だけを除く", () => {

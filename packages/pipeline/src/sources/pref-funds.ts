@@ -632,6 +632,8 @@ export interface PrefFundsRow {
   pdfUrl: string;
   /** かっこ書きのうち、訂正のこと（「令和8年12月1日訂正」）。サイトに書かれているまま */
   correction?: string;
+  /** 「解散」の見出しの下にある（団体名で探すときは使わない。運営者が確かめて登録した picks だけが使う） */
+  dissolved?: true;
 }
 
 export interface PrefFundsList {
@@ -690,7 +692,7 @@ const orgKey = (name: string) =>
 
 /**
  * 一覧のページを読む。PDF へのリンクが1つもなければ止める（ページの作りが変わったとき）。
- * 「解散」の見出しの下は読まない（定期公表の報告書とは別の、解散したときの報告書が並ぶ）
+ * 「解散」の見出しの下には印を付ける（定期公表の報告書とは別の、解散したときの報告書が並ぶ）
  */
 export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: number): PrefFundsList {
   const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
@@ -716,7 +718,7 @@ export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: numb
       sections.set(level, cellText(m[2] ?? ""));
       continue;
     }
-    if ([...sections.values()].some((t) => t.includes("解散"))) continue;
+    const dissolved = [...sections.values()].some((t) => t.includes("解散"));
     const label = cellText(m[4] ?? "");
     let url: URL;
     try {
@@ -734,9 +736,11 @@ export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: numb
       label,
       pdfUrl: url.href,
       ...(correction ? { correction } : {}),
+      ...(dissolved ? { dissolved: true as const } : {}),
     });
   }
-  if (rows.size === 0) throw new Error(`一覧のページに PDF へのリンクがありません：${page.url}`);
+  if (![...rows.values()].some((r) => !r.dissolved))
+    throw new Error(`一覧のページに PDF へのリンクがありません：${page.url}`);
   return { pageName: page.name ?? headings.at(-1) ?? title, rows: [...rows.values()] };
 }
 
@@ -745,12 +749,14 @@ export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: numb
  * 字体まで同じ名前を先に探し（「龍の会」と「竜の会」は別の団体）、なければ字体の違いを除いて探す。
  * 違う PDF が2つ以上あるときと、決まった形でないかっこ書きを除かないと合わないときは決めない（ambiguous）
  */
-export function findPrefFundsRow<T extends Pick<PrefFundsRow, "label" | "pdfUrl">>(
+export function findPrefFundsRow<T extends Pick<PrefFundsRow, "label" | "pdfUrl" | "dissolved">>(
   rows: readonly T[],
   orgName: string,
 ): { kind: "found"; row: T } | { kind: "none" } | { kind: "ambiguous"; rows: T[] } {
   const want = orgKey(orgName);
-  const read = rows.map((row) => ({ row, ...orgNamesInLabel(row.label) }));
+  const read = rows
+    .filter((row) => !row.dissolved)
+    .map((row) => ({ row, ...orgNamesInLabel(row.label) }));
   for (const same of [
     (n: string) => orgKey(n) === want,
     (n: string) => comparableName(orgKey(n)) === comparableName(want),

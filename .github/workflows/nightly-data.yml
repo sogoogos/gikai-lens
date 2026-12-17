@@ -112,6 +112,20 @@ jobs:
             printf '%s\n' "$out"
           fi
 
+      # 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないか（団体の訂正）を確かめる。毎晩12件ほどずつ、30日で
+      # 1回りする。PDF はハッシュを比べるためだけに取得し、残さない。Claude の API は使わない（費用はかからない）。
+      # 変わっていれば、Pull Request の本文の「取り込みで確かめてほしいこと」に、読み直し方と一緒に書く
+      - name: 収支報告書が差し替わっていないかを確かめる
+        run: |
+          if ! out=$(pnpm --silent data:funds-recheck --notes "$RUNNER_TEMP/notes.md" 2>&1); then
+            printf '%s\n' "$out" | tail -n 5 | sed 's/^/  /'
+            msg=$(printf '%s\n' "$out" | grep -m 1 -E '^[A-Za-z]*Error: ' || printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 1)
+            echo "収支報告書が差し替わっていないかを確かめられなかった：${msg}" >> "$RUNNER_TEMP/fallbacks.txt"
+          else
+            # 行の頭をずらして、中身がワークフローのコマンド（:: で始まる行）として読まれないようにする
+            printf '%s\n' "$out" | sed 's/^/  /'
+          fi
+
       - name: 差分の報告を作り、取り込んだデータと並べて置く
         run: |
           set -euo pipefail

@@ -795,23 +795,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "532ac7c67c9a8f26d341508ccf538dda34c9f1a6779a9002b5ce6267f6b9d125",
-      "pages": 37,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 20,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m15",
@@ -2180,22 +2164,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "a5fc565b28f27560cee568a2351e790d4b8d87591e8f6fd7240f19b0de96a76b",
-      "pages": 11,
-      "notLinked": true,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 8,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m35",
@@ -3377,21 +3346,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "6be7ae39576f18f7e721fff70f8794c676404057a4250e8e95cdab87944dc7ef",
-      "pages": 21,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 21,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m55",
@@ -4615,25 +4570,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "cc1c301d5ce454c963ae6568cb7433f067cdfc5727b36dd1d55c48b0f03414b9",
-      "pages": 20,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 9,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m75",
@@ -5941,23 +5878,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "474a4eaeb5049099c94bbb250991eb0934f1a46e0d5907d629edd5ee27abd2cb",
-      "pages": 27,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 10,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m95",
@@ -7184,23 +7105,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "3d847c216168c0897c23fa211bfd79ef7a953b30940538b46217f0ef642d34bd",
-      "pages": 18,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 9,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m115",
@@ -8496,25 +8401,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "89a7199b5a0dd1e1c30dc4046fe8ddb656ee91d406534d2b9af1b51b7fa0ee9e",
-      "pages": 18,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 11,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m135",
@@ -9820,21 +9707,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "f36d546d534cd8d4b296e780007fe3a816bb6a844b25cd696ea6125dff06894d",
-      "pages": 23,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 8,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m155",
@@ -11074,21 +10947,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "c9793f0634c1936db089a143f8eeca7161388a86cb509d48884be80583922617",
-      "pages": 11,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 5,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m175",
@@ -12319,25 +12178,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "fabe05aac83a2d94368b2337fa91d5f8a77152f6259045b1e1068fce74abd74a",
-      "pages": 15,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 10,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m195",
@@ -13575,23 +13416,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "c5bbd5f16280b9e41a1078ceae1f53ecff026e07f41acd2b997fdc85cc77102c",
-      "pages": 36,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 11,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m215",
@@ -14838,21 +14663,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "1a4f1526f382e9de2c6e3ce209c095e16f11defc28e9e86a5c0ba289cc34e3ec",
-      "pages": 13,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 13,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m235",
@@ -16078,23 +15889,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "57651a549dbaae40a64ce6662233e0b9829a07c8f5612c905ce17c82533fe3b1",
-      "pages": 26,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 20,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m255",
@@ -17387,21 +17182,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "e88316f24b35af6a6b500406c625e4922667b76b6212d7e8a7cc6e94206db5fb",
-      "pages": 8,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 8,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m275",
@@ -18643,23 +18424,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "3a7775bd5c32f716ef53048b3949f7578050e347d5d2065ead94263ef277b0ea",
-      "pages": 37,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 24,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m295",
@@ -19898,25 +19663,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "a0d19d7a808545bc021d47d287cf3808998e3c6b7e45e1ffb41d065ba88f0ab1",
-      "pages": 33,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 13,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m315",
@@ -21285,26 +21032,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "44f6376c8b790be02b9d2539085a524596c0868fdad950dab1afba0e19536e6c",
-      "pages": 11,
-      "notLinked": true,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 9,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m335",
@@ -22479,21 +22207,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "03d33a3d8495a5e29cac20ccf0922af0f8b7de05db6e930eb4edf79bfd75cbf6",
-      "pages": 17,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 7,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m355",
@@ -23735,25 +23449,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "3bd6d9991316f1a2fb2e902a90967fc0f0602fe4c3eae98ab2925fd8b19215fc",
-      "pages": 36,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 9,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m375",
@@ -25041,24 +24737,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "8e52910f872d6a18501234c0eef3fda866511f0b3ca435696fbd1e41a9f1a331",
-      "pages": 11,
-      "notLinked": true,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 8,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m395",
@@ -26285,23 +25964,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "182254f041252c196bd950c71adc798b1b773ccf5018b8172640e23afd054c0d",
-      "pages": 24,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 24,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m415",
@@ -27604,21 +27267,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "5603d934805736da590122fd2e42755b49ef70891daa3978c6d39937997ac2ad",
-      "pages": 26,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 8,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m435",
@@ -28852,22 +28501,7 @@
     "checkedOn": "2026-12-01",
     "status": "mismatch",
     "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "8dfe2f923825082ff6f08cea5765b3d233912ab541b18c737dc5e65ed1a5e5e5",
-      "pages": 20,
-      "notLinked": true,
-      "read": {
-        "summary": 2,
-        "income": [
-          3
-        ],
-        "expenditure": 18,
-        "incomeBands": [
-          3
-        ]
-      }
-    },
-    "note": "本年の収入の内訳の合計が合わない（サンプル）"
+    "note": "総括表のページを見分けられない（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m455",

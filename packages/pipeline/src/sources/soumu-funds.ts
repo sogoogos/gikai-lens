@@ -21,6 +21,11 @@ export const SOUMU_FUNDS = {
   minIntervalMs: 3000,
 } as const;
 
+/** 定期公表の報告書・一覧の URL に入っている回（SS20261127）。なければ null */
+export function publicationInUrl(url: string): string | null {
+  return /\/(SS\d{8})\//.exec(url)?.[1] ?? null;
+}
+
 export interface FundsIndexRow {
   /** 氏名（一覧の書き方のまま。姓と名のあいだに空白） */
   name: string;

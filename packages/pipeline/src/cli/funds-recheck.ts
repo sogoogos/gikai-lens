@@ -1,0 +1,86 @@
+/**
+ * 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないかを確かめる（決定事項31・41）。費用はかからない。
+ * 夜間の取り込みのあとに動かし、30日で全部を1回りする。
+ *
+ *   pnpm data:funds-recheck [--data data/normalized] [--all | --only m1,m5] [--notes 注意.md]
+ *
+ * --notes：確かめてほしいことを、ファイルのうしろに足す（夜間の取り込みの Pull Request の本文になる）
+ * --all：その日の分だけでなく、全部を確かめる
+ */
+import { appendFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { loadDataset } from "@gikai-lens/core/node";
+import { ministerOffice, prefectureOffice } from "../build/fund-offices.ts";
+import type { FundsOffice } from "../build/funds.ts";
+import {
+  RECHECK_DAYS,
+  recheckFundReports,
+  recheckNotes,
+  recheckTargets,
+  recheckTurn,
+} from "../build/funds-recheck.ts";
+import { PoliteFetcher } from "../fetch/http.ts";
+import { SOURCE_HOSTS } from "../sources/hosts.ts";
+import { PREF_FUNDS_HOSTS, PREF_FUNDS_INTERVAL_MS } from "../sources/pref-funds.ts";
+import { publicationInUrl, SOUMU_FUNDS } from "../sources/soumu-funds.ts";
+import { jstDate } from "../util/date.ts";
+
+const repoRoot = resolve(import.meta.dirname, "../../../..");
+const { values: args } = parseArgs({
+  options: {
+    data: { type: "string", default: "data/normalized" },
+    all: { type: "boolean", default: false },
+    only: { type: "string" },
+    notes: { type: "string" },
+  },
+});
+const ds = await loadDataset(resolve(repoRoot, args.data));
+const today = jstDate();
+const fetcher = new PoliteFetcher({
+  hostIntervalsMs: {
+    "www.soumu.go.jp": SOUMU_FUNDS.minIntervalMs,
+    ...Object.fromEntries(PREF_FUNDS_HOSTS.map((h) => [h, PREF_FUNDS_INTERVAL_MS])),
+  },
+  allowedHosts: SOURCE_HOSTS,
+});
+const only = args.only ? new Set(args.only.split(",")) : null;
+const turn = recheckTurn(today);
+const targets = recheckTargets(ds, args.all || only ? null : turn).filter(
+  (t) => !only || only.has(t.org.personId),
+);
+const names = new Map(ds.people.map((p) => [p.id, p.name.value ?? p.id]));
+const personName = (id: string) => names.get(id) ?? id;
+const sourceUrl = new Map(ds.sources.map((s) => [s.id, s.url]));
+
+const offices = new Map<string, Promise<FundsOffice>>();
+const results = await recheckFundReports(targets, {
+  fetcher,
+  personName,
+  officeOf: (org, year) => {
+    const key = `${org.filedWith.kind}-${year}`;
+    const open = async () => {
+      if (org.filedWith.kind === "prefecture")
+        return prefectureOffice({ fetcher, repoRoot, year, today, prefectures: ds.prefectures });
+      // 総務省の回は、前に読んだ報告書の URL から分かる（SS20261127）
+      const publication = ds.fundReports
+        .filter((r) => r.year === year)
+        .map((r) => publicationInUrl(sourceUrl.get(r.sourceId) ?? ""))
+        .find((p) => p !== null);
+      if (!publication) throw new Error(`${year}年分の定期公表の回が分からない`);
+      return ministerOffice({ fetcher, repoRoot, publication, today });
+    };
+    const office = offices.get(key) ?? open();
+    offices.set(key, office);
+    return office;
+  },
+});
+
+const count = (kind: string) => results.filter((r) => r.kind === kind).length;
+console.log(
+  `収支報告書の差し替えの確かめ（${args.all ? "全部" : only ? "選んだ団体" : `${RECHECK_DAYS}日のうち${turn + 1}日目`}）：同じ ${count("same")}・変わった ${count("changed")}・確かめられなかった ${count("failed")}`,
+);
+const notes = recheckNotes(results, ds, personName);
+for (const n of notes) console.log(`  - ${n}`);
+if (args.notes && notes.length > 0)
+  await appendFile(resolve(args.notes), notes.map((n) => `- ${n}\n`).join(""));
