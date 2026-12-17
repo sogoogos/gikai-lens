@@ -108,10 +108,30 @@ export async function renderPage(
   return `${outPrefix}.png`;
 }
 
+/** 1ページを、濃淡の画像（PGM）にする。書き出したファイルの名前を返す */
+export async function renderGray(
+  pdf: string,
+  page: number,
+  dpi: number,
+  outPrefix: string,
+): Promise<string> {
+  const args = ["-f", String(page), "-l", String(page), "-r", String(dpi), "-gray", "-singlefile"];
+  await run("pdftoppm", [...args, pdf, outPrefix]);
+  return `${outPrefix}.pgm`;
+}
+
+/** ページの分け方（tesseract の --psm）：3 はページ全体、6 はひとまとまりの文、7 は1行 */
+export type Psm = "3" | "6" | "7";
+
 /** 画像の文字の行を読む（tesseract jpn） */
-export async function ocr(png: string): Promise<OcrPage> {
-  const { stdout } = await run("tesseract", [png, "stdout", "-l", "jpn", "--psm", "3", "tsv"], {
+export async function ocr(png: string, psm: Psm = "3"): Promise<OcrPage> {
+  const { stdout } = await run("tesseract", [png, "stdout", "-l", "jpn", "--psm", psm, "tsv"], {
     maxBuffer: 64 * 1024 * 1024,
   });
   return parseTesseractTsv(stdout);
+}
+
+/** 小さな画像（表の1行など）の文字を、つなげて読む */
+export async function ocrPlain(png: string, psm: Psm): Promise<string> {
+  return (await ocr(png, psm)).lines.map((l) => l.text).join("");
 }

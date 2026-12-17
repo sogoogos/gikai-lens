@@ -110,7 +110,8 @@ export const SummaryRead = z.strictObject({
 });
 export type SummaryRead = z.infer<typeof SummaryRead>;
 
-const SUMMARY_SCHEMA = obj({
+/** その2 の欄 */
+const SONO2_PROPS = {
   summary: obj({
     incomeTotal: yen,
     carriedFromLastYear: yen,
@@ -129,6 +130,14 @@ const SUMMARY_SCHEMA = obj({
     partyAnonymous: yen,
     total: yen,
   }),
+};
+const FIELD_LISTS = {
+  corrections: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
+  unreadable: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
+};
+
+const SUMMARY_SCHEMA = obj({
+  ...SONO2_PROPS,
   ordinary: obj({ personnel: yen, utilities: yen, supplies: yen, office: yen, subtotal: yen }),
   political: obj({
     organization: yen,
@@ -146,8 +155,7 @@ const SUMMARY_SCHEMA = obj({
     subtotal: yen,
   }),
   expenditureTotal: yen,
-  corrections: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
-  unreadable: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
+  ...FIELD_LISTS,
 });
 
 const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の2ページの画像です。
@@ -165,7 +173,26 @@ const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様�
 印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前（同じ書き方）を corrections に入れる。
 金額と欄の名前のほかは出さないでください。`;
 
-/** その3〜その6 の合計の帯（送った順。行がないときは -1、読めないときは -2） */
+const SUMMARY_ONLY_SCHEMA = obj({ ...SONO2_PROPS, ...FIELD_LISTS });
+const SummaryOnlyRead = SummaryRead.pick({
+  summary: true,
+  membershipFees: true,
+  donations: true,
+  corrections: true,
+  unreadable: true,
+});
+
+const SUMMARY_ONLY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の（その2）収支の状況のページの画像です。「1 収支の総括表」と「2 収入項目別金額の内訳」の (1) 個人の負担する党費又は会費・(2) 寄附が載っています。
+
+それぞれの欄の金額（円、整数）を、書かれているとおりに読み取ってください。計算で埋めたり推測したりしないでください。
+- summary：収支の総括表（収入総額・前年からの繰越額・本年の収入額・支出総額・翌年への繰越額）
+- membershipFees：(1) の金額と員数
+- donations：(2) の (ｱ)個人からの寄附・(うち特定寄附)・(ｲ)法人その他の団体からの寄附・(ｳ)政治団体からの寄附・小計・(寄附のうち寄附のあっせんによるもの)・イ 政党匿名寄附・合計
+金額の欄が空欄・「0」・横線のときは 0。読めない欄は -1 にして、その欄の名前（summary.incomeTotal のような、返す JSON の項目の名前）を unreadable に入れる。
+印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前（同じ書き方）を corrections に入れる。
+金額と欄の名前のほかは出さないでください。`;
+
+/** その3〜その6 の合計の帯（送った順。行がないか空欄のときは -1、読めないときは -2） */
 export const IncomeBandsRead = z.strictObject({
   pages: z.array(
     z.strictObject({
@@ -185,7 +212,7 @@ const INCOME_SCHEMA = obj({
 });
 
 const INCOME_PROMPT = `添付は、日本の政治資金収支報告書の収入のページ（その3〜その6）から切り出した「合計の帯」（この頁の小計・1件10万円未満のもの・合計の行）の画像です。どのページの、どの項目の帯かは、画像の前に書いてあります。
-帯ごとに、送った順に、pageSubtotal（この頁の小計）・under100k（1件10万円未満のもの。その行がなければ -1）・total（合計。その行がなければ -1）を、書かれているとおりに読み取ってください。読めない金額は -2。帯の数と同じ数だけ返してください。`;
+帯ごとに、送った順に、pageSubtotal（この頁の小計）・under100k（1件10万円未満のもの）・total（合計）を、書かれているとおりに読み取ってください。その行がないか、金額の欄が空欄なら -1。「0」と書かれていれば 0。読めない金額は -2。印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額。右側の注意書きは読まなくてよい。帯の数と同じ数だけ返してください。`;
 
 /** その3〜その6 の合計の帯（どの項目かは、ページを見分けた OCR で決めたもの） */
 export interface IncomeBand {
@@ -264,6 +291,42 @@ export function readSummary(client: FundsClient, sono2: Uint8Array, sono13: Uint
     SummaryRead,
     16000,
   );
+}
+
+/**
+ * 支出の総括表（その13）の付いていない報告書の、その2 だけを読む。支出総額が 0 円なら、支出の内訳はどれも 0 円とする
+ * （支出のない団体は、その13 を付けないことがある）。0 円でなければ null（支出の内訳が分からない）
+ */
+export async function readSummaryWithoutExpenditure(
+  client: FundsClient,
+  sono2: Uint8Array,
+): Promise<{ value: SummaryRead | null; usage: Usage }> {
+  const r = await ask(
+    client,
+    [{ label: "その2", data: sono2 }],
+    SUMMARY_ONLY_PROMPT,
+    SUMMARY_ONLY_SCHEMA,
+    SummaryOnlyRead,
+    16000,
+  );
+  if (r.value.summary.expenditureTotal !== 0) return { value: null, usage: r.usage };
+  return {
+    usage: r.usage,
+    value: {
+      ...r.value,
+      ordinary: { personnel: 0, utilities: 0, supplies: 0, office: 0, subtotal: 0 },
+      political: {
+        organization: 0,
+        election: 0,
+        business: { total: 0, publication: 0, advertising: 0, fundraisingParty: 0, other: 0 },
+        research: 0,
+        donationsGrants: 0,
+        other: 0,
+        subtotal: 0,
+      },
+      expenditureTotal: 0,
+    },
+  };
 }
 
 /** その3〜その6 の合計の帯を読む。返ってきた数が送った帯の数と違えば止める */

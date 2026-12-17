@@ -83,7 +83,6 @@
             },
             "required": [
               "summary",
-              "expenditure",
               "income"
             ],
             "additionalProperties": false

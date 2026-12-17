@@ -181,7 +181,8 @@ export const FundReport = z.strictObject({
       /** 読んだページ（その2・その13・その3〜その6） */
       read: z.strictObject({
         summary: z.int().positive(),
-        expenditure: z.int().positive(),
+        /** 支出が 0 円で、支出の総括表（その13）が付いていない報告書ではない */
+        expenditure: z.int().positive().optional(),
         /** 収入の項目のページと見分けたページ（合計の帯を作れずに送らなかったページも含む） */
         income: z.array(z.int().positive()),
         /**

@@ -1,0 +1,208 @@
+/**
+ * 報告書の PDF から、罫線を使って、総括表のページと合計の帯を作る（#78・決定事項43）。
+ * 画像と OCR の道具を呼ぶ部分。何をどう見分けるかは image.ts（画像）と rows.ts（文字）。
+ *
+ * 読んだ文字は、見分けと位置のためだけに使い、保存も出力もしない（明細には個人の名前が載る）。
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  crop,
+  crossedOut,
+  deskew,
+  despeckle,
+  type Gray,
+  horizontalRules,
+  pad,
+  parsePgm,
+  type Rect,
+  type Rule,
+  skewOf,
+  smooth,
+  squeeze,
+  toPng,
+  verticalRules,
+  withoutRules,
+} from "./image.ts";
+import { ocr, ocrPlain, renderGray } from "./ocr.ts";
+import type { IncomeSection } from "./pages.ts";
+import {
+  DETAIL_HEADINGS,
+  gridPage,
+  type RowRead,
+  readRow,
+  sectionOf,
+  totalBand,
+  totalLabel,
+} from "./rows.ts";
+
+/** 行を見つけるときの解像度と、行の名前を読み直すときの解像度 */
+const DPI = 200;
+const FINE_DPI = 300;
+/** 合計の帯を探す、表の終わりの行の数 */
+const TAIL_ROWS = 4;
+/** ページの端（高さに対する割合）にある線は、スキャンの影なので罫線とみない */
+const EDGE = 0.02;
+/** 表の行とみる高さの下限（インチ）。これより低いのは、二重の罫線のすき間など */
+const MIN_ROW = 0.08;
+
+interface Sheet {
+  dpi: number;
+  /** ×や斜線で全体が消されたページ（訂正前のページ） */
+  crossed: boolean;
+  /** 傾きを直した画像 */
+  image: Gray;
+  /** そこから罫線を消した画像（字を読むため） */
+  text: Gray;
+  rules: Rule[];
+}
+
+async function openSheet(pdf: string, page: number, dpi: number, dir: string): Promise<Sheet> {
+  const file = await renderGray(pdf, page, dpi, join(dir, `sheet-${page}-${dpi}`));
+  const raw = parsePgm(await readFile(file));
+  const image = deskew(raw, skewOf(raw, dpi));
+  const rules = horizontalRules(image, dpi).filter(
+    (r) => r.y > image.h * EDGE && r.y2 < image.h * (1 - EDGE),
+  );
+  return { dpi, crossed: crossedOut(raw, dpi), image, text: withoutRules(image, dpi), rules };
+}
+
+/** 表の行（罫線と罫線のあいだ）。上から順 */
+function rowRects(s: Sheet): Rect[] {
+  const out: Rect[] = [];
+  for (const [i, a] of s.rules.entries()) {
+    const b = s.rules[i + 1];
+    if (!b || b.y - a.y2 < s.dpi * MIN_ROW) continue;
+    const x = Math.min(a.x1, b.x1);
+    out.push({ x, y: a.y2, w: Math.max(a.x2, b.x2) - x, h: b.y - a.y2 });
+  }
+  return out;
+}
+
+const scale = (r: Rect, k: number): Rect => ({ x: r.x * k, y: r.y * k, w: r.w * k, h: r.h * k });
+/** 行の名前の欄を、OCR で読みやすくする：細かい汚れを消し、字のあいだの空きを詰め、ぎざぎざをならす */
+const legible = (g: Gray, dpi: number): Gray => smooth(squeeze(despeckle(g), dpi));
+/** 罫線のふちを除く */
+const inner = (r: Rect, dpi: number): Rect => {
+  const m = dpi * 0.02;
+  return { x: r.x + m, y: r.y, w: r.w - 2 * m, h: r.h };
+};
+
+export interface GridBand {
+  page: number;
+  section: IncomeSection;
+  /** 合計の帯の画像（PNG） */
+  total: Buffer;
+}
+
+export interface GridResult {
+  /** 見つからなければ 0 */
+  summary: number;
+  expenditure: number;
+  /** その2 か その13 らしいページがほかにもあるとき、そのページ。どちらを使うか決められないので、読まない */
+  duplicates: number[];
+  /** ×や斜線で全体が消されていて、使わないページ（支出の総括表まで） */
+  crossed: number[];
+  /** 収入の項目のページ（帯を作れなかったページも含む） */
+  income: number[];
+  bands: GridBand[];
+}
+
+export async function prepareByGrid(pdf: string, pages: number, dir: string): Promise<GridResult> {
+  let n = 0;
+  const save = async (g: Gray) => {
+    const file = join(dir, `grid-${n++}.png`);
+    await writeFile(file, toPng(pad(g, 12)));
+    return file;
+  };
+  const line = async (g: Gray, psm: "6" | "7") =>
+    g.w < 8 || g.h < 8 ? "" : ocrPlain(await save(g), psm);
+  /** ページの種類。見出しと、表のはじめの4行を読む */
+  const kindOf = async (s: Sheet, rows: Rect[], page: number) => {
+    const bottom = Math.max(s.rules[0]?.y ?? 0, Math.round(DPI * 0.2));
+    const head = await ocr(await save(crop(s.image, { x: 0, y: 0, w: s.image.w, h: bottom })), "6");
+    const names: string[] = [];
+    const firsts = rows.slice(0, 4).map((r) => crop(s.text, inner(r, DPI)));
+    for (const g of firsts) names.push(await line(g, "7"));
+    const kind = gridPage(head, names, page);
+    const known = kind.kind === "income" ? kind.section !== null : kind.kind !== "other";
+    if (known || names.some((t) => DETAIL_HEADINGS.test(t))) return kind;
+    // 分からなければ、字のあいだの空きを詰めて、もう1回読む。行の名前の右に点線（・・・）が続く様式があるので、左の3割だけも読む
+    for (const g of firsts) {
+      names.push(await line(legible(g, DPI), "7"));
+      names.push(await line(legible(crop(g, { x: 0, y: 0, w: g.w * 0.3, h: g.h }), DPI), "7"));
+    }
+    return gridPage(head, names, page);
+  };
+
+  const out: GridResult = {
+    summary: 0,
+    expenditure: 0,
+    duplicates: [],
+    crossed: [],
+    income: [],
+    bands: [],
+  };
+  // 1ページ目は表紙（代表者などの氏名や住所が載る）なので見ない
+  for (let page = 2; page <= pages; page++) {
+    const s = await openSheet(pdf, page, DPI, dir);
+    if (s.crossed) {
+      out.crossed.push(page);
+      continue;
+    }
+    const rows = rowRects(s);
+    if (rows.length < 2) continue;
+    const kind = await kindOf(s, rows, page);
+    // 支出の総括表より後ろ（支出の明細・資産等）は使わない。すぐ次のページが、もう1枚の総括表でないことだけを確かめる
+    if (out.expenditure > 0) {
+      if (kind.kind === "expenditure") out.duplicates.push(page);
+      break;
+    }
+    if (kind.kind === "summary") {
+      if (out.summary === 0) out.summary = page;
+      else out.duplicates.push(page);
+      continue;
+    }
+    if (out.summary === 0) continue;
+    if (kind.kind === "expenditure") {
+      out.expenditure = page;
+      continue;
+    }
+    if (kind.kind !== "income") continue;
+    out.income.push(page);
+
+    const tail = rows.slice(-TAIL_ROWS);
+    let fine: Sheet | null = null;
+    const reads: RowRead[] = [];
+    for (const r of tail) {
+      const whole = await line(crop(s.text, inner(r, DPI)), "7");
+      const labels: string[] = [];
+      // 行の名前が読めなければ、いちばん左の広い欄（行の名前）だけを、何通りかに読む
+      if (totalLabel(whole) === null) {
+        fine ??= await openSheet(pdf, page, FINE_DPI, dir);
+        const right =
+          verticalRules(s.image, r, DPI).find((x) => x - r.x > DPI * 1.2 && x < r.x + r.w - DPI) ??
+          r.x + r.w;
+        const at = inner({ ...r, w: right - r.x }, DPI);
+        const big = scale(at, FINE_DPI / DPI);
+        labels.push(
+          await line(legible(crop(s.text, at), DPI), "7"),
+          await line(legible(crop(s.text, at), DPI), "6"),
+          await line(crop(s.text, at), "7"),
+          await line(crop(s.image, at), "7"),
+          await line(legible(crop(fine.text, big), FINE_DPI), "7"),
+          await line(crop(fine.text, big), "6"),
+        );
+      }
+      reads.push(readRow(whole, labels));
+    }
+    const band = totalBand(reads);
+    const from = band && tail[band.from];
+    const to = band && tail[band.to];
+    const section = sectionOf(kind.section, band?.under ?? false);
+    if (!from || !to || section === null) continue;
+    const rect = { x: from.x, y: from.y, w: Math.max(from.w, to.w), h: to.y + to.h - from.y };
+    out.bands.push({ page, section, total: toPng(pad(crop(s.image, rect), 8)) });
+  }
+  return out;
+}

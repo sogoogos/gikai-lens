@@ -19,27 +19,32 @@ import {
 } from "../src/build/funds-recheck.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import type { SummaryRead } from "../src/funds/extract.ts";
+import type { GridResult } from "../src/funds/grid.ts";
 import { generateSampleDataset } from "../src/sample/generate.ts";
 import { publicationInUrl } from "../src/sources/soumu-funds.ts";
 
-// PDF を画像にして読む道具（poppler・tesseract）の代わり。2ページ目が その2、3ページ目が その13 の、3ページの報告書
+// PDF を画像にして読む道具（poppler・tesseract）の代わり。3ページの報告書
+const renders: string[] = [];
 vi.mock("../src/funds/ocr.ts", async (original) => ({
   ...(await original<typeof import("../src/funds/ocr.ts")>()),
   pageCount: async () => 3,
-  renderPage: async (_pdf: string, page: number, _dpi: number, out: string) => {
+  renderPage: async (_pdf: string, page: number, dpi: number, out: string) => {
+    renders.push(`${page}@${dpi}`);
     await writeFile(`${out}.png`, `page ${page}`);
     return `${out}.png`;
   },
-  ocr: async (png: string) => {
-    const page = Number(/(\d+)\.png$/.exec(png)?.[1]);
-    const text = ["", "表紙", "収支の総括表", "支出の総括表"][page] ?? "";
-    return {
-      width: 1754,
-      height: 310,
-      lines: [{ top: 10, bottom: 30, left: 10, right: 300, text }],
-    };
-  },
 }));
+/** 2ページ目が その2、3ページ目が その13 */
+const GRID: GridResult = {
+  summary: 2,
+  expenditure: 3,
+  duplicates: [],
+  crossed: [],
+  income: [],
+  bands: [],
+};
+let grid = GRID;
+vi.mock("../src/funds/grid.ts", () => ({ prepareByGrid: async () => grid }));
 
 const READ: SummaryRead = {
   summary: {
@@ -114,16 +119,23 @@ const fetcher = (respond: () => Response) =>
     minIntervalMs: 0,
     fetchImpl: (async () => respond()) as unknown as typeof fetch,
   });
-const client = {
-  messages: {
-    create: async () =>
-      ({
-        content: [{ type: "text", text: JSON.stringify(READ) }],
-        stop_reason: "end_turn",
-        usage: { input_tokens: 10, output_tokens: 5 },
-      }) as unknown as Anthropic.Message,
-  },
+/** 呼ぶたびに、次の答えを返す（なくなれば最後の答え） */
+const answering = (...answers: unknown[]) => {
+  const left = [...answers];
+  return {
+    messages: {
+      create: async () =>
+        ({
+          content: [
+            { type: "text", text: JSON.stringify(left.length > 1 ? left.shift() : left[0]) },
+          ],
+          stop_reason: "end_turn",
+          usage: { input_tokens: 10, output_tokens: 5 },
+        }) as unknown as Anthropic.Message,
+    },
+  };
 };
+const client = answering(READ);
 const context = (over: Partial<FundsContext> & Pick<FundsContext, "office">): FundsContext => ({
   fetcher: fetcher(() => new Response(BODY)),
   today: "2026-12-17",
@@ -151,6 +163,84 @@ describe("報告書を読んで記録する", () => {
       context({ office: office({ kind: "found", pdfUrl: PDF_URL, source }) }),
     );
     expect(linked.reports[0]?.pdf).not.toHaveProperty("notLinked");
+  });
+
+  describe("読めないとき・読み直すとき", () => {
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const run = async (over: Partial<GridResult>, answers: unknown[] = [READ]) => {
+      grid = { ...GRID, ...over };
+      renders.length = 0;
+      try {
+        return await buildFundReports(
+          ds,
+          context({ office: office(hit), client: answering(...answers) }),
+        );
+      } finally {
+        grid = GRID;
+      }
+    };
+    const wrong = { ...READ, expenditureTotal: 1 };
+
+    it("合計が合わなければ、細かい画像でもう1回だけ読む。合えばその数値を使う", async () => {
+      const r = await run({}, [wrong, READ]);
+      expect(r.reports[0]).toMatchObject({
+        status: "ok",
+        values: { expenditure: { total: 600_000 } },
+      });
+      expect(renders).toEqual(["2@150", "3@150", "2@220", "3@220"]);
+      expect(r.usage).toEqual({ inputTokens: 20, outputTokens: 10 });
+      const never = await run({}, [wrong]);
+      expect(renders).toHaveLength(4);
+      expect(never.reports[0]).toMatchObject({
+        status: "mismatch",
+        note: expect.stringContaining("支出の合計"),
+      });
+      expect(never.reports[0]).not.toHaveProperty("values");
+      // はじめの読みで合えば、読み直さない
+      await run({});
+      expect(renders).toHaveLength(2);
+    });
+
+    it("総括表が2つ以上あれば、何も送らない", async () => {
+      const r = await run({ duplicates: [4] });
+      expect(renders).toEqual([]);
+      expect(r.usage.inputTokens).toBe(0);
+      expect(r.reports[0]).toMatchObject({
+        status: "mismatch",
+        note: "総括表（その2・その13）のページがほかにもある（4）",
+      });
+      const none = await run({ summary: 0 });
+      expect(none.reports[0]?.status).toBe("mismatch");
+      expect(renders).toEqual([]);
+    });
+
+    it("支出の総括表が付いていない報告書は、支出が 0 円のときだけ載せ、そのページを書かない", async () => {
+      const zero = {
+        ...READ.summary,
+        expenditureTotal: 0,
+        carriedToNextYear: READ.summary.incomeTotal,
+      };
+      const { ordinary: _o, political: _p, expenditureTotal: _t, ...sono2 } = READ;
+      const r = await run({ expenditure: 0 }, [{ ...sono2, summary: zero }]);
+      expect(r.reports[0]).toMatchObject({
+        status: "ok",
+        values: { expenditure: { total: 0 } },
+        pdf: { read: { summary: 2 } },
+      });
+      expect(r.reports[0]?.pdf?.read).not.toHaveProperty("expenditure");
+      const spent = await run({ expenditure: 0 }, [sono2]);
+      expect(renders).toEqual(["2@150"]);
+      expect(spent.reports[0]).toMatchObject({
+        status: "mismatch",
+        note: "その13（支出の総括表）のページを見分けられない",
+      });
+    });
+
+    it("合計の行が分からないページは送らず、そのページの番号を残す。×で消されたページは説明に書く", async () => {
+      const r = await run({ income: [3], crossed: [1] }, [wrong]);
+      expect(r.reports[0]?.note).toContain("合計の行が分からず送らなかったページ：3");
+      expect(r.logs[0]?.detail).toContain("×で消されたページ 1");
+    });
   });
 
   it("取得に失敗したら記録せず、PDF にリンクしない届出先では理由に URL を出さない", async () => {

@@ -11,22 +11,13 @@ import {
   type FundsClient,
   readIncomeBands,
   readSummary,
+  readSummaryWithoutExpenditure,
   type SummaryRead,
 } from "../src/funds/extract.ts";
-import { type OcrLine, type OcrPage, parseTesseractTsv } from "../src/funds/ocr.ts";
-import {
-  type BandRow,
-  bandIsClean,
-  bandRows,
-  chooseBandRead,
-  classifyPage,
-  findTotalBand,
-  incomeHeading,
-  pageMarker,
-  rowsOf,
-} from "../src/funds/pages.ts";
+import { parseTesseractTsv } from "../src/funds/ocr.ts";
+import { incomeHeading, pageMarker } from "../src/funds/pages.ts";
 import { publicationIngested } from "../src/funds/publications.ts";
-import { reconcile } from "../src/funds/reconcile.ts";
+import { type IncomeBandRead, reconcile, sectionTotal } from "../src/funds/reconcile.ts";
 import { parseFundsIndex, parseFundsPublications } from "../src/sources/soumu-funds.ts";
 
 // 総務省の定期公表の一覧と同じ作りの架空のページ（人名・団体名は架空）
@@ -77,15 +68,6 @@ describe("総務省の定期公表の一覧", () => {
     expect(() => parseFundsIndex("<html></html>", "https://example.com/")).toThrow(/題名/);
   });
 });
-
-const line = (top: number, text: string, left = 0, h = 20): OcrLine => ({
-  top,
-  bottom: top + h,
-  left,
-  right: left + 100,
-  text,
-});
-const page = (lines: OcrLine[], height = 1000): OcrPage => ({ width: 1400, height, lines });
 
 describe("定期公表の回", () => {
   const page = (links: string) => `<html><body><ul>${links}</ul></body></html>`;
@@ -207,296 +189,25 @@ describe("手元の OCR の結果", () => {
       [90, "収支の総括表"],
     ]);
   });
+});
 
-  it("同じ高さに並ぶ行を1つにまとめる（「の頁の」「小」「計」）", () => {
-    const rows = rowsOf([
-      line(800, "小", 300),
-      line(802, "の頁の", 100),
-      line(801, "計", 400),
-      line(900, "合計"),
+describe("見出しと番号の印", () => {
+  it("様式の番号の印（2けたも）と、収入の項目の見出しを読む", () => {
+    expect([pageMarker("(その6)"), pageMarker("（その１３）"), pageMarker("その他")]).toEqual([
+      6,
+      13,
+      null,
     ]);
-    expect(rows.map((r) => r.text)).toEqual(["の頁の小計", "合計"]);
+    expect(incomeHeading("(3)機関紙誌の発行その他の事業による収入")).toBe(3);
+    expect(incomeHeading("(@6)その他の収入")).toBe(6);
+    expect(incomeHeading("(6)その他の収入、|")).toBe(6);
+    // 閉じ括弧が欠けて読まれても、行の終わりなら番号とみる。「(その154」のように数字が続くものは違う
+    expect([pageMarker("(その6"), pageMarker("(その154")]).toEqual([6, null]);
+    // その10 の見出しのように、続きのあるものは当たらない
+    expect(incomeHeading("その他の事業による収入のうち特定パーティーの対価に係る収入")).toBeNull();
   });
 });
 
-describe("ページの見分け", () => {
-  it("総括表のページ、支出の見出しが欠けた その13、収入の項目の見出し", () => {
-    expect(classifyPage(page([line(40, "(その2)"), line(90, "1収支の総括表")])).kind).toBe(
-      "summary",
-    );
-    expect(classifyPage(page([line(40, "(その13)"), line(90, "(1)支出の総括表")])).kind).toBe(
-      "expenditure",
-    );
-    // 「支出の総括表」が読めず、「3支出項目別金額の内訳」の「支出」も欠けた
-    expect(classifyPage(page([line(40, "(そ"), line(90, "項目別金額の内訳")])).kind).toBe(
-      "expenditure",
-    );
-    expect(classifyPage(page([line(90, "(@6)その他の収入")]))).toEqual({
-      kind: "income",
-      section: 6,
-    });
-    expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
-  });
-
-  it("2〜3ページ目では、「収支の総括表」が欠けて読まれても「収支」と「総括」で その2 とみなす。表紙と その13 は緩めない", () => {
-    const misread = page([line(40, "(その2)"), line(90, "1収支の総括衣")]);
-    expect(classifyPage(misread, 2).kind).toBe("summary");
-    expect(classifyPage(misread, 3).kind).toBe("summary");
-    expect(classifyPage(misread, 4).kind).toBe("other");
-    expect(classifyPage(misread).kind).toBe("other");
-    // 表紙（1ページ目）は、「収支」と「総括」の字があっても その2 にしない（代表者などの氏名が載る）
-    expect(classifyPage(page([line(60, "政治資金収支報告書"), line(90, "総括")]), 1).kind).toBe(
-      "other",
-    );
-    expect(classifyPage(page([line(90, "政治資金収支報告書")]), 1).kind).toBe("other");
-    expect(classifyPage(page([line(40, "(その13)"), line(90, "(1)支出の総括衣")]), 12).kind).toBe(
-      "other",
-    );
-  });
-
-  it("見出しが読み違えられても、ページの上の印（その3〜その6）で収入の項目を見分ける", () => {
-    // 見出しの1字の読み違い（「収入」の「入」・「機関紙誌」の「機」・「借入金」の「金」）
-    expect(
-      classifyPage(
-        page([line(40, "(その3)"), line(90, "(3)機関紙誌の発行その他の事業による収＊")]),
-      ),
-    ).toEqual({ kind: "income", section: 3 });
-    expect(classifyPage(page([line(40, "(その4)"), line(90, "借入")]))).toEqual({
-      kind: "income",
-      section: 4,
-    });
-    // 見出しが読めず、印だけ（全角の数字も）
-    expect(classifyPage(page([line(40, "（その６）")]))).toEqual({ kind: "income", section: 6 });
-    // 印が その3〜その6 でなければ、見出しがなくても収入の項目にしない
-    for (const m of ["(その2)", "(その7)", "(その10)", "(その13)", "(その1)"])
-      expect(classifyPage(page([line(40, m)])).kind).not.toBe("income");
-    expect(pageMarker("(その13)")).toBe(13);
-    expect(pageMarker("その他の収入")).toBeNull();
-  });
-
-  it("見出しが読めても、印が その3〜その6 でない番号なら使わない（その2 の続きのページの「(4)借入金」の行など）", () => {
-    expect(classifyPage(page([line(40, "(その2)"), line(90, "(4)借入金")])).kind).toBe("other");
-    expect(classifyPage(page([line(40, "(その7)"), line(90, "(6)その他の収入")])).kind).toBe(
-      "other",
-    );
-    // 印が その3〜その6 で番号だけ違うときは、見出しを使う（印の数字の読み違い）
-    expect(classifyPage(page([line(40, "(その5)"), line(90, "(6)その他の収入")]))).toEqual({
-      kind: "income",
-      section: 6,
-    });
-    // 印がなければ、これまでどおり見出しで見分ける
-    expect(classifyPage(page([line(90, "(4)借入金")]))).toEqual({ kind: "income", section: 4 });
-  });
-
-  it("印だけで収入の項目とみなしたページも、ページ全体の読みにその項目の見出しがなければ、帯を作らない（何も送らない）", () => {
-    // 寄附の明細のページ（その8）の印を「その3」と読み違えた：上の部分は印だけで、収入の項目になる
-    const top = page([line(40, "(その3)"), line(90, "(8)寄附の内訳")]);
-    expect(classifyPage(top)).toEqual({ kind: "income", section: 3 });
-    // ページ全体の読みには (3) の見出しがないので、小計・合計の行があっても帯を作らない
-    const full = page([
-      line(40, "(その3)"),
-      line(90, "(8)寄附の内訳"),
-      line(200, "見本商事株式会社100,000"),
-      line(820, "この頁の小計100,000"),
-      line(900, "合計100,000"),
-    ]);
-    expect(findTotalBand(full, 3)).toBeNull();
-  });
-
-  it("その10（…収入のうち特定パーティー…）・資産等・明細のページは、収入の項目にしない", () => {
-    expect(
-      incomeHeading("(10)機関紙誌の発行その他の事業による収入のうち特定パーティーの対価"),
-    ).toBeNull();
-    expect(classifyPage(page([line(60, "1資産等の総括表"), line(120, "(9)借入金")])).kind).toBe(
-      "other",
-    );
-    expect(classifyPage(page([line(60, "(1)経常経費(人件費以外)の内訳")])).kind).toBe("other");
-  });
-});
-
-describe("その3〜その6 の合計の帯", () => {
-  // 見出し・列の名前・明細の行（架空の人名）・小計（欄ごとに分かれて読まれた）・合計
-  const income = page([
-    line(100, "(その6)"),
-    line(140, "(6)その他の収入"),
-    line(180, "行番号摘要金額備考"),
-    line(220, "1架空一郎への貸付の返済100,000"),
-    line(780, "2見本花子からの返済50,000"),
-    line(820, "の頁の", 100),
-    line(821, "小", 300),
-    line(822, "計100,000", 400),
-    line(870, "1件10万円未満のもの3,000"),
-    line(910, "合計103,000"),
-  ]);
-
-  it("小計の行のすぐ上から、合計の行のすぐ下まで。前の行が近ければ、そのあいだのまん中", () => {
-    // 小計の行は 820〜842（高さ 22）。前の行（780〜800）とのまん中は 810、行の高さの半分なら 809。
-    // 合計の行（910〜930）の下に、余白 11 を足して 941 まで
-    expect(findTotalBand(income, 6)).toEqual({ y: 810, h: 131 });
-    expect(bandIsClean(income, { y: 810, h: 131 })).toBe(true);
-  });
-
-  it("前の明細の行を OCR が読み落としても、帯の端は小計の行の高さの半分までしか上がらない", () => {
-    const missed = page(income.lines.filter((l) => l.top !== 780 && l.top !== 220));
-    expect(findTotalBand(missed, 6)).toEqual({ y: 809, h: 132 });
-  });
-
-  it("小計の行が罫線などの縦長の箱と重なって異常に高いときは、帯を作らない", () => {
-    const tall = page([...income.lines, line(600, "|", 50, 245)]);
-    expect(findTotalBand(tall, 6)).toBeNull();
-  });
-
-  it("合計の行より下の字は帯に入れない。合計の行が読めなければ、小計の行から決まった範囲まで", () => {
-    const below = page([...income.lines, line(960, "見本花子")]);
-    const b = findTotalBand(below, 6);
-    expect(b).toEqual({ y: 810, h: 131 });
-    if (b) expect(bandIsClean(below, b)).toBe(true);
-    // 合計の行が読めなかった：小計の行の上の端（820）から、ページの高さの 12%（120）まで
-    const noTotal = page(income.lines.filter((l) => l.top !== 910));
-    expect(findTotalBand(noTotal, 6)).toEqual({ y: 810, h: 130 });
-  });
-
-  it("その項目の見出しか小計の行がなければ帯を作らない", () => {
-    expect(findTotalBand(income, 3)).toBeNull();
-    expect(findTotalBand(page(income.lines.filter((l) => l.top < 800)), 6)).toBeNull();
-  });
-
-  it("帯に明細の行がかかれば送らない（帯の端にまたがる行も見る）", () => {
-    expect(bandIsClean(income, { y: 790, h: 151 })).toBe(false);
-  });
-
-  it("解像度を変えた読み：通らなかった行が、通った読みの目印の行の読み違いなら使う。明細の行が見えたら使わない", () => {
-    const row = (top: number, ok: boolean, anchor: boolean) => ({
-      top,
-      bottom: top + 0.02,
-      ok,
-      anchor,
-      totalByPosition: false,
-      outliers: ok ? 0 : 5,
-    });
-    const clean = {
-      top: 0.8,
-      rows: [row(0.81, true, true), row(0.85, true, true), row(0.89, true, true)],
-    };
-    // 「合計」を字に読み違えた（同じ高さの目印の行がある）
-    const misread = {
-      top: 0.8,
-      rows: [row(0.81, true, true), row(0.85, true, true), row(0.89, false, false)],
-    };
-    expect(chooseBandRead([misread, clean])).toBe(1);
-    // 目印の行のない高さに、通らない行がある（明細の行が見えた）
-    const extra = { top: 0.8, rows: [...clean.rows, row(0.93, false, false)] };
-    expect(chooseBandRead([extra, clean])).toBeNull();
-    // 帯の位置が食い違う
-    expect(chooseBandRead([{ ...misread, top: 0.7 }, clean])).toBeNull();
-    // どれも通らない
-    expect(chooseBandRead([misread])).toBeNull();
-  });
-
-  it("小計・合計の行は、金額を字に読み違えた3字まで許す。目印のない行は1字まで", () => {
-    const noisy = page([line(820, "この頁の小計1了0乙0"), line(900, "合計1了乙丁")]);
-    expect(bandIsClean(noisy, { y: 800, h: 200 })).toBe(true);
-    // 小計より上の行（明細の行）は1字まで
-    const name = page([line(780, "田中100"), line(820, "この頁の小計")]);
-    expect(bandIsClean(name, { y: 770, h: 200 })).toBe(false);
-  });
-
-  it("合計の字が読めなくても、小計（と10万円未満の行）のすぐ下の、帯のいちばん下の行は合計の行とみなして3字まで許す", () => {
-    // 「合計」の字のあいだが広く、目印のない字の並びに読まれた
-    const spaced = page([
-      line(820, "この頁の小計100,000"),
-      line(860, "1件10万円未満のもの3,000"),
-      line(900, "合言十口103,000"),
-    ]);
-    expect(bandIsClean(spaced, { y: 810, h: 120 })).toBe(true);
-    expect(bandRows(spaced, { y: 810, h: 120 }).map((r) => [r.anchor, r.totalByPosition])).toEqual([
-      [true, false],
-      [true, false],
-      [false, true],
-    ]);
-    // 10万円未満の行がない様式：小計のすぐ下
-    const direct = page([line(820, "この頁の小計100,000"), line(860, "合言十口100,000")]);
-    expect(bandIsClean(direct, { y: 810, h: 80 })).toBe(true);
-    // 合計の行のさらに下に行があれば、いちばん下ではないので1字まで
-    const third = page([...spaced.lines, line(940, "見本花子")]);
-    expect(bandIsClean(third, { y: 810, h: 160 })).toBe(false);
-    // 4字以上はみ出せば止める
-    const many = page([line(820, "この頁の小計100,000"), line(860, "架空県見本市一郎")]);
-    expect(bandIsClean(many, { y: 810, h: 80 })).toBe(false);
-    // 「この頁」「小計」と読めない行（「の小」だけ）は、小計の行とみなさない
-    const weak = page([line(820, "あの小川"), line(860, "田中")]);
-    expect(bandIsClean(weak, { y: 810, h: 80 })).toBe(false);
-  });
-
-  it("小計の下に、目印の読めない行が続いたり、離れた位置にあったりすれば、合計の行とみなさない", () => {
-    // 10万円未満・合計の行が読めず、小計の下に別の表の見出しと名前の行が続いた
-    const otherTable = page([
-      line(820, "この頁の小計100,000"),
-      line(860, "(4)借入金"),
-      line(900, "田中太100,000"),
-    ]);
-    expect(bandIsClean(otherTable, { y: 810, h: 120 })).toBe(false);
-    // 見出しが数字だけに読まれても、すぐ上が小計か目印の行でなければ当たらない
-    const digitsOnly = page([
-      line(820, "この頁の小計100,000"),
-      line(860, "(4)"),
-      line(900, "田中太100,000"),
-    ]);
-    expect(bandIsClean(digitsOnly, { y: 810, h: 120 })).toBe(false);
-    // すぐ上の行（高さ 20）との隙間が、その2倍より広い
-    const far = page([line(820, "この頁の小計100,000"), line(900, "田中太100,000")]);
-    expect(bandIsClean(far, { y: 810, h: 120 })).toBe(false);
-  });
-
-  it("位置から合計の行とみなした行は、ほかの解像度で4字以上読めたら送らない", () => {
-    const r = (top: number, o: Partial<BandRow> = {}): BandRow => ({
-      top,
-      bottom: top + 0.02,
-      ok: true,
-      anchor: true,
-      totalByPosition: false,
-      outliers: 0,
-      ...o,
-    });
-    const clean = {
-      top: 0.8,
-      rows: [r(0.81), r(0.85), r(0.89, { anchor: false, totalByPosition: true, outliers: 2 })],
-    };
-    const noisy = (outliers: number) => ({
-      top: 0.8,
-      rows: [r(0.81), r(0.85), r(0.89, { ok: false, anchor: false, outliers })],
-    });
-    expect(chooseBandRead([noisy(2), clean])).toBe(1);
-    expect(chooseBandRead([noisy(8), clean])).toBeNull();
-  });
-
-  it("「小計」「この頁」と読めた行を、ゆるい形（「の小」）で読めた行より先に使う", () => {
-    const loose = page([
-      line(140, "(6)その他の収入"),
-      line(300, "この頁の小計100,000"),
-      line(340, "合計100,000"),
-      line(380, "あの小"),
-    ]);
-    const b = findTotalBand(loose, 6);
-    expect(b?.y).toBeLessThan(300);
-  });
-
-  it("表が短く、小計の行がページの上半分にあっても、見出しより下のいちばん下の小計を使う", () => {
-    const short = page([
-      line(140, "(3)機関紙誌の発行その他の事業による収入"),
-      line(180, "事業の種類金額備考"),
-      line(220, "見本の会の小冊子100,000"),
-      line(300, "この頁の小計100,000"),
-      line(340, "合計100,000"),
-    ]);
-    const b = findTotalBand(short, 3);
-    expect(b?.y).toBeGreaterThan(240);
-    expect(b?.y).toBeLessThan(300);
-    if (b) expect(bandIsClean(short, b)).toBe(true);
-  });
-});
-
-// その2・その13 の読み取り（架空の金額。すべての式が合う）
 const READ: SummaryRead = {
   summary: {
     incomeTotal: 1_500_000,
@@ -577,6 +288,48 @@ describe("照合", () => {
         .map((c) => c.label),
     ).toEqual(["個人の寄附のうち特定寄附 ≦ 個人からの寄附"]);
   });
+
+  const page = (pageSubtotal: number, total: number, under100k = -1): IncomeBandRead => ({
+    section: 3,
+    pageSubtotal,
+    under100k,
+    total,
+  });
+
+  it("「この頁の小計」の行がない様式では、合計だけを使い、本年の収入の式で確かめる", () => {
+    const r = reconcile(READ, [page(-1, 480_000), { ...page(-1, 20_000, 15_000), section: 6 }]);
+    expect(r.ok).toBe(true);
+    expect(r.sections).toEqual({ 3: 480_000, 4: 0, 5: 0, 6: 20_000 });
+    expect(r.checks.some((c) => c.label.startsWith("(3)"))).toBe(false);
+    // 合計を読み違えれば、本年の収入が合わない
+    expect(reconcile(READ, [page(-1, 489_000), { ...page(-1, 20_000), section: 6 }]).ok).toBe(
+      false,
+    );
+  });
+
+  it("何ページかにまたがる項目の合計は、最後のページの通しの合計か、ページごとの合計の和", () => {
+    // 合計は最後のページだけ。途中のページの欄は空欄か 0
+    expect(sectionTotal([page(300, -1), page(180, 480)])).toBe(480);
+    expect(sectionTotal([page(300, 0), page(180, 480)])).toBe(480);
+    // 途中のページにも合計を書き、最後のページは通し
+    expect(sectionTotal([page(300, 300), page(180, 480)])).toBe(480);
+    // どのページの合計も、そのページの分だけ
+    expect(sectionTotal([page(300, 300), page(180, 180)])).toBe(480);
+    expect(sectionTotal([page(0, 0)])).toBe(0);
+  });
+
+  it("合計が読めないか、ページの合計どうしの関係が分からなければ決めない（ok にしない）", () => {
+    expect(sectionTotal([page(300, -2)])).toBeNull();
+    expect(sectionTotal([page(300, -1)])).toBeNull();
+    expect(sectionTotal([page(300, 300), page(180, 999)])).toBeNull();
+    // 訂正前と訂正後の同じページを二重に読んだ：足した額になり、本年の収入が合わない
+    expect(sectionTotal([page(480, 480), page(480, 480)])).toBe(960);
+    for (const bad of [[page(480_000, -2)], [page(480_000, 480_000), page(480_000, 480_000)]]) {
+      const r = reconcile(READ, [...bad, { ...page(20_000, 20_000), section: 6 }]);
+      expect(r.ok).toBe(false);
+      expect(r.checks.some((c) => !c.ok)).toBe(true);
+    }
+  });
 });
 
 describe("Claude への送り方と応答", () => {
@@ -607,6 +360,31 @@ describe("Claude への送り方と応答", () => {
     expect(p?.output_config?.format?.type).toBe("json_schema");
     const content = p?.messages[0]?.content as Anthropic.ContentBlockParam[];
     expect(content.filter((c) => c.type === "image")).toHaveLength(2);
+  });
+
+  it("支出の総括表の付いていない報告書は、その2 だけを送る。支出総額が 0 円のときだけ、支出の内訳を 0 円とする", async () => {
+    const { ordinary: _o, political: _p, expenditureTotal: _t, ...sono2 } = READ;
+    const zero = { ...sono2, summary: { ...READ.summary, expenditureTotal: 0 } };
+    const { client, calls } = fake(JSON.stringify(zero));
+    const r = await readSummaryWithoutExpenditure(client, new Uint8Array([1]));
+    expect(r.value).toMatchObject({
+      ...zero,
+      expenditureTotal: 0,
+      ordinary: { personnel: 0, subtotal: 0 },
+      political: { business: { total: 0 }, subtotal: 0 },
+    });
+    const content = calls[0]?.messages[0]?.content as Anthropic.ContentBlockParam[];
+    expect(content.filter((c) => c.type === "image")).toHaveLength(1);
+    // 支出があるのに総括表のページがない：内訳が分からないので読まない。読めない（-1）ときも
+    for (const expenditureTotal of [600_000, -1]) {
+      const some = { ...sono2, summary: { ...READ.summary, expenditureTotal } };
+      const other = await readSummaryWithoutExpenditure(
+        fake(JSON.stringify(some)).client,
+        new Uint8Array(),
+      );
+      expect(other.value).toBeNull();
+      expect(other.usage.inputTokens).toBe(100);
+    }
   });
 
   it("合計の帯は、OCR で見分けた項目を書いて送り、返ってきた数が送った数と違えば止める", async () => {
