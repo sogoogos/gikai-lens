@@ -1,0 +1,207 @@
+---
+/**
+ * 「共有」のボタン（#172、決定事項42）。パンくずの右に置く。
+ *
+ * - スマホ・タブレットでは、押すと端末の共有の画面を開く（入っているアプリを選べる）。
+ *   使えないときと PC では、リンクのコピー・X などを選ぶ小さな欄を開く
+ * - X などの公式のボタンやスクリプトは使わない。表示しただけでは何も送らず、押したときだけ相手のサイトを開く（仕様11章）
+ * - JavaScript が動かなくても、欄は開き、X のリンクは使える
+ */
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import { shareTitle, xPostUrl } from "../lib/share.ts";
+
+interface Props {
+  /** ページの題名（「｜議会レンズ」を含んでよい） */
+  title: string;
+  /** サイト内パス */
+  path: string;
+  /** 共有する URL に残す条件（ページの状態を表すもの） */
+  params?: readonly string[];
+}
+const { title, path, params = [] } = Astro.props;
+const text = shareTitle(title, siteConfig.name);
+const url = new URL(path, siteConfig.siteUrl).href;
+---
+
+<details
+  class="share"
+  data-share
+  data-title={text}
+  data-url={url}
+  data-hashtag={siteConfig.hashtag}
+  data-params={params.join(",")}
+>
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 15V4m0 0L8 8m4-4 4 4M6 12H5v8h14v-8h-1"></path>
+    </svg>
+    共有
+  </summary>
+  <div class="menu card">
+    <button type="button" data-share-copy hidden>リンクをコピー</button>
+    <a
+      href={xPostUrl(text, url, siteConfig.hashtag)}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      data-share-x
+      >X で共有<span class="visually-hidden">（新しいタブで開きます）</span></a
+    >
+    <button type="button" data-share-native hidden>ほかのアプリで共有</button>
+    <p class="status small" role="status" data-share-status></p>
+  </div>
+</details>
+
+<script>
+  import { shareData, shareUrl, xPostUrl } from "../lib/share.ts";
+
+  for (const root of document.querySelectorAll<HTMLDetailsElement>("[data-share]")) {
+    const summary = root.querySelector("summary");
+    const copy = root.querySelector<HTMLButtonElement>("[data-share-copy]");
+    const native = root.querySelector<HTMLButtonElement>("[data-share-native]");
+    const x = root.querySelector<HTMLAnchorElement>("[data-share-x]");
+    const status = root.querySelector<HTMLElement>("[data-share-status]");
+    const { title = "", url: base = "", hashtag = "", params = "" } = root.dataset;
+    if (!summary || !copy || !native || !x || !status) continue;
+
+    // 選んだ条件はページを開いたあとで変わるので、共有するときに URL を作る
+    const url = () => shareUrl(base, location.search, params.split(",").filter(Boolean));
+    const canShare = typeof navigator.share === "function";
+    /** 指で操作する端末か（つなぐマウスなどで変わるので、押したときに見る） */
+    const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
+
+    /** 端末の共有の画面を開く。利用者がやめたときは何もしない。開けなければ false */
+    const openNative = async (): Promise<boolean> => {
+      try {
+        await navigator.share(shareData(title, url(), hashtag));
+        return true;
+      } catch (e) {
+        return e instanceof DOMException && e.name === "AbortError";
+      }
+    };
+
+    // 押すとすぐ端末の共有の画面が開く端末では、「折りたたみ」ではなく、ふつうのボタンとして読み上げる
+    if (canShare && isTouch()) summary.setAttribute("role", "button");
+    copy.hidden = false;
+    native.hidden = !canShare;
+
+    summary.addEventListener("click", (e) => {
+      if (root.open || !canShare || !isTouch()) return;
+      e.preventDefault();
+      openNative().then((ok) => {
+        if (!ok) root.open = true;
+      });
+    });
+    root.addEventListener("toggle", () => {
+      status.textContent = "";
+      if (root.open) x.href = xPostUrl(title, url(), hashtag);
+    });
+    copy.addEventListener("click", async () => {
+      const link = url();
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = "コピーしました";
+      } catch {
+        // コピーを許していないブラウザでは、選んで写せるように URL を出す
+        status.textContent = `コピーできませんでした。この URL を選んで写してください：${link}`;
+      }
+    });
+    native.addEventListener("click", async () => {
+      if (!(await openNative())) status.textContent = "共有の画面を開けませんでした";
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !root.open) return;
+      root.open = false;
+      summary.focus();
+    });
+    // 欄の外へ進んだら閉じる
+    root.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && !root.contains(e.relatedTarget)) root.open = false;
+    });
+    document.addEventListener("click", (e) => {
+      if (root.open && e.target instanceof Node && !root.contains(e.target)) root.open = false;
+    });
+  }
+</script>
+
+<style>
+  .share {
+    position: relative;
+    flex: none;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--link);
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: var(--bg);
+  }
+  summary svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .menu {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    display: grid;
+    width: 220px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    box-shadow: 0 8px 24px rgb(30 41 59 / 12%);
+  }
+  .menu button,
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .menu [hidden] {
+    display: none;
+  }
+  .menu button:hover,
+  .menu a:hover {
+    background: var(--bg-subtle);
+  }
+  .status {
+    margin: 0;
+    padding: 0 12px;
+    color: var(--text-sub);
+    overflow-wrap: anywhere;
+  }
+  .status:not(:empty) {
+    padding-block: 6px;
+  }
+  @media print {
+    .share {
+      display: none;
+    }
+  }
+</style>

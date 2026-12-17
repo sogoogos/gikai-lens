@@ -97,9 +97,8 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
 </section>
 
 <script>
-  import { gapText } from "../lib/seat-thresholds.ts";
+  import { gapText, THRESHOLDS_PARAM as PARAM } from "../lib/seat-thresholds.ts";
 
-  const PARAM = "kaiha";
   for (const root of document.querySelectorAll<HTMLElement>("[data-thresholds]")) {
     const picker = root.querySelector<HTMLElement>("[data-picker]");
     const result = root.querySelector<HTMLElement>("[data-picker-result]");
