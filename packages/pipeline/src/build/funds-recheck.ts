@@ -16,7 +16,7 @@ export const RECHECK_DAYS = 30;
 /**
  * 変わり方（Issue に書く文は、夜間のワークフローで決める）。
  * replaced：PDF が差し替わっている。unresolved：一覧で報告書を決められなくなった（読み直す前に登録を確かめる）。
- * listed：一覧になかった報告書が載った。moved：PDF は同じだが、出典の URL が変わった（いまのリンクが切れる）
+ * listed：一覧になかった報告書が載った。moved：PDF は同じだが、出典の URL が変わった（いまのリンクが切れていることがある）
  */
 export type RecheckChange = "replaced" | "unresolved" | "listed" | "moved";
 

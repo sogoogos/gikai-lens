@@ -258,7 +258,7 @@ jobs:
                 case "${change_list[$i]}" in
                   replaced) what="報告書の PDF が差し替わっている" ;;
                   listed) what="公表の一覧になかった報告書が載った" ;;
-                  moved) what="報告書は同じだが、URL が変わっている（サイトの出典のリンクが切れる）" ;;
+                  moved) what="報告書は同じだが、出典の URL が変わっている（サイトのリンクが切れていることがある）" ;;
                   unresolved) what="公表の一覧で報告書を決められなくなった。読み直す前に、一覧を確かめる（都道府県の分は \`packages/pipeline/src/sources/pref-funds.ts\` の登録を直す）" ;;
                 esac
                 echo "- ${name:-（氏名なし）}（${id}）：${what}"
