@@ -3802,6 +3802,7 @@
       }
     },
     "corrections": [
+      "membershipFees.amount",
       "donations.individual",
       "donations.politicalOrg",
       "donations.subtotal",

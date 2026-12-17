@@ -16,9 +16,9 @@ export const RECHECK_DAYS = 30;
 /**
  * 変わり方（Issue に書く文は、夜間のワークフローで決める）。
  * replaced：PDF が差し替わっている。unresolved：一覧で報告書を決められなくなった（読み直す前に登録を確かめる）。
- * listed：一覧になかった報告書が載った
+ * listed：一覧になかった報告書が載った。moved：PDF は同じだが、出典の URL が変わった（いまのリンクが切れていることがある）
  */
-export type RecheckChange = "replaced" | "unresolved" | "listed";
+export type RecheckChange = "replaced" | "unresolved" | "listed" | "moved";
 
 export type RecheckResult = { personId: string; year: number } & (
   | { kind: "same" }
@@ -73,6 +73,8 @@ export async function recheckFundReports(
     /** 届出先の一覧を開く（1回の実行で1度だけ） */
     officeOf: (org: PoliticalOrganization, year: number) => Promise<FundsOffice>;
     personName: (personId: string) => string;
+    /** いまのデータの、出典の URL */
+    sourceUrl: (sourceId: string) => string | undefined;
     /** 時間が来たら true。残りは確かめずに終わる（それまでに確かめた分は知らせる） */
     timeUp?: () => boolean;
   },
@@ -107,9 +109,17 @@ export async function recheckFundReports(
       }
       const { body } = await args.fetcher.get(hit.pdfUrl);
       const digest = createHash("sha256").update(body).digest("hex");
+      const moved = hit.source.url !== args.sourceUrl(report.sourceId);
       out.push(
         digest === report.pdf?.sha256
-          ? { ...of, kind: "same" }
+          ? moved
+            ? {
+                ...of,
+                kind: "changed",
+                change: "moved",
+                detail: "PDF は同じだが、出典の URL が変わっている",
+              }
+            : { ...of, kind: "same" }
           : {
               ...of,
               kind: "changed",

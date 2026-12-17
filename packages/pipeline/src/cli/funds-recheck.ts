@@ -74,6 +74,7 @@ const deadline = Date.now() + 15 * 60_000;
 const results = await recheckFundReports(targets, {
   fetcher,
   personName,
+  sourceUrl: (id) => sourceUrl.get(id),
   timeUp: () => !args.all && Date.now() > deadline,
   officeOf: (org, year) => {
     const key = `${org.filedWith.kind}-${year}`;
