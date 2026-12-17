@@ -10,6 +10,7 @@
     "pdf": {
       "sha256": "5998a4baef2dabcb17848da95c017320eada63635dda9fae02cefd7a688f5412",
       "pages": 19,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -232,6 +233,7 @@
     "pdf": {
       "sha256": "0200cb0a090f04de912791076f488675b69a84e0c38788d58ea08fd3d02bdeb2",
       "pages": 19,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -414,6 +416,7 @@
     "pdf": {
       "sha256": "d8ac7fe9737b392c5514dab06286119eb5f2846c62608059dc5e7dbe570c869e",
       "pages": 25,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -574,6 +577,7 @@
     "pdf": {
       "sha256": "9e8d4bd477ed548faafbedbfce28f131294dba78d2a61bf6fb7ea3b98bfcbf01",
       "pages": 12,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -894,6 +898,7 @@
     "pdf": {
       "sha256": "58f4fd36a3463f5ec0db0b952349125bb775890af2c8cbdd8fd4080a432c1301",
       "pages": 10,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -1118,6 +1123,7 @@
     "pdf": {
       "sha256": "9d1025c4ed31bc51df4234bc0125aad30490f502ac6470fef888bfd2b753433e",
       "pages": 28,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -1512,6 +1518,7 @@
     "pdf": {
       "sha256": "9bd896fe2d75a423f85a19f172aa5d8571fa4f99068cf87f0097cb5a59168a07",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -2176,6 +2183,7 @@
     "pdf": {
       "sha256": "a5fc565b28f27560cee568a2351e790d4b8d87591e8f6fd7240f19b0de96a76b",
       "pages": 11,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -2430,6 +2438,7 @@
     "pdf": {
       "sha256": "3b3fa996732af9b87833f3e08bfeb78d5646ebd5d7113146306cf41cb934bf94",
       "pages": 10,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -3062,6 +3071,7 @@
     "pdf": {
       "sha256": "cb095ddefbbceae73bf69f31a0d6db9f6605516e34897c9f6f1c3253010e8f3f",
       "pages": 38,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -3133,73 +3143,9 @@
     "personId": "m50",
     "year": 2025,
     "checkedOn": "2026-12-01",
-    "status": "ok",
-    "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "d5fda2f8455d933ccab2bd4b83c3c08c472fed97367d67dba765a6f56ef378cd",
-      "pages": 37,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 18,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "values": {
-      "summary": {
-        "incomeTotal": 25330025,
-        "carriedFromLastYear": 23511752,
-        "incomeThisYear": 1818273,
-        "expenditureTotal": 13382021,
-        "carriedToNextYear": 11948004
-      },
-      "income": {
-        "membershipFees": 0,
-        "donations": {
-          "individual": 1266905,
-          "corporate": 487786,
-          "politicalOrg": 0,
-          "subtotal": 1754691,
-          "partyAnonymous": 0,
-          "total": 1754691
-        },
-        "business": 0,
-        "loans": 0,
-        "grants": 0,
-        "other": 63582
-      },
-      "expenditure": {
-        "ordinary": {
-          "personnel": 0,
-          "utilities": 0,
-          "supplies": 502631,
-          "office": 1827716,
-          "subtotal": 2330347
-        },
-        "political": {
-          "organization": 2227385,
-          "election": 4599302,
-          "business": {
-            "total": 0,
-            "publication": 0,
-            "advertising": 0,
-            "fundraisingParty": 0,
-            "other": 0
-          },
-          "research": 123329,
-          "donationsGrants": 3850917,
-          "other": 250741,
-          "subtotal": 11051674
-        },
-        "total": 13382021
-      }
-    }
+    "status": "not-collected",
+    "sourceId": "src-sample-fund-publication",
+    "note": "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m51",
@@ -3458,6 +3404,7 @@
     "pdf": {
       "sha256": "b8b8f9301c52f0b871e01ebf99ccd908d3b271d72ad480541668bc9dc31e816a",
       "pages": 10,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -3678,6 +3625,7 @@
     "pdf": {
       "sha256": "e27975412f73f5f1751e7d7d8a210f271c0a1f6d02da39134ed61b938782c7d8",
       "pages": 32,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -3898,6 +3846,7 @@
     "pdf": {
       "sha256": "13c20470bcde19416a91953f809bc453f9c40bbc33d40d83ead5726f9e2a438c",
       "pages": 28,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -4042,6 +3991,7 @@
     "pdf": {
       "sha256": "d827d9b6c37c1a88d834dfbfbf72caa42ecabc8f984387a4b8c6e4a05f1be3dc",
       "pages": 20,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -4770,6 +4720,7 @@
     "pdf": {
       "sha256": "771ce44a54f4da930330399f79bca220a1bb04a00f74c546eae1cfccbfa94341",
       "pages": 39,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -4990,6 +4941,7 @@
     "pdf": {
       "sha256": "5268aa6baf7cb19eae94003ee77c1129a7f0cc12e27c0804e209116fccb62830",
       "pages": 39,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -6318,6 +6270,7 @@
     "pdf": {
       "sha256": "eb657df1dbedf001bd6f967681a1af73841f6ae17142422c32c6351f0122c107",
       "pages": 9,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -6540,6 +6493,7 @@
     "pdf": {
       "sha256": "e9479b7b8f0586c2625b533aa2a5080d72d01410e5254afac7978ef2d28ee1d2",
       "pages": 16,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -6934,6 +6888,7 @@
     "pdf": {
       "sha256": "e53d1715709f3fc2716376d9e1970b573cc08dbc27f68a66e1142a81b5b45979",
       "pages": 17,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -7258,6 +7213,7 @@
     "pdf": {
       "sha256": "9f6d14071bce248ab5b83b30e2d288d40c3bd7ebf23fb4a3d0f423a3dd3fc1b2",
       "pages": 20,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -7482,6 +7438,7 @@
     "pdf": {
       "sha256": "0eb9493d8a579603f64b1b4f98bbdd277857c7c02dea4e7e0a0e06a57d1f5e5a",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -8092,6 +8049,7 @@
     "pdf": {
       "sha256": "83cf4b93bebff107d4bc63f583e724fda90e0706c5440a114e8be39cc4de244e",
       "pages": 27,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -8468,6 +8426,7 @@
     "pdf": {
       "sha256": "d3766a62279183f6ce10e89878a0e34c43b1d9791cfea2b2186f98893a706ace",
       "pages": 10,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -8642,6 +8601,7 @@
     "pdf": {
       "sha256": "8734240b2c4b6af0563cbb8a576e10425c329f20241563d6908fe1ef090bbf43",
       "pages": 19,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -8794,6 +8754,7 @@
     "pdf": {
       "sha256": "ac716d940c5ad45baccf1bf23250258517a3aefcb4656155f87f6d75f987b79f",
       "pages": 26,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -9016,6 +8977,7 @@
     "pdf": {
       "sha256": "9fb72dc530492321d27856da72707357025e846c6ad239d621bba0e71871aab2",
       "pages": 22,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -9190,6 +9152,7 @@
     "pdf": {
       "sha256": "c3c89acb1c396c103571761ae9a435a6e21156832e9367375d57d9dce694a086",
       "pages": 34,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -10032,6 +9995,7 @@
     "pdf": {
       "sha256": "9675deb620864222ef1b89c98bbda8c0887c27291cff34349d8095646c5394b9",
       "pages": 16,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -10338,6 +10302,7 @@
     "pdf": {
       "sha256": "c6fd0f67dfd777b5e11c471ee40fa8c7d9a712d9912ec349a896311072f40244",
       "pages": 17,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -10738,6 +10703,7 @@
     "pdf": {
       "sha256": "622dece43dcde98c82cbc4ef1eb52da0a48d5c0b5513b6e1be1c6a4af49a7241",
       "pages": 17,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -10958,6 +10924,7 @@
     "pdf": {
       "sha256": "d49b1cc61866e64f4a1534daab0e862244f672eac918baf60b1f3c318fb8c4d4",
       "pages": 39,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -11794,6 +11761,7 @@
     "pdf": {
       "sha256": "bca8071743bc05611c5247bbaee2b342e43765f21d5eb7c0b71d334b8ef8e472",
       "pages": 31,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -12454,6 +12422,7 @@
     "pdf": {
       "sha256": "ef7c62ccf8226026326466c52d151948bb4e4f1034285c152d69b257b2b35fbe",
       "pages": 8,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -12672,6 +12641,7 @@
     "pdf": {
       "sha256": "ee4ad6ad6a9c7c341ec119ea5c83490bfc2a2e51afb2255210c03371d8960178",
       "pages": 19,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -12739,75 +12709,9 @@
     "personId": "m200",
     "year": 2025,
     "checkedOn": "2026-12-01",
-    "status": "ok",
-    "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "6525b719e4a5487f1949cad93aa3d2cdf2372ad271d3a264f9d84b9c65c97762",
-      "pages": 15,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 7,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "values": {
-      "summary": {
-        "incomeTotal": 34004767,
-        "carriedFromLastYear": 28382592,
-        "incomeThisYear": 5622175,
-        "expenditureTotal": 9480555,
-        "carriedToNextYear": 24524212
-      },
-      "income": {
-        "membershipFees": 0,
-        "donations": {
-          "individual": 3801989,
-          "corporate": 1743850,
-          "politicalOrg": 0,
-          "subtotal": 5545839,
-          "partyAnonymous": 0,
-          "total": 5545839
-        },
-        "business": 0,
-        "loans": 0,
-        "grants": 0,
-        "other": 76336
-      },
-      "expenditure": {
-        "ordinary": {
-          "personnel": 2393931,
-          "utilities": 0,
-          "supplies": 795149,
-          "office": 1945918,
-          "subtotal": 5134998
-        },
-        "political": {
-          "organization": 1026507,
-          "election": 0,
-          "business": {
-            "total": 3159351,
-            "publication": 1331138,
-            "advertising": 1749099,
-            "fundraisingParty": 0,
-            "other": 79114
-          },
-          "research": 0,
-          "donationsGrants": 0,
-          "other": 159699,
-          "subtotal": 4345557
-        },
-        "total": 9480555
-      }
-    }
+    "status": "not-collected",
+    "sourceId": "src-sample-fund-publication",
+    "note": "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m201",
@@ -13298,6 +13202,7 @@
     "pdf": {
       "sha256": "c5c8491a9e1e9cf3bafe70db7eabc149ab42c174a74d796c80811de31fdc286b",
       "pages": 24,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -13522,6 +13427,7 @@
     "pdf": {
       "sha256": "80c50b611568afb24f6c3c0676979968e04ad521e09da6c9a5b71dbf8b91b48b",
       "pages": 12,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -13848,6 +13754,7 @@
     "pdf": {
       "sha256": "6b916a87f0f8393c26e4e67c9f7f7d40f6b707287b21a84b0b061e071958e076",
       "pages": 31,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -14232,6 +14139,7 @@
     "pdf": {
       "sha256": "6c726c85b0a7646a1a6b2455acbf0133a69e4f4b27b224bae427989e9e30724e",
       "pages": 38,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -14406,6 +14314,7 @@
     "pdf": {
       "sha256": "11a1c5fcd8c26308a996fb4aba9b56f2f6efbffd473a7f6ae8c74ab5d16cea6f",
       "pages": 39,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -14697,75 +14606,9 @@
     "personId": "m230",
     "year": 2025,
     "checkedOn": "2026-12-01",
-    "status": "ok",
-    "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "94efabe75fe68977f6e745a75c0ea19c8281a123cf3f9054a14751f01a99d3ed",
-      "pages": 27,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4,
-          5
-        ],
-        "expenditure": 23,
-        "incomeBands": [
-          3,
-          4,
-          5
-        ]
-      }
-    },
-    "values": {
-      "summary": {
-        "incomeTotal": 46019890,
-        "carriedFromLastYear": 6846788,
-        "incomeThisYear": 39173102,
-        "expenditureTotal": 37134232,
-        "carriedToNextYear": 8885658
-      },
-      "income": {
-        "membershipFees": 0,
-        "donations": {
-          "individual": 0,
-          "corporate": 1023747,
-          "politicalOrg": 0,
-          "subtotal": 1023747,
-          "partyAnonymous": 0,
-          "total": 1023747
-        },
-        "business": 35254251,
-        "loans": 0,
-        "grants": 2842337,
-        "other": 52767
-      },
-      "expenditure": {
-        "ordinary": {
-          "personnel": 973723,
-          "utilities": 0,
-          "supplies": 1973829,
-          "office": 1298364,
-          "subtotal": 4245916
-        },
-        "political": {
-          "organization": 1081624,
-          "election": 0,
-          "business": {
-            "total": 14983899,
-            "publication": 0,
-            "advertising": 0,
-            "fundraisingParty": 14983899,
-            "other": 0
-          },
-          "research": 0,
-          "donationsGrants": 16822793,
-          "other": 0,
-          "subtotal": 32888316
-        },
-        "total": 37134232
-      }
-    }
+    "status": "not-collected",
+    "sourceId": "src-sample-fund-publication",
+    "note": "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m231",
@@ -15172,6 +15015,7 @@
     "pdf": {
       "sha256": "3893a54912a1b170ea4deb4885843cc6bce9d5ad87273df223188d388eaa02e8",
       "pages": 31,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -16164,6 +16008,7 @@
     "pdf": {
       "sha256": "b33b457e0ae216ab8ea49c7a00501332032bcb3ac474e9e5baffb3aa1a90f3d8",
       "pages": 16,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -16338,6 +16183,7 @@
     "pdf": {
       "sha256": "3a1109ec79dd2065344985308532c4ccf87550d1c840a00ce55b448f37ffd891",
       "pages": 10,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -17098,6 +16944,7 @@
     "pdf": {
       "sha256": "1f6ed4312150272d388b66dbdf8a63ec1e1976afdc5ec92eccb1418952a3aef5",
       "pages": 32,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -17318,6 +17165,7 @@
     "pdf": {
       "sha256": "9604aa3c9477fe6b7206dcd19aa8b1273ea45e94d8a3f01f85b49c25252bf79f",
       "pages": 35,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -17716,6 +17564,7 @@
     "pdf": {
       "sha256": "6386a54a8d66dc0d04d21cf5a5ce036199ba1e3479396977b968a0cda7e188a5",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -18424,6 +18273,7 @@
     "pdf": {
       "sha256": "345c623ffcf9da96d37298061e956e61dd48975db9a3120a5ffbb8e32beec728",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -18822,6 +18672,7 @@
     "pdf": {
       "sha256": "b00f2fde22cd3256daa7e3d58ea26a30109f9769f7f32c4786d2788a777251c5",
       "pages": 9,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -19044,6 +18895,7 @@
     "pdf": {
       "sha256": "07f936eb2d91ee9279daeeb8626f2194ebd42cda336ee2f31f65ff24cee64ade",
       "pages": 32,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -19486,6 +19338,7 @@
     "pdf": {
       "sha256": "0fab06cfc56a1b7b4ccb50ea21c03b8475cb972b31aa5ba7fcc82c3ed73401f4",
       "pages": 20,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -19824,6 +19677,7 @@
     "pdf": {
       "sha256": "e9073e2eeeea143bdb5ec14cce68ee7f089fcbc8f999e971c47e0dff3c9e8b51",
       "pages": 30,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -19970,6 +19824,7 @@
     "pdf": {
       "sha256": "14bcd18de26989e4a1a6e4d2d01bb59a200fd901631d1f7ec5a04e6e8613a5aa",
       "pages": 8,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -20148,6 +20003,7 @@
     "pdf": {
       "sha256": "280120efc9698bfe5cd46e65e63574f345b9c04d91df0a778e18c05a38af48bd",
       "pages": 19,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -20592,6 +20448,7 @@
     "pdf": {
       "sha256": "9d51a51c24f340aabe804d4370abbba7984e679d8c90a76aa824eaa3ac78a9e4",
       "pages": 12,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -20990,6 +20847,7 @@
     "pdf": {
       "sha256": "e114a4c9778d883f013430b8b19e98ff52d4eda4de87515a362dd67148b95127",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -21430,6 +21288,7 @@
     "pdf": {
       "sha256": "44f6376c8b790be02b9d2539085a524596c0868fdad950dab1afba0e19536e6c",
       "pages": 11,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -21914,6 +21773,7 @@
     "pdf": {
       "sha256": "7f526cfd81645e6db0284d577b5efdb37c79dc361439cd5dada1e9d825df7edc",
       "pages": 23,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -22314,6 +22174,7 @@
     "pdf": {
       "sha256": "c066b277227b1c76644e02c5e5c90e3357193a2c9ef1d7463c0ff3dddd368c51",
       "pages": 34,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -22385,73 +22246,9 @@
     "personId": "m350",
     "year": 2025,
     "checkedOn": "2026-12-01",
-    "status": "ok",
-    "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "1e0a8ab3a7afefa916bd0d64e7120582dbba283621ae5c95048169c837462782",
-      "pages": 17,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 6,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "values": {
-      "summary": {
-        "incomeTotal": 53432594,
-        "carriedFromLastYear": 24231537,
-        "incomeThisYear": 29201057,
-        "expenditureTotal": 25053741,
-        "carriedToNextYear": 28378853
-      },
-      "income": {
-        "membershipFees": 0,
-        "donations": {
-          "individual": 13713686,
-          "corporate": 0,
-          "politicalOrg": 0,
-          "subtotal": 13713686,
-          "partyAnonymous": 0,
-          "total": 13713686
-        },
-        "business": 14313753,
-        "loans": 1111822,
-        "grants": 0,
-        "other": 61796
-      },
-      "expenditure": {
-        "ordinary": {
-          "personnel": 6638584,
-          "utilities": 0,
-          "supplies": 1508047,
-          "office": 2274577,
-          "subtotal": 10421208
-        },
-        "political": {
-          "organization": 8752970,
-          "election": 0,
-          "business": {
-            "total": 4280934,
-            "publication": 0,
-            "advertising": 0,
-            "fundraisingParty": 4280934,
-            "other": 0
-          },
-          "research": 0,
-          "donationsGrants": 1598629,
-          "other": 0,
-          "subtotal": 14632533
-        },
-        "total": 25053741
-      }
-    }
+    "status": "not-collected",
+    "sourceId": "src-sample-fund-publication",
+    "note": "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m351",
@@ -22540,6 +22337,7 @@
     "pdf": {
       "sha256": "efceab394356763b9df55919aa72c8b5df40964ca9c6a9901662b79f71972a93",
       "pages": 37,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -22708,6 +22506,7 @@
     "pdf": {
       "sha256": "adef9d9f1f19ae81ddcd6b9f5324dc72a55cbbbc74aaf32066b0615caaf0aeac",
       "pages": 35,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -23302,6 +23101,7 @@
     "pdf": {
       "sha256": "62df3226048ded997b4c2af8e0d539ac3c8182237f87136d99288ba9fd84b9b8",
       "pages": 15,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -23480,6 +23280,7 @@
     "pdf": {
       "sha256": "edb35efd6b5689063638395655fac41d9b68192517f2386925b6a51838f7b09a",
       "pages": 36,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -23862,6 +23663,7 @@
     "pdf": {
       "sha256": "bdf16e4b9a61da3f2683b37748c8b269c9716b7df51cb38d5cd0cf73779c1d66",
       "pages": 25,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -24040,6 +23842,7 @@
     "pdf": {
       "sha256": "6b623cf38b3e987eaf373a17b5449e2669c603665bd2f3be8a0961f2fa8cbf1c",
       "pages": 37,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -24256,6 +24059,7 @@
     "pdf": {
       "sha256": "aa2b8cd25699f12d430bb4ffefd2c0d76f2e20cfea1d706df63ce4dcd6475ead",
       "pages": 24,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -24476,6 +24280,7 @@
     "pdf": {
       "sha256": "f2a4d8b8968de6e6400a176e1420e1f25d6bde01f2e22bcd83ac18ab9d7cf238",
       "pages": 22,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -24654,6 +24459,7 @@
     "pdf": {
       "sha256": "a7c9cca6698eef2c2ab2966f93d7579b4d47f198baa7ec93fcff6fdad0c4f4c7",
       "pages": 31,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -25238,6 +25044,7 @@
     "pdf": {
       "sha256": "8e52910f872d6a18501234c0eef3fda866511f0b3ca435696fbd1e41a9f1a331",
       "pages": 11,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -25412,6 +25219,7 @@
     "pdf": {
       "sha256": "c753768f01537fabf15e7ca68cfe6fb14dc2698ec2b520c99ccd8c8e20d0d761",
       "pages": 24,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -25568,6 +25376,7 @@
     "pdf": {
       "sha256": "ded857a2855875aff948b0533117d4bc2a500bc81b938dcaa99cc67655f52426",
       "pages": 11,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -25792,6 +25601,7 @@
     "pdf": {
       "sha256": "ade8de9b41a821aaae4dceb0de732a5184af6639727fb27864e5dd2ae1e32ad7",
       "pages": 21,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -27346,6 +27156,7 @@
     "pdf": {
       "sha256": "4d5d908a5684ff6ad708ff8dc14f76070bc031eb5232d70aff1096b24b62eea3",
       "pages": 11,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -28042,6 +27853,7 @@
     "pdf": {
       "sha256": "dea48044bc2e91df0237d685a59d09e67628cc84ed9fa5c7073ec444927cbdc9",
       "pages": 34,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -28109,73 +27921,9 @@
     "personId": "m440",
     "year": 2025,
     "checkedOn": "2026-12-01",
-    "status": "ok",
-    "sourceId": "src-sample-fund-reports",
-    "pdf": {
-      "sha256": "07c9870f8e7a2e20cef3cf1b4cc7c680a4e5218152327fd76b02722afd3ab880",
-      "pages": 10,
-      "read": {
-        "summary": 2,
-        "income": [
-          3,
-          4
-        ],
-        "expenditure": 10,
-        "incomeBands": [
-          3,
-          4
-        ]
-      }
-    },
-    "values": {
-      "summary": {
-        "incomeTotal": 56085743,
-        "carriedFromLastYear": 25092352,
-        "incomeThisYear": 30993391,
-        "expenditureTotal": 16171943,
-        "carriedToNextYear": 39913800
-      },
-      "income": {
-        "membershipFees": 1442161,
-        "donations": {
-          "individual": 10441900,
-          "corporate": 2314928,
-          "politicalOrg": 6282201,
-          "subtotal": 19039029,
-          "partyAnonymous": 0,
-          "total": 19039029
-        },
-        "business": 2355384,
-        "loans": 0,
-        "grants": 8141297,
-        "other": 15520
-      },
-      "expenditure": {
-        "ordinary": {
-          "personnel": 4173026,
-          "utilities": 93805,
-          "supplies": 1469206,
-          "office": 2659245,
-          "subtotal": 8395282
-        },
-        "political": {
-          "organization": 4117055,
-          "election": 0,
-          "business": {
-            "total": 3447408,
-            "publication": 1709543,
-            "advertising": 709667,
-            "fundraisingParty": 1028198,
-            "other": 0
-          },
-          "research": 212198,
-          "donationsGrants": 0,
-          "other": 0,
-          "subtotal": 7776661
-        },
-        "total": 16171943
-      }
-    }
+    "status": "not-collected",
+    "sourceId": "src-sample-fund-publication",
+    "note": "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）"
   },
   {
     "id": "fund-report-2025-fund-org-m441",
@@ -28436,6 +28184,7 @@
     "pdf": {
       "sha256": "5e7d21c770e33753688439cd046ee1f5484343c23317d88f70b92119dde22f79",
       "pages": 22,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -29106,6 +28855,7 @@
     "pdf": {
       "sha256": "8dfe2f923825082ff6f08cea5765b3d233912ab541b18c737dc5e65ed1a5e5e5",
       "pages": 20,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -29278,6 +29028,7 @@
     "pdf": {
       "sha256": "7961b6e629b69b50d42fd49bc1242859e9292fb0abc42cc7fcee1f7fbec22be4",
       "pages": 8,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [
@@ -29438,6 +29189,7 @@
     "pdf": {
       "sha256": "fee808da1ea8cbaf306eb6bdb2adf8cf0813a227521210fe20ac1bbecc8b983b",
       "pages": 13,
+      "notLinked": true,
       "read": {
         "summary": 2,
         "income": [

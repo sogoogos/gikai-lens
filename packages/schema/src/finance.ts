@@ -156,6 +156,7 @@ export type FundReportValues = z.infer<typeof FundReportValues>;
  *   ok：照合がすべて合った。values を載せる
  *   mismatch：合計が合わない・読めない欄がある（人が確かめる。数値は載せない）
  *   not-found：定期公表の一覧に、その団体の報告書がない
+ *   not-collected：公表されているが、サイトが自動の取得を断っているので取り込んでいない（決定事項41）
  * 原本の PDF は読んだあと消し、URL とハッシュだけを残す（出典の url と pdf.sha256）
  */
 export const FundReport = z.strictObject({
@@ -165,13 +166,18 @@ export const FundReport = z.strictObject({
   personId: PersonId,
   /** 年分（西暦） */
   year: z.int().min(1989),
-  status: z.enum(["ok", "mismatch", "not-found"]),
-  /** 報告書の PDF（not-found のときは定期公表の一覧） */
+  status: z.enum(["ok", "mismatch", "not-found", "not-collected"]),
+  /** 報告書の PDF（not-found のときは定期公表の一覧、not-collected のときは届出先のサイト） */
   sourceId: SourceId,
   pdf: z
     .strictObject({
       sha256: Sha256,
       pages: z.int().positive(),
+      /**
+       * 出典の URL が PDF そのものではないとき（届出先のサイトのリンクの決まりに合わせて、トップページか一覧のページに
+       * リンクしているとき）だけ true。画面は、PDF のページへ直接リンクせず、ページの番号だけを書く（決定事項41）
+       */
+      notLinked: z.literal(true).optional(),
       /** 読んだページ（その2・その13・その3〜その6） */
       read: z.strictObject({
         summary: z.int().positive(),

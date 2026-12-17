@@ -1,0 +1,250 @@
+/**
+ * 収支報告書の探し方。届出先（総務大臣・都道府県の選挙管理委員会）ごとに、公表の一覧から報告書の PDF を見つける
+ * （#78・docs/plan.md の決定事項31・41）。見つけたあとの読み取りは、どちらも同じ（build/funds.ts）。
+ */
+import type { Prefecture, Source } from "@gikai-lens/schema";
+import { obtain } from "../fetch/cached.ts";
+import type { PoliteFetcher } from "../fetch/http.ts";
+import {
+  findPrefFundsRow,
+  PREF_FUNDS_BLOCKED,
+  PREF_FUNDS_SITES,
+  type PrefFundsBlocked,
+  type PrefFundsRow,
+  type PrefFundsSite,
+  parsePrefFundsPage,
+} from "../sources/pref-funds.ts";
+import { decodePage } from "../sources/soumu-election.ts";
+import { normalizeName } from "../sources/soumu-fund-orgs.ts";
+import { type FundsIndexRow, parseFundsIndex, SOUMU_FUNDS } from "../sources/soumu-funds.ts";
+import { comparableName } from "../util/japanese-name.ts";
+import type { FundsOffice } from "./funds.ts";
+
+/**
+ * 一覧の団体名。同じ名前の団体があると、一覧は団体名のあとに議員の名前を付ける（「真政会(石田 真敏)」）ので、それを除く
+ */
+export function indexOrgName(row: FundsIndexRow): string {
+  const m = /^(.*)[(（]([^()（）]+)[)）]$/.exec(row.orgName);
+  return m?.[1] && comparableName(m[2] ?? "") === comparableName(row.name) ? m[1] : row.orgName;
+}
+
+/**
+ * 一覧の行のうち、その議員のその団体。氏名と団体名が両方合う行が1つならそれ。
+ * 氏名の書き方が違う（衆議院の議員一覧は通称・かな書きのことがある）ときは、一覧にその団体名が1つだけならそれ
+ */
+export function findIndexRow(
+  rows: readonly FundsIndexRow[],
+  personName: string,
+  orgName: string,
+): { row: FundsIndexRow; nameDiffers: boolean } | null {
+  // 公職の種類では絞らない（一覧はその年分の公職で載せる。前の年に参議院議員だった人は「参議院議員」）
+  const sameOrg = rows.filter((r) => normalizeName(indexOrgName(r)) === normalizeName(orgName));
+  const both = sameOrg.filter((r) => comparableName(r.name) === comparableName(personName));
+  if (both.length === 1 && both[0]) return { row: both[0], nameDiffers: false };
+  // 団体名だけで照合するのは、一覧でその団体名が1つだけのとき（同じ名前の団体があると、一覧は団体名に
+  // 「(議員の名前)」を付ける。その印のある団体は、ほかの議員の団体かもしれないので、氏名も合わないと使わない）
+  const only = sameOrg[0];
+  if (both.length === 0 && sameOrg.length === 1 && only && indexOrgName(only) === only.orgName)
+    return { row: only, nameDiffers: true };
+  return null;
+}
+
+/** 総務大臣届出の団体：総務省の定期公表の一覧（1ページ） */
+export async function ministerOffice(args: {
+  fetcher: PoliteFetcher;
+  repoRoot: string;
+  publication: string;
+  today: string;
+}): Promise<FundsOffice> {
+  const indexUrl = SOUMU_FUNDS.indexUrl(args.publication);
+  const got = await obtain(args.fetcher, args.repoRoot, indexUrl);
+  const index = parseFundsIndex(decodePage(got.body), indexUrl);
+  const indexSource: Source = {
+    id: `src-soumu-fund-reports-${index.year}`,
+    url: indexUrl,
+    title: `${index.title} 総務大臣届出の国会議員関係政治団体の収支報告書`,
+    publisher: SOUMU_FUNDS.publisher,
+    retrievedAt: got.retrievedOn,
+    raw: got.snapshot,
+    licenseId: SOUMU_FUNDS.licenseId,
+  };
+  return {
+    year: index.year,
+    title: index.title,
+    what: "総務省の定期公表（総務大臣届出の国会議員関係政治団体）の衆議院議員の資金管理団体",
+    covers: (org) => org.filedWith.kind === "minister",
+    locate: async (org, personName) => {
+      const hit = findIndexRow(index.rows, personName, org.name);
+      if (!hit)
+        return {
+          kind: "absent",
+          status: "not-found",
+          source: indexSource,
+          note: "総務省の定期公表（総務大臣届出の国会議員関係政治団体）の一覧に、この団体の報告書が見つからない",
+        };
+      const { row, nameDiffers } = hit;
+      return {
+        kind: "found",
+        pdfUrl: row.pdfUrl,
+        source: {
+          id: `src-soumu-fund-report-${index.year}-${org.personId}`,
+          url: row.pdfUrl,
+          title: `${indexOrgName(row)} 収支報告書（${index.title}）`,
+          publisher: SOUMU_FUNDS.publisher,
+          retrievedAt: args.today,
+          licenseId: SOUMU_FUNDS.licenseId,
+        },
+        note: `${nameDiffers ? `一覧の氏名は「${row.name}」（団体名で照合）。` : ""}${row.office !== "衆議院議員" ? `一覧の公職の種類は「${row.office}」（${index.year}年分の時点）。` : ""}`,
+      };
+    },
+  };
+}
+
+/** 一覧のページの文字コード（書かれていなければ UTF-8） */
+function decodePrefPage(body: Uint8Array): string {
+  const head = new TextDecoder("latin1").decode(body.subarray(0, 4096));
+  const charset = /charset=["']?([\w-]+)/i.exec(head)?.[1] ?? "utf-8";
+  return new TextDecoder(charset).decode(body);
+}
+
+type PrefRow = PrefFundsRow & { pageUrl: string; pageName: string };
+
+/** 都道府県の選挙管理委員会届出の団体：都道府県ごとの一覧のページ（sources/pref-funds.ts に登録） */
+export function prefectureOffice(args: {
+  fetcher: PoliteFetcher;
+  repoRoot: string;
+  year: number;
+  today: string;
+  prefectures: readonly Pick<Prefecture, "code" | "name">[];
+  /** この都道府県だけ読む */
+  only?: ReadonlySet<string>;
+  /** 登録（テストで差し替える） */
+  sites?: readonly PrefFundsSite[];
+  blocked?: readonly PrefFundsBlocked[];
+}): FundsOffice {
+  const { year } = args;
+  const sites = new Map((args.sites ?? PREF_FUNDS_SITES).map((s) => [s.prefCode, s]));
+  const blocked = new Map((args.blocked ?? PREF_FUNDS_BLOCKED).map((b) => [b.prefCode, b]));
+  const prefName = new Map(args.prefectures.map((p) => [p.code, p.name]));
+  const yearText = `令和${year - 2018}年分`;
+  const publisherOf = (code: string) => `${prefName.get(code) ?? code}選挙管理委員会`;
+
+  // 一覧のページは、その都道府県の団体が初めて出てきたときに1回だけ読む（読めなければ、その都道府県の団体はどれも error になる）
+  const lists = new Map<string, Promise<PrefRow[]>>();
+  const rowsOf = (site: PrefFundsSite) => {
+    const cached = lists.get(site.prefCode);
+    if (cached) return cached;
+    const load = async () => {
+      const rows: PrefRow[] = [];
+      for (const page of site.years[year]?.pages ?? []) {
+        const got = await obtain(args.fetcher, args.repoRoot, page.url);
+        const list = parsePrefFundsPage(decodePrefPage(got.body), page, year);
+        for (const r of list.rows) rows.push({ ...r, pageUrl: page.url, pageName: list.pageName });
+      }
+      return rows;
+    };
+    const p = load();
+    lists.set(site.prefCode, p);
+    return p;
+  };
+
+  return {
+    year,
+    title: `${yearText}・都道府県の選挙管理委員会の公表`,
+    what: "都道府県の選挙管理委員会に届け出た、衆議院議員の資金管理団体",
+    covers: (org) =>
+      org.filedWith.kind === "prefecture" && (!args.only || args.only.has(org.filedWith.prefCode)),
+    locate: async (org) => {
+      if (org.filedWith.kind !== "prefecture")
+        throw new Error(`都道府県届出ではない団体：${org.id}`);
+      const code = org.filedWith.prefCode;
+      const publisher = publisherOf(code);
+      const common = { publisher, licenseId: "prefecture" as const };
+      const stop = blocked.get(code);
+      if (stop)
+        return {
+          kind: "absent",
+          status: "not-collected",
+          source: {
+            id: `src-pref-fund-reports-${year}-${code}`,
+            url: stop.url,
+            title: `${prefName.get(code) ?? code}のサイト（収支報告書は${publisher}が公表）`,
+            retrievedAt: stop.checkedOn,
+            ...common,
+          },
+          note: stop.reason,
+        };
+      const site = sites.get(code);
+      const entry = site?.years[year];
+      if (!site || !entry)
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の${year}年分の一覧のページが登録されていない（sources/pref-funds.ts に足す）`,
+        };
+      const rows = await rowsOf(site);
+      const pick = entry.picks?.find((p) => p.org === org.name);
+      const picked = pick && rows.find((r) => r.pdfUrl === pick.pdf);
+      if (pick && !picked)
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の一覧に、登録した報告書（picks）がない（一覧が変わっていないかを確かめる）`,
+        };
+      const found = picked
+        ? { kind: "found" as const, row: picked }
+        : findPrefFundsRow(rows, org.name);
+      if (found.kind === "ambiguous")
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の一覧の団体名だけでは決められない（${found.rows.map((r) => `「${r.pageName}」の「${r.label}」`).join("、")}。どれかを確かめて、sources/pref-funds.ts の picks に足す）`,
+        };
+      if (found.kind === "none") {
+        const known = entry.notListed?.find((n) => n.org === org.name);
+        if (!known)
+          return {
+            kind: "unresolved",
+            detail: `${publisher}の登録した一覧のページに見つからない（ほかのページに載っていないかを確かめて、sources/pref-funds.ts に足す）`,
+          };
+        const pageName = rows.find((r) => r.pageUrl === known.page)?.pageName ?? "";
+        return {
+          kind: "absent",
+          status: "not-found",
+          source: {
+            // 団体ごとに、確かめたページが違うことがある
+            id: `src-pref-fund-reports-${year}-${code}-${org.personId}`,
+            url: site.cite.to === "top" ? site.cite.url : known.page,
+            title: `${pageName || "収支報告書の公表の一覧"}（${yearText}）`,
+            retrievedAt: args.today,
+            ...common,
+          },
+          note: `${publisher}の${yearText}の公表の一覧に、この団体の報告書が見つからない`,
+        };
+      }
+      const { row } = found;
+      // リンク先が PDF でないときは、どのページから探せるかを題名に書く
+      const where =
+        site.cite.to === "pdf"
+          ? ""
+          : site.cite.to === "page"
+            ? `。「${row.pageName}」のページに掲載`
+            : `。${prefName.get(code) ?? code}のサイトの「${row.pageName}」のページに掲載`;
+      return {
+        kind: "found",
+        pdfUrl: row.pdfUrl,
+        source: {
+          id: `src-pref-fund-report-${year}-${org.personId}`,
+          url:
+            site.cite.to === "pdf"
+              ? row.pdfUrl
+              : site.cite.to === "page"
+                ? row.pageUrl
+                : site.cite.url,
+          title: `${org.name} 収支報告書（${yearText}${row.correction ? `。${row.correction}` : ""}${where}）`,
+          retrievedAt: args.today,
+          ...common,
+        },
+        ...(site.cite.to === "pdf" ? {} : { notLinked: true as const }),
+        note: row.correction ? `一覧に「${row.correction}」とある。` : "",
+      };
+    },
+  };
+}

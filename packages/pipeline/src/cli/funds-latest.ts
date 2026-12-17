@@ -32,7 +32,7 @@ const latest = await latestFundsPublication(fetcher, repoRoot);
 const result = {
   ...latest,
   indexUrl: SOUMU_FUNDS.indexUrl(latest.publication),
-  ingested: publicationIngested(ds.fundReports, latest),
+  ingested: publicationIngested(ds.fundReports, ds.politicalOrganizations, latest),
 };
 console.log(
   `いちばん新しい定期公表：${latest.publication}（${latest.title}）。${result.ingested ? "読み取り済み" : "まだ読んでいない"}`,

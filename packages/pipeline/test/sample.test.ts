@@ -140,6 +140,18 @@ describe("サンプルデータ生成器", () => {
             status: "not-found" as const,
             note: "x",
           },
+          {
+            ...base,
+            id: "r5",
+            year: 2021,
+            status: "not-collected" as const,
+            note: "x",
+            pdf: {
+              sha256: "0".repeat(64),
+              pages: 9,
+              read: { summary: 2, expenditure: 6, income: [] },
+            },
+          },
         ],
       },
       SAMPLE_DATE,
@@ -148,6 +160,7 @@ describe("サンプルデータ生成器", () => {
     expect(errors).toContain("fundReport r2: 照合が合っていない理由がない");
     expect(errors).toContain("fundReport r3: 人 m2 が団体の人 m1 と違う");
     expect(errors).toContain("fundReport r4: 団体 fund-org-m9 がない");
+    expect(errors).toContain("fundReport r5: 報告書がないのに報告書の情報がある");
   });
 
   it("政党への所属（決定事項33）：人と政党があること、同じ人・政党のいまの所属が1つ、期間の向きを確かめる", () => {

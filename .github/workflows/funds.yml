@@ -1,7 +1,10 @@
 name: 政治資金の取り込み
 
-# 資金管理団体の収支報告書を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31）。
-# 総務省の定期公表（毎年11月ごろ）のあとに、運営者が手動で起動する。夜間のデータ更新とは別。
+# 資金管理団体の収支報告書を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31・41）。
+# 定期公表（毎年11月ごろ）のあとに、運営者が手動で起動する。夜間のデータ更新とは別。
+# 総務大臣届出の団体（総務省の公表）と、都道府県の選挙管理委員会届出の団体（各都道府県の公表）を、別々に起動する。
+# 結果の Pull Request は同じブランチ（data/funds）に作るので、1つをマージしてから次を起動する
+# （マージせずに起動すると、前の結果が新しい結果で置き換わる）
 #
 # Claude の API には ID 連携（Workload Identity Federation）でつなぐ。保管する API キーは持たない。
 # 読み取りのジョブが GitHub の OIDC トークンをもらい、Claude Console のルール（subject
@@ -20,8 +23,23 @@ name: 政治資金の取り込み
 on:
   workflow_dispatch:
     inputs:
+      office:
+        description: 届出先（minister は総務大臣、prefecture は都道府県の選挙管理委員会）
+        type: choice
+        options:
+          - minister
+          - prefecture
+        default: minister
       publication:
-        description: 定期公表の回（公表日。例 SS20261127。空なら総務省のページでいちばん新しい回）
+        description: （minister のとき）定期公表の回（公表日。例 SS20261127。空なら総務省のページでいちばん新しい回）
+        required: false
+        default: ""
+      year:
+        description: （prefecture のとき）年分（西暦。例 2025。空なら登録のあるいちばん新しい年分）
+        required: false
+        default: ""
+      prefs:
+        description: （prefecture のとき）この都道府県だけ読む（コードをコンマでつなぐ。例 13,27。空なら全部）
         required: false
         default: ""
       limit:
@@ -55,7 +73,8 @@ jobs:
   build:
     name: 読み取り・照合
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # 都道府県届出の団体は約200件あり、1件に20〜40秒かかる
+    timeout-minutes: 240
     environment: anthropic
     permissions:
       contents: read
@@ -94,7 +113,10 @@ jobs:
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          OFFICE: ${{ inputs.office }}
           PUBLICATION: ${{ inputs.publication }}
+          YEAR: ${{ inputs.year }}
+          PREFS: ${{ inputs.prefs }}
           LIMIT: ${{ inputs.limit }}
           ONLY: ${{ inputs.only }}
           REDO: ${{ inputs.redo }}
@@ -107,10 +129,15 @@ jobs:
             exit 1
           fi
           [[ "$PUBLICATION" =~ ^(SS[0-9]{8})?$ ]] || { echo "::error::定期公表の回の書き方が違います"; exit 1; }
+          [[ "$OFFICE" =~ ^(minister|prefecture)$ ]] || { echo "::error::届出先の書き方が違います"; exit 1; }
+          [[ "$YEAR" =~ ^(20[0-9]{2})?$ ]] || { echo "::error::年分は西暦4けたで書いてください"; exit 1; }
+          [[ "$PREFS" =~ ^([0-9]{2}(,[0-9]{2})*)?$ ]] || { echo "::error::都道府県のコードをコンマでつないで書いてください"; exit 1; }
           [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::上限は数で書いてください"; exit 1; }
           [[ "$ONLY" =~ ^(m[0-9]+(,m[0-9]+)*)?$ ]] || { echo "::error::議員の ID をコンマでつないで書いてください"; exit 1; }
-          args=(--report "$RUNNER_TEMP/out/report.md" --publication-out "$RUNNER_TEMP/out/publication.txt")
+          args=(--office "$OFFICE" --report "$RUNNER_TEMP/out/report.md" --publication-out "$RUNNER_TEMP/out/publication.txt")
           if [ -n "$PUBLICATION" ]; then args+=(--publication "$PUBLICATION"); fi
+          if [ -n "$YEAR" ]; then args+=(--year "$YEAR"); fi
+          if [ -n "$PREFS" ]; then args+=(--prefs "$PREFS"); fi
           if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$REDO" = "true" ] && [ "$RETRY_MISMATCH" = "true" ]; then
@@ -172,9 +199,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # 読んだ回（回を指定しなかったときは、読み取りのジョブがいちばん新しい回を見つけて書く）
+          # 読んだ回（総務省は SS と公表日、都道府県は pref- と年分。指定しなかったときは、読み取りのジョブがいちばん新しい回を書く）
           PUBLICATION=$(head -n 1 "$RUNNER_TEMP/out/publication.txt")
-          [[ "$PUBLICATION" =~ ^SS[0-9]{8}$ ]] || { echo "::error::読んだ定期公表の回の書き方が違います"; exit 1; }
+          [[ "$PUBLICATION" =~ ^(SS[0-9]{8}|pref-20[0-9]{2})$ ]] || { echo "::error::読んだ定期公表の回の書き方が違います"; exit 1; }
           if [ -z "$(git status --porcelain -- data/normalized)" ]; then
             echo "main との差分はありません"
             exit 0

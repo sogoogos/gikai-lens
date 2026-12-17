@@ -1,8 +1,8 @@
 /**
  * 資金管理団体の収支報告書を読み取る（#78・docs/plan.md の決定事項31）。夜間の取り込みとは別に、定期公表のあとに運営者が動かす。
  *
- * 1. 総務省の定期公表の一覧（総務大臣届出の国会議員関係政治団体）から、衆議院議員の資金管理団体の報告書の PDF を探す
- *    （議員の氏名と団体名で照合。都道府県届出の団体は、まだ扱わない）
+ * 1. 届出先（総務大臣か、都道府県の選挙管理委員会か）の公表の一覧から、衆議院議員の資金管理団体の報告書の PDF を探す
+ *    （探し方は届出先ごとに build/fund-offices.ts）
  * 2. PDF を取得し（data/raw には保存しない）、手元の OCR でページを見分け、その2・その13 と、その3〜その6 の合計の帯を作る
  * 3. Claude に送って読み、照合する。照合がすべて合ったものだけ数値を載せる
  * 4. PDF と画像は、読んだらすぐ消す。出典には URL とハッシュだけを残す
@@ -13,8 +13,13 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Dataset, FundReport, FundReportValues, Source } from "@gikai-lens/schema";
-import { obtain } from "../fetch/cached.ts";
+import type {
+  Dataset,
+  FundReport,
+  FundReportValues,
+  PoliticalOrganization,
+  Source,
+} from "@gikai-lens/schema";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
 import {
@@ -36,15 +41,6 @@ import {
 } from "../funds/pages.ts";
 import { type IncomeBandRead, reconcile } from "../funds/reconcile.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
-import { decodePage } from "../sources/soumu-election.ts";
-import { normalizeName } from "../sources/soumu-fund-orgs.ts";
-import {
-  type FundsIndex,
-  type FundsIndexRow,
-  parseFundsIndex,
-  SOUMU_FUNDS,
-} from "../sources/soumu-funds.ts";
-import { comparableName } from "../util/japanese-name.ts";
 
 /** 見分けに使うページの上の部分（150dpi の A4 横は 1754×1240。その上 25%） */
 const TOP_CROP = { x: 0, y: 0, w: 1754, h: 310 };
@@ -53,10 +49,36 @@ const BAND_DPIS = [200, 150, 250, 175, 300];
 /** その13 が見つからなかったときに読み直す、ページの上の部分（200dpi の A4 横は 2339×1654。その上 40%） */
 const TOP_RETRY = { dpi: 200, crop: { x: 0, y: 0, w: 2339, h: 660 } };
 
+/** 報告書の場所。見つからなければ、その理由 */
+export type LocatedReport =
+  | {
+      kind: "found";
+      pdfUrl: string;
+      source: Source;
+      /** 出典の URL が PDF そのものでない（サイトのリンクの決まりに合わせた） */
+      notLinked?: true;
+      /** 探したときに分かったこと（Pull Request の説明に書く） */
+      note?: string;
+    }
+  /** 公表の一覧にない・取り込めない（その理由を記録する） */
+  | { kind: "absent"; status: "not-found" | "not-collected"; source: Source; note: string }
+  /** 決められない（記録しない。一覧のページの登録などを直して、もう一度動かす） */
+  | { kind: "unresolved"; detail: string };
+
+/** 届出先ごとの、公表の一覧と報告書の探し方（build/fund-offices.ts） */
+export interface FundsOffice {
+  year: number;
+  /** 公表の名前（報告の見出しに使う） */
+  title: string;
+  /** 何を読むか（報告に書く） */
+  what: string;
+  covers: (org: PoliticalOrganization) => boolean;
+  locate: (org: PoliticalOrganization, personName: string) => Promise<LocatedReport>;
+}
+
 export interface FundsContext {
   fetcher: PoliteFetcher;
-  repoRoot: string;
-  publication: string;
+  office: FundsOffice;
   today: string;
   /** null なら Claude に送らない（ページの見分けと帯の確かめだけ） */
   client: FundsClient | null;
@@ -75,6 +97,7 @@ export interface FundLog {
   personId: string;
   personName: string;
   orgName: string;
+  filedWith: PoliticalOrganization["filedWith"];
   status: FundReport["status"] | "skipped" | "dry-run" | "error";
   detail: string;
   values?: FundReportValues;
@@ -86,8 +109,7 @@ export interface FundLog {
 }
 
 export interface FundsResult {
-  index: FundsIndex;
-  indexSource: Source;
+  office: Pick<FundsOffice, "year" | "title" | "what">;
   reports: FundReport[];
   sources: Source[];
   logs: FundLog[];
@@ -98,8 +120,9 @@ export interface FundsResult {
 
 const sha256 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
 
-/** 衆議院議員の資金管理団体（総務大臣届出）のうち、今回読むもの */
-function targets(ds: Dataset, ctx: FundsContext, year: number) {
+/** 衆議院議員の資金管理団体のうち、今回読むもの */
+function targets(ds: Dataset, ctx: FundsContext) {
+  const { year } = ctx.office;
   const current = new Set(
     ds.memberships
       .filter((m) => m.chamberId === CHAMBER_IDS.shugiin && m.to === null)
@@ -115,41 +138,12 @@ function targets(ds: Dataset, ctx: FundsContext, year: number) {
     .filter(
       (o) =>
         o.kind === "fund-management" &&
-        o.filedWith.kind === "minister" &&
+        ctx.office.covers(o) &&
         current.has(o.personId) &&
         (!ctx.only || ctx.only.has(o.personId)),
     )
     .sort((a, b) => num(a.personId) - num(b.personId))
     .map((org) => ({ org, done: done.has(org.id) }));
-}
-
-/**
- * 一覧の団体名。同じ名前の団体があると、一覧は団体名のあとに議員の名前を付ける（「真政会(石田 真敏)」）ので、それを除く
- */
-export function indexOrgName(row: FundsIndexRow): string {
-  const m = /^(.*)[(（]([^()（）]+)[)）]$/.exec(row.orgName);
-  return m?.[1] && comparableName(m[2] ?? "") === comparableName(row.name) ? m[1] : row.orgName;
-}
-
-/**
- * 一覧の行のうち、その議員のその団体。氏名と団体名が両方合う行が1つならそれ。
- * 氏名の書き方が違う（衆議院の議員一覧は通称・かな書きのことがある）ときは、一覧にその団体名が1つだけならそれ
- */
-export function findIndexRow(
-  rows: readonly FundsIndexRow[],
-  personName: string,
-  orgName: string,
-): { row: FundsIndexRow; nameDiffers: boolean } | null {
-  // 公職の種類では絞らない（一覧はその年分の公職で載せる。前の年に参議院議員だった人は「参議院議員」）
-  const sameOrg = rows.filter((r) => normalizeName(indexOrgName(r)) === normalizeName(orgName));
-  const both = sameOrg.filter((r) => comparableName(r.name) === comparableName(personName));
-  if (both.length === 1 && both[0]) return { row: both[0], nameDiffers: false };
-  // 団体名だけで照合するのは、一覧でその団体名が1つだけのとき（同じ名前の団体があると、一覧は団体名に
-  // 「(議員の名前)」を付ける。その印のある団体は、ほかの議員の団体かもしれないので、氏名も合わないと使わない）
-  const only = sameOrg[0];
-  if (both.length === 0 && sameOrg.length === 1 && only && indexOrgName(only) === only.orgName)
-    return { row: only, nameDiffers: true };
-  return null;
 }
 
 /** PDF からページを見分け、送る画像を作る */
@@ -231,19 +225,57 @@ function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): Fund
   };
 }
 
-export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<FundsResult> {
-  const indexUrl = SOUMU_FUNDS.indexUrl(ctx.publication);
-  const got = await obtain(ctx.fetcher, ctx.repoRoot, indexUrl);
-  const index = parseFundsIndex(decodePage(got.body), indexUrl);
-  const indexSource: Source = {
-    id: `src-soumu-fund-reports-${index.year}`,
-    url: indexUrl,
-    title: `${index.title} 総務大臣届出の国会議員関係政治団体の収支報告書`,
-    publisher: SOUMU_FUNDS.publisher,
-    retrievedAt: got.retrievedOn,
-    raw: got.snapshot,
-    licenseId: SOUMU_FUNDS.licenseId,
+type FoundReport = Extract<LocatedReport, { kind: "found" }>;
+
+/** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
+export function pdfInfoOf(
+  hit: Pick<FoundReport, "notLinked">,
+  sha256: string,
+  p: { pages: number; summary: number; expenditure: number; income: number[]; bandPages: number[] },
+): NonNullable<FundReport["pdf"]> {
+  return {
+    sha256,
+    pages: p.pages,
+    ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
+    read: {
+      summary: p.summary,
+      expenditure: p.expenditure,
+      income: p.income,
+      incomeBands: p.bandPages,
+    },
   };
+}
+
+/**
+ * 失敗の理由（Pull Request の本文に出る）。PDF に直接リンクしない届出先では、取得の失敗の文に入る PDF の URL を除く
+ */
+export function errorDetail(e: unknown, hit: Pick<FoundReport, "notLinked" | "pdfUrl">): string {
+  const detail = e instanceof Error ? e.message : String(e);
+  return hit.notLinked ? detail.replaceAll(hit.pdfUrl, "（報告書の PDF）") : detail;
+}
+
+/** 読み取った結果を、前の結果と合わせる。使われなくなった報告書・一覧の出典は除く */
+export function mergeFundReports(
+  prev: Pick<Dataset, "fundReports" | "sources">,
+  result: Pick<FundsResult, "reports" | "sources">,
+): Pick<Dataset, "fundReports" | "sources"> {
+  const replaced = new Set(result.reports.map((r) => r.id));
+  const fundReports = [
+    ...prev.fundReports.filter((r) => !replaced.has(r.id)),
+    ...result.reports,
+  ].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const used = new Set(fundReports.map((r) => r.sourceId));
+  const fresh = result.sources.filter((s) => used.has(s.id));
+  const isFundSource = (s: Source) => /^src-(?:soumu|pref)-fund-reports?-/.test(s.id);
+  const sources = [
+    ...prev.sources.filter((s) => !fresh.some((f) => f.id === s.id)),
+    ...fresh,
+  ].filter((s) => !isFundSource(s) || used.has(s.id));
+  return { fundReports, sources };
+}
+
+export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<FundsResult> {
+  const { office } = ctx;
   const personById = new Map(ds.people.map((p) => [p.id, p]));
   const reports: FundReport[] = [];
   const sources: Source[] = [];
@@ -252,51 +284,67 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
   let processed = 0;
   let stopped: string | undefined;
 
-  for (const { org, done } of targets(ds, ctx, index.year)) {
+  for (const { org, done } of targets(ds, ctx)) {
     const personName = personById.get(org.personId)?.name.value ?? "";
-    const log = (l: Omit<FundLog, "personId" | "personName" | "orgName">) =>
-      logs.push({ personId: org.personId, personName, orgName: org.name, ...l });
+    const log = (l: Omit<FundLog, "personId" | "personName" | "orgName" | "filedWith">) =>
+      logs.push({
+        personId: org.personId,
+        personName,
+        orgName: org.name,
+        filedWith: org.filedWith,
+        ...l,
+      });
     if (done && !ctx.redo) {
       log({ status: "skipped", detail: "同じ年分の結果がある" });
       continue;
     }
     if (ctx.limit !== undefined && processed >= ctx.limit) break;
     processed++;
-    const id = `fund-report-${index.year}-${org.id}`;
+    const id = `fund-report-${office.year}-${org.id}`;
     const base = {
       id,
       orgId: org.id,
       personId: org.personId,
-      year: index.year,
+      year: office.year,
       checkedOn: ctx.today,
     };
-    const hit = findIndexRow(index.rows, personName, org.name);
-    if (!hit) {
-      const note =
-        "総務省の定期公表（総務大臣届出の国会議員関係政治団体）の一覧に、この団体の報告書が見つからない";
-      reports.push({ ...base, status: "not-found", sourceId: indexSource.id, note });
-      log({ status: "not-found", detail: note });
+    let hit: LocatedReport;
+    try {
+      hit = await office.locate(org, personName);
+    } catch (e) {
+      // 一覧のページを取得できない・読めない（次に動かしたときに読み直す）
+      log({ status: "error", detail: e instanceof Error ? e.message : String(e) });
+      continue;
+    }
+    if (hit.kind === "unresolved") {
+      log({ status: "error", detail: hit.detail });
+      continue;
+    }
+    if (hit.kind === "absent") {
+      reports.push({ ...base, status: hit.status, sourceId: hit.source.id, note: hit.note });
+      if (!sources.some((x) => x.id === hit.source.id)) sources.push(hit.source);
+      log({ status: hit.status, detail: hit.note });
       continue;
     }
 
-    const { row, nameDiffers } = hit;
+    const { source } = hit;
+    const sourceId = source.id;
     const dir = await mkdtemp(join(tmpdir(), "gikai-funds-"));
     try {
-      const res = await ctx.fetcher.get(row.pdfUrl);
+      const res = await ctx.fetcher.get(hit.pdfUrl);
       const pdf = join(dir, "report.pdf");
       await writeFile(pdf, res.body);
       const digest = sha256(res.body);
+      // 前の年分と同じ PDF なら、一覧のページの登録が前の年分のまま（見出しに年分のないページでは、ここで気づく）
+      const same = ds.fundReports.find(
+        (r) => r.orgId === org.id && r.year !== office.year && r.pdf?.sha256 === digest,
+      );
+      if (same)
+        throw new Error(
+          `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
+        );
       const prepared = await preparePages(pdf, dir);
-      const sourceId = `src-soumu-fund-report-${index.year}-${org.personId}`;
-      const source: Source = {
-        id: sourceId,
-        url: row.pdfUrl,
-        title: `${indexOrgName(row)} 収支報告書（${index.title}）`,
-        publisher: SOUMU_FUNDS.publisher,
-        retrievedAt: ctx.today,
-        licenseId: SOUMU_FUNDS.licenseId,
-      };
-      const where = `${nameDiffers ? `一覧の氏名は「${row.name}」（団体名で照合）。` : ""}${row.office !== "衆議院議員" ? `一覧の公職の種類は「${row.office}」（${index.year}年分の時点）。` : ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れないか、帯に明細の行がかかるので送らない ${prepared.skipped.join(",")}）` : ""}`;
+      const where = `${hit.note ?? ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れないか、帯に明細の行がかかるので送らない ${prepared.skipped.join(",")}）` : ""}`;
       if (prepared.summary === 0 || prepared.expenditure === 0) {
         const note = "その2（収支の総括表）か その13（支出の総括表）のページを見分けられない";
         reports.push({ ...base, status: "mismatch", sourceId, note });
@@ -328,16 +376,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       usage.inputTokens += u.inputTokens;
       usage.outputTokens += u.outputTokens;
       const r = reconcile(s.value, incomeRead);
-      const pdfInfo = {
-        sha256: digest,
-        pages: prepared.pages,
-        read: {
-          summary: prepared.summary,
-          expenditure: prepared.expenditure,
-          income: prepared.income,
-          incomeBands: prepared.bands.map((b) => b.page),
-        },
-      };
+      const pdfInfo = pdfInfoOf(hit, digest, {
+        ...prepared,
+        bandPages: prepared.bands.map((b) => b.page),
+      });
       const corrections =
         s.value.corrections.length > 0 ? { corrections: s.value.corrections } : {};
       sources.push(source);
@@ -367,9 +409,9 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       }
     } catch (e) {
       // 取得や読み取りに失敗したものは書かない（次に動かしたときに読み直す）
-      const detail = e instanceof Error ? e.message : String(e);
+      const detail = errorDetail(e, hit);
       log({ status: "error", detail });
-      // 認証を断られたら、どの団体でも同じく失敗するので、ここで止める（総務省から取得し続けない）。
+      // 認証を断られたら、どの団体でも同じく失敗するので、ここで止める（届出先のサイトから取得し続けない）。
       // それまでに読めた分は返す
       if (isAuthError(e)) {
         stopped = detail;
@@ -379,5 +421,12 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       await rm(dir, { recursive: true, force: true });
     }
   }
-  return { index, indexSource, reports, sources, logs, usage, ...(stopped ? { stopped } : {}) };
+  return {
+    office: { year: office.year, title: office.title, what: office.what },
+    reports,
+    sources,
+    logs,
+    usage,
+    ...(stopped ? { stopped } : {}),
+  };
 }

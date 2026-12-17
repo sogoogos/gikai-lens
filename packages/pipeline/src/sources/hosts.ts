@@ -11,6 +11,7 @@ import { JAPANPOST } from "./japanpost.ts";
 import { KANTEI } from "./kantei.ts";
 import { NDL } from "./ndl-speech.ts";
 import { PARTY_SITES } from "./party-sites.ts";
+import { PREF_FUNDS_HOSTS } from "./pref-funds.ts";
 import { SANGIIN_SITE } from "./sangiin.ts";
 import { SHUGIIN_SITE } from "./shugiin.ts";
 import { SOUMU } from "./soumu-election.ts";
@@ -28,4 +29,6 @@ export const SOURCE_HOSTS: readonly string[] = [
   ESTAT_TOWNS.host,
   // 政党の公式サイト（所属国会議員の一覧。決定事項33）。利用条件の問い合わせの返事がそろうまでは取得しない
   ...PARTY_SITES.map((s) => s.host),
+  // 都道府県の選挙管理委員会の、収支報告書の公表のページ（決定事項41）。運営者が起動する「政治資金の取り込み」だけが取得する
+  ...PREF_FUNDS_HOSTS,
 ];

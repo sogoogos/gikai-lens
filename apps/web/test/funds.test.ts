@@ -13,7 +13,10 @@ import {
   fundsPendingText,
   fundsYearLabel,
   incomeRows,
+  mismatchText,
   noOrgText,
+  notFoundText,
+  pdfPageHref,
   rosterAsOf,
 } from "../src/lib/funds.ts";
 
@@ -42,7 +45,7 @@ describe("金額と年分の書き方", () => {
 });
 
 describe("内訳の表（サンプルデータ）", () => {
-  it("サンプルに、数値・合わない・報告書がない・名簿にない、の4つの形がある", () => {
+  it("サンプルに、数値・合わない・報告書がない・取り込めない・名簿にない、の5つの形がある", () => {
     const ctx = fundsContext(ds, SAMPLE_DATE);
     expect(ctx.pending).toBeNull();
     const kinds = new Set(
@@ -53,7 +56,7 @@ describe("内訳の表（サンプルデータ）", () => {
           return f.kind === "report" ? f.report.status : f.kind;
         }),
     );
-    expect([...kinds].sort()).toEqual(["mismatch", "no-org", "not-found", "ok"]);
+    expect([...kinds].sort()).toEqual(["mismatch", "no-org", "not-collected", "not-found", "ok"]);
   });
 
   it("収入の内訳の主な6行の和は本年の収入、支出の2つのまとまりの和は支出の合計（図の合計が報告書の合計と合う）", () => {
@@ -131,6 +134,30 @@ describe("準備中の理由", () => {
     expect(
       fundsPendingText("chamber", sangiin, { undetermined: 0, undeterminedPrefecture: 0 }),
     ).toContain("参議院議員の分は、まだ取り込んでいません");
+  });
+});
+
+describe("数値を載せない理由（合わない）", () => {
+  it("総括表のページを見分けられず、金額を読んでいない団体には、合計が合わなかったとは書かない", () => {
+    const pdf = { sha256: "a", pages: 9, read: { summary: 2, expenditure: 6, income: [] } };
+    expect(mismatchText({ pdf })).toContain("合計と合わなかった");
+    expect(mismatchText({})).toContain("見分けられなかった");
+    expect(mismatchText({})).not.toContain("合わなかった");
+  });
+});
+
+describe("原本の PDF へのリンク", () => {
+  it("出典の URL が PDF そのものでないときは、リンクしない", () => {
+    expect(pdfPageHref("https://a.example/1.pdf", {}, 2)).toBe("https://a.example/1.pdf#page=2");
+    expect(pdfPageHref("https://a.example/", { notLinked: true }, 2)).toBeUndefined();
+  });
+});
+
+describe("報告書が見つからない理由", () => {
+  it("公表したところの名前と年分を書く（届出先が都道府県なら、総務省とは書かない）", () => {
+    const text = notFoundText("架空県選挙管理委員会", "令和7年分");
+    expect(text).toContain("架空県選挙管理委員会の定期公表（令和7年分）");
+    expect(text).not.toContain("総務省");
   });
 });
 
