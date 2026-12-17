@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { inflateSync } from "node:zlib";
 import { describe, expect, it, vi } from "vitest";
-import { prepareByGrid } from "../src/funds/grid.ts";
+import { type GridResult, gridKey, mergeGrids, prepareByGrid } from "../src/funds/grid.ts";
 import {
   crop,
   crossedOut,
@@ -149,7 +149,59 @@ const ruled = (...lines: [number, number, number, number][]): Gray => {
   return g;
 };
 
-describe("消されたページ", () => {
+describe("解像度を変えて見分けた結果を合わせる", () => {
+  const band = (page: number, section: 3 | 4 | 5 | 6 = 3) => ({
+    page,
+    section,
+    total: Buffer.from(`${page}`),
+  });
+  const g = (over: Partial<GridResult>): GridResult => ({
+    summary: 2,
+    expenditure: 6,
+    duplicates: [],
+    crossed: [],
+    income: [],
+    bands: [],
+    refused: [],
+    conflicts: [],
+    ...over,
+  });
+  const bands = (x: GridResult) => x.bands.map((b) => [b.page, b.section]);
+
+  it("片方だけで見分けられたページ・帯は、それを使う", () => {
+    const a = g({ expenditure: 0, income: [3, 4, 7], bands: [band(3), band(7)] });
+    const b = g({ income: [4, 5], bands: [band(4, 4), band(5, 6)] });
+    const m = mergeGrids(a, b);
+    expect([m.summary, m.expenditure, m.income, m.conflicts]).toEqual([2, 6, [3, 4, 5], []]);
+    // 支出の総括表より後ろのページ（7）は、収入のページではない
+    expect(bands(m)).toEqual([
+      [3, 3],
+      [4, 4],
+      [5, 6],
+    ]);
+    expect(gridKey(m)).not.toBe(gridKey(a));
+    expect(gridKey(mergeGrids(m, m))).toBe(gridKey(m));
+  });
+
+  it("名前のおそれで送らないとしたページは、ほかの解像度で帯ができても送らない。項目が食い違う帯も送らない", () => {
+    const a = g({ income: [3, 4], bands: [band(4, 4)], refused: [3] });
+    const b = g({ income: [3, 4], bands: [band(3), band(4, 5)] });
+    const m = mergeGrids(a, b);
+    expect([bands(m), m.refused, m.income]).toEqual([[], [3], [3, 4]]);
+  });
+
+  it("同じページの判断や、総括表のページが食い違えば conflicts。総括表らしいページがほかにもあれば、それも残す", () => {
+    expect(mergeGrids(g({ crossed: [2], summary: 3 }), g({})).conflicts).toEqual([2, 3]);
+    expect(mergeGrids(g({ expenditure: 5 }), g({})).conflicts).toEqual([5, 6]);
+    expect(mergeGrids(g({ expenditure: 0, income: [6] }), g({})).conflicts).toEqual([6]);
+    expect(mergeGrids(g({}), g({ duplicates: [9] })).duplicates).toEqual([9]);
+    // 片方で見分けられなかっただけ（0）なら、食い違いではない
+    expect(mergeGrids(g({ summary: 0, expenditure: 0 }), g({})).conflicts).toEqual([]);
+  });
+});
+
+// 画像を扱うテストは、CI の実行環境では手元より何倍も遅い（2026-12-18 の夜間の更新で、5秒の上限を超えた）
+describe("消されたページ", { timeout: 60_000 }, () => {
   it("ページの全体に引かれた×や斜線を見つける。表と字だけのページや、短い斜線では消されたとみない", () => {
     expect(crossedOut(ruled(), 200)).toBe(false);
     expect(crossedOut(ruled([40, 30, 2300, 1620], [2300, 30, 40, 1620]), 200)).toBe(true);
@@ -395,7 +447,7 @@ vi.mock("../src/funds/ocr.ts", async (original) => {
   };
 });
 
-describe("画像から、送る帯まで", () => {
+describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
   const ROW = 60;
   /** head：表の上に描く四角の数、rows：行ごとの四角の数（0 は空の行） */
   const draw = (head: number, rows: number[], skew = 0): Gray => {

@@ -42,9 +42,23 @@ const GRID: GridResult = {
   crossed: [],
   income: [],
   bands: [],
+  refused: [],
+  conflicts: [],
 };
 let grid = GRID;
-vi.mock("../src/funds/grid.ts", () => ({ prepareByGrid: async () => grid }));
+/** 解像度ごとの答え（なければ grid）。Error なら、OCR の道具が落ちたことにする */
+let byDpi: Record<number, GridResult | Error> = {};
+/** 見分けた解像度 */
+const surveyed: number[] = [];
+vi.mock("../src/funds/grid.ts", async (original) => ({
+  ...(await original<typeof import("../src/funds/grid.ts")>()),
+  prepareByGrid: async (_pdf: string, _pages: number, _dir: string, dpi: number) => {
+    surveyed.push(dpi);
+    const g = byDpi[dpi] ?? grid;
+    if (g instanceof Error) throw g;
+    return g;
+  },
+}));
 
 const READ: SummaryRead = {
   summary: {
@@ -258,8 +272,83 @@ describe("報告書を読んで記録する", () => {
       });
     });
 
+    describe("解像度を変えて見分け直す", () => {
+      const look = async (
+        dpis: Record<number, GridResult | Error>,
+        answers: unknown[] = [READ],
+      ) => {
+        byDpi = dpis;
+        surveyed.length = 0;
+        try {
+          return await run({}, answers);
+        } finally {
+          byDpi = {};
+        }
+      };
+      const band = (page: number) => ({ page, section: 3 as const, total: Buffer.from("x") });
+      const business = { ...READ.summary, incomeThisYear: 600_000, incomeTotal: 1_100_000 };
+      const withBusiness = {
+        ...READ,
+        summary: { ...business, carriedToNextYear: 500_000 },
+      };
+      const bandRead = { pages: [{ pageSubtotal: 100_000, under100k: -1, total: 100_000 }] };
+
+      it("見分けられれば、ほかの解像度では見分けない", async () => {
+        await look({});
+        expect(surveyed).toEqual([200]);
+      });
+
+      it("支出の総括表が見つからなければ、次の解像度でも見分けて、結果を合わせる", async () => {
+        const r = await look({ 200: { ...GRID, expenditure: 0 } });
+        expect(surveyed).toEqual([200, 205]);
+        expect(r.reports[0]).toMatchObject({ status: "ok", pdf: { read: { expenditure: 3 } } });
+        expect(r.logs[0]?.detail).toContain("（解像度を変えて 2 回見分けた）");
+      });
+
+      it("OCR の道具が落ちたら、次の解像度で見分ける。どれでも落ちれば記録しない", async () => {
+        const r = await look({ 200: new Error("落ちた") });
+        expect(surveyed).toEqual([200, 205]);
+        expect(r.reports[0]?.status).toBe("ok");
+        const fail = new Error("落ちた");
+        const never = await look({ 200: fail, 205: fail, 210: fail });
+        expect(never.reports).toEqual([]);
+        expect(never.logs).toMatchObject([{ status: "error", detail: "落ちた" }]);
+      });
+
+      it("見分け直して食い違えば、どちらも使わずに止める", async () => {
+        const r = await look({ 200: { ...GRID, expenditure: 0, crossed: [3] } });
+        expect(r.usage.inputTokens).toBe(0);
+        expect(r.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "解像度を変えて見分け直すと、ページの判断が食い違う（3）",
+        });
+      });
+
+      it("照合が合わなければ見分け直し、送る帯が変わったときだけ、もう一度送る", async () => {
+        // 200dpi では (3) の合計の行が分からず、205dpi で見つかる。210dpi では見分け直さない
+        const r = await look(
+          {
+            200: { ...GRID, expenditure: 4 },
+            205: { ...GRID, expenditure: 4, income: [3], bands: [band(3)] },
+          },
+          [withBusiness, withBusiness, withBusiness, bandRead],
+        );
+        expect(surveyed).toEqual([200, 205]);
+        expect(r.reports[0]).toMatchObject({
+          status: "ok",
+          values: { income: { business: 100_000 } },
+          pdf: { read: { income: [3], incomeBands: [3] } },
+        });
+        expect(r.usage.inputTokens).toBe(40);
+        // 見分け直しても同じなら、送らない
+        const same = await look({}, [wrong]);
+        expect(surveyed).toEqual([200, 205, 210]);
+        expect(same.usage.inputTokens).toBe(20);
+      });
+    });
+
     it("合計の行が分からないページは送らず、そのページの番号を残す。×で消されたページは説明に書く", async () => {
-      const r = await run({ income: [3], crossed: [1] }, [wrong]);
+      const r = await run({ expenditure: 4, income: [3], crossed: [1] }, [wrong]);
       expect(r.reports[0]?.note).toContain("合計の行が分からず送らなかったページ：3");
       expect(r.logs[0]?.detail).toContain("×で消されたページ 1");
     });
