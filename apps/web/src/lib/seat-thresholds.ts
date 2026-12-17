@@ -11,6 +11,9 @@ export const CONSTITUTION_URL = "https://laws.e-gov.go.jp/law/321CONSTITUTION";
 /** 条文を e-Gov 法令検索（法令 API）で確かめた日 */
 export const CONSTITUTION_CHECKED_ON = "2026-12-12";
 
+/** 「議席の基準」で選んだ会派を入れる、URL の項目の名前 */
+export const THRESHOLDS_PARAM = "kaiha";
+
 export interface SeatThreshold {
   id: "majority" | "repass" | "amendment";
   /** 何の基準か */

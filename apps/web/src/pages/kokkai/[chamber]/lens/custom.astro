@@ -18,7 +18,7 @@ import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../../../../lib/chamber-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
-import { TIMES_BUCKETS, timesBucketOf } from "../../../../lib/custom-lens.ts";
+import { PARAMS, TIMES_BUCKETS, timesBucketOf } from "../../../../lib/custom-lens.ts";
 import { sourceLines } from "../../../../lib/custom-lens-image.ts";
 import {
   assemblyById,
@@ -203,6 +203,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
 
 <Base
   title={title}
+  share={{ params: Object.values(PARAMS) }}
   description={description}
   breadcrumbs={breadcrumbs}
   noindex

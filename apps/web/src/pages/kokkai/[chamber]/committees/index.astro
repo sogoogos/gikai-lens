@@ -33,6 +33,7 @@ const kinds = [
 ---
 
 <EntityPage
+  share={!pending}
   title={`${chamber.name}の委員会一覧｜議会レンズ`}
   description={pending ? `${chamber.name}の委員会。${pendingNote}。` : `${chamber.name}の常任委員会・特別委員会の一覧と所属議員。`}
   breadcrumbs={[

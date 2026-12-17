@@ -23,6 +23,7 @@ import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatPercent } from "../lib/format.ts";
 import { memberRowSourceIds } from "../lib/member-table.ts";
 import { asOfDate } from "../lib/notes.ts";
+import { THRESHOLDS_PARAM } from "../lib/seat-thresholds.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
@@ -160,6 +161,7 @@ const breadcrumbs = [
 
 <Base
   title={title}
+  share={pending || lensPending !== null ? false : { params: isAll ? [THRESHOLDS_PARAM] : [] }}
   description={description}
   breadcrumbs={breadcrumbs}
   ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
