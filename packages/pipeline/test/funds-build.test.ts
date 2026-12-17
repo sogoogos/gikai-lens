@@ -214,25 +214,45 @@ describe("報告書を読んで記録する", () => {
       expect(renders).toEqual([]);
     });
 
-    it("支出の総括表が付いていない報告書は、支出が 0 円のときだけ載せ、そのページを書かない", async () => {
-      const zero = {
-        ...READ.summary,
-        expenditureTotal: 0,
-        carriedToNextYear: READ.summary.incomeTotal,
+    describe("支出の総括表のページがない報告書", () => {
+      const single = {
+        ...READ,
+        detailed: false,
+        otherIncome: { business: 0, loans: 0, grants: 0, other: 0 },
       };
-      const { ordinary: _o, political: _p, expenditureTotal: _t, ...sono2 } = READ;
-      const r = await run({ expenditure: 0 }, [{ ...sono2, summary: zero }]);
-      expect(r.reports[0]).toMatchObject({
-        status: "ok",
-        values: { expenditure: { total: 0 } },
-        pdf: { read: { summary: 2 } },
+
+      it("支出が 0 円なら載せ、そのページを書かない。支出があれば載せない", async () => {
+        const summary = {
+          ...READ.summary,
+          expenditureTotal: 0,
+          carriedToNextYear: READ.summary.incomeTotal,
+        };
+        const r = await run({ expenditure: 0 }, [{ ...single, summary }]);
+        expect(r.reports[0]).toMatchObject({
+          status: "ok",
+          values: { expenditure: { total: 0 } },
+          pdf: { read: { summary: 2 } },
+        });
+        expect(r.reports[0]?.pdf?.read).not.toHaveProperty("expenditure");
+        const spent = await run({ expenditure: 0 }, [single]);
+        expect(renders).toEqual(["2@150"]);
+        expect(spent.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "その13（支出の総括表）のページを見分けられない",
+        });
       });
-      expect(r.reports[0]?.pdf?.read).not.toHaveProperty("expenditure");
-      const spent = await run({ expenditure: 0 }, [sono2]);
-      expect(renders).toEqual(["2@150"]);
-      expect(spent.reports[0]).toMatchObject({
-        status: "mismatch",
-        note: "その13（支出の総括表）のページを見分けられない",
+
+      it("内訳がすべて その2 に載っている様式では、帯を送らず、どの内訳も その2 のページとして書く", async () => {
+        const bands = [{ page: 3, section: 3 as const, total: Buffer.from("x") }];
+        const r = await run({ expenditure: 0, income: [3], bands }, [
+          { ...single, detailed: true },
+        ]);
+        expect(r.usage.inputTokens).toBe(10);
+        expect(r.reports[0]).toMatchObject({
+          status: "ok",
+          values: { expenditure: { total: 600_000 } },
+          pdf: { read: { summary: 2, expenditure: 2, incomeBands: [2] } },
+        });
       });
     });
 

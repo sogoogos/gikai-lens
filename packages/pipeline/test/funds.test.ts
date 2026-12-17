@@ -10,8 +10,8 @@ import {
 import {
   type FundsClient,
   readIncomeBands,
+  readSinglePage,
   readSummary,
-  readSummaryWithoutExpenditure,
   type SummaryRead,
 } from "../src/funds/extract.ts";
 import { parseTesseractTsv } from "../src/funds/ocr.ts";
@@ -362,29 +362,50 @@ describe("Claude への送り方と応答", () => {
     expect(content.filter((c) => c.type === "image")).toHaveLength(2);
   });
 
-  it("支出の総括表の付いていない報告書は、その2 だけを送る。支出総額が 0 円のときだけ、支出の内訳を 0 円とする", async () => {
-    const { ordinary: _o, political: _p, expenditureTotal: _t, ...sono2 } = READ;
-    const zero = { ...sono2, summary: { ...READ.summary, expenditureTotal: 0 } };
-    const { client, calls } = fake(JSON.stringify(zero));
-    const r = await readSummaryWithoutExpenditure(client, new Uint8Array([1]));
-    expect(r.value).toMatchObject({
-      ...zero,
+  describe("支出の総括表のページがない報告書（その2 だけを送る）", () => {
+    const none = { business: 0, loans: 0, grants: 0, other: 0 };
+    const zeros = {
+      ordinary: { personnel: 0, utilities: 0, supplies: 0, office: 0, subtotal: 0 },
+      political: {
+        ...READ.political,
+        organization: 0,
+        business: { ...READ.political.business, total: 0, fundraisingParty: 0 },
+        subtotal: 0,
+      },
       expenditureTotal: 0,
-      ordinary: { personnel: 0, subtotal: 0 },
-      political: { business: { total: 0 }, subtotal: 0 },
+    };
+    const read = (answer: unknown) => {
+      const f = fake(JSON.stringify(answer));
+      return { ...f, result: readSinglePage(f.client, new Uint8Array([1])) };
+    };
+
+    it("収入と支出の内訳がすべて載っている様式なら、それを使う", async () => {
+      const otherIncome = { business: 480_000, loans: 0, grants: 0, other: 20_000 };
+      const { calls, result } = read({ ...READ, detailed: true, otherIncome });
+      const r = await result;
+      expect(r.value).toEqual(READ);
+      expect(r.sections).toEqual({ 3: 480_000, 4: 0, 5: 0, 6: 20_000 });
+      expect(reconcile(READ, [], r.sections).ok).toBe(true);
+      const content = calls[0]?.messages[0]?.content as Anthropic.ContentBlockParam[];
+      expect(content.filter((c) => c.type === "image")).toHaveLength(1);
+      // 1つでも合わない・読めない
+      expect(reconcile(READ, [], { 3: 480_000, 4: 0, 5: 0, 6: 2_000 }).ok).toBe(false);
+      expect(reconcile(READ, [], { 3: 480_000, 4: 0, 5: -1, 6: 20_000 }).ok).toBe(false);
     });
-    const content = calls[0]?.messages[0]?.content as Anthropic.ContentBlockParam[];
-    expect(content.filter((c) => c.type === "image")).toHaveLength(1);
-    // 支出があるのに総括表のページがない：内訳が分からないので読まない。読めない（-1）ときも
-    for (const expenditureTotal of [600_000, -1]) {
-      const some = { ...sono2, summary: { ...READ.summary, expenditureTotal } };
-      const other = await readSummaryWithoutExpenditure(
-        fake(JSON.stringify(some)).client,
-        new Uint8Array(),
-      );
-      expect(other.value).toBeNull();
-      expect(other.usage.inputTokens).toBe(100);
-    }
+
+    it("支出の内訳が載っていない様式なら、支出総額が 0 円のときだけ、内訳を 0 円とする", async () => {
+      const sono2 = { ...READ, ...zeros, detailed: false, otherIncome: none };
+      const total = (expenditureTotal: number) => ({ ...READ.summary, expenditureTotal });
+      const zero = await read({ ...sono2, summary: total(0) }).result;
+      expect(zero.value).toEqual({ ...READ, ...zeros, summary: total(0) });
+      expect(zero.sections).toBeNull();
+      // 支出があるのに内訳がなければ、読まない。支出総額が読めない（-1）ときも
+      for (const n of [600_000, -1]) {
+        const r = await read({ ...sono2, summary: total(n) }).result;
+        expect(r.value).toBeNull();
+        expect(r.usage.inputTokens).toBe(100);
+      }
+    });
   });
 
   it("合計の帯は、OCR で見分けた項目を書いて送り、返ってきた数が送った数と違えば止める", async () => {

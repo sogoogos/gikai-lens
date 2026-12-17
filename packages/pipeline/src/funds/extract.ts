@@ -136,8 +136,8 @@ const FIELD_LISTS = {
   unreadable: { type: "array", items: { type: "string", enum: [...FIELD_PATHS] } },
 };
 
-const SUMMARY_SCHEMA = obj({
-  ...SONO2_PROPS,
+/** その13 の欄 */
+const SONO13_PROPS = {
   ordinary: obj({ personnel: yen, utilities: yen, supplies: yen, office: yen, subtotal: yen }),
   political: obj({
     organization: yen,
@@ -155,8 +155,9 @@ const SUMMARY_SCHEMA = obj({
     subtotal: yen,
   }),
   expenditureTotal: yen,
-  ...FIELD_LISTS,
-});
+};
+
+const SUMMARY_SCHEMA = obj({ ...SONO2_PROPS, ...SONO13_PROPS, ...FIELD_LISTS });
 
 const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の2ページの画像です。
 1枚目：（その2）収支の状況 —「1 収支の総括表」と「2 収入項目別金額の内訳」の (1) 個人の負担する党費又は会費・(2) 寄附
@@ -173,21 +174,39 @@ const SUMMARY_PROMPT = `添付は、日本の政治資金収支報告書（様�
 印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前（同じ書き方）を corrections に入れる。
 金額と欄の名前のほかは出さないでください。`;
 
-const SUMMARY_ONLY_SCHEMA = obj({ ...SONO2_PROPS, ...FIELD_LISTS });
-const SummaryOnlyRead = SummaryRead.pick({
-  summary: true,
-  membershipFees: true,
-  donations: true,
-  corrections: true,
-  unreadable: true,
+/** その2 だけの報告書の読み取り */
+const SinglePageRead = SummaryRead.extend({
+  /** 支出の内訳と、収入の (3)〜(6) も載っている様式か */
+  detailed: z.boolean(),
+  otherIncome: z.strictObject({
+    business: z.int(),
+    loans: z.int(),
+    grants: z.int(),
+    other: z.int(),
+  }),
+});
+const SINGLE_PAGE_SCHEMA = obj({
+  detailed: { type: "boolean" },
+  ...SONO2_PROPS,
+  otherIncome: obj({ business: yen, loans: yen, grants: yen, other: yen }),
+  ...SONO13_PROPS,
+  ...FIELD_LISTS,
 });
 
-const SUMMARY_ONLY_PROMPT = `添付は、日本の政治資金収支報告書（様式第四号）の（その2）収支の状況のページの画像です。「1 収支の総括表」と「2 収入項目別金額の内訳」の (1) 個人の負担する党費又は会費・(2) 寄附が載っています。
+const SINGLE_PAGE_PROMPT = `添付は、日本の政治資金収支報告書の（その2）収支の状況のページの画像です。様式は2通りあります。
+A：「1 収支の総括表」と「2 収入項目別金額の内訳」の (1) 個人の負担する党費又は会費・(2) 寄附だけが載っている様式。支出は支出総額しか載っていない。
+B：左に収入（1 党費又は会費・2 寄附・3 機関紙誌の発行その他の事業による収入・4 借入金・5 本部又は支部から供与された交付金に係る収入・6 その他の収入）、右に支出（1 経常経費・2 政治活動費とその内訳）が、1ページに載っている様式。
 
 それぞれの欄の金額（円、整数）を、書かれているとおりに読み取ってください。計算で埋めたり推測したりしないでください。
-- summary：収支の総括表（収入総額・前年からの繰越額・本年の収入額・支出総額・翌年への繰越額）
-- membershipFees：(1) の金額と員数
-- donations：(2) の (ｱ)個人からの寄附・(うち特定寄附)・(ｲ)法人その他の団体からの寄附・(ｳ)政治団体からの寄附・小計・(寄附のうち寄附のあっせんによるもの)・イ 政党匿名寄附・合計
+- detailed：B なら true、A なら false
+- summary：収入総額・前年からの繰越額・本年の収入額・支出総額・翌年への繰越額
+- membershipFees：個人の負担する党費又は会費の金額と員数（納入した人の数）
+- donations：寄附の、個人からの寄附・(うち特定寄附)・法人その他の団体からの寄附・政治団体からの寄附・この3つの小計（B では「寄附の区分 ア〜ウの計」）・(寄附のうち寄附のあっせんによるもの)・政党匿名寄附・寄附の合計
+- otherIncome（B だけ）：business は 3 の金額、loans は 4、grants は 5、other は 6 の金額
+- ordinary（B だけ）：人件費・光熱水費・備品消耗品費・事務所費・経常経費の合計
+- political（B だけ）：組織活動費・選挙関係費・機関紙誌の発行その他の事業費（とその内訳）・調査研究費・寄附交付金・その他の経費・政治活動費の合計
+- expenditureTotal（B だけ）：支出総額
+A のとき、「B だけ」の欄はすべて 0。
 金額の欄が空欄・「0」・横線のときは 0。読めない欄は -1 にして、その欄の名前（summary.incomeTotal のような、返す JSON の項目の名前）を unreadable に入れる。
 印刷された金額が線で消され、手書きなどで訂正されているときは、訂正後の金額を読み、その欄の名前（同じ書き方）を corrections に入れる。
 金額と欄の名前のほかは出さないでください。`;
@@ -293,27 +312,40 @@ export function readSummary(client: FundsClient, sono2: Uint8Array, sono13: Uint
   );
 }
 
+export interface SinglePageResult {
+  /** 読み取った欄。支出の内訳が分からなければ null */
+  value: SummaryRead | null;
+  /** 収入の (3)〜(6)。このページに載っていない様式では null（その3〜その6 の合計の帯を読む） */
+  sections: Record<IncomeSection, number> | null;
+  usage: Usage;
+}
+
 /**
- * 支出の総括表（その13）の付いていない報告書の、その2 だけを読む。支出総額が 0 円なら、支出の内訳はどれも 0 円とする
- * （支出のない団体は、その13 を付けないことがある）。0 円でなければ null（支出の内訳が分からない）
+ * 支出の総括表（その13）のページがない報告書の、その2 だけを読む。
+ *   - 収入の (3)〜(6) と支出の内訳も、その2 の1ページに載っている様式（東京都の様式）なら、それを使う
+ *   - 載っていない様式なら、支出総額が 0 円のときだけ、支出の内訳をどれも 0 円とする（支出のない団体は、その13 を付けないことが
+ *     ある）。0 円でなければ、支出の内訳が分からない
  */
-export async function readSummaryWithoutExpenditure(
+export async function readSinglePage(
   client: FundsClient,
   sono2: Uint8Array,
-): Promise<{ value: SummaryRead | null; usage: Usage }> {
+): Promise<SinglePageResult> {
   const r = await ask(
     client,
     [{ label: "その2", data: sono2 }],
-    SUMMARY_ONLY_PROMPT,
-    SUMMARY_ONLY_SCHEMA,
-    SummaryOnlyRead,
+    SINGLE_PAGE_PROMPT,
+    SINGLE_PAGE_SCHEMA,
+    SinglePageRead,
     16000,
   );
-  if (r.value.summary.expenditureTotal !== 0) return { value: null, usage: r.usage };
+  const { detailed, otherIncome: o, ...value } = r.value;
+  const usage = r.usage;
+  if (detailed)
+    return { value, sections: { 3: o.business, 4: o.loans, 5: o.grants, 6: o.other }, usage };
+  if (value.summary.expenditureTotal !== 0) return { value: null, sections: null, usage };
   return {
-    usage: r.usage,
     value: {
-      ...r.value,
+      ...value,
       ordinary: { personnel: 0, utilities: 0, supplies: 0, office: 0, subtotal: 0 },
       political: {
         organization: 0,
@@ -326,6 +358,8 @@ export async function readSummaryWithoutExpenditure(
       },
       expenditureTotal: 0,
     },
+    sections: null,
+    usage,
   };
 }
 

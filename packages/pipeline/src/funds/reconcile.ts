@@ -66,7 +66,12 @@ export function sectionTotal(pages: readonly IncomeBandRead[]): number | null {
     : null;
 }
 
-export function reconcile(s: SummaryRead, income: readonly IncomeBandRead[]): Reconciled {
+/** listed は、収入の (3)〜(6) が総括表のページに載っている様式（東京都の様式）のとき、その金額。あれば帯は使わない */
+export function reconcile(
+  s: SummaryRead,
+  income: readonly IncomeBandRead[],
+  listed: Record<IncomeSection, number> | null = null,
+): Reconciled {
   const checks: Check[] = [];
   const eq = (label: string, stated: number, computed: number | null) =>
     checks.push({
@@ -131,8 +136,8 @@ export function reconcile(s: SummaryRead, income: readonly IncomeBandRead[]): Re
 
   // 収入の (3)〜(6)：項目ごとに、合計 = ページの小計の和 + 1件10万円未満のもの（小計の行のない様式では、この式は確かめられない。
   // 次の「本年の収入」の式で確かめる）
-  let sections: Record<IncomeSection, number> | null = { 3: 0, 4: 0, 5: 0, 6: 0 };
-  for (const n of [3, 4, 5, 6] as const) {
+  let sections: Record<IncomeSection, number> | null = listed ?? { 3: 0, 4: 0, 5: 0, 6: 0 };
+  for (const n of listed ? [] : ([3, 4, 5, 6] as const)) {
     const pages = income.filter((x) => x.section === n);
     if (pages.length === 0) continue;
     const total = sectionTotal(pages);
