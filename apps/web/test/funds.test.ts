@@ -138,11 +138,14 @@ describe("準備中の理由", () => {
 });
 
 describe("数値を載せない理由（合わない）", () => {
-  it("総括表のページを見分けられず、金額を読んでいない団体には、合計が合わなかったとは書かない", () => {
+  it("議員の報告書に誤りがあるように読める書き方をしない。ページを見分けられなかった団体は分けて書く", () => {
     const pdf = { sha256: "a", pages: 9, read: { summary: 2, expenditure: 6, income: [] } };
-    expect(mismatchText({ pdf })).toContain("合計と合わなかった");
-    expect(mismatchText({})).toContain("見分けられなかった");
-    expect(mismatchText({})).not.toContain("合わなかった");
+    expect(mismatchText({ pdf })).toContain("正しく読み取れたと確かめられていない");
+    expect(mismatchText({})).toContain("見分けられていない");
+    for (const text of [mismatchText({ pdf }), mismatchText({})]) {
+      expect(text).toContain("報告書に誤りがあるという意味ではありません");
+      expect(text).not.toContain("合わな");
+    }
   });
 });
 
