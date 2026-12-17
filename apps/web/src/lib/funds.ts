@@ -4,7 +4,12 @@
  */
 
 import type { FundsContext, FundsPendingWhy } from "@gikai-lens/core";
-import type { Chamber, FundReportValues, PoliticalOrganization } from "@gikai-lens/schema";
+import type {
+  Chamber,
+  FundReport,
+  FundReportValues,
+  PoliticalOrganization,
+} from "@gikai-lens/schema";
 
 /** 西暦の年分 → 「令和7年分」 */
 export function fundsYearLabel(year: number): string {
@@ -48,7 +53,7 @@ export function fundsPendingText(
   const base =
     "衆議院議員全員について、数値を載せるか、載せられない理由が決まるまで、全員「準備中」としています。届出先によって、載る人と載らない人が分かれないようにするためです";
   return ctx.undetermined > 0 && ctx.undetermined === ctx.undeterminedPrefecture
-    ? `${base}。いまは、都道府県の選挙管理委員会に届け出た資金管理団体の収支報告書を、まだ取り込んでいません`
+    ? `${base}。いまは、都道府県の選挙管理委員会に届け出た資金管理団体の収支報告書を、まだ取り込み終えていません`
     : base;
 }
 
@@ -66,6 +71,25 @@ export function noOrgText(rosterTitle: string): string {
   return asOf
     ? `総務省の政治団体名簿（${asOf}時点）の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません。名簿の時点より前に議員でなくなった人、あとに議員になった人や、あとに資金管理団体を指定した人は、この名簿には載りません`
     : "総務省の政治団体名簿の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません。名簿の時点より前に議員でなくなった人、あとに議員になった人や、あとに資金管理団体を指定した人は、この名簿には載りません";
+}
+
+/**
+ * 数値を載せない（mismatch）団体の文（かっこに入れて出す。最後の句点は付けない）。
+ * 総括表のページを見分けられなかった団体は、金額を読んでいない（pdf がない）ので、合計が合わなかったとは書かない
+ */
+export function mismatchText(report: Pick<FundReport, "pdf">): string {
+  return report.pdf
+    ? "報告書から読み取った内訳の合計が、報告書に書かれた合計と合わなかったため、数値を載せていません。読み取りを確かめている途中です"
+    : "報告書の画像から、合計の載ったページ（収支の総括表・支出の総括表）を見分けられなかったため、数値を載せていません。読み取り方を直している途中です";
+}
+
+/** 原本の PDF の n ページ目へのリンク。出典の URL が PDF そのものでない（notLinked）ときは undefined（リンクしない） */
+export function pdfPageHref(
+  sourceUrl: string,
+  pdf: Pick<NonNullable<FundReport["pdf"]>, "notLinked">,
+  n: number,
+): string | undefined {
+  return pdf.notLinked ? undefined : `${sourceUrl}#page=${n}`;
 }
 
 /** 公表の一覧に報告書がない団体の文（かっこに入れて出す。最後の句点は付けない）。publisher は公表したところ（出典の発行者） */

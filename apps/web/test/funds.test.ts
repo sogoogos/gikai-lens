@@ -13,8 +13,10 @@ import {
   fundsPendingText,
   fundsYearLabel,
   incomeRows,
+  mismatchText,
   noOrgText,
   notFoundText,
+  pdfPageHref,
   rosterAsOf,
 } from "../src/lib/funds.ts";
 
@@ -132,6 +134,22 @@ describe("準備中の理由", () => {
     expect(
       fundsPendingText("chamber", sangiin, { undetermined: 0, undeterminedPrefecture: 0 }),
     ).toContain("参議院議員の分は、まだ取り込んでいません");
+  });
+});
+
+describe("数値を載せない理由（合わない）", () => {
+  it("総括表のページを見分けられず、金額を読んでいない団体には、合計が合わなかったとは書かない", () => {
+    const pdf = { sha256: "a", pages: 9, read: { summary: 2, expenditure: 6, income: [] } };
+    expect(mismatchText({ pdf })).toContain("合計と合わなかった");
+    expect(mismatchText({})).toContain("見分けられなかった");
+    expect(mismatchText({})).not.toContain("合わなかった");
+  });
+});
+
+describe("原本の PDF へのリンク", () => {
+  it("出典の URL が PDF そのものでないときは、リンクしない", () => {
+    expect(pdfPageHref("https://a.example/1.pdf", {}, 2)).toBe("https://a.example/1.pdf#page=2");
+    expect(pdfPageHref("https://a.example/", { notLinked: true }, 2)).toBeUndefined();
   });
 });
 

@@ -18,8 +18,10 @@ import {
   fundsPendingText,
   fundsYearLabel,
   incomeRows,
+  mismatchText,
   noOrgText,
   notFoundText,
+  pdfPageHref,
   shareOf,
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
@@ -45,8 +47,7 @@ const values = report?.status === "ok" ? (report.values ?? null) : null;
 const source = report ? resolveSource(report.sourceId) : null;
 const pdf = report?.pdf ?? null;
 // 出典の URL が PDF そのものでないとき（届出先のサイトのリンクの決まり。決定事項41）は、リンクせずページの番号だけを書く
-const pageLink = (n: number) =>
-  pdf && source && !pdf.notLinked ? `${source.url}#page=${n}` : undefined;
+const pageLink = (n: number) => (pdf && source ? pdfPageHref(source.url, pdf, n) : undefined);
 // 収入の項目のページは、合計の帯を読んだページだけ（見分けただけのページには、読んでいないページや、印の読み違いで
 // 収入の項目でないページが入ることがある）。記録のない読み取り結果では出さない
 const bandPages = pdf?.read.incomeBands ?? [];
@@ -89,7 +90,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
         {report?.status === "mismatch" && (
           <p>
             {NO_DATA}
-            <span class="sub small">（報告書から読み取った内訳の合計が、報告書に書かれた合計と合わなかったため、数値を載せていません。読み取りを確かめている途中です）</span>
+            <span class="sub small">（{mismatchText(report)}）</span>
             <Cite c={c} sourceId={report.sourceId} />
           </p>
         )}

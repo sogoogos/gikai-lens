@@ -225,6 +225,55 @@ function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): Fund
   };
 }
 
+type FoundReport = Extract<LocatedReport, { kind: "found" }>;
+
+/** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
+export function pdfInfoOf(
+  hit: Pick<FoundReport, "notLinked">,
+  sha256: string,
+  p: { pages: number; summary: number; expenditure: number; income: number[]; bandPages: number[] },
+): NonNullable<FundReport["pdf"]> {
+  return {
+    sha256,
+    pages: p.pages,
+    ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
+    read: {
+      summary: p.summary,
+      expenditure: p.expenditure,
+      income: p.income,
+      incomeBands: p.bandPages,
+    },
+  };
+}
+
+/**
+ * 失敗の理由（Pull Request の本文に出る）。PDF に直接リンクしない届出先では、取得の失敗の文に入る PDF の URL を除く
+ */
+export function errorDetail(e: unknown, hit: Pick<FoundReport, "notLinked" | "pdfUrl">): string {
+  const detail = e instanceof Error ? e.message : String(e);
+  return hit.notLinked ? detail.replaceAll(hit.pdfUrl, "（報告書の PDF）") : detail;
+}
+
+/** 読み取った結果を、前の結果と合わせる。使われなくなった報告書・一覧の出典は除く */
+export function mergeFundReports(
+  prev: Pick<Dataset, "fundReports" | "sources">,
+  result: Pick<FundsResult, "reports" | "sources">,
+): Pick<Dataset, "fundReports" | "sources"> {
+  const replaced = new Set(result.reports.map((r) => r.id));
+  const fundReports = [
+    ...prev.fundReports.filter((r) => !replaced.has(r.id)),
+    ...result.reports,
+  ].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const used = new Set(fundReports.map((r) => r.sourceId));
+  const fresh = result.sources.filter((s) => used.has(s.id));
+  const isFundSource = (s: Source) => /^src-(?:soumu|pref)-fund-reports?-/.test(s.id);
+  const sources = [
+    ...prev.sources.filter((s) => !fresh.some((f) => f.id === s.id)),
+    ...fresh,
+  ].filter((s) => !isFundSource(s) || used.has(s.id));
+  return { fundReports, sources };
+}
+
 export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<FundsResult> {
   const { office } = ctx;
   const personById = new Map(ds.people.map((p) => [p.id, p]));
@@ -286,6 +335,14 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       const pdf = join(dir, "report.pdf");
       await writeFile(pdf, res.body);
       const digest = sha256(res.body);
+      // 前の年分と同じ PDF なら、一覧のページの登録が前の年分のまま（見出しに年分のないページでは、ここで気づく）
+      const same = ds.fundReports.find(
+        (r) => r.orgId === org.id && r.year !== office.year && r.pdf?.sha256 === digest,
+      );
+      if (same)
+        throw new Error(
+          `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
+        );
       const prepared = await preparePages(pdf, dir);
       const where = `${hit.note ?? ""}ページ ${prepared.pages}、その2 ${prepared.summary || "なし"}・その13 ${prepared.expenditure || "なし"}・その3〜6 ${prepared.income.join(",") || "なし"}${prepared.skipped.length > 0 ? `（帯を作れないか、帯に明細の行がかかるので送らない ${prepared.skipped.join(",")}）` : ""}`;
       if (prepared.summary === 0 || prepared.expenditure === 0) {
@@ -319,17 +376,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       usage.inputTokens += u.inputTokens;
       usage.outputTokens += u.outputTokens;
       const r = reconcile(s.value, incomeRead);
-      const pdfInfo = {
-        sha256: digest,
-        pages: prepared.pages,
-        ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
-        read: {
-          summary: prepared.summary,
-          expenditure: prepared.expenditure,
-          income: prepared.income,
-          incomeBands: prepared.bands.map((b) => b.page),
-        },
-      };
+      const pdfInfo = pdfInfoOf(hit, digest, {
+        ...prepared,
+        bandPages: prepared.bands.map((b) => b.page),
+      });
       const corrections =
         s.value.corrections.length > 0 ? { corrections: s.value.corrections } : {};
       sources.push(source);
@@ -359,7 +409,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       }
     } catch (e) {
       // 取得や読み取りに失敗したものは書かない（次に動かしたときに読み直す）
-      const detail = e instanceof Error ? e.message : String(e);
+      const detail = errorDetail(e, hit);
       log({ status: "error", detail });
       // 認証を断られたら、どの団体でも同じく失敗するので、ここで止める（届出先のサイトから取得し続けない）。
       // それまでに読めた分は返す

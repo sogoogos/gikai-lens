@@ -182,11 +182,20 @@ export function prefectureOffice(args: {
           detail: `${publisher}の${year}年分の一覧のページが登録されていない（sources/pref-funds.ts に足す）`,
         };
       const rows = await rowsOf(site);
-      const found = findPrefFundsRow(rows, org.name);
+      const pick = entry.picks?.find((p) => p.org === org.name);
+      const picked = pick && rows.find((r) => r.pdfUrl === pick.pdf);
+      if (pick && !picked)
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の一覧に、登録した報告書（picks）がない（一覧が変わっていないかを確かめる）`,
+        };
+      const found = picked
+        ? { kind: "found" as const, row: picked }
+        : findPrefFundsRow(rows, org.name);
       if (found.kind === "ambiguous")
         return {
           kind: "unresolved",
-          detail: `${publisher}の一覧に、同じ名前の団体の報告書が${found.rows.length}件ある（${found.rows.map((r) => r.pageName).join("、")}）`,
+          detail: `${publisher}の一覧の団体名だけでは決められない（${found.rows.map((r) => `「${r.pageName}」の「${r.label}」`).join("、")}。どれかを確かめて、sources/pref-funds.ts の picks に足す）`,
         };
       if (found.kind === "none") {
         const known = entry.notListed?.find((n) => n.org === org.name);
@@ -200,7 +209,8 @@ export function prefectureOffice(args: {
           kind: "absent",
           status: "not-found",
           source: {
-            id: `src-pref-fund-reports-${year}-${code}`,
+            // 団体ごとに、確かめたページが違うことがある
+            id: `src-pref-fund-reports-${year}-${code}-${org.personId}`,
             url: site.cite.to === "top" ? site.cite.url : known.page,
             title: `${pageName || "収支報告書の公表の一覧"}（${yearText}）`,
             retrievedAt: args.today,

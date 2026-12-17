@@ -28,12 +28,19 @@ export interface PrefFundsPage {
   url: string;
   /** いくつかの年分が1ページに並ぶとき、この年分の PDF の URL の形 */
   only?: RegExp;
+  /**
+   * 出典の題名に書くページの名前。書かなければ、ページの見出しを使う。トップページにリンクする都道府県で、見出しだけでは
+   * 探しにくいときに、上のページの名前から書く
+   */
+  name?: string;
 }
 
 export interface PrefFundsYear {
   pages: readonly PrefFundsPage[];
   /** この年分の一覧に報告書がないと確かめた団体（名簿の団体名と、載っているはずのページ）。「報告書が見つからない」と記録する */
   notListed?: readonly { org: string; page: string }[];
+  /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった）の、運営者が確かめた報告書 */
+  picks?: readonly { org: string; pdf: string; reason: string }[];
 }
 
 export interface PrefFundsSite {
@@ -356,7 +363,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     cite: { to: "top", url: "https://www.pref.nagano.lg.jp/" },
     years: {
       2025: {
-        pages: [{ url: "https://www.pref.nagano.lg.jp/senkan/syuushihoukoku/r07/kokkaigiin.html" }],
+        pages: [
+          {
+            url: "https://www.pref.nagano.lg.jp/senkan/syuushihoukoku/r07/kokkaigiin.html",
+            name: "政治資金収支報告書（令和7年）国会議員関係政治団体",
+          },
+        ],
       },
     },
   },
@@ -446,7 +458,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     cite: { to: "top", url: "https://www.pref.tottori.lg.jp/" },
     years: {
       2025: {
-        pages: [{ url: "https://www.pref.tottori.lg.jp/330172.htm" }],
+        pages: [
+          {
+            url: "https://www.pref.tottori.lg.jp/330172.htm",
+            name: "政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 資金管理団体（ら～ろ）",
+          },
+        ],
       },
     },
   },
@@ -480,6 +497,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           {
             url: "https://www.pref.hiroshima.lg.jp/site/sennkyokannriiinkai/shushihoukokusho-08teiki-kokkaigiin.html",
+            name: "令和8年11月27日公表 政治資金収支報告書（令和7年分定期公表） ＞ 国会議員関係政治団体（政党の支部を除く。）",
           },
         ],
       },
@@ -508,7 +526,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     cite: { to: "top", url: "https://www.pref.ehime.jp/" },
     years: {
       2025: {
-        pages: [{ url: "https://www.pref.ehime.jp/page/146731.html" }],
+        pages: [
+          {
+            url: "https://www.pref.ehime.jp/page/146731.html",
+            name: "令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体",
+          },
+        ],
       },
     },
   },
@@ -543,7 +566,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     cite: { to: "top", url: "https://www.pref.oita.jp/" },
     years: {
       2025: {
-        pages: [{ url: "https://www.pref.oita.jp/soshiki/25000/r8kokkaigiinn.html" }],
+        pages: [
+          {
+            url: "https://www.pref.oita.jp/soshiki/25000/r8kokkaigiinn.html",
+            name: "政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）",
+          },
+        ],
       },
     },
   },
@@ -566,9 +594,18 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [
-          { url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042146.html" },
-          { url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042147.html" },
-          { url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042148.html" },
+          {
+            url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042146.html",
+            name: "政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）カ行～サ行",
+          },
+          {
+            url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042147.html",
+            name: "政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）タ行～ナ行",
+          },
+          {
+            url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042148.html",
+            name: "政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）ハ行～ワ行",
+          },
         ],
       },
     },
@@ -592,41 +629,57 @@ export function latestPrefFundsYear(): number {
 export interface PrefFundsRow {
   /** リンクの文字（大きさの表示などを含む、ページの書き方のまま） */
   label: string;
-  /** リンクの文字から、番号・大きさ・かっこ書きを除いた団体名 */
-  orgName: string;
   pdfUrl: string;
   /** かっこ書きのうち、訂正のこと（「令和8年12月1日訂正」）。サイトに書かれているまま */
   correction?: string;
 }
 
 export interface PrefFundsList {
-  /** ページの見出し（出典の題名に使う） */
+  /** ページの名前（出典の題名に使う） */
   pageName: string;
   rows: PrefFundsRow[];
 }
 
 const BRACKET = /\s*[([【]([^()[\]【】]*)[)\]】]\s*$/;
+/** 団体名の一部でも、団体を見分ける手がかりでもないと分かっているかっこ書き：形式・大きさ、番号、訂正の日、区分の印 */
+const KNOWN_NOTE = /PDF|\d\s*(?:KB|MB|キロバイト|メガバイト)|^\d+$|訂正|^資$/i;
+
+export interface LabelNames {
+  /** 団体名。前の番号を除いた名前と、除かない名前（数字で始まる団体名がある） */
+  names: string[];
+  /**
+   * 決まった形でないかっこ書きがあるとき、それも除いた名前。かっこの中が議員の名前など、同じ名前の団体を見分ける印かも
+   * しれないので、この名前だけで合っても、その団体とは決めない
+   */
+  unsure: string[];
+  correction?: string;
+}
 
 /**
  * リンクの文字から団体名を取り出す。都道府県ごとに、団体名の前に番号（「2008_」「306」）、うしろに大きさや
- * 訂正の日（「(PDF:548KB)」「[PDFファイル/468KB]」「（令和8年12月1日訂正）」「(010019)」）が付く。
- * 数字で始まる団体名もあるので、番号を除いた名前と除かない名前の両方を返す
+ * 訂正の日（「(PDF:548KB)」「[PDFファイル/468KB]」「（令和8年12月1日訂正）」「(010019)」）が付く
  */
-export function orgNamesInLabel(label: string): { names: string[]; correction?: string } {
+export function orgNamesInLabel(label: string): LabelNames {
   let s = label
     .normalize("NFKC")
     .replace(/(?:新しい|別)ウ[ィイ]ンドウ.*$/, "")
     .replace(/\s*PDFファイル\s*(?=$|\[)/i, " ")
     .trim();
   let correction: string | undefined;
+  let certain: string | undefined;
   for (let m = BRACKET.exec(s); m && m.index > 0; m = BRACKET.exec(s)) {
-    const inside = m[1] ?? "";
-    if (/訂正/.test(inside)) correction = inside.trim();
+    const inside = (m[1] ?? "").trim();
+    if (/訂正/.test(inside)) correction = inside;
+    if (!KNOWN_NOTE.test(inside)) certain ??= s;
     s = s.slice(0, m.index).trim();
   }
-  const bare = s.replace(/^\d+[\s_.:-]*/, "").trim();
-  const names = [...new Set([s, bare])].filter((n) => n !== "");
-  return { names, ...(correction ? { correction } : {}) };
+  const forms = (name: string) =>
+    [...new Set([name, name.replace(/^\d+[\s_.:-]*/, "").trim()])].filter((n) => n !== "");
+  return {
+    names: forms(certain ?? s),
+    unsure: certain === undefined ? [] : forms(s),
+    ...(correction ? { correction } : {}),
+  };
 }
 
 /** 団体名を比べるための形：全角と半角、長音とハイフン、中黒・空白・句読点の違いを除く（字体の違いは残す） */
@@ -635,26 +688,39 @@ const orgKey = (name: string) =>
     .replace(/[-‐‑–—−]/g, "ー")
     .replace(/[・･.,、。「」『』"'’]/g, "");
 
-/** 一覧のページを読む。PDF へのリンクが1つもなければ止める（ページの作りが変わったとき） */
+/**
+ * 一覧のページを読む。PDF へのリンクが1つもなければ止める（ページの作りが変わったとき）。
+ * 「解散」の見出しの下は読まない（定期公表の報告書とは別の、解散したときの報告書が並ぶ）
+ */
 export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: number): PrefFundsList {
   const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
-    .map((m) => cellText(m[1] ?? "").normalize("NFKC"))
+    .map((m) => cellText(m[1] ?? ""))
     .filter((t) => t !== "");
-  const title = cellText(/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "").normalize(
-    "NFKC",
-  );
-  // 見出しに別の年分が書かれていれば止める（登録した URL の年分の間違い。去年のページを今年の分として読まないように）
-  const years = [...`${headings.join(" ")} ${title}`.matchAll(/令和(\d+)年分/g)].map(
-    (m) => 2018 + Number(m[1]),
-  );
+  const title = cellText(/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "");
+  // 見出しに別の年分が書かれていれば止める（登録した URL の年分の間違い。去年のページを今年の分として読まないように）。
+  // 見出しに年分のないページもあるので、登録するときに人が確かめる
+  const years = [
+    ...`${headings.join(" ")} ${title}`.normalize("NFKC").matchAll(/令和(\d+)年分/g),
+  ].map((m) => 2018 + Number(m[1]));
   if (!page.only && years.length > 0 && !years.includes(year))
     throw new Error(`一覧のページの年分が${year}年分ではありません：${page.url}`);
   const rows = new Map<string, PrefFundsRow>();
-  for (const m of html.matchAll(/<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const label = cellText(m[2] ?? "");
+  /** いまの位置にかかる見出し（見出しの段 → 文字） */
+  const sections = new Map<number, string>();
+  const parts =
+    /<h([2-6])\b[^>]*>([\s\S]*?)<\/h\1>|<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const m of html.matchAll(parts)) {
+    if (m[1] !== undefined) {
+      const level = Number(m[1]);
+      for (const l of [...sections.keys()]) if (l >= level) sections.delete(l);
+      sections.set(level, cellText(m[2] ?? ""));
+      continue;
+    }
+    if ([...sections.values()].some((t) => t.includes("解散"))) continue;
+    const label = cellText(m[4] ?? "");
     let url: URL;
     try {
-      url = new URL(cellText(m[1] ?? ""), page.url);
+      url = new URL(cellText(m[3] ?? ""), page.url);
     } catch {
       continue;
     }
@@ -662,38 +728,38 @@ export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: numb
     if (!/\.pdf$/i.test(url.pathname) && !/PDF/i.test(label.normalize("NFKC"))) continue;
     if (page.only && !page.only.test(url.pathname)) continue;
     const { names, correction } = orgNamesInLabel(label);
-    const orgName = names.at(-1);
-    if (!orgName) continue;
+    if (names.length === 0) continue;
     url.hash = "";
     rows.set(`${url.href} ${label}`, {
       label,
-      orgName,
       pdfUrl: url.href,
       ...(correction ? { correction } : {}),
     });
   }
   if (rows.size === 0) throw new Error(`一覧のページに PDF へのリンクがありません：${page.url}`);
-  return { pageName: headings.at(-1) ?? title, rows: [...rows.values()] };
+  return { pageName: page.name ?? headings.at(-1) ?? title, rows: [...rows.values()] };
 }
 
 /**
  * 一覧の行から、その団体の報告書を探す。同じ PDF への行は1つとみる。
  * 字体まで同じ名前を先に探し（「龍の会」と「竜の会」は別の団体）、なければ字体の違いを除いて探す。
- * 違う PDF が2つ以上あれば決めない
+ * 違う PDF が2つ以上あるときと、決まった形でないかっこ書きを除かないと合わないときは決めない（ambiguous）
  */
 export function findPrefFundsRow<T extends Pick<PrefFundsRow, "label" | "pdfUrl">>(
   rows: readonly T[],
   orgName: string,
 ): { kind: "found"; row: T } | { kind: "none" } | { kind: "ambiguous"; rows: T[] } {
   const want = orgKey(orgName);
+  const read = rows.map((row) => ({ row, ...orgNamesInLabel(row.label) }));
   for (const same of [
     (n: string) => orgKey(n) === want,
     (n: string) => comparableName(orgKey(n)) === comparableName(want),
   ]) {
-    const hits = rows.filter((r) => orgNamesInLabel(r.label).names.some(same));
-    const byPdf = [...new Map(hits.map((r) => [r.pdfUrl, r])).values()];
-    if (byPdf.length === 1 && byPdf[0]) return { kind: "found", row: byPdf[0] };
-    if (byPdf.length > 1) return { kind: "ambiguous", rows: byPdf };
+    const hits = read.filter((r) => r.names.some(same) || r.unsure.some(same));
+    if (hits.length === 0) continue;
+    const byPdf = [...new Map(hits.map((r) => [r.row.pdfUrl, r.row])).values()];
+    const row = hits.find((r) => r.names.some(same))?.row;
+    return byPdf.length === 1 && row ? { kind: "found", row } : { kind: "ambiguous", rows: byPdf };
   }
   return { kind: "none" };
 }

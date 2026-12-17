@@ -20,13 +20,13 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
 import { loadDataset, updatePageLastmod, writeDataset } from "@gikai-lens/core/node";
-import type { FundReport, Source } from "@gikai-lens/schema";
 import { ministerOffice, prefectureOffice } from "../build/fund-offices.ts";
 import {
   buildFundReports,
   type FundLog,
   type FundsOffice,
   type FundsResult,
+  mergeFundReports,
 } from "../build/funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
@@ -108,17 +108,7 @@ const result = await buildFundReports(ds, {
 });
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
-const replaced = new Set(result.reports.map((r) => r.id));
-const fundReports: FundReport[] = [
-  ...ds.fundReports.filter((r) => !replaced.has(r.id)),
-  ...result.reports,
-].sort((a, b) => (a.id < b.id ? -1 : 1));
-const usedIds = new Set(fundReports.map((r) => r.sourceId));
-const fresh: Source[] = result.sources.filter((s) => usedIds.has(s.id));
-const isFundSource = (s: Source) => /^src-(?:soumu|pref)-fund-reports?-/.test(s.id);
-const sources = [...ds.sources.filter((s) => !fresh.some((f) => f.id === s.id)), ...fresh].filter(
-  (s) => !isFundSource(s) || usedIds.has(s.id),
-);
+const { fundReports, sources } = mergeFundReports(ds, result);
 
 const refDate = ds.manifest.generatedAt;
 // 衆議院議員全員がそろった年分は、公開した年分として記録する（マージすると議員ページに数値が出る。決定事項31）
