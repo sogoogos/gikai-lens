@@ -289,8 +289,10 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     hit: LocatedReport,
     respond = () => new Response(BODY),
     org = orgOf("m1", "13"),
+    url: string = source.url,
   ) =>
     recheckFundReports([{ org, report: was }], {
+      sourceUrl: () => url,
       fetcher: fetcher(respond),
       officeOf: async () => office(hit),
       personName: () => "架空 一郎",
@@ -315,10 +317,19 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     expect(note).not.toContain(PDF_URL);
   });
 
+  it("PDF が同じでも、出典の URL が変わっていれば知らせる。PDF も違えば、差し替わったと知らせる", async () => {
+    const old = "https://a.example/old.pdf";
+    const run = (sha: string) =>
+      check(report("m1", 2025, sha), found, undefined, orgOf("m1", "13"), old);
+    expect(await run(sha256(BODY))).toMatchObject([{ kind: "changed", change: "moved" }]);
+    expect(await run("0".repeat(64))).toMatchObject([{ kind: "changed", change: "replaced" }]);
+  });
+
   it("時間が来たら残りは確かめず、それまでに確かめた分は返す", async () => {
     const t = { org: orgOf("m1", "13"), report: report("m1", 2025, "0".repeat(64)) };
     let n = 0;
     const results = await recheckFundReports([t, t], {
+      sourceUrl: () => source.url,
       fetcher: fetcher(() => new Response(BODY)),
       officeOf: async () => office(found),
       personName: () => "架空 一郎",

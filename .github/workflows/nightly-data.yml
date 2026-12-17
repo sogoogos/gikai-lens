@@ -239,7 +239,7 @@ jobs:
               | select((.office == "minister" and (.edition | test("\\ASS[0-9]{8}\\z")))
                   or (.office == "prefecture" and (.edition | test("\\A20[0-9]{2}\\z"))))
               | select(.items | (length > 0 and all((.personId | test("\\Am[0-9]+\\z"))
-                  and (.change | IN("replaced", "unresolved", "listed")))))
+                  and (.change | IN("replaced", "unresolved", "listed", "moved")))))
               | [.office, .edition, (.items | map(.personId) | join(",")), (.items | map(.change) | join(","))] | @tsv' "$f"); then
             echo "::warning::差し替えの結果を読めませんでした"
             exit 0
@@ -258,6 +258,7 @@ jobs:
                 case "${change_list[$i]}" in
                   replaced) what="報告書の PDF が差し替わっている" ;;
                   listed) what="公表の一覧になかった報告書が載った" ;;
+                  moved) what="報告書は同じだが、URL が変わっている（サイトの出典のリンクが切れる）" ;;
                   unresolved) what="公表の一覧で報告書を決められなくなった。読み直す前に、一覧を確かめる（都道府県の分は \`packages/pipeline/src/sources/pref-funds.ts\` の登録を直す）" ;;
                 esac
                 echo "- ${name:-（氏名なし）}（${id}）：${what}"
