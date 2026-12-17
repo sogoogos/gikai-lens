@@ -140,7 +140,7 @@ describe("準備中の理由", () => {
 describe("数値を載せない理由（合わない）", () => {
   it("議員の報告書に誤りがあるように読める書き方をしない。ページを見分けられなかった団体は分けて書く", () => {
     const pdf = { sha256: "a", pages: 9, read: { summary: 2, expenditure: 6, income: [] } };
-    expect(mismatchText({ pdf })).toContain("正しく読み取れたと確かめられていない");
+    expect(mismatchText({ pdf })).toContain("まだ確かめられていない");
     expect(mismatchText({})).toContain("見分けられていない");
     for (const text of [mismatchText({ pdf }), mismatchText({})]) {
       expect(text).toContain("報告書に誤りがあるという意味ではありません");
@@ -161,6 +161,7 @@ describe("報告書が見つからない理由", () => {
     const text = notFoundText("架空県選挙管理委員会", "令和7年分");
     expect(text).toContain("架空県選挙管理委員会の定期公表（令和7年分）");
     expect(text).not.toContain("総務省");
+    expect(text).toContain("提出されていないとは限りません");
   });
 });
 

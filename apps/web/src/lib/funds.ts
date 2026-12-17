@@ -76,13 +76,13 @@ export function noOrgText(rosterTitle: string): string {
 /**
  * 数値を載せない（mismatch）団体の文（かっこに入れて出す。最後の句点は付けない）。
  * 総括表のページを見分けられなかった団体は、金額を読んでいない（pdf がない）ので、分けて書く。
- * ほとんどは、こちらが報告書の画像を読み取れていないためなので、議員の報告書に誤りがあるように読める書き方をしない
+ * 多くは、こちらが報告書の画像を読み取れていないためなので、議員の報告書に誤りがあるように読める書き方をしない
  */
 export function mismatchText(report: Pick<FundReport, "pdf">): string {
   const why = report.pdf
-    ? "報告書の画像から、金額をすべて正しく読み取れたと確かめられていないため、数値を載せていません"
+    ? "報告書の画像から読み取った金額が正しいかを、まだ確かめられていないため、数値を載せていません"
     : "報告書の画像から、合計の載ったページを見分けられていないため、数値を載せていません";
-  return `${why}。議会レンズの読み取りが済んでいないということで、報告書に誤りがあるという意味ではありません`;
+  return `${why}。議会レンズの読み取りと確かめが済んでいないということで、報告書に誤りがあるという意味ではありません`;
 }
 
 /** 原本の PDF の n ページ目へのリンク。出典の URL が PDF そのものでない（notLinked）ときは undefined（リンクしない） */
@@ -96,7 +96,7 @@ export function pdfPageHref(
 
 /** 公表の一覧に報告書がない団体の文（かっこに入れて出す。最後の句点は付けない）。publisher は公表したところ（出典の発行者） */
 export function notFoundText(publisher: string, yearLabel: string): string {
-  return `${publisher}の定期公表（${yearLabel}）の一覧に、この団体の収支報告書が見当たりません`;
+  return `${publisher}の定期公表（${yearLabel}）の一覧に、この団体の収支報告書が見当たりません。一覧にないということで、提出されていないとは限りません`;
 }
 
 /** 届出先 */
