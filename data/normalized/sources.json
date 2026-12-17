@@ -18259,5 +18259,1557 @@
       "sha256": "8839918541ea8e8d88729a6b5a5e7ee5169f1d7bedda9f4e3d86c95a0ea34c0f"
     },
     "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m1",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/424118.pdf",
+    "title": "二十一世紀・政経懇話会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "岡山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m3",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07aa0326.pdf",
+    "title": "青柳仁士後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-reports-2025-23",
+    "url": "https://www.pref.aichi.jp/",
+    "title": "愛知県のサイト（収支報告書は愛知県選挙管理委員会が公表）",
+    "retrievedAt": "2026-12-10",
+    "publisher": "愛知県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m6",
+    "url": "https://www.pref.tottori.lg.jp/",
+    "title": "涼晴会 収支報告書（令和7年分。鳥取県のサイトの「政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 資金管理団体（ら～ろ）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "鳥取県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m7",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010019.pdf",
+    "title": "赤羽かずよし後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m8",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0101kuni_a/02_5737.pdf",
+    "title": "あかま二郎政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m12",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "東朋会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表（上川支所_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m13",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ak0611.pdf",
+    "title": "大阪副首都研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m16",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010061.pdf",
+    "title": "阿部けいし後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m17",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_35",
+    "title": "阿部司後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m19",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai002.pdf",
+    "title": "阿部弘樹後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m22",
+    "url": "https://www.pref.tokushima.lg.jp/",
+    "title": "２１世紀あすの徳島を創る会 収支報告書（令和7年分。徳島県のサイトの「政治資金収支報告書（PDF）の公表【令和7年分＜R8.11.27公表＞】資金管理団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "徳島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m23",
+    "url": "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8kokkai_a.html",
+    "title": "五十嵐清後援会総連合会 収支報告書（令和7年分。「国会議員関係団体 あ行」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "栃木県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m25",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011567.pdf",
+    "title": "遙山会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m26",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0482.pdf",
+    "title": "伊佐進一後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m29",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-553_1.pdf",
+    "title": "昭政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "茨城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m30",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ka0333.pdf",
+    "title": "日本改新の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m35",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-i_36-1",
+    "title": "石原ひろたかの会 収支報告書（令和7年分。令和8年11月20日訂正）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m36",
+    "url": "https://www.pref.mie.lg.jp/common/content/001285174.pdf",
+    "title": "風雲会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "三重県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m37",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-2096.pdf",
+    "title": "市民政策ネットワ－ク 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "京都府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m38",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010128.pdf",
+    "title": "一谷勇一郎後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m39",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010529.pdf",
+    "title": "浩龍会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m40",
+    "url": "https://www.pref.nagano.lg.jp/",
+    "title": "井出ようせい後援会 収支報告書（令和7年分。長野県のサイトの「政治資金収支報告書（令和7年）国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "長野県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m48",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "北海道政経研究会 収支報告書（令和7年分。北海道のサイトの「【R8.11.27公表_政治資金収支報告書のインターネット公表（釧路支所_国会議員関係政治団体）】」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m50",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "浜松未来創造研究会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m52",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/713295.pdf",
+    "title": "政俊会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "群馬県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m53",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_52",
+    "title": "信政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m54",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai004.pdf",
+    "title": "井上貴博後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m57",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "井原たくみ後援会 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "愛媛県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m60",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-i_75",
+    "title": "今岡うえき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m63",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0588.pdf",
+    "title": "岩谷良平後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m66",
+    "url": "https://www.pref.toyama.jp/documents/52407/r7-5197.pdf",
+    "title": "英俊会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "富山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m68",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/713296.pdf",
+    "title": "地域活性化研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "群馬県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m74",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0401.pdf",
+    "title": "医療政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m76",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0285.pdf",
+    "title": "清賢の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m79",
+    "url": "https://www.pref.oita.jp/",
+    "title": "大衛政策研究会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大分県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m82",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-02-023.pdf",
+    "title": "遠藤ひろあき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "山形県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m83",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20261104140136.pdf",
+    "title": "大岡敏孝後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "滋賀県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m85",
+    "url": "https://www.pref.saitama.lg.jp/documents/289581/07_100080.pdf",
+    "title": "大島敦後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m86",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/20261119-07tsuika05",
+    "title": "星灯会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m87",
+    "url": "https://www.pref.saitama.lg.jp/documents/289589/07_100540.pdf",
+    "title": "世界システム研究所 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m88",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_02",
+    "title": "大洋政策フォーラム 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m91",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai006.pdf",
+    "title": "緒方林太郎後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m92",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/378510-2025.pdf",
+    "title": "岡野純子後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m93",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mi_13",
+    "title": "三成会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m95",
+    "url": "https://www.pref.kagawa.lg.jp/documents/64829/2-92.pdf",
+    "title": "小川淳也後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "香川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m100",
+    "url": "https://www.pref.ishikawa.lg.jp/",
+    "title": "凱風会 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "石川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m101",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-se_05",
+    "title": "誠潔会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m102",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mi_40",
+    "title": "みんなで日本を良くする会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m103",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai008.pdf",
+    "title": "鬼木誠後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m112",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "かつまた孝明後援会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m114",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ka_23",
+    "title": "門ひろこを応援する会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m115",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-013.pdf",
+    "title": "加藤鮎子地域政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "山形県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-reports-2025-14-m121",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0206kanri_ka/index.html",
+    "title": "政治資金収支報告書 令和8年11月26日公表（令和7年分 定期公表）（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m125",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0106kuni_ka/06_9949.pdf",
+    "title": "金村りゅうな後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m128",
+    "url": "https://www.pref.ishikawa.lg.jp/",
+    "title": "ＷＩＬＬ石川 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "石川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m132",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai029.pdf",
+    "title": "正宝会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m133",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/4-r81127sonota186.pdf",
+    "title": "かわの義博後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m134",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ka_54",
+    "title": "川松真一朗後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m136",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771387.pdf",
+    "title": "菅家一郎創政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m137",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "神田潤一と未来を語る会 収支報告書（令和7年分。「国会議員関係政治団体（再掲）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "青森県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m138",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "城志会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m139",
+    "url": "https://www.pref.saitama.lg.jp/documents/289583/07_100160.pdf",
+    "title": "黄川田仁志と新しい政治を実践する会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m144",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-2146.pdf",
+    "title": "日本をあらためる会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "京都府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m145",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai016.pdf",
+    "title": "木下としゆき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m146",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-se_11",
+    "title": "誠心会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m147",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320495.pdf",
+    "title": "新世代政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "熊本県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m154",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07yc0030.pdf",
+    "title": "友光会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m155",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-394_2.pdf",
+    "title": "国光会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "茨城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m157",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai017.pdf",
+    "title": "くりはら渉後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m158",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ku_26",
+    "title": "黒崎ゆういち後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m159",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07kc0107.pdf",
+    "title": "黒田まさき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m162",
+    "url": "https://www.pref.saitama.lg.jp/documents/289604/07_100820.pdf",
+    "title": "龍の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m163",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0110kuni_ko/01_7805.pdf",
+    "title": "河野太郎事務所 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m165",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ke0052.pdf",
+    "title": "啓志会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m166",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai031.pdf",
+    "title": "篤政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m167",
+    "url": "https://www.pref.okinawa.lg.jp/",
+    "title": "コクバ幸之助後援会 収支報告書（令和7年分。沖縄県のサイトの「政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）カ行～サ行」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "沖縄県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m169",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20260930181353.pdf",
+    "title": "小寺裕雄政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "滋賀県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m171",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0112kuni_si/01_7415.pdf",
+    "title": "実現男の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m172",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai023.pdf",
+    "title": "このみ亮太郎後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m173",
+    "url": "https://www.pref.nara.lg.jp/documents/26186/r7-sk76.pdf",
+    "title": "奈良政経研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "奈良県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m179",
+    "url": "https://www.pref.ishikawa.lg.jp/",
+    "title": "近藤和也を育てる会 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "石川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m180",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai024.pdf",
+    "title": "近藤まさひこ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m181",
+    "url": "https://www.pref.fukui.lg.jp/",
+    "title": "斉木武志後援会 収支報告書（令和7年分。令和8年12月1日訂正。福井県のサイトの「令和７年分政治資金収支報告書 国会議員関係政治団体（政党の支部を除く）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福井県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m183",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20261104140409.pdf",
+    "title": "勇和会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "滋賀県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m185",
+    "url": "https://www.pref.hiroshima.lg.jp/",
+    "title": "斉藤鉄夫後援会 収支報告書（令和7年分。広島県のサイトの「令和8年11月27日公表 政治資金収支報告書（令和7年分定期公表） ＞ 国会議員関係政治団体（政党の支部を除く。）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "広島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m187",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-sa_11",
+    "title": "斉藤りえ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m190",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/772795.pdf",
+    "title": "磐陽会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m195",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0111kuni_sa/03_10650.pdf",
+    "title": "佐藤まさし政策研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-reports-2025-03",
+    "url": "https://www.pref.iwate.jp/",
+    "title": "岩手県のサイト（収支報告書は岩手県選挙管理委員会が公表）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "岩手県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m201",
+    "url": "https://www.pref.saitama.lg.jp/documents/289587/07_100310.pdf",
+    "title": "昌政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m202",
+    "url": "https://www.pref.okinawa.lg.jp/",
+    "title": "ちゅらの会 収支報告書（令和7年分。沖縄県のサイトの「政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）タ行～ナ行」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "沖縄県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m205",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ha_05",
+    "title": "博文会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m207",
+    "url": "https://www.pref.oita.jp/",
+    "title": "白坂あき後援会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大分県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m209",
+    "url": "https://www.pref.saitama.lg.jp/documents/289589/07_100370.pdf",
+    "title": "政経アクセス 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m211",
+    "url": "https://www.pref.mie.lg.jp/common/content/001284740.pdf",
+    "title": "ＡＫ未来創造研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "三重県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m217",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-021.pdf",
+    "title": "日本再耕会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "山形県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m219",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-su_21",
+    "title": "鈴木みか後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m220",
+    "url": "https://www.pref.saitama.lg.jp/documents/289586/07_100250.pdf",
+    "title": "彩ン２１ 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m222",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010722.pdf",
+    "title": "住吉ひろき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m224",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010407.pdf",
+    "title": "輝ＳＥＫＩ－ＣＬＵＢ 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m228",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-2081.pdf",
+    "title": "弘友会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "京都府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m231",
+    "url": "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/sikinn_ta_r07.data/221_t.e.miraiwotsukuru_r07.pdf",
+    "title": "たかがい恵美子と未来を創る会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "島根県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m232",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_06",
+    "title": "高木啓後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m233",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "宏友会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表 （事務局_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m236",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "祐幌会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表 （事務局_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m243",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20261104140216.pdf",
+    "title": "武村のぶひで政治経済研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "滋賀県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m244",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/364420-2025.pdf",
+    "title": "たじま要後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m245",
+    "url": "https://www.pref.toyama.jp/documents/52407/r7-4355.pdf",
+    "title": "慶友会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "富山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m247",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-331.pdf",
+    "title": "かとく会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "茨城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m249",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "田中健後援会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m255",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0303.pdf",
+    "title": "泉秀会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m259",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/500530-2025.pdf",
+    "title": "田宮ひさと後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m264",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-tu_06",
+    "title": "辻清人後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m267",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "津島淳後援会 収支報告書（令和7年分。令和8年12月10日一部訂正あり。「国会議員関係政治団体（再掲）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "青森県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m268",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-tu_10",
+    "title": "土田しん事務所 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m269",
+    "url": "https://www.pref.saitama.lg.jp/documents/289590/07_100590.pdf",
+    "title": "竜の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m272",
+    "url": "https://www.pref.miyagi.jp/",
+    "title": "政経フォーラム 収支報告書（令和7年分。宮城県のサイトの「令和7年分政治資金収支報告書【国会議員関係政治団体】」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "宮城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m275",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ak0556.pdf",
+    "title": "大阪ルネサンス 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m278",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-775.pdf",
+    "title": "永岡桂子後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "茨城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m279",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "紘志会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表（十勝支所_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m285",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-na_11",
+    "title": "長島昭久を育てる会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m290",
+    "url": "https://www.pref.yamanashi.jp/documents/127360/142teiki07.pdf",
+    "title": "未来研究フォーラム 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "山梨県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m291",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ba0038.pdf",
+    "title": "中司宏後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m292",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_38",
+    "title": "昭尽会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m293",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/309.pdf",
+    "title": "長友しんじ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "宮崎県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m297",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010966.pdf",
+    "title": "中野洋昌政経懇話会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m303",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07tb0035.pdf",
+    "title": "泰衆会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m305",
+    "url": "https://www.pref.tokushima.lg.jp/",
+    "title": "仁木博文後援会 収支報告書（令和7年分。徳島県のサイトの「政治資金収支報告書（PDF）の公表【令和7年分＜R8.11.27公表＞】資金管理団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "徳島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m307",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0122kuni_ni/01_10265.pdf",
+    "title": "西岡よしたかサポーターズクラブ 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m309",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07bb0209.pdf",
+    "title": "薫風会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m310",
+    "url": "https://www.pref.ishikawa.lg.jp/",
+    "title": "昭栄会 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "石川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m313",
+    "url": "https://www.pref.niigata.lg.jp/",
+    "title": "西村ちなみと１００人委員会 収支報告書（令和7年分。新潟県のサイトの「政治資金収支報告書の公表（令和7年分定期公表）令和8年11月30日公表：国会議員関係政治団体（政党の支部を除く）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "新潟県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m324",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/344650-2025.pdf",
+    "title": "未来クラブ 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m325",
+    "url": "https://www.pref.saitama.lg.jp/documents/289577/07_100020.pdf",
+    "title": "新しい政治と経済を考える会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m328",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ha_02",
+    "title": "はぎうだ光一後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m331",
+    "url": "https://www.pref.saitama.lg.jp/documents/289596/07_100700.pdf",
+    "title": "橋本幹彦後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m336",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07sb0165.pdf",
+    "title": "伸幸会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m342",
+    "url": "https://www.pref.nara.lg.jp/documents/26187/r7-sk85.pdf",
+    "title": "原山だいすけ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "奈良県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m343",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hb0226.pdf",
+    "title": "東田じゅんぺい後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m346",
+    "url": "https://www.pref.hiroshima.lg.jp/",
+    "title": "平口洋政経研究会 収支報告書（令和7年分。広島県のサイトの「令和8年11月27日公表 政治資金収支報告書（令和7年分定期公表） ＞ 国会議員関係政治団体（政党の支部を除く。）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "広島県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m348",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/425994.pdf",
+    "title": "平沼正二郎後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "岡山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m350",
+    "url": "https://www.pref.oita.jp/",
+    "title": "広友会２１ 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大分県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m351",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0128kuni_hu/02_10130.pdf",
+    "title": "深作ヘススを応援する会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m352",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "富士駿河政経研究会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m355",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-hu_08",
+    "title": "福田かおると楽しい日本を創る会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m357",
+    "url": "https://www.pref.akita.lg.jp/",
+    "title": "福原淳嗣後援会 収支報告書（令和7年分。秋田県のサイトの「令和７年分政治資金収支報告書について（定期公表）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "秋田県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m358",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011249.pdf",
+    "title": "藤井ひさゆき後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m361",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
+    "title": "藤田文武後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m364",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai035.pdf",
+    "title": "藤丸至誠会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m368",
+    "url": "https://www.pref.toyama.jp/documents/52407/r7-5305-r81202teisei.pdf",
+    "title": "古井康介後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "富山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m370",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0128kuni_hu/04_4963.pdf",
+    "title": "古川直季青春の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m375",
+    "url": "https://www.pref.saitama.lg.jp/documents/289598/07_100730.pdf",
+    "title": "ほさかやすし後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m376",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0130kuni_ho/01_4573.pdf",
+    "title": "星野つよし連合後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m378",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "伊豆政策研究会 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m380",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-2171.pdf",
+    "title": "本田太郎政策研究所 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "京都府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m381",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ke_01",
+    "title": "恵政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m382",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-2106.pdf",
+    "title": "新緑会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "京都府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m385",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "松下ひできをそだてる会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表（胆振支所_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m387",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/345150-2025.pdf",
+    "title": "松風会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m388",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/397540-2025.pdf",
+    "title": "松本いずみ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m389",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/395300-2025.pdf",
+    "title": "松本尚政策会議 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m390",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_02",
+    "title": "洋々会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m391",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0131kuni_ma/04_10638.pdf",
+    "title": "丸尾なつ子後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m393",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0131kuni_ma/05_10453.pdf",
+    "title": "まるたこう一郎後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m394",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011381.pdf",
+    "title": "三木けえ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m397",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0132kuni_mi/04_10670.pdf",
+    "title": "三谷英弘政経研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m400",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07cb0028.pdf",
+    "title": "ミノベ会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m401",
+    "url": "https://www.pref.akita.lg.jp/",
+    "title": "経済調査会 収支報告書（令和7年分。秋田県のサイトの「令和７年分政治資金収支報告書について（定期公表）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "秋田県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m402",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/3-r81127shikin150.pdf",
+    "title": "北九州の未来をつくる会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m403",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai026.pdf",
+    "title": "秀明会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m404",
+    "url": "https://www.pref.okinawa.lg.jp/",
+    "title": "ミヤザキ政久後援会 収支報告書（令和7年分。沖縄県のサイトの「政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）ハ行～ワ行」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "沖縄県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m407",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "じゅんの会 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表（渡島支所_国会議員関係政治団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "北海道選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m408",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011443.pdf",
+    "title": "向山こういち後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m411",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07cb0189.pdf",
+    "title": "未来予想図研究会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m412",
+    "url": "https://www.pref.saitama.lg.jp/documents/289579/07_100060.pdf",
+    "title": "英友会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m413",
+    "url": "https://www.pref.akita.lg.jp/",
+    "title": "村岡敏英後援会 収支報告書（令和7年分。秋田県のサイトの「令和７年分政治資金収支報告書について（定期公表）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "秋田県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m415",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai038.pdf",
+    "title": "村上智信後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m419",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mo_19",
+    "title": "森ようすけ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m429",
+    "url": "https://www.pref.saitama.lg.jp/documents/289587/07_100330.pdf",
+    "title": "晋山会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "埼玉県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m433",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/424004.pdf",
+    "title": "貴備の会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "岡山県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m435",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010484.pdf",
+    "title": "賢政会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "兵庫県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m436",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ne_08",
+    "title": "ねんりんの会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m438",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ya0301.pdf",
+    "title": "山本かなえ後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "大阪府選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m440",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ya_38",
+    "title": "山本ジョージの会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m443",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "山本ゆうぞう後援会「裕勝会」 収支報告書（令和7年分。「国会議員関係政治団体（資金管理団体）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "静岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m449",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai040.pdf",
+    "title": "吉村はるか後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "福岡県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m452",
+    "url": "https://www.pref.nagano.lg.jp/",
+    "title": "大清会 収支報告書（令和7年分。長野県のサイトの「政治資金収支報告書（令和7年）国会議員関係政治団体」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "長野県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m454",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-wa_08",
+    "title": "若実会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "東京都選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m456",
+    "url": "https://www.pref.niigata.lg.jp/",
+    "title": "イーグル会 収支報告書（令和7年分。新潟県のサイトの「政治資金収支報告書の公表（令和7年分定期公表）令和8年11月30日公表：国会議員関係政治団体（政党の支部を除く）」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "新潟県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m457",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0144kuni_wa/02_7245.pdf",
+    "title": "早稲田夕季後援会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "神奈川県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m461",
+    "url": "https://www.pref.miyagi.jp/",
+    "title": "ふるさと宮城２２ 収支報告書（令和7年分。宮城県のサイトの「令和7年分政治資金収支報告書【資金管理団体】」のページに掲載）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "宮城県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m463",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/255.pdf",
+    "title": "創歩会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "宮崎県選挙管理委員会",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m464",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/344140-2025.pdf",
+    "title": "博友会 収支報告書（令和7年分）",
+    "retrievedAt": "2026-12-17",
+    "publisher": "千葉県選挙管理委員会",
+    "licenseId": "prefecture"
   }
 ]
