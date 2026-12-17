@@ -21,7 +21,7 @@ import {
   withoutRules,
 } from "../src/funds/image.ts";
 import type { OcrPage } from "../src/funds/ocr.ts";
-import { gridPage, readRow, sectionOf, totalBand } from "../src/funds/rows.ts";
+import { gridPage, readRow, sectionOf, singleRows, totalBand } from "../src/funds/rows.ts";
 
 // 架空のページ：横長の紙（200dpi の A4 の半分の大きさ）に、罫線の表を描く
 const W = 1170;
@@ -154,6 +154,14 @@ describe("消されたページ", () => {
     expect(crossedOut(ruled(), 200)).toBe(false);
     expect(crossedOut(ruled([40, 30, 2300, 1620], [2300, 30, 40, 1620]), 200)).toBe(true);
     expect(crossedOut(ruled([2200, 100, 200, 1600]), 200)).toBe(true);
+    // 全面に細かい網がかかったスキャンは、どこも黒くなるが、消されてはいない。網の上の×は見つける
+    const mesh = (g: Gray) => {
+      for (let y = 0; y < g.h; y += 3)
+        for (let x = (y / 3) % 2; x < g.w; x += 4) g.d[y * g.w + x] = 0;
+      return g;
+    };
+    expect(crossedOut(mesh(ruled()), 200)).toBe(false);
+    expect(crossedOut(mesh(ruled([40, 30, 2300, 1620], [2300, 30, 40, 1620])), 200)).toBe(true);
     // 空欄の行だけに引いた斜線
     expect(crossedOut(ruled([200, 900, 2100, 1400]), 200)).toBe(false);
   });
@@ -236,6 +244,20 @@ describe("送る帯", () => {
   });
 });
 
+describe("帯に入れる行の高さ", () => {
+  it("1行分の高さなら送ってよい。罫線を見つけられず、上の行とつながった高さなら送らない", () => {
+    expect(singleRows([53, 53, 55], [60, 60, 60, 60], 200)).toBe(true);
+    expect(singleRows([113, 53], [60, 60, 60, 60], 200)).toBe(false);
+    // 明細の行の低い表では、ほかの行との割合で止める
+    expect(singleRows([72], [42, 42, 42], 200)).toBe(false);
+    // 明細の行の高い表でも、つながれば高すぎる
+    expect(singleRows([54], [127, 127], 200)).toBe(true);
+    expect(singleRows([127], [127, 127], 200)).toBe(false);
+    expect(singleRows([54], [], 200)).toBe(true);
+    expect(singleRows([], [60], 200)).toBe(false);
+  });
+});
+
 describe("ページの見分け", () => {
   const head = (...texts: string[]): OcrPage => ({
     width: 100,
@@ -244,57 +266,55 @@ describe("ページの見分け", () => {
   });
 
   it("総括表は、見出しか、表のはじめの行の名前で見分ける", () => {
-    expect(gridPage(head("1収支の総括表"), [], 2).kind).toBe("summary");
-    expect(gridPage(head(), ["収入総額1,000", "(前年からの繰越額)"], 2).kind).toBe("summary");
-    expect(gridPage(head(), ["収入総額1,000"], 2).kind).toBe("other");
-    expect(gridPage(head("(その2)"), ["収入総額1,000"], 2).kind).toBe("summary");
-    // うしろのほうのページでは、総括表とみない
-    expect(gridPage(head(), ["収入総額1,000", "(前年からの繰越額)"], 9).kind).toBe("other");
+    expect(gridPage(head("1収支の総括表"), []).kind).toBe("summary");
+    expect(gridPage(head(), ["収入総額1,000", "(前年からの繰越額)"]).kind).toBe("summary");
+    expect(gridPage(head(), ["収入総額1,000"]).kind).toBe("other");
+    expect(gridPage(head("(その2)"), ["収入総額1,000"]).kind).toBe("summary");
   });
 
   it("支出の総括表は、表のはじめの行に見出しがあっても見分ける。費目の名前だけでは決めない", () => {
-    expect(gridPage(head("(その13)"), ["支出の総括表", "項目金額"], 7).kind).toBe("expenditure");
-    expect(gridPage(head("3支出項目別金額の内訳"), [], 7).kind).toBe("expenditure");
-    expect(gridPage(head("(その13)", "3、、項目別金額の内訳"), [], 7).kind).toBe("expenditure");
-    expect(gridPage(head(), ["(1)支出の＊括表"], 7).kind).toBe("expenditure");
+    expect(gridPage(head("(その13)"), ["支出の総括表", "項目金額"]).kind).toBe("expenditure");
+    expect(gridPage(head("3支出項目別金額の内訳"), []).kind).toBe("expenditure");
+    expect(gridPage(head("(その13)", "3、、項目別金額の内訳"), []).kind).toBe("expenditure");
+    expect(gridPage(head(), ["(1)支出の＊括表"]).kind).toBe("expenditure");
     // 次の、支出の明細のページ（支出の相手先の名前が載る）
     expect(
-      gridPage(head("(その14)"), ["経常経費(人件費を除く。)の内訳光熱水費備品・消耗品費"], 8).kind,
+      gridPage(head("(その14)"), ["経常経費(人件費を除く。)の内訳光熱水費備品・消耗品費"]).kind,
     ).toBe("other");
-    expect(gridPage(head("資産等の総括表"), ["支出の総括表"], 9).kind).toBe("other");
+    expect(gridPage(head("資産等の総括表"), ["支出の総括表"]).kind).toBe("other");
   });
 
   it("明細のページは、印や見出しが総括表のように読まれても、総括表とみない（ページごと送ってしまうため）", () => {
     // 「(その14)」は「(その13)」と読まれやすい。見出しには「項目別区分」がある
     const rows = ["(2)経常経費(人件費を除く。)の内訳項目別区分4.事務所費", "行番号支出の目的"];
-    expect(gridPage(head("(その13)"), rows, 8).kind).toBe("other");
-    expect(gridPage(head("(その13)"), rows.slice(0, 1), 8).kind).toBe("other");
+    expect(gridPage(head("(その13)"), rows).kind).toBe("other");
+    expect(gridPage(head("(その13)"), rows.slice(0, 1)).kind).toBe("other");
     for (const heading of ["支出を受けた者の氏名", "年月日", "住所"]) {
-      expect(gridPage(head("支出項目別金額の内訳"), [heading], 8).kind).toBe("other");
-      expect(gridPage(head("収支の総括表"), [heading], 2).kind).toBe("other");
+      expect(gridPage(head("支出項目別金額の内訳"), [heading]).kind).toBe("other");
+      expect(gridPage(head("収支の総括表"), [heading]).kind).toBe("other");
     }
   });
 
   it("収入の項目は、見出しの文字で決める。番号の印は、ほかのページを除くのに使う", () => {
     const loan = { kind: "income", section: 4 };
-    expect(gridPage(head("(その4)", "(4)借入金"), [], 4)).toEqual(loan);
-    expect(gridPage(head(), ["(6)その他の収入"], 4)).toEqual({ kind: "income", section: 6 });
+    expect(gridPage(head("(その4)", "(4)借入金"), [])).toEqual(loan);
+    expect(gridPage(head(), ["(6)その他の収入"])).toEqual({ kind: "income", section: 6 });
     // 印の1けたは読み違えやすい（3・6 と 8 など）。見出しが読めれば、見出しを使う
-    expect(gridPage(head("(その5)", "(4)借入金"), [], 4)).toEqual(loan);
-    expect(gridPage(head("(その8)"), ["(4)借入金"], 4)).toEqual(loan);
+    expect(gridPage(head("(その5)", "(4)借入金"), [])).toEqual(loan);
+    expect(gridPage(head("(その8)"), ["(4)借入金"])).toEqual(loan);
     const misread = "(3)機関紙誌の発行をの他の事業にょる収入";
-    expect(gridPage(head(), [misread], 3)).toEqual({ kind: "income", section: 3 });
+    expect(gridPage(head(), [misread])).toEqual({ kind: "income", section: 3 });
     // 見出しが読めず、印だけなら、どの項目か決めない（10万円未満の行があれば (6) と分かる）
     const unsure = { kind: "income", section: null };
-    expect(gridPage(head("(その6)"), ["摘要金額備考"], 4)).toEqual(unsure);
-    expect(gridPage(head("(その8)"), ["摘要金額備考"], 4).kind).toBe("other");
+    expect(gridPage(head("(その6)"), ["摘要金額備考"])).toEqual(unsure);
+    expect(gridPage(head("(その8)"), ["摘要金額備考"]).kind).toBe("other");
     // その2 の続きのページや、寄附の明細のページ
-    expect(gridPage(head("(その2)", "(4)借入金"), [], 4).kind).toBe("other");
-    expect(gridPage(head("(その7)", "(4)借入金"), [], 4).kind).toBe("other");
+    expect(gridPage(head("(その2)", "(4)借入金"), []).kind).toBe("other");
+    expect(gridPage(head("(その7)", "(4)借入金"), []).kind).toBe("other");
     // (3) のうちの特定パーティーだけを書き出したページ（その10）は、(3) に数えると二重になる
     const party =
       "(9)機関紙誌の発行その他の事業による収入のうち特定パーティーの対価に係る収入の内訳";
-    expect(gridPage(head(), [party], 7).kind).toBe("other");
+    expect(gridPage(head(), [party]).kind).toBe("other");
   });
 
   it("「1件10万円未満のもの」の行があれば (6)", () => {
@@ -425,7 +445,28 @@ describe("画像から、送る帯まで", () => {
     const r = await prepare([summary, summary, summary, draw(3, [4, 4, 4, 4, 4]), expenditure]);
     expect([r.summary, r.duplicates, r.income, r.bands]).toEqual([2, [3], [4], []]);
     const twice = await prepare([summary, summary, expenditure, expenditure, expenditure]);
-    expect([twice.expenditure, twice.duplicates]).toEqual([3, [4]]);
+    expect([twice.expenditure, twice.duplicates]).toEqual([3, [4, 5]]);
+  });
+
+  it("もう1枚の総括表は、離れた最後のページでも知らせる（×を見つけられなかった訂正前のページを、黙って使わない）", async () => {
+    const detail = draw(0, [8, 8, 8, 8]);
+    const r = await prepare([summary, summary, expenditure, detail, detail, summary]);
+    expect([r.summary, r.expenditure, r.duplicates]).toEqual([2, 3, [6]]);
+    // はじめのほうのページになければ、総括表とみない
+    const late = await prepare([detail, detail, detail, detail, summary]);
+    expect([late.summary, late.duplicates]).toEqual([0, []]);
+  });
+
+  it("小計の上の罫線が見つからなければ、明細の行が入るので送らない", async () => {
+    const g = draw(3, [4, 4, 4, 8, 5, 6]);
+    // 明細の最後の行（四角8つ）と小計の行（5つ）のあいだの罫線を消し、字の四角を1行分にまとめて読ませる
+    for (let y = 200 + 4 * 60; y < 200 + 4 * 60 + 3; y++)
+      for (let x = 153; x < 2147; x++) if (x < 1100 || x > 1102) g.d[y * g.w + x] = 255;
+    for (let k = 0; k < 8; k++)
+      for (let y = 0; y < 14; y++)
+        for (let x = 0; x < 14; x++) g.d[(200 + 3 * 60 + 22 + y) * g.w + 200 + k * 40 + x] = 255;
+    const r = await prepare([summary, summary, g, expenditure]);
+    expect([r.income, r.bands]).toEqual([[3], []]);
   });
 
   it("×で消されたページは使わず、訂正後のページを使う", async () => {

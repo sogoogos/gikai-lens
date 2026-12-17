@@ -127,6 +127,8 @@ export type Psm = "3" | "6" | "7";
 export async function ocr(png: string, psm: Psm = "3"): Promise<OcrPage> {
   const { stdout } = await run("tesseract", [png, "stdout", "-l", "jpn", "--psm", psm, "tsv"], {
     maxBuffer: 64 * 1024 * 1024,
+    // 表の1行のような小さな画像では、tesseract の中の並列処理はかえって遅い
+    env: { ...process.env, OMP_THREAD_LIMIT: "1" },
   });
   return parseTesseractTsv(stdout);
 }

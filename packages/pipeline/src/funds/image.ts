@@ -312,15 +312,22 @@ export function smooth(g: Gray): Gray {
 /** 大きな斜めの線とみる長さ（ページの高さに対する割合）と、その線の上で黒いところの割合 */
 const CROSS_HEIGHT = 0.6;
 const CROSS_COVER = 0.8;
+/** 線から左右に少し（1/10 インチ）ずらしたところの黒い割合が、線の上よりこれだけ低ければ、線とみる */
+const CROSS_CONTRAST = 0.25;
 
 /**
  * ページの全体が、大きな斜めの線（×か／）で消されているか。訂正した報告書には、訂正前のページを×で消して、訂正後のページと
  * 並べて綴じてあるものがある。消されたページの中でも合計は合うので、照合では気づけない。
  *
  * 1インチ40画素に縮めて（黒が1つでもあれば黒）、上の辺の近くと下の辺の近くを結ぶ、傾きのある線を全部ためす。
- * 字や罫線の上を通る線は、黒いところがとぎれるので当たらない
+ * 字や罫線の上を通る線は、黒いところがとぎれるので当たらない。全面に細かい網がかかったスキャンは、どこも黒くなるので、
+ * 線の左右が白いことも確かめる（網の上に×があるページのために、細かい汚れを消した画像でもためす）
  */
 export function crossedOut(g: Gray, dpi: number): boolean {
+  return hasDiagonal(g, dpi) || hasDiagonal(despeckle(g), dpi);
+}
+
+function hasDiagonal(g: Gray, dpi: number): boolean {
   const k = Math.max(1, Math.round(dpi / 40));
   const w = Math.floor(g.w / k);
   const h = Math.floor(g.h / k);
@@ -330,18 +337,27 @@ export function crossedOut(g: Gray, dpi: number): boolean {
       if ((g.d[y * g.w + x] ?? 255) < DARK) small[Math.floor(y / k) * w + Math.floor(x / k)] = 1;
   const rows = Math.floor(h * CROSS_HEIGHT);
   const top = Math.floor((h - rows) / 2);
-  // 線が top の行で x0、rows 行下で x1 を通る。縦の罫線に近いもの（傾きの小さいもの）はためさない
+  const need = rows * CROSS_COVER;
+  /** 線が top の行で x0、rows 行下で x1 を通るとき、その上の黒い画素の数。least に届かないと分かれば途中でやめる */
+  const black = (x0: number, x1: number, least: number) => {
+    let hit = 0;
+    for (let i = 0; i < rows; i++) {
+      const x = x0 + Math.round(((x1 - x0) * i) / rows);
+      if (x >= 0 && x < w && small[(top + i) * w + x]) hit++;
+      if (hit + (rows - 1 - i) < least) break;
+    }
+    return hit;
+  };
+  // 縦の罫線に近いもの（傾きの小さいもの）はためさない
   const lean = Math.floor(rows * 0.4);
+  const aside = 4;
   for (let x0 = 0; x0 < w; x0++)
     for (let x1 = 0; x1 < w; x1++) {
       if (Math.abs(x1 - x0) < lean) continue;
-      let hit = 0;
-      for (let i = 0; i < rows; i++) {
-        const x = x0 + Math.round(((x1 - x0) * i) / rows);
-        if (small[(top + i) * w + x]) hit++;
-        if (hit + (rows - 1 - i) < rows * CROSS_COVER) break;
-      }
-      if (hit >= rows * CROSS_COVER) return true;
+      const hit = black(x0, x1, need);
+      if (hit < need) continue;
+      const beside = Math.max(black(x0 - aside, x1 - aside, 0), black(x0 + aside, x1 + aside, 0));
+      if (hit - beside >= rows * CROSS_CONTRAST) return true;
     }
   return false;
 }

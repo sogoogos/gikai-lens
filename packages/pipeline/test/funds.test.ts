@@ -307,6 +307,14 @@ describe("照合", () => {
     );
   });
 
+  it("「この頁の小計」の行があれば、合計との式も確かめる（本年の収入だけが合っていても ok にしない）", () => {
+    const r = reconcile(READ, [page(48_000, 480_000), { ...page(20_000, 20_000), section: 6 }]);
+    expect(r.ok).toBe(false);
+    expect(r.checks.filter((c) => !c.ok).map((c) => c.label)).toEqual([
+      "(3) の合計 = この頁の小計 + 1件10万円未満のもの",
+    ]);
+  });
+
   it("何ページかにまたがる項目の合計は、最後のページの通しの合計か、ページごとの合計の和", () => {
     // 合計は最後のページだけ。途中のページの欄は空欄か 0
     expect(sectionTotal([page(300, -1), page(180, 480)])).toBe(480);

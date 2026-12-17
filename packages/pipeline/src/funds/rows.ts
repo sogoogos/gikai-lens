@@ -25,7 +25,8 @@ export function totalLabel(text: string): "subtotal" | "under" | "total" | null 
   return /合計/.test(text) ? "total" : null;
 }
 
-const nameLike = (text: string) =>
+/** 名前らしいもの（合計の行の名前に使わない字が3字以上）が読めたか */
+export const nameLike = (text: string) =>
   (text.match(JAPANESE) ?? []).filter((c) => !TOTAL_CHARS.has(c)).length >= NAME_LIKE;
 
 export interface RowRead {
@@ -75,6 +76,27 @@ export function totalBand(
   return { from, to, under: rows.slice(from, to + 1).some((r) => r.kind === "under") };
 }
 
+/** 合計の行とみる高さの上限（インチ）と、同じ表のほかの行の高さ（中央値）に対する割合の上限 */
+const MAX_ROW = 0.38;
+const MAX_ROW_RATIO = 1.35;
+
+/**
+ * 帯に入れる行の高さが、1行分か。合計の行のすぐ上の罫線を見つけられないと、上の明細の行（名前が載る）とつながって1行に見えるので、
+ * 高すぎる行が1つでもあれば送らない。2026-12-17 に361件の489ページで測ると、合計の行は高くて 0.34 インチ・ほかの行の 1.21 倍、
+ * 明細の行とつながれば低くても 0.44 インチになる。
+ * band は帯に入れる行、others は同じ表のほかの行の高さ（画素）
+ */
+export function singleRows(
+  band: readonly number[],
+  others: readonly number[],
+  dpi: number,
+): boolean {
+  const sorted = [...others].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  const limit = Math.min(MAX_ROW * dpi, median === undefined ? Infinity : median * MAX_ROW_RATIO);
+  return band.length > 0 && band.every((h) => h <= limit);
+}
+
 /** ページの種類 */
 export type GridPage =
   | { kind: "summary" }
@@ -101,7 +123,7 @@ const SUMMARY_ROWS = /収入総額|前年から|本年の収入|支出総額|翌
  * 「経常経費」などの費目の名前では見分けない（その13 の次の、支出の明細のページの見出しにも並んでいるため。支出の相手先の
  * 名前が載る）
  */
-export function gridPage(head: OcrPage, rows: readonly string[], page: number): GridPage {
+export function gridPage(head: OcrPage, rows: readonly string[]): GridPage {
   const top = head.lines.map((l) => l.text);
   const all = [...top, ...rows].join(" ");
   if (/資産等/.test(all)) return { kind: "other" };
@@ -115,8 +137,7 @@ export function gridPage(head: OcrPage, rows: readonly string[], page: number): 
     (marker === 13 && /項目別金額/.test(all))
   )
     return { kind: detail ? "other" : "expenditure" };
-  // 収支の総括表（その2）は、はじめのほうのページにある
-  if (page <= 4 && !detail) {
+  if (!detail) {
     const found = new Set(rows.join(" ").match(SUMMARY_ROWS) ?? []);
     if (/収支の総括表/.test(all) || found.size >= 2 || (marker === 2 && found.has("収入総額")))
       return { kind: "summary" };

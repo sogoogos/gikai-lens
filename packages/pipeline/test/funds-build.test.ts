@@ -189,11 +189,13 @@ describe("報告書を読んで記録する", () => {
       });
       expect(renders).toEqual(["2@150", "3@150", "2@220", "3@220"]);
       expect(r.usage).toEqual({ inputTokens: 20, outputTokens: 10 });
-      const never = await run({}, [wrong]);
+      // 2回とも合わなければ、はじめの読みを記録する
+      const other = { ...READ, ordinary: { ...READ.ordinary, subtotal: 1 } };
+      const never = await run({}, [wrong, other]);
       expect(renders).toHaveLength(4);
       expect(never.reports[0]).toMatchObject({
         status: "mismatch",
-        note: expect.stringContaining("支出の合計"),
+        note: "合わない式：支出の合計 = 経常経費 + 政治活動費、その2 の支出総額 = その13 の合計",
       });
       expect(never.reports[0]).not.toHaveProperty("values");
       // はじめの読みで合えば、読み直さない

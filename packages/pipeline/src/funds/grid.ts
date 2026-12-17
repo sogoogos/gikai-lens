@@ -4,7 +4,7 @@
  *
  * 読んだ文字は、見分けと位置のためだけに使い、保存も出力もしない（明細には個人の名前が載る）。
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   crop,
@@ -28,10 +28,13 @@ import { ocr, ocrPlain, renderGray } from "./ocr.ts";
 import type { IncomeSection } from "./pages.ts";
 import {
   DETAIL_HEADINGS,
+  type GridPage,
   gridPage,
+  nameLike,
   type RowRead,
   readRow,
   sectionOf,
+  singleRows,
   totalBand,
   totalLabel,
 } from "./rows.ts";
@@ -39,6 +42,10 @@ import {
 /** 行を見つけるときの解像度と、行の名前を読み直すときの解像度 */
 const DPI = 200;
 const FINE_DPI = 300;
+/** 同時に見分けるページの数（GitHub Actions の実行環境の CPU の数） */
+const AT_ONCE = 4;
+/** 収支の総括表（その2）は、はじめのほうのページにある（訂正前のページが前に綴じてあることがある） */
+const SUMMARY_WITHIN = 4;
 /** 合計の帯を探す、表の終わりの行の数 */
 const TAIL_ROWS = 4;
 /** ページの端（高さに対する割合）にある線は、スキャンの影なので罫線とみない */
@@ -60,6 +67,7 @@ interface Sheet {
 async function openSheet(pdf: string, page: number, dpi: number, dir: string): Promise<Sheet> {
   const file = await renderGray(pdf, page, dpi, join(dir, `sheet-${page}-${dpi}`));
   const raw = parsePgm(await readFile(file));
+  await rm(file, { force: true });
   const image = deskew(raw, skewOf(raw, dpi));
   const rules = horizontalRules(image, dpi).filter(
     (r) => r.y > image.h * EDGE && r.y2 < image.h * (1 - EDGE),
@@ -101,7 +109,7 @@ export interface GridResult {
   expenditure: number;
   /** その2 か その13 らしいページがほかにもあるとき、そのページ。どちらを使うか決められないので、読まない */
   duplicates: number[];
-  /** ×や斜線で全体が消されていて、使わないページ（支出の総括表まで） */
+  /** ×や斜線で全体が消されていて、使わないページ */
   crossed: number[];
   /** 収入の項目のページ（帯を作れなかったページも含む） */
   income: number[];
@@ -118,13 +126,13 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
   const line = async (g: Gray, psm: "6" | "7") =>
     g.w < 8 || g.h < 8 ? "" : ocrPlain(await save(g), psm);
   /** ページの種類。見出しと、表のはじめの4行を読む */
-  const kindOf = async (s: Sheet, rows: Rect[], page: number) => {
+  const kindOf = async (s: Sheet, rows: Rect[]) => {
     const bottom = Math.max(s.rules[0]?.y ?? 0, Math.round(DPI * 0.2));
     const head = await ocr(await save(crop(s.image, { x: 0, y: 0, w: s.image.w, h: bottom })), "6");
     const names: string[] = [];
     const firsts = rows.slice(0, 4).map((r) => crop(s.text, inner(r, DPI)));
     for (const g of firsts) names.push(await line(g, "7"));
-    const kind = gridPage(head, names, page);
+    const kind = gridPage(head, names);
     const known = kind.kind === "income" ? kind.section !== null : kind.kind !== "other";
     if (known || names.some((t) => DETAIL_HEADINGS.test(t))) return kind;
     // 分からなければ、字のあいだの空きを詰めて、もう1回読む。行の名前の右に点線（・・・）が続く様式があるので、左の3割だけも読む
@@ -132,7 +140,7 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
       names.push(await line(legible(g, DPI), "7"));
       names.push(await line(legible(crop(g, { x: 0, y: 0, w: g.w * 0.3, h: g.h }), DPI), "7"));
     }
-    return gridPage(head, names, page);
+    return gridPage(head, names);
   };
 
   const out: GridResult = {
@@ -143,36 +151,55 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
     income: [],
     bands: [],
   };
-  // 1ページ目は表紙（代表者などの氏名や住所が載る）なので見ない
+  // はじめに、全部のページの種類を見分ける。1ページ目は表紙（代表者などの氏名や住所が載る）なので見ない
+  const kinds: (GridPage | "crossed")[] = [];
+  let next = 2;
+  const survey = async () => {
+    while (next <= pages) {
+      const page = next++;
+      const s = await openSheet(pdf, page, DPI, dir);
+      const rows = rowRects(s);
+      kinds[page] = s.crossed
+        ? "crossed"
+        : rows.length < 2
+          ? { kind: "other" }
+          : await kindOf(s, rows);
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, survey));
+
   for (let page = 2; page <= pages; page++) {
-    const s = await openSheet(pdf, page, DPI, dir);
-    if (s.crossed) {
+    const kind = kinds[page] ?? { kind: "other" };
+    if (kind === "crossed") {
       out.crossed.push(page);
       continue;
     }
-    const rows = rowRects(s);
-    if (rows.length < 2) continue;
-    const kind = await kindOf(s, rows, page);
-    // 支出の総括表より後ろ（支出の明細・資産等）は使わない。すぐ次のページが、もう1枚の総括表でないことだけを確かめる
-    if (out.expenditure > 0) {
-      if (kind.kind === "expenditure") out.duplicates.push(page);
-      break;
-    }
     if (kind.kind === "summary") {
-      if (out.summary === 0) out.summary = page;
-      else out.duplicates.push(page);
+      if (out.summary > 0) out.duplicates.push(page);
+      else if (page <= SUMMARY_WITHIN) out.summary = page;
       continue;
     }
     if (out.summary === 0) continue;
     if (kind.kind === "expenditure") {
-      out.expenditure = page;
+      if (out.expenditure > 0) out.duplicates.push(page);
+      else out.expenditure = page;
       continue;
     }
-    if (kind.kind !== "income") continue;
+    // 支出の総括表より後ろ（支出の明細・資産等）は、もう1枚の総括表（×を見つけられなかった訂正前のページなど）がないことだけを確かめる
+    if (kind.kind !== "income" || out.expenditure > 0) continue;
     out.income.push(page);
 
+    const s = await openSheet(pdf, page, DPI, dir);
+    const rows = rowRects(s);
     const tail = rows.slice(-TAIL_ROWS);
     let fine: Sheet | null = null;
+    /** いちばん左の広い欄（行の名前） */
+    const labelOf = (r: Rect): Rect => {
+      const right =
+        verticalRules(s.image, r, DPI).find((x) => x - r.x > DPI * 1.2 && x < r.x + r.w - DPI) ??
+        r.x + r.w;
+      return inner({ ...r, w: right - r.x }, DPI);
+    };
     const reads: RowRead[] = [];
     for (const r of tail) {
       const whole = await line(crop(s.text, inner(r, DPI)), "7");
@@ -180,10 +207,7 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
       // 行の名前が読めなければ、いちばん左の広い欄（行の名前）だけを、何通りかに読む
       if (totalLabel(whole) === null) {
         fine ??= await openSheet(pdf, page, FINE_DPI, dir);
-        const right =
-          verticalRules(s.image, r, DPI).find((x) => x - r.x > DPI * 1.2 && x < r.x + r.w - DPI) ??
-          r.x + r.w;
-        const at = inner({ ...r, w: right - r.x }, DPI);
+        const at = labelOf(r);
         const big = scale(at, FINE_DPI / DPI);
         labels.push(
           await line(legible(crop(s.text, at), DPI), "7"),
@@ -201,6 +225,18 @@ export async function prepareByGrid(pdf: string, pages: number, dir: string): Pr
     const to = band && tail[band.to];
     const section = sectionOf(kind.section, band?.under ?? false);
     if (!from || !to || section === null) continue;
+    // 明細の行とつながっていないか：行の高さと、行の名前の欄をもう一度読んだ字で確かめる。どちらかがおかしければ送らない
+    const picked = tail.slice(band.from, band.to + 1);
+    const heights = (rs: readonly Rect[]) => rs.map((r) => r.h);
+    if (!singleRows(heights(picked), heights(rows.filter((r) => !picked.includes(r))), DPI))
+      continue;
+    let named = false;
+    for (const r of picked) {
+      const label = crop(s.text, labelOf(r));
+      if (nameLike(await line(legible(label, DPI), "6")) && nameLike(await line(label, "6")))
+        named = true;
+    }
+    if (named) continue;
     const rect = { x: from.x, y: from.y, w: Math.max(from.w, to.w), h: to.y + to.h - from.y };
     out.bands.push({ page, section, total: toPng(pad(crop(s.image, rect), 8)) });
   }
