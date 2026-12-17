@@ -430,8 +430,23 @@ describe("CSV と JSON", () => {
 describe("利用条件", () => {
   it("配ってよいと確かめていない出典は、止める", () => {
     expect(licenseTerms("pdl-1.0").name).toContain("公共データ利用規約");
-    for (const id of ["member-site", "party-site", "other"] as const)
+    for (const id of ["member-site", "party-site", "prefecture", "other"] as const)
       expect(() => licenseTerms(id)).toThrow("確かめていない利用条件");
+  });
+
+  it("政治資金は入れず、理由を書く。サイトでもまだ出していないあいだは、議員のページで見られるとは書かない（決定事項41）", () => {
+    const noteOf = (fundReports: typeof ds.fundReports, fundsPublishedYears: number[]) =>
+      buildDataFiles(
+        { ...ds, fundReports, manifest: { ...ds.manifest, fundsPublishedYears } },
+        refDate,
+        links,
+      )
+        .find((f) => f.slug === "members")
+        ?.notes.find((n) => n.startsWith("政治資金"));
+    expect(noteOf(ds.fundReports, [2025])).toContain("衆議院議員のページで見られます");
+    const pending = noteOf(ds.fundReports.slice(1), []);
+    expect(pending).toContain("サイトでも準備中のため");
+    expect(pending).not.toContain("見られます");
   });
 
   it("政党への所属は入れず、理由を書く。まだ取り込んでいないあいだは、議員のページで見られるとは書かない（決定事項40）", () => {

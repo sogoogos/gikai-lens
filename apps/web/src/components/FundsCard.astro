@@ -19,11 +19,13 @@ import {
   fundsYearLabel,
   incomeRows,
   noOrgText,
+  notFoundText,
   shareOf,
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
+import MaybeLink from "./MaybeLink.astro";
 
 interface Props {
   funds: MemberFunds;
@@ -40,8 +42,11 @@ const yearLabel = year === null ? "" : fundsYearLabel(year);
 const report = funds.kind === "report" ? funds.report : null;
 const org = funds.kind === "report" || funds.kind === "unread" ? funds.org : null;
 const values = report?.status === "ok" ? (report.values ?? null) : null;
-const pdf = report?.pdf ? { ...report.pdf, url: resolveSource(report.sourceId).url } : null;
-const pageLink = (n: number) => (pdf ? `${pdf.url}#page=${n}` : "");
+const source = report ? resolveSource(report.sourceId) : null;
+const pdf = report?.pdf ?? null;
+// 出典の URL が PDF そのものでないとき（届出先のサイトのリンクの決まり。決定事項41）は、リンクせずページの番号だけを書く
+const pageLink = (n: number) =>
+  pdf && source && !pdf.notLinked ? `${source.url}#page=${n}` : undefined;
 // 収入の項目のページは、合計の帯を読んだページだけ（見分けただけのページには、読んでいないページや、印の読み違いで
 // 収入の項目でないページが入ることがある）。記録のない読み取り結果では出さない
 const bandPages = pdf?.read.incomeBands ?? [];
@@ -91,7 +96,14 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
         {report?.status === "not-found" && (
           <p>
             {NO_DATA}
-            <span class="sub small">（総務省の定期公表（{yearLabel}）の一覧に、この団体の収支報告書が見当たりません）</span>
+            <span class="sub small">（{notFoundText(source?.publisher ?? "", yearLabel)}）</span>
+            <Cite c={c} sourceId={report.sourceId} />
+          </p>
+        )}
+        {report?.status === "not-collected" && (
+          <p>
+            {NO_DATA}
+            <span class="sub small">（{report.note}）</span>
             <Cite c={c} sourceId={report.sourceId} />
           </p>
         )}
@@ -201,14 +213,19 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
         {pdf && (
           <p class="small sub">
             原本（PDF）：
-            <a href={pageLink(pdf.read.summary)}>収支の総括表（{pdf.read.summary}ページ）</a>
+            <MaybeLink href={pageLink(pdf.read.summary)}>収支の総括表（{pdf.read.summary}ページ）</MaybeLink>
             {bandPages.length > 0 && (
               <>
-                ・<a href={pageLink(bandPages[0] ?? 1)}>収入の内訳（{bandPages.join("・")}ページ）</a>
+                ・<MaybeLink href={pageLink(bandPages[0] ?? 1)}>収入の内訳（{bandPages.join("・")}ページ）</MaybeLink>
               </>
             )}
-            ・<a href={pageLink(pdf.read.expenditure)}>支出の総括表（{pdf.read.expenditure}ページ）</a>
+            ・<MaybeLink href={pageLink(pdf.read.expenditure)}>支出の総括表（{pdf.read.expenditure}ページ）</MaybeLink>
             {report && <Cite c={c} sourceId={report.sourceId} />}
+          </p>
+        )}
+        {pdf?.notLinked && (
+          <p class="small sub">
+            届出先のサイトのリンクの決まりに合わせて、PDF へは直接リンクしていません。出典の題名に書いたページから開けます。
           </p>
         )}
         {values && corrections.length > 0 && (
@@ -233,7 +250,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
           議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません。
         </p>
         <p>
-          総務省が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致したものを、人が確かめて載せています。正確な数値は原本でご確認ください。個人の寄附者の名前は扱いません。金額は、評価や順位を表すものではありません。
+          {source?.publisher}が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致したものを、人が確かめて載せています。正確な数値は原本でご確認ください。個人の寄附者の名前は扱いません。金額は、評価や順位を表すものではありません。
         </p>
         <details>
           <summary>用語の説明</summary>

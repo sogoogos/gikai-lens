@@ -25,11 +25,12 @@ function hostsInSources(): Map<string, string[]> {
   return found;
 }
 
-/**
- * src/sources/ に URL は書いてあるが、取り込みでは取りにいかないホスト（理由を書く）。
- * いまはない
- */
-const NOT_FETCHED: Record<string, string> = {};
+/** src/sources/ に URL は書いてあるが、取り込みでは取りにいかないホスト（理由を書く） */
+const NOT_FETCHED: Record<string, string> = {
+  "www.pref.aichi.jp": "サイトが自動の取得を断っている。出典のリンクだけに使う（決定事項41）",
+  "www.pref.iwate.jp":
+    "報告書を載せている外部のサービスが自動の取得を断っている。出典のリンクだけに使う（決定事項41）",
+};
 
 describe("取得してよいホスト（SOURCE_HOSTS）", () => {
   it("出典のモジュールに書かれている URL のホストは、すべて入っている（出典を足したときの書き忘れを見つける）", () => {
@@ -37,6 +38,10 @@ describe("取得してよいホスト（SOURCE_HOSTS）", () => {
       .filter(([host]) => !SOURCE_HOSTS.includes(host) && !(host in NOT_FETCHED))
       .map(([host, files]) => `${host}（${[...new Set(files)].join("、")}）`);
     expect(missing, "sources/hosts.ts の SOURCE_HOSTS に足す").toEqual([]);
+  });
+
+  it("取りにいかないと決めたホストが、取得してよいホストに入っていない", () => {
+    expect(SOURCE_HOSTS.filter((h) => h in NOT_FETCHED)).toEqual([]);
   });
 
   it("使っていないホストが残っていない", () => {

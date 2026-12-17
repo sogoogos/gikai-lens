@@ -68,6 +68,11 @@ export function noOrgText(rosterTitle: string): string {
     : "総務省の政治団体名簿の「現職国会議員に係る資金管理団体」の一覧に、この議員の資金管理団体が載っていません。名簿の時点より前に議員でなくなった人、あとに議員になった人や、あとに資金管理団体を指定した人は、この名簿には載りません";
 }
 
+/** 公表の一覧に報告書がない団体の文（かっこに入れて出す。最後の句点は付けない）。publisher は公表したところ（出典の発行者） */
+export function notFoundText(publisher: string, yearLabel: string): string {
+  return `${publisher}の定期公表（${yearLabel}）の一覧に、この団体の収支報告書が見当たりません`;
+}
+
 /** 届出先 */
 export function filedWithLabel(
   org: Pick<PoliticalOrganization, "filedWith">,

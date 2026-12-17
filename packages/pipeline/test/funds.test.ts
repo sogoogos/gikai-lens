@@ -1,6 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
-import { findIndexRow, indexOrgName } from "../src/build/funds.ts";
+import { findIndexRow, indexOrgName } from "../src/build/fund-offices.ts";
 import {
   createFundsClient,
   federationFromEnv,
@@ -175,10 +175,19 @@ describe("定期公表の回", () => {
     ).toThrow(/読めない定期公表のリンク.*SS20271126/);
   });
 
-  it("その年分の結果が1件でもあれば、読み取り済みとみなす（報告書が見つからない議員がいなくても）", () => {
-    expect(publicationIngested([{ year: 2025 }], { year: 2025 })).toBe(true);
-    expect(publicationIngested([{ year: 2025 }], { year: 2026 })).toBe(false);
-    expect(publicationIngested([], { year: 2025 })).toBe(false);
+  it("総務大臣届出の団体の、その年分の結果が1件でもあれば、読み取り済みとみなす（報告書が見つからない議員がいなくても）", () => {
+    const orgs = [
+      { id: "fund-org-m1", filedWith: { kind: "minister" as const } },
+      { id: "fund-org-m2", filedWith: { kind: "prefecture" as const, prefCode: "13" } },
+    ];
+    const minister = [{ year: 2025, orgId: "fund-org-m1" }];
+    expect(publicationIngested(minister, orgs, { year: 2025 })).toBe(true);
+    expect(publicationIngested(minister, orgs, { year: 2026 })).toBe(false);
+    expect(publicationIngested([], orgs, { year: 2025 })).toBe(false);
+    // 都道府県届出の団体を先に読んでも、総務省の回を読んだことにはしない（新しい回の知らせが出なくなるため）
+    expect(publicationIngested([{ year: 2026, orgId: "fund-org-m2" }], orgs, { year: 2026 })).toBe(
+      false,
+    );
   });
 });
 

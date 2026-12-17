@@ -2,7 +2,8 @@
  * データ配布ページ（/data/。#125、決定事項34）で配る表。サイトの表示と同じデータから、ビルド時に作る。
  *
  * 配るのは、サイトに出しているデータだけ。次のものは配らない：
- * - 準備中の項目（世襲・政治資金）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
+ * - 準備中の項目（世襲）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
+ * - 政治資金（サイトに載せるまでは準備中。載せたあとに、配る形を決めて足す。決定事項41）
  * - 政党への所属と政党の役職（利用条件を問い合わせている政党がある。決定事項40。返事を見て、配るかを決める）
  * - 小選挙区で落選した候補者の行のうち、比例復活でも、いまの国会議員でもない人のもの（多くはいまは私人。人数と理由だけを書く）
  */
@@ -11,6 +12,7 @@ import {
   compareKana,
   currentMemberships,
   electedInText,
+  fundsContext,
   within,
 } from "@gikai-lens/core";
 import type {
@@ -128,6 +130,11 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ds.parties.length === 0
       ? `${what}は、サイトでも準備中のため、入れていません。`
       : `${what}は、利用条件を問い合わせている政党があるため、入れていません（議員のページと政党のページで見られます）。`;
+  // 政治資金は、衆議院議員全員がそろうまで、議員のページでも「準備中」（決定事項31）
+  const withoutFunds =
+    fundsContext(ds, refDate).year === null
+      ? "政治資金は、サイトでも準備中のため、入れていません。"
+      : "政治資金は、まだ入れていません（衆議院議員のページで見られます）。";
   const byChamber = (a: string, b: string) =>
     (chamberOrder.get(a) ?? 0) - (chamberOrder.get(b) ?? 0);
   const prefNames = (codes: string[]) =>
@@ -163,7 +170,8 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       notes: [
         "基準日に在職している議員だけです。",
         withoutParties("政党への所属"),
-        "性別・世襲・政治資金は、サイトでも準備中か「データなし」のため、入れていません。",
+        withoutFunds,
+        "性別・世襲は、サイトでも準備中か「データなし」のため、入れていません。",
       ],
     },
     members,

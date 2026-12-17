@@ -295,7 +295,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         err(`fundReport ${r.id}: 内訳が合計と合わない：${p}`);
     if (r.status !== "ok" && r.values) err(`fundReport ${r.id}: 照合が合っていないのに数値がある`);
     if (r.status !== "ok" && !r.note) err(`fundReport ${r.id}: 照合が合っていない理由がない`);
-    if (r.status === "not-found" && r.pdf)
+    if ((r.status === "not-found" || r.status === "not-collected") && r.pdf)
       err(`fundReport ${r.id}: 報告書がないのに報告書の情報がある`);
   }
   for (const y of ds.manifest.fundsPublishedYears ?? [])

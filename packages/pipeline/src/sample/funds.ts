@@ -180,6 +180,8 @@ export function sampleFunds(
     const pdf = {
       sha256: createHash("sha256").update(base.id).digest("hex"),
       pages,
+      // 届出先のサイトのリンクの決まりで、PDF へ直接リンクしない団体（都道府県届出の一部）
+      ...(org.filedWith.kind === "prefecture" && i % 3 === 0 ? { notLinked: true as const } : {}),
       read: {
         summary: 2,
         income: incomePages,
@@ -197,12 +199,23 @@ export function sampleFunds(
       });
       return;
     }
+    // 数値はいつも作り、ほかの議員の乱数の並びを変えない
+    const values = sampleValues(rng, i % 40 === 17);
+    if (i % 30 === 19 && org.filedWith.kind === "prefecture") {
+      fundReports.push({
+        ...base,
+        status: "not-collected",
+        sourceId: input.sourceIds.publication,
+        note: "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）",
+      });
+      return;
+    }
     fundReports.push({
       ...base,
       status: "ok",
       sourceId: input.sourceIds.reports,
       pdf,
-      values: sampleValues(rng, i % 40 === 17),
+      values,
       ...(i % 40 === 5 ? { corrections: ["summary.incomeTotal", "summary.incomeThisYear"] } : {}),
     });
   });
