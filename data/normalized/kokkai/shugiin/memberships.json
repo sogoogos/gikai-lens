@@ -1461,6 +1461,55 @@
       "value": 11,
       "sourceId": "src-shugiin-giin-list-1"
     },
+    "electedIn": {
+      "value": [
+        {
+          "term": 40,
+          "via": "general"
+        },
+        {
+          "term": 41,
+          "via": "general"
+        },
+        {
+          "term": 42,
+          "via": "general"
+        },
+        {
+          "term": 43,
+          "via": "general"
+        },
+        {
+          "term": 44,
+          "via": "general"
+        },
+        {
+          "term": 45,
+          "via": "general"
+        },
+        {
+          "term": 46,
+          "via": "general"
+        },
+        {
+          "term": 47,
+          "via": "general"
+        },
+        {
+          "term": 48,
+          "via": "general"
+        },
+        {
+          "term": 49,
+          "via": "general"
+        },
+        {
+          "term": 51,
+          "via": "general"
+        }
+      ],
+      "sourceId": "src-shugiin-profile-m27"
+    },
     "affiliations": [
       {
         "value": {
@@ -22943,6 +22992,63 @@
     "timesElected": {
       "value": 13,
       "sourceId": "src-shugiin-giin-list-7"
+    },
+    "electedIn": {
+      "value": [
+        {
+          "term": 39,
+          "via": "general"
+        },
+        {
+          "term": 40,
+          "via": "general"
+        },
+        {
+          "term": 41,
+          "via": "general"
+        },
+        {
+          "term": 42,
+          "via": "general"
+        },
+        {
+          "term": 43,
+          "via": "general"
+        },
+        {
+          "term": 44,
+          "via": "general"
+        },
+        {
+          "term": 45,
+          "via": "general"
+        },
+        {
+          "term": 46,
+          "via": "general"
+        },
+        {
+          "term": 47,
+          "via": "general"
+        },
+        {
+          "term": 48,
+          "via": "general"
+        },
+        {
+          "term": 49,
+          "via": "general"
+        },
+        {
+          "term": 50,
+          "via": "general"
+        },
+        {
+          "term": 51,
+          "via": "general"
+        }
+      ],
+      "sourceId": "src-shugiin-profile-m418"
     },
     "affiliations": [
       {

@@ -2669,7 +2669,6 @@
     "orgId": "fund-org-m142",
     "personId": "m142",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m142",
     "pdf": {
@@ -2736,7 +2735,8 @@
         },
         "total": 116131196
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m144",
