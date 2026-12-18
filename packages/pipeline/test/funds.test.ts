@@ -14,7 +14,7 @@ import {
   readSummary,
   type SummaryRead,
 } from "../src/funds/extract.ts";
-import { parseTesseractTsv, tesseractTsv } from "../src/funds/ocr.ts";
+import { ocrPlain, parseTesseractTsv, tesseractTsv } from "../src/funds/ocr.ts";
 import { incomeHeading, pageMarker } from "../src/funds/pages.ts";
 import { publicationIngested } from "../src/funds/publications.ts";
 import { type IncomeBandRead, reconcile, sectionTotal } from "../src/funds/reconcile.ts";
@@ -190,33 +190,54 @@ describe("手元の OCR の結果", () => {
     ]);
   });
 
-  it("tesseract が落ちたら、分け方を変えてもう1回だけ読む。それでも落ちるか、起動できなければ失敗にする", async () => {
+  it("1行の読みで tesseract が落ちたら、ひとまとまりの文としてもう1回だけ読む。ほかは読み直さない", async () => {
     /** 分け方ごとの答え。Error なら、その分け方で失敗する */
     const tool = (answers: Partial<Record<string, string | Error>>) => {
       const calls: string[] = [];
-      const read = async (_png: string, psm: string) => {
-        calls.push(psm);
-        const a = answers[psm];
-        if (a instanceof Error) throw a;
-        return a ?? "";
+      let retries = 0;
+      const options = {
+        onRetry: () => {
+          retries++;
+        },
+        read: async (_png: string, psm: string) => {
+          calls.push(psm);
+          const a = answers[psm];
+          if (a instanceof Error) throw a;
+          return a ?? "";
+        },
       };
-      return { calls, read };
+      return { calls, options, retries: () => retries };
     };
-    const crash = () =>
-      Object.assign(new Error("Command failed: tesseract"), { code: null, signal: "SIGFPE" });
-    const one = tool({ "7": crash(), "6": "読めた" });
-    expect(await tesseractTsv("a.png", "7", one.read)).toBe("読めた");
-    expect(one.calls).toEqual(["7", "6"]);
-    const head = tool({ "6": Object.assign(new Error("落ちた"), { code: 134 }), "7": "読めた" });
-    expect(await tesseractTsv("a.png", "6", head.read)).toBe("読めた");
-    const twice = tool({ "7": crash(), "6": crash() });
-    await expect(tesseractTsv("a.png", "7", twice.read)).rejects.toThrow("Command failed");
-    expect(twice.calls).toEqual(["7", "6"]);
+    const crash = (signal: string | null, code: number | null = null) =>
+      Object.assign(new Error("Command failed: tesseract"), { code, signal });
+    const one = tool({ "7": crash("SIGFPE"), "6": "読めた" });
+    expect(await tesseractTsv("a.png", "7", one.options)).toBe("読めた");
+    expect([one.calls, one.retries()]).toEqual([["7", "6"], 1]);
+    // 2回とも落ちれば、両方のようすを書いて失敗にする
+    const twice = tool({ "7": crash("SIGFPE"), "6": crash(null, 134) });
+    await expect(tesseractTsv("a.png", "7", twice.options)).rejects.toThrow(
+      "--psm 7・シグナル SIGFPE、読み直した --psm 6 でも 終了コード 134",
+    );
+    // 1行でない読みは、読み直さない
+    const head = tool({ "6": crash("SIGSEGV"), "7": "読めた" });
+    await expect(tesseractTsv("a.png", "6", head.options)).rejects.toThrow(
+      "--psm 6・シグナル SIGSEGV",
+    );
+    expect([head.calls, head.retries()]).toEqual([["6"], 0]);
+    // 起動できなければ、そのまま失敗にする
     const missing = tool({
-      "3": Object.assign(new Error("spawn tesseract ENOENT"), { code: "ENOENT" }),
+      "7": Object.assign(new Error("spawn tesseract ENOENT"), { code: "ENOENT" }),
     });
-    await expect(tesseractTsv("a.png", "3", missing.read)).rejects.toThrow("ENOENT");
-    expect(missing.calls).toEqual(["3"]);
+    await expect(tesseractTsv("a.png", "7", missing.options)).rejects.toThrow(/ENOENT$/);
+    expect(missing.calls).toEqual(["7"]);
+    // ocr・ocrPlain も、この読み方を通る
+    const row = [
+      "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext",
+      "5\t1\t1\t1\t1\t1\t10\t5\t40\t20\t90\t合計",
+    ].join("\n");
+    const plain = tool({ "7": crash("SIGFPE"), "6": row });
+    expect(await ocrPlain("a.png", "7", plain.options)).toBe("合計");
+    expect(plain.retries()).toBe(1);
   });
 });
 

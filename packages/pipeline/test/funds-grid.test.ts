@@ -186,6 +186,8 @@ describe("解像度を変えて見分けた結果を合わせる", () => {
     ]);
     expect(gridKey(m)).not.toBe(gridKey(a));
     expect(gridKey(combineGrids([m, m]))).toBe(gridKey(m));
+    // 読み直した画像の数は、全部の回を足す
+    expect(combineGrids([g({ ocrRetries: 1 }), g({}), g({ ocrRetries: 2 })]).ocrRetries).toBe(3);
   });
 
   it("帯を作れなかったページは、ほかの回で帯ができても送らない（歯止めを試し直さない）", () => {

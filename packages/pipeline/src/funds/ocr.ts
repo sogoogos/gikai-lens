@@ -133,34 +133,56 @@ async function runTesseract(png: string, psm: Psm): Promise<string> {
   return stdout;
 }
 
-/** tesseract が落ちたときに、もう1回だけ試す分け方。1行の画像は、ひとまとまりの文としても、1行としても読める */
-const FALLBACK: Record<Psm, Psm> = { "3": "6", "6": "7", "7": "6" };
+/** tesseract の失敗のようす（終了コードかシグナル） */
+const how = (e: unknown) => {
+  const { code, signal } = e as { code?: unknown; signal?: unknown };
+  return signal ? `シグナル ${String(signal)}` : `終了コード ${String(code)}`;
+};
+const crashed = (e: unknown, note: string) =>
+  new Error(`${e instanceof Error ? e.message.trim() : String(e)}（${note}）`, { cause: e });
+
+export interface OcrOptions {
+  /** 落ちて、分け方を変えて読み直したとき（記録に出すため） */
+  onRetry?: () => void;
+  /** tesseract の代わり（テスト用） */
+  read?: (png: string, psm: Psm) => Promise<string>;
+}
 
 /**
- * tesseract で読み、tsv を返す。tesseract が何も出さずに落ちたら（GitHub Actions の版で、表の1行の画像で起きる。
- * 2026-12-18 に、ある報告書では3つの解像度のどれでも落ちた）、分け方を変えてもう1回だけ読む。
- * それでも落ちれば失敗にする（読まずに止める）。道具がないなど、分け方を変えても同じ失敗は、そのまま失敗にする
+ * tesseract で読み、tsv を返す。1行（--psm 7）で読んで tesseract が何も出さずに落ちたら（GitHub Actions の版で、表の1行の
+ * 画像で起きる。2026-12-18 に、ある報告書では3つの解像度のどれでも落ちた）、ひとまとまりの文（--psm 6）としてもう1回だけ読む。
+ * それでも落ちれば失敗にする（読まずに止める）。ほかの分け方で落ちたときは読み直さない（落ちると分かっているのは 7 だけで、
+ * 6 を 7 で読むと、見分けの結果が変わりやすい）。道具がないなど、起動できない失敗は、そのまま失敗にする
  */
 export async function tesseractTsv(
   png: string,
   psm: Psm,
-  read: (png: string, psm: Psm) => Promise<string> = runTesseract,
+  { onRetry, read = runTesseract }: OcrOptions = {},
 ): Promise<string> {
   try {
     return await read(png, psm);
   } catch (e) {
-    // 起動できない（ENOENT など）ときは、code が文字列になる。落ちたときは、終了コードの数か、シグナル
+    // 起動できない（ENOENT・maxBuffer 超えなど）ときは、code が文字列になる。落ちたときは、終了コードの数か、シグナル
     if (typeof (e as { code?: unknown }).code === "string") throw e;
-    return await read(png, FALLBACK[psm]);
+    if (psm !== "7") throw crashed(e, `tesseract が落ちた：--psm ${psm}・${how(e)}`);
+    onRetry?.();
+    try {
+      return await read(png, "6");
+    } catch (again) {
+      throw crashed(
+        again,
+        `tesseract が落ちた：--psm 7・${how(e)}、読み直した --psm 6 でも ${how(again)}`,
+      );
+    }
   }
 }
 
 /** 画像の文字の行を読む（tesseract jpn） */
-export async function ocr(png: string, psm: Psm = "3"): Promise<OcrPage> {
-  return parseTesseractTsv(await tesseractTsv(png, psm));
+export async function ocr(png: string, psm: Psm = "3", options: OcrOptions = {}): Promise<OcrPage> {
+  return parseTesseractTsv(await tesseractTsv(png, psm, options));
 }
 
 /** 小さな画像（表の1行など）の文字を、つなげて読む */
-export async function ocrPlain(png: string, psm: Psm): Promise<string> {
-  return (await ocr(png, psm)).lines.map((l) => l.text).join("");
+export async function ocrPlain(png: string, psm: Psm, options: OcrOptions = {}): Promise<string> {
+  return (await ocr(png, psm, options)).lines.map((l) => l.text).join("");
 }

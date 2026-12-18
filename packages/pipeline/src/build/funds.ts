@@ -403,7 +403,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           survey.failed.length > 0
             ? `（OCR の道具が落ちた解像度 ${survey.failed.join(",")}dpi）`
             : "";
-        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${again}${failed}`;
+        const retried = grid.ocrRetries
+          ? `（OCR の道具が落ち、分け方を変えて読み直した画像 ${grid.ocrRetries}）`
+          : "";
+        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${again}${failed}${retried}`;
       };
       const mismatch = (note: string, more: Partial<FundReport & FundLog> = {}) => {
         const { pdf: info, corrections, failedChecks, usage: u } = more;
