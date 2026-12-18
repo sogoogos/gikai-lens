@@ -20,7 +20,7 @@ import {
   verticalRules,
   withoutRules,
 } from "../src/funds/image.ts";
-import type { OcrPage } from "../src/funds/ocr.ts";
+import type { OcrOptions, OcrPage } from "../src/funds/ocr.ts";
 import { gridPage, hasName, readRow, sectionOf, singleRows, totalBand } from "../src/funds/rows.ts";
 
 // 架空のページ：横長の紙（200dpi の A4 の半分の大きさ）に、罫線の表を描く
@@ -186,6 +186,8 @@ describe("解像度を変えて見分けた結果を合わせる", () => {
     ]);
     expect(gridKey(m)).not.toBe(gridKey(a));
     expect(gridKey(combineGrids([m, m]))).toBe(gridKey(m));
+    // 読み直した画像の数は、全部の回を足す
+    expect(combineGrids([g({ ocrRetries: 1 }), g({}), g({ ocrRetries: 2 })]).ocrRetries).toBe(3);
   });
 
   it("帯を作れなかったページは、ほかの回で帯ができても送らない（歯止めを試し直さない）", () => {
@@ -456,8 +458,16 @@ const marks = (g: Gray): number => {
         n++;
   return n;
 };
+/** true なら、1行の読み（--psm 7）はどれも、tesseract が落ちて読み直したことにする。読み直した数を数える */
+const crash7 = { on: false, count: 0 };
 vi.mock("../src/funds/ocr.ts", async (original) => {
-  const read = async (png: string) => TEXT[marks(fromPng(await readFile(png)))] ?? "";
+  const read = async (png: string, psm?: string, options?: OcrOptions) => {
+    if (crash7.on && psm === "7") {
+      crash7.count++;
+      options?.onRetry?.();
+    }
+    return TEXT[marks(fromPng(await readFile(png)))] ?? "";
+  };
   return {
     ...(await original<typeof import("../src/funds/ocr.ts")>()),
     // pdf の代わりに、ページごとの PGM を置いたフォルダの名前を渡す。細かい解像度は、同じ絵を大きくする
@@ -473,8 +483,8 @@ vi.mock("../src/funds/ocr.ts", async (original) => {
       await writeFile(`${out}.pgm`, toPgm({ w, h, d }));
       return `${out}.pgm`;
     },
-    ocr: async (png: string) => {
-      const text = await read(png);
+    ocr: async (png: string, psm?: string, options?: OcrOptions) => {
+      const text = await read(png, psm, options);
       return { width: 1, height: 1, lines: [{ top: 0, bottom: 0, left: 0, right: 0, text }] };
     },
     ocrPlain: read,
@@ -607,6 +617,20 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
       await expect(prepareByGrid(dir, 4, dir)).rejects.toThrow();
     } finally {
       await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("tesseract が落ちて読み直した画像の数を数える", async () => {
+    const pages = [summary, summary, draw(3, [4, 4, 5, 6]), expenditure];
+    expect((await prepare(pages)).ocrRetries).toBe(0);
+    crash7.on = true;
+    crash7.count = 0;
+    try {
+      const r = await prepare(pages);
+      expect(crash7.count).toBeGreaterThan(0);
+      expect(r.ocrRetries).toBe(crash7.count);
+    } finally {
+      crash7.on = false;
     }
   });
 

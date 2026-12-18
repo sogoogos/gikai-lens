@@ -126,6 +126,8 @@ export interface GridResult {
   refused: number[];
   /** 解像度を変えて見分け直すと、判断が食い違ったページ（combineGrids）。どちらが正しいか決められないので、読まない */
   conflicts: number[];
+  /** tesseract が落ちて、分け方を変えて読み直した画像の数（記録に出す） */
+  ocrRetries?: number;
 }
 
 /** 見分けた結果のうち、読むページと帯が同じか（同じなら、もう一度読んでも変わらない） */
@@ -190,6 +192,7 @@ export function combineGrids(looks: readonly GridResult[]): GridResult {
     bands,
     refused,
     conflicts: sorted([...union((g) => g.conflicts), ...conflicts]),
+    ocrRetries: looks.reduce((n, g) => n + (g.ocrRetries ?? 0), 0),
   };
 }
 
@@ -206,11 +209,15 @@ export async function prepareByGrid(
     return file;
   };
   const line = async (g: Gray, psm: "6" | "7") =>
-    g.w < 8 || g.h < 8 ? "" : ocrPlain(await save(g), psm);
+    g.w < 8 || g.h < 8 ? "" : ocrPlain(await save(g), psm, { onRetry });
   /** ページの種類。見出しと、表のはじめの4行を読む */
   const kindOf = async (s: Sheet, rows: Rect[]) => {
     const bottom = Math.max(s.rules[0]?.y ?? 0, Math.round(dpi * 0.2));
-    const head = await ocr(await save(crop(s.image, { x: 0, y: 0, w: s.image.w, h: bottom })), "6");
+    const head = await ocr(
+      await save(crop(s.image, { x: 0, y: 0, w: s.image.w, h: bottom })),
+      "6",
+      { onRetry },
+    );
     const names: string[] = [];
     const firsts = rows.slice(0, 4).map((r) => crop(s.text, inner(r, dpi)));
     for (const g of firsts) names.push(await line(g, "7"));
@@ -234,6 +241,11 @@ export async function prepareByGrid(
     bands: [],
     refused: [],
     conflicts: [],
+    ocrRetries: 0,
+  };
+  // tesseract が落ちて、分け方を変えて読み直した数
+  const onRetry = () => {
+    out.ocrRetries = (out.ocrRetries ?? 0) + 1;
   };
   // はじめに、全部のページの種類を見分ける。1ページ目は表紙（代表者などの氏名や住所が載る）なので見ない
   const kinds: (GridPage | "crossed")[] = [];

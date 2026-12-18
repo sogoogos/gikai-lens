@@ -324,6 +324,10 @@ describe("報告書を読んで記録する", () => {
         expect(surveyed).toEqual([200, 205]);
         expect(r.reports[0]?.status).toBe("ok");
         expect(r.logs[0]?.detail).toContain("（OCR の道具が落ちた解像度 200dpi）");
+        const retried = await look({ 200: { ...GRID, ocrRetries: 2 } });
+        expect(retried.logs[0]?.detail).toContain(
+          "（OCR の道具が落ち、分け方を変えて読み直した画像 2）",
+        );
         const fail = new Error("落ちた");
         const never = await look({ 200: fail, 205: fail, 210: fail });
         expect(never.reports).toEqual([]);
