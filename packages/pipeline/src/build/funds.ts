@@ -32,7 +32,13 @@ import {
   type SummaryRead,
   type Usage,
 } from "../funds/extract.ts";
-import { type GridResult, prepareByGrid } from "../funds/grid.ts";
+import {
+  combineGrids,
+  type GridResult,
+  gridKey,
+  prepareByGrid,
+  SURVEY_DPIS,
+} from "../funds/grid.ts";
 import { pageCount, renderPage } from "../funds/ocr.ts";
 import type { IncomeSection } from "../funds/pages.ts";
 import { type IncomeBandRead, type Reconciled, reconcile } from "../funds/reconcile.ts";
@@ -200,6 +206,67 @@ function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): Fund
 
 type FoundReport = Extract<LocatedReport, { kind: "found" }>;
 
+/**
+ * 解像度を変えながら、ページを見分ける（funds/grid.ts の SURVEY_DPIS）。next() は、まだ試していない解像度で見分けて、
+ * これまでの結果と合わせる（combineGrids）。OCR の道具が落ちたら、次の解像度で試す。試し終えていれば false。
+ * どの解像度でも見分けられなければ、はじめの失敗を投げる
+ */
+function surveyor(pdf: string, pages: number, dir: string) {
+  const looks: GridResult[] = [];
+  /** OCR の道具などが落ちた解像度 */
+  const failed: number[] = [];
+  let tried = 0;
+  let failure: unknown = null;
+  return {
+    /** これまでに合わせた結果（はじめの next() のあとに使う） */
+    get grid(): GridResult {
+      return combineGrids(looks);
+    },
+    get looks() {
+      return looks.length;
+    },
+    get failed(): readonly number[] {
+      return failed;
+    },
+    async next(): Promise<boolean> {
+      while (tried < SURVEY_DPIS.length) {
+        const dpi = SURVEY_DPIS[tried++] ?? SURVEY_DPIS[0];
+        try {
+          looks.push(await prepareByGrid(pdf, pages, dir, dpi));
+          return true;
+        } catch (e) {
+          failed.push(dpi);
+          failure ??= e;
+        }
+      }
+      if (looks.length === 0) throw failure;
+      return false;
+    },
+  };
+}
+
+/** 読まずに止める理由（総括表が見つからない・ほかにもある・見分け直すと食い違う）。なければ null */
+function stopReason(g: GridResult): string | null {
+  if (g.summary === 0) return "その2（収支の総括表）のページを見分けられない";
+  if (g.duplicates.length > 0)
+    // 訂正の前と後の両方が付いているなど。どちらを使うか決められない
+    return `総括表（その2・その13）のページがほかにもある（${g.duplicates.join("、")}）`;
+  if (g.conflicts.length > 0)
+    return `解像度を変えて見分け直すと、ページの判断が食い違う（${g.conflicts.join("、")}）`;
+  return null;
+}
+
+/** 合計の行が分からず、帯を作れなかった収入のページ（送らないと決めたページは除く） */
+const skippedOf = (g: GridResult) =>
+  g.income.filter((p) => !g.bands.some((b) => b.page === p) && !g.refused.includes(p));
+
+/**
+ * 送る前に、別の解像度でも見分けたほうがよいか：総括表が見つからない。
+ * 帯を作れなかったページは数えない（ほかの解像度で帯ができても使わない。combineGrids）
+ */
+const unsettled = (g: GridResult) =>
+  g.duplicates.length === 0 && g.conflicts.length === 0 && (g.summary === 0 || g.expenditure === 0);
+
 /** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
 export function pdfInfoOf(
   hit: Pick<FoundReport, "notLinked">,
@@ -318,10 +385,26 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
         );
       const pages = await pageCount(pdf);
-      const grid = await prepareByGrid(pdf, pages, dir);
-      const bandPages = grid.bands.map((b) => b.page);
-      const skipped = grid.income.filter((p) => !bandPages.includes(p));
-      const where = `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${skipped.length > 0 ? `（合計の行が分からないので送らない ${skipped.join(",")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}`;
+      // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
+      const survey = surveyor(pdf, pages, dir);
+      await survey.next();
+      while (unsettled(survey.grid) && (await survey.next()));
+      let grid = survey.grid;
+      const where = () => {
+        const skipped = skippedOf(grid);
+        const unsent = [
+          skipped.length > 0 ? `合計の行が分からないので送らない ${skipped.join(",")}` : "",
+          grid.refused.length > 0
+            ? `名前のおそれか項目の食い違いで送らない ${grid.refused.join(",")}`
+            : "",
+        ].filter(Boolean);
+        const again = survey.looks > 1 ? `（解像度を変えて ${survey.looks} 回見分けた）` : "";
+        const failed =
+          survey.failed.length > 0
+            ? `（OCR の道具が落ちた解像度 ${survey.failed.join(",")}dpi）`
+            : "";
+        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${again}${failed}`;
+      };
       const mismatch = (note: string, more: Partial<FundReport & FundLog> = {}) => {
         const { pdf: info, corrections, failedChecks, usage: u } = more;
         const extra = corrections ? { corrections } : {};
@@ -336,28 +419,56 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         sources.push(source);
         log({
           status: "mismatch",
-          detail: `${note}。${where}`,
+          detail: `${note}。${where()}`,
           ...extra,
           ...(failedChecks ? { failedChecks } : {}),
           ...(u ? { usage: u } : {}),
         });
       };
-      if (grid.summary === 0) {
-        mismatch("その2（収支の総括表）のページを見分けられない");
-        continue;
-      }
-      if (grid.duplicates.length > 0) {
-        // 訂正の前と後の両方が付いているなど。どちらを使うか決められない
-        mismatch(`総括表（その2・その13）のページがほかにもある（${grid.duplicates.join("、")}）`);
+      const stop = stopReason(grid);
+      if (stop) {
+        mismatch(stop);
         continue;
       }
       if (!ctx.client) {
-        log({ status: "dry-run", detail: where, sendable: skipped.length === 0 });
+        // 収入のページすべてに、送れる帯があるか（合計の行が分からないページも、送らないとしたページもない）
+        const sendable = grid.income.every((p) => grid.bands.some((b) => b.page === p));
+        log({ status: "dry-run", detail: where(), sendable });
         continue;
       }
-      const { read, usage: u } = await readReport(ctx.client, pdf, dir, grid);
+      const u: Usage = { inputTokens: 0, outputTokens: 0 };
+      const readWith = async (client: FundsClient, g: GridResult) => {
+        const r = await readReport(client, pdf, dir, g);
+        u.inputTokens += r.usage.inputTokens;
+        u.outputTokens += r.usage.outputTokens;
+        return r.read;
+      };
+      let read = await readWith(ctx.client, grid);
+      // 合わなければ、解像度を変えて見分け直す。読むページか帯が、まだ送っていない組み合わせに変わったときだけ、もう一度送る
+      // （照合がすべて合った読みだけを使う。どれも合わなければ、はじめの読みを記録する）
+      const sent = new Set([gridKey(grid)]);
+      let stopped: string | null = null;
+      while (!read?.check.ok && (await survey.next())) {
+        const next = survey.grid;
+        stopped = stopReason(next);
+        if (stopped) break;
+        if (sent.has(gridKey(next))) continue;
+        sent.add(gridKey(next));
+        const again = await readWith(ctx.client, next);
+        if (again?.check.ok || !read) {
+          read = again;
+          grid = next;
+        }
+      }
       usage.inputTokens += u.inputTokens;
       usage.outputTokens += u.outputTokens;
+      if (stopped) {
+        grid = survey.grid;
+        mismatch(stopped, { usage: u });
+        continue;
+      }
+      const bandPages = grid.bands.map((b) => b.page);
+      const skipped = skippedOf(grid);
       if (!read) {
         mismatch("その13（支出の総括表）のページを見分けられない", { usage: u });
         continue;
@@ -375,7 +486,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         const values = valuesOf(value, check.sections);
         reports.push({ ...base, status: "ok", sourceId, pdf: pdfInfo, values, ...corrections });
         sources.push(source);
-        log({ status: "ok", detail: where, values, ...corrections, usage: u });
+        log({ status: "ok", detail: where(), values, ...corrections, usage: u });
       } else {
         const failed = check.checks.filter((c) => !c.ok);
         const note = [
@@ -383,6 +494,9 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           check.unreadable.length > 0 ? `読めない欄：${check.unreadable.join("、")}` : "",
           skipped.length > 0 && !onePage
             ? `合計の行が分からず送らなかったページ：${skipped.join("、")}`
+            : "",
+          grid.refused.length > 0 && !onePage
+            ? `名前のおそれか項目の食い違いで送らなかったページ：${grid.refused.join("、")}`
             : "",
         ]
           .filter(Boolean)
