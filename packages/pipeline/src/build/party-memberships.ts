@@ -4,10 +4,13 @@
  * - 返事が来るまで載せないと決めた党（terms が pending）が1つでもあれば、どの党のサイトも取得せず、前回のデータのまま進む
  *   （党によって載る人と載らない人が分かれないように）。いまはない（決定事項40）
  * - 取得は党ごとに1日1回まで（その日に取得済みなら使い回す）。同じホストへの間隔は党ごとの設定（robots.txt の Crawl-delay 以上）
+ * - プログラムからの取得ができない党（byHand。決定事項44）は、サイトにつながず、運営者が見て登録した一覧
+ *   （data/curated/party-lists/）を使う
  * - 取得や読み取りに失敗したり、決められない人がいたりすれば、前回のデータのまま進む（議員や役職の更新は止めない）。
- *   失敗は fallback で返す（夜間の取り込みは最後に実行を失敗にする）
+ *   1つの党で失敗しても、残りの党は試して、失敗した党をまとめて fallback で返す（夜間の取り込みは最後に実行を失敗にする）
  */
 import type {
+  CuratedPartyList,
   Faction,
   Membership,
   Party,
@@ -22,8 +25,16 @@ import {
   buildPartyLists,
   type FetchedLeaderPage,
   type FetchedListPage,
+  type PartyListsInput,
 } from "../normalize/party-memberships.ts";
+import type { House } from "../sources/party-lists.ts";
 import { PARTY_SITES, type PartySite, pendingPartySites } from "../sources/party-sites.ts";
+import { daysBetween, jstDate } from "../util/date.ts";
+
+/** 運営者が見て登録した一覧を、この日数を過ぎたら見直すよう知らせる */
+export const BY_HAND_STALE_DAYS = 35;
+
+type FetchedList = PartyListsInput["lists"][number];
 
 export type PartyListsOutcome = {
   parties: Party[];
@@ -71,12 +82,50 @@ function previousPartyData(
   };
 }
 
+const firstLine = (e: unknown) =>
+  e instanceof Error ? (e.message.split("\n")[0] ?? "") : String(e);
+const byHandFile = (partyId: string) => `data/curated/party-lists/${partyId}.json`;
+
+/** 運営者が見て登録した一覧を、取得した一覧と同じ形にする（原本はない。取得日は、運営者が見た日） */
+function registeredList(
+  site: PartySite,
+  byHand: NonNullable<PartySite["byHand"]>,
+  reg: CuratedPartyList | undefined,
+  today: string,
+): FetchedList {
+  if (!reg)
+    throw new Error(
+      `プログラムからは取得できない党なので、運営者が一覧を見て ${byHandFile(site.id)} に登録する（まだ登録がない）`,
+    );
+  if (reg.checkedAt > today) throw new Error(`${byHandFile(site.id)} の checkedAt が先の日付`);
+  const houses: House[] = ["衆議院", "参議院"];
+  const fetched = { raw: null, retrievedOn: reg.checkedAt };
+  return {
+    site,
+    pages: houses.map((house) => {
+      const page = reg.pages.find((p) => p.house === house);
+      if (!page) throw new Error(`${byHandFile(site.id)} に${house}の一覧がない`);
+      const url = byHand.pages[house];
+      const members = page.members.map((m) => ({ ...m, altNames: [], house }));
+      return { page: { url, house, rawUrl: url, members }, ...fetched };
+    }),
+    leader: {
+      page: { url: byHand.leaderUrl, rawUrl: byHand.leaderUrl, ...reg.leader, kana: null },
+      label: site.leader.label,
+      ...fetched,
+    },
+  };
+}
+
 export async function buildPartyListsOrKeepPrevious(
   fetcher: PoliteFetcher,
   repoRoot: string,
   ctx: { people: Person[]; memberships: Membership[]; factions: Faction[] },
   prev: Previous | null,
   sites: readonly PartySite[] = PARTY_SITES,
+  /** 運営者が見て登録した一覧を読む（決定事項44） */
+  readByHand: () => Promise<CuratedPartyList[]> = async () => [],
+  today: string = jstDate(),
 ): Promise<PartyListsOutcome> {
   const pending = pendingPartySites(sites);
   if (pending.length > 0)
@@ -103,9 +152,16 @@ export async function buildPartyListsOrKeepPrevious(
     for (const s of sites)
       if (fetcher.intervalFor(s.host) < s.minIntervalMs)
         throw new Error(`${s.name}のサイトへの間隔が ${s.minIntervalMs} ミリ秒より短い`);
-    const lists: Parameters<typeof buildPartyLists>[0]["lists"] = [];
+    const registered = new Map((await readByHand()).map((r) => [r.partyId, r]));
+    const stray = [...registered.keys()].filter(
+      (id) => !sites.some((s) => s.id === id && s.byHand !== undefined),
+    );
+    if (stray.length > 0)
+      throw new Error(`登録した一覧を使わない党の登録がある（${stray.join("、")}）`);
+    const lists: FetchedList[] = [];
+    const failures: string[] = [];
     let fetched = 0;
-    for (const site of sites) {
+    const fetchList = async (site: PartySite): Promise<FetchedList> => {
       const docs = new Map<string, Omit<FetchedListPage, "page">>();
       const get = async (url: string) => {
         const o = await obtain(fetcher, repoRoot, url);
@@ -117,23 +173,38 @@ export async function buildPartyListsOrKeepPrevious(
       // 代表者のページ（一覧と同じページなら、同じ日の取得を使い回す）
       const leaderPage = await site.leader.read(get);
       const leaderDoc = docs.get(leaderPage.rawUrl);
-      if (!leaderDoc)
-        throw new Error(`${site.name}：代表者の原本（${leaderPage.rawUrl}）を取得していない`);
+      if (!leaderDoc) throw new Error(`代表者の原本（${leaderPage.rawUrl}）を取得していない`);
       const leader: FetchedLeaderPage = {
         page: leaderPage,
         label: site.leader.label,
         ...leaderDoc,
       };
-      lists.push({
+      return {
         site,
         pages: pages.map((page) => {
           const doc = docs.get(page.rawUrl);
-          if (!doc) throw new Error(`${site.name}：一覧の原本（${page.rawUrl}）を取得していない`);
+          if (!doc) throw new Error(`一覧の原本（${page.rawUrl}）を取得していない`);
           return { page, ...doc };
         }),
         leader,
-      });
+      };
+    };
+    for (const site of sites) {
+      try {
+        lists.push(
+          site.byHand
+            ? registeredList(site, site.byHand, registered.get(site.id), today)
+            : await fetchList(site),
+        );
+      } catch (e) {
+        failures.push(`${site.name}：${firstLine(e)}`);
+      }
     }
+    // 1つの党でも欠ければ、どの党も載せない（載る人と載らない人が、党によって分かれないように）
+    if (failures.length > 0)
+      return keepPrevious(
+        `${failures.join(" / ")}（${sites.length}党のうち、読めた党 ${lists.length}）`,
+      );
     const built = buildPartyLists({
       lists,
       ...ctx,
@@ -145,16 +216,24 @@ export async function buildPartyListsOrKeepPrevious(
       },
     });
     if (built.problems.length > 0) return keepPrevious(built.problems.slice(0, 5).join(" / "));
+    const stale = sites.flatMap((s) => {
+      const checkedAt = s.byHand && registered.get(s.id)?.checkedAt;
+      return checkedAt && daysBetween(checkedAt, today) > BY_HAND_STALE_DAYS
+        ? [
+            `${s.name}の一覧は、運営者が ${checkedAt} に見て登録したもので、${BY_HAND_STALE_DAYS}日を過ぎた。一覧と代表者のページを見直して ${byHandFile(s.id)} を直す（変わっていなければ checkedAt だけ）`,
+          ]
+        : [];
+    });
     return {
       parties: built.parties,
       partyMemberships: built.partyMemberships,
       roles: built.roles,
       sources: built.sources,
-      notes: built.notes.map((n) => `政党の所属：${n}`),
+      notes: [...built.notes, ...stale].map((n) => `政党の所属：${n}`),
       fallback: null,
       summary: [...built.summary, `新たに取得 ${fetched}件`],
     };
   } catch (e) {
-    return keepPrevious(e instanceof Error ? (e.message.split("\n")[0] ?? "") : String(e));
+    return keepPrevious(firstLine(e));
   }
 }

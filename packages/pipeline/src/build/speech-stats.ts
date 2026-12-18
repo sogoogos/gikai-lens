@@ -35,6 +35,7 @@ import {
   SpeechRecordError,
   speechQueryUrl,
 } from "../sources/ndl-speech.ts";
+import { daysBetween } from "../util/date.ts";
 
 /** fetcher に設定する、国会会議録検索システムへの間隔 */
 export const NDL_HOST_INTERVAL = { [NDL.host]: NDL.minIntervalMs };
@@ -70,8 +71,6 @@ function isOutage(e: unknown): boolean {
 }
 
 const noSpace = (s: string) => s.replace(/[\s　]/g, "");
-const daysBetween = (a: string, b: string) =>
-  Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 
 /**
  * 数えた日（期間の終わり・数え直した日・出典の取得日）のほかが、前回と同じか（同じなら件数の記録は前回のまま）。

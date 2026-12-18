@@ -454,6 +454,7 @@ const breadcrumbs = [
                 どの政党の所属議員の一覧にも載っていません
                 <span class="sub small">
                   （{formatDate(partyListCheck.date)}に、{partyListCheck.parties}党の所属国会議員の一覧で確かめました。
+                  {partyListCheck.byHand.map((p) => `${p.name}の一覧は、${formatDate(p.date)}に確かめました。`)}
                   <a href={`${urls.parties()}#lists`}>確かめた一覧</a>）
                 </span>
               </>

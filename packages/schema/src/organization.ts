@@ -38,6 +38,11 @@ export const Party = z.strictObject({
    * どの政党の一覧にも載らない議員を「載っていません」と書くとき、確かめた一覧として示す
    */
   memberListSourceIds: z.array(SourceId).min(1),
+  /**
+   * プログラムからの取得ができず、運営者が一覧を見て登録した党だけに付ける（決定事項44）。確かめた日は出典の retrievedAt。
+   * ほかの党の一覧は毎晩確かめているが、この党の一覧は、その日にしか確かめていない
+   */
+  listByHand: z.literal(true).optional(),
 });
 export type Party = z.infer<typeof Party>;
 

@@ -54,6 +54,7 @@ import {
 import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
 import { readCuratedDepartures } from "../curated/departures.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
+import { readCuratedPartyLists } from "../curated/party-lists.ts";
 import { readCuratedPdfText } from "../curated/pdf-text.ts";
 import { readCuratedSpeechSpeakers, speakerAliases } from "../curated/speech-speaker.ts";
 import { obtain } from "../fetch/cached.ts";
@@ -891,6 +892,8 @@ const party = await buildPartyListsOrKeepPrevious(
         roles: prevDs.roles,
       }
     : null,
+  undefined,
+  () => readCuratedPartyLists(join(repoRoot, "data/curated/party-lists")),
 );
 for (const line of party.summary) console.log(`  ${line}`);
 reviewNotes.push(...party.notes);

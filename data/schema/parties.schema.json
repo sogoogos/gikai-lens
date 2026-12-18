@@ -127,6 +127,10 @@
           "type": "string",
           "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
         }
+      },
+      "listByHand": {
+        "type": "boolean",
+        "const": true
       }
     },
     "required": [

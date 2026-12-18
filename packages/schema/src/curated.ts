@@ -147,3 +147,44 @@ export const CuratedDeparture = z
     message: "lastDay と source は、両方書くか、両方 null にする",
   });
 export type CuratedDeparture = z.infer<typeof CuratedDeparture>;
+
+/** 政党の一覧に載っている議員1人 */
+export const CuratedPartyMember = z.strictObject({
+  /** 一覧の表記のままの氏名 */
+  name: z.string().min(1),
+  /** 一覧のふりがな（ひらがな。姓と名の間は空白1つ） */
+  kana: z.string().regex(/^[\p{Script=Hiragana}ー]+( [\p{Script=Hiragana}ー]+)*$/u),
+});
+export type CuratedPartyMember = z.infer<typeof CuratedPartyMember>;
+
+/**
+ * 政党の所属国会議員の一覧（docs/plan.md の決定事項44。data/curated/party-lists/{政党のID}.json）。
+ * プログラムからの取得ができない党について、運営者がブラウザで一覧と代表者のページを見て登録する
+ */
+export const CuratedPartyList = z
+  .strictObject({
+    partyId: EntityId,
+    /** 院ごとの一覧 */
+    pages: z
+      .array(
+        z
+          .strictObject({
+            house: z.enum(["衆議院", "参議院"]),
+            /** 一覧のページに書かれている人数（写し落としに気づくため。members の数と同じでなければ止める） */
+            count: z.int().nonnegative(),
+            members: z.array(CuratedPartyMember),
+          })
+          .refine((p) => p.count === p.members.length, {
+            message: "count（ページに書かれた人数）と members の数が違う",
+          }),
+      )
+      .min(1),
+    /** 代表者の肩書き（党の呼び方のまま）と氏名 */
+    leader: z.strictObject({ title: z.string().min(1), name: z.string().min(1) }),
+    /** 運営者が一覧と代表者のページを見た日 */
+    checkedAt: IsoDate,
+  })
+  .refine((d) => new Set(d.pages.map((p) => p.house)).size === d.pages.length, {
+    message: "同じ院の一覧が2つある",
+  });
+export type CuratedPartyList = z.infer<typeof CuratedPartyList>;
