@@ -123,14 +123,41 @@ export async function renderGray(
 /** ページの分け方（tesseract の --psm）：3 はページ全体、6 はひとまとまりの文、7 は1行 */
 export type Psm = "3" | "6" | "7";
 
-/** 画像の文字の行を読む（tesseract jpn） */
-export async function ocr(png: string, psm: Psm = "3"): Promise<OcrPage> {
+/** tesseract を動かし、tsv を返す */
+async function runTesseract(png: string, psm: Psm): Promise<string> {
   const { stdout } = await run("tesseract", [png, "stdout", "-l", "jpn", "--psm", psm, "tsv"], {
     maxBuffer: 64 * 1024 * 1024,
     // 表の1行のような小さな画像では、tesseract の中の並列処理はかえって遅い
     env: { ...process.env, OMP_THREAD_LIMIT: "1" },
   });
-  return parseTesseractTsv(stdout);
+  return stdout;
+}
+
+/** tesseract が落ちたときに、もう1回だけ試す分け方。1行の画像は、ひとまとまりの文としても、1行としても読める */
+const FALLBACK: Record<Psm, Psm> = { "3": "6", "6": "7", "7": "6" };
+
+/**
+ * tesseract で読み、tsv を返す。tesseract が何も出さずに落ちたら（GitHub Actions の版で、表の1行の画像で起きる。
+ * 2026-12-18 に、ある報告書では3つの解像度のどれでも落ちた）、分け方を変えてもう1回だけ読む。
+ * それでも落ちれば失敗にする（読まずに止める）。道具がないなど、分け方を変えても同じ失敗は、そのまま失敗にする
+ */
+export async function tesseractTsv(
+  png: string,
+  psm: Psm,
+  read: (png: string, psm: Psm) => Promise<string> = runTesseract,
+): Promise<string> {
+  try {
+    return await read(png, psm);
+  } catch (e) {
+    // 起動できない（ENOENT など）ときは、code が文字列になる。落ちたときは、終了コードの数か、シグナル
+    if (typeof (e as { code?: unknown }).code === "string") throw e;
+    return await read(png, FALLBACK[psm]);
+  }
+}
+
+/** 画像の文字の行を読む（tesseract jpn） */
+export async function ocr(png: string, psm: Psm = "3"): Promise<OcrPage> {
+  return parseTesseractTsv(await tesseractTsv(png, psm));
 }
 
 /** 小さな画像（表の1行など）の文字を、つなげて読む */
