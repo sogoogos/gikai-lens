@@ -298,17 +298,32 @@ describe("報告書を読んで記録する", () => {
         expect(surveyed).toEqual([200]);
       });
 
-      it("支出の総括表が見つからなければ、次の解像度でも見分けて、結果を合わせる", async () => {
+      it("支出の総括表が見つからなければ、ほかの解像度でも見分け、2回以上でそろえば使う", async () => {
         const r = await look({ 200: { ...GRID, expenditure: 0 } });
-        expect(surveyed).toEqual([200, 205]);
+        expect(surveyed).toEqual([200, 205, 210]);
         expect(r.reports[0]).toMatchObject({ status: "ok", pdf: { read: { expenditure: 3 } } });
-        expect(r.logs[0]?.detail).toContain("（解像度を変えて 2 回見分けた）");
+        expect(r.logs[0]?.detail).toContain("（解像度を変えて 3 回見分けた）");
+        // 1回だけなら使わない
+        const single = {
+          ...READ,
+          detailed: false,
+          otherIncome: { business: 0, loans: 0, grants: 0, other: 0 },
+        };
+        const once = await look(
+          { 200: { ...GRID, expenditure: 0 }, 210: { ...GRID, expenditure: 0 } },
+          [single],
+        );
+        expect(once.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "その13（支出の総括表）のページを見分けられない",
+        });
       });
 
-      it("OCR の道具が落ちたら、次の解像度で見分ける。どれでも落ちれば記録しない", async () => {
+      it("OCR の道具が落ちたら、次の解像度で見分け、落ちたことを記録に出す。どれでも落ちれば記録しない", async () => {
         const r = await look({ 200: new Error("落ちた") });
         expect(surveyed).toEqual([200, 205]);
         expect(r.reports[0]?.status).toBe("ok");
+        expect(r.logs[0]?.detail).toContain("（OCR の道具が落ちた解像度 200dpi）");
         const fail = new Error("落ちた");
         const never = await look({ 200: fail, 205: fail, 210: fail });
         expect(never.reports).toEqual([]);
@@ -344,6 +359,29 @@ describe("報告書を読んで記録する", () => {
         const same = await look({}, [wrong]);
         expect(surveyed).toEqual([200, 205, 210]);
         expect(same.usage.inputTokens).toBe(20);
+        // 一度送った組み合わせは、もう一度は送らない（205dpi で変わり、210dpi では 205dpi と同じ）
+        const once = await look(
+          {
+            200: { ...GRID, expenditure: 4 },
+            205: { ...GRID, expenditure: 4, income: [3], bands: [band(3)] },
+            210: { ...GRID, expenditure: 4 },
+          },
+          [wrong, wrong, wrong, bandRead, wrong, bandRead],
+        );
+        expect(surveyed).toEqual([200, 205, 210]);
+        expect(once.usage.inputTokens).toBe(60);
+        expect(once.reports[0]?.status).toBe("mismatch");
+      });
+
+      it("見分け直して、総括表がほかにも見つかれば、そこで止める", async () => {
+        const r = await look({ 205: { ...GRID, duplicates: [5] } }, [wrong]);
+        expect(surveyed).toEqual([200, 205]);
+        expect(r.usage.inputTokens).toBe(20);
+        expect(r.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "総括表（その2・その13）のページがほかにもある（5）",
+        });
+        expect(r.reports[0]).not.toHaveProperty("values");
       });
     });
 
@@ -351,6 +389,11 @@ describe("報告書を読んで記録する", () => {
       const r = await run({ expenditure: 4, income: [3], crossed: [1] }, [wrong]);
       expect(r.reports[0]?.note).toContain("合計の行が分からず送らなかったページ：3");
       expect(r.logs[0]?.detail).toContain("×で消されたページ 1");
+      const refused = await run({ expenditure: 4, income: [3], refused: [3] }, [wrong]);
+      expect(refused.reports[0]?.note).toContain(
+        "名前のおそれか項目の食い違いで送らなかったページ：3",
+      );
+      expect(refused.reports[0]?.note).not.toContain("合計の行が分からず");
     });
   });
 

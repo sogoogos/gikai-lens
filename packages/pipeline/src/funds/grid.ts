@@ -41,7 +41,7 @@ import {
 
 /**
  * ページを見分けて、行を見つけるときの解像度。ふつうははじめの1つだけを使う。総括表が見つからないとき・照合が合わないとき・
- * OCR の道具が落ちたときだけ、次の解像度でも見分けて、結果を合わせる（mergeGrids、build/funds.ts）。
+ * OCR の道具が落ちたときだけ、次の解像度でも見分けて、結果を合わせる（combineGrids、build/funds.ts）。
  * 見出しの字が薄いページなどは、画像のわずかな違いや OCR の版の違いで、読めたり読めなかったりするため
  */
 export const SURVEY_DPIS = [200, 205, 210] as const;
@@ -119,9 +119,12 @@ export interface GridResult {
   /** 収入の項目のページ（帯を作れなかったページも含む） */
   income: number[];
   bands: GridBand[];
-  /** 明細の行とつながっているか、名前が載っているおそれがあるので、帯を送らないと決めたページ */
+  /**
+   * 帯を送らないと決めたページ：明細の行とつながっているか、名前が載っているおそれがある。合わせた結果（combineGrids）では、
+   * 解像度によって収入の項目が食い違ったページも入る
+   */
   refused: number[];
-  /** 解像度を変えて見分け直すと、判断が食い違ったページ（mergeGrids）。どちらが正しいか決められないので、読まない */
+  /** 解像度を変えて見分け直すと、判断が食い違ったページ（combineGrids）。どちらが正しいか決められないので、読まない */
   conflicts: number[];
 }
 
@@ -130,48 +133,62 @@ export const gridKey = (g: GridResult): string =>
   JSON.stringify([g.summary, g.expenditure, g.bands.map((b) => [b.page, b.section])]);
 
 /**
- * 解像度を変えて見分けた2つの結果を合わせる。片方だけで見分けられたページは、それを使う（読めなかっただけのことが多い）。
- * 次のときは、都合のよいほうを選ばずに止める：
- *   - 同じページの種類が食い違う（×で消されたページと、使うページなど）・総括表のページが食い違う … conflicts
- *   - どちらかに、総括表らしいページがほかにもある … duplicates
- *   - どちらかで、名前が載っているおそれがあるとした … refused（帯を送らない）
- *   - 同じページの収入の項目が食い違う … 帯を送らない（別の項目に入れても足した額は変わらず、照合では気づけない）
+ * 解像度を変えて見分けた結果を合わせる。looks は見分けた順（はじめの解像度から）。合わせる順番で結果は変わらない。
+ * ほかの解像度は、はじめの見分けで読めなかっただけのページを補うために使い、歯止めを試し直すためには使わない：
+ *   - 帯は、そのページをはじめて収入のページと見分けた回のものだけを使う。その回で帯を作れなかったページ（合計の行が分からない）は、
+ *     ほかの回で帯ができても送らない（合計の行が分からないことが、名前の載る行を送らない歯止めになっている様式があるため）
+ *   - どれかの回で帯を送らないとしたページ（refused）や、回によって収入の項目が食い違うページは、送らない（refused に入れる）
+ *   - 総括表（ページごと送る）は、はじめの見分けで見つかればそれを使う。あとの回でだけ見つかったときは、2回以上でそろえば使う
+ *   - 同じページの種類（×で消されたページ・総括表・収入のページ）が回によって食い違えば、conflicts（読まずに止める）
+ *   - どれかの回で総括表らしいページがほかにもあれば、duplicates（読まずに止める）
  */
-export function mergeGrids(a: GridResult, b: GridResult): GridResult {
-  const union = (x: readonly number[], y: readonly number[]) =>
-    [...new Set([...x, ...y])].sort((p, q) => p - q);
-  const rolesOf = (g: GridResult) => {
-    const m = new Map<number, string>();
-    for (const p of g.crossed) m.set(p, "crossed");
-    for (const p of g.income) m.set(p, "income");
-    if (g.summary > 0) m.set(g.summary, "summary");
-    if (g.expenditure > 0) m.set(g.expenditure, "expenditure");
-    return m;
+export function combineGrids(looks: readonly GridResult[]): GridResult {
+  const [first, ...later] = looks;
+  if (!first) throw new Error("見分けた結果がありません");
+  const sorted = (xs: Iterable<number>) => [...new Set(xs)].sort((p, q) => p - q);
+  const union = (f: (g: GridResult) => readonly number[]) => sorted(looks.flatMap(f));
+  const roles = new Map<number, Set<string>>();
+  const note = (page: number, role: string) => {
+    if (page > 0) roles.set(page, (roles.get(page) ?? new Set()).add(role));
   };
-  const [ra, rb] = [rolesOf(a), rolesOf(b)];
-  const conflicts = [...ra].filter(([p, r]) => (rb.get(p) ?? r) !== r).map(([p]) => p);
-  for (const k of ["summary", "expenditure"] as const)
-    if (a[k] > 0 && b[k] > 0 && a[k] !== b[k]) conflicts.push(a[k], b[k]);
-  const summary = a.summary || b.summary;
-  const expenditure = a.expenditure || b.expenditure;
-  // 収入の項目のページは、収支の総括表と支出の総括表のあいだにある（片方で支出の総括表を見つけられないと、後ろのページも入る）
+  for (const g of looks) {
+    for (const p of g.crossed) note(p, "crossed");
+    for (const p of g.income) note(p, "income");
+    note(g.summary, "summary");
+    note(g.expenditure, "expenditure");
+  }
+  const conflicts = [...roles].filter(([, r]) => r.size > 1).map(([p]) => p);
+  const sheet = (k: "summary" | "expenditure") => {
+    const found = sorted(looks.map((g) => g[k]).filter((p) => p > 0));
+    if (found.length > 1) conflicts.push(...found);
+    if (first[k] > 0) return first[k];
+    const p = found[0] ?? 0;
+    return later.filter((g) => g[k] === p).length >= 2 ? p : 0;
+  };
+  const summary = sheet("summary");
+  const expenditure = sheet("expenditure");
+  // 収入の項目のページは、収支の総括表と支出の総括表のあいだにある（支出の総括表を見つけられなかった回では、後ろのページも入る）
   const between = (p: number) => p > summary && (expenditure === 0 || p < expenditure);
-  const refused = union(a.refused, b.refused);
-  const bands = [...a.bands, ...b.bands.filter((y) => !a.bands.some((x) => x.page === y.page))]
-    .filter(({ page, section }) => {
-      const other = b.bands.find((y) => y.page === page);
-      return between(page) && !refused.includes(page) && (!other || other.section === section);
-    })
-    .sort((x, y) => x.page - y.page);
+  const income = union((g) => g.income).filter(between);
+  const split = income.filter(
+    (p) =>
+      new Set(looks.flatMap((g) => g.bands.filter((b) => b.page === p).map((b) => b.section)))
+        .size > 1,
+  );
+  const refused = sorted([...union((g) => g.refused), ...split]);
+  const bands = income.flatMap((p) => {
+    const band = looks.find((g) => g.income.includes(p))?.bands.find((b) => b.page === p);
+    return band && !refused.includes(p) ? [band] : [];
+  });
   return {
     summary,
     expenditure,
-    duplicates: union(a.duplicates, b.duplicates),
-    crossed: union(a.crossed, b.crossed),
-    income: union(a.income, b.income).filter(between),
+    duplicates: union((g) => g.duplicates),
+    crossed: union((g) => g.crossed),
+    income,
     bands,
     refused,
-    conflicts: union([...a.conflicts, ...b.conflicts], conflicts),
+    conflicts: sorted([...union((g) => g.conflicts), ...conflicts]),
   };
 }
 
@@ -220,16 +237,23 @@ export async function prepareByGrid(
   // はじめに、全部のページの種類を見分ける。1ページ目は表紙（代表者などの氏名や住所が載る）なので見ない
   const kinds: (GridPage | "crossed")[] = [];
   let next = 2;
+  let broken = false;
   const survey = async () => {
-    while (next <= pages) {
+    while (next <= pages && !broken) {
       const page = next++;
-      const s = await openSheet(pdf, page, dpi, dir);
-      const rows = rowRects(s);
-      kinds[page] = s.crossed
-        ? "crossed"
-        : rows.length < 2
-          ? { kind: "other" }
-          : await kindOf(s, rows);
+      try {
+        const s = await openSheet(pdf, page, dpi, dir);
+        const rows = rowRects(s);
+        kinds[page] = s.crossed
+          ? "crossed"
+          : rows.length < 2
+            ? { kind: "other" }
+            : await kindOf(s, rows);
+      } catch (e) {
+        // 1つが失敗したら、ほかの読みも残りのページに進まない
+        broken = true;
+        throw e;
+      }
     }
   };
   // 1つが失敗しても、ほかの読みが終わるのを待ってから失敗にする（この後の読み直しや片付けと重ならないように）
@@ -244,8 +268,9 @@ export async function prepareByGrid(
       continue;
     }
     if (kind.kind === "summary") {
-      if (out.summary > 0) out.duplicates.push(page);
-      else if (page <= SUMMARY_WITHIN) out.summary = page;
+      // はじめのほうのページになければ、収支の総括表とみない。ほかの解像度で見つかったときのために、もう1枚として残す
+      if (out.summary > 0 || page > SUMMARY_WITHIN) out.duplicates.push(page);
+      else out.summary = page;
       continue;
     }
     if (out.summary === 0) continue;

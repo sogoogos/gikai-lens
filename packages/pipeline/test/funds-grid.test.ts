@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { inflateSync } from "node:zlib";
 import { describe, expect, it, vi } from "vitest";
-import { type GridResult, gridKey, mergeGrids, prepareByGrid } from "../src/funds/grid.ts";
+import { combineGrids, type GridResult, gridKey, prepareByGrid } from "../src/funds/grid.ts";
 import {
   crop,
   crossedOut,
@@ -167,36 +167,70 @@ describe("解像度を変えて見分けた結果を合わせる", () => {
     ...over,
   });
   const bands = (x: GridResult) => x.bands.map((b) => [b.page, b.section]);
+  /** 並べ方をすべて試し、どれでも同じ結果になることを確かめて、その結果を返す（はじめの回は動かさない） */
+  const combined = (first: GridResult, ...later: GridResult[]) => {
+    const orders = later.length < 2 ? [later] : [later, [...later].reverse()];
+    const results = orders.map((o) => combineGrids([first, ...o]));
+    for (const x of results) expect(x).toEqual(results[0]);
+    return results[0] as GridResult;
+  };
 
-  it("片方だけで見分けられたページ・帯は、それを使う", () => {
-    const a = g({ expenditure: 0, income: [3, 4, 7], bands: [band(3), band(7)] });
-    const b = g({ income: [4, 5], bands: [band(4, 4), band(5, 6)] });
-    const m = mergeGrids(a, b);
+  it("はじめの回で見分けられなかったページの帯は、それを見分けた回のものを使う", () => {
+    const a = g({ income: [3], bands: [band(3)] });
+    const m = combined(a, g({ income: [3, 4, 5], bands: [band(3), band(4, 4), band(5, 6)] }));
     expect([m.summary, m.expenditure, m.income, m.conflicts]).toEqual([2, 6, [3, 4, 5], []]);
-    // 支出の総括表より後ろのページ（7）は、収入のページではない
     expect(bands(m)).toEqual([
       [3, 3],
       [4, 4],
       [5, 6],
     ]);
     expect(gridKey(m)).not.toBe(gridKey(a));
-    expect(gridKey(mergeGrids(m, m))).toBe(gridKey(m));
+    expect(gridKey(combineGrids([m, m]))).toBe(gridKey(m));
   });
 
-  it("名前のおそれで送らないとしたページは、ほかの解像度で帯ができても送らない。項目が食い違う帯も送らない", () => {
-    const a = g({ income: [3, 4], bands: [band(4, 4)], refused: [3] });
-    const b = g({ income: [3, 4], bands: [band(3), band(4, 5)] });
-    const m = mergeGrids(a, b);
-    expect([bands(m), m.refused, m.income]).toEqual([[], [3], [3, 4]]);
+  it("帯を作れなかったページは、ほかの回で帯ができても送らない（歯止めを試し直さない）", () => {
+    const a = g({ income: [3, 4], bands: [band(4)] });
+    const m = combined(a, g({ income: [3, 4], bands: [band(3), band(4)] }));
+    expect([bands(m), m.income]).toEqual([[[4, 3]], [3, 4]]);
   });
 
-  it("同じページの判断や、総括表のページが食い違えば conflicts。総括表らしいページがほかにもあれば、それも残す", () => {
-    expect(mergeGrids(g({ crossed: [2], summary: 3 }), g({})).conflicts).toEqual([2, 3]);
-    expect(mergeGrids(g({ expenditure: 5 }), g({})).conflicts).toEqual([5, 6]);
-    expect(mergeGrids(g({ expenditure: 0, income: [6] }), g({})).conflicts).toEqual([6]);
-    expect(mergeGrids(g({}), g({ duplicates: [9] })).duplicates).toEqual([9]);
-    // 片方で見分けられなかっただけ（0）なら、食い違いではない
-    expect(mergeGrids(g({ summary: 0, expenditure: 0 }), g({})).conflicts).toEqual([]);
+  it("送らないとしたページや、項目が食い違うページは、順番によらず送らない", () => {
+    const refusedLater = combined(
+      g({ income: [3, 4], bands: [band(3), band(4)] }),
+      g({ income: [3, 4], bands: [band(4)], refused: [3] }),
+    );
+    expect([bands(refusedLater), refusedLater.refused]).toEqual([[[4, 3]], [3]]);
+    const split = combined(
+      g({ income: [3], bands: [band(3, 3)] }),
+      g({ income: [3], bands: [band(3, 4)] }),
+      g({ income: [3], bands: [band(3, 5)] }),
+    );
+    expect([bands(split), split.refused]).toEqual([[], [3]]);
+    const back = combined(
+      g({ income: [3], bands: [band(3, 3)] }),
+      g({ income: [3], bands: [band(3, 4)] }),
+      g({ income: [3], bands: [band(3, 3)] }),
+    );
+    expect([bands(back), back.refused]).toEqual([[], [3]]);
+  });
+
+  it("総括表があとの回でだけ見つかれば、2回以上でそろったときだけ使う", () => {
+    const none = g({ expenditure: 0, income: [3, 7], bands: [band(3), band(7)] });
+    expect(combined(none, g({})).expenditure).toBe(0);
+    const twice = combined(none, g({}), g({}));
+    // 支出の総括表より後ろのページ（7）は、収入のページではない
+    expect([twice.expenditure, twice.income, bands(twice)]).toEqual([6, [3], [[3, 3]]]);
+    expect(combined(g({ summary: 0, expenditure: 0 }), g({}), g({})).summary).toBe(2);
+  });
+
+  it("同じページの判断や、総括表のページが食い違えば conflicts。ほかの回の食い違い・もう1枚の総括表も残す", () => {
+    expect(combined(g({ crossed: [2], summary: 3 }), g({})).conflicts).toEqual([2, 3]);
+    expect(combined(g({ expenditure: 5 }), g({})).conflicts).toEqual([5, 6]);
+    expect(combined(g({ expenditure: 0, income: [6] }), g({})).conflicts).toEqual([6]);
+    expect(combined(g({}), g({ conflicts: [4] }), g({})).conflicts).toEqual([4]);
+    expect(combined(g({}), g({ duplicates: [9] }), g({})).duplicates).toEqual([9]);
+    // 見分けられなかっただけ（0）なら、食い違いではない
+    expect(combined(g({ summary: 0, expenditure: 0 }), g({})).conflicts).toEqual([]);
   });
 });
 
@@ -523,9 +557,9 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
     const detail = draw(0, [8, 8, 8, 8]);
     const r = await prepare([summary, summary, expenditure, detail, detail, summary]);
     expect([r.summary, r.expenditure, r.duplicates]).toEqual([2, 3, [6]]);
-    // はじめのほうのページになければ、総括表とみない
+    // はじめのほうのページになければ、収支の総括表とみない（ほかの解像度で見つかったときのために、もう1枚として残す）
     const late = await prepare([detail, detail, detail, detail, summary]);
-    expect([late.summary, late.duplicates]).toEqual([0, []]);
+    expect([late.summary, late.duplicates]).toEqual([0, [5]]);
   });
 
   it("合計の行の名前の欄に、名前らしいものが一緒に読めれば送らない", async () => {
@@ -533,7 +567,7 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
     // 4行目：行の全体では四角5つ（この頁の小計）、名前の欄だけでは4つ（架空の名前）
     box(g, 1300, 200 + 3 * 60 + 22, 14, 14);
     const r = await prepare([summary, summary, g, expenditure]);
-    expect([r.income, r.bands]).toEqual([[3], []]);
+    expect([r.income, r.bands, r.refused]).toEqual([[3], [], [3]]);
   });
 
   it("小計の上の罫線が見つからなければ、明細の行が入るので送らない", async () => {
@@ -545,7 +579,7 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
       for (let y = 0; y < 14; y++)
         for (let x = 0; x < 14; x++) g.d[(200 + 3 * 60 + 22 + y) * g.w + 200 + k * 40 + x] = 255;
     const r = await prepare([summary, summary, g, expenditure]);
-    expect([r.income, r.bands]).toEqual([[3], []]);
+    expect([r.income, r.bands, r.refused]).toEqual([[3], [], [3]]);
   });
 
   it("×で消されたページは使わず、訂正後のページを使う", async () => {
@@ -562,6 +596,18 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
     expect(r).toMatchObject({ summary: 3, expenditure: 7, income: [5], duplicates: [] });
     expect(r.crossed).toEqual([2, 4, 6]);
     expect(r.bands.map((b) => b.page)).toEqual([5]);
+  });
+
+  it("ページを画像にできなければ失敗にする（ほかのページの読みが終わってから）", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gikai-grid-test-"));
+    try {
+      for (const [i, p] of [summary, summary, expenditure].entries())
+        await writeFile(join(dir, `${i + 1}.pgm`), toPgm(p));
+      // 4ページ目の画像がない
+      await expect(prepareByGrid(dir, 4, dir)).rejects.toThrow();
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it("支出の総括表がなければ 0", async () => {
