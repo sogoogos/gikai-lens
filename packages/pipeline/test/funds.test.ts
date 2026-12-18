@@ -218,6 +218,7 @@ describe("手元の OCR の結果", () => {
     await expect(tesseractTsv("a.png", "7", twice.options)).rejects.toThrow(
       "--psm 7・シグナル SIGFPE、読み直した --psm 6 でも 終了コード 134",
     );
+    expect(twice.calls).toEqual(["7", "6"]);
     // 1行でない読みは、読み直さない
     const head = tool({ "6": crash("SIGSEGV"), "7": "読めた" });
     await expect(tesseractTsv("a.png", "6", head.options)).rejects.toThrow(
