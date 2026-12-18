@@ -133,7 +133,8 @@ export const gridKey = (g: GridResult): string =>
   JSON.stringify([g.summary, g.expenditure, g.bands.map((b) => [b.page, b.section])]);
 
 /**
- * 解像度を変えて見分けた結果を合わせる。looks は見分けた順（はじめの解像度から）。合わせる順番で結果は変わらない。
+ * 解像度を変えて見分けた結果を合わせる。looks は見分けた順（はじめの解像度から）。はじめの回の判断がいつも先に立ち、
+ * あとの回の順番は、はじめの回が見分けなかったページの帯を、どの回から取るかにだけ効く。
  * ほかの解像度は、はじめの見分けで読めなかっただけのページを補うために使い、歯止めを試し直すためには使わない：
  *   - 帯は、そのページをはじめて収入のページと見分けた回のものだけを使う。その回で帯を作れなかったページ（合計の行が分からない）は、
  *     ほかの回で帯ができても送らない（合計の行が分からないことが、名前の載る行を送らない歯止めになっている様式があるため）
@@ -175,7 +176,7 @@ export function combineGrids(looks: readonly GridResult[]): GridResult {
       new Set(looks.flatMap((g) => g.bands.filter((b) => b.page === p).map((b) => b.section)))
         .size > 1,
   );
-  const refused = sorted([...union((g) => g.refused), ...split]);
+  const refused = sorted([...union((g) => g.refused), ...split]).filter((p) => income.includes(p));
   const bands = income.flatMap((p) => {
     const band = looks.find((g) => g.income.includes(p))?.bands.find((b) => b.page === p);
     return band && !refused.includes(p) ? [band] : [];

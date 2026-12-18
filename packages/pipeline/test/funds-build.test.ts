@@ -370,7 +370,27 @@ describe("報告書を読んで記録する", () => {
         );
         expect(surveyed).toEqual([200, 205, 210]);
         expect(once.usage.inputTokens).toBe(60);
-        expect(once.reports[0]?.status).toBe("mismatch");
+        // どれも合わなければ、はじめの読みと、そのときのページを記録する
+        expect(once.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "合わない式：支出の合計 = 経常経費 + 政治活動費、その2 の支出総額 = その13 の合計",
+          pdf: { read: { income: [], incomeBands: [] } },
+        });
+      });
+
+      it("Claude に送らずに確かめるときは、収入のページすべてに送れる帯があるかを記録する", async () => {
+        const dry = async (over: Partial<GridResult>) => {
+          grid = { ...GRID, expenditure: 4, ...over };
+          try {
+            const r = await buildFundReports(ds, context({ office: office(hit), client: null }));
+            return r.logs[0]?.sendable;
+          } finally {
+            grid = GRID;
+          }
+        };
+        expect(await dry({ income: [3], bands: [band(3)] })).toBe(true);
+        expect(await dry({ income: [3] })).toBe(false);
+        expect(await dry({ income: [3], refused: [3] })).toBe(false);
       });
 
       it("見分け直して、総括表がほかにも見つかれば、そこで止める", async () => {

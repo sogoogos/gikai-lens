@@ -385,7 +385,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
         );
       const pages = await pageCount(pdf);
-      // ページを見分ける。総括表や合計の行が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
+      // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);
       await survey.next();
       while (unsettled(survey.grid) && (await survey.next()));
@@ -431,7 +431,9 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         continue;
       }
       if (!ctx.client) {
-        log({ status: "dry-run", detail: where(), sendable: skippedOf(grid).length === 0 });
+        // 収入のページすべてに、送れる帯があるか（合計の行が分からないページも、送らないとしたページもない）
+        const sendable = grid.income.every((p) => grid.bands.some((b) => b.page === p));
+        log({ status: "dry-run", detail: where(), sendable });
         continue;
       }
       const u: Usage = { inputTokens: 0, outputTokens: 0 };
