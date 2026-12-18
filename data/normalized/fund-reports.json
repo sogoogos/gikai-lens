@@ -145,7 +145,6 @@
     "orgId": "fund-org-m101",
     "personId": "m101",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m101",
     "pdf": {
@@ -212,14 +211,14 @@
         },
         "total": 24966793
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m102",
     "orgId": "fund-org-m102",
     "personId": "m102",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m102",
     "pdf": {
@@ -286,7 +285,8 @@
         },
         "total": 6320036
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m103",
@@ -943,7 +943,6 @@
     "orgId": "fund-org-m114",
     "personId": "m114",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m114",
     "pdf": {
@@ -1008,7 +1007,8 @@
         },
         "total": 7899818
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m115",
@@ -1520,7 +1520,6 @@
     "orgId": "fund-org-m125",
     "personId": "m125",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m125",
     "pdf": {
@@ -1587,7 +1586,8 @@
         },
         "total": 7566808
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m126",
@@ -2165,7 +2165,6 @@
     "orgId": "fund-org-m134",
     "personId": "m134",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m134",
     "pdf": {
@@ -2228,7 +2227,8 @@
         },
         "total": 399447
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m135",
@@ -2317,7 +2317,6 @@
     "orgId": "fund-org-m137",
     "personId": "m137",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m137",
     "pdf": {
@@ -2378,14 +2377,14 @@
         },
         "total": 0
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m138",
     "orgId": "fund-org-m138",
     "personId": "m138",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m138",
     "pdf": {
@@ -2451,7 +2450,8 @@
         },
         "total": 8671689
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m139",
@@ -2669,7 +2669,8 @@
     "orgId": "fund-org-m142",
     "personId": "m142",
     "year": 2025,
-    "status": "mismatch",
+    "checkedOn": "2026-12-18",
+    "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m142",
     "pdf": {
       "sha256": "f41125d1984d80b2f5f3537bb14974441ea63b4564018e1acb79ef505475ae13",
@@ -2680,11 +2681,62 @@
         "income": [
           3,
           4
+        ],
+        "incomeBands": [
+          3,
+          4
         ]
       }
     },
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)。帯を作れず送らなかったページ：3",
-    "checkedOn": "2026-12-10"
+    "values": {
+      "summary": {
+        "incomeTotal": 333831318,
+        "carriedFromLastYear": 167089061,
+        "incomeThisYear": 166742257,
+        "expenditureTotal": 116131196,
+        "carriedToNextYear": 217700122
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4564836,
+          "corporate": 0,
+          "politicalOrg": 5600000,
+          "subtotal": 10164836,
+          "partyAnonymous": 0,
+          "total": 10164836
+        },
+        "business": 156368955,
+        "loans": 0,
+        "grants": 0,
+        "other": 208466
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 765167,
+          "utilities": 83398,
+          "supplies": 2152507,
+          "office": 1910712,
+          "subtotal": 4911784
+        },
+        "political": {
+          "organization": 25418139,
+          "election": 0,
+          "business": {
+            "total": 26123127,
+            "publication": 12380,
+            "advertising": 362095,
+            "fundraisingParty": 25748652,
+            "other": 0
+          },
+          "research": 53310,
+          "donationsGrants": 58510000,
+          "other": 1114836,
+          "subtotal": 111219412
+        },
+        "total": 116131196
+      }
+    }
   },
   {
     "id": "fund-report-2025-fund-org-m144",
@@ -2765,7 +2817,6 @@
     "orgId": "fund-org-m145",
     "personId": "m145",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m145",
     "pdf": {
@@ -2825,7 +2876,8 @@
         },
         "total": 0
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m146",
@@ -2904,7 +2956,6 @@
     "orgId": "fund-org-m147",
     "personId": "m147",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m147",
     "pdf": {
@@ -2971,7 +3022,8 @@
         },
         "total": 15236237
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m148",
@@ -3566,7 +3618,6 @@
     "orgId": "fund-org-m157",
     "personId": "m157",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m157",
     "pdf": {
@@ -3633,14 +3684,14 @@
         },
         "total": 43366104
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m158",
     "orgId": "fund-org-m158",
     "personId": "m158",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m158",
     "pdf": {
@@ -3703,7 +3754,8 @@
         },
         "total": 0
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m159",
@@ -4158,7 +4210,6 @@
     "orgId": "fund-org-m165",
     "personId": "m165",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m165",
     "pdf": {
@@ -4223,7 +4274,8 @@
         },
         "total": 268997
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m166",
@@ -5334,10 +5386,8 @@
     "orgId": "fund-org-m181",
     "personId": "m181",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "mismatch",
     "sourceId": "src-pref-fund-report-2025-m181",
-    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
     "pdf": {
       "sha256": "c516b989c44a9535617c45c414ccc4a04b8247be1d02ca433c140a558fcaddbe",
       "pages": 8,
@@ -5359,7 +5409,9 @@
       "donations.politicalOrg",
       "donations.subtotal",
       "donations.total"
-    ]
+    ],
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m183",
@@ -5829,7 +5881,6 @@
     "orgId": "fund-org-m19",
     "personId": "m19",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m19",
     "pdf": {
@@ -5896,7 +5947,8 @@
         },
         "total": 12461332
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m190",
@@ -6410,7 +6462,6 @@
     "orgId": "fund-org-m201",
     "personId": "m201",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m201",
     "pdf": {
@@ -6477,14 +6528,14 @@
         },
         "total": 18721784
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m202",
     "orgId": "fund-org-m202",
     "personId": "m202",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m202",
     "pdf": {
@@ -6552,14 +6603,14 @@
         },
         "total": 47035769
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m205",
     "orgId": "fund-org-m205",
     "personId": "m205",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m205",
     "pdf": {
@@ -6628,7 +6679,8 @@
         },
         "total": 31963514
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m206",
@@ -6856,7 +6908,6 @@
     "orgId": "fund-org-m209",
     "personId": "m209",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m209",
     "pdf": {
@@ -6923,7 +6974,8 @@
         },
         "total": 35040457
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m21",
@@ -7438,7 +7490,6 @@
     "orgId": "fund-org-m219",
     "personId": "m219",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m219",
     "pdf": {
@@ -7503,14 +7554,14 @@
         },
         "total": 283490
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m22",
     "orgId": "fund-org-m22",
     "personId": "m22",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m22",
     "pdf": {
@@ -7579,7 +7630,8 @@
     },
     "corrections": [
       "donations.viaMediation"
-    ]
+    ],
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m220",
@@ -8089,7 +8141,6 @@
     "orgId": "fund-org-m228",
     "personId": "m228",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m228",
     "pdf": {
@@ -8156,7 +8207,8 @@
         },
         "total": 88988
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m229",
@@ -8448,7 +8500,6 @@
     "orgId": "fund-org-m232",
     "personId": "m232",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m232",
     "pdf": {
@@ -8513,7 +8564,8 @@
         },
         "total": 18301502
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m233",
@@ -9092,7 +9144,6 @@
     "orgId": "fund-org-m243",
     "personId": "m243",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m243",
     "pdf": {
@@ -9157,7 +9208,8 @@
         },
         "total": 4987471
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m244",
@@ -9238,7 +9290,6 @@
     "orgId": "fund-org-m245",
     "personId": "m245",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m245",
     "pdf": {
@@ -9305,7 +9356,8 @@
         },
         "total": 12015447
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m247",
@@ -9814,10 +9866,10 @@
     "orgId": "fund-org-m255",
     "personId": "m255",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "mismatch",
     "sourceId": "src-pref-fund-report-2025-m255",
-    "note": "総括表（その2・その13）のページがほかにもある（7、12）"
+    "note": "総括表（その2・その13）のページがほかにもある（7、12）",
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m256",
@@ -10337,7 +10389,6 @@
     "orgId": "fund-org-m267",
     "personId": "m267",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m267",
     "pdf": {
@@ -10403,14 +10454,14 @@
         },
         "total": 13112884
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m268",
     "orgId": "fund-org-m268",
     "personId": "m268",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m268",
     "pdf": {
@@ -10477,7 +10528,8 @@
         },
         "total": 13008281
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m269",
@@ -11053,7 +11105,6 @@
     "orgId": "fund-org-m278",
     "personId": "m278",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m278",
     "pdf": {
@@ -11120,7 +11171,8 @@
         },
         "total": 20633762
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m279",
@@ -11356,7 +11408,6 @@
     "orgId": "fund-org-m285",
     "personId": "m285",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m285",
     "pdf": {
@@ -11422,7 +11473,8 @@
         },
         "total": 42693646
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m286",
@@ -11857,7 +11909,6 @@
     "orgId": "fund-org-m293",
     "personId": "m293",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m293",
     "pdf": {
@@ -11922,7 +11973,8 @@
         },
         "total": 1962345
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m294",
@@ -12219,7 +12271,6 @@
     "orgId": "fund-org-m3",
     "personId": "m3",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m3",
     "pdf": {
@@ -12284,14 +12335,14 @@
         },
         "total": 1354552
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m30",
     "orgId": "fund-org-m30",
     "personId": "m30",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m30",
     "pdf": {
@@ -12356,7 +12407,8 @@
         },
         "total": 1033466
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m300",
@@ -12505,7 +12557,6 @@
     "orgId": "fund-org-m305",
     "personId": "m305",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m305",
     "pdf": {
@@ -12580,7 +12631,8 @@
       "political.donationsGrants",
       "political.subtotal",
       "expenditureTotal"
-    ]
+    ],
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m306",
@@ -14978,7 +15030,6 @@
     "orgId": "fund-org-m346",
     "personId": "m346",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m346",
     "pdf": {
@@ -15044,7 +15095,8 @@
         },
         "total": 750310
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m347",
@@ -15120,7 +15172,6 @@
     "orgId": "fund-org-m348",
     "personId": "m348",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m348",
     "pdf": {
@@ -15187,7 +15238,8 @@
         },
         "total": 29208768
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m349",
@@ -15335,7 +15387,6 @@
     "orgId": "fund-org-m350",
     "personId": "m350",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m350",
     "pdf": {
@@ -15403,7 +15454,8 @@
         },
         "total": 15524560
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m351",
@@ -15925,7 +15977,6 @@
     "orgId": "fund-org-m36",
     "personId": "m36",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m36",
     "pdf": {
@@ -15990,14 +16041,14 @@
         },
         "total": 4269883
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m361",
     "orgId": "fund-org-m361",
     "personId": "m361",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m361",
     "pdf": {
@@ -16062,7 +16113,8 @@
         },
         "total": 4099922
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m362",
@@ -16445,7 +16497,6 @@
     "orgId": "fund-org-m370",
     "personId": "m370",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m370",
     "pdf": {
@@ -16510,7 +16561,8 @@
         },
         "total": 6674823
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m371",
@@ -16811,7 +16863,6 @@
     "orgId": "fund-org-m375",
     "personId": "m375",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m375",
     "pdf": {
@@ -16878,14 +16929,14 @@
         },
         "total": 7658925
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m376",
     "orgId": "fund-org-m376",
     "personId": "m376",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m376",
     "pdf": {
@@ -16952,7 +17003,8 @@
         },
         "total": 11532854
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m377",
@@ -17811,7 +17863,6 @@
     "orgId": "fund-org-m389",
     "personId": "m389",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m389",
     "pdf": {
@@ -17878,7 +17929,8 @@
         },
         "total": 14855008
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m39",
@@ -18408,7 +18460,6 @@
     "orgId": "fund-org-m397",
     "personId": "m397",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m397",
     "pdf": {
@@ -18475,7 +18526,8 @@
         },
         "total": 33851154
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m398",
@@ -18842,7 +18894,6 @@
     "orgId": "fund-org-m403",
     "personId": "m403",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m403",
     "pdf": {
@@ -18907,7 +18958,8 @@
         },
         "total": 6651300
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m404",
@@ -19342,10 +19394,10 @@
     "orgId": "fund-org-m411",
     "personId": "m411",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "mismatch",
     "sourceId": "src-pref-fund-report-2025-m411",
-    "note": "総括表（その2・その13）のページがほかにもある（6）"
+    "note": "総括表（その2・その13）のページがほかにもある（6）",
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m412",
@@ -19569,7 +19621,6 @@
     "orgId": "fund-org-m415",
     "personId": "m415",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m415",
     "pdf": {
@@ -19634,7 +19685,8 @@
         },
         "total": 3213028
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m417",
@@ -20557,7 +20609,6 @@
     "orgId": "fund-org-m433",
     "personId": "m433",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m433",
     "pdf": {
@@ -20622,7 +20673,8 @@
         },
         "total": 2644038
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m435",
@@ -21784,7 +21836,6 @@
     "orgId": "fund-org-m454",
     "personId": "m454",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m454",
     "pdf": {
@@ -21849,7 +21900,8 @@
         },
         "total": 4566840
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m455",
@@ -21866,7 +21918,6 @@
     "orgId": "fund-org-m456",
     "personId": "m456",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m456",
     "pdf": {
@@ -21932,14 +21983,14 @@
         },
         "total": 18983461
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m457",
     "orgId": "fund-org-m457",
     "personId": "m457",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m457",
     "pdf": {
@@ -22004,7 +22055,8 @@
         },
         "total": 7458390
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m458",
@@ -22297,7 +22349,6 @@
     "orgId": "fund-org-m463",
     "personId": "m463",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m463",
     "pdf": {
@@ -22362,7 +22413,8 @@
         },
         "total": 1166839
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m464",
@@ -22676,7 +22728,6 @@
     "orgId": "fund-org-m50",
     "personId": "m50",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m50",
     "pdf": {
@@ -22744,7 +22795,8 @@
         },
         "total": 5072157
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m52",
@@ -23106,7 +23158,6 @@
     "orgId": "fund-org-m57",
     "personId": "m57",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m57",
     "pdf": {
@@ -23172,7 +23223,8 @@
         },
         "total": 2381148
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m59",
@@ -25223,7 +25275,6 @@
     "orgId": "fund-org-m91",
     "personId": "m91",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m91",
     "pdf": {
@@ -25288,7 +25339,8 @@
         },
         "total": 6665143
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m92",
@@ -25367,7 +25419,6 @@
     "orgId": "fund-org-m93",
     "personId": "m93",
     "year": 2025,
-    "checkedOn": "2026-12-18",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m93",
     "pdf": {
@@ -25434,7 +25485,8 @@
         },
         "total": 7776187
       }
-    }
+    },
+    "checkedOn": "2026-12-18"
   },
   {
     "id": "fund-report-2025-fund-org-m95",
