@@ -4,7 +4,7 @@
  * - 返事が来るまで載せないと決めた党（terms が pending）が1つでもあれば、どの党のサイトも取得せず、前回のデータのまま進む
  *   （党によって載る人と載らない人が分かれないように）。いまはない（決定事項40）
  * - 取得は党ごとに1日1回まで（その日に取得済みなら使い回す）。同じホストへの間隔は党ごとの設定（robots.txt の Crawl-delay 以上）
- * - プログラムからの取得ができない党（byHand。決定事項44）は、サイトにつながず、運営者が見て登録した一覧
+ * - 自動の取り込みで取得できない党（byHand。決定事項44）は、サイトにつながず、運営者が見て登録した一覧
  *   （data/curated/party-lists/）を使う
  * - 取得や読み取りに失敗したり、決められない人がいたりすれば、前回のデータのまま進む（議員や役職の更新は止めない）。
  *   1つの党で失敗しても、残りの党は試して、失敗した党をまとめて fallback で返す（夜間の取り込みは最後に実行を失敗にする）
@@ -95,7 +95,7 @@ function registeredList(
 ): FetchedList {
   if (!reg)
     throw new Error(
-      `プログラムからは取得できない党なので、運営者が一覧を見て ${byHandFile(site.id)} に登録する（まだ登録がない）`,
+      `自動の取り込みで取得できない党なので、運営者が一覧を見て ${byHandFile(site.id)} に登録する（まだ登録がない）`,
     );
   if (reg.checkedAt > today) throw new Error(`${byHandFile(site.id)} の checkedAt が先の日付`);
   const houses: House[] = ["衆議院", "参議院"];
@@ -158,8 +158,20 @@ export async function buildPartyListsOrKeepPrevious(
     );
     if (stray.length > 0)
       throw new Error(`登録した一覧を使わない党の登録がある（${stray.join("、")}）`);
-    const lists: FetchedList[] = [];
+    const lists = new Map<string, FetchedList>();
     const failures: string[] = [];
+    const failed = () =>
+      keepPrevious(`${failures.join(" / ")}（${sites.length}党のうち、読めた党 ${lists.size}）`);
+    // 登録した一覧に誤りがあれば、どの党も載せられないので、ほかの党のサイトにつなぐ前に止める
+    for (const site of sites) {
+      if (!site.byHand) continue;
+      try {
+        lists.set(site.id, registeredList(site, site.byHand, registered.get(site.id), today));
+      } catch (e) {
+        failures.push(`${site.name}：${firstLine(e)}`);
+      }
+    }
+    if (failures.length > 0) return failed();
     let fetched = 0;
     const fetchList = async (site: PartySite): Promise<FetchedList> => {
       const docs = new Map<string, Omit<FetchedListPage, "page">>();
@@ -190,23 +202,18 @@ export async function buildPartyListsOrKeepPrevious(
       };
     };
     for (const site of sites) {
+      if (site.byHand) continue;
       try {
-        lists.push(
-          site.byHand
-            ? registeredList(site, site.byHand, registered.get(site.id), today)
-            : await fetchList(site),
-        );
+        lists.set(site.id, await fetchList(site));
       } catch (e) {
         failures.push(`${site.name}：${firstLine(e)}`);
       }
     }
     // 1つの党でも欠ければ、どの党も載せない（載る人と載らない人が、党によって分かれないように）
-    if (failures.length > 0)
-      return keepPrevious(
-        `${failures.join(" / ")}（${sites.length}党のうち、読めた党 ${lists.length}）`,
-      );
+    if (failures.length > 0) return failed();
     const built = buildPartyLists({
-      lists,
+      // 書き出す順は、党の並びのまま
+      lists: sites.flatMap((s) => lists.get(s.id) ?? []),
       ...ctx,
       prev: {
         parties: prev?.parties ?? [],

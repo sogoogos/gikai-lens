@@ -27,18 +27,25 @@ describe("運営者が見て登録した政党の一覧", () => {
     expect(await readCuratedPartyLists("/nonexistent/party-lists")).toEqual([]);
   });
 
-  it("人数の違い・同じ院が2つ・ふりがなの形・知らない欄・ファイル名の違いは止める", async () => {
+  it("人数の違い・片方の院だけ・両院とも0人・ふりがなの形・知らない欄・ファイル名の違いは止める", async () => {
     const [shu] = entry.pages;
     const read = (body: unknown, file = "party-a.json") =>
       readCuratedPartyLists(dirWith(file, body));
-    await expect(read({ ...entry, pages: [{ ...shu, count: 2 }] })).rejects.toThrow(
+    const san = entry.pages[1];
+    await expect(read({ ...entry, pages: [{ ...shu, count: 2 }, san] })).rejects.toThrow(
       "count（ページに書かれた人数）と members の数が違う",
     );
-    await expect(read({ ...entry, pages: [shu, shu] })).rejects.toThrow("同じ院の一覧が2つある");
+    for (const pages of [[shu, shu], [shu]])
+      await expect(read({ ...entry, pages })).rejects.toThrow(
+        "衆議院と参議院の一覧を、1つずつ書く",
+      );
+    await expect(
+      read({ ...entry, pages: [{ ...shu, count: 0, members: [] }, san] }),
+    ).rejects.toThrow("衆議院・参議院とも0人になっている");
     await expect(
       read({
         ...entry,
-        pages: [{ ...shu, members: [{ name: "架空 一郎", kana: "カクウ イチロウ" }] }],
+        pages: [{ ...shu, members: [{ name: "架空 一郎", kana: "カクウ イチロウ" }] }, san],
       }),
     ).rejects.toThrow("形式が違う");
     await expect(read({ ...entry, photo: "x" })).rejects.toThrow("形式が違う");

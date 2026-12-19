@@ -159,7 +159,7 @@ export type CuratedPartyMember = z.infer<typeof CuratedPartyMember>;
 
 /**
  * 政党の所属国会議員の一覧（docs/plan.md の決定事項44。data/curated/party-lists/{政党のID}.json）。
- * プログラムからの取得ができない党について、運営者がブラウザで一覧と代表者のページを見て登録する
+ * 自動の取り込みで取得できない党について、運営者がブラウザで一覧と代表者のページを見て登録する
  */
 export const CuratedPartyList = z
   .strictObject({
@@ -184,7 +184,10 @@ export const CuratedPartyList = z
     /** 運営者が一覧と代表者のページを見た日 */
     checkedAt: IsoDate,
   })
-  .refine((d) => new Set(d.pages.map((p) => p.house)).size === d.pages.length, {
-    message: "同じ院の一覧が2つある",
+  .refine((d) => d.pages.length === 2 && d.pages[0]?.house !== d.pages[1]?.house, {
+    message: "衆議院と参議院の一覧を、1つずつ書く",
+  })
+  .refine((d) => d.pages.some((p) => p.members.length > 0), {
+    message: "衆議院・参議院とも0人になっている",
   });
 export type CuratedPartyList = z.infer<typeof CuratedPartyList>;

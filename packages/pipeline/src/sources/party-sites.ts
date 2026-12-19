@@ -78,7 +78,7 @@ export interface PartySite {
    */
   citeTop?: { url: string; listPage: string };
   /**
-   * プログラムからの取得ができない党（決定事項44）。サイトにはつながず、運営者がブラウザで見て登録した一覧
+   * 自動の取り込みで取得できない党（決定事項44）。サイトにはつながず、運営者がブラウザで見て登録した一覧
    * （data/curated/party-lists/{id}.json）を使う。read と leader.read は使わない（取得できるようになって、この欄を消したときに使う）
    */
   byHand?: {

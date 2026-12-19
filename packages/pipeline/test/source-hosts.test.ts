@@ -28,7 +28,7 @@ function hostsInSources(): Map<string, string[]> {
 /** src/sources/ に URL は書いてあるが、取り込みでは取りにいかないホスト（理由を書く） */
 const NOT_FETCHED: Record<string, string> = {
   "www.komei.or.jp":
-    "プログラムからの取得に 403 が返る。運営者がブラウザで見て登録する（決定事項44）。出典のリンクだけに使う",
+    "夜間の取り込み（GitHub Actions）からの取得に 403 が返る。運営者がブラウザで見て登録する（決定事項44）。出典のリンクだけに使う",
   "www.pref.aichi.jp": "サイトが自動の取得を断っている。出典のリンクだけに使う（決定事項41）",
   "www.pref.iwate.jp":
     "報告書を載せている外部のサービスが自動の取得を断っている。出典のリンクだけに使う（決定事項41）",

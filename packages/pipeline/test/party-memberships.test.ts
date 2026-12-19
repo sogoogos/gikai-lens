@@ -1022,7 +1022,7 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
 
   it("登録がない・院が欠けている・先の日付・使わない党の登録なら、前回のデータのまま進む", async () => {
     expect((await run([])).r.fallback).toContain(
-      "A党：プログラムからは取得できない党なので、運営者が一覧を見て data/curated/party-lists/party-a.json に登録する（まだ登録がない）",
+      "A党：自動の取り込みで取得できない党なので、運営者が一覧を見て data/curated/party-lists/party-a.json に登録する（まだ登録がない）",
     );
     const [shu] = reg().pages;
     expect((await run([reg({ pages: shu ? [shu] : [] })])).r.fallback).toContain(
@@ -1032,6 +1032,39 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     expect((await run([reg(), reg({ partyId: "party-z" })])).r.fallback).toContain(
       "登録した一覧を使わない党の登録がある（party-z）",
     );
+  });
+
+  it("登録に誤りがあれば、ほかの党のサイトにもつながずに止める", async () => {
+    const b: PartySite = { ...byHandSite, id: "party-b", name: "B党", read: never };
+    delete (b as { byHand?: unknown }).byHand;
+    const { r, requested } = await run([], { sites: [b, byHandSite] });
+    expect(requested).toEqual([]);
+    expect(r.fallback).toContain("まだ登録がない）（2党のうち、読めた党 0）");
+    expect(r.fallback).not.toContain("取得してはいけない");
+  });
+
+  it("中身を直したのに見た日が前のままなら止める。見た日だけを新しくするのはよい", async () => {
+    const prev = (await run([reg()])).r;
+    const [, san] = reg().pages;
+    const shu = (name: string, kana: string) => ({
+      house: "衆議院" as const,
+      count: 1,
+      members: [{ name, kana }],
+    });
+    const pages = san ? [shu("架空 一郎", "かくう いちろう"), san] : [];
+    const same = "A党の登録の中身が変わったのに、checkedAt が前と同じ（2026-12-19）";
+    expect((await run([reg({ pages })], { prev })).r.fallback).toContain(same);
+    const leader = { title: "代表", name: "見本 花子" };
+    expect((await run([reg({ leader })], { prev })).r.fallback).toContain(same);
+    expect((await run([reg()], { prev })).r.fallback).toBeNull();
+    expect((await run([reg({ checkedAt: "2026-12-20" })], { prev })).r.fallback).toBeNull();
+    const moved = (await run([reg({ pages, checkedAt: "2026-12-20" })], { prev })).r;
+    expect(moved.fallback).toBeNull();
+    expect(moved.partyMemberships.map((pm) => [pm.personId, pm.from, pm.to])).toEqual([
+      ["m2", "2026-12-19", "2026-12-20"],
+      ["m5", "2026-12-19", null],
+      ["m1", "2026-12-20", null],
+    ]);
   });
 
   it(`${BY_HAND_STALE_DAYS}日を過ぎたら、見直すよう知らせる`, async () => {
@@ -1052,6 +1085,11 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     expect(r.notes).toEqual([
       "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、その後に載ったかもしれない議員がいる：架空 一郎（会派がA党）、試作 次郎（会派がA党）。A党の一覧を見直す",
     ]);
+    // 見た日と同じ日に議員になった人は、一覧を見たときに載っていたはずなので出さない
+    const sameDay = { ...late, from: "2026-12-19" };
+    expect(
+      (await run([reg()], { memberships: [...MEMBERSHIPS.slice(1), sameDay] })).r.notes,
+    ).toEqual([]);
     const other = await run([reg()], { memberships: [...MEMBERSHIPS.slice(1), late] });
     expect(other.r.notes).toEqual([
       "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、その後に載ったかもしれない議員がいる：架空 一郎（登録のあとで議員になった）。A党の一覧を見直す",
@@ -1078,7 +1116,18 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     const both = await run([reg()], { sites: [byHandSite, b] });
     expect(both.r.fallback).toBeNull();
     expect(both.r.notes).toEqual([
-      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）と、ほかの党の一覧の両方に載っている議員がいる：見本 花子（B党）。A党の一覧を見直す",
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）と、ほかの党の一覧の両方に載るようになった議員がいる：見本 花子（B党）。A党の一覧を見直す",
+    ]);
+    // 次の晩も同じなら、くり返さない
+    const again = await run([reg()], { sites: [byHandSite, b], prev: both.r });
+    expect([again.r.fallback, again.r.notes]).toEqual([null, []]);
+    // 登録の人が議員でなくなったら知らせる（所属は、登録を直すまで続く）
+    const left = await run([reg()], {
+      prev: (await run([reg()])).r,
+      memberships: MEMBERSHIPS.map((m) => (m.personId === "m2" ? { ...m, to: "2026-12-19" } : m)),
+    });
+    expect(left.r.notes).toEqual([
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、いまは議員でない人がいる：見本 花子。A党の一覧を見直す",
     ]);
     // 取得した党には付けない
     expect(both.r.parties.map((p) => p.listByHand)).toEqual([true, undefined]);

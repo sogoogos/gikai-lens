@@ -345,6 +345,20 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       });
       added++;
     }
+    // 登録を直したのに見た日が前のままだと、終わりの日・始まりの日が前に見た日になってしまう（決定事項44）
+    if (site.byHand && prevOfParty.some((pm) => pm.to === null)) {
+      const beforeLeader = prevPartyById.get(site.id)?.leader.value;
+      const leaderChanged =
+        beforeLeader != null &&
+        (beforeLeader.title !== leader.page.title || beforeLeader.name !== leader.page.name);
+      const sameDay =
+        input.prev.sources.find((x) => x.id === partyLeaderSourceId(site.slug))?.retrievedAt ===
+        leader.retrievedOn;
+      if (sameDay && (ended > 0 || added > 0 || leaderChanged))
+        problems.push(
+          `${site.name}の登録の中身が変わったのに、checkedAt が前と同じ（${leader.retrievedOn}）。見直した日に直す`,
+        );
+    }
     if (ended > 0)
       notes.push(
         `${site.name}：前回まで一覧に載っていた ${ended}人（${endedNames.join("、")}）が載っていない（離党・党名の変更か、一覧の作りが変わって読めていないかを確かめる）`,
@@ -520,14 +534,27 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     if (!site.byHand) continue;
     const checkedOn = pages.map((p) => p.retrievedOn).sort()[0] ?? "";
     const own = openOf(site.id);
+    // 前回も両方に載っていた人は出さない（両方の党が載せているだけのことがあり、見直しても変わらないため）
+    const openBefore = new Set(openPrev.map((pm) => `${pm.partyId} ${pm.personId}`));
     const both = parties
       .filter((p) => p.id !== site.id)
       .flatMap((p) =>
-        [...openOf(p.id)].filter((id) => own.has(id)).map((id) => `${nameOf(id)}（${p.name}）`),
+        [...openOf(p.id)]
+          .filter(
+            (id) =>
+              own.has(id) &&
+              !(openBefore.has(`${site.id} ${id}`) && openBefore.has(`${p.id} ${id}`)),
+          )
+          .map((id) => `${nameOf(id)}（${p.name}）`),
       );
     if (both.length > 0)
       notes.push(
-        `${site.name}の一覧（${checkedOn} に運営者が見て登録）と、ほかの党の一覧の両方に載っている議員がいる：${both.join("、")}。${site.name}の一覧を見直す`,
+        `${site.name}の一覧（${checkedOn} に運営者が見て登録）と、ほかの党の一覧の両方に載るようになった議員がいる：${both.join("、")}。${site.name}の一覧を見直す`,
+      );
+    const gone = [...own].filter((id) => pool.get(id)?.former === true);
+    if (gone.length > 0)
+      notes.push(
+        `${site.name}の一覧（${checkedOn} に運営者が見て登録）に、いまは議員でない人がいる：${gone.map(nameOf).join("、")}。${site.name}の一覧を見直す`,
       );
     // どの一覧にも載っていない議員のうち、会派の名前が党名と同じ人と、登録のあとで議員になった人
     const missing = input.memberships

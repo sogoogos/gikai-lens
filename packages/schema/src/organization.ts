@@ -39,7 +39,7 @@ export const Party = z.strictObject({
    */
   memberListSourceIds: z.array(SourceId).min(1),
   /**
-   * プログラムからの取得ができず、運営者が一覧を見て登録した党だけに付ける（決定事項44）。確かめた日は出典の retrievedAt。
+   * 自動の取り込みで取得できず、運営者が一覧を見て登録した党だけに付ける（決定事項44）。確かめた日は出典の retrievedAt。
    * ほかの党の一覧は毎晩確かめているが、この党の一覧は、その日にしか確かめていない
    */
   listByHand: z.literal(true).optional(),
