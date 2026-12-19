@@ -351,12 +351,16 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       const leaderChanged =
         beforeLeader != null &&
         (beforeLeader.title !== leader.page.title || beforeLeader.name !== leader.page.name);
-      const sameDay =
-        input.prev.sources.find((x) => x.id === partyLeaderSourceId(site.slug))?.retrievedAt ===
-        leader.retrievedOn;
-      if (sameDay && (ended > 0 || added > 0 || leaderChanged))
+      const lastSeen = input.prev.sources.find(
+        (x) => x.id === partyLeaderSourceId(site.slug),
+      )?.retrievedAt;
+      if (
+        lastSeen !== undefined &&
+        leader.retrievedOn <= lastSeen &&
+        (ended > 0 || added > 0 || leaderChanged)
+      )
         problems.push(
-          `${site.name}の登録の中身が変わったのに、checkedAt が前と同じ（${leader.retrievedOn}）。見直した日に直す`,
+          `${site.name}の登録の中身（か、議員との突き合わせの結果）が変わったのに、checkedAt が前の ${lastSeen} より後でない（${leader.retrievedOn}）。見直した日に直す`,
         );
     }
     if (ended > 0)
@@ -551,7 +555,16 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       notes.push(
         `${site.name}の一覧（${checkedOn} に運営者が見て登録）と、ほかの党の一覧の両方に載るようになった議員がいる：${both.join("、")}。${site.name}の一覧を見直す`,
       );
-    const gone = [...own].filter((id) => pool.get(id)?.former === true);
+    // 議員でなくなったあとに見直しても、党の一覧に残っていることがある。見直したあとは出さない
+    const lastDayOf = (id: string) =>
+      input.memberships
+        .filter((m) => m.personId === id)
+        .map((m) => m.to ?? "")
+        .sort()
+        .at(-1) ?? "";
+    const gone = [...own].filter(
+      (id) => pool.get(id)?.former === true && checkedOn <= lastDayOf(id),
+    );
     if (gone.length > 0)
       notes.push(
         `${site.name}の一覧（${checkedOn} に運営者が見て登録）に、いまは議員でない人がいる：${gone.map(nameOf).join("、")}。${site.name}の一覧を見直す`,

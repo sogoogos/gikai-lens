@@ -1052,10 +1052,31 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
       members: [{ name, kana }],
     });
     const pages = san ? [shu("架空 一郎", "かくう いちろう"), san] : [];
-    const same = "A党の登録の中身が変わったのに、checkedAt が前と同じ（2026-12-19）";
-    expect((await run([reg({ pages })], { prev })).r.fallback).toContain(same);
-    const leader = { title: "代表", name: "見本 花子" };
-    expect((await run([reg({ leader })], { prev })).r.fallback).toContain(same);
+    const same = "変わったのに、checkedAt が前の 2026-12-19 より後でない（2026-12-19）";
+    const more = (...ms: [string, string][]) => ({
+      house: "衆議院" as const,
+      count: ms.length,
+      members: ms.map(([name, kana]) => ({ name, kana })),
+    });
+    const changes: Partial<CuratedPartyList>[] = [
+      { pages }, // 入れ替えた
+      { pages: san ? [more(), san] : [] }, // 外しただけ
+      {
+        pages: san
+          ? [more(["見本 花子", "みほん はなこ"], ["架空 一郎", "かくう いちろう"]), san]
+          : [],
+      }, // 足しただけ
+      { leader: { title: "代表", name: "見本 花子" } },
+      { leader: { title: "党首", name: "架空 一郎" } },
+    ];
+    for (const c of changes) {
+      expect((await run([reg(c)], { prev })).r.fallback).toContain(same);
+      // 前より古い日にしても止める
+      expect((await run([reg({ ...c, checkedAt: "2026-12-18" })], { prev })).r.fallback).toContain(
+        "より後でない（2026-12-18）",
+      );
+      expect((await run([reg({ ...c, checkedAt: "2026-12-20" })], { prev })).r.fallback).toBeNull();
+    }
     expect((await run([reg()], { prev })).r.fallback).toBeNull();
     expect((await run([reg({ checkedAt: "2026-12-20" })], { prev })).r.fallback).toBeNull();
     const moved = (await run([reg({ pages, checkedAt: "2026-12-20" })], { prev })).r;
@@ -1121,14 +1142,33 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     // 次の晩も同じなら、くり返さない
     const again = await run([reg()], { sites: [byHandSite, b], prev: both.r });
     expect([again.r.fallback, again.r.notes]).toEqual([null, []]);
-    // 登録の人が議員でなくなったら知らせる（所属は、登録を直すまで続く）
-    const left = await run([reg()], {
-      prev: (await run([reg()])).r,
-      memberships: MEMBERSHIPS.map((m) => (m.personId === "m2" ? { ...m, to: "2026-12-19" } : m)),
+    // 前回は片方だけに載っていた人が、もう片方にも載ったら出す
+    const onlyA = await run([reg()], { sites: [byHandSite, b], prev: (await run([reg()])).r });
+    expect(onlyA.r.notes).toEqual(both.r.notes);
+    const onlyB = {
+      ...both.r,
+      partyMemberships: both.r.partyMemberships.filter(
+        (pm) => pm.partyId !== "party-a" || pm.personId !== "m2",
+      ),
+    };
+    const joined = await run([reg({ checkedAt: "2026-12-20" })], {
+      sites: [byHandSite, b],
+      prev: onlyB,
     });
+    expect(joined.r.notes[0]).toContain("両方に載るようになった議員がいる：見本 花子（B党）");
+    // 書き出す順は、党の並びのまま（登録した党が後ろにあっても）
+    const order = await run([reg()], { sites: [b, byHandSite] });
+    expect(order.r.parties.map((p) => p.id)).toEqual(["party-b", "party-a"]);
+    // 登録の人が議員でなくなったら知らせる（所属は、登録を直すまで続く）
+    const prev = (await run([reg()])).r;
+    const gone = MEMBERSHIPS.map((m) => (m.personId === "m2" ? { ...m, to: "2026-12-19" } : m));
+    const left = await run([reg()], { prev, memberships: gone });
     expect(left.r.notes).toEqual([
       "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、いまは議員でない人がいる：見本 花子。A党の一覧を見直す",
     ]);
+    // 見直しても党の一覧に残っていれば、もう出さない
+    const seen = await run([reg({ checkedAt: "2026-12-20" })], { prev, memberships: gone });
+    expect([seen.r.fallback, seen.r.notes]).toEqual([null, []]);
     // 取得した党には付けない
     expect(both.r.parties.map((p) => p.listByHand)).toEqual([true, undefined]);
   });
