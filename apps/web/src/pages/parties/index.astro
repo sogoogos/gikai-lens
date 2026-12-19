@@ -54,7 +54,7 @@ import { urls } from "../../lib/urls.ts";
               const src = resolveSource(id);
               return (
                 <li>
-                  {p.name}：<a href={src.url} rel="noopener">{src.title}</a>（取得日 {formatDate(src.retrievedAt)}）
+                  {p.name}：<a href={src.url} rel="noopener">{src.title}</a>（{p.listByHand ? "確かめた日" : "取得日"} {formatDate(src.retrievedAt)}）
                 </li>
               );
             }),

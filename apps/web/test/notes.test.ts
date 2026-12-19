@@ -3,7 +3,13 @@ import { resolve } from "node:path";
 import { partyListedNote, partyListName } from "@gikai-lens/core";
 import { describe, expect, it } from "vitest";
 import { formatDate } from "../src/lib/format.ts";
-import { asOfDate, confirmedBy, listedPeriodBy, withFormattedDates } from "../src/lib/notes.ts";
+import {
+  asOfDate,
+  confirmedBy,
+  listedPeriodBy,
+  partyListCheckNote,
+  withFormattedDates,
+} from "../src/lib/notes.ts";
 
 describe("注記から読む値", () => {
   it("始まりの日が確かめた日のとき、確かめた資料を返す", () => {
@@ -84,5 +90,22 @@ describe("政党の一覧で確かめた所属の注記（決定事項33）", ()
     expect(listedPeriodBy(partyListedNote(list, false))).toBeNull();
     expect(listedPeriodBy(undefined)).toBeNull();
     expect(listedPeriodBy("臨時代理")).toBeNull();
+  });
+});
+
+describe("どの政党の一覧にも載っていない議員に添える文（決定事項33・44）", () => {
+  const format = (d: string) => `〈${d}〉`;
+  it("毎日確かめている党と、運営者が見て登録した党の、確かめた日を分けて書く", () => {
+    const check = {
+      date: "2026-12-25",
+      parties: 12,
+      byHand: [{ name: "A党", date: "2026-12-19" }],
+    };
+    expect(partyListCheckNote(check, format)).toBe(
+      "〈2026-12-25〉に、12党の所属国会議員の一覧で確かめました。A党の一覧は、〈2026-12-19〉に確かめました。",
+    );
+    expect(partyListCheckNote({ ...check, byHand: [] }, format)).toBe(
+      "〈2026-12-25〉に、12党の所属国会議員の一覧で確かめました。",
+    );
   });
 });

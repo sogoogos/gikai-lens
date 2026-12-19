@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkIntegrity, partyListedNote } from "@gikai-lens/core";
 import {
+  type CuratedPartyList,
   type Faction,
   type Membership,
   Party,
@@ -11,7 +12,10 @@ import {
   Source,
 } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { buildPartyListsOrKeepPrevious } from "../src/build/party-memberships.ts";
+import {
+  BY_HAND_STALE_DAYS,
+  buildPartyListsOrKeepPrevious,
+} from "../src/build/party-memberships.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import { CHAMBER_IDS } from "../src/normalize/kokkai-districts.ts";
 import {
@@ -867,5 +871,305 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       [tooFast],
     );
     expect(r3.fallback).toContain("間隔が 5000 ミリ秒より短い");
+  });
+
+  it("1つの党で失敗しても残りの党を試し、失敗した党をまとめて返す。1党でも欠ければ、どの党も載せない", async () => {
+    const list = (name: string, path: string, member: string | null): PartySite => ({
+      ...fakeSite({ status: "none" }, async (get) => {
+        const url = `https://example.com/${path}`;
+        await get(url);
+        if (member === null) throw new Error(`${path} が読めない`);
+        return [{ url, house: null, rawUrl: url, members: [listed(member, null, "衆議院")] }];
+      }),
+      name,
+    });
+    const { fetcher, requested } = fetcherWith("x");
+    const r = await buildPartyListsOrKeepPrevious(
+      fetcher,
+      mkdtempSync(join(tmpdir(), "party-")),
+      ctx,
+      null,
+      [list("A党", "a", null), list("B党", "b", "架空 一郎"), list("C党", "c", null)],
+    );
+    expect(requested.filter((u) => /\/[abc]$/.test(u))).toHaveLength(3);
+    expect(r.fallback).toContain("A党：a が読めない / C党：c が読めない（3党のうち、読めた党 1）");
+    expect([r.parties, r.partyMemberships, r.sources]).toEqual([[], [], []]);
+  });
+});
+
+describe("運営者が見て登録した一覧（決定事項44）", () => {
+  const never = async () => {
+    throw new Error("取得してはいけない");
+  };
+  const byHandSite: PartySite = {
+    ...site,
+    host: "example.com",
+    minIntervalMs: 0,
+    terms: { status: "none" },
+    read: never,
+    leader: { label: "党概要", read: never },
+    byHand: {
+      since: "2026-12-18",
+      reason: "403",
+      pages: {
+        衆議院: "https://example.com/shu",
+        参議院: "https://example.com/san",
+      },
+      leaderUrl: "https://example.com/about",
+    },
+  };
+  const reg = (over: Partial<CuratedPartyList> = {}): CuratedPartyList => ({
+    partyId: "party-a",
+    pages: [
+      { house: "衆議院", count: 1, members: [{ name: "見本 花子", kana: "みほん はなこ" }] },
+      { house: "参議院", count: 1, members: [{ name: "架空 一郎", kana: "かくう いちろう" }] },
+    ],
+    leader: { title: "代表", name: "架空 一郎" },
+    checkedAt: "2026-12-19",
+    ...over,
+  });
+  const run = async (
+    registered: CuratedPartyList[],
+    over: {
+      today?: string;
+      memberships?: Membership[];
+      factions?: Faction[];
+      sites?: PartySite[];
+      prev?: Parameters<typeof buildPartyListsOrKeepPrevious>[3];
+    } = {},
+  ) => {
+    const requested: string[] = [];
+    const fetcher = new PoliteFetcher({
+      minIntervalMs: 0,
+      retries: 0,
+      fetchImpl: (async (url: string) => {
+        requested.push(String(url));
+        return new Response("x");
+      }) as typeof fetch,
+    });
+    const r = await buildPartyListsOrKeepPrevious(
+      fetcher,
+      mkdtempSync(join(tmpdir(), "party-")),
+      {
+        people: PEOPLE,
+        memberships: over.memberships ?? MEMBERSHIPS,
+        factions: over.factions ?? FACTIONS,
+      },
+      over.prev ?? null,
+      over.sites ?? [byHandSite],
+      async () => registered,
+      over.today ?? "2026-12-20",
+    );
+    return { r, requested };
+  };
+
+  it("サイトにつながずに、登録した一覧で突き合わせる。出典は原本なしで、確かめた日を取得日にする", async () => {
+    const { r, requested } = await run([reg()]);
+    expect([requested, r.fallback, r.notes]).toEqual([[], null, []]);
+    expect(r.partyMemberships.map((pm) => [pm.personId, pm.from])).toEqual([
+      ["m2", "2026-12-19"],
+      ["m5", "2026-12-19"],
+    ]);
+    expect(r.parties[0]).toMatchObject({
+      listByHand: true,
+      leader: { value: { title: "代表", name: "架空 一郎" } },
+    });
+    expect(() => Party.parse(r.parties[0])).not.toThrow();
+    expect(r.roles.map((x) => x.personId)).toEqual(["m5"]);
+    expect(r.sources.map((s) => [s.url, s.title, s.retrievedAt, s.raw])).toEqual([
+      [
+        "https://example.com/shu",
+        "A党の所属国会議員の一覧（衆議院）（運営者が見て登録）",
+        "2026-12-19",
+        undefined,
+      ],
+      [
+        "https://example.com/san",
+        "A党の所属国会議員の一覧（参議院）（運営者が見て登録）",
+        "2026-12-19",
+        undefined,
+      ],
+      [
+        "https://example.com/about",
+        "A党の党概要（代表者。運営者が見て登録）",
+        "2026-12-19",
+        undefined,
+      ],
+    ]);
+    for (const s of r.sources) expect(() => Source.parse(s)).not.toThrow();
+  });
+
+  it("確かめ直すと出典の日付は新しくなるが、載り続けている人の始まりの日は前のまま。外した人は、確かめた日に終わる", async () => {
+    const first = (await run([reg()])).r;
+    const { r } = await run(
+      [
+        reg({
+          pages: [
+            { house: "衆議院", count: 1, members: [{ name: "見本 花子", kana: "みほん はなこ" }] },
+            { house: "参議院", count: 0, members: [] },
+          ],
+          checkedAt: "2027-01-15",
+        }),
+      ],
+      { prev: first, today: "2027-01-16" },
+    );
+    expect(r.partyMemberships.map((pm) => [pm.personId, pm.from, pm.to])).toEqual([
+      ["m2", "2026-12-19", null],
+      ["m5", "2026-12-19", "2027-01-15"],
+    ]);
+    expect(new Set(r.sources.map((s) => s.retrievedAt))).toEqual(new Set(["2027-01-15"]));
+  });
+
+  it("登録がない・院が欠けている・先の日付・使わない党の登録なら、前回のデータのまま進む", async () => {
+    expect((await run([])).r.fallback).toContain(
+      "A党：自動の取り込みで取得できない党なので、運営者が一覧を見て data/curated/party-lists/party-a.json に登録する（まだ登録がない）",
+    );
+    const [shu] = reg().pages;
+    expect((await run([reg({ pages: shu ? [shu] : [] })])).r.fallback).toContain(
+      "party-a.json に参議院の一覧がない",
+    );
+    expect((await run([reg({ checkedAt: "2026-12-21" })])).r.fallback).toContain("先の日付");
+    expect((await run([reg(), reg({ partyId: "party-z" })])).r.fallback).toContain(
+      "登録した一覧を使わない党の登録がある（party-z）",
+    );
+  });
+
+  it("登録に誤りがあれば、ほかの党のサイトにもつながずに止める", async () => {
+    const b: PartySite = { ...byHandSite, id: "party-b", name: "B党", read: never };
+    delete (b as { byHand?: unknown }).byHand;
+    const { r, requested } = await run([], { sites: [b, byHandSite] });
+    expect(requested).toEqual([]);
+    expect(r.fallback).toContain("まだ登録がない）（2党のうち、読めた党 0）");
+    expect(r.fallback).not.toContain("取得してはいけない");
+  });
+
+  it("中身を直したのに見た日が前のままなら止める。見た日だけを新しくするのはよい", async () => {
+    const prev = (await run([reg()])).r;
+    const [, san] = reg().pages;
+    const shu = (name: string, kana: string) => ({
+      house: "衆議院" as const,
+      count: 1,
+      members: [{ name, kana }],
+    });
+    const pages = san ? [shu("架空 一郎", "かくう いちろう"), san] : [];
+    const same = "変わったのに、checkedAt が前の 2026-12-19 より後でない（2026-12-19）";
+    const more = (...ms: [string, string][]) => ({
+      house: "衆議院" as const,
+      count: ms.length,
+      members: ms.map(([name, kana]) => ({ name, kana })),
+    });
+    const changes: Partial<CuratedPartyList>[] = [
+      { pages }, // 入れ替えた
+      { pages: san ? [more(), san] : [] }, // 外しただけ
+      {
+        pages: san
+          ? [more(["見本 花子", "みほん はなこ"], ["架空 一郎", "かくう いちろう"]), san]
+          : [],
+      }, // 足しただけ
+      { leader: { title: "代表", name: "見本 花子" } },
+      { leader: { title: "党首", name: "架空 一郎" } },
+    ];
+    for (const c of changes) {
+      expect((await run([reg(c)], { prev })).r.fallback).toContain(same);
+      // 前より古い日にしても止める
+      expect((await run([reg({ ...c, checkedAt: "2026-12-18" })], { prev })).r.fallback).toContain(
+        "より後でない（2026-12-18）",
+      );
+      expect((await run([reg({ ...c, checkedAt: "2026-12-20" })], { prev })).r.fallback).toBeNull();
+    }
+    expect((await run([reg()], { prev })).r.fallback).toBeNull();
+    expect((await run([reg({ checkedAt: "2026-12-20" })], { prev })).r.fallback).toBeNull();
+    const moved = (await run([reg({ pages, checkedAt: "2026-12-20" })], { prev })).r;
+    expect(moved.fallback).toBeNull();
+    expect(moved.partyMemberships.map((pm) => [pm.personId, pm.from, pm.to])).toEqual([
+      ["m2", "2026-12-19", "2026-12-20"],
+      ["m5", "2026-12-19", null],
+      ["m1", "2026-12-20", null],
+    ]);
+  });
+
+  it(`${BY_HAND_STALE_DAYS}日を過ぎたら、見直すよう知らせる`, async () => {
+    const at = async (today: string) => (await run([reg()], { today })).r.notes;
+    expect(await at("2027-01-23")).toEqual([]);
+    expect((await at("2027-01-24"))[0]).toContain(
+      "A党の一覧は、運営者が 2026-12-19 に見て登録したもので、35日を過ぎた",
+    );
+  });
+
+  it("古くなったおそれのある人を知らせる：会派の名前が党名と同じ人・登録のあとで議員になった人・ほかの党の一覧にも載った人", async () => {
+    const late = { ...membership("m1", "衆議院"), from: "2026-12-20" };
+    const named = { ...membership("m3", "参議院") };
+    const { r } = await run([reg()], {
+      memberships: [late, membership("m2", "衆議院"), named, membership("m5", "参議院")],
+      factions: [{ id: "f-a", name: "A党" } as Faction],
+    });
+    expect(r.notes).toEqual([
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、その後に載ったかもしれない議員がいる：架空 一郎（会派がA党）、試作 次郎（会派がA党）。A党の一覧を見直す",
+    ]);
+    // 見た日と同じ日に議員になった人は、一覧を見たときに載っていたはずなので出さない
+    const sameDay = { ...late, from: "2026-12-19" };
+    expect(
+      (await run([reg()], { memberships: [...MEMBERSHIPS.slice(1), sameDay] })).r.notes,
+    ).toEqual([]);
+    const other = await run([reg()], { memberships: [...MEMBERSHIPS.slice(1), late] });
+    expect(other.r.notes).toEqual([
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、その後に載ったかもしれない議員がいる：架空 一郎（登録のあとで議員になった）。A党の一覧を見直す",
+    ]);
+    const url = "https://example.com/b";
+    const b: PartySite = {
+      ...byHandSite,
+      id: "party-b",
+      slug: "b",
+      name: "B党",
+      byHand: undefined as never,
+      read: async (get) => {
+        await get(url);
+        return [{ url, house: null, rawUrl: url, members: [listed("見本 花子", null, "衆議院")] }];
+      },
+      leader: {
+        label: "役員",
+        read: async (get) => {
+          await get(url);
+          return { url, rawUrl: url, title: "代表", name: "党外 太郎", kana: null };
+        },
+      },
+    };
+    const both = await run([reg()], { sites: [byHandSite, b] });
+    expect(both.r.fallback).toBeNull();
+    expect(both.r.notes).toEqual([
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）と、ほかの党の一覧の両方に載るようになった議員がいる：見本 花子（B党）。A党の一覧を見直す",
+    ]);
+    // 次の晩も同じなら、くり返さない
+    const again = await run([reg()], { sites: [byHandSite, b], prev: both.r });
+    expect([again.r.fallback, again.r.notes]).toEqual([null, []]);
+    // 前回は片方だけに載っていた人が、もう片方にも載ったら出す
+    const onlyA = await run([reg()], { sites: [byHandSite, b], prev: (await run([reg()])).r });
+    expect(onlyA.r.notes).toEqual(both.r.notes);
+    const onlyB = {
+      ...both.r,
+      partyMemberships: both.r.partyMemberships.filter(
+        (pm) => pm.partyId !== "party-a" || pm.personId !== "m2",
+      ),
+    };
+    const joined = await run([reg({ checkedAt: "2026-12-20" })], {
+      sites: [byHandSite, b],
+      prev: onlyB,
+    });
+    expect(joined.r.notes[0]).toContain("両方に載るようになった議員がいる：見本 花子（B党）");
+    // 書き出す順は、党の並びのまま（登録した党が後ろにあっても）
+    const order = await run([reg()], { sites: [b, byHandSite] });
+    expect(order.r.parties.map((p) => p.id)).toEqual(["party-b", "party-a"]);
+    // 登録の人が議員でなくなったら知らせる（所属は、登録を直すまで続く）
+    const prev = (await run([reg()])).r;
+    const gone = MEMBERSHIPS.map((m) => (m.personId === "m2" ? { ...m, to: "2026-12-19" } : m));
+    const left = await run([reg()], { prev, memberships: gone });
+    expect(left.r.notes).toEqual([
+      "政党の所属：A党の一覧（2026-12-19 に運営者が見て登録）に、いまは議員でない人がいる：見本 花子。A党の一覧を見直す",
+    ]);
+    // 見直しても党の一覧に残っていれば、もう出さない
+    const seen = await run([reg({ checkedAt: "2026-12-20" })], { prev, memberships: gone });
+    expect([seen.r.fallback, seen.r.notes]).toEqual([null, []]);
+    // 取得した党には付けない
+    expect(both.r.parties.map((p) => p.listByHand)).toEqual([true, undefined]);
   });
 });

@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import {
   CuratedDeparture,
   CuratedHereditary,
+  CuratedPartyList,
   CuratedPdfText,
   CuratedSpeechSpeaker,
   FILE_SCHEMAS,
@@ -21,6 +22,7 @@ const schemas: Record<string, z.ZodType> = {
   ...FILE_SCHEMAS,
   "curated/departures/{id}.json": CuratedDeparture,
   "curated/hereditary/{id}.json": CuratedHereditary,
+  "curated/party-lists/{id}.json": CuratedPartyList,
   "curated/pdf-text/{file}.json": CuratedPdfText,
   "curated/speech-speaker/{id}.json": CuratedSpeechSpeaker,
 };

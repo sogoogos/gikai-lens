@@ -240,6 +240,8 @@ export function generateSampleDataset(): Dataset {
     officialUrl: s(`https://example.com/gikai-lens-sample/party-${k}`, "parties"),
     leader: s<Party["leader"]["value"]>(null, "parties"),
     memberListSourceIds: [SRC.partyLists],
+    // 最後の1党は、運営者が一覧を見て登録した党（決定事項44）の見本
+    ...(i === partyKeys.length - 1 ? { listByHand: true as const } : {}),
   }));
 
   const makeFactions = (chamberId: string, short: string, plan: FactionPlan[]): Faction[] =>

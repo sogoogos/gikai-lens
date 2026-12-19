@@ -47,3 +47,17 @@ export function asOfDate(note: string | undefined): string | null {
 export function withFormattedDates(text: string, formatDate: (iso: string) => string): string {
   return text.replace(/\d{4}-\d{2}-\d{2}/g, (d) => formatDate(d));
 }
+
+/**
+ * どの政党の一覧にも載っていない議員に添える文（決定事項33・44）。毎日確かめている党と、運営者が一覧を見て登録した党は、
+ * 確かめた日が違うので分けて書く。format は日付の書き方
+ */
+export function partyListCheckNote(
+  check: { date: string; parties: number; byHand: { name: string; date: string }[] },
+  format: (date: string) => string,
+): string {
+  return [
+    `${format(check.date)}に、${check.parties}党の所属国会議員の一覧で確かめました。`,
+    ...check.byHand.map((p) => `${p.name}の一覧は、${format(p.date)}に確かめました。`),
+  ].join("");
+}

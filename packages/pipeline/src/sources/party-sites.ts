@@ -77,6 +77,18 @@ export interface PartySite {
    * listPage は一覧のページの名前（リンク先から一覧を探せるように、出典の題名に書く）
    */
   citeTop?: { url: string; listPage: string };
+  /**
+   * 自動の取り込みで取得できない党（決定事項44）。サイトにはつながず、運営者がブラウザで見て登録した一覧
+   * （data/curated/party-lists/{id}.json）を使う。read と leader.read は使わない（取得できるようになって、この欄を消したときに使う）
+   */
+  byHand?: {
+    /** 取得できないと分かった日と、そのようす */
+    since: string;
+    reason: string;
+    /** 運営者が見るページ（出典のリンクにもなる） */
+    pages: Record<House, string>;
+    leaderUrl: string;
+  };
   /** 一覧を読む（ページの数は党による） */
   read: (get: GetText) => Promise<ListPage[]>;
   /** 代表者（党首）を読む。label は出典の題名に使うページの名前 */
@@ -117,6 +129,12 @@ const leaderOn = (
   read: async (get) => ({ url, rawUrl: url, ...parse(await get(url), url) }),
 });
 
+const KOMEI_PAGES: Record<House, string> = {
+  衆議院: "https://www.komei.or.jp/member/result/kokai:1/n:80/",
+  参議院: "https://www.komei.or.jp/member/result/kokai:2/n:80/",
+};
+const KOMEI_LEADER_URL = "https://www.komei.or.jp/about/outline/";
+
 export const PARTY_SITES: readonly PartySite[] = [
   {
     id: "party-inochi",
@@ -148,14 +166,15 @@ export const PARTY_SITES: readonly PartySite[] = [
         "利用規約は、私的使用などを除く複製を禁じ、リンクは一報をとしている。使うのは党名と代表者の氏名という事実だけで、文章・写真は使わない。リンクすることは、問い合わせのときに知らせた",
     },
     // 所属議員検索で、衆議院議員・参議院議員だけに絞った結果（80人ずつ表示）
-    read: perHouse(
-      {
-        衆議院: "https://www.komei.or.jp/member/result/kokai:1/n:80/",
-        参議院: "https://www.komei.or.jp/member/result/kokai:2/n:80/",
-      },
-      parseKomeiResult,
-    ),
-    leader: leaderOn("党概要", "https://www.komei.or.jp/about/outline/", parseKomeiLeader),
+    read: perHouse(KOMEI_PAGES, parseKomeiResult),
+    leader: leaderOn("党概要", KOMEI_LEADER_URL, parseKomeiLeader),
+    byHand: {
+      since: "2026-12-18",
+      reason:
+        "夜間の取り込み（GitHub Actions）からの取得に、2晩続けて HTTP 403 が返った（2026-12-18・19）",
+      pages: KOMEI_PAGES,
+      leaderUrl: KOMEI_LEADER_URL,
+    },
   },
   {
     id: "party-kokumin",

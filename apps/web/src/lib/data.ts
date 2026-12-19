@@ -193,17 +193,26 @@ export function partyHistoryOf(personId: string): PartyMembership[] {
 /**
  * どの政党の一覧にも載らない議員に添える、確かめた日と、確かめた政党の数。政党のデータがなければ null。
  * 確かめた日は、一覧の取得日のうち最も新しい日。一覧の取得日は、中身が前回と同じなら前回の日のままなので、
- * どの一覧もその日には今の中身だった（最も古い日にすると、その後に一覧から消えた人が、まだ載っていた日になる）
+ * どの一覧もその日には今の中身だった（最も古い日にすると、その後に一覧から消えた人が、まだ載っていた日になる）。
+ * 運営者が一覧を見て登録した党（決定事項44）は毎日は確かめていないので、これに入れず、党ごとに確かめた日を出す
  */
-export const partyListCheck: { date: string; parties: number } | null = partyDataPending
+const listDateOf = (parties: readonly Party[]): string | undefined =>
+  parties
+    .flatMap((p) => p.memberListSourceIds.map((id) => resolveSource(id).retrievedAt))
+    .sort()
+    .at(-1);
+export const partyListCheck: {
+  date: string;
+  parties: number;
+  byHand: { name: string; date: string }[];
+} | null = partyDataPending
   ? null
   : {
-      date:
-        ds.parties
-          .flatMap((p) => p.memberListSourceIds.map((id) => resolveSource(id).retrievedAt))
-          .sort()
-          .at(-1) ?? refDate,
-      parties: ds.parties.length,
+      date: listDateOf(ds.parties.filter((p) => !p.listByHand)) ?? refDate,
+      parties: ds.parties.filter((p) => !p.listByHand).length,
+      byHand: ds.parties
+        .filter((p) => p.listByHand)
+        .map((p) => ({ name: p.name, date: listDateOf([p]) ?? refDate })),
     };
 
 /** 政党の代表者が国会議員なら、その人（役職の kind: "party" から引く） */

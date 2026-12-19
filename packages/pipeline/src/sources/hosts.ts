@@ -27,8 +27,8 @@ export const SOURCE_HOSTS: readonly string[] = [
   NDL.host,
   // 令和2年国勢調査の町丁・字の名前。運営者が1回だけ取得する（pnpm data:fetch:estat-towns）。夜間の取り込みでは取得しない
   ESTAT_TOWNS.host,
-  // 政党の公式サイト（所属国会議員の一覧。決定事項33）。利用条件の問い合わせの返事がそろうまでは取得しない
-  ...PARTY_SITES.map((s) => s.host),
+  // 政党の公式サイト（所属国会議員の一覧。決定事項33）。運営者が見て登録する党（決定事項44）のサイトには、つながない
+  ...PARTY_SITES.filter((s) => !s.byHand).map((s) => s.host),
   // 都道府県の選挙管理委員会の、収支報告書の公表のページ（決定事項41）。運営者が起動する「政治資金の取り込み」だけが取得する
   ...PREF_FUNDS_HOSTS,
 ];

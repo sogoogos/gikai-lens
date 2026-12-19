@@ -44,6 +44,7 @@ import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts"
 import {
   confirmedBy,
   listedPeriodBy,
+  partyListCheckNote,
   servingConfirmedBy,
   withFormattedDates,
 } from "../../../../lib/notes.ts";
@@ -453,7 +454,7 @@ const breadcrumbs = [
               <>
                 どの政党の所属議員の一覧にも載っていません
                 <span class="sub small">
-                  （{formatDate(partyListCheck.date)}に、{partyListCheck.parties}党の所属国会議員の一覧で確かめました。
+                  （{partyListCheckNote(partyListCheck, formatDate)}
                   <a href={`${urls.parties()}#lists`}>確かめた一覧</a>）
                 </span>
               </>
