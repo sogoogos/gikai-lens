@@ -1,1 +1,280 @@
-[]
+[
+  {
+    "id": "party-inochi",
+    "slug": "inochi",
+    "name": "いのちの党",
+    "shortName": "いのち",
+    "colorToken": "c1",
+    "officialUrl": {
+      "value": "https://inochinoto.jp/",
+      "sourceId": "src-party-inochi"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "山本ジョージ"
+      },
+      "sourceId": "src-party-inochi-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-inochi"
+    ]
+  },
+  {
+    "id": "party-komei",
+    "slug": "komei",
+    "name": "公明党",
+    "shortName": "公明",
+    "colorToken": "c2",
+    "officialUrl": {
+      "value": "https://www.komei.or.jp/",
+      "sourceId": "src-party-komei-shugiin"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "岡本 三成"
+      },
+      "sourceId": "src-party-komei-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-komei-shugiin",
+      "src-party-komei-sangiin"
+    ],
+    "listByHand": true
+  },
+  {
+    "id": "party-kokumin",
+    "slug": "kokumin",
+    "name": "国民民主党",
+    "shortName": "国民",
+    "colorToken": "c3",
+    "officialUrl": {
+      "value": "https://new-kokumin.jp/",
+      "sourceId": "src-party-kokumin-shugiin"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "玉木 雄一郎"
+      },
+      "sourceId": "src-party-kokumin-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-kokumin-shugiin",
+      "src-party-kokumin-sangiin"
+    ]
+  },
+  {
+    "id": "party-sansei",
+    "slug": "sansei",
+    "name": "参政党",
+    "shortName": "参政",
+    "colorToken": "c4",
+    "officialUrl": {
+      "value": "https://sanseito.jp/",
+      "sourceId": "src-party-sansei"
+    },
+    "leader": {
+      "value": {
+        "title": "党代表",
+        "name": "神谷 宗幣"
+      },
+      "sourceId": "src-party-sansei-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-sansei"
+    ]
+  },
+  {
+    "id": "party-shamin",
+    "slug": "shamin",
+    "name": "社会民主党",
+    "shortName": "社民",
+    "colorToken": "c5",
+    "officialUrl": {
+      "value": "https://sdp.or.jp/",
+      "sourceId": "src-party-shamin"
+    },
+    "leader": {
+      "value": {
+        "title": "党首",
+        "name": "福島みずほ"
+      },
+      "sourceId": "src-party-shamin-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-shamin"
+    ]
+  },
+  {
+    "id": "party-jimin",
+    "slug": "jimin",
+    "name": "自由民主党",
+    "shortName": "自民",
+    "colorToken": "c6",
+    "officialUrl": {
+      "value": "https://www.jimin.jp/",
+      "sourceId": "src-party-jimin"
+    },
+    "leader": {
+      "value": {
+        "title": "総裁",
+        "name": "高市 早苗"
+      },
+      "sourceId": "src-party-jimin-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-jimin"
+    ]
+  },
+  {
+    "id": "party-mirai",
+    "slug": "mirai",
+    "name": "チームみらい",
+    "shortName": "みらい",
+    "colorToken": "c7",
+    "officialUrl": {
+      "value": "https://team-mir.ai/",
+      "sourceId": "src-party-mirai"
+    },
+    "leader": {
+      "value": {
+        "title": "党首",
+        "name": "安野 貴博"
+      },
+      "sourceId": "src-party-mirai-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-mirai"
+    ]
+  },
+  {
+    "id": "party-chudo",
+    "slug": "chudo",
+    "name": "中道改革連合",
+    "shortName": "中道",
+    "colorToken": "c8",
+    "officialUrl": {
+      "value": "https://craj.jp/",
+      "sourceId": "src-party-chudo"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "渡辺創"
+      },
+      "sourceId": "src-party-chudo-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-chudo"
+    ]
+  },
+  {
+    "id": "party-ishin",
+    "slug": "ishin",
+    "name": "日本維新の会",
+    "shortName": "維新",
+    "colorToken": "c9",
+    "officialUrl": {
+      "value": "https://o-ishin.jp/",
+      "sourceId": "src-party-ishin-shugiin"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "吉村 洋文"
+      },
+      "sourceId": "src-party-ishin-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-ishin-shugiin",
+      "src-party-ishin-sangiin"
+    ]
+  },
+  {
+    "id": "party-kyosan",
+    "slug": "kyosan",
+    "name": "日本共産党",
+    "shortName": "共産",
+    "colorToken": "c10",
+    "officialUrl": {
+      "value": "https://www.jcp.or.jp/",
+      "sourceId": "src-party-kyosan"
+    },
+    "leader": {
+      "value": {
+        "title": "幹部会委員長",
+        "name": "田村智子"
+      },
+      "sourceId": "src-party-kyosan-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-kyosan"
+    ]
+  },
+  {
+    "id": "party-hoshu",
+    "slug": "hoshu",
+    "name": "日本保守党",
+    "shortName": "保守",
+    "colorToken": "c11",
+    "officialUrl": {
+      "value": "https://hoshuto.jp/",
+      "sourceId": "src-party-hoshu"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "百田尚樹"
+      },
+      "sourceId": "src-party-hoshu-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-hoshu"
+    ]
+  },
+  {
+    "id": "party-minshu-kaikaku",
+    "slug": "minshu-kaikaku",
+    "name": "民主改革の会",
+    "shortName": "民主改革",
+    "colorToken": "c12",
+    "officialUrl": {
+      "value": "https://note.com/drp_japan2026",
+      "sourceId": "src-party-minshu-kaikaku"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "小川淳也"
+      },
+      "sourceId": "src-party-minshu-kaikaku-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-minshu-kaikaku"
+    ]
+  },
+  {
+    "id": "party-rikken",
+    "slug": "rikken",
+    "name": "立憲民主党",
+    "shortName": "立憲",
+    "colorToken": "c1",
+    "officialUrl": {
+      "value": "https://cdp-japan.jp/",
+      "sourceId": "src-party-rikken-shugiin"
+    },
+    "leader": {
+      "value": {
+        "title": "代表",
+        "name": "水岡俊一"
+      },
+      "sourceId": "src-party-rikken-leader"
+    },
+    "memberListSourceIds": [
+      "src-party-rikken-shugiin",
+      "src-party-rikken-sangiin"
+    ]
+  }
+]
