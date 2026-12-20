@@ -54,6 +54,8 @@ export interface ElectionsBuild {
   skipped: string[];
   /** 前回のデータにない回のうち、読めなかったので今回は載せないものと理由 */
   deferred: string[];
+  /** 前からある回より新しいのに、結果の表がまだ載っていない回（載るのを待つ） */
+  waiting: string[];
   problems: string[];
 }
 
@@ -77,8 +79,15 @@ const emptyBuild = (): ElectionsBuild => ({
   shugiinCandidates: [],
   skipped: [],
   deferred: [],
+  waiting: [],
   problems: [],
 });
+
+/** 1回分を、項目を落とさずに足す */
+function append(out: ElectionsBuild, part: ElectionsBuild): void {
+  for (const key of Object.keys(out) as (keyof ElectionsBuild)[])
+    (out[key] as unknown[]).push(...part[key]);
+}
 
 /** 回の ID（衆参と回次から決まる） */
 const electionIdOf = (chamber: ChamberKey, number: number) => election(chamber, number, "", "").id;
@@ -96,6 +105,11 @@ export async function buildElections(
     const index = await obtain(fetcher, repoRoot, SOUMU.index[chamber]);
     const pages = parseElectionIndex(decodePage(index.body), SOUMU.index[chamber], chamber);
     if (pages.length === 0) out.problems.push(`${chamber}：一覧ページに選挙が見つからない`);
+    /** 前からある回のうち、いちばん新しいもの */
+    const newestKnown = Math.max(
+      0,
+      ...pages.filter((p) => known?.has(electionIdOf(chamber, p.number))).map((p) => p.number),
+    );
     for (const p of pages) {
       // 前回のデータにない回（行われたばかりの選挙）が読めなくても、ほかの更新は止めない（決定事項47）。
       // 資料がそろっていない、名前の外字の書き起こしをまだ登録していないなど
@@ -113,12 +127,8 @@ export async function buildElections(
         out.deferred.push(...part.problems);
         continue;
       }
-      out.sources.push(...part.sources);
-      out.elections.push(...part.elections);
-      out.electionResults.push(...part.electionResults);
-      out.shugiinCandidates.push(...part.shugiinCandidates);
-      out.skipped.push(...part.skipped);
-      out.problems.push(...part.problems);
+      if (isNew && p.number > newestKnown) part.waiting.push(...part.skipped);
+      append(out, part);
     }
   }
   return out;

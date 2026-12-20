@@ -8,6 +8,7 @@
 import type { Committee, Faction, Membership, Person, Role, Source } from "@gikai-lens/schema";
 import { unregisteredHereditary } from "../curated/hereditary.ts";
 import { sourceIdsOf } from "../normalize/former-members.ts";
+import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 
 /** 前回のデータのうち、院ごとに引き継ぐもの */
 export interface PreviousData {
@@ -30,6 +31,31 @@ export interface Kept {
   expected: boolean;
   /** 理由のすべて（記録に出す） */
   details: string[];
+}
+
+/** 前回のデータのまま進んだ部分の知らせ方：notes は Pull Request の本文、fallbacks は夜間の取り込みを最後に失敗にするもの */
+export function keptReport(kept: Kept | null): { notes: string[]; fallbacks: string[] } {
+  if (!kept) return { notes: [], fallbacks: [] };
+  return { notes: [kept.message], fallbacks: kept.expected ? [] : [kept.message] };
+}
+
+/** 議員が前回のままの院があるとき、その議員と突き合わせるほかの手順をどう進めるか */
+export function planForKept(kept: { shugiin: boolean; sangiin: boolean }): {
+  /** 新しい選挙の結果を、まだ載せずに待つ院 */
+  holdElections: string[];
+  /** 衆議院の委員名簿を取得しない */
+  keepShugiinCommittees: boolean;
+  /** 政党のサイトを取得しない */
+  pauseParties: boolean;
+} {
+  return {
+    holdElections: [
+      ...(kept.shugiin ? [CHAMBER_IDS.shugiin] : []),
+      ...(kept.sangiin ? [CHAMBER_IDS.sangiin] : []),
+    ],
+    keepShugiinCommittees: kept.shugiin,
+    pauseParties: kept.shugiin,
+  };
 }
 
 const MAX_REASONS = 5;

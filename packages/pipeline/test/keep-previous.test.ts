@@ -8,7 +8,13 @@ import {
   KANTEI_HOST_INTERVAL,
 } from "../src/build/cabinet-roles.ts";
 import { buildElections, withoutNewElections } from "../src/build/elections.ts";
-import { type PreviousData, previousMembers, reasonText } from "../src/build/keep-previous.ts";
+import {
+  keptReport,
+  type PreviousData,
+  planForKept,
+  previousMembers,
+  reasonText,
+} from "../src/build/keep-previous.ts";
 import { pausedPartyLists } from "../src/build/party-memberships.ts";
 import { buildSangiinOrKeepPrevious, SANGIIN_HOST_INTERVAL } from "../src/build/sangiin.ts";
 import { buildShugiinCommitteesOrKeepPrevious } from "../src/build/shugiin-committees.ts";
@@ -18,6 +24,7 @@ import {
 } from "../src/build/shugiin-members.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import {
+  COMMITTEE_LIST_URL,
   FACTION_COUNTS_URL,
   memberListUrl,
   ShugiinUnavailableError,
@@ -53,12 +60,33 @@ describe("衆議院のサイトが、ページの中身を見せていないと�
     expect(() => shugiinPage(sjis(HIDDEN), "https://example.jp/a")).toThrow(
       ShugiinUnavailableError,
     );
-    // ふだんのページには、案内がコメントとして入っている
+    // ふだんのページにも、案内がコメントとして入っていることがある。コメントは除いて返す
     const usual = `<html><body><!--\n<p>${NOTICE}</p>\n-->${OLD_TABLE}</body></html>`;
-    expect(shugiinPage(sjis(usual), "https://example.jp/a")).toBe(usual);
+    expect(shugiinPage(sjis(usual), "https://example.jp/a")).toBe(
+      `<html><body>${OLD_TABLE}</body></html>`,
+    );
+  });
+
+  it("コメントがいくつあっても、あいだにある案内を見落とさない", () => {
+    const many = `<html><body><!-- ここから --><p>${NOTICE}</p><!-- ${OLD_TABLE} --></body></html>`;
+    expect(() => shugiinPage(sjis(many), "https://example.jp/a")).toThrow(ShugiinUnavailableError);
+  });
+
+  it("案内の言い回しが変わっても、コメントに残った前の表は返さない", () => {
+    const reworded = HIDDEN.replace("ご覧いただくことができません", "ご覧いただけません");
+    expect(shugiinPage(sjis(reworded), "https://example.jp/a")).not.toContain("架空党");
+  });
+
+  it("解散で見られなくなると分かっているのは、議員一覧・会派別の議員数・委員名簿の一覧だけ", () => {
+    const whole = (url: string) => new ShugiinUnavailableError(url).wholeSection;
+    for (const url of [memberListUrl(1), memberListUrl(10), FACTION_COUNTS_URL, COMMITTEE_LIST_URL])
+      expect(whole(url)).toBe(true);
+    expect(whole(PROFILE)).toBe(false);
+    expect(whole(COMMITTEE_LIST_URL.replace("list.htm", "iin_j0010.htm"))).toBe(false);
   });
 });
 
+const PROFILE = "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/001.html";
 const SHU = "kokkai-shugiin";
 const SAN = "kokkai-sangiin";
 const person = (id: string): Person =>
@@ -116,6 +144,7 @@ const PREV: PreviousData = {
   ] as Committee[],
   roles: [
     role("gicho", "m1", "chamber", SHU),
+    role("san-gicho", "m4", "chamber", SAN),
     role("iincho", "m2", "committee", "c-shu"),
     role("iin", "m1", "committee", "c-shu"),
     role("san-iincho", "m4", "committee", "c-san"),
@@ -125,6 +154,7 @@ const PREV: PreviousData = {
   sources: [
     "src-shugiin-kaiha",
     "src-shugiin-giin-list-1-20261001",
+    "src-gicho",
     "src-shugiin-iin-list",
     "src-sangiin-kaiha",
     "src-sangiin-iin-index-1",
@@ -150,6 +180,11 @@ const fetcherOf = (intervals: Record<string, number>, reply: (url: string) => Re
 };
 const missing = () => new Response("x", { status: 404 });
 const hidden = () => new Response(sjis(HIDDEN), { status: 200 });
+/** 議員が1人も載っていない一覧 */
+const LIST =
+  "<html><body>令和8年2月16日現在<table><tr><TD>氏名</TD><td>ふりがな</td><td>会派</td><td>選挙区</td><td>当選回数</td></tr></table></body></html>";
+const COUNTS = `<html><body><p>（　）内は女性議員で、内数です。</p><table><caption>令和8年2月16日現在</caption>
+<tr><td>甲党</td><td>甲</td><td>1（0）</td></tr><tr><td colspan="2">計</td><td>1（0）</td></tr></table></body></html>`;
 const shugiinCtx = {
   districts: [],
   elections: [],
@@ -177,12 +212,45 @@ describe("衆議院の議員を取り込めない晩", () => {
   });
 
   it("会派別の議員数のページだけが見せていないときも、同じ", async () => {
-    const list = `<html><body>令和8年2月16日現在<table><tr><TD>氏名</TD><td>ふりがな</td><td>会派</td><td>選挙区</td><td>当選回数</td></tr></table></body></html>`;
     const { fetcher } = fetcherOf(SHUGIIN_HOST_INTERVAL, (url) =>
-      url === FACTION_COUNTS_URL ? hidden() : new Response(sjis(list), { status: 200 }),
+      url === FACTION_COUNTS_URL ? hidden() : new Response(sjis(LIST), { status: 200 }),
     );
     const shu = await buildShugiinMembersOrKeepPrevious(fetcher, root(), shugiinCtx, PREV);
     expect(shu.kept?.expected).toBe(true);
+  });
+
+  it("一覧は読めても確かめに通らなければ、前回のまま進み、人が直すまで続くものとして知らせる", async () => {
+    // 選挙のあと、個別のページへのリンクがない一覧（議員を1人も読めない）
+    const { fetcher, urls } = fetcherOf(
+      SHUGIIN_HOST_INTERVAL,
+      (url) => new Response(sjis(url === FACTION_COUNTS_URL ? COUNTS : LIST), { status: 200 }),
+    );
+    const shu = await buildShugiinMembersOrKeepPrevious(fetcher, root(), shugiinCtx, PREV);
+    expect(urls).toHaveLength(11);
+    expect(shu.kept?.expected).toBe(false);
+    expect(shu.kept?.message).toContain("議員一覧の人数 0 と欠員 0 の合計が定数 1 と合わない");
+    expect(shu.people.map((p) => p.id)).toEqual(["m1", "m2"]);
+    // 前回のデータがなければ、問題をそのまま返す（書き出さずに止まる）
+    const first = await buildShugiinMembersOrKeepPrevious(fetcher, root(), shugiinCtx, null);
+    expect(first.kept).toBeNull();
+    expect(first.problems.length).toBeGreaterThan(0);
+  });
+
+  it("議員1人のプロフィールだけが見せていないときは、解散では説明が付かないので、失敗として知らせる", async () => {
+    const row = `<TR><TD><a href='${PROFILE}'>架空　一郎君</a></TD><TD>かくう　いちろう</TD><TD>甲</TD><TD>甲山1</TD><TD>1</TD></TR>`;
+    const { fetcher } = fetcherOf(SHUGIIN_HOST_INTERVAL, (url) => {
+      if (url === PROFILE) return hidden();
+      const html =
+        url === FACTION_COUNTS_URL
+          ? COUNTS
+          : url === memberListUrl(1)
+            ? LIST.replace("</table>", `${row}</table>`)
+            : LIST;
+      return new Response(sjis(html), { status: 200 });
+    });
+    const shu = await buildShugiinMembersOrKeepPrevious(fetcher, root(), shugiinCtx, PREV);
+    expect(shu.kept?.details).toEqual([expect.stringContaining(PROFILE)]);
+    expect(shu.kept?.expected).toBe(false);
   });
 
   it("取得の失敗などは、前回のまま進み、人が直すまで続くものとして知らせる", async () => {
@@ -228,6 +296,32 @@ describe("衆議院の委員会を取り込めない晩", () => {
     expect(iin.sources.map((s) => s.id)).toEqual(["src-shugiin-iin-list"]);
   });
 
+  it("名簿の人が議員一覧にいないなど、確かめに通らなければ、前回のまま進み、失敗として知らせる", async () => {
+    const cell = (s: string) => `<TD>${s}</TD>`;
+    const listHtml = `<H2>【常任委員会】</H2><UL><li><A HREF="iin_j0010.htm">内閣委員会</A></li></UL>`;
+    const roster = `<div>令和8年11月2日現在</div><H4>内閣委員会　委員名簿</H4>
+      <TABLE><TR><TH id="IIN.YAKUSHOKU">役職</TH></TR><TR>${["委員長", "居内　者君", "いない　もの", "甲"].map(cell).join("")}</TR></TABLE>
+      <TABLE><TR><TD class="td_1_1">委員</TD><TD>1名</TD><TD>（0名）</TD></TR><TR><TD class="td_1_1">委員長</TD><TD>1名</TD><TD>（0名）</TD></TR></TABLE>`;
+    const build = (rosterReply: () => Response) =>
+      buildShugiinCommitteesOrKeepPrevious(
+        fetcherOf(SHUGIIN_HOST_INTERVAL, (url) =>
+          url === COMMITTEE_LIST_URL ? new Response(sjis(listHtml)) : rosterReply(),
+        ).fetcher,
+        root(),
+        ctx,
+        PREV,
+        false,
+      );
+    const iin = await build(() => new Response(sjis(roster)));
+    expect(iin.kept?.expected).toBe(false);
+    expect(iin.kept?.details[0]).toContain("居内 者");
+    expect(iin.roles.map((r) => r.id)).toEqual(["iincho", "iin"]);
+    // 1つの委員会の名簿だけが見せていないのも、解散では説明が付かない
+    const one = await build(hidden);
+    expect(one.kept?.expected).toBe(false);
+    expect(one.kept?.details[0]).toContain("iin_j0010.htm");
+  });
+
   it("委員名簿だけが見せていないときは、今夜の一覧から外れた議員の役職を残さない", async () => {
     const { fetcher } = fetcherOf(SHUGIIN_HOST_INTERVAL, hidden);
     const memberships = [membership("m1", SHU), membership("m2", SHU, "2026-12-20")];
@@ -269,8 +363,29 @@ describe("参議院・内閣・政党", () => {
       PREV,
     );
     expect(cab.kept?.message).toContain("内閣の役職を取り込めなかった");
+    expect(cab.kept?.expected).toBe(false);
     expect(cab.roles.map((r) => r.id)).toEqual(["daijin"]);
     expect(cab.sources.map((s) => s.id)).toEqual(["src-daijin"]);
+  });
+
+  it("内閣の名簿に議員一覧にいない人がいても、前回の役職のまま進む", async () => {
+    const roster = (title: string) =>
+      `<html><head><title>${title} | 首相官邸</title></head><body>
+      <a href="/jp/1/meibo/fukudaijin.html">架空内閣 副大臣名簿</a><a href="/jp/1/meibo/seimukan.html">架空内閣 大臣政務官名簿</a><a href="/jp/1/meibo/sourihosakan.html">架空内閣 内閣総理大臣補佐官名簿</a>
+      <ul><li class="list-profile__item"><a class="list-profile__link" href="/x.html"><div class="list-profile__title">甲大臣</div><p class="list-profile__name"> 居内 者 <span class="list-profile__name--ruby">（いない もの）</span></p><p class="label label--default"> 衆議院 </p></a></li></ul></body></html>`;
+    const { fetcher } = fetcherOf(KANTEI_HOST_INTERVAL, (url) =>
+      /\/meibo\//.test(url)
+        ? new Response(roster("架空内閣 名簿"))
+        : new Response('<a href="/jp/1/meibo/index.html">閣僚等名簿</a>'),
+    );
+    const cab = await buildCabinetRolesOrKeepPrevious(
+      fetcher,
+      root(),
+      { people: PREV.people, memberships: PREV.memberships, prevRoles: PREV.roles },
+      PREV,
+    );
+    expect(cab.kept?.details[0]).toContain("居内 者");
+    expect(cab.roles.map((r) => r.id)).toEqual(["daijin", "seimukan"]);
   });
 
   it("政党は、衆議院の議員が前回のままの晩は前回のまま。議員でなくなった代表者の党の役職は残さない", () => {
@@ -295,7 +410,34 @@ describe("参議院・内閣・政党", () => {
 
   it("理由が多ければ、先の5件と残りの数だけを書く", () => {
     expect(reasonText(["a", "b"])).toBe("a / b");
+    expect(reasonText(["1", "2", "3", "4", "5"])).toBe("1 / 2 / 3 / 4 / 5");
     expect(reasonText(["1", "2", "3", "4", "5", "6", "7"])).toBe("1 / 2 / 3 / 4 / 5 / ほか2件");
+  });
+});
+
+describe("前回のまま進む晩の、知らせ方とほかの手順", () => {
+  const kept = (expected: boolean) => ({ message: "理由", expected, details: ["理由"] });
+  it("起こると分かっていることは本文だけ、ほかは夜間の取り込みを失敗にもする", () => {
+    expect(keptReport(null)).toEqual({ notes: [], fallbacks: [] });
+    expect(keptReport(kept(true))).toEqual({ notes: ["理由"], fallbacks: [] });
+    expect(keptReport(kept(false))).toEqual({ notes: ["理由"], fallbacks: ["理由"] });
+  });
+  it("新しい選挙の結果は、議員が前回のままの院だけ待つ。委員名簿と政党は、衆議院が前回のままのときだけ取得しない", () => {
+    expect(planForKept({ shugiin: false, sangiin: false })).toEqual({
+      holdElections: [],
+      keepShugiinCommittees: false,
+      pauseParties: false,
+    });
+    expect(planForKept({ shugiin: true, sangiin: false })).toEqual({
+      holdElections: [SHU],
+      keepShugiinCommittees: true,
+      pauseParties: true,
+    });
+    expect(planForKept({ shugiin: false, sangiin: true })).toEqual({
+      holdElections: [SAN],
+      keepShugiinCommittees: false,
+      pauseParties: false,
+    });
   });
 });
 
@@ -350,6 +492,11 @@ const VOTES = xlsx([
   ["今回", 100, 100],
 ]);
 
+const VOTES_MISMATCH = xlsx([
+  ["区分", "A党", "合計"],
+  ["今回", 100, 99],
+]);
+
 describe("選挙の結果", () => {
   const page = (body: string) =>
     new Response(`<html><head><meta charset="utf-8"></head><body>${body}</body></html>`);
@@ -374,8 +521,24 @@ describe("選挙の結果", () => {
     return new Response(new Blob([m?.[2] === "seats.xlsx" ? SEATS : VOTES]));
   };
   const intervals = { "www.soumu.go.jp": 1000 };
-  const build = (broken: (url: string) => boolean, known: ReadonlySet<string> | null) =>
-    buildElections(fetcherOf(intervals, reply(broken)).fetcher, root(), new Map(), known);
+  type Pick = (url: string) => boolean;
+  const build = (
+    broken: Pick,
+    known: ReadonlySet<string> | null,
+    /** 表へのリンクがまだないページ */
+    pageOnly: Pick = () => false,
+    /** 政党ごとの得票数が「合計」と合わない表 */
+    mismatched: Pick = () => false,
+  ) => {
+    const usual = reply(broken);
+    const answer = (url: string) =>
+      pageOnly(url)
+        ? page("令和8年7月20日執行（準備中）")
+        : mismatched(url)
+          ? new Response(new Blob([VOTES_MISMATCH]))
+          : usual(url);
+    return buildElections(fetcherOf(intervals, answer).fetcher, root(), new Map(), known);
+  };
 
   it("党派別の当選人数と得票数を、回ごとに読む（表が表計算のファイルでない回は取り込まない）", async () => {
     const el = await build(() => false, null);
@@ -396,6 +559,49 @@ describe("選挙の結果", () => {
       ]),
     );
     expect(el.skipped).toEqual([expect.stringContaining("第2回衆議院議員総選挙")]);
+    expect(el.sources.map((s) => s.id)).toEqual(
+      ["src-soumu-sangiin-4", "src-soumu-sangiin-3"].flatMap((id) => [
+        id,
+        `${id}-seats`,
+        `${id}-votes-pr`,
+        `${id}-votes-prefectural`,
+      ]),
+    );
+  });
+
+  it("前回のデータにない回も、読めれば取り込む", async () => {
+    const el = await build(() => false, new Set(["election-sangiin-3"]));
+    expect(el.elections.map((e) => e.id)).toEqual(["election-sangiin-4", "election-sangiin-3"]);
+    expect(el.deferred).toEqual([]);
+  });
+
+  it("前からある回より新しい回に表がまだなければ、知らせて待つ。古い回は知らせない", async () => {
+    const sangiinOnly = (xs: string[]) => xs.filter((x) => x.includes("参議院"));
+    const pageOnly = (url: string) => url.includes("sangiin4/index");
+    const el = await build(() => false, new Set(["election-sangiin-3"]), pageOnly);
+    expect(el.elections.map((e) => e.id)).toEqual(["election-sangiin-3"]);
+    expect(sangiinOnly(el.waiting)).toEqual([expect.stringContaining("第4回")]);
+    const older = await build(
+      () => false,
+      new Set(["election-sangiin-4"]),
+      (url) => url.includes("sangiin3/index"),
+    );
+    expect(sangiinOnly(older.waiting)).toEqual([]);
+    expect(older.skipped).toHaveLength(2);
+  });
+
+  it("前からある回の数が合わなくなったら、見送らずに問題として返す（書き出さずに止まる）", async () => {
+    const known = new Set(["election-sangiin-3", "election-sangiin-4"]);
+    const el = await build(
+      () => false,
+      known,
+      () => false,
+      (url) => url.includes("sangiin3/pr.xlsx"),
+    );
+    expect(el.problems).toEqual([
+      expect.stringMatching(/^第3回参議院議員通常選挙：.*得票数の合計/),
+    ]);
+    expect(el.deferred).toEqual([]);
   });
 
   it("前回のデータにない回が読めなければ、その回だけ載せずに進む", async () => {

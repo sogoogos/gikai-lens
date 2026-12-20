@@ -38,7 +38,7 @@ import { Source } from "@gikai-lens/schema";
 import { buildCabinetRolesOrKeepPrevious, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
 import { buildElections, withoutNewElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
-import type { Kept } from "../build/keep-previous.ts";
+import { type Kept, keptReport, planForKept } from "../build/keep-previous.ts";
 import { buildPartyListsOrKeepPrevious, pausedPartyLists } from "../build/party-memberships.ts";
 import {
   buildSangiinOrKeepPrevious,
@@ -215,8 +215,9 @@ const check = (ok: boolean, message: string) => {
  */
 const reportKept = (kept: Kept | null) => {
   if (!kept) return;
-  reviewNotes.push(kept.message);
-  if (!kept.expected) fallbacks.push(kept.message);
+  const report = keptReport(kept);
+  reviewNotes.push(...report.notes);
+  fallbacks.push(...report.fallbacks);
   console.log("  ！ 前回のデータのまま進む。理由：");
   for (const d of kept.details) console.log(`    - ${d}`);
 };
@@ -607,6 +608,8 @@ for (const d of el.deferred) {
   fallbacks.push(message);
   console.log(`  ！ ${message}`);
 }
+for (const w of el.waiting)
+  reviewNotes.push(`新しい選挙の結果の表がまだ載っていないので、載るのを待つ：${w}`);
 /** 議員が前回のままの院は、新しい選挙の結果も載せずに待つ（議員の一覧と一緒に替える） */
 const holdNewElections = (chamberId: string) => {
   const held = withoutNewElections(el, chamberId, knownElections ?? new Set());
@@ -668,7 +671,7 @@ const shu = await buildShugiinMembersOrKeepPrevious(
 reportKept(shu.kept);
 for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
-  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`,
+  `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、${shu.kept ? "前回のデータのまま" : `新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`}`,
 );
 
 // 8b. 参議院の議員・会派と、委員会・調査会・審査会（参議院のウェブサイト。決定事項32）
@@ -706,8 +709,11 @@ const san = !sangiinNow
       prevDs ? prevForSangiin : null,
     );
 reportKept(san.kept);
-if (prevDs && shu.kept) holdNewElections(CHAMBER_IDS.shugiin);
-if (prevDs && (san.kept || !sangiinNow)) holdNewElections(CHAMBER_IDS.sangiin);
+const plan = planForKept({
+  shugiin: shu.kept !== null,
+  sangiin: san.kept !== null || !sangiinNow,
+});
+if (prevDs) for (const chamberId of plan.holdElections) holdNewElections(chamberId);
 for (const p of san.members.problems) problems.push(`参議院：${p}`);
 for (const p of san.committees.problems) problems.push(`参議院の委員会：${p}`);
 {
@@ -834,7 +840,7 @@ const iin = await buildShugiinCommitteesOrKeepPrevious(
   repoRoot,
   { people: shugiinPeople, memberships: shugiinAll, prevRoles: prevDs?.roles ?? [] },
   prevDs ?? null,
-  shu.kept !== null,
+  plan.keepShugiinCommittees,
 );
 reportKept(iin.kept);
 reviewNotes.push(...iin.notes);
@@ -928,7 +934,7 @@ const prevParty = prevDs
       roles: prevDs.roles,
     }
   : null;
-const party = shu.kept
+const party = plan.pauseParties
   ? pausedPartyLists(prevParty, allMemberships)
   : await buildPartyListsOrKeepPrevious(
       fetcher,

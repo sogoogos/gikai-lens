@@ -101,7 +101,7 @@ export async function buildShugiinCommitteesOrKeepPrevious(
   } catch (e) {
     if (!previous) throw e;
     details = [errorText(e)];
-    expected = e instanceof ShugiinUnavailableError;
+    expected = e instanceof ShugiinUnavailableError && e.wholeSection;
   }
   return keep({
     message: `${expected ? "衆議院のサイトが、委員名簿をいまは見せていない" : "衆議院の委員会を取り込めなかった"}ので、衆議院の委員会と委員会の役職は前回のデータのままにした：${reasonText(details)}`,

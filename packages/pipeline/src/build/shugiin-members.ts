@@ -188,7 +188,7 @@ export async function buildShugiinMembersOrKeepPrevious(
   } catch (e) {
     if (!previous) throw e;
     details = [errorText(e)];
-    expected = e instanceof ShugiinUnavailableError;
+    expected = e instanceof ShugiinUnavailableError && e.wholeSection;
   }
   const p = previousMembers(previous, CHAMBER_IDS.shugiin, "src-shugiin-");
   return {
