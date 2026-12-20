@@ -28,7 +28,6 @@ import {
   type ShugiinMembers,
 } from "../normalize/shugiin-members.ts";
 import {
-  decodeShiftJis,
   type ElectedTerm,
   FACTION_COUNTS_URL,
   type ListedMember,
@@ -39,11 +38,20 @@ import {
   parseMemberList,
   parseProfile,
   SHUGIIN_SITE,
+  ShugiinUnavailableError,
+  shugiinPage,
 } from "../sources/shugiin.ts";
+import {
+  errorText,
+  type Kept,
+  type PreviousData,
+  previousMembers,
+  reasonText,
+} from "./keep-previous.ts";
 
 /**
  * 会派名 → URL 用の名前（略称の読みを外務省ヘボン式で。長音は書かない）。
- * 新しい会派ができたら、ここに足すまで取り込みは止まる（URL を恒久的に保つため、自動では決めない）
+ * 新しい会派ができたら、ここに足すまで衆議院は前回のデータのままになる（URL を恒久的に保つため、自動では決めない）
  */
 export const SHUGIIN_FACTION_SLUGS: Record<string, string> = {
   "自由民主党・無所属の会": "jimin",
@@ -128,31 +136,87 @@ export function previousElectedTerms(
 /** fetcher に設定する、衆議院のサイトへの間隔 */
 export const SHUGIIN_HOST_INTERVAL = { [SHUGIIN_SITE.host]: SHUGIIN_SITE.minIntervalMs };
 
+/** 衆議院のサイトへの間隔が、決めた長さより短ければ止める（決定事項19） */
+export function checkShugiinInterval(fetcher: PoliteFetcher): void {
+  if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
+    throw new Error(`衆議院のサイトへの間隔が ${SHUGIIN_SITE.minIntervalMs} ミリ秒より短い`);
+}
+
+export interface ShugiinMembersContext {
+  districts: District[];
+  elections: Election[];
+  prev: {
+    /** 発番済みの人の ID の最大の番号（manifest。前回のデータがなければ 0） */
+    lastPersonNumber: number;
+    people: Person[];
+    memberships: Membership[];
+    factions: Faction[];
+    sources: Source[];
+    roles: Role[];
+  };
+  /** 今日（YYYY-MM-DD） */
+  today: string;
+  /** 議員プロフィールを全員分読み直す（読み取りのルールを変えたときなど。同じ日に取得済みの原本があればそれを使う） */
+  allProfiles?: boolean;
+  /** マージ前の夜間のデータ（議員プロフィールが変わった議員などを、今夜も取り直すため。#45） */
+  pending?: PendingNightly;
+}
+
+export type ShugiinMembersBuild = ShugiinMembers & {
+  fetched: number;
+  reusedProfiles: number;
+  pendingProfiles: number;
+};
+
+/**
+ * 衆議院の議員と会派を取り込む。ページが見られない（解散中など）・取得や読み取りに失敗した・確かめに通らないときは、
+ * 衆議院の分だけ前回のデータのまま進む（決定事項47）。前回のデータがなければ（初めて作るとき）、これまでどおり止める
+ */
+export async function buildShugiinMembersOrKeepPrevious(
+  fetcher: PoliteFetcher,
+  repoRoot: string,
+  ctx: ShugiinMembersContext,
+  previous: PreviousData | null,
+): Promise<ShugiinMembersBuild & { kept: Kept | null }> {
+  checkShugiinInterval(fetcher);
+  let details: string[];
+  let expected = false;
+  try {
+    const built = await buildShugiinMembersFromSite(fetcher, repoRoot, ctx);
+    if (!previous || built.problems.length === 0) return { ...built, kept: null };
+    details = built.problems;
+  } catch (e) {
+    if (!previous) throw e;
+    details = [errorText(e)];
+    expected = e instanceof ShugiinUnavailableError && e.wholeSection;
+  }
+  const p = previousMembers(previous, CHAMBER_IDS.shugiin, "src-shugiin-");
+  return {
+    ...p,
+    departed: [],
+    lastPersonNumber: ctx.prev.lastPersonNumber,
+    problems: [],
+    fetched: 0,
+    reusedProfiles: 0,
+    pendingProfiles: 0,
+    kept: {
+      message: `${
+        expected
+          ? "衆議院のサイトが、議員一覧などをいまは見せていない（解散すると、選挙のあとの国会の召集のころまで見られなくなる。これまでは1か月ほど）ので"
+          : "衆議院の議員と会派を取り込めなかったので"
+      }、衆議院の議員・会派・委員会と、政党への所属は、前回のデータのまま（衆議院議員 ${p.memberships.length}人）にした：${reasonText(details)}`,
+      expected,
+      details,
+    },
+  };
+}
+
 export async function buildShugiinMembersFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
-  ctx: {
-    districts: District[];
-    elections: Election[];
-    prev: {
-      /** 発番済みの人の ID の最大の番号（manifest。前回のデータがなければ 0） */
-      lastPersonNumber: number;
-      people: Person[];
-      memberships: Membership[];
-      factions: Faction[];
-      sources: Source[];
-      roles: Role[];
-    };
-    /** 今日（YYYY-MM-DD） */
-    today: string;
-    /** 議員プロフィールを全員分読み直す（読み取りのルールを変えたときなど。同じ日に取得済みの原本があればそれを使う） */
-    allProfiles?: boolean;
-    /** マージ前の夜間のデータ（議員プロフィールが変わった議員などを、今夜も取り直すため。#45） */
-    pending?: PendingNightly;
-  },
-): Promise<ShugiinMembers & { fetched: number; reusedProfiles: number; pendingProfiles: number }> {
-  if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
-    throw new Error(`衆議院のサイトへの間隔が ${SHUGIIN_SITE.minIntervalMs} ミリ秒より短い`);
+  ctx: ShugiinMembersContext,
+): Promise<ShugiinMembersBuild> {
+  checkShugiinInterval(fetcher);
   let fetched = 0;
   const get = async (url: string) => {
     const o = await obtain(fetcher, repoRoot, url);
@@ -174,13 +238,13 @@ export async function buildShugiinMembersFromSite(
   for (let page = 1; page <= MEMBER_LIST_PAGES; page++) {
     const url = memberListUrl(page);
     const o = await get(url);
-    lists.push(fetchedPage(url, o, parseMemberList(decodeShiftJis(o.body), url)));
+    lists.push(fetchedPage(url, o, parseMemberList(shugiinPage(o.body, url), url)));
   }
   const fco = await get(FACTION_COUNTS_URL);
   const factionCounts = fetchedPage(
     FACTION_COUNTS_URL,
     fco,
-    parseFactionCounts(decodeShiftJis(fco.body)),
+    parseFactionCounts(shugiinPage(fco.body, FACTION_COUNTS_URL)),
   );
 
   // 前回のデータから作れる議員プロフィール（一覧の内容が前回と同じで、今日が取得し直す日でない議員）
@@ -260,7 +324,7 @@ export async function buildShugiinMembersFromSite(
     const o = await get(m.profileUrl);
     profiles.set(
       m.profileUrl,
-      fetchedPage(m.profileUrl, o, parseProfile(decodeShiftJis(o.body), m.profileUrl)),
+      fetchedPage(m.profileUrl, o, parseProfile(shugiinPage(o.body, m.profileUrl), m.profileUrl)),
     );
   }
 

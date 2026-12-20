@@ -5,20 +5,29 @@
 import type { Membership, Person, Role } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import { buildShugiinCommittees, type ShugiinCommittees } from "../normalize/shugiin-committees.ts";
 import type { Fetched } from "../normalize/shugiin-members.ts";
 import {
   COMMITTEE_LIST_URL,
   type CommitteeRoster,
-  decodeShiftJis,
   parseCommitteeList,
   parseCommitteeRoster,
-  SHUGIIN_SITE,
+  ShugiinUnavailableError,
+  shugiinPage,
 } from "../sources/shugiin.ts";
+import {
+  errorText,
+  type Kept,
+  type PreviousData,
+  previousCommittees,
+  reasonText,
+} from "./keep-previous.ts";
+import { checkShugiinInterval } from "./shugiin-members.ts";
 
 /**
  * 委員会の名前 → 読みがな（URL 用の名前のもと。外務省ヘボン式に直す。長音は書かない）。
- * 新しい委員会ができたら、ここに足すまで取り込みは止まる（URL を恒久的に保つため、自動では決めない）。
+ * 新しい委員会ができたら、ここに足すまで委員会は前回のデータのままになる（URL を恒久的に保つため、自動では決めない）。
  * 長い名前の特別委員会は、主な語だけにする
  */
 export const SHUGIIN_COMMITTEE_READINGS: Record<string, string> = {
@@ -51,13 +60,62 @@ export const SHUGIIN_COMMITTEE_READINGS: Record<string, string> = {
   政治倫理審査会: "せいじ りんり しんさかい",
 };
 
+interface ShugiinCommitteesContext {
+  people: Person[];
+  memberships: Membership[];
+  prevRoles: Role[];
+}
+
+/**
+ * 衆議院の委員会と委員会の役職を取り込む。議員が前回のままの晩（membersKept）は、名簿の人と議員が合わなくなるので
+ * 取得せず、前回のデータのまま進む。ページが見られない・失敗した・確かめに通らないときも同じ（決定事項47）
+ */
+export async function buildShugiinCommitteesOrKeepPrevious(
+  fetcher: PoliteFetcher,
+  repoRoot: string,
+  ctx: ShugiinCommitteesContext,
+  previous: PreviousData | null,
+  membersKept: boolean,
+): Promise<ShugiinCommittees & { fetched: number; kept: Kept | null }> {
+  checkShugiinInterval(fetcher);
+  const keep = (kept: Kept | null) => ({
+    ...previousCommittees(
+      previous ?? { committees: [], roles: [], sources: [] },
+      ctx.memberships,
+      CHAMBER_IDS.shugiin,
+      "src-shugiin-iin-",
+    ),
+    notes: [],
+    problems: [],
+    fetched: 0,
+    kept,
+  });
+  // 理由は、議員の手順で知らせてある
+  if (previous && membersKept) return keep(null);
+  let details: string[];
+  let expected = false;
+  try {
+    const built = await buildShugiinCommitteesFromSite(fetcher, repoRoot, ctx);
+    if (!previous || built.problems.length === 0) return { ...built, kept: null };
+    details = built.problems;
+  } catch (e) {
+    if (!previous) throw e;
+    details = [errorText(e)];
+    expected = e instanceof ShugiinUnavailableError && e.wholeSection;
+  }
+  return keep({
+    message: `${expected ? "衆議院のサイトが、委員名簿をいまは見せていない" : "衆議院の委員会を取り込めなかった"}ので、衆議院の委員会と委員会の役職は前回のデータのままにした：${reasonText(details)}`,
+    expected,
+    details,
+  });
+}
+
 export async function buildShugiinCommitteesFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
-  ctx: { people: Person[]; memberships: Membership[]; prevRoles: Role[] },
+  ctx: ShugiinCommitteesContext,
 ): Promise<ShugiinCommittees & { fetched: number }> {
-  if (fetcher.intervalFor(SHUGIIN_SITE.host) < SHUGIIN_SITE.minIntervalMs)
-    throw new Error(`衆議院のサイトへの間隔が ${SHUGIIN_SITE.minIntervalMs} ミリ秒より短い`);
+  checkShugiinInterval(fetcher);
   let fetched = 0;
   const get = async (url: string) => {
     const o = await obtain(fetcher, repoRoot, url);
@@ -66,13 +124,13 @@ export async function buildShugiinCommitteesFromSite(
   };
 
   const lo = await get(COMMITTEE_LIST_URL);
-  const listed = parseCommitteeList(decodeShiftJis(lo.body), COMMITTEE_LIST_URL);
+  const listed = parseCommitteeList(shugiinPage(lo.body, COMMITTEE_LIST_URL), COMMITTEE_LIST_URL);
   const rosters = new Map<string, Fetched<CommitteeRoster>>();
   for (const c of listed) {
     const o = await get(c.url);
     rosters.set(c.url, {
       url: c.url,
-      parsed: parseCommitteeRoster(decodeShiftJis(o.body), c.url),
+      parsed: parseCommitteeRoster(shugiinPage(o.body, c.url), c.url),
       raw: o.snapshot,
       retrievedOn: o.retrievedOn,
     });

@@ -6,6 +6,7 @@ import type { District, Election } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildSangiinFromSite,
+  buildSangiinOrKeepPrevious,
   jstHour,
   previousCouncillorProfile,
   previousSangiin,
@@ -23,9 +24,11 @@ import {
 } from "../src/normalize/sangiin-members.ts";
 import type { Fetched } from "../src/normalize/shugiin-members.ts";
 import {
+  COMMITTEE_INDEX_URLS,
   type CouncillorProfile,
   findMemberPages,
   listedName,
+  MEMBER_INDEX_URL,
   parseCommitteeIndex,
   parseCouncilIndex,
   parseCouncillorFactionCounts,
@@ -754,5 +757,78 @@ describe("参議院のサイトへの取得そのものも、夜間だけにす�
       buildSangiinFromSite(fetcher, root, { ...ctx, now: () => new Date("2026-12-09T18:17:00Z") }),
     ).rejects.toThrow();
     expect(calls).toBeGreaterThan(0);
+  });
+});
+
+describe("参議院のページは読めても、確かめに通らない晩（決定事項47）", () => {
+  const ROSTER_DIR = `${O}/japanese/joho1/kousei/konkokkai/current/list`;
+  const rosterLink = (n: string) => `<a href="${ROSTER_DIR}/l${n}.htm">委員名簿</a>`;
+  const box = (name: string, n: string) =>
+    `<details><summary>${name}</summary>${rosterLink(n)}</details>`;
+  const NAMES: Record<string, string> = {
+    "0063": "内閣委員会",
+    "0804": "国際問題に関する調査会",
+    "0905": "憲法審査会",
+    "0906": "政治倫理審査会",
+  };
+  const pages: Record<string, string> = {
+    [MEMBER_INDEX_URL]: index,
+    [GIIN]: list,
+    [GIIN.replace("giin.htm", "giinsu.htm")]: factionCounts,
+    [`${O}/japanese/joho1/kousei/giin/kaiha/kaiha222.htm`]: factionNames,
+    [GIIN.replace("giin.htm", "yakuin.htm")]: officers,
+    [COMMITTEE_INDEX_URLS.committees]: `<h2>常任委員会</h2>${box("内閣委員会", "0063")}`,
+    [COMMITTEE_INDEX_URLS.research]: box("国際問題に関する調査会", "0804"),
+    [COMMITTEE_INDEX_URLS.constitution]: rosterLink("0905"),
+    [COMMITTEE_INDEX_URLS.ethics]: rosterLink("0906"),
+  };
+  const answer = (url: string) => {
+    const id = /profile\/(\d+)\.htm$/.exec(url)?.[1];
+    const name = NAMES[/\/l(\d+)\.htm$/.exec(url)?.[1] ?? ""];
+    const roster = `<h3>参議院${name}</h3><p>令和8年12月8日現在</p><table summary="参議院${name}名簿">
+<tr><th>役職</th><th>氏名</th><th>会派（略称）</th><th>&nbsp;</th></tr>
+<tr><td>委員長</td><td><a href="../../../giin/profile/9000001.htm">架空　　一郎</a></td><td>（架空）</td><td>&nbsp;</td></tr></table>`;
+    return new Response(pages[url] ?? (id ? (profiles[id] ?? "") : roster));
+  };
+
+  it("会派の URL 用の名前が決まっていないなどの問題があれば、参議院だけ前回のまま進み、失敗として知らせる", async () => {
+    const fetcher = new PoliteFetcher({
+      hostIntervalsMs: SANGIIN_HOST_INTERVAL,
+      sleepImpl: async () => {},
+      retries: 0,
+      fetchImpl: (async (u: string | URL | Request) =>
+        answer(String(u instanceof Request ? u.url : u))) as typeof fetch,
+    });
+    const previous = {
+      people: [],
+      memberships: [],
+      factions: [{ id: "sangiin-mae", chamberId: "kokkai-sangiin", sourceId: "src-sangiin-x" }],
+      committees: [],
+      roles: [],
+      sources: [],
+    } as unknown as Parameters<typeof buildSangiinOrKeepPrevious>[3];
+    const ctx = {
+      districts,
+      elections,
+      prev: {
+        lastPersonNumber: 0,
+        people: [],
+        memberships: [],
+        factions: [],
+        sources: [],
+        roles: [],
+      },
+      today: "2026-12-10",
+      now: () => new Date("2026-12-09T18:17:00Z"),
+    };
+    const root = () => mkdtempSync(join(tmpdir(), "sangiin-keep-"));
+    const san = await buildSangiinOrKeepPrevious(fetcher, root(), ctx, previous);
+    expect(san.kept?.expected).toBe(false);
+    expect(san.kept?.details.join()).toContain("架空党・無所属の会");
+    expect(san.members.factions.map((f) => f.id)).toEqual(["sangiin-mae"]);
+    // 前回のデータがなければ、問題をそのまま返す（書き出さずに止まる）
+    const first = await buildSangiinOrKeepPrevious(fetcher, root(), ctx, null);
+    expect(first.kept).toBeNull();
+    expect(first.members.problems.length).toBeGreaterThan(0);
   });
 });

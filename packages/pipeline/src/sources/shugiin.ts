@@ -37,6 +37,36 @@ export function decodeShiftJis(body: Uint8Array): string {
   return new TextDecoder("shift_jis", { fatal: true }).decode(body);
 }
 
+/** 解散から選挙のあとの国会の召集のころまで、議員一覧などのページに出る案内 */
+const UNAVAILABLE_TEXT = "こちらの情報はご覧いただくことができません";
+
+/** 衆議院のサイトが、ページの中身をいまは見せていない */
+export class ShugiinUnavailableError extends Error {
+  /**
+   * 解散のときに見られなくなると分かっているページ（議員一覧・会派別の議員数・委員名簿の一覧）か。
+   * 議員1人のプロフィールや1つの委員会の名簿だけが見られないのは、解散では説明が付かない
+   */
+  readonly wholeSection: boolean;
+  constructor(url: string) {
+    super(`「ご覧いただくことができません」と案内されている: ${url}`);
+    this.wholeSection =
+      url === FACTION_COUNTS_URL ||
+      url === COMMITTEE_LIST_URL ||
+      Array.from({ length: MEMBER_LIST_PAGES }, (_, i) => memberListUrl(i + 1)).includes(url);
+  }
+}
+
+/**
+ * ページの文字を、コメントを除いて読む。「ご覧いただくことができません」と案内しているページなら、中身を返さずに知らせる。
+ * 案内は、ふだんのページにもコメントとして入っていることがあり、見られないあいだは、前の表や一覧がコメントの中に残る。
+ * コメントを除くのは、どちらも取り違えないため（案内の言い回しが変わっても、古い表を読まない）
+ */
+export function shugiinPage(body: Uint8Array, url: string): string {
+  const html = decodeShiftJis(body).replace(/<!--[\s\S]*?-->/g, "");
+  if (cellText(html).includes(UNAVAILABLE_TEXT)) throw new ShugiinUnavailableError(url);
+  return html;
+}
+
 /** 全角・半角の空白をまとめて半角1つに */
 const squeeze = (s: string) => s.replace(/[\s　]+/g, " ").trim();
 

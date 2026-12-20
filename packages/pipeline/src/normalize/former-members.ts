@@ -6,7 +6,8 @@
  *   公式の資料で日が分かったら、運営者が登録したもの（data/curated/departures/）で置き換える
  * - 議員でなくなった理由は記録しない
  * - 議員一覧は中身が入れ替わるので、元議員の値の出典は、載っていたときの版を別の記録として残す
- * - 一度に多くの議員が外れた（解散・任期満了）、新しく載った人と同じ人かもしれない、のどちらかなら止める（人が確かめる）
+ * - 一度に多くの議員が外れたら（選挙のあとなど）、その院は前回のデータのまま進む（決定事項47）。新しく載った人と
+ *   同じ人かもしれないときは、取り込みを止める（どちらも人が確かめる）
  */
 import type { CuratedDeparture, Membership, Person, Source } from "@gikai-lens/schema";
 import { unregisteredHereditary } from "../curated/hereditary.ts";
@@ -14,7 +15,7 @@ import { dayBefore } from "../util/date.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
 /**
- * 一度に一覧から外れてよい、院ごとの人数。これを超えたら、解散・任期満了などとみて止める
+ * 一度に一覧から外れてよい、院ごとの人数。これを超えたら、選挙のあとなどとみて、その院は前回のデータのまま進む
  * （選挙のあとの在職の切り替えは、まだ作っていない）
  */
 export const MAX_DEPARTURES = 10;

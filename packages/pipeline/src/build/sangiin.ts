@@ -5,7 +5,6 @@
  */
 import { electedYearsOf } from "@gikai-lens/core";
 import type {
-  Committee,
   District,
   Election,
   Faction,
@@ -16,7 +15,6 @@ import type {
 } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
-import { sourceIdsOf } from "../normalize/former-members.ts";
 import { sameContent } from "../normalize/kokkai-dataset.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import { buildSangiinCommittees, type SangiinCommittees } from "../normalize/sangiin-committees.ts";
@@ -46,11 +44,19 @@ import {
   parseResearchIndex,
   SANGIIN_SITE,
 } from "../sources/sangiin.ts";
+import {
+  errorText,
+  type Kept,
+  type PreviousData,
+  previousCommittees,
+  previousMembers,
+  reasonText,
+} from "./keep-previous.ts";
 import { type PendingNightly, profileDue } from "./shugiin-members.ts";
 
 /**
  * 会派名 → URL 用の名前（略称の読みを外務省ヘボン式で。長音は書かない）。
- * 新しい会派ができたら、ここに足すまで取り込みは止まる（URL を恒久的に保つため、自動では決めない）
+ * 新しい会派ができたら、ここに足すまで参議院は前回のデータのままになる（URL を恒久的に保つため、自動では決めない）
  */
 export const SANGIIN_FACTION_SLUGS: Record<string, string> = {
   "自由民主党・無所属の会": "jimin",
@@ -69,7 +75,7 @@ export const SANGIIN_FACTION_SLUGS: Record<string, string> = {
 
 /**
  * 委員会・調査会・審査会の名前 → 読みがな（URL 用の名前のもと。外務省ヘボン式に直す。長音は書かない）。
- * 新しい委員会ができたら、ここに足すまで取り込みは止まる。長い名前の特別委員会・調査会は、主な語だけにする
+ * 新しい委員会ができたら、ここに足すまで参議院は前回のデータのままになる。長い名前の特別委員会・調査会は、主な語だけにする
  */
 export const SANGIIN_COMMITTEE_READINGS: Record<string, string> = {
   内閣委員会: "ないかく",
@@ -153,6 +159,19 @@ export function previousCouncillorProfile(
   };
 }
 
+/** 参議院のサイトへの間隔が、決めた長さより短ければ止める（決定事項32） */
+function checkSangiinInterval(fetcher: PoliteFetcher): void {
+  if (fetcher.intervalFor(SANGIIN_SITE.host) < SANGIIN_SITE.minIntervalMs)
+    throw new Error(`参議院のサイトへの間隔が ${SANGIIN_SITE.minIntervalMs} ミリ秒より短い`);
+}
+
+export interface SangiinBuild {
+  members: SangiinMembers;
+  committees: SangiinCommittees;
+  fetched: number;
+  reusedProfiles: number;
+}
+
 export async function buildSangiinFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
@@ -174,14 +193,8 @@ export async function buildSangiinFromSite(
     /** いまの時刻（取得してよい時間帯の確かめに使う。テスト用） */
     now?: () => Date;
   },
-): Promise<{
-  members: SangiinMembers;
-  committees: SangiinCommittees;
-  fetched: number;
-  reusedProfiles: number;
-}> {
-  if (fetcher.intervalFor(SANGIIN_SITE.host) < SANGIIN_SITE.minIntervalMs)
-    throw new Error(`参議院のサイトへの間隔が ${SANGIIN_SITE.minIntervalMs} ミリ秒より短い`);
+): Promise<SangiinBuild> {
+  checkSangiinInterval(fetcher);
   let fetched = 0;
   // 取得する（ネットにつなぐ）ときは、そのつど日本時間の夜間か確かめる。取得済みの原本を読むだけなら、いつでもよい（決定事項32）
   const now = ctx.now ?? (() => new Date());
@@ -334,50 +347,57 @@ export function sangiinFetchAllowed(now: Date): boolean {
 }
 
 /**
- * 取得してよい時間帯の外では、参議院は取得せず、前回のデータ（参議院の議員・会派・院と委員会の役職・委員会・出典）のまま進む。
+ * 参議院の議員・会派と委員会を取り込む。取得や読み取りに失敗した・確かめに通らない（通常選挙のあとの入れ替わりなど）ときは、
+ * 参議院の分だけ前回のデータのまま進む（決定事項47）。前回のデータがなければ（初めて作るとき）、これまでどおり止める
+ */
+export async function buildSangiinOrKeepPrevious(
+  fetcher: PoliteFetcher,
+  repoRoot: string,
+  ctx: Parameters<typeof buildSangiinFromSite>[2],
+  /** people は、今回の衆議院の一覧に載った人を除いて渡す */
+  previous: PreviousData | null,
+): Promise<SangiinBuild & { kept: Kept | null }> {
+  checkSangiinInterval(fetcher);
+  let details: string[];
+  try {
+    const built = await buildSangiinFromSite(fetcher, repoRoot, ctx);
+    details = [...built.members.problems, ...built.committees.problems.map((p) => `委員会：${p}`)];
+    if (!previous || details.length === 0) return { ...built, kept: null };
+  } catch (e) {
+    if (!previous) throw e;
+    details = [errorText(e)];
+  }
+  const p = previousSangiin(previous);
+  return {
+    ...p,
+    kept: {
+      message: `参議院の議員・会派・委員会を取り込めなかったので、前回のデータのまま（参議院議員 ${p.members.memberships.length}人）にした：${reasonText(details)}`,
+      expected: false,
+      details,
+    },
+  };
+}
+
+/**
+ * 前回の参議院のデータ（議員・会派・院と委員会の役職・委員会・出典）のまま進む。取得してよい時間帯の外の晩と、取り込めなかった晩に使う。
  * people は、今回の衆議院の一覧に載った人を除いて渡す
  */
-export function previousSangiin(prev: {
-  people: Person[];
-  memberships: Membership[];
-  factions: Faction[];
-  committees: Committee[];
-  roles: Role[];
-  sources: Source[];
-}): {
-  members: SangiinMembers;
-  committees: SangiinCommittees;
-  fetched: number;
-  reusedProfiles: number;
-} {
+export function previousSangiin(prev: PreviousData): SangiinBuild {
   const chamberId = CHAMBER_IDS.sangiin;
-  const memberships = prev.memberships.filter((m) => m.chamberId === chamberId && m.to === null);
-  const ids = new Set(memberships.map((m) => m.personId));
-  const committees = prev.committees.filter((c) => c.chamberId === chamberId);
-  const committeeIds = new Set(committees.map((c) => c.id));
-  const sources = (prefix: string) => prev.sources.filter((s) => s.id.startsWith(prefix));
-  const people = prev.people.filter((p) => ids.has(p.id));
+  const p = previousMembers(prev, chamberId, "src-sangiin-");
   // 人の記録が渡されていない参議院議員は、今回の衆議院の一覧に載った人（衆議院へ移った人。渡す側が除いている）。
   // 参議院の一覧を見ないと在職を終わらせられず、両院で在職中になるので、参議院を取得する晩まで待つ（決定事項35）
-  const served = new Set(people.map((p) => p.id));
-  const problems = memberships
+  const served = new Set(p.people.map((x) => x.id));
+  const problems = p.memberships
     .filter((m) => !served.has(m.personId))
     .map(
       (m) =>
         `前回の参議院議員 ${m.personId} が、衆議院の議員一覧に載っている（院を移った人）。参議院の在職を終わらせるには参議院の一覧が要るので、参議院を取得する時間帯（日本時間 ${SANGIIN_FETCH_HOURS.from}時〜${SANGIIN_FETCH_HOURS.to}時）に始まる取り込みまで待つ`,
     );
-  const factions = prev.factions.filter((f) => f.chamberId === chamberId);
-  const roles = prev.roles.filter((r) => r.kind === "chamber" && r.orgId === chamberId);
-  // いまの議員のデータが使う出典だけ（元議員だけが使う出典は、元議員の手順で引き継ぐ）
-  const used = sourceIdsOf([people, memberships, factions, roles]);
   return {
     members: {
-      people,
-      memberships,
+      ...p,
       departed: [],
-      factions,
-      roles,
-      sources: sources("src-sangiin-").filter((s) => used.has(s.id)),
       lastPersonNumber: 0,
       personIdByProfileUrl: new Map(),
       formerProfileUrls: new Set(),
@@ -385,9 +405,7 @@ export function previousSangiin(prev: {
       problems,
     },
     committees: {
-      committees,
-      roles: prev.roles.filter((r) => r.kind === "committee" && committeeIds.has(r.orgId ?? "")),
-      sources: sources("src-sangiin-iin-"),
+      ...previousCommittees(prev, prev.memberships, chamberId, "src-sangiin-iin-"),
       notes: [],
       problems: [],
     },

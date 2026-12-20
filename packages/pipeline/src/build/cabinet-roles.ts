@@ -15,17 +15,68 @@ import {
   parseCabinetRoster,
   type RosterKind,
 } from "../sources/kantei.ts";
+import {
+  errorText,
+  type Kept,
+  type PreviousData,
+  previousCabinetRoles,
+  reasonText,
+} from "./keep-previous.ts";
 
 /** fetcher に設定する、首相官邸のサイトへの間隔 */
 export const KANTEI_HOST_INTERVAL = { [KANTEI.host]: KANTEI.minIntervalMs };
 
+function checkKanteiInterval(fetcher: PoliteFetcher): void {
+  if (fetcher.intervalFor(KANTEI.host) < KANTEI.minIntervalMs)
+    throw new Error(`首相官邸のサイトへの間隔が ${KANTEI.minIntervalMs} ミリ秒より短い`);
+}
+
+interface CabinetRolesContext {
+  people: Person[];
+  memberships: Membership[];
+  prevRoles: Role[];
+}
+
+/**
+ * 内閣の役職を取り込む。取得や読み取りに失敗した・名簿の人が議員一覧にいない（議員一覧が前回のままの晩に、
+ * 選挙のあとの新しい内閣が載ったなど）ときは、内閣の役職だけ前回のデータのまま進む（決定事項47）
+ */
+export async function buildCabinetRolesOrKeepPrevious(
+  fetcher: PoliteFetcher,
+  repoRoot: string,
+  ctx: CabinetRolesContext,
+  previous: PreviousData | null,
+): Promise<CabinetRoles & { fetched: number; kept: Kept | null }> {
+  checkKanteiInterval(fetcher);
+  let details: string[];
+  try {
+    const built = await buildCabinetRolesFromSite(fetcher, repoRoot, ctx);
+    if (!previous || built.problems.length === 0) return { ...built, kept: null };
+    details = built.problems;
+  } catch (e) {
+    if (!previous) throw e;
+    details = [errorText(e)];
+  }
+  return {
+    ...previousCabinetRoles(previous, ctx.memberships),
+    notes: [],
+    problems: [],
+    skippedCouncillors: 0,
+    fetched: 0,
+    kept: {
+      message: `内閣の役職を取り込めなかったので、前回のデータのままにした：${reasonText(details)}`,
+      expected: false,
+      details,
+    },
+  };
+}
+
 export async function buildCabinetRolesFromSite(
   fetcher: PoliteFetcher,
   repoRoot: string,
-  ctx: { people: Person[]; memberships: Membership[]; prevRoles: Role[] },
+  ctx: CabinetRolesContext,
 ): Promise<CabinetRoles & { fetched: number }> {
-  if (fetcher.intervalFor(KANTEI.host) < KANTEI.minIntervalMs)
-    throw new Error(`首相官邸のサイトへの間隔が ${KANTEI.minIntervalMs} ミリ秒より短い`);
+  checkKanteiInterval(fetcher);
   let fetched = 0;
   const get = async (url: string) => {
     const o = await obtain(fetcher, repoRoot, url);
