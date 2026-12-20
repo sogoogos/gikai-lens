@@ -10,12 +10,7 @@
 
 /** 別表・第四条のうち、どこの改正か */
 export type LawPart =
-  | "singles"
-  | "blocks"
-  | "councillor"
-  | "nationalPr"
-  | "shugiinSeats"
-  | "sangiinSeats";
+  "singles" | "blocks" | "councillor" | "nationalPr" | "shugiinSeats" | "sangiinSeats";
 
 export interface Application {
   /** 使われ始めた日。選挙から使われるなら、その選挙の期日 */
