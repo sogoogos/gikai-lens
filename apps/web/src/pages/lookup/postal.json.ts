@@ -25,6 +25,7 @@ import {
   encodePostalAreas,
   type PostalAreaInput,
   type PostalPayload,
+  UNLISTED_TEXT,
 } from "../../lib/postal-lookup.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -74,6 +75,8 @@ export const GET: APIRoute = () => {
       m.districtId.sourceId,
       times.sourceId,
       m.affiliations.find((a) => a.value === affiliation)?.sourceId,
+      // 会派の名前（会派の一覧による）
+      f?.sourceId,
       ...parties.map((x) => x.membership.sourceId),
     ].filter((id): id is string => id !== undefined);
     members.push({
@@ -85,7 +88,7 @@ export const GET: APIRoute = () => {
       party: partyDataPending
         ? "準備中"
         : unlisted
-          ? "どの政党の所属議員の一覧にも載っていません"
+          ? UNLISTED_TEXT
           : parties.map((x) => x.party.name).join("・"),
       ...(unlisted ? { unlisted: true as const } : {}),
       times:
@@ -134,6 +137,9 @@ export const GET: APIRoute = () => {
   // 参議院の比例代表（全国）は郵便番号によらないので、対応表には入れず、人数だけを配る
   const national = ds.districts.find((d) => d.kind === "councillor-national-pr" && !d.abolished);
   const nationalChamber = ds.chambers.find((c) => c.id === national?.chamberId);
+  const nationalMembers = nationalChamber
+    ? currentMembers(nationalChamber).filter((m) => m.districtId.value === national?.id)
+    : [];
 
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
@@ -149,7 +155,8 @@ export const GET: APIRoute = () => {
       ? {
           nationalPr: {
             chamber: nationalChamber.name,
-            members: (membersOf.get(national.id) ?? []).length,
+            members: nationalMembers.length,
+            src: [...new Set(nationalMembers.map((m) => memberSourceIdx(m.districtId.sourceId)))],
           },
         }
       : {}),

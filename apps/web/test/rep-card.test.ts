@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PALETTE } from "../src/lib/palette.ts";
 import {
   encodePostalAreas,
   type LookupGroup,
@@ -73,7 +74,7 @@ const payload: PostalPayload = {
     { publisher: "B党", retrievedAt: "2026-12-18", party: true },
     { publisher: "C党", retrievedAt: "2026-12-20", party: true },
   ],
-  nationalPr: { chamber: "参議院", members: 100 },
+  nationalPr: { chamber: "参議院", members: 100, src: [1] },
   partyCheck: "2026年12月20日に、3党の所属国会議員の一覧で確かめました。",
   ...encodePostalAreas([
     { postal: "0000001", place: "A県 見本市", town: "ひみつ町", districts: [0, 2, 3] },
@@ -156,7 +157,9 @@ describe("画像の中身", () => {
     expect(text).toContain("当選回数：14回（ほかに参議院議員として2回当選）");
     expect(text).toContain("政党：B党・C党");
     expect(text).toContain("政党：どの政党の所属議員の一覧にも載っていません");
-    expect(text).toContain("政党：2026年12月20日に、3党の所属国会議員の一覧で確かめました。");
+    expect(text).toContain(
+      "「どの政党の所属議員の一覧にも載っていません」は、2026年12月20日に、3党の所属国会議員の一覧で確かめました。確かめた党は、議会レンズの政党の一覧のページに載せています。",
+    );
     expect(text).toContain("架空 五号（ふりがな：データなし）");
   });
 
@@ -170,7 +173,7 @@ describe("画像の中身", () => {
       "衆議院 比例代表ブロック（第1ブロック）の議員2人は、この画像に入れていません。",
       "このほかに、全国を1つの区域として選ばれる参議院 比例代表の議員が100人います。",
       "議員の並びは、同じ選挙区の中で五十音順です。",
-      "政党：2026年12月20日に、3党の所属国会議員の一覧で確かめました。",
+      "「どの政党の所属議員の一覧にも載っていません」は、2026年12月20日に、3党の所属国会議員の一覧で確かめました。確かめた党は、議会レンズの政党の一覧のページに載せています。",
     ]);
   });
 
@@ -192,17 +195,63 @@ describe("画像の中身", () => {
     expect(text).toContain("現職の議員はいません（欠員）");
   });
 
+  it("欠員の区を外したときは、「議員0人」ではなく欠員と書く", () => {
+    const p: PostalPayload = {
+      ...payload,
+      districts: payload.districts.map((d, i) => (i === 0 ? { ...d, members: [] } : d)),
+    };
+    const notes = repCardModel(p, one, { "councillor-prefectural": 3 }, meta)?.notes ?? [];
+    expect(notes[0]).toBe("衆議院 小選挙区（A県第1区）：現職の議員はいません（欠員）");
+    expect(notes.join("")).not.toContain("0人は");
+  });
+
+  it("文字で読める中身は、サンプルの断り・題名・基準日・議員・注記・出典・URL の順に、すべて出す", () => {
+    const m = modelOf(one, { "single-member": 0 }, { ...meta, sample: true });
+    expect(repCardText(m)).toEqual([
+      "サンプルデータ（架空）：実在の議員・政党ではありません",
+      "わたしの代表｜議会レンズ",
+      "基準日：2026年12月20日（データの作成日）。",
+      "衆議院 小選挙区：A県第1区",
+      "架空 一号（かくう ぎいん）　会派：A会・無所属の会／政党：A党／当選回数：14回（ほかに参議院議員として2回当選）",
+      ...m.notes,
+      ...m.sources,
+      "https://example.org/area/",
+    ]);
+    expect(repCardText({ ...m, sample: false })[0]).toBe("わたしの代表｜議会レンズ");
+  });
+
   it("1つも選んでいなければ、画像を作らない", () => {
     expect(repCardModel(payload, one, {}, meta)).toBeNull();
   });
 
-  it("出典は、画像に出した議員の分だけ。政党の一覧は1行にまとめる", () => {
-    expect(modelOf(one, { "single-member": 0 }).sources).toEqual([
+  it("出典は、画像に出した議員と、注記に人数を書いた議員の分。政党の一覧は、出した議員の分だけを1行にまとめる", () => {
+    const houses = [
       "出典：衆議院のウェブサイト（取得日 2026年12月7日）",
-      "衆議院のウェブサイトの情報をもとに、議会レンズが整理・整形しています。",
+      "出典：参議院ホームページ（取得日 2026年12月9日）",
+      "衆議院のウェブサイト・参議院ホームページの情報をもとに、議会レンズが整理・整形しています。",
+    ];
+    expect(modelOf(one, { "single-member": 0 }).sources).toEqual([
+      ...houses,
       "出典：A党の公式サイトの、所属国会議員の一覧（取得日 2026年12月20日）",
     ]);
     expect(modelOf(one, { "councillor-prefectural": 3 }).sources).toEqual([
+      ...houses,
+      "出典：B党・C党の公式サイトの、所属国会議員の一覧（取得日 2026年12月18日〜2026年12月20日）",
+    ]);
+  });
+
+  it("全国の比例代表の人数の出典は、参議院の選挙区がなくても入れる", () => {
+    const shugiinOnly = one.filter((g) => g.kind === "single-member");
+    const m = repCardModel(payload, shugiinOnly, { "single-member": 0 }, meta);
+    expect(m?.notes.join("")).toContain("参議院 比例代表の議員が100人");
+    expect(m?.sources).toContain("出典：参議院ホームページ（取得日 2026年12月9日）");
+  });
+
+  it("人数を書かない選挙区の出典は入れない", () => {
+    const p: PostalPayload = { ...payload };
+    delete p.nationalPr;
+    const sangiinOnly = one.filter((g) => g.kind === "councillor-prefectural");
+    expect(repCardModel(p, sangiinOnly, { "councillor-prefectural": 3 }, meta)?.sources).toEqual([
       "出典：参議院ホームページ（取得日 2026年12月9日）",
       "参議院ホームページの情報をもとに、議会レンズが整理・整形しています。",
       "出典：B党・C党の公式サイトの、所属国会議員の一覧（取得日 2026年12月18日〜2026年12月20日）",
@@ -224,7 +273,8 @@ describe("画像の中身", () => {
 describe("描いた画像", () => {
   /** 字の幅を「字の数 × 大きさ」とみなす、にせの canvas。描いた字と枠を記録する */
   const fakeCanvas = () => {
-    const texts: { s: string; x: number; y: number; w: number }[] = [];
+    const texts: { s: string; x: number; y: number; w: number; font: string }[] = [];
+    const dots: string[] = [];
     const boxes: { x: number; y: number; w: number; h: number }[] = [];
     const ctx = {
       font: "",
@@ -232,16 +282,20 @@ describe("描いた画像", () => {
         width: [...s].length * Number(/(\d+(?:\.\d+)?)px/.exec(ctx.font)?.[1] ?? 0),
       }),
       fillText: (s: string, x: number, y: number) =>
-        texts.push({ s, x, y, w: ctx.measureText(s).width }),
+        texts.push({ s, x, y, w: ctx.measureText(s).width, font: ctx.font }),
+      fillStyle: "",
       roundRect: (x: number, y: number, w: number, h: number) => boxes.push({ x, y, w, h }),
       fillRect: () => {},
       beginPath: () => {},
-      arc: () => {},
-      fill: () => {},
+      arc: () => dots.push(ctx.fillStyle),
+      // 円を塗る色は、円の形を作ったあとに決まる
+      fill: () => {
+        dots[dots.length - 1] = ctx.fillStyle;
+      },
       stroke: () => {},
     };
     const canvas = { width: 0, height: 0, getContext: () => ctx };
-    return { canvas: canvas as unknown as HTMLCanvasElement, texts, boxes };
+    return { canvas: canvas as unknown as HTMLCanvasElement, ctx, texts, boxes, dots };
   };
   const drawn = (m: RepCardModel) => {
     const f = fakeCanvas();
@@ -306,6 +360,44 @@ describe("描いた画像", () => {
         expect(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y).toBe(
           true,
         );
+  });
+
+  it("4人までは縦に1列、5人からは横に2つ並べる", () => {
+    const xs = (choice: Parameters<typeof repCardModel>[2]) =>
+      new Set(drawn(modelOf(one, choice)).boxes.map((b) => b.x)).size;
+    expect(xs({ "single-member": 0, "councillor-prefectural": 3 })).toBe(1);
+    expect(xs(all)).toBe(2);
+  });
+
+  it("名前の字の大きさと太さは、どの議員も同じにする", () => {
+    for (const choice of [{ "single-member": 0, "councillor-prefectural": 3 }, all]) {
+      const names = drawn(modelOf(one, choice)).texts.filter((t) => /^架空 .号$/.test(t.s));
+      expect(names.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(names.map((t) => t.font)).size).toBe(1);
+    }
+  });
+
+  it("会派の印は、その会派の色で塗る", () => {
+    const p: PostalPayload = {
+      ...payload,
+      members: payload.members.map((m, i) => ({ ...m, color: i === 3 ? "c2" : "c1" })),
+    };
+    const m = repCardModel(p, one, { "councillor-prefectural": 3 }, meta) as RepCardModel;
+    expect(drawn(m).dots).toEqual([PALETTE.c2.fill, PALETTE.c1.fill]);
+  });
+
+  it("欠員の選挙区には、欠員と描く", () => {
+    const { texts, boxes } = drawn(modelOf(two, { "single-member": 1 }));
+    expect(texts.map((t) => t.s)).toContain("現職の議員はいません（欠員）");
+    expect(boxes).toHaveLength(0);
+  });
+
+  it("角の丸い四角を描けないブラウザでも、画像を作る", () => {
+    const f = fakeCanvas();
+    const rects: number[] = [];
+    Object.assign(f.ctx, { roundRect: undefined, rect: (x: number) => rects.push(x) });
+    drawRepCard(f.canvas, modelOf(one), "sans-serif");
+    expect(rects).toHaveLength(3);
   });
 
   it("サンプルデータのときだけ、架空と書く", () => {

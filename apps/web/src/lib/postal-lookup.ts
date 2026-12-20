@@ -44,7 +44,7 @@ export type PostalPayload = {
   /** 議員の値の出典。発行者と取得日だけ（party は政党の所属国会議員の一覧） */
   memberSources: { publisher: string; retrievedAt: string; party?: true }[];
   /** 参議院の比例代表（全国で1つの区域）の現職の人数。議員のデータがなければ出さない */
-  nationalPr?: { chamber: string; members: number };
+  nationalPr?: { chamber: string; members: number; src: number[] };
   /** どの政党の一覧にも載っていない議員に添える、確かめた日と党の数 */
   partyCheck?: string;
   /** 市区町村（都道府県名つき） */
@@ -64,6 +64,9 @@ export type PostalPayload = {
    */
   rows: string;
 };
+
+/** どの政党の一覧にも載っていない議員の、政党の欄の文（「無所属」と言い切れる出典はない。決定事項33） */
+export const UNLISTED_TEXT = "どの政党の所属議員の一覧にも載っていません";
 
 /** 対応表を作るときの1区域 */
 export type PostalAreaInput = {

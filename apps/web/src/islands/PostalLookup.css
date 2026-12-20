@@ -188,8 +188,9 @@
   opacity: 0.6;
   cursor: default;
 }
+/* 空のあいだも消さない（消すと、文が出たときに読み上げられないことがある）。すき間だけ詰める */
 .lookup .maker .status:empty {
-  display: none;
+  margin-top: -16px;
 }
 .lookup .maker .text {
   display: grid;

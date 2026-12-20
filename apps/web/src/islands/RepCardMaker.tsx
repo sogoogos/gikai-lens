@@ -41,16 +41,19 @@ export default function RepCardMaker({
   payload: PostalPayload;
   card: RepCardProps;
 }) {
-  const [open, setOpen] = useState(false);
+  // 一度開いたら、閉じても中身を残す（選んだ選挙区が、開き直したときに戻らないように）
+  const [opened, setOpened] = useState(false);
   return (
     // 結果の欄（aria-live）の中にあるので、選ぶたびに画像の中身を全部読み上げないよう、ここは止める
     <details
       class="card rep-card"
       aria-live="off"
-      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+      onToggle={(e) => {
+        if ((e.currentTarget as HTMLDetailsElement).open) setOpened(true);
+      }}
     >
       <summary>画像にする（わたしの代表カード）</summary>
-      {open && <Maker groups={groups} payload={payload} card={card} />}
+      {opened && <Maker groups={groups} payload={payload} card={card} />}
     </details>
   );
 }

@@ -11,7 +11,7 @@
 import type { DistrictKind } from "@gikai-lens/schema";
 import { IMAGE_COLORS as COLORS, sourceLines, wrapText } from "./image-text.ts";
 import { PALETTE } from "./palette.ts";
-import type { LookupGroup, PostalPayload } from "./postal-lookup.ts";
+import { type LookupGroup, type PostalPayload, UNLISTED_TEXT } from "./postal-lookup.ts";
 
 /** 選んだ選挙区：選挙区の種類ごとに、districts の添字か、入れない（null） */
 export type RepCardChoice = Partial<Record<DistrictKind, number | null>>;
@@ -83,9 +83,12 @@ function personOf(m: PostalPayload["members"][number]): RepCardPerson {
   };
 }
 
-/** 出典の行：政党の一覧は党ごとに分けず、1行にまとめる（どの党の一覧かは並べて書く） */
-function cardSources(payload: PostalPayload, memberIds: number[]): string[] {
-  const ids = new Set(memberIds.flatMap((i) => payload.members[i]?.src ?? []));
+/**
+ * 出典の行：政党の一覧は党ごとに分けず、1行にまとめる（どの党の一覧かは並べて書く）。
+ * shown は画像に出した議員の出典、counted は注記に人数だけを書いた議員の出典（人数は院の議員一覧によるので、政党は除く）
+ */
+function cardSources(payload: PostalPayload, shown: number[], counted: number[]): string[] {
+  const ids = new Set([...shown, ...counted.filter((i) => !payload.memberSources[i]?.party)]);
   const used = payload.memberSources.filter((_, i) => ids.has(i));
   const parties = used.filter((s) => s.party);
   const lines = sourceLines(used.filter((s) => !s.party));
@@ -110,6 +113,9 @@ export function repCardModel(
   const sections: RepCardModel["sections"] = [];
   const notes: string[] = [];
   const shown: number[] = [];
+  /** 注記に人数を書いた議員の出典（memberSources の添字） */
+  const counted: number[] = [];
+  const srcOf = (ids: number[]) => ids.flatMap((i) => payload.members[i]?.src ?? []);
   for (const g of groups) {
     const chosen = choice[g.kind] ?? null;
     // 候補にない選挙区は入れない
@@ -129,22 +135,34 @@ export function repCardModel(
     }
     const only = g.districts.length === 1 ? payload.districts[g.districts[0] ?? -1] : undefined;
     if (only?.pending) notes.push(`${g.label}（${only.name}）の議員のデータは準備中です。`);
-    else if (only)
+    else if (only?.members.length === 0) notes.push(`${g.label}（${only.name}）：${VACANT}`);
+    else if (only) {
+      counted.push(...srcOf(only.members));
       notes.push(
         `${g.label}（${only.name}）の議員${only.members.length}人は、この画像に入れていません。`,
       );
-    else notes.push(`${g.label}の議員は、この画像に入れていません。`);
+    } else notes.push(`${g.label}の議員は、この画像に入れていません。`);
   }
   if (sections.length === 0) return null;
-  if (payload.nationalPr)
+  if (payload.nationalPr) {
+    counted.push(...payload.nationalPr.src);
     notes.push(
       `このほかに、全国を1つの区域として選ばれる${payload.nationalPr.chamber} 比例代表の議員が${payload.nationalPr.members}人います。`,
     );
+  }
   if (sections.some((s) => s.people.length > 1))
     notes.push("議員の並びは、同じ選挙区の中で五十音順です。");
   if (payload.partyCheck && shown.some((i) => payload.members[i]?.unlisted))
-    notes.push(`政党：${payload.partyCheck}`);
-  return { ...meta, title: REP_CARD_TITLE, sections, notes, sources: cardSources(payload, shown) };
+    notes.push(
+      `「${UNLISTED_TEXT}」は、${payload.partyCheck}確かめた党は、${meta.siteName}の政党の一覧のページに載せています。`,
+    );
+  return {
+    ...meta,
+    title: REP_CARD_TITLE,
+    sections,
+    notes,
+    sources: cardSources(payload, srcOf(shown), counted),
+  };
 }
 
 /** 画像の中身を文字にしたもの（画面で読めるように出す。描くときに読み込む字にも使う） */
@@ -304,7 +322,10 @@ export function drawRepCard(canvas: HTMLCanvasElement, m: RepCardModel, fontFami
         if (draw)
           row.forEach((p, j) => {
             ctx.beginPath();
-            ctx.roundRect(xOf(j) + 1, y + 1, cardW - 2, bottom - y - 2, 20);
+            const box = [xOf(j) + 1, y + 1, cardW - 2, bottom - y - 2] as const;
+            // 角の丸い四角を描けない古いブラウザでは、ふつうの四角にする
+            if (typeof ctx.roundRect === "function") ctx.roundRect(...box, 20);
+            else ctx.rect(...box);
             ctx.lineWidth = 2;
             ctx.strokeStyle = COLORS.cardLine;
             ctx.stroke();
