@@ -10,7 +10,7 @@
 import type { DistrictKind, PostalAmbiguity, PostalBasis } from "@gikai-lens/schema";
 
 export type PostalPayload = {
-  v: 4;
+  v: 5;
   /** 出典の表示用（郵便番号データ、選挙区の割り当てに使った資料） */
   sources: { title: string; url: string; retrievedAt: string }[];
   districts: {
@@ -23,7 +23,30 @@ export type PostalPayload = {
     /** 議員のデータがない院の区（参議院。#20）。現職の議員を「欠員」とせず「準備中」と書く */
     pending?: true;
   }[];
-  members: { name: string; kana: string; faction: string; color: string; url: string }[];
+  members: {
+    name: string;
+    kana: string;
+    /** 会派の略称 */
+    faction: string;
+    /** 会派の名前 */
+    factionName: string;
+    color: string;
+    /** 政党（確かめた一覧に載っている党。載っていなければ、そのことを書いた文） */
+    party: string;
+    /** どの政党の一覧にも載っていない（partyCheck の説明が要る） */
+    unlisted?: true;
+    /** 当選回数（「3回」、もう一方の院の回数などの注記つき） */
+    times: string;
+    url: string;
+    /** 上の値の出典（memberSources の添字） */
+    src: number[];
+  }[];
+  /** 議員の値の出典。発行者と取得日だけ（party は政党の所属国会議員の一覧） */
+  memberSources: { publisher: string; retrievedAt: string; party?: true }[];
+  /** 参議院の比例代表（全国で1つの区域）の現職の人数。議員のデータがなければ出さない */
+  nationalPr?: { chamber: string; members: number };
+  /** どの政党の一覧にも載っていない議員に添える、確かめた日と党の数 */
+  partyCheck?: string;
   /** 市区町村（都道府県名つき） */
   places: string[];
   /**

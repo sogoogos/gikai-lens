@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_CONDITIONS } from "../src/lib/custom-lens.ts";
-import { conditionLines, sourceLines, wrapText } from "../src/lib/custom-lens-image.ts";
+import { conditionLines } from "../src/lib/custom-lens-image.ts";
+import { sourceLines, wrapText } from "../src/lib/image-text.ts";
 
 describe("画像に入れる、選んだ条件の行", () => {
   const labelOf = (key: string, value: string) =>

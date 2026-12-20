@@ -13,6 +13,7 @@ import {
   lookupPostal,
   type PostalPayload,
 } from "../lib/postal-lookup.ts";
+import RepCardMaker, { type RepCardProps } from "./RepCardMaker.tsx";
 
 type Props = {
   /** 対応表のURL */
@@ -21,6 +22,8 @@ type Props = {
   examples: { postal: string; note: string }[];
   /** 入力欄に薄く出す例（「例：100-0014」）。データにある番号を渡す */
   placeholder?: string | undefined;
+  /** わたしの代表カード（画像）に入れる文 */
+  card: RepCardProps;
 };
 
 let payloadPromise: Promise<PostalPayload> | null = null;
@@ -32,7 +35,7 @@ function loadPayload(url: string): Promise<PostalPayload> {
   return payloadPromise;
 }
 
-export default function PostalLookup({ dataUrl, examples, placeholder }: Props) {
+export default function PostalLookup({ dataUrl, examples, placeholder, card }: Props) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<LookupResult | null>(null);
   const [payload, setPayload] = useState<PostalPayload | null>(null);
@@ -128,7 +131,9 @@ export default function PostalLookup({ dataUrl, examples, placeholder }: Props) 
             {formatPostal(result.postal)} は対応表に見つかりませんでした。番号をご確認ください。
           </p>
         )}
-        {result?.status === "found" && payload && <Found result={result} payload={payload} />}
+        {result?.status === "found" && payload && (
+          <Found result={result} payload={payload} card={card} />
+        )}
       </div>
     </div>
   );
@@ -137,9 +142,11 @@ export default function PostalLookup({ dataUrl, examples, placeholder }: Props) 
 function Found({
   result,
   payload,
+  card,
 }: {
   result: Extract<LookupResult, { status: "found" }>;
   payload: PostalPayload;
+  card: RepCardProps;
 }) {
   return (
     <div class="found">
@@ -191,6 +198,8 @@ function Found({
           })}
         </section>
       ))}
+      {/* 郵便番号を変えたら、選んだ選挙区と画像を作り直す。カードには選挙区だけを渡す（郵便番号・町の名前は渡さない） */}
+      <RepCardMaker key={result.postal} groups={result.groups} payload={payload} card={card} />
       <p class="small sub">
         出典：
         {payload.sources.map((s, i) => (

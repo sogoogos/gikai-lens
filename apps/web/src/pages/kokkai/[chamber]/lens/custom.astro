@@ -19,7 +19,6 @@ import Base from "../../../../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../../../../lib/chamber-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import { PARAMS, TIMES_BUCKETS, timesBucketOf } from "../../../../lib/custom-lens.ts";
-import { sourceLines } from "../../../../lib/custom-lens-image.ts";
 import {
   assemblyById,
   currentMembers,
@@ -36,6 +35,7 @@ import {
   refDate,
 } from "../../../../lib/data.ts";
 import { formatDate } from "../../../../lib/format.ts";
+import { sourceLines } from "../../../../lib/image-text.ts";
 import { memberRowSourceIds } from "../../../../lib/member-table.ts";
 import { urls } from "../../../../lib/urls.ts";
 
