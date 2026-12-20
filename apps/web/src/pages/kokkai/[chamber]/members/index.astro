@@ -15,6 +15,7 @@ import {
   hasMemberData,
   lastmodOf,
   memberDataPending,
+  partyDataPending,
   personById,
 } from "../../../../lib/data.ts";
 import { memberRowSourceIds } from "../../../../lib/member-table.ts";
@@ -66,6 +67,7 @@ for (const m of members) c.add(...memberRowSourceIds(m, null));
   <nav class="related small" aria-label="関連">
     <a href={urls.chamber(chamber)}>議席図で見る</a>
     <a href={urls.factions(chamber)}>会派から探す</a>
+    {!partyDataPending && <a href={urls.parties()}>政党から探す</a>}
     <a href={urls.districts(chamber)}>選挙区から探す</a>
     <a href={urls.committees(chamber)}>委員会から探す</a>
   </nav>

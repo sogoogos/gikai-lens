@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { currentMembers, ds, hasMemberData, seatTotal } from "../../lib/data.ts";
+import { currentMembers, ds, hasMemberData, partyDataPending, seatTotal } from "../../lib/data.ts";
 import { electionsOf } from "../../lib/elections.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -35,6 +35,18 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
         ))
       }
     </ul>
+    {
+      !partyDataPending && (
+        <section class="card party" aria-labelledby="h-parties">
+          <h2 id="h-parties">
+            <a href={urls.parties()}>政党</a>
+          </h2>
+          <p class="sub">
+            党の公式サイトの所属国会議員の一覧で、議員の所属を確かめている政党（<span class="num">{ds.parties.length}</span>党）
+          </p>
+        </section>
+      )
+    }
   </div>
 </Base>
 
@@ -56,7 +68,8 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
       grid-template-columns: 1fr 1fr;
     }
   }
-  .chambers li {
+  .chambers li,
+  .party {
     display: grid;
     gap: 8px;
   }
