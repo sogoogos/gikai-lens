@@ -75,7 +75,7 @@ describe("委員会のページの題名と説明文", () => {
       { title: "理事", name: "架空 三郎", faction: "A会" },
       { title: "委員", name: "架空 四郎", faction: null },
     ],
-    retrievedAt: ["2026-12-19", "2026-12-07", "2026-12-19"],
+    retrievedAt: ["2026-12-07", "2026-12-19", "2026-12-08"],
   };
 
   it("人数・委員長・役職の種類・名簿の取得日（新しいほう）を入れる", () => {
@@ -83,7 +83,7 @@ describe("委員会のページの題名と説明文", () => {
       "参議院 見本委員会の委員名簿（4人）｜議会レンズ",
     );
     expect(committeeDescription(committee)).toBe(
-      "参議院の見本委員会の委員4人の名簿。委員長は架空 一郎（A会）。委員長・理事・委員の氏名と会派を、出典（2026年12月19日取得）付きで掲載しています。",
+      "参議院の見本委員会の委員4人の一覧（参議院の委員名簿をもとに作成。2026年12月19日取得）。委員長は架空 一郎（A会）。委員長・理事・委員の氏名と会派を、出典付きで掲載しています。",
     );
   });
 
@@ -101,9 +101,21 @@ describe("委員会のページの題名と説明文", () => {
   it("委員長が空席のとき、1人に決まらないときは、委員長を書かない", () => {
     const rest = committee.members.slice(1);
     expect(committeeDescription({ ...committee, members: rest })).toBe(
-      "参議院の見本委員会の委員3人の名簿。理事・委員の氏名と会派を、出典（2026年12月19日取得）付きで掲載しています。",
+      "参議院の見本委員会の委員3人の一覧（参議院の委員名簿をもとに作成。2026年12月19日取得）。理事・委員の氏名と会派を、出典付きで掲載しています。",
     );
     const two = [...committee.members, { title: "委員長", name: "架空 五郎", faction: "B会" }];
     expect(committeeDescription({ ...committee, members: two })).not.toContain("委員長は");
+  });
+
+  it("委員のデータがないときは、人数も一覧も書かない", () => {
+    const none = { ...committee, members: [], retrievedAt: [] };
+    expect(committeeTitle(none, "議会レンズ")).toBe("参議院 見本委員会の委員名簿｜議会レンズ");
+    expect(committeeDescription(none)).toBe("参議院の見本委員会。委員のデータはありません。");
+  });
+
+  it("名簿の取得日が分からないときは、日付を書かない", () => {
+    expect(committeeDescription({ ...committee, retrievedAt: [] })).toContain(
+      "の一覧（参議院の委員名簿をもとに作成）。委員長は",
+    );
   });
 });

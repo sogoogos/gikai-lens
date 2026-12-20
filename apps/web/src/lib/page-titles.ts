@@ -45,7 +45,7 @@ export interface CommitteeTitleInput {
   /** 「衆議院」 */
   chamber: string;
   committee: string;
-  /** 委員（役職の順）。会派の名前がなければ null */
+  /** 委員（役職の順）。会派は、ページの表と同じ略称（なければ null） */
   members: { title: string; name: string; faction: string | null }[];
   /** 委員名簿の取得日 */
   retrievedAt: readonly string[];
@@ -55,22 +55,24 @@ export function committeeTitle(
   c: Pick<CommitteeTitleInput, "chamber" | "committee" | "members">,
   siteName: string,
 ): string {
-  return `${c.chamber} ${c.committee}の委員名簿（${c.members.length}人）｜${siteName}`;
+  const count = c.members.length > 0 ? `（${c.members.length}人）` : "";
+  return `${c.chamber} ${c.committee}の委員名簿${count}｜${siteName}`;
 }
 
 /** 委員会の代表（委員長。憲法審査会などは会長） */
 const HEADS = ["委員長", "会長"];
 
 export function committeeDescription(c: CommitteeTitleInput): string {
+  if (c.members.length === 0) return `${c.chamber}の${c.committee}。委員のデータはありません。`;
   const heads = c.members.filter((m) => HEADS.includes(m.title));
   // 空席のときや、1人に決まらないときは書かない
   const head = heads.length === 1 ? heads[0] : undefined;
   const titles = [...new Set(c.members.map((m) => m.title))].join("・");
-  const dates = [...c.retrievedAt].sort();
-  const latest = dates[dates.length - 1];
+  const latest = [...c.retrievedAt].sort().at(-1);
   return [
-    `${c.chamber}の${c.committee}の委員${c.members.length}人の名簿。`,
+    `${c.chamber}の${c.committee}の委員${c.members.length}人の一覧`,
+    `（${c.chamber}の委員名簿をもとに作成${latest ? `。${formatDate(latest)}取得` : ""}）。`,
     head ? `${head.title}は${head.name}${head.faction ? `（${head.faction}）` : ""}。` : "",
-    `${titles}の氏名と会派を、出典${latest ? `（${formatDate(latest)}取得）` : ""}付きで掲載しています。`,
+    `${titles}の氏名と会派を、出典付きで掲載しています。`,
   ].join("");
 }
