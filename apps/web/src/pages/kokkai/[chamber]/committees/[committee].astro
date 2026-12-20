@@ -18,8 +18,10 @@ import {
   personById,
   primaryMembership,
   refDate,
+  resolveSource,
 } from "../../../../lib/data.ts";
 import { NO_DATA } from "../../../../lib/format.ts";
+import { committeeDescription, committeeTitle } from "../../../../lib/page-titles.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -42,12 +44,22 @@ const roles = ds.roles
       byKana(get(personById, a.personId), get(personById, b.personId)),
   );
 const c = new Citations().add(...roles.map((r) => r.sourceId));
+const titleInput = {
+  chamber: chamber.name,
+  committee: committee.name,
+  members: roles.map((r) => ({
+    title: r.title,
+    name: get(personById, r.personId).name.value ?? NO_DATA,
+    faction: factionOf(primaryMembership(r.personId))?.name ?? null,
+  })),
+  retrievedAt: roles.map((r) => resolveSource(r.sourceId).retrievedAt),
+};
 ---
 
 <EntityPage
   share
-  title={`${chamber.name} ${committee.name}の委員（${roles.length}人）｜議会レンズ`}
-  description={`${chamber.name}の${committee.name}の委員長・理事・委員の一覧。`}
+  title={committeeTitle(titleInput, "議会レンズ")}
+  description={committeeDescription(titleInput)}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },

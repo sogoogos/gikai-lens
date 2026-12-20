@@ -54,6 +54,7 @@ import {
   servingConfirmedBy,
   withFormattedDates,
 } from "../../../../lib/notes.ts";
+import { memberDescription, memberTitle } from "../../../../lib/page-titles.ts";
 import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -265,7 +266,6 @@ const electionTerms: GlossarySlug[] =
     ? ["shosenkyoku", "hirei-daihyo", "hirei-fukkatsu", "tosen-kaisu", "kaiha"]
     : ["hirei-daihyo", "tosen-kaisu", "kaiha"];
 // 元議員には、いまの委員会・役職を出していないので、題名と説明にも入れない
-const title = `${name}（${kana}）${label}・${district?.name ?? NO_DATA}｜経歴・${hasFundValues ? "政治資金・" : ""}${current ? "委員会" : "選挙の結果"}｜議会レンズ`;
 const facts = [
   faction?.name,
   district?.name,
@@ -273,7 +273,17 @@ const facts = [
 ]
   .filter(Boolean)
   .join("、");
-const description = `${name}（${kana}）は${label}${facts ? `（${facts}${current ? "" : "。在職当時"}）` : ""}。${current ? "経歴・役職・所属委員会" : "経歴・選挙の結果"}${hasFundValues ? "・政治資金（資金管理団体の収支）" : ""}を出典付きで掲載しています。`;
+const titleInput = {
+  name,
+  kana,
+  label,
+  district: district?.name ?? NO_DATA,
+  current,
+  age,
+  funds: hasFundValues,
+};
+const title = memberTitle(titleInput, "議会レンズ");
+const description = memberDescription({ ...titleInput, facts });
 
 const breadcrumbs = [
   { name: "トップ", href: "/" },
