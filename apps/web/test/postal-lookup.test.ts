@@ -37,8 +37,20 @@ const AREAS: PostalAreaInput[] = [
   area("0000006", "A県 A4市", "新町", [1, 2, 3], undefined, ["census-town"]),
 ];
 
+const member = (name: string, kana: string, faction: string, color: string, url: string) => ({
+  name,
+  kana,
+  faction,
+  factionName: faction,
+  color,
+  party: faction,
+  times: "1回",
+  url,
+  src: [],
+});
+
 const payload: PostalPayload = {
-  v: 4,
+  v: 5,
   sources: [{ title: "t", url: "https://example.com/", retrievedAt: "2026-12-01" }],
   districts: [
     { name: "A県第1区", kind: "single-member", chamber: "衆議院", url: "/a1/", members: [0] },
@@ -53,9 +65,10 @@ const payload: PostalPayload = {
     },
   ],
   members: [
-    { name: "架空 一郎", kana: "かくう いちろう", faction: "A党", color: "c1", url: "/m1/" },
-    { name: "見本 花子", kana: "みほん はなこ", faction: "B党", color: "c2", url: "/m2/" },
+    member("架空 一郎", "かくう いちろう", "A党", "c1", "/m1/"),
+    member("見本 花子", "みほん はなこ", "B党", "c2", "/m2/"),
   ],
+  memberSources: [],
   ...encodePostalAreas(AREAS),
 };
 

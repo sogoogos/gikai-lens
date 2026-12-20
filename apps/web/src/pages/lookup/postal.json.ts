@@ -5,20 +5,27 @@
 import type { APIRoute } from "astro";
 import {
   byKana,
+  currentAffiliation,
   currentMembers,
   ds,
   factionOf,
   get,
   hasMemberData,
+  partiesOf,
+  partyDataPending,
+  partyListCheck,
   personById,
   prefByCode,
   primaryMembership,
   resolveSource,
 } from "../../lib/data.ts";
+import { formatDate } from "../../lib/format.ts";
+import { partyListCheckNote } from "../../lib/notes.ts";
 import {
   encodePostalAreas,
   type PostalAreaInput,
   type PostalPayload,
+  UNLISTED_TEXT,
 } from "../../lib/postal-lookup.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -35,17 +42,61 @@ export const GET: APIRoute = () => {
       if (d) membersOf.set(d, [...(membersOf.get(d) ?? []), m.personId]);
     }
   }
+  const memberSources: PostalPayload["memberSources"] = [];
+  const memberSourceIndex = new Map<string, number>();
+  const memberSourceIdx = (sourceId: string) => {
+    const s = resolveSource(sourceId);
+    const party = s.licenseId === "party-site";
+    // 画像には発行者と取得日だけを書くので、同じものはまとめる
+    const key = JSON.stringify([s.publisher, s.retrievedAt, party]);
+    const existing = memberSourceIndex.get(key);
+    if (existing !== undefined) return existing;
+    memberSources.push({
+      publisher: s.publisher,
+      retrievedAt: s.retrievedAt,
+      ...(party ? { party: true as const } : {}),
+    });
+    memberSourceIndex.set(key, memberSources.length - 1);
+    return memberSources.length - 1;
+  };
   const memberIdx = (personId: string) => {
     const existing = memberIndex.get(personId);
     if (existing !== undefined) return existing;
     const p = get(personById, personId);
-    const f = factionOf(primaryMembership(personId));
+    const m = primaryMembership(personId);
+    const f = factionOf(m);
+    const affiliation = currentAffiliation(m);
+    const parties = partiesOf(personId, null);
+    const unlisted = parties.length === 0 && partyListCheck !== null;
+    const times = m.timesElected;
+    const sourceIds = [
+      p.name.sourceId,
+      p.nameKana.sourceId,
+      m.districtId.sourceId,
+      times.sourceId,
+      m.affiliations.find((a) => a.value === affiliation)?.sourceId,
+      // 会派の名前（会派の一覧による）
+      f?.sourceId,
+      ...parties.map((x) => x.membership.sourceId),
+    ].filter((id): id is string => id !== undefined);
     members.push({
       name: p.name.value ?? "データなし",
       kana: p.nameKana.value ?? "",
       faction: f?.shortName ?? "データなし",
+      factionName: f?.name ?? "データなし",
       color: f?.colorToken ?? "neutral",
+      party: partyDataPending
+        ? "準備中"
+        : unlisted
+          ? UNLISTED_TEXT
+          : parties.map((x) => x.party.name).join("・"),
+      ...(unlisted ? { unlisted: true as const } : {}),
+      times:
+        times.value === null
+          ? "データなし"
+          : `${times.value}回${times.note ? `（${times.note}）` : ""}`,
       url: urls.member(p),
+      src: [...new Set(sourceIds.map(memberSourceIdx))].sort((a, b) => a - b),
     });
     memberIndex.set(personId, members.length - 1);
     return members.length - 1;
@@ -83,15 +134,33 @@ export const GET: APIRoute = () => {
     }));
   });
 
+  // 参議院の比例代表（全国）は郵便番号によらないので、対応表には入れず、人数だけを配る
+  const national = ds.districts.find((d) => d.kind === "councillor-national-pr" && !d.abolished);
+  const nationalChamber = ds.chambers.find((c) => c.id === national?.chamberId);
+  const nationalMembers = nationalChamber
+    ? currentMembers(nationalChamber).filter((m) => m.districtId.value === national?.id)
+    : [];
+
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
-    v: 4,
+    v: 5,
     sources: sourceIds.map((id) => {
       const s = resolveSource(id);
       return { title: s.title, url: s.url, retrievedAt: s.retrievedAt };
     }),
     districts,
     members,
+    memberSources,
+    ...(national && nationalChamber && hasMemberData(nationalChamber)
+      ? {
+          nationalPr: {
+            chamber: nationalChamber.name,
+            members: nationalMembers.length,
+            src: [...new Set(nationalMembers.map((m) => memberSourceIdx(m.districtId.sourceId)))],
+          },
+        }
+      : {}),
+    ...(partyListCheck ? { partyCheck: partyListCheckNote(partyListCheck, formatDate) } : {}),
     ...encodePostalAreas(areas),
   };
   return new Response(JSON.stringify(payload), {
