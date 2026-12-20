@@ -11,6 +11,7 @@ import {
   assemblyById,
   byKana,
   chamberById,
+  currentAffiliation,
   ds,
   factionOf,
   get,
@@ -18,8 +19,10 @@ import {
   personById,
   primaryMembership,
   refDate,
+  resolveSource,
 } from "../../../../lib/data.ts";
 import { NO_DATA } from "../../../../lib/format.ts";
+import { committeeDescription, committeeTitle } from "../../../../lib/page-titles.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -41,13 +44,36 @@ const roles = ds.roles
       (titleOrder.indexOf(a.title) + 1 || 99) - (titleOrder.indexOf(b.title) + 1 || 99) ||
       byKana(get(personById, a.personId), get(personById, b.personId)),
   );
-const c = new Citations().add(...roles.map((r) => r.sourceId));
+/** 委員の会派（いまの所属）と、その出典（議員一覧など。委員名簿とは別の資料） */
+const factionRow = (personId: string) => {
+  const m = primaryMembership(personId);
+  const affiliation = currentAffiliation(m);
+  return {
+    name: factionOf(m)?.shortName ?? null,
+    sourceId: m.affiliations.find((a) => a.value && a.value === affiliation)?.sourceId ?? null,
+  };
+};
+const rows = roles.map((r) => ({ r, faction: factionRow(r.personId) }));
+const c = new Citations().add(
+  ...roles.map((r) => r.sourceId),
+  ...rows.flatMap((x) => (x.faction.sourceId ? [x.faction.sourceId] : [])),
+);
+const titleInput = {
+  chamber: chamber.name,
+  committee: committee.name,
+  members: rows.map(({ r, faction }) => ({
+    title: r.title,
+    name: get(personById, r.personId).name.value ?? NO_DATA,
+    faction: faction.name,
+  })),
+  retrievedAt: roles.map((r) => resolveSource(r.sourceId).retrievedAt),
+};
 ---
 
 <EntityPage
   share
-  title={`${chamber.name} ${committee.name}の委員（${roles.length}人）｜議会レンズ`}
-  description={`${chamber.name}の${committee.name}の委員長・理事・委員の一覧。`}
+  title={committeeTitle(titleInput, "議会レンズ")}
+  description={committeeDescription(titleInput)}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -70,14 +96,16 @@ const c = new Citations().add(...roles.map((r) => r.sourceId));
         </thead>
         <tbody>
           {
-            roles.map((r) => {
+            rows.map(({ r, faction }) => {
               const p = get(personById, r.personId);
-              const f = factionOf(primaryMembership(p.id));
               return (
                 <tr>
                   <td>{r.title}<Cite c={c} sourceId={r.sourceId} /></td>
                   <th scope="row"><a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a></th>
-                  <td>{f ? f.shortName : NO_DATA}</td>
+                  <td>
+                    {faction.name ?? NO_DATA}
+                    {faction.sourceId && <Cite c={c} sourceId={faction.sourceId} />}
+                  </td>
                 </tr>
               );
             })
