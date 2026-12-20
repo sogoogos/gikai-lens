@@ -4,6 +4,7 @@ import { join } from "node:path";
 import {
   changesOfCommittee,
   changesOfFaction,
+  changesOfParty,
   checkIntegrity,
   pageDataEntries,
 } from "@gikai-lens/core";
@@ -98,6 +99,8 @@ const base = (sha: string): ChangeInput => ({
   ] as Dataset["factions"],
   committees: [committee("shugiin-naikaku", "内閣委員会")],
   roles: [role("m1", "委員")],
+  parties: [],
+  partyMemberships: [],
   sources: IDS.map((id) => source(id, sha, sha === "0" ? "2026-12-10" : DATE)),
 });
 const run = (over: Partial<ChangeInput>, prev: Partial<ChangeInput> = {}) =>
@@ -111,7 +114,11 @@ const brief = (cs: Change[]) =>
         ? `${c.personId} ${c.from.name}→${c.to.name}`
         : c.kind === "org"
           ? `${c.org.name} ${c.change}`
-          : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
+          : c.kind === "party"
+            ? `${c.personId} ${c.party.name} ${c.change}`
+            : c.kind === "party-leader"
+              ? `${c.personId} ${c.name} ${c.party.name} ${c.from}→${c.to}`
+              : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
   );
 
 describe("最近の変更を記録する（決定事項36）", () => {
@@ -145,7 +152,7 @@ describe("最近の変更を記録する（決定事項36）", () => {
     for (const c of r.changes) expect(Change.safeParse(c).success).toBe(true);
   });
 
-  it("院・内閣の役職も記録する。党の役職は記録しない（政党の所属を載せるまで）", () => {
+  it("院・内閣の役職も記録する。党の役職（代表者）は、役職としては記録しない（政党の代表者で記録する）", () => {
     const r = run({
       roles: [
         role("m1", "委員"),
@@ -362,6 +369,187 @@ describe("最近の変更を記録する（決定事項36）", () => {
   });
 });
 
+describe("政党の変更を記録する（決定事項45）", () => {
+  const party = (id: string, name: string, leader = { title: "代表", name: "架空 一郎" }) =>
+    ({
+      id,
+      slug: id,
+      name,
+      shortName: name,
+      leader: { value: leader, sourceId: `src-${id}-leader` },
+      memberListSourceIds: [`src-${id}`],
+    }) as Dataset["parties"][number];
+  const pm = (personId: string, partyId: string, to: string | null = null) =>
+    ({
+      personId,
+      partyId,
+      from: "2026-12-10",
+      to,
+      sourceId: `src-${partyId}`,
+      note: "",
+    }) as Dataset["partyMemberships"][number];
+  const ids = ["src-party-a", "src-party-a-leader", "src-party-b", "src-party-b-leader"];
+  const partySources = (sha: string) =>
+    ids.map((id) => source(id, sha, sha === "0" ? "2026-12-10" : DATE));
+  const before: Partial<ChangeInput> = {
+    parties: [party("party-a", "A党"), party("party-b", "B党", { title: "党首", name: "外の人" })],
+    partyMemberships: [pm("m1", "party-a"), pm("m2", "party-a")],
+    roles: [role("m1", "委員"), role("m1", "代表", "party-a", "party")],
+    sources: [...base("0").sources, ...partySources("0")],
+  };
+  const after = (over: Partial<ChangeInput>) =>
+    run({ ...before, sources: [...base("1").sources, ...partySources("1")], ...over }, before);
+
+  it("変わっていなければ記録しない。初めて取り込んだとき・新しく足した党の分は数えない", () => {
+    expect(after({})).toEqual({ changes: [], notes: [] });
+    expect(
+      run(
+        { ...before, sources: [...base("1").sources, ...partySources("1")] },
+        { parties: [], partyMemberships: [] },
+      ).changes,
+    ).toEqual([]);
+    const added = after({
+      parties: [...(before.parties ?? []), party("party-c", "C党")],
+      partyMemberships: [...(before.partyMemberships ?? []), pm("m2", "party-c")],
+    });
+    expect(added.changes).toEqual([]);
+  });
+
+  it("党を移った議員は、載らなくなった党と新しく載った党の2件。出典は、それぞれの党の一覧", () => {
+    const r = after({
+      partyMemberships: [pm("m1", "party-a"), pm("m2", "party-a", DATE), pm("m2", "party-b")],
+    });
+    expect(brief(r.changes)).toEqual(["m2 A党 delisted", "m2 B党 listed"]);
+    expect(r.changes.map((c) => c.source.title)).toEqual(["資料 src-party-a", "資料 src-party-b"]);
+    expect(r.changes[1]).toEqual({
+      kind: "party",
+      date: DATE,
+      source: {
+        url: "https://example.com/src-party-b",
+        title: "資料 src-party-b",
+        publisher: "架空の院",
+        retrievedAt: DATE,
+        licenseId: "shugiin",
+      },
+      personId: "m2",
+      party: { id: "party-b", name: "B党" },
+      change: "listed",
+    });
+    for (const c of r.changes) expect(Change.safeParse(c).success).toBe(true);
+    expect(r.notes).toEqual([]);
+  });
+
+  it("議員でなくなった人が党の一覧から外れても、離党と読み違えられるので書かない", () => {
+    const ended = membership("m2", "shugiin-ko", {
+      to: "2026-12-15",
+      end: { sourceId: "src-list" },
+    });
+    const r = after({
+      memberships: [membership("m1"), ended],
+      partyMemberships: [pm("m1", "party-a"), pm("m2", "party-a", DATE)],
+    });
+    expect(brief(r.changes)).toEqual(["m2 left"]);
+    expect(r.notes).toEqual([]);
+  });
+
+  it("代表者が代わったら、載った人と載らなくなった人の2件。国会議員でない代表者は、人を付けない", () => {
+    const r = after({
+      parties: [
+        party("party-a", "A党", { title: "代表", name: "外から来た人" }),
+        party("party-b", "B党", { title: "党首", name: "見本 花子" }),
+      ],
+      partyMemberships: [...(before.partyMemberships ?? []), pm("m2", "party-b")],
+      roles: [role("m1", "委員"), role("m2", "党首", "party-b", "party")],
+    });
+    expect(brief(r.changes)).toEqual([
+      "null 外から来た人 A党 null→代表",
+      "m1 架空 一郎 A党 代表→null",
+      "m2 B党 listed",
+      "m2 見本 花子 B党 null→党首",
+      "null 外の人 B党 党首→null",
+    ]);
+    expect(r.changes[0]?.source.title).toBe("資料 src-party-a-leader");
+    for (const c of r.changes) expect(Change.safeParse(c).success).toBe(true);
+  });
+
+  it("代表者の肩書きだけが変わったら1件。氏名の空白や表記だけが変わったとき、代表者がその党の一覧に載った・載らなくなっただけのときは書かない", () => {
+    const roles = [role("m1", "委員"), role("m1", "共同代表", "party-a", "party")];
+    const b = party("party-b", "B党", { title: "党首", name: "外の人" });
+    const title = after({
+      parties: [party("party-a", "A党", { title: "共同代表", name: "架空 一郎" }), b],
+      roles,
+    });
+    expect(brief(title.changes)).toEqual(["m1 架空 一郎 A党 代表→共同代表"]);
+    const spaced = after({
+      parties: [party("party-a", "A党", { title: "代表", name: "架空一郎" }), b],
+    });
+    expect(spaced.changes).toEqual([]);
+    // 同じ議員なら、表記がかなに変わっても同じ人
+    const kana = after({
+      parties: [party("party-a", "A党", { title: "代表", name: "架空 いちろう" }), b],
+    });
+    expect(kana.changes).toEqual([]);
+    expect(after({ roles: [role("m1", "委員")] }).changes).toEqual([]);
+  });
+
+  it("党のページの中身が前回と同じなのに変わったもの（取り込みの側の変更）は、記録せずに知らせる", () => {
+    const withContent = (s: Source): Source =>
+      s.raw ? { ...s, raw: { ...s.raw, contentSha256: "a".repeat(64) } } : s;
+    const r = run(
+      {
+        ...before,
+        partyMemberships: [pm("m1", "party-a")],
+        sources: [...base("1").sources, ...partySources("1").map(withContent)],
+      },
+      { ...before, sources: [...base("0").sources, ...partySources("0").map(withContent)] },
+    );
+    expect(r.changes).toEqual([]);
+    expect(r.notes[0]).toContain("見本 花子：A党の一覧に載らなくなった");
+  });
+
+  it("運営者が見て登録した党は、見た日が新しくなったときだけ記録する", () => {
+    const noRaw = (sources: Source[], retrievedAt: string) =>
+      sources.map(({ raw: _, ...s }): Source => ({ ...s, retrievedAt }));
+    const at = (seen: string) =>
+      run(
+        {
+          ...before,
+          partyMemberships: [pm("m1", "party-a")],
+          sources: [...base("1").sources, ...noRaw(partySources("1"), seen)],
+        },
+        { ...before, sources: [...base("0").sources, ...noRaw(partySources("0"), "2026-12-10")] },
+      );
+    expect(at("2026-12-10").changes).toEqual([]);
+    expect(at("2026-12-10").notes).toHaveLength(1);
+    const r = at("2026-12-16");
+    expect(brief(r.changes)).toEqual(["m2 A党 delisted"]);
+    expect(r.changes[0]).toMatchObject({ date: DATE, source: { retrievedAt: "2026-12-16" } });
+  });
+
+  it("院の変更のあとに、党の並びの順（データの順）で並べる", () => {
+    const r = after({
+      parties: [
+        party("party-b", "B党", { title: "党首", name: "外の人" }),
+        party("party-a", "A党"),
+      ],
+      partyMemberships: [
+        pm("m1", "party-a", DATE),
+        pm("m2", "party-a", DATE),
+        pm("m1", "party-b"),
+        pm("m2", "party-b"),
+      ],
+      roles: [...(before.roles ?? []), role("m2", "国務大臣", null, "cabinet")],
+    });
+    expect(brief(r.changes)).toEqual([
+      "m2 cabinet null→国務大臣",
+      "m1 B党 listed",
+      "m2 B党 listed",
+      "m1 A党 delisted",
+      "m2 A党 delisted",
+    ]);
+  });
+});
+
 describe("最近の変更のデータ", () => {
   const ds = generateSampleDataset();
 
@@ -392,6 +580,29 @@ describe("最近の変更のデータ", () => {
     expect(errors({ from: "委員", to: "委員" })).toContain("前と後が同じ");
     expect(errors({ committee: null })).toContain("委員会の役職のときだけ");
     expect(errors({ chamberId: null })).toContain("内閣の役職のときだけ");
+    // 政党の変更（決定事項45）。国会議員でない代表者には、人がない
+    const errorsOf = (kind: Change["kind"], over: Record<string, unknown>) =>
+      checkIntegrity(
+        {
+          ...ds,
+          changes: ds.changes.map((c) => (c.kind === kind ? ({ ...c, ...over } as Change) : c)),
+        },
+        SAMPLE_DATE,
+      ).join("\n");
+    expect(errorsOf("party", { personId: "m99999" })).toContain("人 m99999 がない");
+    expect(errorsOf("party-leader", { personId: null })).toBe("");
+    expect(errorsOf("party-leader", { from: null, to: null })).toContain("肩書きの前と後が同じ");
+  });
+
+  it("政党のページには、その党の一覧と代表者の変更を出す", () => {
+    const mine = ds.changes.filter((c) => c.kind === "party-leader");
+    const id = mine[0]?.kind === "party-leader" ? mine[0].party.id : "";
+    expect(changesOfParty(ds.changes, id)).toEqual(
+      ds.changes.filter(
+        (c) => (c.kind === "party" || c.kind === "party-leader") && c.party.id === id,
+      ),
+    );
+    expect(changesOfParty(mine, "party-x")).toEqual([]);
   });
 
   it("委員会・会派のページには、新設・廃止も出す", () => {
@@ -408,7 +619,7 @@ describe("最近の変更のデータ", () => {
     expect(changesOfCommittee(faction, "shugiin-ko")).toEqual([]);
   });
 
-  it("変更のある議員・会派・委員会のページだけ、中身（更新日のもと）が変わる", () => {
+  it("変更のある議員・会派・委員会・政党のページだけ、中身（更新日のもと）が変わる", () => {
     const before = pageDataEntries({ ...ds, changes: [] }, SAMPLE_DATE);
     const after = pageDataEntries(ds, SAMPLE_DATE);
     const changed = [...after].filter(
@@ -419,7 +630,8 @@ describe("最近の変更のデータ", () => {
         c.kind === "org"
           ? [`${c.orgKind}:${c.org.id}`]
           : [
-              `member:${c.personId}`,
+              ...(c.personId === null ? [] : [`member:${c.personId}`]),
+              ...(c.kind === "party" || c.kind === "party-leader" ? [`party:${c.party.id}`] : []),
               ...(c.kind === "faction" ? [`faction:${c.from.id}`, `faction:${c.to.id}`] : []),
               ...(c.kind === "role" && c.committee ? [`committee:${c.committee.id}`] : []),
             ],

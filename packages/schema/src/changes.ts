@@ -19,7 +19,7 @@ export const ChangeSource = z.strictObject({
 });
 export type ChangeSource = z.infer<typeof ChangeSource>;
 
-/** 委員会・会派。データからなくなったあとも読めるように、そのときの名前も残す */
+/** 委員会・会派・政党。データからなくなったあとも読めるように、そのときの名前も残す */
 export const ChangeOrg = z.strictObject({ id: EntityId, name: z.string().min(1) });
 export type ChangeOrg = z.infer<typeof ChangeOrg>;
 
@@ -68,6 +68,30 @@ export const Change = z.discriminatedUnion("kind", [
     orgKind: z.enum(["committee", "faction"]),
     org: ChangeOrg,
     change: z.enum(["added", "removed"]),
+  }),
+  /** 政党の公式サイトの所属国会議員の一覧に載った・載らなくなった（決定事項45）。入党・離党とは限らない */
+  z.strictObject({
+    kind: z.literal("party"),
+    ...base,
+    personId: PersonId,
+    party: ChangeOrg,
+    change: z.enum(["listed", "delisted"]),
+  }),
+  /**
+   * 政党の代表者（決定事項45）。from が null なら代表者のページに新しく載った、to が null なら載らなくなった、
+   * 両方あれば同じ人の肩書きが変わった。代表者が代わったときは、載らなくなった人と新しく載った人の2件にする
+   */
+  z.strictObject({
+    kind: z.literal("party-leader"),
+    ...base,
+    /** 国会議員でない代表者もいるので、その党の一覧に載っている議員のときだけ */
+    personId: PersonId.nullable(),
+    /** 代表者のページの表記のままの氏名 */
+    name: z.string().min(1),
+    party: ChangeOrg,
+    /** 肩書き */
+    from: z.string().min(1).nullable(),
+    to: z.string().min(1).nullable(),
   }),
 ]);
 export type Change = z.infer<typeof Change>;

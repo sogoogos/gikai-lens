@@ -526,6 +526,8 @@ export function diffReport(
     org: "委員会・会派の新設と廃止",
     faction: "会派の異動",
     role: "役職",
+    party: "政党の一覧",
+    "party-leader": "政党の代表者",
   };
   section(
     "「最近の変更」に載る分",

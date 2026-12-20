@@ -18,6 +18,7 @@ const links: ChangeLinks = {
   chamberName: (id) => (id === "kokkai-shugiin" ? "衆議院" : "参議院"),
   committeeHref: (id) => (id === "gone" ? null : `/committees/${id}/`),
   factionHref: (id) => `/factions/${id}/`,
+  partyHref: (id) => (id === "gone" ? null : `/parties/${id}/`),
 };
 const src = (title: string, retrievedAt = "2026-12-16"): ChangeSource => ({
   url: "https://example.com/meibo",
@@ -152,6 +153,59 @@ describe("最近の変更を、日付と委員会でまとめる（決定事項3
       ["2026-12-13", "総務委員会", "委員 → 理事"],
       ["2026-12-12", "総務委員会", "委員に加わった"],
     ]);
+  });
+
+  it("政党の変更は、一覧に載っているかどうかだけを書き、入党・離党・就任・退任とは書かない（決定事項45）", () => {
+    const at = { date: "2026-12-21", source: src("資料") };
+    const ko = { id: "ko", name: "甲党" };
+    const gone = { id: "gone", name: "なくなった党" };
+    const leader = {
+      kind: "party-leader" as const,
+      ...at,
+      name: "表記のままの氏名",
+      party: ko,
+    };
+    const changes: Change[] = [
+      { kind: "party", ...at, personId: "m1", party: ko, change: "listed" },
+      { kind: "party", ...at, personId: "m2", party: ko, change: "delisted" },
+      { ...leader, personId: "m3", from: null, to: "代表" },
+      { ...leader, personId: null, from: "代表", to: null },
+      { ...leader, personId: "m4", party: gone, from: "代表", to: "共同代表" },
+    ];
+    const groups = changeDays(changes, links)[0]?.groups ?? [];
+    expect(
+      groups.map((g) => [
+        g.heading,
+        g.href,
+        g.lines
+          .map(
+            (l) =>
+              `${l.label}：${l.items.map((x) => `${x.name}[${x.href ?? ""}]${x.detail ?? ""}`).join()}`,
+          )
+          .join("／"),
+      ]),
+    ).toEqual([
+      [
+        "甲党の所属国会議員の一覧",
+        "/parties/ko/",
+        "新しく載った：議員1[/members/m1/]／載らなくなった：議員2[/members/m2/]",
+      ],
+      [
+        "甲党の代表者",
+        "/parties/ko/",
+        "新しく載った：議員3[/members/m3/]代表／載らなくなった：表記のままの氏名[]代表",
+      ],
+      ["なくなった党の代表者", null, "肩書きが変わった：議員4[/members/m4/]代表 → 共同代表"],
+    ]);
+    const rows = personChanges(changes, links).map((r) => `${r.subject?.name}：${r.text}`);
+    expect(rows).toEqual([
+      "なくなった党：代表者の肩書き 代表 → 共同代表",
+      "甲党：代表者（代表）として載らなくなった",
+      "甲党：代表者（代表）として新しく載った",
+      "甲党：所属国会議員の一覧に載らなくなった",
+      "甲党：所属国会議員の一覧に新しく載った",
+    ]);
+    expect(JSON.stringify([groups, rows])).not.toMatch(/入党|離党|就任|退任|辞任/);
   });
 
   it("月の一覧と書き方", () => {

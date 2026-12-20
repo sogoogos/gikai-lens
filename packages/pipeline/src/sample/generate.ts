@@ -1025,6 +1025,8 @@ export function generateSampleDataset(): Dataset {
       committees,
       roles,
       sources,
+      parties,
+      partyMemberships,
       formerId: formers.people[0]?.id ?? "m1",
     }),
     postal: prefectures.map((p) => ({
@@ -1113,6 +1115,8 @@ function sampleChanges(ctx: {
   committees: Committee[];
   roles: Role[];
   sources: Source[];
+  parties: Party[];
+  partyMemberships: PartyMembership[];
   formerId: string;
 }): Change[] {
   const source = (id: string, date: string): ChangeSource => {
@@ -1162,6 +1166,40 @@ function sampleChanges(ctx: {
   const minister = ctx.roles.find((r) => r.kind === "cabinet");
   const standing = members("shugiin-standing-1", "委員");
   const special = members("sangiin-special-3", "委員");
+  // 党を移った例（前の党の記録が終わり、いまの党の記録がある人）と、国会議員でない代表者の党
+  const moved = ctx.partyMemberships.find(
+    (x) =>
+      x.to !== null && ctx.partyMemberships.some((y) => y.personId === x.personId && y.to === null),
+  );
+  const joined = ctx.partyMemberships.find((x) => x.personId === moved?.personId && x.to === null);
+  const partyOf = (id: string | undefined) => named(ctx.parties.find((p) => p.id === id));
+  const lastParty = ctx.parties.at(-1);
+  const partyChange = (x: PartyMembership | undefined, change: "listed" | "delisted"): Change => ({
+    kind: "party",
+    date: "2026-12-01",
+    source: source(SRC.partyLists, "2026-12-01"),
+    personId: x?.personId ?? "m1",
+    party: partyOf(x?.partyId),
+    change,
+  });
+  const leaderChange = (
+    name: string,
+    personId: string | null,
+    from: string | null,
+    to: string | null,
+  ): Change => ({
+    kind: "party-leader",
+    date: "2026-12-01",
+    source: source(SRC.parties, "2026-12-01"),
+    personId,
+    name,
+    party: partyOf(lastParty?.id),
+    from,
+    to,
+  });
+  const beforeLeader = ctx.partyMemberships.find(
+    (x) => x.partyId === lastParty?.id && x.to === null,
+  )?.personId;
   return [
     {
       kind: "faction",
@@ -1212,6 +1250,10 @@ function sampleChanges(ctx: {
       "委員",
       "委員長",
     ),
+    partyChange(joined, "listed"),
+    partyChange(moved, "delisted"),
+    leaderChange(lastParty?.leader.value?.name ?? "架空の代表者", null, null, "代表"),
+    leaderChange("架空の前の代表者", beforeLeader ?? null, "代表", null),
   ];
 }
 

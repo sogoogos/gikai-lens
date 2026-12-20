@@ -1,7 +1,12 @@
 /** 最近の変更（決定事項36）：サイトのデータと訂正の文章を、ページとフィードで使う形にする */
 
 import { type CollectionEntry, getCollection } from "astro:content";
-import { changesOfCommittee, changesOfFaction, changesOfPerson } from "@gikai-lens/core";
+import {
+  changesOfCommittee,
+  changesOfFaction,
+  changesOfParty,
+  changesOfPerson,
+} from "@gikai-lens/core";
 import {
   type ChangeDay,
   type ChangeLinks,
@@ -17,6 +22,7 @@ import {
   factionById,
   get,
   isSample,
+  partyById,
   personById,
   refDate,
 } from "./data.ts";
@@ -35,6 +41,10 @@ export const changeLinks: ChangeLinks = {
   factionHref: (id) => {
     const f = factionById.get(id);
     return f ? urls.faction(f) : null;
+  },
+  partyHref: (id) => {
+    const p = partyById.get(id);
+    return p ? urls.party(p) : null;
   },
 };
 
@@ -74,6 +84,11 @@ export const changesForFaction = (id: string) =>
   changeDays(changesOfFaction(ds.changes, id), changeLinks);
 export const changesForCommittee = (id: string) =>
   changeDays(changesOfCommittee(ds.changes, id), changeLinks);
+/** 政党のページ（決定事項45）。見出しは自分のページへのリンクにしない */
+export const changesForParty = (id: string) =>
+  changeDays(changesOfParty(ds.changes, id), { ...changeLinks, partyHref: () => null });
 
 /** 記録の始まりの日（サイトを公開した日。決定事項36）。サンプルは架空の日 */
 export const CHANGES_SINCE = isSample ? "2026-10-01" : "2026-12-08";
+/** 政党の分の記録の始まりの日（所属政党を初めて載せた日。決定事項45） */
+export const PARTY_CHANGES_SINCE = isSample ? CHANGES_SINCE : "2026-12-20";

@@ -239,13 +239,15 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   let lastChange = "";
   for (const c of ds.changes) {
     const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : `/${c.personId}`}`;
-    if (c.kind !== "org" && !personIds.has(c.personId)) err(`${where}: 人 ${c.personId} がない`);
-    if (c.chamberId !== null && !chamberIds.has(c.chamberId))
+    if (c.kind !== "org" && c.personId !== null && !personIds.has(c.personId))
+      err(`${where}: 人 ${c.personId} がない`);
+    if ("chamberId" in c && c.chamberId !== null && !chamberIds.has(c.chamberId))
       err(`${where}: 院 ${c.chamberId} がない`);
     if (c.date < lastChange) err(`${where}: 日付が古い順に並んでいない`);
     if (c.source.retrievedAt > c.date)
       err(`${where}: 資料の取得日 ${c.source.retrievedAt} より前の日付`);
     lastChange = c.date;
+    if (c.kind === "party-leader" && c.from === c.to) err(`${where}: 代表者の肩書きの前と後が同じ`);
     if (c.kind !== "role") continue;
     if (c.from === c.to) err(`${where}: 役職の前と後が同じ`);
     if ((c.roleKind === "committee") !== (c.committee !== null))
