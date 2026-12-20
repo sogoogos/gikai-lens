@@ -483,6 +483,7 @@ export function diffReport(
   const orgName = new Map<string, string>([
     ...[...p.committees, ...next.committees].map((c): [string, string] => [c.id, c.name]),
     ...[...p.chambers, ...next.chambers].map((c): [string, string] => [c.id, c.name]),
+    ...[...p.parties, ...next.parties].map((x): [string, string] => [x.id, x.name]),
   ]);
   const roleText = (r: (typeof next.roles)[number]) =>
     `${personName.get(r.personId) ?? r.personId}：${r.orgId ? `${orgName.get(r.orgId) ?? r.orgId} ` : ""}${r.title}`;

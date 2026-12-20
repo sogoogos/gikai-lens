@@ -433,6 +433,29 @@ describe("差分", () => {
     expect(md).toContain("- m1：甲委員会 理事（委員 から）");
     expect(md).toContain("- 削除 m2：甲委員会 委員");
   });
+
+  it("政党の代表者は、内部の ID ではなく党の名前で出す（一覧から外れた党も、前のデータの名前で出す）", () => {
+    const party = (id: string, name: string) =>
+      ({ id, slug: id, name, shortName: `${name}の略称` }) as Party;
+    const role = (personId: string, orgId: string): Role => ({
+      id: `role-${orgId}-${personId}`,
+      personId,
+      kind: "party",
+      title: "代表",
+      orgId,
+      from: "2026-12-20",
+      to: null,
+      sourceId: "src-a",
+    });
+    const md = diffReport(
+      data({ parties: [party("party-a", "A党")], roles: [role("m1", "party-a")] }),
+      data({ parties: [party("party-b", "B党")], roles: [role("m2", "party-b")] }),
+    );
+    expect(md).toContain("- 追加 m2：B党 代表");
+    expect(md).toContain("- 削除 m1：A党 代表");
+    expect(md).not.toContain("：party-");
+  });
+
   it("発言件数：数え直した日だけが進んだ議員は、件数が変わったものに数えない", () => {
     const st = (personId: string, total: number, checkedOn: string): SpeechStats => ({
       personId,
