@@ -85,8 +85,7 @@ export function westernYear(era: string, year: number): number {
 
 /** 一覧の「選挙区」欄 */
 export type ListedDistrict =
-  | { kind: "single-member"; pref: string; number: number }
-  | { kind: "pr-block"; block: string };
+  { kind: "single-member"; pref: string; number: number } | { kind: "pr-block"; block: string };
 
 export interface ListedMember {
   /** 氏名（「君」を除き、姓と名の間を半角空白1つに） */
