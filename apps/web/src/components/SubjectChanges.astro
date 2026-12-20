@@ -12,8 +12,10 @@ interface Props {
   headless?: boolean;
   /** 記録の始まりの日 */
   since?: string;
+  /** 読み方の注記（記録が1件でもあるときだけ出す） */
+  note?: string;
 }
-const { days, headless = false, since = CHANGES_SINCE } = Astro.props;
+const { days, headless = false, since = CHANGES_SINCE, note } = Astro.props;
 /** 出す日数。残りは「最近の変更」で読む */
 const LATEST_DAYS = 10;
 ---
@@ -41,6 +43,7 @@ const LATEST_DAYS = 10;
       </p>
     )
   }
+  {note && days.length > 0 && <p class="small sub note">{note}</p>}
   <p class="small sub note">
     {formatDate(since)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
       href={urls.changes()}>サイト全体の最近の変更</a

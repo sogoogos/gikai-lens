@@ -490,6 +490,50 @@ describe("政党の変更を記録する（決定事項45）", () => {
     });
     expect(kana.changes).toEqual([]);
     expect(after({ roles: [role("m1", "委員")] }).changes).toEqual([]);
+    // 国会議員でない代表者は氏名で比べる。空白と字体だけの違いは同じ人
+    const outsider = (name: string) => [
+      party("party-a", "A党"),
+      party("party-b", "B党", { title: "党首", name }),
+    ];
+    expect(
+      recordChanges(
+        { ...base("0"), ...before, parties: outsider("外の 辺太") },
+        {
+          ...base("1"),
+          ...before,
+          parties: outsider("外の邊太"),
+          sources: [...base("1").sources, ...partySources("1")],
+        },
+        DATE,
+      ).changes,
+    ).toEqual([]);
+    expect(brief(after({ parties: outsider("別の人") }).changes)).toEqual([
+      "null 別の人 B党 null→党首",
+      "null 外の人 B党 党首→null",
+    ]);
+  });
+
+  it("載らなくなった根拠は、今回の一覧（一覧のページの分け方が変わっても、前回のページを出典にしない）", () => {
+    const r = after({
+      partyMemberships: [
+        pm("m1", "party-a"),
+        { ...pm("m2", "party-a", DATE), sourceId: "src-party-a-shugiin" },
+      ],
+      sources: [
+        ...base("1").sources,
+        ...partySources("1"),
+        source("src-party-a-shugiin", "1", DATE),
+      ],
+    });
+    expect(r.changes.map((c) => c.source.title)).toEqual(["資料 src-party-a-shugiin"]);
+  });
+
+  it("同じ党の中では、載った人を先に、載らなくなった人を後に並べる", () => {
+    const r = after({
+      memberships: [...base("1").memberships, membership("m3")],
+      partyMemberships: [pm("m1", "party-a", DATE), pm("m2", "party-a"), pm("m3", "party-a")],
+    });
+    expect(brief(r.changes)).toEqual(["m3 joined", "m3 A党 listed", "m1 A党 delisted"]);
   });
 
   it("党のページの中身が前回と同じなのに変わったもの（取り込みの側の変更）は、記録せずに知らせる", () => {
@@ -499,12 +543,17 @@ describe("政党の変更を記録する（決定事項45）", () => {
       {
         ...before,
         partyMemberships: [pm("m1", "party-a")],
+        parties: [
+          party("party-a", "A党", { title: "共同代表", name: "架空 一郎" }),
+          ...(before.parties ?? []).slice(1),
+        ],
         sources: [...base("1").sources, ...partySources("1").map(withContent)],
       },
       { ...before, sources: [...base("0").sources, ...partySources("0").map(withContent)] },
     );
     expect(r.changes).toEqual([]);
     expect(r.notes[0]).toContain("見本 花子：A党の一覧に載らなくなった");
+    expect(r.notes[0]).toContain("A党の代表者 架空 一郎：代表 → 共同代表");
   });
 
   it("運営者が見て登録した党は、見た日が新しくなったときだけ記録する", () => {

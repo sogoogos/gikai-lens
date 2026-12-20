@@ -11,6 +11,8 @@ import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
 import {
   CHANGES_SINCE,
   changesForPerson,
+  hasPartyChanges,
+  PARTY_CHANGES_NOTE,
   PARTY_CHANGES_SINCE,
 } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
@@ -865,6 +867,7 @@ const breadcrumbs = [
         {changes.length > CHANGES_SHOWN && (
           <p class="small sub">ほかに{changes.length - CHANGES_SHOWN}件あります（古いものは「最近の変更」の月ごとのページで読めます）。</p>
         )}
+        {hasPartyChanges(person.id) && <p class="small sub">{PARTY_CHANGES_NOTE}</p>}
         <p class="small sub">
           {formatDate(CHANGES_SINCE)}からの記録です{PARTY_CHANGES_SINCE !== CHANGES_SINCE && `（政党の分は${formatDate(PARTY_CHANGES_SINCE)}から）`}。日付は取り込みで確かめた日で、変わった日ではありません。<a
             href={urls.changes()}>サイト全体の最近の変更</a

@@ -90,5 +90,14 @@ export const changesForParty = (id: string) =>
 
 /** 記録の始まりの日（サイトを公開した日。決定事項36）。サンプルは架空の日 */
 export const CHANGES_SINCE = isSample ? "2026-10-01" : "2026-12-08";
+/** 政党の変更があるページに添える読み方（決定事項45） */
+export const PARTY_CHANGES_NOTE =
+  "政党の変更は、党のページに載っているかどうかだけを書いています。載らなくなっても、離党や退任とは限りません。";
+/** その議員に、政党の変更の記録があるか */
+export const hasPartyChanges = (personId: string): boolean =>
+  changesOfPerson(ds.changes, personId).some(
+    (c) => c.kind === "party" || c.kind === "party-leader",
+  );
+
 /** 政党の分の記録の始まりの日（所属政党を初めて載せた日。決定事項45） */
 export const PARTY_CHANGES_SINCE = isSample ? CHANGES_SINCE : "2026-12-20";
