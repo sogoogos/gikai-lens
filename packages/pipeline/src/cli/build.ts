@@ -13,6 +13,7 @@
  *   ない（manifest.json がない）・読めない・サンプルデータのときは止める（#44）。
  * --first-run：前回のデータがない状態から初めて作る（人の ID を m1 から付ける）。前回のデータがあるときは使えない。
  * --notes <file>：人が確かめてほしい注意を Markdown で書き出す（夜間の取り込みの Pull Request の差分の報告に足す）。
+ * 衆議院・参議院・内閣・政党・資金管理団体は、うまくいかなければ、その部分だけ前回のデータのまま進む（決定事項47）。
  * --fallbacks <file>：取り込みに失敗して前回のデータのまま進んだ部分を書き出す（なければ空）。
  *   夜間の取り込みは、これが空でなければ最後に実行を失敗にする（差分がなく Pull Request ができない晩にも気づけるように）。
  * --all-profiles：衆議院の議員プロフィールを、週1回の順番によらず全員分読み直す（読み取りのルールを変えたとき）。
@@ -34,20 +35,21 @@ import {
   writeDataset,
 } from "@gikai-lens/core/node";
 import { Source } from "@gikai-lens/schema";
-import { buildCabinetRolesFromSite, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
-import { buildElections } from "../build/elections.ts";
+import { buildCabinetRolesOrKeepPrevious, KANTEI_HOST_INTERVAL } from "../build/cabinet-roles.ts";
+import { buildElections, withoutNewElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
-import { buildPartyListsOrKeepPrevious } from "../build/party-memberships.ts";
+import type { Kept } from "../build/keep-previous.ts";
+import { buildPartyListsOrKeepPrevious, pausedPartyLists } from "../build/party-memberships.ts";
 import {
-  buildSangiinFromSite,
+  buildSangiinOrKeepPrevious,
   previousSangiin,
   SANGIIN_FETCH_HOURS,
   SANGIIN_HOST_INTERVAL,
   sangiinFetchAllowed,
 } from "../build/sangiin.ts";
-import { buildShugiinCommitteesFromSite } from "../build/shugiin-committees.ts";
+import { buildShugiinCommitteesOrKeepPrevious } from "../build/shugiin-committees.ts";
 import {
-  buildShugiinMembersFromSite,
+  buildShugiinMembersOrKeepPrevious,
   readPendingNightly,
   SHUGIIN_HOST_INTERVAL,
 } from "../build/shugiin-members.ts";
@@ -206,6 +208,17 @@ const reviewNotes: string[] = [];
 const fallbacks: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) problems.push(message);
+};
+/**
+ * 前回のデータのまま進んだ部分を知らせる（決定事項47）。公式のサイトが見せていないだけなら、Pull Request の本文で知らせる。
+ * そうでなければ人が直すまで続くので、夜間の取り込みを最後に失敗にもする
+ */
+const reportKept = (kept: Kept | null) => {
+  if (!kept) return;
+  reviewNotes.push(kept.message);
+  if (!kept.expected) fallbacks.push(kept.message);
+  console.log("  ！ 前回のデータのまま進む。理由：");
+  for (const d of kept.details) console.log(`    - ${d}`);
 };
 
 // 1. 取得（同じ日に取得済みなら再利用）
@@ -584,8 +597,25 @@ for (const p of checkKokkaiDistricts(out, seats)) problems.push(p);
 console.log("\n選挙の党派別の結果（総務省の速報結果）：");
 // 総務省の資料の外字・文字になっていない名前の書き起こし（data/curated/pdf-text/。決定事項27）
 const pdfText = await readCuratedPdfText(join(repoRoot, "data/curated/pdf-text"));
-const el = await buildElections(fetcher, repoRoot, pdfText);
+/** 前回のデータにある回（なければ、初めて作る） */
+const knownElections = prevDs ? new Set(prevDs.elections.map((e) => e.id)) : null;
+let el = await buildElections(fetcher, repoRoot, pdfText, knownElections);
 for (const p of el.problems) problems.push(p);
+for (const d of el.deferred) {
+  const message = `新しい選挙の結果を読めないので、まだ載せていない：${d}`;
+  reviewNotes.push(message);
+  fallbacks.push(message);
+  console.log(`  ！ ${message}`);
+}
+/** 議員が前回のままの院は、新しい選挙の結果も載せずに待つ（議員の一覧と一緒に替える） */
+const holdNewElections = (chamberId: string) => {
+  const held = withoutNewElections(el, chamberId, knownElections ?? new Set());
+  el = held.elections;
+  for (const e of held.dropped)
+    reviewNotes.push(
+      `${e.name}の結果は、議員の一覧を新しくする晩に一緒に載せるので、まだ載せていない`,
+    );
+};
 for (const p of applicationProblems(
   [...Object.values(since), nationalPr].map((s) => s.applied),
   el.elections,
@@ -614,22 +644,28 @@ const pending = args.pending
   : undefined;
 // 運営者が登録した、在職の終わり（data/curated/departures/。決定事項35）
 const departures = await readCuratedDepartures(join(repoRoot, "data/curated/departures"));
-const shu = await buildShugiinMembersFromSite(fetcher, repoRoot, {
-  districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
-  elections: el.elections,
-  prev: {
-    lastPersonNumber: prevDs?.manifest.lastPersonNumber ?? 0,
-    // 人の突き合わせ（ふりがな＋生年月）は、前回の参議院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
-    people: prevDs ? shugiinMatchPool(prevDs, departures) : [],
-    memberships: prevDs?.memberships ?? [],
-    factions: prevDs?.factions ?? [],
-    sources: prevDs?.sources ?? [],
-    roles: prevDs?.roles ?? [],
+const shu = await buildShugiinMembersOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  {
+    districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.shugiin),
+    elections: el.elections,
+    prev: {
+      lastPersonNumber: prevDs?.manifest.lastPersonNumber ?? 0,
+      // 人の突き合わせ（ふりがな＋生年月）は、前回の参議院のいまの議員とはしない（同じ読みの別人を同じ人にしない）
+      people: prevDs ? shugiinMatchPool(prevDs, departures) : [],
+      memberships: prevDs?.memberships ?? [],
+      factions: prevDs?.factions ?? [],
+      sources: prevDs?.sources ?? [],
+      roles: prevDs?.roles ?? [],
+    },
+    today: jstDate(),
+    allProfiles: args["all-profiles"],
+    pending,
   },
-  today: jstDate(),
-  allProfiles: args["all-profiles"],
-  pending,
-});
+  prevDs ?? null,
+);
+reportKept(shu.kept);
 for (const p of shu.problems) problems.push(`衆議院：${p}`);
 console.log(
   `  議員 ${shu.people.length}人・会派 ${shu.factions.length}（${shu.factions.map((f) => f.shortName).join("、")}）、新たに取得 ${shu.fetched}件（プロフィールのうち ${shu.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shu.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`,
@@ -644,31 +680,34 @@ if (!sangiinNow)
   console.log(
     `  ！ いまは参議院のサイトを取得する時間帯（日本時間 ${SANGIIN_FETCH_HOURS.from}時〜${SANGIIN_FETCH_HOURS.to}時）の外なので、取得せず前回のデータのまま進む`,
   );
+/** 前回のデータ（今回の衆議院の一覧に載った人を除く） */
+const prevForSangiin = {
+  people: (prevDs?.people ?? []).filter((p) => !shuIds.has(p.id)),
+  memberships: prevDs?.memberships ?? [],
+  factions: prevDs?.factions ?? [],
+  committees: prevDs?.committees ?? [],
+  roles: prevDs?.roles ?? [],
+  sources: prevDs?.sources ?? [],
+};
 const san = !sangiinNow
-  ? previousSangiin({
-      people: (prevDs?.people ?? []).filter((p) => !shuIds.has(p.id)),
-      memberships: prevDs?.memberships ?? [],
-      factions: prevDs?.factions ?? [],
-      committees: prevDs?.committees ?? [],
-      roles: prevDs?.roles ?? [],
-      sources: prevDs?.sources ?? [],
-    })
-  : await buildSangiinFromSite(fetcher, repoRoot, {
-      districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.sangiin),
-      elections: el.elections,
-      prev: {
+  ? { ...previousSangiin(prevForSangiin), kept: null }
+  : await buildSangiinOrKeepPrevious(
+      fetcher,
+      repoRoot,
+      {
+        districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.sangiin),
+        elections: el.elections,
         // 衆議院の議員に付けた ID の続きから付ける
-        lastPersonNumber: shu.lastPersonNumber,
-        people: (prevDs?.people ?? []).filter((p) => !shuIds.has(p.id)),
-        memberships: prevDs?.memberships ?? [],
-        factions: prevDs?.factions ?? [],
-        sources: prevDs?.sources ?? [],
-        roles: prevDs?.roles ?? [],
+        prev: { ...prevForSangiin, lastPersonNumber: shu.lastPersonNumber },
+        today: jstDate(),
+        allProfiles: args["all-profiles"],
+        pending,
       },
-      today: jstDate(),
-      allProfiles: args["all-profiles"],
-      pending,
-    });
+      prevDs ? prevForSangiin : null,
+    );
+reportKept(san.kept);
+if (prevDs && shu.kept) holdNewElections(CHAMBER_IDS.shugiin);
+if (prevDs && (san.kept || !sangiinNow)) holdNewElections(CHAMBER_IDS.sangiin);
 for (const p of san.members.problems) problems.push(`参議院：${p}`);
 for (const p of san.committees.problems) problems.push(`参議院の委員会：${p}`);
 {
@@ -790,11 +829,14 @@ const allMemberships = [
 
 // 9. 衆議院の委員会と役職（衆議院のウェブサイトの委員名簿）
 console.log("\n衆議院の委員会と役職（委員名簿）：");
-const iin = await buildShugiinCommitteesFromSite(fetcher, repoRoot, {
-  people: shugiinPeople,
-  memberships: shugiinAll,
-  prevRoles: prevDs?.roles ?? [],
-});
+const iin = await buildShugiinCommitteesOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  { people: shugiinPeople, memberships: shugiinAll, prevRoles: prevDs?.roles ?? [] },
+  prevDs ?? null,
+  shu.kept !== null,
+);
+reportKept(iin.kept);
 reviewNotes.push(...iin.notes);
 for (const p of iin.problems) problems.push(`衆議院の委員会：${p}`);
 const kindCount = (k: string) => iin.committees.filter((c) => c.kind === k).length;
@@ -804,11 +846,13 @@ console.log(
 
 // 10. 内閣の役職（首相官邸の名簿）
 console.log("\n内閣の役職（首相官邸の名簿）：");
-const cab = await buildCabinetRolesFromSite(fetcher, repoRoot, {
-  people: kokkaiPeople,
-  memberships: allMemberships,
-  prevRoles: prevDs?.roles ?? [],
-});
+const cab = await buildCabinetRolesOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  { people: kokkaiPeople, memberships: allMemberships, prevRoles: prevDs?.roles ?? [] },
+  prevDs ?? null,
+);
+reportKept(cab.kept);
 reviewNotes.push(...cab.notes);
 for (const p of cab.problems) problems.push(`内閣の役職：${p}`);
 console.log(
@@ -876,25 +920,28 @@ const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSource
 // 10e. 政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ。決定事項33）。
 //      失敗しても止めず、前回のデータのまま進む（決定事項40。返事を待つと決めた党があれば、どの党も取得しない）
 console.log("\n政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ）：");
-const party = await buildPartyListsOrKeepPrevious(
-  fetcher,
-  repoRoot,
-  {
-    people: hered.people,
-    memberships: allMemberships,
-    factions: [...shu.factions, ...san.members.factions],
-  },
-  prevDs
-    ? {
-        parties: prevDs.parties,
-        partyMemberships: prevDs.partyMemberships,
-        sources: prevDs.sources,
-        roles: prevDs.roles,
-      }
-    : null,
-  undefined,
-  () => readCuratedPartyLists(join(repoRoot, "data/curated/party-lists")),
-);
+const prevParty = prevDs
+  ? {
+      parties: prevDs.parties,
+      partyMemberships: prevDs.partyMemberships,
+      sources: prevDs.sources,
+      roles: prevDs.roles,
+    }
+  : null;
+const party = shu.kept
+  ? pausedPartyLists(prevParty, allMemberships)
+  : await buildPartyListsOrKeepPrevious(
+      fetcher,
+      repoRoot,
+      {
+        people: hered.people,
+        memberships: allMemberships,
+        factions: [...shu.factions, ...san.members.factions],
+      },
+      prevParty,
+      undefined,
+      () => readCuratedPartyLists(join(repoRoot, "data/curated/party-lists")),
+    );
 for (const line of party.summary) console.log(`  ${line}`);
 reviewNotes.push(...party.notes);
 if (party.fallback) fallbacks.push(party.fallback);

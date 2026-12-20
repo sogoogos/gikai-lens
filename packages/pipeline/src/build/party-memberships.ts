@@ -58,13 +58,18 @@ type Previous = {
   roles: Role[];
 };
 
-/** 前回のデータ（政党・所属・党の役職と、それが使う出典） */
+/**
+ * 前回のデータ（政党・所属・党の役職と、それが使う出典）。
+ * memberships は今回の両院の在職（議員でなくなった人の党の役職を残さないため）
+ */
 function previousPartyData(
   prev: Previous | null,
+  memberships: readonly Membership[],
 ): Pick<PartyListsOutcome, "parties" | "partyMemberships" | "roles" | "sources"> {
   const parties = prev?.parties ?? [];
   const partyMemberships = prev?.partyMemberships ?? [];
-  const roles = (prev?.roles ?? []).filter((r) => r.kind === "party");
+  const serving = new Set(memberships.filter((m) => m.to === null).map((m) => m.personId));
+  const roles = (prev?.roles ?? []).filter((r) => r.kind === "party" && serving.has(r.personId));
   const used = new Set([
     ...parties.flatMap((p) => [
       p.officialUrl.sourceId,
@@ -79,6 +84,24 @@ function previousPartyData(
     partyMemberships,
     roles,
     sources: (prev?.sources ?? []).filter((s) => used.has(s.id)),
+  };
+}
+
+/**
+ * 衆議院の議員が前回のままの晩は、どの党のサイトも取得せず、前回のデータのまま進む（決定事項47）。
+ * 解散すると党の一覧から衆議院の人がいっせいに外れ、選挙のあとは新しい人が載るので、前回の議員と突き合わせられないため
+ */
+export function pausedPartyLists(
+  prev: Previous | null,
+  memberships: readonly Membership[],
+): PartyListsOutcome {
+  return {
+    ...previousPartyData(prev, memberships),
+    notes: [],
+    fallback: null,
+    summary: [
+      "衆議院の議員が前回のデータのままなので、どの党のサイトも取得せず、前回のデータのまま",
+    ],
   };
 }
 
@@ -130,7 +153,7 @@ export async function buildPartyListsOrKeepPrevious(
   const pending = pendingPartySites(sites);
   if (pending.length > 0)
     return {
-      ...previousPartyData(prev),
+      ...previousPartyData(prev, ctx.memberships),
       notes: [],
       fallback: null,
       summary: [
@@ -144,7 +167,7 @@ export async function buildPartyListsOrKeepPrevious(
       ],
     };
   const keepPrevious = (reason: string): PartyListsOutcome => {
-    const kept = previousPartyData(prev);
+    const kept = previousPartyData(prev, ctx.memberships);
     const message = `政党の所属の取り込みに失敗したので、前回のデータのまま（政党 ${kept.parties.length}・所属の記録 ${kept.partyMemberships.length}件・党の役職 ${kept.roles.length}件）にした。党のサイトの一覧・代表者のページの形が変わっていないか確かめる：${reason}`;
     return { ...kept, notes: [message], fallback: message, summary: [] };
   };

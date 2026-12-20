@@ -37,6 +37,24 @@ export function decodeShiftJis(body: Uint8Array): string {
   return new TextDecoder("shift_jis", { fatal: true }).decode(body);
 }
 
+/** 解散から選挙のあとの国会の召集のころまで、議員一覧などのページに出る案内 */
+const UNAVAILABLE_TEXT = "こちらの情報はご覧いただくことができません";
+
+/** 衆議院のサイトが、ページの中身をいまは見せていない（解散中など） */
+export class ShugiinUnavailableError extends Error {}
+
+/**
+ * ページの文字を読む。「ご覧いただくことができません」と案内しているページなら、中身を読まずに知らせる。
+ * 案内はふだんのページにもコメントとして入っていて、見られないあいだは、前の表がコメントの中に残る。
+ * そのため、コメントの外に案内があるかで見分ける（コメントの中の古い表を読まないためでもある）
+ */
+export function shugiinPage(body: Uint8Array, url: string): string {
+  const html = decodeShiftJis(body);
+  if (cellText(html.replace(/<!--[\s\S]*?-->/g, "")).includes(UNAVAILABLE_TEXT))
+    throw new ShugiinUnavailableError(`「ご覧いただくことができません」と案内されている: ${url}`);
+  return html;
+}
+
 /** 全角・半角の空白をまとめて半角1つに */
 const squeeze = (s: string) => s.replace(/[\s　]+/g, " ").trim();
 

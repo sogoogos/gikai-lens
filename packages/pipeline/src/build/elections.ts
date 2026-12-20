@@ -21,6 +21,7 @@ import {
 import {
   type ChamberKey,
   decodePage,
+  type ElectionPage,
   electionDate,
   type PartyTable,
   pageLinks,
@@ -51,6 +52,8 @@ export interface ElectionsBuild {
   shugiinCandidates: ShugiinElectionCandidates[];
   /** 取り込まなかった回と理由 */
   skipped: string[];
+  /** 前回のデータにない回のうち、読めなかったので今回は載せないものと理由 */
+  deferred: string[];
   problems: string[];
 }
 
@@ -66,20 +69,99 @@ const VOTE_TIERS: Record<Exclude<PartyTable, "seats">, SeatTier> = {
   "votes-prefectural": "prefectural",
 };
 
+/** 取り込む前の、空の入れ物 */
+const emptyBuild = (): ElectionsBuild => ({
+  sources: [],
+  elections: [],
+  electionResults: [],
+  shugiinCandidates: [],
+  skipped: [],
+  deferred: [],
+  problems: [],
+});
+
+/** 回の ID（衆参と回次から決まる） */
+const electionIdOf = (chamber: ChamberKey, number: number) => election(chamber, number, "", "").id;
+
 export async function buildElections(
   fetcher: PoliteFetcher,
   repoRoot: string,
   /** 外字・文字になっていない名前の書き起こし（資料の URL ごと） */
   pdfText: ReadonlyMap<string, CuratedPdfText> = new Map(),
+  /** 前回のデータにある回の ID。初めて作るときは null */
+  known: ReadonlySet<string> | null = null,
 ): Promise<ElectionsBuild> {
-  const out: ElectionsBuild = {
-    sources: [],
-    elections: [],
-    electionResults: [],
-    shugiinCandidates: [],
-    skipped: [],
-    problems: [],
+  const out = emptyBuild();
+  for (const chamber of ["shugiin", "sangiin"] as ChamberKey[]) {
+    const index = await obtain(fetcher, repoRoot, SOUMU.index[chamber]);
+    const pages = parseElectionIndex(decodePage(index.body), SOUMU.index[chamber], chamber);
+    if (pages.length === 0) out.problems.push(`${chamber}：一覧ページに選挙が見つからない`);
+    for (const p of pages) {
+      // 前回のデータにない回（行われたばかりの選挙）が読めなくても、ほかの更新は止めない（決定事項47）。
+      // 資料がそろっていない、名前の外字の書き起こしをまだ登録していないなど
+      const isNew = known !== null && !known.has(electionIdOf(chamber, p.number));
+      const part = emptyBuild();
+      try {
+        await readElection(fetcher, repoRoot, pdfText, chamber, p, part);
+      } catch (e) {
+        if (!isNew) throw e;
+        part.problems.push(
+          `${electionName(chamber, p.number)}：${e instanceof Error ? e.message : String(e)}`,
+        );
+      }
+      if (isNew && part.problems.length > 0) {
+        out.deferred.push(...part.problems);
+        continue;
+      }
+      out.sources.push(...part.sources);
+      out.elections.push(...part.elections);
+      out.electionResults.push(...part.electionResults);
+      out.shugiinCandidates.push(...part.shugiinCandidates);
+      out.skipped.push(...part.skipped);
+      out.problems.push(...part.problems);
+    }
+  }
+  return out;
+}
+
+/**
+ * 1つの院の、前回のデータにない回を除く。議員が前回のままの晩に、選挙の結果だけが先に新しくなると、
+ * 直近の回の当選人と議員が結べないため。議員の一覧と一緒に替える（決定事項47）
+ */
+export function withoutNewElections(
+  el: ElectionsBuild,
+  chamberId: string,
+  known: ReadonlySet<string>,
+): { elections: ElectionsBuild; dropped: Election[] } {
+  const dropped = el.elections.filter((e) => e.chamberId === chamberId && !known.has(e.id));
+  if (dropped.length === 0) return { elections: el, dropped };
+  const ids = new Set(dropped.map((e) => e.id));
+  const bases = dropped.map((e) => soumuSourceBase(chamberKeyOf(e.chamberId), Number(e.slug)));
+  return {
+    elections: {
+      ...el,
+      elections: el.elections.filter((e) => !ids.has(e.id)),
+      electionResults: el.electionResults.filter((r) => !ids.has(r.electionId)),
+      shugiinCandidates: el.shugiinCandidates.filter((c) => !ids.has(c.electionId)),
+      sources: el.sources.filter((s) => !bases.some((b) => s.id === b || s.id.startsWith(`${b}-`))),
+    },
+    dropped,
   };
+}
+
+const chamberKeyOf = (chamberId: string) => chamberId.replace(/^kokkai-/, "") as ChamberKey;
+/** 1回分の出典の ID の先頭 */
+const soumuSourceBase = (chamber: ChamberKey, number: number) => `src-soumu-${chamber}-${number}`;
+
+/** 1回分の選挙を読んで out に入れる */
+async function readElection(
+  fetcher: PoliteFetcher,
+  repoRoot: string,
+  pdfText: ReadonlyMap<string, CuratedPdfText>,
+  chamber: ChamberKey,
+  p: ElectionPage,
+  out: ElectionsBuild,
+): Promise<void> {
   const source = (
     id: string,
     url: string,
@@ -97,120 +179,111 @@ export async function buildElections(
     });
     return id;
   };
+  const name = electionName(chamber, p.number);
+  const page = await obtain(fetcher, repoRoot, p.url);
+  const html = decodePage(page.body);
+  const tables = pickPartyTables(pageLinks(html, p.url), chamber);
+  const seatsLink = tables.get("seats");
+  if (!seatsLink) {
+    out.skipped.push(`${name}：党派別の表が表計算のファイル（.xls・.xlsx）で公開されていない`);
+    return;
+  }
+  const base = soumuSourceBase(chamber, p.number);
+  const pageSource = source(base, p.url, `${name} 速報結果`, page);
+  out.elections.push(election(chamber, p.number, electionDate(html), pageSource));
 
-  for (const chamber of ["shugiin", "sangiin"] as ChamberKey[]) {
-    const index = await obtain(fetcher, repoRoot, SOUMU.index[chamber]);
-    const pages = parseElectionIndex(decodePage(index.body), SOUMU.index[chamber], chamber);
-    if (pages.length === 0) out.problems.push(`${chamber}：一覧ページに選挙が見つからない`);
-    for (const p of pages) {
-      const name = electionName(chamber, p.number);
-      const page = await obtain(fetcher, repoRoot, p.url);
-      const html = decodePage(page.body);
-      const tables = pickPartyTables(pageLinks(html, p.url), chamber);
-      const seatsLink = tables.get("seats");
-      if (!seatsLink) {
-        out.skipped.push(`${name}：党派別の表が表計算のファイル（.xls・.xlsx）で公開されていない`);
-        continue;
+  const read = async (kind: PartyTable) => {
+    const link = tables.get(kind);
+    if (!link) return null;
+    const o = await obtain(fetcher, repoRoot, link.url);
+    const id = source(`${base}-${kind}`, link.url, `${name} 速報結果：${link.text}`, o);
+    return { id, sheets: readSpreadsheet(o.body, readXlsx) };
+  };
+  const seatsFile = await read("seats");
+  const votes = new Map<SeatTier, Map<string, number>>();
+  const voteSources = new Map<SeatTier, string>();
+  for (const [kind, tier] of Object.entries(VOTE_TIERS) as [
+    Exclude<PartyTable, "seats">,
+    SeatTier,
+  ][]) {
+    const f = await read(kind);
+    if (!f) continue;
+    votes.set(tier, parseVotesTable(f.sheets));
+    voteSources.set(tier, f.id);
+  }
+  const { results, problems } = buildPartyResults({
+    chamber,
+    electionId: election(chamber, p.number, "", "").id,
+    seats: seatsFile ? parseSeatsTable(seatsFile.sheets) : [],
+    votes,
+    sourceIds: { seats: seatsFile?.id ?? "", votes: voteSources },
+  });
+  out.electionResults.push(...results);
+  out.problems.push(...problems.map((m) => `${name}：${m}`));
+
+  // 衆議院議員総選挙：候補者ごとの資料（比例復活の区別と、小選挙区ごとの候補者の結果）
+  if (chamber === "shugiin") {
+    const links = pageLinks(html, p.url);
+    const pick = (re: RegExp) => {
+      const hits = links.filter((l) => re.test(l.text) && /\.(pdf|xlsx?)$/i.test(l.url));
+      if (new Set(hits.map((h) => h.url)).size !== 1) {
+        out.problems.push(`${name}：「${re.source}」の資料が ${hits.length}件（1件のはず）`);
+        return null;
       }
-      const base = `src-soumu-${chamber}-${p.number}`;
-      const pageSource = source(base, p.url, `${name} 速報結果`, page);
-      out.elections.push(election(chamber, p.number, electionDate(html), pageSource));
-
-      const read = async (kind: PartyTable) => {
-        const link = tables.get(kind);
-        if (!link) return null;
-        const o = await obtain(fetcher, repoRoot, link.url);
-        const id = source(`${base}-${kind}`, link.url, `${name} 速報結果：${link.text}`, o);
-        return { id, sheets: readSpreadsheet(o.body, readXlsx) };
-      };
-      const seatsFile = await read("seats");
-      const votes = new Map<SeatTier, Map<string, number>>();
-      const voteSources = new Map<SeatTier, string>();
-      for (const [kind, tier] of Object.entries(VOTE_TIERS) as [
-        Exclude<PartyTable, "seats">,
-        SeatTier,
-      ][]) {
-        const f = await read(kind);
-        if (!f) continue;
-        votes.set(tier, parseVotesTable(f.sheets));
-        voteSources.set(tier, f.id);
+      return hits[0] ?? null;
+    };
+    const singleLink = pick(CANDIDATE_FILES.single);
+    const prLink = pick(CANDIDATE_FILES.pr);
+    if (singleLink && prLink) {
+      const so = await obtain(fetcher, repoRoot, singleLink.url);
+      const po = await obtain(fetcher, repoRoot, prLink.url);
+      const sf = pdfTextFixes(pdfText.get(singleLink.url), so.snapshot.sha256);
+      const pf = pdfTextFixes(pdfText.get(prLink.url), po.snapshot.sha256);
+      const fixProblems = [...sf.problems, ...pf.problems];
+      if (fixProblems.length > 0) {
+        out.problems.push(...fixProblems.map((m) => `${name}：${m}`));
+        return;
       }
-      const { results, problems } = buildPartyResults({
-        chamber,
-        electionId: election(chamber, p.number, "", "").id,
-        seats: seatsFile ? parseSeatsTable(seatsFile.sheets) : [],
-        votes,
-        sourceIds: { seats: seatsFile?.id ?? "", votes: voteSources },
-      });
-      out.electionResults.push(...results);
-      out.problems.push(...problems.map((m) => `${name}：${m}`));
-
-      // 衆議院議員総選挙：候補者ごとの資料（比例復活の区別と、小選挙区ごとの候補者の結果）
-      if (chamber === "shugiin") {
-        const links = pageLinks(html, p.url);
-        const pick = (re: RegExp) => {
-          const hits = links.filter((l) => re.test(l.text) && /\.(pdf|xlsx?)$/i.test(l.url));
-          if (new Set(hits.map((h) => h.url)).size !== 1) {
-            out.problems.push(`${name}：「${re.source}」の資料が ${hits.length}件（1件のはず）`);
-            return null;
-          }
-          return hits[0] ?? null;
-        };
-        const singleLink = pick(CANDIDATE_FILES.single);
-        const prLink = pick(CANDIDATE_FILES.pr);
-        if (singleLink && prLink) {
-          const so = await obtain(fetcher, repoRoot, singleLink.url);
-          const po = await obtain(fetcher, repoRoot, prLink.url);
-          const sf = pdfTextFixes(pdfText.get(singleLink.url), so.snapshot.sha256);
-          const pf = pdfTextFixes(pdfText.get(prLink.url), po.snapshot.sha256);
-          const fixProblems = [...sf.problems, ...pf.problems];
-          if (fixProblems.length > 0) {
-            out.problems.push(...fixProblems.map((m) => `${name}：${m}`));
-            continue;
-          }
-          const isPdf = (url: string) => /\.pdf$/i.test(url);
-          try {
-            const single = isPdf(singleLink.url)
-              ? parseSingleMemberCandidates(readPdf(so.body), sf.fixes)
-              : parseSingleMemberCandidatesSheet(readSpreadsheet(so.body, readXlsx), sf.fixes);
-            const pr = isPdf(prLink.url)
-              ? parsePrWinners(readPdf(po.body), pf.fixes)
-              : parsePrWinnersSheet(readSpreadsheet(po.body, readXlsx), pf.fixes);
-            const unused = [
-              ...unusedPdfTextFixes(pdfText.get(singleLink.url), sf.fixes),
-              ...unusedPdfTextFixes(pdfText.get(prLink.url), pf.fixes),
-            ];
-            if (unused.length > 0) {
-              out.problems.push(...unused.map((m) => `${name}：${m}`));
-              continue;
-            }
-            out.shugiinCandidates.push({
-              electionId: election(chamber, p.number, "", "").id,
-              single,
-              pr,
-              sourceIds: {
-                single: source(
-                  `${base}-candidates-single`,
-                  singleLink.url,
-                  `${name} 速報結果：${singleLink.text.replace(/（別ウィンドウ）$/, "")}`,
-                  so,
-                ),
-                pr: source(
-                  `${base}-winners-pr`,
-                  prLink.url,
-                  `${name} 速報結果：${prLink.text.replace(/（別ウィンドウ）$/, "")}`,
-                  po,
-                ),
-              },
-            });
-          } catch (e) {
-            out.problems.push(
-              `${name}：候補者ごとの資料が読めない（${e instanceof Error ? e.message : String(e)}）`,
-            );
-          }
+      const isPdf = (url: string) => /\.pdf$/i.test(url);
+      try {
+        const single = isPdf(singleLink.url)
+          ? parseSingleMemberCandidates(readPdf(so.body), sf.fixes)
+          : parseSingleMemberCandidatesSheet(readSpreadsheet(so.body, readXlsx), sf.fixes);
+        const pr = isPdf(prLink.url)
+          ? parsePrWinners(readPdf(po.body), pf.fixes)
+          : parsePrWinnersSheet(readSpreadsheet(po.body, readXlsx), pf.fixes);
+        const unused = [
+          ...unusedPdfTextFixes(pdfText.get(singleLink.url), sf.fixes),
+          ...unusedPdfTextFixes(pdfText.get(prLink.url), pf.fixes),
+        ];
+        if (unused.length > 0) {
+          out.problems.push(...unused.map((m) => `${name}：${m}`));
+          return;
         }
+        out.shugiinCandidates.push({
+          electionId: election(chamber, p.number, "", "").id,
+          single,
+          pr,
+          sourceIds: {
+            single: source(
+              `${base}-candidates-single`,
+              singleLink.url,
+              `${name} 速報結果：${singleLink.text.replace(/（別ウィンドウ）$/, "")}`,
+              so,
+            ),
+            pr: source(
+              `${base}-winners-pr`,
+              prLink.url,
+              `${name} 速報結果：${prLink.text.replace(/（別ウィンドウ）$/, "")}`,
+              po,
+            ),
+          },
+        });
+      } catch (e) {
+        out.problems.push(
+          `${name}：候補者ごとの資料が読めない（${e instanceof Error ? e.message : String(e)}）`,
+        );
       }
     }
   }
-  return out;
 }
