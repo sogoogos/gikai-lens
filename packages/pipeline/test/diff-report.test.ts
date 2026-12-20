@@ -435,7 +435,8 @@ describe("差分", () => {
   });
 
   it("政党の代表者は、内部の ID ではなく党の名前で出す（一覧から外れた党も、前のデータの名前で出す）", () => {
-    const party = (id: string, name: string) => ({ id, slug: id, name, shortName: name }) as Party;
+    const party = (id: string, name: string) =>
+      ({ id, slug: id, name, shortName: `${name}の略称` }) as Party;
     const role = (personId: string, orgId: string): Role => ({
       id: `role-${orgId}-${personId}`,
       personId,

@@ -38,11 +38,12 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
     {
       !partyDataPending && (
         <section class="card party" aria-labelledby="h-parties">
-          <h2 id="h-parties">
-            <a href={urls.parties()}>政党</a>
-          </h2>
+          <h2 id="h-parties">政党</h2>
           <p class="sub">
             党の公式サイトの所属国会議員の一覧で、議員の所属を確かめている政党（<span class="num">{ds.parties.length}</span>党）
+          </p>
+          <p class="links">
+            <a href={urls.parties()}>政党の一覧</a>
           </p>
         </section>
       )
