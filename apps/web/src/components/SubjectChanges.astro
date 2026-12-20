@@ -1,6 +1,6 @@
 ---
 import type { ChangeDay } from "../lib/changes.ts";
-/** 会派・委員会のページに出す、その対象の最近の変更（決定事項36）。なければ「ありません」と書く（どのページも同じ項目を出す） */
+/** 会派・委員会・政党のページに出す、その対象の最近の変更（決定事項36）。なければ「ありません」と書く（どのページも同じ項目を出す） */
 import { CHANGES_SINCE } from "../lib/changes-view.ts";
 import { formatDate } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
@@ -10,8 +10,12 @@ interface Props {
   days: ChangeDay[];
   /** 見出しを出さない（委員会のページでは、見出しがどれもその委員会になるため） */
   headless?: boolean;
+  /** 記録の始まりの日 */
+  since?: string;
+  /** 読み方の注記（記録が1件でもあるときだけ出す） */
+  note?: string;
 }
-const { days, headless = false } = Astro.props;
+const { days, headless = false, since = CHANGES_SINCE, note } = Astro.props;
 /** 出す日数。残りは「最近の変更」で読む */
 const LATEST_DAYS = 10;
 ---
@@ -39,8 +43,9 @@ const LATEST_DAYS = 10;
       </p>
     )
   }
+  {note && days.length > 0 && <p class="small sub note">{note}</p>}
   <p class="small sub note">
-    {formatDate(CHANGES_SINCE)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
+    {formatDate(since)}からの記録です。日付は取り込みで確かめた日で、変わった日ではありません。<a
       href={urls.changes()}>サイト全体の最近の変更</a
     >
   </p>

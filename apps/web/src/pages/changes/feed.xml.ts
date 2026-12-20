@@ -64,7 +64,7 @@ export const GET: APIRoute = async () => {
   const xml = atomXml({
     id: tag("changes"),
     title: `${siteConfig.name}：最近の変更${isSample ? "（サンプルデータ・架空）" : ""}`,
-    subtitle: "国会議員・会派・委員会の公式の資料の変更と、議会レンズの誤りの訂正",
+    subtitle: "国会議員・会派・政党・委員会の公式の資料の変更と、議会レンズの誤りの訂正",
     url: site(urls.changes()),
     selfUrl: site(urls.changesFeed()),
     author: siteConfig.name,

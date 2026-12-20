@@ -1,17 +1,27 @@
 /**
  * 最近の変更（docs/plan.md の決定事項36）：前回のデータと今回のデータを比べて、公式の資料の変更を1件ずつ記録する。
  *
- * - 記録するのは、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、委員会・会派ができた・なくなった、だけ
+ * - 記録するのは、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、委員会・会派ができた・なくなった、
+ *   政党の一覧に載った・載らなくなった、政党の代表者（決定事項45）だけ
  * - 日付は、取り込みで確かめた日。実際に変わった日は資料から分からないことが多い
  * - 出典の原本が前回と同じなのに値が変わったものは、公式の資料の変更ではない（取り込みの側の変更）。記録せずに知らせる。
  *   議会レンズ側の訂正は、docs/corrections/ に文で書く
- * - 初めて取り込んだ院の議員・役職は、変更として数えない
+ * - 初めて取り込んだ院の議員・役職、政党は、変更として数えない
  */
 import type { Change, ChangeOrg, ChangeSource, Dataset, Source } from "@gikai-lens/schema";
+import { comparableName } from "../util/japanese-name.ts";
 
 export type ChangeInput = Pick<
   Dataset,
-  "chambers" | "people" | "memberships" | "factions" | "committees" | "roles" | "sources"
+  | "chambers"
+  | "people"
+  | "memberships"
+  | "factions"
+  | "committees"
+  | "roles"
+  | "sources"
+  | "parties"
+  | "partyMemberships"
 >;
 
 const ROLE_KINDS = ["committee", "chamber", "cabinet"] as const;
@@ -152,7 +162,7 @@ export function recordChanges(
     for (const x of a) if (!is.has(x.id)) push(x, "removed");
   }
 
-  // ---- 役職（党の役職は、政党の所属を載せるまで記録しない。決定事項33） ----
+  // ---- 役職（党の代表者は、国会議員でない人もいるので、下の「政党」で記録する） ----
   type Role = ChangeInput["roles"][number];
   const tracked = (r: Role): r is Role & { kind: RoleKind } =>
     (ROLE_KINDS as readonly string[]).includes(r.kind);
@@ -220,19 +230,116 @@ export function recordChanges(
     roleChange(r, r.title, null, left ?? renewed(r.sourceId) ?? list);
   }
 
-  // 並び：院（内閣は最後）→ 種類 → 委員会の並び → 五十音。順位や評価にならないように、件数などでは並べない
+  // ---- 政党（決定事項45）：前回も一覧を確かめていた党だけ。新しく足した党の分は、変更として数えない ----
+  /**
+   * 党のページは毎回どこかが変わるものがあるので、読んだ中身（一覧の人・代表者）が前回と同じなら、新しくなったとみない。
+   * 運営者が見て登録した党（決定事項44）には原本がないので、確かめた日で比べる
+   */
+  const renewedParty = (id: string | undefined): Source | undefined => {
+    const a = prevSources.get(id ?? "");
+    const b = nextSources.get(id ?? "");
+    const same =
+      a?.raw && b?.raw
+        ? a.raw.contentSha256 !== undefined && a.raw.contentSha256 === b.raw.contentSha256
+        : a !== undefined && !a.raw && !b?.raw && a.retrievedAt === b?.retrievedAt;
+    return same ? undefined : renewed(id);
+  };
+  const prevParties = new Map(prev.parties.map((p) => [p.id, p]));
+  /** いまの議員 */
+  const serving = new Set([...after.values()].map((m) => m.personId));
+  const listedIn = (ds: ChangeInput, partyId: string) =>
+    new Map(
+      ds.partyMemberships
+        .filter((pm) => pm.partyId === partyId && pm.to === null)
+        .map((pm) => [pm.personId, pm] as const),
+    );
+  const leaderIn = (ds: ChangeInput, partyId: string) =>
+    ds.roles.find((r) => r.kind === "party" && r.orgId === partyId && r.to === null)?.personId ??
+    null;
+  for (const p of next.parties) {
+    const old = prevParties.get(p.id);
+    if (!old) continue;
+    const party = orgOf(p, p.id);
+    const was = listedIn(prev, p.id);
+    const is = listedIn(next, p.id);
+    const push = (personId: string, sourceId: string, change: "listed" | "delisted") =>
+      add(
+        `${name.get(personId) ?? personId}：${p.name}の一覧に${change === "listed" ? "載った" : "載らなくなった"}`,
+        renewedParty(sourceId),
+        (source) => ({ kind: "party", date, source, personId, party, change }),
+      );
+    for (const [id, pm] of is) if (!was.has(id)) push(id, pm.sourceId, "listed");
+    for (const id of was.keys()) {
+      // 議員でなくなった人が国会議員の一覧から外れるのは当たり前で、離党と読み違えられるので書かない
+      if (is.has(id) || !serving.has(id)) continue;
+      const ended = next.partyMemberships
+        .filter((pm) => pm.partyId === p.id && pm.personId === id && pm.to !== null)
+        .sort((x, y) => ((x.to ?? "") < (y.to ?? "") ? 1 : -1))[0];
+      push(id, ended?.sourceId ?? was.get(id)?.sourceId ?? "", "delisted");
+    }
+
+    // 代表者。同じ人かは、どちらも議員に当たっていれば人で、そうでなければ氏名（空白と字体の違いは除く）で決める
+    const a = old.leader.value;
+    const b = p.leader.value;
+    if (!a || !b) continue;
+    const from = leaderIn(prev, p.id);
+    const to = leaderIn(next, p.id);
+    const same = from && to ? from === to : comparableName(a.name) === comparableName(b.name);
+    if (same && a.title === b.title) continue;
+    const source = renewedParty(p.leader.sourceId);
+    const leader = (
+      x: { title: string; name: string },
+      personId: string | null,
+      titles: { from: string | null; to: string | null },
+    ) =>
+      add(
+        `${p.name}の代表者 ${x.name}：${titles.from ?? "（なし）"} → ${titles.to ?? "（なし）"}`,
+        source,
+        (s) => ({
+          kind: "party-leader",
+          date,
+          source: s,
+          personId,
+          name: x.name,
+          party,
+          ...titles,
+        }),
+      );
+    if (same) leader(b, to, { from: a.title, to: b.title });
+    else {
+      leader(b, to, { from: null, to: b.title });
+      leader(a, from, { from: a.title, to: null });
+    }
+  }
+
+  // 並び：院（内閣、政党は最後）→ 種類 → 委員会・政党の並び → 五十音。順位や評価にならないように、件数などでは並べない
   const chamberOrder = new Map(next.chambers.map((c, i) => [c.id, i]));
   const committeeOrder = new Map([...committees.keys()].map((id, i) => [id, i]));
   const kindOrder = { member: 0, org: 1, faction: 2, role: 3 } as const;
-  const keyOf = (c: Change): (number | string)[] => [
-    c.chamberId === null ? 99 : (chamberOrder.get(c.chamberId) ?? 98),
-    kindOrder[c.kind],
-    c.kind === "role" ? ROLE_KINDS.indexOf(c.roleKind) : 0,
-    c.kind === "role" && c.committee ? (committeeOrder.get(c.committee.id) ?? 999) : 0,
-    c.kind === "role" ? (c.from === null ? 0 : c.to === null ? 1 : 2) : 0,
-    c.kind === "org" ? c.org.id : (kana.get(c.personId) ?? ""),
-    c.kind === "org" ? "" : c.personId,
+  const partyOrder = new Map(next.parties.map((p, i) => [p.id, i]));
+  const orderOf = (x: { from: string | null; to: string | null }) =>
+    x.from === null ? 0 : x.to === null ? 1 : 2;
+  const partyKey = (c: Extract<Change, { kind: "party" | "party-leader" }>) => [
+    100,
+    partyOrder.get(c.party.id) ?? 999,
+    c.kind === "party" ? 0 : 1,
+    c.kind === "party" ? (c.change === "listed" ? 0 : 1) : orderOf(c),
+    0,
+    c.personId === null ? "" : (kana.get(c.personId) ?? ""),
+    c.personId ?? (c.kind === "party-leader" ? c.name : ""),
   ];
+  const keyOf = (c: Change): (number | string)[] => {
+    if (c.kind === "party" || c.kind === "party-leader") return partyKey(c);
+    return [
+      c.chamberId === null ? 99 : (chamberOrder.get(c.chamberId) ?? 98),
+      kindOrder[c.kind],
+      c.kind === "role" ? ROLE_KINDS.indexOf(c.roleKind) : 0,
+      c.kind === "role" && c.committee ? (committeeOrder.get(c.committee.id) ?? 999) : 0,
+      c.kind === "role" ? orderOf(c) : 0,
+      c.kind === "org" ? c.org.id : (kana.get(c.personId) ?? ""),
+      c.kind === "org" ? "" : c.personId,
+    ];
+  };
   changes.sort((x, y) => {
     const [a, b] = [keyOf(x), keyOf(y)];
     for (let i = 0; i < a.length; i++) {

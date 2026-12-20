@@ -5,6 +5,12 @@ import Cite from "../../components/Cite.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import MemberTable from "../../components/MemberTable.astro";
 import SourceList from "../../components/SourceList.astro";
+import SubjectChanges from "../../components/SubjectChanges.astro";
+import {
+  changesForParty,
+  PARTY_CHANGES_NOTE,
+  PARTY_CHANGES_SINCE,
+} from "../../lib/changes-view.ts";
 import { Citations } from "../../lib/citations.ts";
 import {
   byKana,
@@ -107,6 +113,7 @@ const c = new Citations().add(
       </section>
     ))
   }
+  <SubjectChanges days={changesForParty(party.id)} since={PARTY_CHANGES_SINCE} note={PARTY_CHANGES_NOTE} />
   <SourceList c={c} />
 </EntityPage>
 

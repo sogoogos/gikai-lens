@@ -4,15 +4,17 @@
  * - 変わった日ではなく取り込みで確かめた日なので、「〇日に変わった」とは書かない
  * - 理由は資料に書かれていないので書かない。増減や役を、良い・悪いと評価する言葉や色を付けない
  */
+import { partyListName } from "@gikai-lens/core";
 import type { Change, ChangeOrg, ChangeSource } from "@gikai-lens/schema";
 
 export interface ChangeLinks {
   personName: (id: string) => string;
   personHref: (id: string) => string;
   chamberName: (id: string) => string;
-  /** いまのデータにない委員会・会派は null（名前だけ出す） */
+  /** いまのデータにない委員会・会派・政党は null（名前だけ出す） */
   committeeHref: (id: string) => string | null;
   factionHref: (id: string) => string | null;
+  partyHref: (id: string) => string | null;
 }
 
 export interface ChangeItem {
@@ -39,12 +41,14 @@ export interface ChangeDay {
 
 const ORDINARY = "委員";
 /**
- * 院・内閣の役職に載った・載らなくなったの書き方。衆議院の議長・副議長は、名簿ではなく議員プロフィールの見出しで
+ * 院・内閣の役職、政党の一覧と代表者に載った・載らなくなったの書き方。衆議院の議長・副議長は、名簿ではなく議員プロフィールの見出しで
  * 確かめているので、「名簿」とは書かない
  */
 const LISTED = {
   cabinet: ["名簿に載った", "名簿に載らなくなった"],
   chamber: ["新しく載った", "載らなくなった"],
+  /** 党のページに載っているかどうかだけで、入党・離党・就任・退任とは書かない（決定事項45） */
+  party: ["新しく載った", "載らなくなった"],
 } as const;
 
 const org = (o: ChangeOrg, href: string | null): ChangeItem => ({
@@ -86,8 +90,25 @@ function place(
       item: org(c.org, committee ? l.committeeHref(c.org.id) : l.factionHref(c.org.id)),
     };
   }
+  if (c.kind === "party")
+    return {
+      heading: partyListName(c.party.name),
+      href: l.partyHref(c.party.id),
+      label: LISTED.party[c.change === "listed" ? 0 : 1],
+      item: person(c.personId),
+    };
   const changed = c.from !== null && c.to !== null;
   const title = changed ? `${c.from} → ${c.to}` : (c.to ?? c.from ?? "");
+  if (c.kind === "party-leader")
+    return {
+      heading: `${c.party.name}の代表者`,
+      href: l.partyHref(c.party.id),
+      label: changed ? "肩書きが変わった" : LISTED.party[c.from === null ? 0 : 1],
+      item:
+        c.personId === null
+          ? { name: c.name, href: null, detail: title }
+          : person(c.personId, title),
+    };
   if (c.roleKind === "committee" && c.committee)
     return {
       heading: `${c.chamberId ? `${l.chamberName(c.chamberId)} ` : ""}${c.committee.name}`,
@@ -156,6 +177,23 @@ export function personChanges(changes: readonly Change[], links: ChangeLinks): P
       ];
     if (c.kind === "faction")
       return [{ ...at, subject: null, text: `会派：${c.from.name} → ${c.to.name}` }];
+    if (c.kind === "party" || c.kind === "party-leader") {
+      const [on, off] = LISTED.party;
+      return [
+        {
+          ...at,
+          subject: { name: c.party.name, href: links.partyHref(c.party.id) },
+          text:
+            c.kind === "party"
+              ? `所属国会議員の一覧に${c.change === "listed" ? on : off}`
+              : c.from === null
+                ? `代表者（${c.to}）として${on}`
+                : c.to === null
+                  ? `代表者（${c.from}）として${off}`
+                  : `代表者の肩書き ${c.from} → ${c.to}`,
+        },
+      ];
+    }
     const text =
       c.from === null
         ? `${c.to}に加わった`

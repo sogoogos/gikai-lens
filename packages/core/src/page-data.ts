@@ -1,5 +1,10 @@
 import type { Dataset } from "@gikai-lens/schema";
-import { changesOfCommittee, changesOfFaction, changesOfPerson } from "./changes.ts";
+import {
+  changesOfCommittee,
+  changesOfFaction,
+  changesOfParty,
+  changesOfPerson,
+} from "./changes.ts";
 import { affiliationAt, currentMemberships, currentPartyMemberships } from "./dataset-helpers.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
@@ -92,7 +97,11 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const members = ds.memberships
       .filter((m) => inParty.has(m.personId) && m.to === null)
       .map((m) => ({ personId: m.personId, chamberId: m.chamberId, name: nameOf(m.personId) }));
-    out.set(`party:${party.id}`, { party, members });
+    out.set(`party:${party.id}`, {
+      party,
+      members,
+      ...changesData(changesOfParty(ds.changes, party.id)),
+    });
   }
 
   const funds = fundsContext(ds, refDate);

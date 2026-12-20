@@ -461,6 +461,236 @@
           "change"
         ],
         "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "party"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https?:\\/\\/\\S+$",
+                "format": "uri"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retrievedAt": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "licenseId": {
+                "type": "string",
+                "enum": [
+                  "sample",
+                  "self-reported",
+                  "pdl-1.0",
+                  "gov-standard-2.0",
+                  "law",
+                  "cc-by-4.0",
+                  "shugiin",
+                  "sangiin",
+                  "japanpost-zipcode",
+                  "member-site",
+                  "party-site",
+                  "prefecture",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "title",
+              "publisher",
+              "retrievedAt",
+              "licenseId"
+            ],
+            "additionalProperties": false
+          },
+          "personId": {
+            "type": "string",
+            "pattern": "^m[1-9]\\d*$"
+          },
+          "party": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "listed",
+              "delisted"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "date",
+          "source",
+          "personId",
+          "party",
+          "change"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "party-leader"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https?:\\/\\/\\S+$",
+                "format": "uri"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retrievedAt": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "licenseId": {
+                "type": "string",
+                "enum": [
+                  "sample",
+                  "self-reported",
+                  "pdl-1.0",
+                  "gov-standard-2.0",
+                  "law",
+                  "cc-by-4.0",
+                  "shugiin",
+                  "sangiin",
+                  "japanpost-zipcode",
+                  "member-site",
+                  "party-site",
+                  "prefecture",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "title",
+              "publisher",
+              "retrievedAt",
+              "licenseId"
+            ],
+            "additionalProperties": false
+          },
+          "personId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^m[1-9]\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "party": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "date",
+          "source",
+          "personId",
+          "name",
+          "party",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
       }
     ]
   }
