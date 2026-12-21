@@ -485,6 +485,24 @@ describe("解散中の院（決定事項47②）", () => {
     for (const slug of ["members", "roles", "factions", "speech-counts"])
       expect(file(slug).notes.join("")).not.toContain("解散");
     expect(file("factions", dissolved).notes.join("")).toContain("解散の日の人数です");
+    expect(file("factions", dissolved).notes.join("")).not.toContain(
+      "「国会議員の一覧」の会派ごと",
+    );
+    expect(file("factions", dissolved).columns.find((c) => c.key === "members")?.description).toBe(
+      "基準日の人数（衆議院は解散の日の人数）",
+    );
+    expect(file("factions").columns.find((c) => c.key === "members")?.description).toBe(
+      "基準日の人数",
+    );
+    // 説明も「いま在職している」と書かない。役職の表は、移った人の役職を入れていないことも書く
+    for (const slug of ["members", "roles", "speech-counts"]) {
+      expect(file(slug, dissolved).description).toContain("国会議員（衆議院は解散したときの議員）");
+      expect(file(slug, dissolved).description).not.toContain("いま在職している");
+      expect(file(slug).description).toContain("いま在職している国会議員");
+    }
+    expect(file("roles", dissolved).notes.join("")).toContain(
+      "解散のあいだにほかの院の議員になった人の、衆議院の役職は入れていません。",
+    );
     expect(file("speech-counts", dissolved).notes.join("")).toContain("解散したときの任期の件数");
   });
 

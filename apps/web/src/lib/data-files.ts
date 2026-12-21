@@ -289,7 +289,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description: "衆議院・参議院の会派の一覧。名前・略称・議員数と、院が公表する女性の議員数。",
       notes: [
         "会派は国会の中での活動のまとまりで、政党とは違います。",
-        "議員数は、「国会議員の一覧」の会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。",
+        dissolved.length > 0
+          ? "議員数は、会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。"
+          : "議員数は、「国会議員の一覧」の会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。",
         ...dissolvedNotes(
           (name) =>
             `${name}の会派の議員数は、サイトの会派のページと同じく、解散の日の人数です（解散のあいだにほかの院の議員になった人も数えるので、「国会議員の一覧」の行の数と違うことがあります）。`,
@@ -307,7 +309,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ["chamber", "院", "衆議院・参議院", ({ f }) => chamberName(f.chamberId)],
       ["name", "会派", "院の表記", ({ f }) => f.name],
       ["shortName", "会派の略称", "院の表記", ({ f }) => f.shortName],
-      ["members", "議員数", "基準日の人数", ({ rows }) => rows.length],
+      [
+        "members",
+        "議員数",
+        dissolved.length > 0 ? `基準日の人数（${dissolvedNames}は解散の日の人数）` : "基準日の人数",
+        ({ rows }) => rows.length,
+      ],
       [
         "women",
         "女性の議員数",

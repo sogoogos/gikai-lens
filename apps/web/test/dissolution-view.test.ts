@@ -3,7 +3,7 @@
  * 解散したときの議員（解散の日に在職していた人。解散中に参議院へ移った人も入る）を、解散の日の所属で出し、
  * 郵便番号の対応表に断り書きを入れる
  */
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,7 +62,10 @@ beforeAll(async () => {
   urls = (await import("../src/lib/urls.ts")).urls;
   const { GET } = await import("../src/pages/lookup/postal.json.ts");
   payload = (await (await GET({} as APIContext)).json()) as PostalPayload;
-  return () => vi.unstubAllEnvs();
+  return () => {
+    vi.unstubAllEnvs();
+    rmSync(dir, { recursive: true, force: true });
+  };
 });
 
 describe("解散中の院の議員", () => {

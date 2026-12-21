@@ -31,6 +31,21 @@ export function memberDate(chamber: Pick<Chamber, "dissolution">, refDate: strin
   return chamber.dissolution?.date ?? refDate;
 }
 
+/**
+ * 院の解散中に、解散の日で終えた在職（解散中にほかの院の議員になった人。取り込みの endAtDissolution）。
+ * 終わりの日が解散の日で、終わりの出典が解散の日の出典（国会会期一覧）のもの。ふつうに議員一覧から外れた人は入らない
+ */
+export function endedAtDissolution(
+  ds: Pick<Dataset, "memberships">,
+  chamber: Pick<Chamber, "id" | "dissolution">,
+): Membership[] {
+  const d = chamber.dissolution;
+  if (!d) return [];
+  return ds.memberships.filter(
+    (m) => m.chamberId === chamber.id && m.to === d.date && m.end?.sourceId === d.sourceId,
+  );
+}
+
 /** 基準日時点で在職中の在職記録 */
 export function currentMemberships(
   ds: Pick<Dataset, "memberships">,

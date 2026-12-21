@@ -2,7 +2,13 @@
  * 解散中の見せ方（決定事項47②）のうち、ページの中身（ページの更新日のもと）と整合性の検査を、サンプルデータで確かめる。
  * 解散中は、解散したときの議員（解散の日に在職していた人）を、解散の日の所属で出し、断り書きを出すページの更新日を進める
  */
-import { checkIntegrity, currentMemberships, memberDate, pageDataEntries } from "@gikai-lens/core";
+import {
+  checkIntegrity,
+  currentMemberships,
+  endedAtDissolution,
+  memberDate,
+  pageDataEntries,
+} from "@gikai-lens/core";
 import type { Dataset, Membership } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { generateSampleDataset, SAMPLE_DATE } from "../src/sample/generate.ts";
@@ -59,6 +65,32 @@ function dissolvedSample(): { ds: Dataset; moved: Membership; sourceId: string }
 }
 
 describe("議員を数える日（決定事項47②）", () => {
+  it("解散の日で終えた在職（移った人）は、終わりの日が解散の日で、出典が国会会期一覧のものだけ", () => {
+    const { ds, moved, sourceId } = dissolvedSample();
+    const shu = ds.chambers.find((c) => c.id === SHU);
+    if (!shu) throw new Error("衆議院がない");
+    expect(endedAtDissolution(ds, shu).map((m) => m.id)).toEqual([moved.id]);
+    // ふつうに議員一覧から外れた人（解散の日でも、出典が違う）と、解散の日でない日に終えた人は入らない
+    const other = ds.memberships.find((m) => m.chamberId === SHU && m.to === null);
+    if (!other) throw new Error("衆議院の議員がいない");
+    const variants: Membership[] = [
+      { ...other, to: D, end: { sourceId: "src-list" } },
+      { ...other, to: "2026-11-19", end: { sourceId } },
+    ];
+    for (const v of variants)
+      expect(
+        endedAtDissolution(
+          { memberships: ds.memberships.map((m) => (m.id === other.id ? v : m)) },
+          shu,
+        ).map((m) => m.id),
+      ).toEqual([moved.id]);
+    // 解散していない院・ほかの院には、ない
+    expect(endedAtDissolution(ds, { id: SHU })).toEqual([]);
+    expect(endedAtDissolution(ds, { id: "kokkai-sangiin", dissolution: shu.dissolution })).toEqual(
+      [],
+    );
+  });
+
   it("解散中の院は解散の日、そうでなければ基準日", () => {
     expect(memberDate({ dissolution: { date: D, sourceId: "s" } }, SAMPLE_DATE)).toBe(D);
     expect(memberDate({}, SAMPLE_DATE)).toBe(SAMPLE_DATE);
@@ -130,12 +162,16 @@ describe("ページの中身（ページの更新日のもと）", () => {
     const shuDistricts = base.districts.filter((d) => d.chamberId === SHU);
     // 変わる：衆議院の院・会派・委員会・いまの区、都道府県、地図、衆議院の議員がいる政党、解散したときの議員のページ
     expect(changed(`chamber:${SHU}`)).toBe(true);
-    for (const d of shuDistricts) expect(changed(`district:${d.id}`)).toBe(!d.abolished);
+    // 廃止された区も、選挙の結果の説明（「解散したときの議員」）が変わる
+    for (const d of shuDistricts) expect(changed(`district:${d.id}`)).toBe(true);
     expect(shuDistricts.some((d) => d.abolished)).toBe(true);
     for (const f of base.factions.filter((x) => x.chamberId === SHU))
       expect(changed(`faction:${f.id}`)).toBe(true);
-    for (const c of base.committees.filter((x) => x.chamberId === SHU))
+    for (const c of base.committees.filter((x) => x.chamberId === SHU)) {
       expect(changed(`committee:${c.id}`)).toBe(true);
+      // だれも移っていなければ、移った人の数は入れない
+      expect(after.get(`committee:${c.id}`)).not.toHaveProperty("movedAtDissolution");
+    }
     for (const k of keys.filter((x) => x.startsWith("prefecture:"))) expect(changed(k)).toBe(true);
     expect(changed("map")).toBe(true);
     const shuNow = new Set(currentMemberships(base, SHU, SAMPLE_DATE).map((m) => m.personId));
@@ -191,6 +227,39 @@ describe("ページの中身（ページの更新日のもと）", () => {
       .flatMap((p) => p.smdMembers)
       .find((x) => x.districtId === district?.id);
     expect(square?.member?.personId).toBe(moved.personId);
+  });
+
+  it("移った人のいる解散：衆議院のどの委員会のページにも、移った人の数を入れる（役職を載せていない断り書きが出るため）", () => {
+    const { ds } = dissolvedSample();
+    const entries = pageDataEntries(ds, SAMPLE_DATE);
+    for (const c of ds.committees) {
+      const e = entries.get(`committee:${c.id}`);
+      if (c.chamberId === SHU) expect(e).toHaveProperty("movedAtDissolution", 1);
+      else expect(e).not.toHaveProperty("movedAtDissolution");
+    }
+  });
+
+  it("移った人だけが衆議院の議員だった党も、解散の日の議員がいる党として断り書きを入れる", () => {
+    const { ds, moved } = dissolvedSample();
+    const target = ds.parties[0]?.id ?? "";
+    const shuIds = new Set(
+      ds.memberships.filter((m) => m.chamberId === SHU).map((m) => m.personId),
+    );
+    // この党の衆議院の議員を、移った人だけにする
+    const only: Dataset = {
+      ...ds,
+      partyMemberships: [
+        ...ds.partyMemberships.filter((pm) => pm.partyId !== target || !shuIds.has(pm.personId)),
+        {
+          personId: moved.personId,
+          partyId: target,
+          from: "2025-01-01",
+          to: null,
+          sourceId: ds.sources[0]?.id ?? "",
+        },
+      ],
+    };
+    expect(pageDataEntries(only, SAMPLE_DATE).get(`party:${target}`)).toHaveProperty("dissolved");
   });
 
   it("院のページの議員は、解散の日の議員（解散の日で在職を終えた人を含む）", () => {

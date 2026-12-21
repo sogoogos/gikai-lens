@@ -9,6 +9,7 @@ import {
   affiliationAt,
   currentMemberships,
   currentPartyMemberships,
+  endedAtDissolution,
   memberDate,
 } from "./dataset-helpers.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
@@ -31,6 +32,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const asOf = memberDate(chamber, refDate);
     const current = currentMemberships(ds, chamber.id, asOf);
     const dissolution = dissolutionData(chamber);
+    const moved = endedAtDissolution(ds, chamber).length;
     out.set(`chamber:${chamber.id}`, {
       chamber,
       factions: ds.factions.filter((f) => f.chamberId === chamber.id),
@@ -56,8 +58,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
-        // 廃止された区のページには、断り書きを出さない
-        ...(d.abolished ? {} : dissolution),
+        // 廃止された区のページも、選挙の結果の説明（「解散したときの議員」）が変わるので入れる
+        ...dissolution,
       });
     }
     for (const f of ds.factions.filter((x) => x.chamberId === chamber.id)) {
@@ -96,6 +98,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .map((r) => ({ ...r, name: nameOf(r.personId) })),
         ...changesData(changesOfCommittee(ds.changes, c.id)),
         ...dissolution,
+        // 移った人の役職を載せていないことの断り書き（人数を書く）
+        ...(moved > 0 ? { movedAtDissolution: moved } : {}),
       });
     }
   }
