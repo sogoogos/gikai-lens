@@ -411,7 +411,9 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       else {
         // この実行で先に読んだ団体と同じなら、どちらが取り違えか分からないので、先のほうも記録せずに取り下げる
         // （取り下げたあとも seen に残すので、3つ目からも止まる）
-        const earlier = reports.findIndex((r) => r.personId === first && r.pdf?.sha256 === digest);
+        // 先のほうがページを見分けられずに「合わない」で止まったときは、記録に PDF の情報がないので、人で探す
+        // （この実行の記録は、1つの団体に1つだけ）
+        const earlier = reports.findIndex((r) => r.personId === first);
         const withdrawn = reports[earlier];
         if (withdrawn) {
           reports.splice(earlier, 1);

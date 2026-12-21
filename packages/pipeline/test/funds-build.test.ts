@@ -545,6 +545,22 @@ describe("報告書を読んで記録する", () => {
     expect(r.logs.every((l) => l.values === undefined)).toBe(true);
   });
 
+  it("先の団体がページを見分けられずに「合わない」で止まっていても、同じ PDF なら取り下げる", async () => {
+    const same = ds.politicalOrganizations.slice(0, 2);
+    const ids = new Set(same.map((o) => o.personId));
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const fresh = { ...ds, fundReports: ds.fundReports.filter((x) => !ids.has(x.personId)) };
+    grid = { ...GRID, duplicates: [4] };
+    try {
+      const r = await buildFundReports(fresh, context({ office: office(hit), only: ids }));
+      expect(r.reports).toEqual([]);
+      expect(r.sources).toEqual([]);
+      expect(r.logs.map((l) => l.status)).toEqual(["error", "error"]);
+    } finally {
+      grid = GRID;
+    }
+  });
+
   it("団体ごとの使用量を記録に残す", async () => {
     const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
     const r = await buildFundReports(ds, context({ office: office(hit) }));
