@@ -505,6 +505,45 @@ describe("報告書を読んで記録する", () => {
       { status: "error", detail: expect.stringContaining("2025年分の報告書と同じ PDF") },
     ]);
   });
+
+  it("ほかの団体の報告書と同じ PDF なら、取り違えとみて止める（記録しない）", async () => {
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const otherOrg = ds.politicalOrganizations.find((o) => o.id !== org.id);
+    const prev = ds.fundReports.find((x) => x.orgId === otherOrg?.id);
+    if (!otherOrg || !prev) throw new Error("サンプルにほかの団体の読み取り結果がない");
+    const pdf = {
+      sha256: sha256(BODY),
+      pages: 3,
+      read: { summary: 2, expenditure: 3, income: [] },
+    };
+    const data = { ...ds, fundReports: [{ ...prev, year: 2025, pdf }] };
+    const r = await buildFundReports(data, context({ office: office(hit, 2025) }));
+    expect(r.reports).toEqual([]);
+    expect(r.logs).toMatchObject([
+      {
+        status: "error",
+        detail: `ほかの議員（${otherOrg.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
+      },
+    ]);
+  });
+
+  it("読み取りが途中で失敗しても、使った分は使用量に入れる", async () => {
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const unfinished = {
+      messages: {
+        create: async () =>
+          ({
+            content: [{ type: "text", text: "{" }],
+            stop_reason: "max_tokens",
+            usage: { input_tokens: 70, output_tokens: 16000 },
+          }) as unknown as Anthropic.Message,
+      },
+    };
+    const r = await buildFundReports(ds, context({ office: office(hit), client: unfinished }));
+    expect(r.logs.map((l) => l.status)).toEqual(["error"]);
+    expect(r.reports).toEqual([]);
+    expect(r.usage).toEqual({ inputTokens: 70, outputTokens: 16000 });
+  });
 });
 
 describe("報告書が差し替わっていないかの確かめ", () => {

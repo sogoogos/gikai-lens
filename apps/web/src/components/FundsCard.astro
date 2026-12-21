@@ -228,7 +228,9 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
         )}
         {pdf?.notLinked && (
           <p class="small sub">
-            届出先のサイトのリンクの決まりに合わせて、PDF へは直接リンクしていません。出典の題名に書いたページから開けます。
+            {pdf.manual
+              ? "届出先のサイトが自動の取得を受け付けないので、運営者がブラウザで開いて保存した PDF を読みました。PDF へは直接リンクしていません。出典の題名に書いたページから開けます。"
+              : "届出先のサイトのリンクの決まりに合わせて、PDF へは直接リンクしていません。出典の題名に書いたページから開けます。"}
           </p>
         )}
         {values && corrections.length > 0 && (

@@ -96,6 +96,12 @@ console.log(
   `収支報告書の差し替えの確かめ（${args.all ? "全部" : only ? "選んだ団体" : `${RECHECK_DAYS}日のうち${turn + 1}日目`}）：同じ ${count("same")}・変わった ${count("changed")}・確かめられなかった ${count("failed")}`,
 );
 const notes = recheckNotes(results, ds, personName);
+// 運営者がブラウザで保存した PDF を読んだ報告書は、自動では確かめられないので、30日に1回、見直しを促す
+const manual = ds.fundReports.filter((r) => r.pdf?.manual && r.year >= (shownYear ?? 0));
+if (manual.length > 0 && (turn === 0 || args.all))
+  notes.push(
+    `運営者がブラウザで保存した PDF を読んだ報告書が ${manual.length}件あり、差し替わっていないかは自動では確かめていません（${manual.map((r) => personName(r.personId)).join("、")}）。届出先のサイトで訂正の日が付いていないかを見て、付いていれば保存し直して読み直す`,
+  );
 for (const n of notes) console.log(`  - ${n}`);
 if (args.out)
   await writeFile(

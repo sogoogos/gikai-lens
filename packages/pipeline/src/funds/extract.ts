@@ -270,6 +270,22 @@ export interface FundsClient {
   };
 }
 
+/**
+ * 答えが返るたびに使用量を数える client。読み取りが途中で失敗しても（終わらない・JSON が読めない）、
+ * 使った分を費用の見積もりに入れるため
+ */
+export function countingUsage(client: FundsClient, add: (usage: Usage) => void): FundsClient {
+  return {
+    messages: {
+      create: async (params) => {
+        const res = await client.messages.create(params);
+        add({ inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens });
+        return res;
+      },
+    },
+  };
+}
+
 /** 読み取りのモデルを替えた client（ほかの設定は同じ。Haiku ならそのまま返す） */
 export function withModel(client: FundsClient, model: FundsModelName): FundsClient {
   if (model === "haiku") return client;

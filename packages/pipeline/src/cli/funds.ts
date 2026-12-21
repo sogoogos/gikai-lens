@@ -15,7 +15,7 @@
  * --retry-mismatch：同じ年分の結果が「合わない」ものだけ読み直す（--redo は、結果があるものをすべて読み直す）
  * --model：読み取りのモデル。ふだんは haiku。手書きの訂正などで「合わない」ものを読み直すときに sonnet を選べる（費用は約20倍）
  * --manual-dir：自動の取得を受け付けない届出先（sources/pref-funds.ts の PREF_FUNDS_BLOCKED。愛知県・岩手県）の報告書を、
- *   運営者がブラウザで開いて保存したフォルダ。「議員の ID.pdf」を読み、読んで結果を書き出したら、そのファイルを消す
+ *   運営者がブラウザで開いて保存したフォルダ。「議員の ID.pdf」を読み、結果（合った・合わない）を書き出したら、そのファイルを消す
  *   （原本は読んだあと残さない。決定事項31）。Claude の API には手元の認証でつなぐ（PDF を公開のリポジトリに置けないため）
  * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
@@ -42,6 +42,7 @@ import { publicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import {
   latestPrefFundsYear,
+  PREF_FUNDS_BLOCKED,
   PREF_FUNDS_HOSTS,
   PREF_FUNDS_INTERVAL_MS,
 } from "../sources/pref-funds.ts";
@@ -67,7 +68,7 @@ const { values: args } = parseArgs({
     "manual-dir": { type: "string" },
   },
 });
-if (!(args.model in FUNDS_MODELS))
+if (!Object.hasOwn(FUNDS_MODELS, args.model))
   throw new Error(`--model は ${Object.keys(FUNDS_MODELS).join(" か ")} です：${args.model}`);
 const model = args.model as FundsModelName;
 if (args["manual-dir"] !== undefined && args.office !== "prefecture")
@@ -110,9 +111,27 @@ const saved = manualDir
   : null;
 if (saved && saved.size === 0) throw new Error(`${manualDir} に「議員の ID.pdf」がありません`);
 const requested = args.only ? new Set(args.only.split(",")) : null;
-const onlyIds = saved
-  ? new Set([...saved].filter((id) => !requested || requested.has(id)))
-  : requested;
+// 保存した PDF を読むのは、自動の取得を断っている届出先の団体だけ（ほかの届出先の人のファイルで、そのサイトに取得に行かない）
+const blockedCodes = new Set(PREF_FUNDS_BLOCKED.map((b) => b.prefCode));
+const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.personId, o]));
+const unused: string[] = [];
+const usable = saved
+  ? [...saved].filter((id) => {
+      const o = orgOf.get(id);
+      const why = !o
+        ? "資金管理団体がない"
+        : o.filedWith.kind !== "prefecture" || !blockedCodes.has(o.filedWith.prefCode)
+          ? "自動の取得を断っている届出先の団体ではない"
+          : requested && !requested.has(id)
+            ? "--only にない"
+            : null;
+      if (why) unused.push(`${id}.pdf（${why}）`);
+      return why === null;
+    })
+  : null;
+if (unused.length > 0) console.log(`読まない保存した PDF：${unused.join("、")}`);
+if (usable && usable.length === 0) throw new Error("読める保存した PDF がありません");
+const onlyIds = usable ? new Set(usable) : requested;
 const today = jstDate();
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: {
@@ -172,7 +191,8 @@ if (problems.length > 0) {
 }
 await writeDataset(dir, merged);
 console.log(`書き出しました：${args.data}/fund-reports.json（${fundReports.length}件）`);
-// 運営者が保存した PDF は、結果を書き出したら消す（取得や読み取りに失敗したものは、読み直せるように残す）
+// 運営者が保存した PDF は、結果（照合が合った・合わない）を書き出したら消す。読み取りに失敗したもの（error）だけ、
+// 読み直せるように残す（合わないものを別のモデルで読み直すときは、保存し直して --retry-mismatch を付ける）
 if (manualDir) {
   const read = result.logs.filter((l) => l.status === "ok" || l.status === "mismatch");
   for (const l of read) await rm(resolve(manualDir, `${l.personId}.pdf`), { force: true });

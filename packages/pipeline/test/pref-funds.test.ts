@@ -228,7 +228,13 @@ describe("都道府県の届出先", () => {
     ...over,
   });
   const blocked: PrefFundsBlocked[] = [
-    { prefCode: "23", url: "https://b.example/", reason: "断られている", checkedOn: "2026-12-10" },
+    {
+      prefCode: "23",
+      url: "https://b.example/",
+      reason: "断られている",
+      checkedOn: "2026-12-10",
+      manualWhere: { 2025: "見本県のサイトの「収支報告書の公表」のページ" },
+    },
   ];
   const org = (name: string, prefCode = "13") => ({
     id: "fund-org-m1",
@@ -239,7 +245,12 @@ describe("都道府県の届出先", () => {
     sourceId: "src-x",
   });
   let n = 0;
-  const open = (sites: PrefFundsSite[], only?: string[], manualDir?: string) => {
+  const open = (
+    sites: PrefFundsSite[],
+    only?: string[],
+    manualDir?: string,
+    blockedList: PrefFundsBlocked[] = blocked,
+  ) => {
     const fetched: string[] = [];
     const office = prefectureOffice({
       fetcher: new PoliteFetcher({
@@ -263,7 +274,7 @@ describe("都道府県の届出先", () => {
         { code: "23", name: "見本県" },
       ],
       sites,
-      blocked,
+      blocked: blockedList,
       ...(only ? { only: new Set(only) } : {}),
       ...(manualDir ? { manualDir } : {}),
     });
@@ -384,7 +395,8 @@ describe("都道府県の届出先", () => {
     const file = join(saved, "m1.pdf");
     await writeFile(file, "%PDF-1.4");
     // 保存した日（日本時間）を取得日にする
-    await utimes(file, new Date("2026-12-21T03:00:00Z"), new Date("2026-12-21T03:00:00Z"));
+    const at = (iso: string) => utimes(file, new Date(iso), new Date(iso));
+    await at("2026-12-15T16:00:00Z");
     const { office, fetched } = open([site()], undefined, saved);
     expect(await office.locate(org("架空会", "23"), "")).toMatchObject({
       kind: "found",
@@ -393,9 +405,29 @@ describe("都道府県の届出先", () => {
       source: {
         id: "src-pref-fund-report-2025-m1",
         url: "https://b.example/",
-        retrievedAt: "2026-12-21",
-        title: expect.stringContaining("運営者がブラウザで開いて保存したもの"),
+        retrievedAt: "2026-12-16",
+        title:
+          "架空会 収支報告書（令和7年分。見本県のサイトの「収支報告書の公表」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
       },
+    });
+    // 保存した日が、公表のある翌年より前や今日より後なら、読まない（取り違えたファイル・日付の狂い）
+    for (const iso of ["2025-12-31T00:00:00Z", "2026-12-18T00:00:00Z"]) {
+      await at(iso);
+      expect(await office.locate(org("架空会", "23"), "")).toMatchObject({ kind: "unresolved" });
+    }
+    await at("2026-12-15T16:00:00Z");
+    // 報告書が載っているページの名前を登録していなければ、読まない（出典の題名に書けない）
+    const { office: unnamed } = open([site()], undefined, saved, [
+      {
+        prefCode: "23",
+        url: "https://b.example/",
+        reason: "断られている",
+        checkedOn: "2026-12-10",
+      },
+    ]);
+    expect(await unnamed.locate(org("架空会", "23"), "")).toMatchObject({
+      kind: "unresolved",
+      detail: expect.stringContaining("manualWhere"),
     });
     expect(fetched).toEqual([]);
     // 保存した PDF のない人は、これまでどおり取り込まない。自動で取得できる都道府県は、保存した PDF を使わない

@@ -24,6 +24,7 @@ import type {
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
 import {
+  countingUsage,
   type FundsClient,
   readIncomeBands,
   readSinglePage,
@@ -399,6 +400,14 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         throw new Error(
           `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
         );
+      // ほかの団体の報告書と同じ PDF なら、取り違え（運営者が保存した PDF の名前の付け違い、一覧の団体名の取り違えなど）
+      const other = [...ds.fundReports, ...reports].find(
+        (r) => r.orgId !== org.id && r.pdf?.sha256 === digest,
+      );
+      if (other)
+        throw new Error(
+          `ほかの議員（${other.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
+        );
       const pages = await pageCount(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);
@@ -454,14 +463,17 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         log({ status: "dry-run", detail: where(), sendable });
         continue;
       }
+      // 使用量は、答えが返るたびに数える（途中で失敗した読みの分も、実行の合計に入れる）
       const u: Usage = { inputTokens: 0, outputTokens: 0 };
-      const readWith = async (client: FundsClient, g: GridResult) => {
-        const r = await readReport(client, pdf, dir, g);
-        u.inputTokens += r.usage.inputTokens;
-        u.outputTokens += r.usage.outputTokens;
-        return r.read;
-      };
-      let read = await readWith(ctx.client, grid);
+      const client = countingUsage(ctx.client, (x) => {
+        u.inputTokens += x.inputTokens;
+        u.outputTokens += x.outputTokens;
+        usage.inputTokens += x.inputTokens;
+        usage.outputTokens += x.outputTokens;
+      });
+      const readWith = async (c: FundsClient, g: GridResult) =>
+        (await readReport(c, pdf, dir, g)).read;
+      let read = await readWith(client, grid);
       // 合わなければ、解像度を変えて見分け直す。読むページか帯が、まだ送っていない組み合わせに変わったときだけ、もう一度送る
       // （照合がすべて合った読みだけを使う。どれも合わなければ、はじめの読みを記録する）
       const sent = new Set([gridKey(grid)]);
@@ -472,14 +484,12 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         if (stopped) break;
         if (sent.has(gridKey(next))) continue;
         sent.add(gridKey(next));
-        const again = await readWith(ctx.client, next);
+        const again = await readWith(client, next);
         if (again?.check.ok || !read) {
           read = again;
           grid = next;
         }
       }
-      usage.inputTokens += u.inputTokens;
-      usage.outputTokens += u.outputTokens;
       if (stopped) {
         grid = survey.grid;
         mismatch(stopped, { usage: u });

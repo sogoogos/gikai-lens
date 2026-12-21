@@ -181,7 +181,20 @@ export function prefectureOffice(args: {
       const common = { publisher, licenseId: "prefecture" as const };
       const stop = blocked.get(code);
       const manual = stop && args.manualDir ? join(args.manualDir, `${org.personId}.pdf`) : null;
-      if (stop && manual && existsSync(manual))
+      if (stop && manual && existsSync(manual)) {
+        const where = stop.manualWhere?.[year];
+        if (!where)
+          return {
+            kind: "unresolved",
+            detail: `保存した PDF を読むには、${publisher}の${yearText}の報告書が載っているページの名前を、sources/pref-funds.ts の PREF_FUNDS_BLOCKED の manualWhere に書く（出典の題名に使う）`,
+          };
+        // 保存した日（ファイルの更新日時。日本時間）。公表のある翌年より前や、今日より後なら、保存した日ではない
+        const saved = jstDate(statSync(manual).mtime);
+        if (saved < `${year + 1}-01-01` || saved > args.today)
+          return {
+            kind: "unresolved",
+            detail: `保存した PDF の日付（ファイルの更新日時 ${saved}）が、${year + 1}年1月1日から今日までに入らない（保存し直す）`,
+          };
         return {
           kind: "found",
           // 取得はしない（localPath を読む）。出典は、自動では開けない届出先なのでトップページにする
@@ -191,13 +204,13 @@ export function prefectureOffice(args: {
           source: {
             id: `src-pref-fund-report-${year}-${org.personId}`,
             url: stop.url,
-            title: `${org.name} 収支報告書（${yearText}。${prefName.get(code) ?? code}のサイトに掲載。サイトが自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
-            // 保存した日（ファイルの更新日時。日本時間）
-            retrievedAt: jstDate(statSync(manual).mtime),
+            title: `${org.name} 収支報告書（${yearText}。${where}に掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
+            retrievedAt: saved,
             ...common,
           },
           note: "運営者が保存した PDF を読んだ。",
         };
+      }
       if (stop)
         return {
           kind: "absent",
