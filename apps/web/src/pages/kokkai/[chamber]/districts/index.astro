@@ -4,7 +4,7 @@ import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
-import { assemblyById, ds, get, prefByCode } from "../../../../lib/data.ts";
+import { assemblyById, dissolutionOf, ds, get, prefByCode } from "../../../../lib/data.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -45,7 +45,7 @@ for (const d of districts) {
 <EntityPage
   share
   title={`${chamber.name}の選挙区一覧｜議会レンズ`}
-  description={`${chamber.name}の選挙区・比例ブロックの一覧。各選挙区の現職議員と区割り。`}
+  description={`${chamber.name}の選挙区・比例ブロックの一覧。各選挙区の${dissolutionOf(chamber) ? "解散したときの議員" : "現職議員"}と区割り。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },

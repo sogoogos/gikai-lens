@@ -12,6 +12,7 @@ import {
   type FundsContext,
   fundsContext,
   type MemberFunds,
+  memberDate,
   memberFunds,
   partyMembershipsOn,
   seatCountAt,
@@ -145,8 +146,9 @@ export function isCurrent(m: Membership): boolean {
   return m.from <= refDate && (m.to === null || refDate <= m.to);
 }
 
+/** 在職の院の、議員を数える日での所属（解散中の院は、解散の日の所属。決定事項47②） */
 export function currentAffiliation(m: Membership) {
-  return affiliationAt(m, refDate);
+  return affiliationAt(m, memberDateOf(get(chamberById, m.chamberId)));
 }
 
 export function factionOf(m: Membership): Faction | null {
@@ -230,8 +232,23 @@ export function ageOf(p: Person): string | null {
   return ageText(p.birthDate.value, refDate);
 }
 
+/** 院の議員を数える日：解散中の院は解散の日、そうでなければ基準日（決定事項47②） */
+export function memberDateOf(chamber: Chamber): string {
+  return memberDate(chamber, refDate);
+}
+
+/** 院のいまの議員。解散中の院は、解散したときの議員（解散の日に在職していた人） */
 export function currentMembers(chamber: Chamber): Membership[] {
-  return currentMemberships(ds, chamber.id, refDate);
+  return currentMemberships(ds, chamber.id, memberDateOf(chamber));
+}
+
+/**
+ * 解散中の院の、解散の日と出典（国会会期一覧）。解散していなければ null。
+ * 解散中は、議席図・一覧・議員のページなどを解散したときの姿のまま残し、断り書きを出す（決定事項47②）
+ */
+export function dissolutionOf(chamber: Chamber): { date: string; source: Source } | null {
+  const d = chamber.dissolution;
+  return d ? { date: d.date, source: resolveSource(d.sourceId) } : null;
 }
 
 export function seatTotal(chamber: Chamber): number {

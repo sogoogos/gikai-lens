@@ -47,6 +47,16 @@ export type PostalPayload = {
   nationalPr?: { chamber: string; members: number; src: number[] };
   /** どの政党の一覧にも載っていない議員に添える、確かめた日と党の数 */
   partyCheck?: string;
+  /**
+   * 解散中の院（決定事項47②③）。その院の区の議員は解散したときの議員なので、断り書きを出し、わたしの代表カードには入れない。
+   * notice は画面の断り書き、card はカードに入れないことの説明
+   */
+  dissolved?: {
+    chamber: string;
+    notice: string;
+    card: string;
+    source: { title: string; publisher: string; url: string; retrievedAt: string };
+  }[];
   /** 市区町村（都道府県名つき） */
   places: string[];
   /**
@@ -64,6 +74,15 @@ export type PostalPayload = {
    */
   rows: string;
 };
+
+/** 選挙区の院が解散中なら、その院の断り書き（決定事項47②③）。解散していなければ undefined */
+export function dissolvedOf(
+  payload: PostalPayload,
+  districtIndex: number,
+): NonNullable<PostalPayload["dissolved"]>[number] | undefined {
+  const d = payload.districts[districtIndex];
+  return d ? payload.dissolved?.find((x) => x.chamber === d.chamber) : undefined;
+}
 
 /** どの政党の一覧にも載っていない議員の、政党の欄の文（「無所属」と言い切れる出典はない。決定事項33） */
 export const UNLISTED_TEXT = "どの政党の所属議員の一覧にも載っていません";

@@ -2,6 +2,7 @@
 /** 地図から探す：都道府県のタイル地図と、地方ごとの一覧（同じ内容。タップしやすく、読み上げにも向く） */
 import type { ColorToken, Prefecture } from "@gikai-lens/schema";
 import CiteList from "../../../components/CiteList.astro";
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../components/EntityPage.astro";
 import PrefTileMap from "../../../components/PrefTileMap.astro";
 import SourceList from "../../../components/SourceList.astro";
@@ -9,6 +10,7 @@ import { Citations } from "../../../lib/citations.ts";
 import {
   currentDistricts,
   currentMembers,
+  dissolutionOf,
   ds,
   factionOf,
   factionSourceIds,
@@ -143,10 +145,11 @@ const groups = geographic
   ]}
   heading="地図から探す"
   lead={showFactions
-    ? "都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの中の四角は衆議院の小選挙区で、色はその区の議員のいまの会派です。"
+    ? `都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの中の四角は衆議院の小選挙区で、色はその区の議員の${dissolutionOf(shugiin) ? "解散したときの" : "いまの"}会派です。`
     : "都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの数字は衆議院の小選挙区の数です。"}
   updatedAt={lastmodOf("map")}
 >
+  <DissolutionNotice chamber={shugiin} kind="mixed" />
   <section class="card" aria-labelledby="map-h">
     <h2 id="map-h" class="visually-hidden">都道府県の地図</h2>
     <PrefTileMap

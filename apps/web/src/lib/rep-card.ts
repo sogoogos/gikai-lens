@@ -11,7 +11,12 @@
 import type { DistrictKind } from "@gikai-lens/schema";
 import { IMAGE_COLORS as COLORS, sourceLines, wrapText } from "./image-text.ts";
 import { PALETTE } from "./palette.ts";
-import { type LookupGroup, type PostalPayload, UNLISTED_TEXT } from "./postal-lookup.ts";
+import {
+  dissolvedOf,
+  type LookupGroup,
+  type PostalPayload,
+  UNLISTED_TEXT,
+} from "./postal-lookup.ts";
 
 /** 選んだ選挙区：選挙区の種類ごとに、districts の添字か、入れない（null） */
 export type RepCardChoice = Partial<Record<DistrictKind, number | null>>;
@@ -49,9 +54,14 @@ export interface RepCardModel extends RepCardMeta {
 export const REP_CARD_TITLE = "わたしの代表";
 const VACANT = "現職の議員はいません（欠員）";
 
-/** 画像に入れられる選挙区（議員のデータがない院の選挙区は入れられない） */
+/**
+ * 画像に入れられる選挙区。議員のデータがない院の選挙区と、解散中の院の選挙区（決定事項47③）は入れられない。
+ * 解散したときの議員を入れないのは、画像は説明なしで広まりやすく、選挙の時期に特定の人の応援と受け取られるおそれがあるため
+ */
 export function choosable(payload: PostalPayload, group: LookupGroup): number[] {
-  return group.districts.filter((i) => payload.districts[i] && !payload.districts[i]?.pending);
+  return group.districts.filter(
+    (i) => payload.districts[i] && !payload.districts[i]?.pending && !dissolvedOf(payload, i),
+  );
 }
 
 /**
@@ -117,6 +127,13 @@ export function repCardModel(
   const counted: number[] = [];
   const srcOf = (ids: number[]) => ids.flatMap((i) => payload.members[i]?.src ?? []);
   for (const g of groups) {
+    // 解散中の院の区は入れず、そのことを院ごとに1回だけ書く
+    const dissolved =
+      g.districts.length > 0 ? dissolvedOf(payload, g.districts[0] ?? -1) : undefined;
+    if (dissolved) {
+      if (!notes.includes(dissolved.card)) notes.push(dissolved.card);
+      continue;
+    }
     const chosen = choice[g.kind] ?? null;
     // 候補にない選挙区は入れない
     const d =

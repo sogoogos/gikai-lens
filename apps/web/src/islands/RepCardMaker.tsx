@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatNumber } from "../lib/format.ts";
-import type { LookupGroup, PostalPayload } from "../lib/postal-lookup.ts";
+import { dissolvedOf, type LookupGroup, type PostalPayload } from "../lib/postal-lookup.ts";
 import {
   choosable,
   defaultChoice,
@@ -134,6 +134,10 @@ function Maker({
   };
   const pick = (kind: LookupGroup["kind"], district: number | null) =>
     setChoice((c) => ({ ...c, [kind]: district }));
+  // 解散中の院の区は選べない（決定事項47③）。そのことを院ごとに1回だけ書く
+  const dissolvedNotes = [
+    ...new Set(groups.flatMap((g) => dissolvedOf(payload, g.districts[0] ?? -1)?.card ?? [])),
+  ];
 
   return (
     <div class="maker">
@@ -142,6 +146,11 @@ function Maker({
       </p>
       <fieldset>
         <legend>画像に入れる選挙区</legend>
+        {dissolvedNotes.map((text) => (
+          <p class="small sub" key={text}>
+            {text}
+          </p>
+        ))}
         {groups.map((g) => {
           const options = choosable(payload, g);
           const only = g.ambiguous ? undefined : payload.districts[options[0] ?? -1];

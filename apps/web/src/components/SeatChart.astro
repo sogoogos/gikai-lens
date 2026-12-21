@@ -7,7 +7,7 @@
 import { ratio } from "@gikai-lens/core";
 import type { ChamberView } from "../lib/chamber-view.ts";
 import { VIEW } from "../lib/chamber-view.ts";
-import { districtOf, factionOf } from "../lib/data.ts";
+import { dissolutionOf, districtOf, factionOf } from "../lib/data.ts";
 import { formatPercent } from "../lib/format.ts";
 
 interface Props {
@@ -54,8 +54,10 @@ const tipOf = (s: ChamberView["seats"][number]) => {
   };
 };
 
+// 解散中は、解散したときの議員（決定事項47②）。人数を「現員」と書かない
+const dissolved = dissolutionOf(view.chamber) !== null;
 const label = isAll
-  ? `${view.chamber.name}の議席図。定数${view.seatTotal}、現員${view.memberCount}人。`
+  ? `${view.chamber.name}の議席図。定数${view.seatTotal}、${dissolved ? "解散したときの議員" : "現員"}${view.memberCount}人。`
   : view.official
     ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」は、${view.chamber.name}が公表する会派別の人数で${view.tally.matched}人（${view.tally.known}人のうち${formatPercent(pct)}）。議員ごとの資料がないため、席は強調していません。`
     : view.positiveOnly
@@ -108,7 +110,7 @@ const label = isAll
         <>
           <span class="c-label">定数 <span class="num">{view.seatTotal}</span></span>
           <span class="c-big num">{view.memberCount}</span>
-          <span class="c-label">現員（人）</span>
+          <span class="c-label">{dissolved ? "解散したときの議員（人）" : "現員（人）"}</span>
         </>
       ) : (
         <>

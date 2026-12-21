@@ -3,8 +3,9 @@
  */
 import type { Change } from "@gikai-lens/schema";
 
+/** 議員：その人の変更（院の解散は、議員ごとには書かないので入らない） */
 export const changesOfPerson = (changes: readonly Change[], personId: string): Change[] =>
-  changes.filter((c) => c.kind !== "org" && c.personId === personId);
+  changes.filter((c) => c.kind !== "org" && c.kind !== "dissolution" && c.personId === personId);
 
 /** 会派：その会派への異動・その会派からの異動と、会派ができた・なくなった */
 export const changesOfFaction = (changes: readonly Change[], factionId: string): Change[] =>

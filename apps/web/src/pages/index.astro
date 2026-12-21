@@ -1,9 +1,10 @@
 ---
 import { siteConfig } from "../../../../gikai-lens.config.ts";
+import DissolutionNotice from "../components/DissolutionNotice.astro";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
 import { allChangeDays } from "../lib/changes-view.ts";
-import { currentMembers, ds, fundsOf, hasMemberData, shugiin } from "../lib/data.ts";
+import { currentMembers, dissolutionOf, ds, fundsOf, hasMemberData, shugiin } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
@@ -11,6 +12,8 @@ import { urls } from "../lib/urls.ts";
 const all = lensesFor(shugiin).find((l) => l.predicate === "all");
 if (!all) throw new Error("「すべて」レンズがない");
 const view = buildChamberView(shugiin, all);
+// 解散中は、議席図が解散したときの議員であることを書く（決定事項47②）
+const dissolved = dissolutionOf(shugiin) !== null;
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 // 副題に政治資金とあるが、どの議員のページにもまだ政治資金を出していないあいだは、そう書く（#108）
 const fundsPending = ds.people.every((p) => fundsOf(p.id).kind === "pending");
@@ -115,10 +118,12 @@ const entrances: Entrance[] = [
           }
         </svg>
         <span class="preview-label small">
-          {shugiin.name}・現員 <span class="num">{currentMembers(shugiin).length}</span>人 →
+          {shugiin.name}・{dissolved ? "解散したときの議員" : "現員"} <span class="num">{currentMembers(shugiin).length}</span>人 →
         </span>
       </a>
     </section>
+
+    <DissolutionNotice chamber={shugiin} kind="mixed" />
 
     <section aria-labelledby="h-entrances">
       <h2 id="h-entrances" class="visually-hidden">入口</h2>

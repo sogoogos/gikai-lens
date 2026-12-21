@@ -461,3 +461,28 @@ describe("利用条件", () => {
     }
   });
 });
+
+describe("解散中の院（決定事項47②）", () => {
+  it("議員と役職の表に、解散したときのものであることを書く。解散していなければ書かない", () => {
+    const dissolved = buildDataFiles(
+      {
+        ...ds,
+        chambers: ds.chambers.map((c) =>
+          c.id === "kokkai-shugiin"
+            ? { ...c, dissolution: { date: "2026-11-20", sourceId: ds.sources[0]?.id ?? "" } }
+            : c,
+        ),
+      },
+      refDate,
+      links,
+    );
+    expect(file("members", dissolved).notes).toContain(
+      "衆議院は2026年11月20日に解散しました。衆議院の行は、解散したときの議員です（候補者の一覧ではありません）。解散のあいだにほかの院の議員になった人は、その院の行にだけ入れています。",
+    );
+    expect(file("roles", dissolved).notes.join("")).toContain(
+      "衆議院の委員会と院の役職は、解散したときのものです。",
+    );
+    for (const slug of ["members", "roles"])
+      expect(file(slug).notes.join("")).not.toContain("解散");
+  });
+});

@@ -118,12 +118,60 @@ const brief = (cs: Change[]) =>
             ? `${c.personId} ${c.party.name} ${c.change}`
             : c.kind === "party-leader"
               ? `${c.personId} ${c.name} ${c.party.name} ${c.from}→${c.to}`
-              : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
+              : c.kind === "dissolution"
+                ? `${c.chamberId} 解散 ${c.dissolvedOn}`
+                : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
   );
 
 describe("最近の変更を記録する（決定事項36）", () => {
   it("変わっていなければ、資料が新しくなっても記録しない", () => {
     expect(run({})).toEqual({ changes: [], notes: [] });
+  });
+
+  it("院の解散は、解散の日を初めて記録した晩に1件だけ記録する（決定事項47⑥）", () => {
+    const dissolved = (date: string) =>
+      [
+        { id: SHU, dissolution: { sourceId: "src-kaiki", date } },
+        { id: SAN },
+      ] as Dataset["chambers"];
+    const kaiki = source("src-kaiki", "1", "2026-12-16");
+    const withKaiki = { sources: [...base("1").sources, kaiki] };
+    // 初めて記録した晩：議員ごとには書かず、院の1件だけ。出典は国会会期一覧
+    const first = run({ chambers: dissolved("2026-12-15"), ...withKaiki });
+    expect(brief(first.changes)).toEqual(["kokkai-shugiin 解散 2026-12-15"]);
+    expect(first.changes[0]).toMatchObject({
+      kind: "dissolution",
+      date: DATE,
+      chamberId: SHU,
+      dissolvedOn: "2026-12-15",
+      source: { url: kaiki.url, title: kaiki.title, retrievedAt: "2026-12-16" },
+    });
+    expect(first.notes).toEqual([]);
+    // 次の晩からは、同じ解散を記録しない（国会会期一覧の原本が変わっても）
+    expect(
+      run(
+        { chambers: dissolved("2026-12-15"), ...withKaiki },
+        { chambers: dissolved("2026-12-15") },
+      ).changes,
+    ).toEqual([]);
+    // 解散の日が変わったら（前の記録が誤りだったなど）、新しい日を記録する
+    expect(
+      brief(
+        run(
+          { chambers: dissolved("2026-12-14"), ...withKaiki },
+          { chambers: dissolved("2026-12-15") },
+        ).changes,
+      ),
+    ).toEqual(["kokkai-shugiin 解散 2026-12-14"]);
+    // 解散が終わった（総選挙のあとに切り替えた）ことは、ここでは記録しない
+    expect(run({}, { chambers: dissolved("2026-12-15") }).changes).toEqual([]);
+    // 院の記録より前に並ぶ（同じ晩のほかの変更より先）
+    const left = run({
+      chambers: dissolved("2026-12-15"),
+      ...withKaiki,
+      memberships: base("1").memberships.filter((m) => m.personId !== "m2"),
+    });
+    expect(left.changes.map((c) => c.kind)).toEqual(["dissolution", "member"]);
   });
 
   it("衆議院の解散の日で終えた在職（解散中に参議院へ移った人）と、その院の役職は記録しない。数えもしない（決定事項47）", () => {
@@ -138,7 +186,8 @@ describe("最近の変更を記録する（決定事項36）", () => {
       // 国会会期一覧の出典が前回と同じ晩（ふつう）も、解散を記録した晩も
       const kaiki = source("src-kaiki", sha);
       const r = recordChanges(
-        { ...base("0"), sources: [...base("0").sources, source("src-kaiki", "0")] },
+        // 解散は前の晩までに記録してある
+        { ...base("0"), chambers, sources: [...base("0").sources, source("src-kaiki", "0")] },
         {
           ...base("1"),
           chambers,
@@ -715,12 +764,14 @@ describe("最近の変更のデータ", () => {
       ds.changes.flatMap((c) =>
         c.kind === "org"
           ? [`${c.orgKind}:${c.org.id}`]
-          : [
-              ...(c.personId === null ? [] : [`member:${c.personId}`]),
-              ...(c.kind === "party" || c.kind === "party-leader" ? [`party:${c.party.id}`] : []),
-              ...(c.kind === "faction" ? [`faction:${c.from.id}`, `faction:${c.to.id}`] : []),
-              ...(c.kind === "role" && c.committee ? [`committee:${c.committee.id}`] : []),
-            ],
+          : c.kind === "dissolution"
+            ? []
+            : [
+                ...(c.personId === null ? [] : [`member:${c.personId}`]),
+                ...(c.kind === "party" || c.kind === "party-leader" ? [`party:${c.party.id}`] : []),
+                ...(c.kind === "faction" ? [`faction:${c.from.id}`, `faction:${c.to.id}`] : []),
+                ...(c.kind === "role" && c.committee ? [`committee:${c.committee.id}`] : []),
+              ],
       ),
     );
     expect(new Set(changed.map(([k]) => k))).toEqual(expected);

@@ -2,6 +2,7 @@
 import type { Party } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../components/Cite.astro";
+import DissolutionNotice from "../../components/DissolutionNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import MemberTable from "../../components/MemberTable.astro";
 import SourceList from "../../components/SourceList.astro";
@@ -15,6 +16,7 @@ import { Citations } from "../../lib/citations.ts";
 import {
   byKana,
   currentMembers,
+  dissolutionOf,
   ds,
   get,
   lastmodOf,
@@ -42,6 +44,13 @@ const byChamber = ds.chambers
   }))
   .filter((x) => x.members.length > 0);
 const total = byChamber.reduce((s, x) => s + x.members.length, 0);
+// 解散中の院は、解散したときの議員（決定事項47②）。いまの国会議員とは分けて書く
+const groupName = (chamber: (typeof byChamber)[number]["chamber"]) =>
+  `${dissolutionOf(chamber) ? "解散したときの" : ""}${chamber.name}議員`;
+const anyDissolved = byChamber.some((x) => dissolutionOf(x.chamber) !== null);
+const lead = anyDissolved
+  ? byChamber.map((x) => `${groupName(x.chamber)} ${x.members.length}人`).join("・")
+  : `国会議員 ${total}人`;
 const leader = party.leader.value;
 const leaderPerson = partyLeaderPerson(party);
 const c = new Citations().add(
@@ -53,15 +62,15 @@ const c = new Citations().add(
 
 <EntityPage
   share
-  title={`${party.name}の国会議員（${total}人）｜議会レンズ`}
-  description={`${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
+  title={anyDissolved ? `${party.name}の国会議員（解散したときの衆議院議員を含む）｜議会レンズ` : `${party.name}の国会議員（${total}人）｜議会レンズ`}
+  description={anyDissolved ? `${party.name}に所属する議員の一覧（院ごと。${lead}）。` : `${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "政党", href: urls.parties() },
     { name: party.name, href: urls.party(party) },
   ]}
   heading={party.name}
-  lead={`国会議員 ${total}人`}
+  lead={lead}
   updatedAt={lastmodOf(`party:${party.id}`)}
   searchable
   searchKeys={[party.shortName]}
@@ -107,9 +116,10 @@ const c = new Citations().add(
     byChamber.map(({ chamber, members }) => (
       <section class="card">
         <h2 class="card-title">
-          {chamber.name}（{members.length}人）
+          {dissolutionOf(chamber) ? groupName(chamber) : chamber.name}（{members.length}人）
         </h2>
-        <MemberTable members={members} caption={`${party.name}の${chamber.name}議員`} captionHidden />
+        <DissolutionNotice chamber={chamber} />
+        <MemberTable members={members} caption={`${party.name}の${groupName(chamber)}`} captionHidden />
       </section>
     ))
   }

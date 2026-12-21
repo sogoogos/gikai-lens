@@ -521,7 +521,8 @@ export function diffReport(
 
   // サイトの「最近の変更」に足す分（決定事項36）。中身は上の会派・役職などの差分と同じなので、件数だけを出す
   const newChanges = next.changes.slice(p.changes.length);
-  const KIND = {
+  const KIND: Record<(typeof newChanges)[number]["kind"], string> = {
+    dissolution: "院の解散",
     member: "議員一覧",
     org: "委員会・会派の新設と廃止",
     faction: "会派の異動",

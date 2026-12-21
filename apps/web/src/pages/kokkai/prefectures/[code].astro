@@ -2,10 +2,12 @@
 /** 都道府県ごとのページ：その都道府県の衆議院の小選挙区・比例代表ブロック、参議院の選挙区と、現職の議員 */
 import type { District, Membership, Prefecture } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../components/EntityPage.astro";
 import {
   currentDistricts,
   currentMembers,
+  dissolutionOf,
   ds,
   factionOf,
   get,
@@ -46,6 +48,8 @@ const sections = kokkai.map((chamber) => {
   const ds_ = currentDistricts.filter((d) => d.chamberId === chamber.id && inPref(d));
   return {
     chamber,
+    // 解散中は、解散したときの議員（決定事項47②）
+    membersWord: dissolutionOf(chamber) ? "解散したときの議員" : "現職の議員",
     local: ds_
       .filter((d) => d.kind === "single-member" || d.kind === "councillor-prefectural")
       .sort(byNumber),
@@ -70,21 +74,22 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
   updatedAt={lastmodOf(`prefecture:${prefecture.code}`)}
 >
   {
-    sections.map(({ chamber, local, blocks }) => (
+    sections.map(({ chamber, membersWord, local, blocks }) => (
       <section class="card" aria-labelledby={`h-${chamber.slug}`}>
         <h2 id={`h-${chamber.slug}`} class="card-title">
           {chamber.name}
         </h2>
+        <DissolutionNotice chamber={chamber} />
         {local.length === 0 ? (
           <p class="sub">{NO_DATA}</p>
         ) : (
           <div class="table-wrap">
             <table>
-              <caption class="visually-hidden">{`${prefecture.name}の${chamber.name}の選挙区と現職議員`}</caption>
+              <caption class="visually-hidden">{`${prefecture.name}の${chamber.name}の選挙区と${membersWord}`}</caption>
               <thead>
                 <tr>
                   <th scope="col">選挙区</th>
-                  <th scope="col">現職の議員（会派）</th>
+                  <th scope="col">{membersWord}（会派）</th>
                 </tr>
               </thead>
               <tbody>
@@ -122,7 +127,7 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
         {blocks.map((b) => (
           <p class="block">
             比例代表：{prefecture.name}は<a href={urls.district(b)}>{b.name}</a>
-            （定数 {b.seats.value ?? NO_DATA}{hasMemberData(chamber) ? `、現職 ${membersOf(b).length}人` : ""}）に含まれます。
+            （定数 {b.seats.value ?? NO_DATA}{hasMemberData(chamber) ? `、${membersWord === "現職の議員" ? "現職" : membersWord} ${membersOf(b).length}人` : ""}）に含まれます。
           </p>
         ))}
         {!hasMemberData(chamber) && <p class="small sub">{chamber.name}の議員のデータは準備中です。</p>}

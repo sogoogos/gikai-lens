@@ -2,6 +2,7 @@
 import type { Committee } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import SubjectChanges from "../../../../components/SubjectChanges.astro";
@@ -12,6 +13,7 @@ import {
   byKana,
   chamberById,
   currentAffiliation,
+  dissolutionOf,
   ds,
   factionOf,
   get,
@@ -54,6 +56,8 @@ const factionRow = (personId: string) => {
   };
 };
 const rows = roles.map((r) => ({ r, faction: factionRow(r.personId) }));
+// 解散中は、解散したときの委員（決定事項47②）
+const dissolved = dissolutionOf(chamber) !== null;
 const c = new Citations().add(
   ...roles.map((r) => r.sourceId),
   ...rows.flatMap((x) => (x.faction.sourceId ? [x.faction.sourceId] : [])),
@@ -67,6 +71,7 @@ const titleInput = {
     faction: faction.name,
   })),
   retrievedAt: roles.map((r) => resolveSource(r.sourceId).retrievedAt),
+  dissolved,
 };
 ---
 
@@ -82,11 +87,12 @@ const titleInput = {
     { name: committee.name, href: urls.committee(committee) },
   ]}
   heading={committee.name}
-  lead={`${chamber.name}・委員 ${roles.length}人`}
+  lead={`${chamber.name}・${dissolved ? "解散したときの委員" : "委員"} ${roles.length}人`}
   noindex={roles.length === 0}
   searchable={roles.length > 0}
   updatedAt={lastmodOf(`committee:${committee.id}`)}
 >
+  {roles.length > 0 && <DissolutionNotice chamber={chamber} />}
   <section class="card">
     <div class="table-wrap">
       <table class="data">

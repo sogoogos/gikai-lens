@@ -30,6 +30,16 @@ const base = {
 };
 
 export const Change = z.discriminatedUnion("kind", [
+  /**
+   * 院の解散（決定事項47⑥）。解散したときの議員ごとには書かずに1件にする。出典は衆議院の「国会会期一覧」。
+   * date は取り込みで確かめた日、dissolvedOn は解散の日
+   */
+  z.strictObject({
+    kind: z.literal("dissolution"),
+    ...base,
+    chamberId: EntityId,
+    dissolvedOn: IsoDate,
+  }),
   /** 議員一覧に載った・一覧から外れた */
   z.strictObject({
     kind: z.literal("member"),

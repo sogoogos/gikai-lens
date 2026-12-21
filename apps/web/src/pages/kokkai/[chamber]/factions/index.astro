@@ -3,6 +3,7 @@ import { orderFactionsBySize } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import {
@@ -60,6 +61,8 @@ const pending = !hasMemberData(chamber);
     <p>会派のデータも、議員のデータと一緒に載せます。</p>
   </section>
   ) : (
+  <>
+  <DissolutionNotice chamber={chamber} />
   <section class="card">
     <table class="data">
       <caption class="visually-hidden">{chamber.name}の会派</caption>
@@ -81,6 +84,7 @@ const pending = !hasMemberData(chamber);
     {!partyDataPending && <p class="small parties">会派は、政党とは別のものです。政党ごとの国会議員は<a href={urls.parties()}>政党の一覧</a>から見られます。</p>}
     <GlossaryLinks slugs={["kaiha"]} />
   </section>
+  </>
   )}
 </EntityPage>
 

@@ -22,6 +22,15 @@ export function seatCountAt(chamber: Chamber, refDate: string): SeatCountPeriod 
   return null;
 }
 
+/**
+ * 院の議員を数える日：解散中の院は解散の日、そうでなければ基準日（決定事項47②）。
+ * 解散中は、解散したときの議員を、解散の日の所属で示す。解散中に参議院へ移った人も、解散の日には衆議院の議員だったので入る
+ * （その人の衆議院の在職は、解散の日で終えてある）
+ */
+export function memberDate(chamber: Pick<Chamber, "dissolution">, refDate: string): string {
+  return chamber.dissolution?.date ?? refDate;
+}
+
 /** 基準日時点で在職中の在職記録 */
 export function currentMemberships(
   ds: Pick<Dataset, "memberships">,

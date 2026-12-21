@@ -208,6 +208,45 @@ describe("最近の変更を、日付と委員会でまとめる（決定事項3
     expect(JSON.stringify([groups, rows])).not.toMatch(/入党|離党|就任|退任|辞任/);
   });
 
+  it("院の解散は、院ごとに1件だけ書き、議員のページには出さない（決定事項47⑥）", () => {
+    const kaiki: ChangeSource = {
+      url: "https://example.com/kaiki",
+      title: "国会会期一覧",
+      publisher: "衆議院",
+      retrievedAt: "2026-12-17",
+      licenseId: "shugiin",
+    };
+    const changes: Change[] = [
+      {
+        kind: "dissolution",
+        date: "2026-12-17",
+        source: kaiki,
+        chamberId: "kokkai-shugiin",
+        dissolvedOn: "2026-12-16",
+      },
+      {
+        kind: "member",
+        date: "2026-12-17",
+        source: src("議員一覧", "2026-12-17"),
+        chamberId: "kokkai-sangiin",
+        personId: "m1",
+        change: "joined",
+      },
+    ];
+    const [day] = changeDays(changes, links);
+    expect(day?.count).toBe(2);
+    expect(day?.groups[0]).toEqual({
+      heading: "衆議院が解散した",
+      href: null,
+      lines: [{ label: "解散の日", items: [{ name: "2026年12月16日", href: null, detail: null }] }],
+      sources: [kaiki],
+    });
+    // 議員のページには、その人の変更だけ（解散は出さない）
+    expect(personChanges(changes, links).map((r) => r.text)).toEqual([
+      "参議院の議員一覧に新しく載った",
+    ]);
+  });
+
   it("月の一覧と書き方", () => {
     expect(monthsOf(["2026-12-16", "2027-01-03", "2026-12-12"])).toEqual(["2027-01", "2026-12"]);
     expect(monthLabel("2027-01")).toBe("2027年1月");

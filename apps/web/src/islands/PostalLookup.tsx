@@ -8,6 +8,7 @@ import { takeHandoff } from "../lib/client/handoff.ts";
 import {
   AMBIGUITY_TEXT,
   BASIS_TEXT,
+  dissolvedOf,
   formatPostal,
   type LookupResult,
   lookupPostal,
@@ -154,50 +155,71 @@ function Found({
         〒{formatPostal(result.postal)}
         <span class="sub places">{result.places.join("、")}</span>
       </h2>
-      {result.groups.map((g) => (
-        <section class="card group" key={g.kind}>
-          <h3 class="group-title">{g.label}</h3>
-          {g.ambiguous && (
-            <div class="small note">
-              <p>
-                この郵便番号からは、選挙区を1つに決められません。候補は次の{g.districts.length}
-                つです。
+      {result.groups.map((g) => {
+        // 解散中の院の区（決定事項47②）：解散したときの議員であることを書く
+        const dissolved = dissolvedOf(payload, g.districts[0] ?? -1);
+        return (
+          <section class="card group" key={g.kind}>
+            <h3 class="group-title">{g.label}</h3>
+            {dissolved && (
+              <p class="small note dissolved" role="note">
+                {dissolved.notice}
+                <span class="sub">
+                  （解散の日の出典：
+                  <a href={dissolved.source.url} rel="noopener">
+                    {dissolved.source.publisher}「{dissolved.source.title}」
+                  </a>
+                  、取得日 {dissolved.source.retrievedAt}）
+                </span>
               </p>
-              {g.reasons.length > 0 && (
-                <ul class="reasons">
-                  {g.reasons.map((r) => (
-                    <li key={r}>{AMBIGUITY_TEXT[r]}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-          {g.bases.length > 0 && (
-            <div class="small note">
-              {g.bases.map((b) => (
-                <p key={b}>{BASIS_TEXT[b]}</p>
-              ))}
-            </div>
-          )}
-          {g.districts.map((di) => {
-            const d = payload.districts[di];
-            if (!d) return null;
-            return (
-              <div class="district" key={di}>
-                <p class="district-name">
-                  <a href={d.url}>{d.name}</a>
-                  {g.ambiguous && <span class="pill">候補</span>}
+            )}
+            {g.ambiguous && (
+              <div class="small note">
+                <p>
+                  この郵便番号からは、選挙区を1つに決められません。候補は次の{g.districts.length}
+                  つです。
                 </p>
-                {d.pending ? (
-                  <p class="small sub">{d.chamber}の議員のデータは準備中です</p>
-                ) : (
-                  <MemberList ids={d.members} payload={payload} collapse={d.members.length > 6} />
+                {g.reasons.length > 0 && (
+                  <ul class="reasons">
+                    {g.reasons.map((r) => (
+                      <li key={r}>{AMBIGUITY_TEXT[r]}</li>
+                    ))}
+                  </ul>
                 )}
               </div>
-            );
-          })}
-        </section>
-      ))}
+            )}
+            {g.bases.length > 0 && (
+              <div class="small note">
+                {g.bases.map((b) => (
+                  <p key={b}>{BASIS_TEXT[b]}</p>
+                ))}
+              </div>
+            )}
+            {g.districts.map((di) => {
+              const d = payload.districts[di];
+              if (!d) return null;
+              return (
+                <div class="district" key={di}>
+                  <p class="district-name">
+                    <a href={d.url}>{d.name}</a>
+                    {g.ambiguous && <span class="pill">候補</span>}
+                  </p>
+                  {d.pending ? (
+                    <p class="small sub">{d.chamber}の議員のデータは準備中です</p>
+                  ) : (
+                    <MemberList
+                      ids={d.members}
+                      payload={payload}
+                      collapse={d.members.length > 6}
+                      word={dissolved ? "解散したときの議員" : "現職の議員"}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        );
+      })}
       {/* 郵便番号を変えたら、選んだ選挙区と画像を作り直す。カードには選挙区だけを渡す（郵便番号・町の名前は渡さない） */}
       <RepCardMaker key={result.postal} groups={result.groups} payload={payload} card={card} />
       <p class="small sub">
@@ -220,12 +242,15 @@ function MemberList({
   ids,
   payload,
   collapse,
+  word,
 }: {
   ids: number[];
   payload: PostalPayload;
   collapse: boolean;
+  /** 「現職の議員」。解散中の院は「解散したときの議員」 */
+  word: string;
 }) {
-  if (ids.length === 0) return <p class="small sub">現職の議員はいません（欠員）</p>;
+  if (ids.length === 0) return <p class="small sub">{word}はいません（欠員）</p>;
   const list = (
     <ul class="members">
       {ids.map((i) => {
@@ -246,7 +271,9 @@ function MemberList({
   );
   return collapse ? (
     <details>
-      <summary>現職の議員 {ids.length}人を表示</summary>
+      <summary>
+        {word} {ids.length}人を表示
+      </summary>
       {list}
     </details>
   ) : (

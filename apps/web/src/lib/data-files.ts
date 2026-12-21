@@ -25,6 +25,7 @@ import type {
   Person,
   Source,
 } from "@gikai-lens/schema";
+import { formatDate } from "./format.ts";
 import { servingConfirmedBy } from "./notes.ts";
 import { preliminaryNoteByRound } from "./preliminary.ts";
 
@@ -169,6 +170,14 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "いま在職している国会議員の一覧。氏名・ふりがな・生年月日・会派・選挙区・当選の方法・当選回数と、元官僚に当たるか。",
       notes: [
         "基準日に在職している議員だけです。",
+        // 解散中の院（決定事項47②）。在職は、総選挙のあとに切り替えるまで終わらせずに残している
+        ...ds.chambers.flatMap((c) =>
+          c.dissolution
+            ? [
+                `${c.name}は${formatDate(c.dissolution.date)}に解散しました。${c.name}の行は、解散したときの議員です（候補者の一覧ではありません）。解散のあいだにほかの院の議員になった人は、その院の行にだけ入れています。`,
+              ]
+            : [],
+        ),
         withoutParties("政党への所属"),
         withoutFunds,
         "性別・世襲は、サイトでも準備中か「データなし」のため、入れていません。",
@@ -293,6 +302,13 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "いま在職している国会議員の、所属する委員会・調査会・審査会とその役職、議長・副議長、内閣の役職。1つの役職を1行にしています。",
       notes: [
         "基準日の時点の役職です。委員会の所属や役職は日々変わるので、出典の取得日の時点の情報として使ってください。",
+        ...ds.chambers.flatMap((c) =>
+          c.dissolution
+            ? [
+                `${c.name}は${formatDate(c.dissolution.date)}に解散しました。${c.name}の委員会と院の役職は、解散したときのものです。`,
+              ]
+            : [],
+        ),
         withoutParties("政党の役職（代表者）"),
       ],
     },
