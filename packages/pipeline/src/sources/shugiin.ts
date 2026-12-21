@@ -539,6 +539,76 @@ export function parseFactionCounts(html: string): FactionCountsPage {
   return { asOf, factions, vacancies: vacancies ?? 0, total: total.n, totalWomen: total.women };
 }
 
+/** 国会会期一覧（衆議院の解散の日を読む。決定事項47） */
+export const SESSIONS_URL = `${ORIGIN}/internet/itdb_annai.nsf/html/statics/shiryo/kaiki.htm`;
+
+/** 国会会期一覧の、解散で終わった会期 */
+export interface Dissolution {
+  /** 国会回次（第220回なら 220） */
+  session: number;
+  /** 解散の日（YYYY-MM-DD） */
+  date: string;
+}
+
+/** 「平成 8年 9月27日」の桁をそろえる空白を除く */
+const noSpace = (s: string) => s.replace(/[\s　]/g, "");
+
+/** 国会会期一覧は、第1回（昭和22年）からの全会期を載せている。これより少なければ作りが変わったとみる */
+const MIN_SESSIONS = 200;
+
+/**
+ * 国会会期一覧から、解散で終わった会期を新しい順に読む。解散した会期は、会期終了日の欄が「（令和8年1月23日　解散）」。
+ * 会期中の欄は空（コメントは除いてから読む）。表の見出し・回次の並び・日付が想定と違えば止める
+ * （読み違えた日で、解散中と決めないため）
+ */
+export function parseDissolutions(html: string): Dissolution[] {
+  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)]
+    .map((m) => m[1] ?? "")
+    .filter(
+      (t) => cellText(/<caption\b[^>]*>([\s\S]*?)<\/caption>/i.exec(t)?.[1] ?? "") === "会期の一覧",
+    );
+  if (tables.length !== 1)
+    throw new Error(`国会会期一覧：見出し「会期の一覧」の表が ${tables.length} 個あります`);
+  const rows = [...(tables[0] ?? "").matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(
+    (r) => r[1] ?? "",
+  );
+  const heads = [...(rows[0] ?? "").matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((c) =>
+    cellText(c[1] ?? ""),
+  );
+  if (heads.slice(0, 3).join("|") !== "国会回次|召集日|会期終了日")
+    throw new Error(`国会会期一覧：表の見出しが想定と違います「${heads.join(" | ")}」`);
+
+  const out: Dissolution[] = [];
+  let before: number | null = null;
+  for (const row of rows.slice(1)) {
+    const [session = "", convened = "", end = ""] = [
+      ...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi),
+    ].map((c) => cellText(c[1] ?? ""));
+    const n = /^第(\d+)回（(?:常会|臨時会|特別会)）$/.exec(toHalfWidth(session).replace(/\s/g, ""));
+    if (!n?.[1]) throw new Error(`国会会期一覧：国会回次を読めません「${session}」`);
+    const number = Number(n[1]);
+    // 新しい回から1つずつ並んでいる
+    if (before !== null && number !== before - 1)
+      throw new Error(`国会会期一覧：第${before}回の次が第${number}回になっています`);
+    before = number;
+    const convenedOn = warekiDate(noSpace(convened));
+    const dissolved = /^（(.+?)\s*解散）$/.exec(end);
+    if (dissolved?.[1]) {
+      const date = warekiDate(noSpace(dissolved[1]));
+      if (date < convenedOn)
+        throw new Error(
+          `国会会期一覧：第${number}回の解散の日 ${date} が召集日 ${convenedOn} より前です`,
+        );
+      out.push({ session: number, date });
+    } else if (end !== "") warekiDate(noSpace(end)); // 会期終了日も日付として読めることを確かめる
+  }
+  if (rows.length - 1 < MIN_SESSIONS || before !== 1)
+    throw new Error(
+      `国会会期一覧：会期が ${rows.length - 1} 回分しかありません（第1回までそろっていない）`,
+    );
+  return out;
+}
+
 /** 委員名簿（委員会・審査会の一覧） */
 export const COMMITTEE_LIST_URL = `${ORIGIN}/internet/itdb_iinkai.nsf/html/iinkai/list.htm`;
 

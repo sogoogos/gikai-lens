@@ -9,7 +9,7 @@
  * - 一度に多くの議員が外れたら（選挙のあとなど）、その院は前回のデータのまま進む（決定事項47）。新しく載った人と
  *   同じ人かもしれないときは、取り込みを止める（どちらも人が確かめる）
  */
-import type { CuratedDeparture, Membership, Person, Source } from "@gikai-lens/schema";
+import type { CuratedDeparture, Membership, Person, Role, Source } from "@gikai-lens/schema";
 import { unregisteredHereditary } from "../curated/hereditary.ts";
 import { dayBefore } from "../util/date.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
@@ -199,12 +199,48 @@ export function shugiinMatchPool(
   return prev.people.filter((p) => !serving.has(p.id));
 }
 
+/**
+ * 衆議院の解散中に参議院の議員一覧に載った、解散したときの衆議院議員（決定事項47）。解散の日に衆議院議員でなくなって
+ * いるので、衆議院の在職を解散の日で終え、衆議院のいまの議員から除く（同じ ID で参議院の議員にするため。衆議院の
+ * 議員一覧から外れるのを、総選挙のあとまで待てない）。衆議院の役職（議長・副議長）も除く
+ */
+export function endAtDissolution<
+  T extends { people: Person[]; memberships: Membership[]; roles: Role[]; sources?: Source[] },
+>(
+  shugiin: T,
+  moved: ReadonlySet<string>,
+  dissolution: { date: string; sourceId: string; locator?: string | undefined },
+): { shugiin: T; ended: Membership[] } {
+  const ended = shugiin.memberships
+    .filter((m) => moved.has(m.personId) && m.to === null)
+    .map((m) =>
+      endMembership(m, dissolution.date, {
+        sourceId: dissolution.sourceId,
+        ...(dissolution.locator ? { locator: dissolution.locator } : {}),
+        note: "衆議院の解散の日",
+      }),
+    );
+  const rest = {
+    people: shugiin.people.filter((p) => !moved.has(p.id)),
+    memberships: shugiin.memberships.filter((m) => !moved.has(m.personId)),
+    roles: shugiin.roles.filter((r) => !moved.has(r.personId)),
+  };
+  // 移った人だけが使っていた出典（その人の議員プロフィール）は、衆議院の議員の出典から外す。終えた在職が使う出典は、
+  // 元議員の手順が前回の記録から引き継ぐ（残すと、どこからも使われない出典になる）
+  const before = sourceIdsOf([shugiin.people, shugiin.memberships, shugiin.roles]);
+  const after = sourceIdsOf([rest.people, rest.memberships, rest.roles]);
+  const sources = shugiin.sources?.filter((s) => !before.has(s.id) || after.has(s.id));
+  return { shugiin: { ...shugiin, ...rest, ...(sources ? { sources } : {}) }, ended };
+}
+
 export interface FormerMembersInput {
   prev: { people: Person[]; memberships: Membership[]; sources: Source[] };
   /** 今回の一覧で作った、両院のいまの議員（院ごと） */
   currentPeople: Person[][];
   /** 今回の一覧から外れていた議員の在職（closeDeparted で終わらせたもの） */
   departed: Membership[];
+  /** 衆議院の解散中に参議院へ移った人の、解散の日で終えた衆議院の在職（endAtDissolution） */
+  dissolved?: Membership[];
   /** 今回の両院の議員のデータの出典（議員一覧など、中身が入れ替わるもの） */
   liveSources: Source[];
   /** 運営者が登録した、在職の終わりの日 */
@@ -269,7 +305,7 @@ export function buildFormerMembers(input: FormerMembersInput): FormerMembers {
   const prevSources = new Map(prev.sources.map((s) => [s.id, s]));
   const currentPeople = input.currentPeople.flat();
   const currentIds = new Set(currentPeople.map((p) => p.id));
-  const departedIds = new Set(input.departed.map((m) => m.id));
+  const departedIds = new Set([...input.departed, ...(input.dissolved ?? [])].map((m) => m.id));
   const registeredIds = new Set(input.registered.map((r) => r.membershipId));
 
   // 氏名が変わっただけの人・院を移った人を、別の人として残さない（ID と URL が変わってしまう）。
@@ -331,8 +367,11 @@ export function buildFormerMembers(input: FormerMembersInput): FormerMembers {
   const justLeft = new Set(input.departed.map((m) => m.personId));
   const ended = [
     ...prev.memberships.filter((m) => m.to !== null),
-    // 終わりの日の出典だけは、載っていないことを確かめた今回の一覧（項目の並びは変えない）
-    ...input.departed.map((m) => ({ ...keepVersion(m), ...(m.end ? { end: m.end } : {}) })),
+    // 終わりの日の出典だけは、載っていないことを確かめた今回の一覧か、国会会期一覧（項目の並びは変えない）
+    ...[...input.departed, ...(input.dissolved ?? [])].map((m) => ({
+      ...keepVersion(m),
+      ...(m.end ? { end: m.end } : {}),
+    })),
   ];
   const withMembership = new Set(ended.map((m) => m.personId));
   const people = prev.people
