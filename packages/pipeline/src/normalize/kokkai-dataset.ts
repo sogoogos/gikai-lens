@@ -38,6 +38,8 @@ export function kokkaiChambers(
   seats: ChamberSeats,
   since: { shugiin: Since; sangiin: Since },
   lawSourceId: string,
+  /** 衆議院が解散していれば、その日と出典（決定事項47） */
+  dissolution: Chamber["dissolution"] | null = null,
 ): Chamber[] {
   return [
     {
@@ -63,6 +65,7 @@ export function kokkaiChambers(
           note: sinceNote("定数", since.shugiin),
         },
       ],
+      ...(dissolution ? { dissolution } : {}),
     },
     {
       id: CHAMBER_IDS.sangiin,

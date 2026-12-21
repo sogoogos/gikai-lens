@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { EntityId, IsoDate, LocalGovCode, PersonId, Slug } from "./primitives.ts";
-import { sourced } from "./source.ts";
+import { SourceRef, sourced } from "./source.ts";
 
 export const AssemblyKind = z.enum(["national", "prefectural", "municipal"]);
 export type AssemblyKind = z.infer<typeof AssemblyKind>;
@@ -55,6 +55,11 @@ export const Chamber = z.strictObject({
   shortName: z.string().min(1),
   termYears: z.int().positive(),
   seatCounts: z.array(sourced(SeatCountPeriod)).min(1),
+  /**
+   * 解散している（決定事項47）。解散の日と、その出典（衆議院の「国会会期一覧」）。解散してから、総選挙のあとに議員を
+   * 切り替えるまでだけ書く。そのあいだ、解散したときの議員の在職は終わらせずに残す（切り替えるときに解散の日で終える）
+   */
+  dissolution: SourceRef.extend({ date: IsoDate }).optional(),
 });
 export type Chamber = z.infer<typeof Chamber>;
 

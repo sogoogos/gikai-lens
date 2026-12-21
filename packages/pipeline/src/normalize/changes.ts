@@ -85,6 +85,11 @@ export function recordChanges(
   const hadMembers = new Set([...before.values()].map((m) => m.chamberId));
   /** 今回、議員一覧から外れた人 → 一覧の出典 */
   const leftBy = new Map<string, Source | undefined>();
+  /**
+   * 衆議院の解散の日で終えた在職（解散中に参議院へ移った人。決定事項47）。一覧から外れたのではないので、在職の終わりと、
+   * その院の役職がなくなったことは記録しない（「公式の資料の変更ではない」にも数えない）。解散は、院ごとに1件で書く
+   */
+  const dissolvedKeys = new Set<string>();
   for (const [key, m] of after) {
     if (!hadMembers.has(m.chamberId)) continue;
     const old = before.get(key);
@@ -119,6 +124,15 @@ export function recordChanges(
     if (after.has(key)) continue;
     // 終わりの日の出典（載っていないことを確かめた一覧か、運営者が登録した資料）
     const ended = next.memberships.find((x) => x.id === m.id);
+    const dissolution = next.chambers.find((c) => c.id === m.chamberId)?.dissolution;
+    if (
+      dissolution &&
+      ended?.to === dissolution.date &&
+      ended.end?.sourceId === dissolution.sourceId
+    ) {
+      dissolvedKeys.add(key);
+      continue;
+    }
     const source = renewed(ended?.end?.sourceId ?? m.districtId.sourceId);
     leftBy.set(key, source);
     add(`${name.get(m.personId) ?? m.personId}：議員一覧から外れた`, source, (s) => ({
@@ -218,6 +232,7 @@ export function recordChanges(
   for (const r of prevRoles.values()) {
     if (nextRoles.has(r.id)) continue;
     const chamberId = chamberOf(r);
+    if (chamberId !== null && dissolvedKeys.has(`${r.personId}|${chamberId}`)) continue;
     const departed = [...leftBy.keys()].some((key) => key.startsWith(`${r.personId}|`));
     // 内閣の役職は、議員一覧から外れると載せなくなるだけで、内閣の名簿から外れたとは限らないので、変更として書かない
     if (r.kind === "cabinet" && departed) continue;

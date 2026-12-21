@@ -354,7 +354,7 @@ export async function buildSangiinOrKeepPrevious(
   fetcher: PoliteFetcher,
   repoRoot: string,
   ctx: Parameters<typeof buildSangiinFromSite>[2],
-  /** people は、今回の衆議院の一覧に載った人を除いて渡す */
+  /** people は、今回の衆議院の一覧に載った人を除いて渡す（衆議院の解散中は除かない。解散中は衆議院へ移る人がいない） */
   previous: PreviousData | null,
 ): Promise<SangiinBuild & { kept: Kept | null }> {
   checkSangiinInterval(fetcher);
@@ -380,7 +380,7 @@ export async function buildSangiinOrKeepPrevious(
 
 /**
  * 前回の参議院のデータ（議員・会派・院と委員会の役職・委員会・出典）のまま進む。取得してよい時間帯の外の晩と、取り込めなかった晩に使う。
- * people は、今回の衆議院の一覧に載った人を除いて渡す
+ * people は、今回の衆議院の一覧に載った人を除いて渡す（衆議院の解散中は除かない。解散中は衆議院へ移る人がいない）
  */
 export function previousSangiin(prev: PreviousData): SangiinBuild {
   const chamberId = CHAMBER_IDS.sangiin;
