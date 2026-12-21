@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { District, Election } from "@gikai-lens/schema";
+import { type District, type Election, Membership } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildSangiinFromSite,
@@ -363,6 +363,9 @@ describe("参議院の議員を組み立てる", () => {
     // 通常選挙の議員の在職の始まりは、任期満了の日の6年前の翌日（選挙の日ではない）
     expect(b.memberships.map((m) => m.from)).toEqual(["2022-07-26", "2025-07-29", "2025-07-29"]);
     expect(termStart("2028-07-25")).toBe("2022-07-26");
+    // 項目の並びはスキーマで読み直したときと同じ（違うと、前回のまま進む晩や政治資金の取り込みで、在職のファイル全体が差分に出る）
+    for (const m of b.memberships)
+      expect(JSON.stringify(m)).toBe(JSON.stringify(Membership.parse(m)));
     expect(b.factions.map((f) => [f.id, f.shortName, f.colorToken])).toEqual([
       ["sangiin-kaku", "架空", "c1"],
       ["sangiin-independent", "無所属", "neutral"],
