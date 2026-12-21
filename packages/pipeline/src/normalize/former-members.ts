@@ -305,7 +305,7 @@ export function buildFormerMembers(input: FormerMembersInput): FormerMembers {
   const prevSources = new Map(prev.sources.map((s) => [s.id, s]));
   const currentPeople = input.currentPeople.flat();
   const currentIds = new Set(currentPeople.map((p) => p.id));
-  const departedIds = new Set([...input.departed, ...(input.dissolved ?? [])].map((m) => m.id));
+  const departedIds = new Set(input.departed.map((m) => m.id));
   const registeredIds = new Set(input.registered.map((r) => r.membershipId));
 
   // 氏名が変わっただけの人・院を移った人を、別の人として残さない（ID と URL が変わってしまう）。

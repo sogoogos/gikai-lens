@@ -99,6 +99,25 @@ describe("院", () => {
       { kind: "councillor-prefectural", count: 5 },
       { kind: "councillor-national-pr", count: 3 },
     ]);
+    // 解散していなければ、欄ごと書かない
+    expect(chambers.every((c) => !("dissolution" in c))).toBe(true);
+    const dissolution = {
+      sourceId: "src-kaiki",
+      locator: "第9回国会の会期終了日の欄",
+      date: "2026-12-20",
+    };
+    const dissolved = kokkaiChambers(
+      {
+        shugiin: { total: 10, singleMember: 6, pr: 4 },
+        sangiin: { total: 8, pr: 3, prefectural: 5 },
+      },
+      { shugiin: since("2020-01-01", "架空第一号"), sangiin: since("2021-01-01", "架空第二号") },
+      "src-law",
+      dissolution,
+    );
+    // 衆議院だけに書く
+    expect(dissolved.map((c) => c.dissolution)).toEqual([dissolution, undefined]);
+    for (const c of dissolved) expect(Chamber.safeParse(c).success).toBe(true);
   });
 });
 

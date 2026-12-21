@@ -759,9 +759,16 @@ const movedIds = new Set(
 const movedAtDissolution =
   dissolution && movedIds.size > 0 ? endAtDissolution(shuBuilt, movedIds, dissolution) : null;
 const shu = movedAtDissolution?.shugiin ?? shuBuilt;
-for (const p of san.members.people.filter((x) => movedIds.has(x.id)))
+for (const p of san.members.people.filter((x) => movedIds.has(x.id))) {
+  const was = shuBuilt.people.find((x) => x.id === p.id);
+  const birth = (b: string | null | undefined) => b ?? "データなし";
   reviewNotes.push(
-    `衆議院の解散中に参議院の議員一覧に載った ${p.name.value}（${p.id}）は、ふりがなと生年月が、解散したときの衆議院議員と同じなので、同じ人とみて、衆議院の在職を解散の日（${dissolution?.date}）で終え、同じ ID で参議院の議員にした。別の人なら、この Pull Request はマージしない`,
+    `衆議院の解散中に参議院の議員一覧に載った ${p.name.value}（${p.id}）は、解散したときの衆議院議員 ${was?.name.value}（${p.id}）と、ふりがなが同じで生年が矛盾しない（衆議院の記録 ${birth(was?.birthDate.value)}、参議院の紹介ページ ${birth(p.birthDate.value)}）ので、同じ人とみて、衆議院の在職を解散の日（${dissolution?.date}）で終え、同じ ID で参議院の議員にした。別の人なら、この Pull Request はマージしない（別の人として扱う登録の仕組みはまだないので、解散のあいだは毎晩同じ結果になる。直し方を決めて作る）`,
+  );
+}
+if (movedAtDissolution)
+  console.log(
+    `  解散中に参議院へ移った人 ${movedIds.size}人：衆議院の在職を解散の日で終えた（衆議院のいまの議員 ${shu.people.length}人）`,
   );
 const plan = planForKept({
   shugiin: shu.kept !== null,
@@ -788,7 +795,8 @@ const former = buildFormerMembers({
   currentPeople: [shu.people, san.members.people],
   departed: [...shu.departed, ...san.members.departed],
   dissolved: movedAtDissolution?.ended ?? [],
-  liveSources: [...shu.sources, ...san.members.sources],
+  // 移った人だけが使っていた一覧のページも、終えた在職の出典を「載っていたときの版」に替えるため、外す前の出典を渡す
+  liveSources: [...shuBuilt.sources, ...san.members.sources],
   registered: departures,
 });
 for (const p of former.problems) problems.push(`元議員：${p}`);

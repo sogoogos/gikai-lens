@@ -126,6 +126,43 @@ describe("最近の変更を記録する（決定事項36）", () => {
     expect(run({})).toEqual({ changes: [], notes: [] });
   });
 
+  it("衆議院の解散の日で終えた在職（解散中に参議院へ移った人）と、その院の役職は記録しない。数えもしない（決定事項47）", () => {
+    const dissolution = { sourceId: "src-kaiki", date: "2026-12-16" };
+    const ended = membership("m1", "shugiin-ko", {
+      to: "2026-12-16",
+      end: { sourceId: "src-kaiki", note: "衆議院の解散の日" },
+    });
+    const chambers = [{ id: SHU, dissolution }, { id: SAN }] as Dataset["chambers"];
+    const moved = { ...membership("m1"), id: "ms-m1-sangiin", chamberId: SAN };
+    for (const sha of ["0", "1"]) {
+      // 国会会期一覧の出典が前回と同じ晩（ふつう）も、解散を記録した晩も
+      const kaiki = source("src-kaiki", sha);
+      const r = recordChanges(
+        { ...base("0"), sources: [...base("0").sources, source("src-kaiki", "0")] },
+        {
+          ...base("1"),
+          chambers,
+          memberships: [ended, membership("m2"), moved],
+          roles: [],
+          sources: [...base("1").sources, kaiki],
+        },
+        DATE,
+      );
+      expect(brief(r.changes)).toEqual([]);
+      expect(r.notes).toEqual([]);
+    }
+    // 終わりの出典が国会会期一覧でなければ（解散の日でも）、ふつうに議員一覧から外れたとして記録する
+    for (const to of ["2026-12-15", "2026-12-16"]) {
+      const left = membership("m1", "shugiin-ko", { to, end: { sourceId: "src-list" } });
+      const r = recordChanges(
+        base("0"),
+        { ...base("1"), chambers, memberships: [left, membership("m2")], roles: [] },
+        DATE,
+      );
+      expect(brief(r.changes)).toEqual(["m1 left", "m1 内閣委員会 委員→null"]);
+    }
+  });
+
   it("委員会の役職：加わった・外れた・役が変わった。日付は取り込みの日、出典はそのときの資料の写し", () => {
     const r = run({ roles: [role("m2", "理事")] });
     expect(brief(r.changes)).toEqual(["m2 内閣委員会 null→理事", "m1 内閣委員会 委員→null"]);

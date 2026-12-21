@@ -602,10 +602,10 @@ export function parseDissolutions(html: string): Dissolution[] {
       out.push({ session: number, date });
     } else if (end !== "") warekiDate(noSpace(end)); // 会期終了日も日付として読めることを確かめる
   }
-  if (rows.length - 1 < MIN_SESSIONS || before !== 1)
-    throw new Error(
-      `国会会期一覧：会期が ${rows.length - 1} 回分しかありません（第1回までそろっていない）`,
-    );
+  if (before !== 1)
+    throw new Error(`国会会期一覧：第1回までそろっていません（いちばん古い行が第${before}回）`);
+  if (rows.length - 1 < MIN_SESSIONS)
+    throw new Error(`国会会期一覧：会期が ${rows.length - 1} 回分しかありません`);
   return out;
 }
 

@@ -66,8 +66,9 @@ const sessions = (top: number, dissolved: Record<number, string> = {}): Row[] =>
   Array.from({ length: top }, (_, i) => {
     const n = top - i;
     return {
-      session: `第${n}回（${n % 3 === 0 ? "常会" : n % 3 === 1 ? "臨時会" : "特別会"}）`,
-      convened: n >= 220 ? "令和8年1月23日" : n > 200 ? "令和3年1月18日" : "昭和22年5月20日",
+      // 本物のページには、回次とかっこのあいだの空白・桁をそろえる空白がある
+      session: `第${n}回${n % 7 === 0 ? " " : ""}（${n % 3 === 0 ? "常会" : n % 3 === 1 ? "臨時会" : "特別会"}）`,
+      convened: n >= 220 ? "令和8年1月23日" : n > 200 ? "令和3年1月18日" : "昭和22年 5月20日",
       end: dissolved[n] ?? (n === top ? "<!--令和8年  月  日-->" : "昭和22年12月9日"),
     };
   });
@@ -90,7 +91,17 @@ describe("国会会期一覧から、解散の日を読む", () => {
 
   it("表の見出しが違う・第1回までそろっていない・回次が飛んでいる・日付が読めないときは止める", () => {
     expect(() => parseDissolutions(page(ROWS, HEAD.replace("召集日", "開会日")))).toThrow(/見出し/);
-    expect(() => parseDissolutions(page(ROWS.slice(0, 150)))).toThrow(/第1回までそろっていない/);
+    expect(() => parseDissolutions(page(ROWS.slice(0, 150)))).toThrow(
+      /第1回までそろっていません（いちばん古い行が第73回）/,
+    );
+    expect(() => parseDissolutions(page(sessions(150)))).toThrow(/会期が 150 回分しかありません/);
+    const badEnd = ROWS.map((r, i) => (i === 5 ? { ...r, end: "昭和22年12月" } : r));
+    expect(() => parseDissolutions(page(badEnd))).toThrow(/和暦の日付を読めません/);
+    const two = page(ROWS).replace(
+      "</table>",
+      "</table><table><caption>会期の一覧</caption></table>",
+    );
+    expect(() => parseDissolutions(two)).toThrow(/表が 2 個/);
     expect(() =>
       parseDissolutions(page(ROWS.filter((r) => !r.session.startsWith("第100回")))),
     ).toThrow(/第101回の次が第99回/);
@@ -224,7 +235,21 @@ describe("国会会期一覧の取得", () => {
     );
     expect(again.dissolution).toEqual(d.dissolution);
     expect(again.sources[0]?.raw?.sha256).not.toBe(d.sources[0]?.raw?.sha256);
+    expect(again.sources[0]?.raw?.contentSha256).toMatch(/^[0-9a-f]{64}$/);
     expect(again.sources[0]?.raw?.contentSha256).toBe(d.sources[0]?.raw?.contentSha256);
+    // 解散の日が違えば、中身が変わったとする
+    const other = sessions(222, {
+      222: "（令和8年12月19日　解散）",
+      220: "（令和8年1月23日　解散）",
+    });
+    const changed = await buildDissolutionOrKeepPrevious(
+      fetcherOf(() => new Response(sjis(page(other)))).fetcher,
+      root(),
+      { elections: ELECTIONS, today: "2026-12-21" },
+      null,
+    );
+    expect(changed.dissolution?.date).toBe("2026-12-19");
+    expect(changed.sources[0]?.raw?.contentSha256).not.toBe(d.sources[0]?.raw?.contentSha256);
   });
 
   it("解散していなければ、出典も書かない", async () => {
@@ -240,7 +265,8 @@ describe("国会会期一覧の取得", () => {
 
   it("読めない晩は、前回の記録のまま進み、失敗として知らせる。前回のデータがなければ止める", async () => {
     const { fetcher } = fetcherOf(() => new Response("x", { status: 500 }));
-    const prev = { chambers: [CHAMBER], sources: [KAIKI] };
+    // 前回の出典のうち、引き継ぐのは国会会期一覧だけ
+    const prev = { chambers: [CHAMBER], sources: [{ ...KAIKI, id: "src-other" }, KAIKI] };
     const d = await buildDissolutionOrKeepPrevious(
       fetcher,
       root(),
@@ -279,7 +305,7 @@ describe("国会会期一覧の取得", () => {
       { chambers: [{ ...CHAMBER, dissolution: undefined }], sources: [] },
     );
     expect(d).toMatchObject({ dissolution: null, sources: [] });
-    expect(d.kept?.details[0]).toMatch(/第1回までそろっていない/);
+    expect(d.kept?.details[0]).toMatch(/第1回までそろっていません/);
   });
 });
 
@@ -420,6 +446,30 @@ describe("解散中に、参議院の議員一覧に載った、解散したと�
     expect(former.notes).toEqual([]);
     expect(former.people).toEqual([]);
     expect(former.memberships.map((m) => [m.id, m.to])).toEqual([["ms-m2-shugiin", "2026-12-20"]]);
+  });
+
+  it("移った人だけが使っていた一覧のページも、終えた在職では載っていたときの版にする（外す前の出典を渡す）", () => {
+    const list9 = "src-shugiin-giin-list-9";
+    const only = { ...membership("m2"), districtId: { value: "shugiin-01-1", sourceId: list9 } };
+    const sh = {
+      ...shugiin,
+      memberships: [membership("m1"), only],
+      sources: [...shugiin.sources, { ...KAIKI, id: list9 }],
+    };
+    const r = endAtDissolution(sh, new Set(["m2"]), DISSOLUTION);
+    expect(r.shugiin.sources.map((s) => s.id)).not.toContain(list9);
+    const former = buildFormerMembers({
+      prev: { people: sh.people, memberships: sh.memberships, sources: sh.sources },
+      currentPeople: [r.shugiin.people, [person("m2")]],
+      departed: [],
+      dissolved: r.ended,
+      liveSources: sh.sources,
+      registered: [],
+    });
+    const [m] = former.memberships;
+    expect(m?.districtId.sourceId).toBe(`${list9}-20261220`);
+    expect(m?.end?.sourceId).toBe(SESSIONS_SOURCE_ID);
+    expect(former.sourcesFor([]).map((s) => s.id)).toContain(`${list9}-20261220`);
   });
 
   it("移った人がいなければ、何も変えない", () => {
