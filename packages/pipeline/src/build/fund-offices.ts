@@ -2,6 +2,8 @@
  * 収支報告書の探し方。届出先（総務大臣・都道府県の選挙管理委員会）ごとに、公表の一覧から報告書の PDF を見つける
  * （#78・docs/plan.md の決定事項31・41）。見つけたあとの読み取りは、どちらも同じ（build/funds.ts）。
  */
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
 import type { Prefecture, Source } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
@@ -17,6 +19,7 @@ import {
 import { decodePage } from "../sources/soumu-election.ts";
 import { normalizeName } from "../sources/soumu-fund-orgs.ts";
 import { type FundsIndexRow, parseFundsIndex, SOUMU_FUNDS } from "../sources/soumu-funds.ts";
+import { jstDate } from "../util/date.ts";
 import { comparableName } from "../util/japanese-name.ts";
 import type { FundsOffice } from "./funds.ts";
 
@@ -121,6 +124,11 @@ export function prefectureOffice(args: {
   /** 登録（テストで差し替える） */
   sites?: readonly PrefFundsSite[];
   blocked?: readonly PrefFundsBlocked[];
+  /**
+   * 自動の取得を受け付けない届出先（blocked）の報告書を、運営者がブラウザで開いて保存したフォルダ。
+   * 「議員の ID.pdf」（m135.pdf）があれば、それを読む（なければ、これまでどおり取り込まない）
+   */
+  manualDir?: string;
 }): FundsOffice {
   const { year } = args;
   const sites = new Map((args.sites ?? PREF_FUNDS_SITES).map((s) => [s.prefCode, s]));
@@ -172,6 +180,37 @@ export function prefectureOffice(args: {
       const publisher = publisherOf(code);
       const common = { publisher, licenseId: "prefecture" as const };
       const stop = blocked.get(code);
+      const manual = stop && args.manualDir ? join(args.manualDir, `${org.personId}.pdf`) : null;
+      if (stop && manual && existsSync(manual)) {
+        const where = stop.manualWhere?.[year];
+        if (!where)
+          return {
+            kind: "unresolved",
+            detail: `保存した PDF を読むには、${publisher}の${yearText}の報告書が載っているページの名前を、sources/pref-funds.ts の PREF_FUNDS_BLOCKED の manualWhere に書く（出典の題名に使う）`,
+          };
+        // 保存した日（ファイルの更新日時。日本時間）。公表のある翌年より前や、今日より後なら、保存した日ではない
+        const saved = jstDate(statSync(manual).mtime);
+        if (saved < `${year + 1}-01-01` || saved > args.today)
+          return {
+            kind: "unresolved",
+            detail: `保存した PDF の日付（ファイルの更新日時 ${saved}）が、${year + 1}年1月1日から今日までに入らない（保存し直す）`,
+          };
+        return {
+          kind: "found",
+          // 取得はしない（localPath を読む）。出典は、自動では開けない届出先なのでトップページにする
+          pdfUrl: stop.url,
+          localPath: manual,
+          notLinked: true,
+          source: {
+            id: `src-pref-fund-report-${year}-${org.personId}`,
+            url: stop.url,
+            title: `${org.name} 収支報告書（${yearText}。${where}に掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
+            retrievedAt: saved,
+            ...common,
+          },
+          note: "運営者が保存した PDF を読んだ。",
+        };
+      }
       if (stop)
         return {
           kind: "absent",

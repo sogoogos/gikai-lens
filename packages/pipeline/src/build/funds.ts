@@ -24,6 +24,7 @@ import type {
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
 import {
+  countingUsage,
   type FundsClient,
   readIncomeBands,
   readSinglePage,
@@ -52,6 +53,11 @@ export type LocatedReport =
       source: Source;
       /** 出典の URL が PDF そのものでない（サイトのリンクの決まりに合わせた） */
       notLinked?: true;
+      /**
+       * 届出先のサイトが自動の取得を受け付けないので、運営者がブラウザで開いて保存した PDF（手元のファイル）。
+       * あれば pdfUrl から取得せず、これを読む
+       */
+      localPath?: string;
       /** 探したときに分かったこと（Pull Request の説明に書く） */
       note?: string;
     }
@@ -85,6 +91,8 @@ export interface FundsContext {
   redo?: boolean;
   /** 同じ年分の結果が「合わない」（mismatch）のものだけ読み直す */
   retryMismatch?: boolean;
+  /** 同じ年分の結果が「取り込まない」（not-collected）のものも読み直す（運営者が保存した PDF を読むとき） */
+  retryNotCollected?: boolean;
 }
 
 /** 1団体の処理の記録（Pull Request の説明に使う。OCR の文字は入れない） */
@@ -125,7 +133,12 @@ function targets(ds: Dataset, ctx: FundsContext) {
   );
   const done = new Set(
     ds.fundReports
-      .filter((r) => r.year === year && !(ctx.retryMismatch && r.status === "mismatch"))
+      .filter(
+        (r) =>
+          r.year === year &&
+          !(ctx.retryMismatch && r.status === "mismatch") &&
+          !(ctx.retryNotCollected && r.status === "not-collected"),
+      )
       .map((r) => r.orgId),
   );
   const num = (id: string) => Number(id.replace(/\D/g, ""));
@@ -269,7 +282,7 @@ const unsettled = (g: GridResult) =>
 
 /** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
 export function pdfInfoOf(
-  hit: Pick<FoundReport, "notLinked">,
+  hit: Pick<FoundReport, "notLinked" | "localPath">,
   sha256: string,
   p: { pages: number; summary: number; expenditure: number; income: number[]; bandPages: number[] },
 ): NonNullable<FundReport["pdf"]> {
@@ -277,6 +290,7 @@ export function pdfInfoOf(
     sha256,
     pages: p.pages,
     ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
+    ...(hit.localPath ? { manual: true as const } : {}),
     read: {
       summary: p.summary,
       // 支出が 0 円で、その13 の付いていない報告書では書かない
@@ -321,6 +335,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
   const reports: FundReport[] = [];
   const sources: Source[] = [];
   const logs: FundLog[] = [];
+  /** この実行で読んだ PDF のハッシュ → 先に読んだ人（取り下げた分も残す） */
+  const seen = new Map<string, string>();
+  const sameAs = (personId: string) =>
+    `ほかの議員（${personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   let processed = 0;
   let stopped: string | undefined;
@@ -372,10 +390,12 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
     const sourceId = source.id;
     const dir = await mkdtemp(join(tmpdir(), "gikai-funds-"));
     try {
-      const res = await ctx.fetcher.get(hit.pdfUrl);
+      const body = hit.localPath
+        ? new Uint8Array(await readFile(hit.localPath))
+        : (await ctx.fetcher.get(hit.pdfUrl)).body;
       const pdf = join(dir, "report.pdf");
-      await writeFile(pdf, res.body);
-      const digest = sha256(res.body);
+      await writeFile(pdf, body);
+      const digest = sha256(body);
       // 前の年分と同じ PDF なら、一覧のページの登録が前の年分のまま（見出しに年分のないページでは、ここで気づく）
       const same = ds.fundReports.find(
         (r) => r.orgId === org.id && r.year !== office.year && r.pdf?.sha256 === digest,
@@ -384,6 +404,32 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         throw new Error(
           `${same.year}年分の報告書と同じ PDF です（一覧のページの年分を確かめてください）`,
         );
+      // ほかの団体の報告書と同じ PDF なら、取り違え（運営者が保存した PDF の名前の付け違い、一覧の団体名の取り違えなど）
+      const before = ds.fundReports.find((r) => r.orgId !== org.id && r.pdf?.sha256 === digest);
+      const first = seen.get(digest);
+      if (first === undefined) seen.set(digest, org.personId);
+      else {
+        // この実行で先に読んだ団体と同じなら、どちらが取り違えか分からないので、先のほうも記録せずに取り下げる
+        // （取り下げたあとも seen に残すので、3つ目からも止まる）
+        const earlier = reports.findIndex((r) => r.personId === first && r.pdf?.sha256 === digest);
+        const withdrawn = reports[earlier];
+        if (withdrawn) {
+          reports.splice(earlier, 1);
+          const used = new Set(reports.map((r) => r.sourceId));
+          const at = sources.findIndex((s) => s.id === withdrawn.sourceId);
+          if (at >= 0 && !used.has(withdrawn.sourceId)) sources.splice(at, 1);
+          const entry = logs.find(
+            (l) => l.personId === first && (l.status === "ok" || l.status === "mismatch"),
+          );
+          if (entry) {
+            entry.status = "error";
+            entry.detail = sameAs(org.personId);
+            delete entry.values;
+          }
+        }
+      }
+      const other = before?.personId ?? first;
+      if (other !== undefined) throw new Error(sameAs(other));
       const pages = await pageCount(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);
@@ -439,14 +485,17 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         log({ status: "dry-run", detail: where(), sendable });
         continue;
       }
+      // 使用量は、答えが返るたびに数える（途中で失敗した読みの分も、実行の合計に入れる）
       const u: Usage = { inputTokens: 0, outputTokens: 0 };
-      const readWith = async (client: FundsClient, g: GridResult) => {
-        const r = await readReport(client, pdf, dir, g);
-        u.inputTokens += r.usage.inputTokens;
-        u.outputTokens += r.usage.outputTokens;
-        return r.read;
-      };
-      let read = await readWith(ctx.client, grid);
+      const client = countingUsage(ctx.client, (x) => {
+        u.inputTokens += x.inputTokens;
+        u.outputTokens += x.outputTokens;
+        usage.inputTokens += x.inputTokens;
+        usage.outputTokens += x.outputTokens;
+      });
+      const readWith = async (c: FundsClient, g: GridResult) =>
+        (await readReport(c, pdf, dir, g)).read;
+      let read = await readWith(client, grid);
       // 合わなければ、解像度を変えて見分け直す。読むページか帯が、まだ送っていない組み合わせに変わったときだけ、もう一度送る
       // （照合がすべて合った読みだけを使う。どれも合わなければ、はじめの読みを記録する）
       const sent = new Set([gridKey(grid)]);
@@ -457,14 +506,12 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         if (stopped) break;
         if (sent.has(gridKey(next))) continue;
         sent.add(gridKey(next));
-        const again = await readWith(ctx.client, next);
+        const again = await readWith(client, next);
         if (again?.check.ok || !read) {
           read = again;
           grid = next;
         }
       }
-      usage.inputTokens += u.inputTokens;
-      usage.outputTokens += u.outputTokens;
       if (stopped) {
         grid = survey.grid;
         mismatch(stopped, { usage: u });

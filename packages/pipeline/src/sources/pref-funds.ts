@@ -58,6 +58,11 @@ export interface PrefFundsBlocked {
   /** 議員ページに出す理由 */
   reason: string;
   checkedOn: string;
+  /**
+   * 運営者がブラウザで開いて保存した PDF を読むとき（--manual-dir）、年分ごとに、報告書が載っているページの名前
+   * （「愛知県のサイトの「…」のページ」のように、見る人がたどれる書き方）。出典の題名に書く。ない年分は読まない
+   */
+  manualWhere?: Readonly<Record<number, string>>;
 }
 
 /** 同じホストへの間隔（ミリ秒） */

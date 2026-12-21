@@ -178,6 +178,11 @@ export const FundReport = z.strictObject({
        * リンクしているとき）だけ true。画面は、PDF のページへ直接リンクせず、ページの番号だけを書く（決定事項41）
        */
       notLinked: z.literal(true).optional(),
+      /**
+       * 届出先のサイトが自動の取得を受け付けないので、運営者がブラウザで開いて保存した PDF を読んだとき true。
+       * 差し替わっていないかの確かめ（funds-recheck）は自動ではできないので、運営者が見直す（決定事項41）
+       */
+      manual: z.literal(true).optional(),
       /** 読んだページ（その2・その13・その3〜その6） */
       read: z.strictObject({
         summary: z.int().positive(),

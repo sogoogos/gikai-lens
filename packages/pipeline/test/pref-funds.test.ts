@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Dataset, FundReport, Source } from "@gikai-lens/schema";
@@ -228,7 +228,13 @@ describe("都道府県の届出先", () => {
     ...over,
   });
   const blocked: PrefFundsBlocked[] = [
-    { prefCode: "23", url: "https://b.example/", reason: "断られている", checkedOn: "2026-12-10" },
+    {
+      prefCode: "23",
+      url: "https://b.example/",
+      reason: "断られている",
+      checkedOn: "2026-12-10",
+      manualWhere: { 2025: "見本県のサイトの「収支報告書の公表」のページ" },
+    },
   ];
   const org = (name: string, prefCode = "13") => ({
     id: "fund-org-m1",
@@ -239,7 +245,12 @@ describe("都道府県の届出先", () => {
     sourceId: "src-x",
   });
   let n = 0;
-  const open = (sites: PrefFundsSite[], only?: string[]) => {
+  const open = (
+    sites: PrefFundsSite[],
+    only?: string[],
+    manualDir?: string,
+    blockedList: PrefFundsBlocked[] = blocked,
+  ) => {
     const fetched: string[] = [];
     const office = prefectureOffice({
       fetcher: new PoliteFetcher({
@@ -263,8 +274,9 @@ describe("都道府県の届出先", () => {
         { code: "23", name: "見本県" },
       ],
       sites,
-      blocked,
+      blocked: blockedList,
       ...(only ? { only: new Set(only) } : {}),
+      ...(manualDir ? { manualDir } : {}),
     });
     return { office, fetched };
   };
@@ -378,6 +390,71 @@ describe("都道府県の届出先", () => {
     expect(fetched).toEqual([]);
   });
 
+  it("自動の取得を断っている都道府県でも、運営者が保存した PDF があれば、つながずにそれを読む", async () => {
+    const saved = await mkdtemp(join(dir, "saved-"));
+    const file = join(saved, "m1.pdf");
+    await writeFile(file, "%PDF-1.4");
+    // 保存した日（日本時間）を取得日にする
+    const at = (iso: string) => utimes(file, new Date(iso), new Date(iso));
+    await at("2026-12-15T16:00:00Z");
+    const { office, fetched } = open([site()], undefined, saved);
+    expect(await office.locate(org("架空会", "23"), "")).toMatchObject({
+      kind: "found",
+      localPath: file,
+      notLinked: true,
+      source: {
+        id: "src-pref-fund-report-2025-m1",
+        url: "https://b.example/",
+        retrievedAt: "2026-12-16",
+        title:
+          "架空会 収支報告書（令和7年分。見本県のサイトの「収支報告書の公表」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
+      },
+    });
+    // 保存した日が、公表のある翌年より前や今日より後なら、読まない（取り違えたファイル・日付の狂い）。境目の日は読む
+    for (const iso of ["2025-12-31T00:00:00Z", "2026-12-17T15:00:00Z"]) {
+      await at(iso);
+      expect(await office.locate(org("架空会", "23"), "")).toMatchObject({ kind: "unresolved" });
+    }
+    for (const [iso, day] of [
+      ["2025-12-31T15:00:00Z", "2026-01-01"],
+      ["2026-12-17T14:59:00Z", "2026-12-17"],
+    ] as const) {
+      await at(iso);
+      expect(await office.locate(org("架空会", "23"), "")).toMatchObject({
+        kind: "found",
+        source: { retrievedAt: day },
+      });
+    }
+    await at("2026-12-15T16:00:00Z");
+    // 報告書が載っているページの名前を、その年分に登録していなければ、読まない（出典の題名に書けない）
+    for (const manualWhere of [undefined, { 2024: "見本県のサイトの「前の年分」のページ" }]) {
+      const { office: unnamed } = open([site()], undefined, saved, [
+        {
+          prefCode: "23",
+          url: "https://b.example/",
+          reason: "断られている",
+          checkedOn: "2026-12-10",
+          ...(manualWhere ? { manualWhere } : {}),
+        },
+      ]);
+      expect(await unnamed.locate(org("架空会", "23"), "")).toMatchObject({
+        kind: "unresolved",
+        detail: expect.stringContaining("manualWhere"),
+      });
+    }
+    expect(fetched).toEqual([]);
+    // 保存した PDF のない人は、これまでどおり取り込まない。自動で取得できる都道府県は、保存した PDF を使わない
+    const other = { ...org("架空会", "23"), id: "fund-org-m2", personId: "m2" };
+    expect(await office.locate(other, "")).toMatchObject({
+      kind: "absent",
+      status: "not-collected",
+    });
+    await writeFile(join(saved, "m1.pdf"), "%PDF-1.4");
+    const normal = await office.locate(org("架空会", "13"), "");
+    expect(normal).toMatchObject({ kind: "found" });
+    expect(normal).not.toHaveProperty("localPath");
+  });
+
   it("登録のない都道府県・年分は記録しない。一覧を取得できなければ例外にする（次に読み直す）", async () => {
     expect(await open([]).office.locate(org("架空会"), "")).toMatchObject({ kind: "unresolved" });
     const gone = site({ years: { 2025: { pages: [{ url: "https://a.example/gone.html" }] } } });
@@ -450,6 +527,16 @@ describe("読み取りの記録", () => {
       read: { summary: 2, expenditure: 6, income: [3, 4], incomeBands: [3] },
     });
     expect(pdfInfoOf({}, "a".repeat(64), read)).not.toHaveProperty("notLinked");
+    expect(pdfInfoOf({}, "a".repeat(64), read)).not.toHaveProperty("manual");
+  });
+
+  it("運営者が保存した PDF を読んだときは、その印を残す（自動では確かめ直さない）", () => {
+    expect(
+      pdfInfoOf({ notLinked: true, localPath: "/x/m1.pdf" }, "a".repeat(64), read),
+    ).toMatchObject({
+      notLinked: true,
+      manual: true,
+    });
   });
 
   it("PDF にリンクしない届出先では、失敗の理由に PDF の URL を出さない", () => {

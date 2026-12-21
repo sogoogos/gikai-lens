@@ -10,6 +10,22 @@ import type { IncomeSection } from "./pages.ts";
 
 export const FUNDS_MODEL = "claude-haiku-5-5";
 
+/**
+ * 読み取りに使えるモデル。ふだんは Haiku。手書きの訂正などで「合わない」ものの読み直しには Sonnet を選べる。
+ * 価格は100万トークンあたりのドル（入力・出力。2026-12-21 に公式の資料で確かめた）。報告の費用の見積もりに使う
+ */
+export const FUNDS_MODELS = {
+  haiku: { id: FUNDS_MODEL, inputPerMTok: 0.1, outputPerMTok: 0.5 },
+  sonnet: { id: "claude-sonnet-5-5", inputPerMTok: 2, outputPerMTok: 10 },
+} as const;
+export type FundsModelName = keyof typeof FUNDS_MODELS;
+
+/** 使用量の費用（ドル。見積もり） */
+export function fundsCost(model: FundsModelName, usage: Usage): number {
+  const m = FUNDS_MODELS[model];
+  return (usage.inputTokens * m.inputPerMTok + usage.outputTokens * m.outputPerMTok) / 1e6;
+}
+
 /** 送る画像（PNG） */
 export interface PngImage {
   label: string;
@@ -252,6 +268,29 @@ export interface FundsClient {
   messages: {
     create: (params: Anthropic.MessageCreateParamsNonStreaming) => Promise<Anthropic.Message>;
   };
+}
+
+/**
+ * 答えが返るたびに使用量を数える client。読み取りが途中で失敗しても（終わらない・JSON が読めない）、
+ * 使った分を費用の見積もりに入れるため
+ */
+export function countingUsage(client: FundsClient, add: (usage: Usage) => void): FundsClient {
+  return {
+    messages: {
+      create: async (params) => {
+        const res = await client.messages.create(params);
+        add({ inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens });
+        return res;
+      },
+    },
+  };
+}
+
+/** 読み取りのモデルを替えた client（ほかの設定は同じ。Haiku ならそのまま返す） */
+export function withModel(client: FundsClient, model: FundsModelName): FundsClient {
+  if (model === "haiku") return client;
+  const id = FUNDS_MODELS[model].id;
+  return { messages: { create: (params) => client.messages.create({ ...params, model: id }) } };
 }
 
 export interface Usage {

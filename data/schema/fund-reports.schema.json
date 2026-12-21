@@ -51,6 +51,10 @@
             "type": "boolean",
             "const": true
           },
+          "manual": {
+            "type": "boolean",
+            "const": true
+          },
           "read": {
             "type": "object",
             "properties": {

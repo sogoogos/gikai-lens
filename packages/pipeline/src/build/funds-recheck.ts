@@ -49,7 +49,9 @@ export function recheckTargets(
   const all = ds.fundReports
     .flatMap((report) => {
       const org = orgById.get(report.orgId);
-      const checkable = report.pdf !== undefined || report.status === "not-found";
+      // 運営者がブラウザで保存した PDF（自動の取得を受け付けない届出先）は、自動では確かめられない
+      const checkable =
+        (report.pdf !== undefined && !report.pdf.manual) || report.status === "not-found";
       return report.year >= from && checkable && org ? [{ org, report }] : [];
     })
     .sort(
