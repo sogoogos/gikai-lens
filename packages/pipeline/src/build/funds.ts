@@ -52,6 +52,11 @@ export type LocatedReport =
       source: Source;
       /** 出典の URL が PDF そのものでない（サイトのリンクの決まりに合わせた） */
       notLinked?: true;
+      /**
+       * 届出先のサイトが自動の取得を受け付けないので、運営者がブラウザで開いて保存した PDF（手元のファイル）。
+       * あれば pdfUrl から取得せず、これを読む
+       */
+      localPath?: string;
       /** 探したときに分かったこと（Pull Request の説明に書く） */
       note?: string;
     }
@@ -85,6 +90,8 @@ export interface FundsContext {
   redo?: boolean;
   /** 同じ年分の結果が「合わない」（mismatch）のものだけ読み直す */
   retryMismatch?: boolean;
+  /** 同じ年分の結果が「取り込まない」（not-collected）のものも読み直す（運営者が保存した PDF を読むとき） */
+  retryNotCollected?: boolean;
 }
 
 /** 1団体の処理の記録（Pull Request の説明に使う。OCR の文字は入れない） */
@@ -125,7 +132,12 @@ function targets(ds: Dataset, ctx: FundsContext) {
   );
   const done = new Set(
     ds.fundReports
-      .filter((r) => r.year === year && !(ctx.retryMismatch && r.status === "mismatch"))
+      .filter(
+        (r) =>
+          r.year === year &&
+          !(ctx.retryMismatch && r.status === "mismatch") &&
+          !(ctx.retryNotCollected && r.status === "not-collected"),
+      )
       .map((r) => r.orgId),
   );
   const num = (id: string) => Number(id.replace(/\D/g, ""));
@@ -269,7 +281,7 @@ const unsettled = (g: GridResult) =>
 
 /** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
 export function pdfInfoOf(
-  hit: Pick<FoundReport, "notLinked">,
+  hit: Pick<FoundReport, "notLinked" | "localPath">,
   sha256: string,
   p: { pages: number; summary: number; expenditure: number; income: number[]; bandPages: number[] },
 ): NonNullable<FundReport["pdf"]> {
@@ -277,6 +289,7 @@ export function pdfInfoOf(
     sha256,
     pages: p.pages,
     ...(hit.notLinked ? { notLinked: hit.notLinked } : {}),
+    ...(hit.localPath ? { manual: true as const } : {}),
     read: {
       summary: p.summary,
       // 支出が 0 円で、その13 の付いていない報告書では書かない
@@ -372,10 +385,12 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
     const sourceId = source.id;
     const dir = await mkdtemp(join(tmpdir(), "gikai-funds-"));
     try {
-      const res = await ctx.fetcher.get(hit.pdfUrl);
+      const body = hit.localPath
+        ? new Uint8Array(await readFile(hit.localPath))
+        : (await ctx.fetcher.get(hit.pdfUrl)).body;
       const pdf = join(dir, "report.pdf");
-      await writeFile(pdf, res.body);
-      const digest = sha256(res.body);
+      await writeFile(pdf, body);
+      const digest = sha256(body);
       // 前の年分と同じ PDF なら、一覧のページの登録が前の年分のまま（見出しに年分のないページでは、ここで気づく）
       const same = ds.fundReports.find(
         (r) => r.orgId === org.id && r.year !== office.year && r.pdf?.sha256 === digest,

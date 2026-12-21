@@ -4,7 +4,8 @@
  *
  *   pnpm data:funds [--office minister] [--publication SS20261127] [共通]
  *   pnpm data:funds --office prefecture [--year 2025] [--prefs 13,27] [共通]
- *   共通：[--limit 3] [--only m1,m5] [--redo | --retry-mismatch] [--dry-run] [--report 報告.md] [--publication-out 回.txt]
+ *   pnpm data:funds --office prefecture --manual-dir ~/Downloads/gikai-funds-2025 [--only m135,m200] [共通]
+ *   共通：[--model haiku|sonnet] [--limit 3] [--only m1,m5] [--redo | --retry-mismatch] [--dry-run] [--report 報告.md] [--publication-out 回.txt]
  *
  * --office：minister は総務大臣届出の団体（総務省の定期公表）、prefecture は都道府県の選挙管理委員会届出の団体（決定事項41）
  * --publication を書かなければ、総務省の政治資金のページでいちばん新しい定期公表の回を読む
@@ -12,10 +13,15 @@
  * 読んだ回（SS20261127・pref-2025）は --publication-out のファイルに書く。ワークフローが Pull Request の題に使う
  * --dry-run：Claude に送らず、ページの見分けと帯の確かめだけを行う（何も書かない）
  * --retry-mismatch：同じ年分の結果が「合わない」ものだけ読み直す（--redo は、結果があるものをすべて読み直す）
+ * --model：読み取りのモデル。ふだんは haiku。手書きの訂正などで「合わない」ものを読み直すときに sonnet を選べる（費用は約20倍）
+ * --manual-dir：自動の取得を受け付けない届出先（sources/pref-funds.ts の PREF_FUNDS_BLOCKED。愛知県・岩手県）の報告書を、
+ *   運営者がブラウザで開いて保存したフォルダ。「議員の ID.pdf」を読み、読んで結果を書き出したら、そのファイルを消す
+ *   （原本は読んだあと残さない。決定事項31）。Claude の API には手元の認証でつなぐ（PDF を公開のリポジトリに置けないため）
  * Claude の API の認証は、GitHub Actions では ID 連携（funds/client.ts）、手元では ant auth login か ANTHROPIC_API_KEY。
  * 必要な道具：pdftoppm・pdfinfo（poppler-utils）、tesseract（日本語のデータ jpn）
  */
-import { writeFile } from "node:fs/promises";
+import { readdir, rm, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
@@ -30,7 +36,7 @@ import {
 } from "../build/funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
-import { FUNDS_MODEL } from "../funds/extract.ts";
+import { FUNDS_MODELS, type FundsModelName, fundsCost, withModel } from "../funds/extract.ts";
 import { latestFundsPublication } from "../funds/publications.ts";
 import { publicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
@@ -57,8 +63,15 @@ const { values: args } = parseArgs({
     "retry-mismatch": { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
     report: { type: "string" },
+    model: { type: "string", default: "haiku" },
+    "manual-dir": { type: "string" },
   },
 });
+if (!(args.model in FUNDS_MODELS))
+  throw new Error(`--model は ${Object.keys(FUNDS_MODELS).join(" か ")} です：${args.model}`);
+const model = args.model as FundsModelName;
+if (args["manual-dir"] !== undefined && args.office !== "prefecture")
+  throw new Error("--manual-dir は、--office prefecture のときだけ使えます");
 if (args.office !== "minister" && args.office !== "prefecture")
   throw new Error(`--office は minister か prefecture です：${args.office}`);
 if (args.office === "minister" && (args.year !== undefined || args.prefs !== undefined))
@@ -81,7 +94,25 @@ if (args.only !== undefined && !/^m\d+(,m\d+)*$/.test(args.only))
   throw new Error(`--only は議員の ID をコンマでつないで書いてください（m1,m5）：${args.only}`);
 
 const dir = resolve(repoRoot, args.data);
+/** 運営者が保存した PDF のフォルダ（~ は家のフォルダ） */
+const manualDir = args["manual-dir"]
+  ? resolve(args["manual-dir"].replace(/^~(?=\/|$)/, homedir()))
+  : undefined;
 const ds = await loadDataset(dir);
+// 保存した PDF を読むときは、フォルダにある「議員の ID.pdf」の人だけを読む（ほかの団体の記録を書き直さない）
+const saved = manualDir
+  ? new Set(
+      (await readdir(manualDir)).flatMap((f) => {
+        const m = /^(m\d+)\.pdf$/.exec(f);
+        return m?.[1] ? [m[1]] : [];
+      }),
+    )
+  : null;
+if (saved && saved.size === 0) throw new Error(`${manualDir} に「議員の ID.pdf」がありません`);
+const requested = args.only ? new Set(args.only.split(",")) : null;
+const onlyIds = saved
+  ? new Set([...saved].filter((id) => !requested || requested.has(id)))
+  : requested;
 const today = jstDate();
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: {
@@ -91,7 +122,7 @@ const fetcher = new PoliteFetcher({
   allowedHosts: SOURCE_HOSTS,
 });
 // 認証を先に確かめる（断られれば、どのサイトからも何も取得しないで止める）
-const client = args["dry-run"] ? null : await createFundsClient();
+const client = args["dry-run"] ? null : withModel(await createFundsClient(), model);
 const prefNames = new Map(ds.prefectures.map((p) => [p.code, p.name]));
 const { office, edition } = await openOffice();
 console.log(`読む公表：${edition}（${office.title}）`);
@@ -102,9 +133,10 @@ const result = await buildFundReports(ds, {
   today,
   client,
   ...(args.limit ? { limit: Number(args.limit) } : {}),
-  ...(args.only ? { only: new Set(args.only.split(",")) } : {}),
+  ...(onlyIds ? { only: onlyIds } : {}),
   redo: args.redo,
   retryMismatch: args["retry-mismatch"],
+  ...(manualDir ? { retryNotCollected: true } : {}),
 });
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
@@ -140,6 +172,12 @@ if (problems.length > 0) {
 }
 await writeDataset(dir, merged);
 console.log(`書き出しました：${args.data}/fund-reports.json（${fundReports.length}件）`);
+// 運営者が保存した PDF は、結果を書き出したら消す（取得や読み取りに失敗したものは、読み直せるように残す）
+if (manualDir) {
+  const read = result.logs.filter((l) => l.status === "ok" || l.status === "mismatch");
+  for (const l of read) await rm(resolve(manualDir, `${l.personId}.pdf`), { force: true });
+  if (read.length > 0) console.log(`保存した PDF を消しました：${read.length}件（${manualDir}）`);
+}
 
 /** 届出先の公表の一覧を開く。edition は公表の回の短い名前（SS20261127・pref-2025） */
 async function openOffice(): Promise<{ office: FundsOffice; edition: string }> {
@@ -152,6 +190,7 @@ async function openOffice(): Promise<{ office: FundsOffice; edition: string }> {
       today,
       prefectures: ds.prefectures,
       ...(args.prefs ? { only: new Set(args.prefs.split(",")) } : {}),
+      ...(manualDir ? { manualDir } : {}),
     });
     return { office, edition: `pref-${year}` };
   }
@@ -177,11 +216,11 @@ function yen(n: number): string {
 /** Pull Request の説明（数値と照合の結果。OCR の文字は入れない） */
 function reportMarkdown(r: FundsResult, notice: string): string {
   const by = (s: FundLog["status"]) => r.logs.filter((l) => l.status === s);
-  const cost = (r.usage.inputTokens * 0.1 + r.usage.outputTokens * 0.5) / 1e6;
+  const cost = fundsCost(model, r.usage);
   const lines = [
     `## 資金管理団体の収支報告書（${r.office.title}）`,
     "",
-    `${r.office.what}の収支報告書を読みました（${FUNDS_MODEL}）。照合がすべて合ったものだけ数値を載せます。`,
+    `${r.office.what}の収支報告書を読みました（${FUNDS_MODELS[model].id}）。照合がすべて合ったものだけ数値を載せます。`,
     "",
     notice,
     "",

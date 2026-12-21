@@ -62,6 +62,13 @@ on:
         description: Claude に送らず、ページの見分けと帯の確かめだけを行う（費用がかからない。何も書かず、結果は実行の Summary に出す）
         type: boolean
         default: false
+      model:
+        description: 読み取りのモデル（ふだんは haiku。手書きの訂正などで「合わない」ものを読み直すときは sonnet。費用は約20倍）
+        type: choice
+        options:
+          - haiku
+          - sonnet
+        default: haiku
 
 permissions: {}
 
@@ -122,6 +129,7 @@ jobs:
           REDO: ${{ inputs.redo }}
           RETRY_MISMATCH: ${{ inputs.retry_mismatch }}
           DRY_RUN: ${{ inputs.dry_run }}
+          MODEL: ${{ inputs.model }}
         run: |
           set -euo pipefail
           if [ -z "$ANTHROPIC_FEDERATION_RULE_ID" ] || [ -z "$ANTHROPIC_ORGANIZATION_ID" ]; then
@@ -147,6 +155,7 @@ jobs:
           if [ "$REDO" = "true" ]; then args+=(--redo); fi
           if [ "$RETRY_MISMATCH" = "true" ]; then args+=(--retry-mismatch); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$MODEL" ]; then args+=(--model "$MODEL"); fi
           mkdir -p "$RUNNER_TEMP/out"
           pnpm data:funds "${args[@]}"
           # 報告を実行の Summary にも出す（Claude に送らずに確かめたときは、Pull Request ができないので、ここで見る）

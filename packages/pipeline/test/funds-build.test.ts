@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
 import type { FundReport } from "@gikai-lens/schema";
 import { describe, expect, it, vi } from "vitest";
@@ -18,7 +20,7 @@ import {
   rereadRequests,
 } from "../src/build/funds-recheck.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
-import type { SummaryRead } from "../src/funds/extract.ts";
+import { FUNDS_MODELS, fundsCost, type SummaryRead, withModel } from "../src/funds/extract.ts";
 import type { GridResult } from "../src/funds/grid.ts";
 import { generateSampleDataset } from "../src/sample/generate.ts";
 import { publicationInUrl } from "../src/sources/soumu-funds.ts";
@@ -160,6 +162,58 @@ const context = (over: Partial<FundsContext> & Pick<FundsContext, "office">): Fu
 });
 
 describe("報告書を読んで記録する", () => {
+  it("運営者が保存した PDF は、取得せずに手元のファイルを読み、その印を残す", async () => {
+    const saved = await mkdtemp(join(tmpdir(), "gikai-saved-"));
+    try {
+      const localPath = join(saved, `${org.personId}.pdf`);
+      await writeFile(localPath, BODY);
+      const hit = {
+        kind: "found" as const,
+        pdfUrl: "https://blocked.example/",
+        source,
+        notLinked: true as const,
+        localPath,
+      };
+      const refuse = fetcher(() => {
+        throw new Error("取得してはいけない");
+      });
+      const r = await buildFundReports(ds, context({ office: office(hit), fetcher: refuse }));
+      expect(r.logs.map((l) => l.status)).toEqual(["ok"]);
+      expect(r.reports[0]).toMatchObject({
+        pdf: { sha256: sha256(BODY), notLinked: true, manual: true },
+      });
+    } finally {
+      await rm(saved, { recursive: true, force: true });
+    }
+  });
+
+  it("「取り込まない」の結果がある団体は、retryNotCollected のときだけ読み直す", async () => {
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const before = {
+      ...ds,
+      fundReports: [
+        ...ds.fundReports.filter((x) => x.orgId !== org.id || x.year !== 2025),
+        {
+          id: `fund-report-2025-${org.id}`,
+          orgId: org.id,
+          personId: org.personId,
+          year: 2025,
+          status: "not-collected" as const,
+          sourceId: source.id,
+          note: "断られている",
+          checkedOn: "2026-12-10",
+        },
+      ],
+    };
+    const skip = await buildFundReports(before, context({ office: office(hit), redo: false }));
+    expect(skip.logs.map((l) => l.status)).toEqual(["skipped"]);
+    const again = await buildFundReports(
+      before,
+      context({ office: office(hit), redo: false, retryNotCollected: true }),
+    );
+    expect(again.logs.map((l) => l.status)).toEqual(["ok"]);
+  });
+
   it("照合が合えば数値を載せ、PDF にリンクしない届出先の印を残す", async () => {
     const hit = { kind: "found" as const, pdfUrl: PDF_URL, source, notLinked: true as const };
     const r = await buildFundReports(ds, context({ office: office(hit) }));
@@ -512,6 +566,21 @@ describe("報告書が差し替わっていないかの確かめ", () => {
       "m1/2025",
       "m4/2025",
     ]);
+    // 運営者がブラウザで保存した PDF を読んだ報告書（自動の取得を受け付けない届出先）は、自動では確かめない
+    const saved = report("m5", 2025, "e");
+    const manual = {
+      ...saved,
+      pdf: { ...(saved.pdf as NonNullable<FundReport["pdf"]>), manual: true as const },
+    };
+    expect(
+      ids(
+        recheckTargets(
+          { ...data, fundReports: [...data.fundReports.slice(0, 5), manual] },
+          null,
+          null,
+        ),
+      ),
+    ).not.toContain("m5/2025");
   });
 
   it("次の年分を読み始めても、画面に出している年分を確かめ続ける", () => {
@@ -662,5 +731,29 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     expect(publicationInUrl(`${base}/contents/SS20261127/1.pdf`)).toBe("SS20261127");
     expect(publicationInUrl(`${base}/reports/SS20261127/SG/index.html`)).toBe("SS20261127");
     expect(publicationInUrl("https://a.example/1.pdf")).toBeNull();
+  });
+});
+
+describe("読み取りのモデル", () => {
+  it("Sonnet を選ぶと、ほかの設定は同じまま、モデルだけを替えて送る。Haiku はそのまま", async () => {
+    const sent: Anthropic.MessageCreateParamsNonStreaming[] = [];
+    const base = {
+      messages: {
+        create: async (params: Anthropic.MessageCreateParamsNonStreaming) => {
+          sent.push(params);
+          return {} as Anthropic.Message;
+        },
+      },
+    };
+    const params = { model: FUNDS_MODELS.haiku.id, max_tokens: 16000, messages: [] };
+    await withModel(base, "sonnet").messages.create(params);
+    expect(sent[0]).toEqual({ ...params, model: "claude-sonnet-5-5" });
+    expect(withModel(base, "haiku")).toBe(base);
+  });
+
+  it("費用の見積もりは、モデルの価格で計算する", () => {
+    const usage = { inputTokens: 1_000_000, outputTokens: 100_000 };
+    expect(fundsCost("haiku", usage)).toBeCloseTo(0.15);
+    expect(fundsCost("sonnet", usage)).toBeCloseTo(3);
   });
 });
