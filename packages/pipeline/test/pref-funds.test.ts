@@ -410,25 +410,38 @@ describe("都道府県の届出先", () => {
           "架空会 収支報告書（令和7年分。見本県のサイトの「収支報告書の公表」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
       },
     });
-    // 保存した日が、公表のある翌年より前や今日より後なら、読まない（取り違えたファイル・日付の狂い）
-    for (const iso of ["2025-12-31T00:00:00Z", "2026-12-18T00:00:00Z"]) {
+    // 保存した日が、公表のある翌年より前や今日より後なら、読まない（取り違えたファイル・日付の狂い）。境目の日は読む
+    for (const iso of ["2025-12-31T00:00:00Z", "2026-12-17T15:00:00Z"]) {
       await at(iso);
       expect(await office.locate(org("架空会", "23"), "")).toMatchObject({ kind: "unresolved" });
     }
+    for (const [iso, day] of [
+      ["2025-12-31T15:00:00Z", "2026-01-01"],
+      ["2026-12-17T14:59:00Z", "2026-12-17"],
+    ] as const) {
+      await at(iso);
+      expect(await office.locate(org("架空会", "23"), "")).toMatchObject({
+        kind: "found",
+        source: { retrievedAt: day },
+      });
+    }
     await at("2026-12-15T16:00:00Z");
-    // 報告書が載っているページの名前を登録していなければ、読まない（出典の題名に書けない）
-    const { office: unnamed } = open([site()], undefined, saved, [
-      {
-        prefCode: "23",
-        url: "https://b.example/",
-        reason: "断られている",
-        checkedOn: "2026-12-10",
-      },
-    ]);
-    expect(await unnamed.locate(org("架空会", "23"), "")).toMatchObject({
-      kind: "unresolved",
-      detail: expect.stringContaining("manualWhere"),
-    });
+    // 報告書が載っているページの名前を、その年分に登録していなければ、読まない（出典の題名に書けない）
+    for (const manualWhere of [undefined, { 2024: "見本県のサイトの「前の年分」のページ" }]) {
+      const { office: unnamed } = open([site()], undefined, saved, [
+        {
+          prefCode: "23",
+          url: "https://b.example/",
+          reason: "断られている",
+          checkedOn: "2026-12-10",
+          ...(manualWhere ? { manualWhere } : {}),
+        },
+      ]);
+      expect(await unnamed.locate(org("架空会", "23"), "")).toMatchObject({
+        kind: "unresolved",
+        detail: expect.stringContaining("manualWhere"),
+      });
+    }
     expect(fetched).toEqual([]);
     // 保存した PDF のない人は、これまでどおり取り込まない。自動で取得できる都道府県は、保存した PDF を使わない
     const other = { ...org("架空会", "23"), id: "fund-org-m2", personId: "m2" };

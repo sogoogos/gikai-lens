@@ -527,6 +527,32 @@ describe("報告書を読んで記録する", () => {
     ]);
   });
 
+  it("同じ実行の中で2つの団体が同じ PDF なら、どちらが取り違えか分からないので、先のほうも取り下げる", async () => {
+    const two = ds.politicalOrganizations.slice(0, 2);
+    const ids = new Set(two.map((o) => o.personId));
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const fresh = { ...ds, fundReports: ds.fundReports.filter((x) => !ids.has(x.personId)) };
+    const r = await buildFundReports(fresh, context({ office: office(hit), only: ids }));
+    expect(r.reports).toEqual([]);
+    expect(r.sources).toEqual([]);
+    expect(r.logs.map((l) => l.status)).toEqual(["error", "error"]);
+    expect(r.logs.map((l) => l.detail)).toEqual(
+      [...two]
+        .reverse()
+        .map(
+          (o) =>
+            `ほかの議員（${o.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
+        ),
+    );
+  });
+
+  it("団体ごとの使用量を記録に残す", async () => {
+    const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const r = await buildFundReports(ds, context({ office: office(hit) }));
+    expect(r.logs[0]?.usage).toEqual(r.usage);
+    expect(r.usage.inputTokens).toBeGreaterThan(0);
+  });
+
   it("読み取りが途中で失敗しても、使った分は使用量に入れる", async () => {
     const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
     const unfinished = {

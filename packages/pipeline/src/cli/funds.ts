@@ -34,6 +34,7 @@ import {
   type FundsResult,
   mergeFundReports,
 } from "../build/funds.ts";
+import { selectSavedPdfs } from "../build/funds-manual.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODELS, type FundsModelName, fundsCost, withModel } from "../funds/extract.ts";
@@ -100,38 +101,22 @@ const manualDir = args["manual-dir"]
   ? resolve(args["manual-dir"].replace(/^~(?=\/|$)/, homedir()))
   : undefined;
 const ds = await loadDataset(dir);
-// 保存した PDF を読むときは、フォルダにある「議員の ID.pdf」の人だけを読む（ほかの団体の記録を書き直さない）
-const saved = manualDir
-  ? new Set(
-      (await readdir(manualDir)).flatMap((f) => {
-        const m = /^(m\d+)\.pdf$/.exec(f);
-        return m?.[1] ? [m[1]] : [];
-      }),
+const requested = args.only ? new Set(args.only.split(",")) : null;
+// 保存した PDF を読むときは、自動の取得を断っている届出先の団体の「議員の ID.pdf」だけを読む
+// （ほかの団体の記録を書き直さない。ほかの届出先の人のファイルで、そのサイトに取得に行かない）
+const picked = manualDir
+  ? selectSavedPdfs(
+      await readdir(manualDir),
+      ds,
+      new Set(PREF_FUNDS_BLOCKED.map((b) => b.prefCode)),
+      requested,
     )
   : null;
-if (saved && saved.size === 0) throw new Error(`${manualDir} に「議員の ID.pdf」がありません`);
-const requested = args.only ? new Set(args.only.split(",")) : null;
-// 保存した PDF を読むのは、自動の取得を断っている届出先の団体だけ（ほかの届出先の人のファイルで、そのサイトに取得に行かない）
-const blockedCodes = new Set(PREF_FUNDS_BLOCKED.map((b) => b.prefCode));
-const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.personId, o]));
-const unused: string[] = [];
-const usable = saved
-  ? [...saved].filter((id) => {
-      const o = orgOf.get(id);
-      const why = !o
-        ? "資金管理団体がない"
-        : o.filedWith.kind !== "prefecture" || !blockedCodes.has(o.filedWith.prefCode)
-          ? "自動の取得を断っている届出先の団体ではない"
-          : requested && !requested.has(id)
-            ? "--only にない"
-            : null;
-      if (why) unused.push(`${id}.pdf（${why}）`);
-      return why === null;
-    })
-  : null;
-if (unused.length > 0) console.log(`読まない保存した PDF：${unused.join("、")}`);
-if (usable && usable.length === 0) throw new Error("読める保存した PDF がありません");
-const onlyIds = usable ? new Set(usable) : requested;
+if (picked && picked.unused.length > 0)
+  console.log(`読まない保存したファイル：${picked.unused.join("、")}`);
+if (picked && picked.ids.length === 0)
+  throw new Error(`${manualDir} に、読める保存した PDF がありません`);
+const onlyIds = picked ? new Set(picked.ids) : requested;
 const today = jstDate();
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: {

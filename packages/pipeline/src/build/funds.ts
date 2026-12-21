@@ -404,10 +404,27 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       const other = [...ds.fundReports, ...reports].find(
         (r) => r.orgId !== org.id && r.pdf?.sha256 === digest,
       );
-      if (other)
+      if (other) {
+        // この実行で先に読んだ団体なら、どちらが取り違えか分からないので、先のほうも記録せずに取り下げる
+        const earlier = reports.indexOf(other);
+        if (earlier >= 0) {
+          reports.splice(earlier, 1);
+          const used = new Set(reports.map((r) => r.sourceId));
+          const at = sources.findIndex((s) => s.id === other.sourceId);
+          if (at >= 0 && !used.has(other.sourceId)) sources.splice(at, 1);
+          const entry = logs.find(
+            (l) => l.personId === other.personId && (l.status === "ok" || l.status === "mismatch"),
+          );
+          if (entry) {
+            entry.status = "error";
+            entry.detail = `ほかの議員（${org.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
+            delete entry.values;
+          }
+        }
         throw new Error(
           `ほかの議員（${other.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
         );
+      }
       const pages = await pageCount(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);
