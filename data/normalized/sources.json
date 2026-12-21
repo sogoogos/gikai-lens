@@ -19005,14 +19005,6 @@
     "licenseId": "pdl-1.0"
   },
   {
-    "id": "src-soumu-fund-report-2025-m62",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102530_0018.pdf",
-    "title": "政和会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "pdl-1.0"
-  },
-  {
     "id": "src-soumu-fund-report-2025-m64",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102580_0044.pdf",
     "title": "新時代政経研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
@@ -19021,25 +19013,9 @@
     "licenseId": "pdl-1.0"
   },
   {
-    "id": "src-soumu-fund-report-2025-m67",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100620_0042.pdf",
-    "title": "うえの賢一郎・政経フォーラム 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "pdl-1.0"
-  },
-  {
     "id": "src-soumu-fund-report-2025-m77",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103230_0035.pdf",
     "title": "聡友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "pdl-1.0"
-  },
-  {
-    "id": "src-soumu-fund-report-2025-m96",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100890_0024.pdf",
-    "title": "奥下たけみつ後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
     "publisher": "総務省",
     "retrievedAt": "2026-12-18",
     "licenseId": "pdl-1.0"
@@ -19136,14 +19112,6 @@
     "id": "src-soumu-fund-report-2025-m177",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100950_0025.pdf",
     "title": "尾山政経懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "pdl-1.0"
-  },
-  {
-    "id": "src-soumu-fund-report-2025-m186",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101950_0042.pdf",
-    "title": "斎藤洋明政策研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
     "publisher": "総務省",
     "retrievedAt": "2026-12-18",
     "licenseId": "pdl-1.0"
@@ -19264,14 +19232,6 @@
     "id": "src-soumu-fund-report-2025-m335",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102860_0027.pdf",
     "title": "信和政経懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "pdl-1.0"
-  },
-  {
-    "id": "src-soumu-fund-report-2025-m340",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104650_0067.pdf",
-    "title": "林芳正を支える会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
     "publisher": "総務省",
     "retrievedAt": "2026-12-18",
     "licenseId": "pdl-1.0"
@@ -20186,5 +20146,45 @@
       "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m62",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102530_0018.pdf",
+    "title": "政和会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-22",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m67",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100620_0042.pdf",
+    "title": "うえの賢一郎・政経フォーラム 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-22",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m96",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100890_0024.pdf",
+    "title": "奥下たけみつ後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-22",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m186",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101950_0042.pdf",
+    "title": "斎藤洋明政策研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-22",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m340",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104650_0067.pdf",
+    "title": "林芳正を支える会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-22",
+    "licenseId": "pdl-1.0"
   }
 ]

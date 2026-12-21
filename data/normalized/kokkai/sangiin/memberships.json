@@ -5,13 +5,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -50,13 +50,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-31-32",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -95,13 +95,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -134,13 +134,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -165,13 +165,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -196,13 +196,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -241,13 +241,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -283,13 +283,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -325,13 +325,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -370,13 +370,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -409,13 +409,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -440,13 +440,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -471,13 +471,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -510,13 +510,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -549,13 +549,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -588,13 +588,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -636,13 +636,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-05",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -681,13 +681,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -712,13 +712,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -743,13 +743,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-04",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -785,13 +785,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -830,13 +830,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -875,13 +875,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -920,13 +920,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -959,13 +959,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -990,13 +990,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1021,13 +1021,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-37",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1066,13 +1066,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1108,13 +1108,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1150,13 +1150,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1189,13 +1189,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1231,13 +1231,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1262,13 +1262,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1293,13 +1293,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-47",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1335,13 +1335,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1377,13 +1377,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1419,13 +1419,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1461,13 +1461,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1500,13 +1500,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1531,13 +1531,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1562,13 +1562,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1604,15 +1604,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m506",
-      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m506",
+      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 1,
@@ -1644,13 +1644,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-09",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1689,13 +1689,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1728,13 +1728,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1767,13 +1767,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-15",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1798,13 +1798,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1829,13 +1829,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-35",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1874,13 +1874,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1913,13 +1913,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -1958,15 +1958,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m515",
-      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m515",
+      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 3,
@@ -2004,13 +2004,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2043,13 +2043,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2074,13 +2074,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-17",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2105,15 +2105,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m519",
-      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m519",
+      "note": "繰上補充（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 2,
@@ -2148,13 +2148,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2187,13 +2187,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2226,13 +2226,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2268,13 +2268,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2307,13 +2307,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-46",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2338,13 +2338,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2369,13 +2369,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-33",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2411,13 +2411,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2450,13 +2450,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2489,13 +2489,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2531,13 +2531,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2573,13 +2573,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2604,13 +2604,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2635,13 +2635,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2677,13 +2677,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2716,13 +2716,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2755,13 +2755,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2794,13 +2794,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2833,13 +2833,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2864,13 +2864,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2895,13 +2895,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2934,13 +2934,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -2976,13 +2976,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-35",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3024,13 +3024,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3063,15 +3063,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": null,
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-profile-m544",
-      "note": "補欠選挙で当選（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-03",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-profile-m544",
+      "note": "補欠選挙で当選（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 2,
@@ -3106,13 +3106,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3137,15 +3137,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m546",
-      "note": "繰上補充（2026年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m546",
+      "note": "繰上補充（2026年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 2,
@@ -3169,13 +3169,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3214,13 +3214,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3253,13 +3253,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3292,13 +3292,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3334,13 +3334,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3373,13 +3373,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3404,13 +3404,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3435,13 +3435,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3474,13 +3474,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3513,13 +3513,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-42",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3558,13 +3558,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3600,13 +3600,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-24",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3639,13 +3639,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-44",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3670,13 +3670,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3701,13 +3701,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-19",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3740,13 +3740,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3785,13 +3785,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-15",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3824,13 +3824,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-33",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3863,13 +3863,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3902,13 +3902,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-25",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -3933,15 +3933,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m567",
-      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m567",
+      "note": "繰上補充（2023年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 1,
@@ -3965,13 +3965,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4010,13 +4010,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4055,13 +4055,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4094,13 +4094,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-04",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4145,13 +4145,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4184,13 +4184,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4215,13 +4215,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-29",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4246,13 +4246,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4288,13 +4288,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4327,15 +4327,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": null,
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-profile-m577",
-      "note": "補欠選挙で当選（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
+      "sourceId": "src-sangiin-profile-m577",
+      "note": "補欠選挙で当選（2025年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 2,
@@ -4370,13 +4370,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4409,13 +4409,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4454,13 +4454,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4485,13 +4485,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-10",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4516,13 +4516,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4558,13 +4558,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4597,13 +4597,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4639,13 +4639,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4690,13 +4690,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4738,13 +4738,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4769,13 +4769,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-20",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4800,13 +4800,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4839,13 +4839,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4878,13 +4878,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4920,13 +4920,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -4959,13 +4959,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5010,15 +5010,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m594",
-      "note": "繰上補充（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m594",
+      "note": "繰上補充（2024年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 5,
@@ -5042,13 +5042,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5073,13 +5073,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5112,13 +5112,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-09",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5157,13 +5157,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5199,13 +5199,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-28",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5241,13 +5241,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-47",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5280,13 +5280,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-18",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5311,13 +5311,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5342,13 +5342,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5381,13 +5381,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5426,13 +5426,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5468,13 +5468,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-02",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5510,13 +5510,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5558,13 +5558,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5589,13 +5589,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5620,13 +5620,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5659,13 +5659,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-30",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5710,13 +5710,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-31-32",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5749,13 +5749,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-05",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5791,13 +5791,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5830,13 +5830,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-08",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5861,13 +5861,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5892,13 +5892,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5931,13 +5931,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-19",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -5970,13 +5970,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-38",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6012,13 +6012,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6051,13 +6051,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-10",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6108,13 +6108,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6139,13 +6139,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-36-39",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6170,13 +6170,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-12",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6218,13 +6218,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6257,13 +6257,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6305,13 +6305,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6344,13 +6344,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6392,13 +6392,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6423,13 +6423,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-16",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6454,13 +6454,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-16",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6502,13 +6502,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-46",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6550,13 +6550,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-06",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6592,13 +6592,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6631,13 +6631,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6685,13 +6685,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6716,13 +6716,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6747,13 +6747,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-20",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6789,13 +6789,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-43",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6834,13 +6834,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6876,13 +6876,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6921,13 +6921,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6960,13 +6960,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-37",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -6991,13 +6991,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7022,13 +7022,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7061,13 +7061,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7106,13 +7106,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7145,13 +7145,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7187,13 +7187,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-36-39",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7235,13 +7235,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-41",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7266,13 +7266,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-02",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7297,13 +7297,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7348,13 +7348,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7399,13 +7399,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7438,13 +7438,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7477,13 +7477,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7522,13 +7522,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7553,13 +7553,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-01",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7584,13 +7584,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-06",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7629,13 +7629,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-11",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7677,13 +7677,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-07",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7716,13 +7716,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-29",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7761,13 +7761,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7803,13 +7803,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7834,13 +7834,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7865,13 +7865,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7913,13 +7913,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -7955,13 +7955,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8000,13 +8000,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-45",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8048,13 +8048,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8087,13 +8087,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8118,13 +8118,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-43",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8149,13 +8149,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-40",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8200,13 +8200,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8242,13 +8242,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8281,13 +8281,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8329,13 +8329,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-23",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8368,13 +8368,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8399,15 +8399,15 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2026-12-09",
-    "electedVia": {
-      "value": "pr-replacement",
-      "sourceId": "src-sangiin-profile-m679",
-      "note": "繰上補充（2022年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
       "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr-replacement",
+      "sourceId": "src-sangiin-profile-m679",
+      "note": "繰上補充（2022年）。在職の始まりの日は、議員になった日ではなく、参議院の議員一覧（2026-12-09現在）で確かめた日"
     },
     "timesElected": {
       "value": 2,
@@ -8431,13 +8431,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8476,13 +8476,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-27",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8515,13 +8515,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-25",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8554,13 +8554,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-17",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8602,13 +8602,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8641,13 +8641,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-30",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8672,13 +8672,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-07",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8703,13 +8703,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8751,13 +8751,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-34",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8796,13 +8796,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-45",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8835,13 +8835,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-41",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8880,13 +8880,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-13",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8922,13 +8922,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8953,13 +8953,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -8984,13 +8984,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9023,13 +9023,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9071,13 +9071,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9110,13 +9110,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-42",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9149,13 +9149,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-24",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9188,13 +9188,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-38",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9219,13 +9219,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-03",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9250,13 +9250,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9295,13 +9295,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-26",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9334,13 +9334,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9382,13 +9382,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-44",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9427,13 +9427,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9466,13 +9466,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "pr",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-national",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "pr",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9497,13 +9497,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-21",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9528,13 +9528,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-22",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9567,13 +9567,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-27",
     "from": "2025-07-29",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-14",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
@@ -9606,13 +9606,13 @@
     "chamberId": "kokkai-sangiin",
     "electionId": "election-sangiin-26",
     "from": "2022-07-26",
-    "electedVia": {
-      "value": "district",
-      "sourceId": "src-sangiin-giin-list"
-    },
     "to": null,
     "districtId": {
       "value": "sangiin-21",
+      "sourceId": "src-sangiin-giin-list"
+    },
+    "electedVia": {
+      "value": "district",
       "sourceId": "src-sangiin-giin-list"
     },
     "timesElected": {
