@@ -6402,6 +6402,28 @@
     "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
   },
   {
+    "id": "role-shugiin-kessan-gyosei-kanshi-m84",
+    "personId": "m84",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "shugiin-kessan-gyosei-kanshi",
+    "from": "2026-12-18",
+    "to": null,
+    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
+    "note": "就任日ではなく、委員名簿（2026-12-18現在）で確かめた日"
+  },
+  {
+    "id": "role-shugiin-kessan-gyosei-kanshi-m237",
+    "personId": "m237",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "shugiin-kessan-gyosei-kanshi",
+    "from": "2026-12-18",
+    "to": null,
+    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
+    "note": "就任日ではなく、委員名簿（2026-12-18現在）で確かめた日"
+  },
+  {
     "id": "role-shugiin-kessan-gyosei-kanshi-m257",
     "personId": "m257",
     "kind": "committee",
@@ -6422,6 +6444,17 @@
     "to": null,
     "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
     "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
+  },
+  {
+    "id": "role-shugiin-kessan-gyosei-kanshi-m403",
+    "personId": "m403",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "shugiin-kessan-gyosei-kanshi",
+    "from": "2026-12-18",
+    "to": null,
+    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
+    "note": "就任日ではなく、委員名簿（2026-12-18現在）で確かめた日"
   },
   {
     "id": "role-shugiin-kessan-gyosei-kanshi-m140",
@@ -6479,17 +6512,6 @@
     "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
   },
   {
-    "id": "role-shugiin-kessan-gyosei-kanshi-m84",
-    "personId": "m84",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "shugiin-kessan-gyosei-kanshi",
-    "from": "2026-10-15",
-    "to": null,
-    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
-    "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
-  },
-  {
     "id": "role-shugiin-kessan-gyosei-kanshi-m163",
     "personId": "m163",
     "kind": "committee",
@@ -6525,17 +6547,6 @@
   {
     "id": "role-shugiin-kessan-gyosei-kanshi-m218",
     "personId": "m218",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "shugiin-kessan-gyosei-kanshi",
-    "from": "2026-10-15",
-    "to": null,
-    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
-    "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
-  },
-  {
-    "id": "role-shugiin-kessan-gyosei-kanshi-m237",
-    "personId": "m237",
     "kind": "committee",
     "title": "委員",
     "orgId": "shugiin-kessan-gyosei-kanshi",
@@ -6635,17 +6646,6 @@
   {
     "id": "role-shugiin-kessan-gyosei-kanshi-m401",
     "personId": "m401",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "shugiin-kessan-gyosei-kanshi",
-    "from": "2026-10-15",
-    "to": null,
-    "sourceId": "src-shugiin-iin-kessan-gyosei-kanshi",
-    "note": "就任日ではなく、委員名簿（2026-10-15現在）で確かめた日"
-  },
-  {
-    "id": "role-shugiin-kessan-gyosei-kanshi-m403",
-    "personId": "m403",
     "kind": "committee",
     "title": "委員",
     "orgId": "shugiin-kessan-gyosei-kanshi",
