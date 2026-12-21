@@ -2,6 +2,7 @@
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import { assemblyById, ds, get, hasMemberData, memberDataPending } from "../../../../lib/data.ts";
@@ -47,6 +48,7 @@ const kinds = [
   noindex={pending}
 >
   <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.committees} />
+  {!pending && <DissolutionNotice chamber={chamber} roles />}
   {pending ? (
   <section class="card">
     <p>委員会と所属議員のデータを載せるまで、委員会の一覧は出していません。</p>

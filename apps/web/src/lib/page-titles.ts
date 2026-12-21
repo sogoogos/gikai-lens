@@ -49,13 +49,16 @@ export interface CommitteeTitleInput {
   members: { title: string; name: string; faction: string | null }[];
   /** 委員名簿の取得日 */
   retrievedAt: readonly string[];
+  /** 院の解散中（委員は、解散したときの委員。決定事項47②） */
+  dissolved?: boolean;
 }
 
 export function committeeTitle(
-  c: Pick<CommitteeTitleInput, "chamber" | "committee" | "members">,
+  c: Pick<CommitteeTitleInput, "chamber" | "committee" | "members" | "dissolved">,
   siteName: string,
 ): string {
-  const count = c.members.length > 0 ? `（${c.members.length}人）` : "";
+  const count =
+    c.members.length > 0 ? `（${c.dissolved ? "解散したときの" : ""}${c.members.length}人）` : "";
   return `${c.chamber} ${c.committee}の委員名簿${count}｜${siteName}`;
 }
 
@@ -70,7 +73,7 @@ export function committeeDescription(c: CommitteeTitleInput): string {
   const titles = [...new Set(c.members.map((m) => m.title))].join("・");
   const latest = [...c.retrievedAt].sort().at(-1);
   return [
-    `${c.chamber}の${c.committee}の委員${c.members.length}人の一覧`,
+    `${c.chamber}の${c.committee}の${c.dissolved ? "、解散したときの" : ""}委員${c.members.length}人の一覧`,
     `（${c.chamber}の委員名簿をもとに作成${latest ? `。${formatDate(latest)}取得` : ""}）。`,
     head ? `${head.title}は${head.name}${head.faction ? `（${head.faction}）` : ""}。` : "",
     `${titles}の氏名と会派を、出典付きで掲載しています。`,

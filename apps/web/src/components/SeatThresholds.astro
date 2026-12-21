@@ -7,6 +7,7 @@
 import type { Chamber } from "@gikai-lens/schema";
 import type { ChamberView } from "../lib/chamber-view.ts";
 import type { Citations } from "../lib/citations.ts";
+import { dissolutionOf } from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
 import {
   CONSTITUTION_CHECKED_ON,
@@ -28,7 +29,7 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
 <section class="card" id="thresholds" aria-labelledby="h-thresholds" data-thresholds>
   <h2 id="h-thresholds" class="card-title">議席の基準</h2>
   <p class="small sub">
-    定数{view.seatTotal}{seatSourceId && <Cite c={c} sourceId={seatSourceId} />}から計算した目安です。欠員{view.vacancies > 0 ? `（いま${view.vacancies}）` : ""}や、出席した議員の数によって変わります。
+    定数{view.seatTotal}{seatSourceId && <Cite c={c} sourceId={seatSourceId} />}から計算した目安です。欠員{view.vacancies > 0 ? `（${dissolutionOf(chamber) ? "解散したとき" : "いま"}${view.vacancies}）` : ""}や、出席した議員の数によって変わります。
   </p>
   <div class="table-wrap">
     <table class="thresholds" role="table">

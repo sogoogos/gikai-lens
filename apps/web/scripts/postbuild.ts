@@ -24,6 +24,7 @@ const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
+const { formatDate } = await import("../src/lib/format.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
@@ -162,10 +163,22 @@ const FAMILY = { body: "", logo: "" };
 type Job = { file: string; element: El };
 const jobs: Job[] = [];
 
+/**
+ * 解散中の院の、画像に書く断り（決定事項47②）。画像は説明なしで広まりやすいので、議席図が解散したときの議員であることを
+ * 画像の中に書く。解散していなければ null
+ */
+const dissolvedLine = (chamber: Parameters<typeof data.dissolutionOf>[0]): string | null => {
+  const d = data.dissolutionOf(chamber);
+  return d
+    ? `${chamber.name}は${formatDate(d.date)}に解散しました。解散したときの議員です。`
+    : null;
+};
+
 // 既定
 {
   const all = lensesFor(data.shugiin).find((l) => l.predicate === "all");
   if (!all) throw new Error("「すべて」レンズがない");
+  const dissolved = dissolvedLine(data.shugiin);
   jobs.push({
     file: "og/default.png",
     element: frame(
@@ -181,6 +194,7 @@ const jobs: Job[] = [];
             { fontSize: 26, color: C.sub },
             "すべての値に出典。点数やランキングはつけません。",
           ),
+          dissolved && h("div", { fontSize: 22, color: C.sub, lineHeight: 1.5 }, dissolved),
         ),
         seatChartImage(buildChamberView(data.shugiin, all), 460),
       ),
@@ -227,6 +241,9 @@ for (const chamber of data.chambers) {
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);
+    // 左の欄は狭く、人数の説明が2行になるレンズもあるので、1行に収まる短い文にする（院の名前は上に書いてある）
+    const dissolvedOn = data.dissolutionOf(chamber)?.date;
+    const dissolved = dissolvedOn ? `${formatDate(dissolvedOn)}に解散したときの議員` : null;
     jobs.push({
       file: urls.ogLens(chamber, lens).slice(1),
       element: frame(
@@ -256,13 +273,14 @@ for (const chamber of data.chambers) {
               "div",
               { fontSize: 24, color: C.sub },
               isAll
-                ? `定数${view.seatTotal}・現員${view.memberCount}人`
+                ? `定数${view.seatTotal}・${dissolved ? "解散したときの議員" : "現員"}${view.memberCount}人`
                 : view.official
                   ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
                   : view.positiveOnly
                     ? "出典で確かめられた人数"
                     : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
             ),
+            dissolved && h("div", { fontSize: 20, color: C.sub, lineHeight: 1.5 }, dissolved),
           ),
           seatChartImage(view, 560),
         ),
@@ -295,7 +313,14 @@ for (const person of data.ds.people) {
         h(
           "div",
           { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 18 },
-          pill(memberLabel(chamber.name, data.isCurrent(m))),
+          // 解散中の、解散したときの議員は「前{院}議員」（議員ページと同じ。決定事項47②）
+          pill(
+            memberLabel(
+              chamber.name,
+              data.isCurrent(m),
+              data.isCurrent(m) && data.dissolutionOf(chamber) !== null,
+            ),
+          ),
           faction && pill(faction.shortName, PALETTE[faction.colorToken]),
           district && pill(district.name),
           times !== null && pill(`当選${times}回`),

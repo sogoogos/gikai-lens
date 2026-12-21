@@ -136,6 +136,66 @@ describe("はじめに選んでおく選挙区", () => {
   });
 });
 
+describe("解散中の院（決定事項47③）", () => {
+  const card =
+    "衆議院は2026年12月16日に解散したので、衆議院の議員（解散したときの議員）はこの画像に入れていません。";
+  const dissolved: PostalPayload = {
+    ...payload,
+    dissolved: [
+      {
+        chamber: "衆議院",
+        notice:
+          "衆議院は2026年12月16日に解散しました。解散したときの議員で、候補者の一覧ではありません。",
+        card,
+        source: {
+          title: "国会会期一覧",
+          publisher: "衆議院",
+          url: "https://example.com/kaiki",
+          retrievedAt: "2026-12-17",
+        },
+      },
+    ],
+  };
+
+  it("解散中の院の選挙区は選べず、はじめにも選ばない", () => {
+    const groups = groupsOf("0000001", dissolved);
+    for (const g of groups.filter((x) => x.kind !== "councillor-prefectural"))
+      expect(choosable(dissolved, g)).toEqual([]);
+    expect(defaultChoice(dissolved, groups)).toEqual({
+      "single-member": null,
+      "pr-block": null,
+      "councillor-prefectural": 3,
+    });
+    // 選んだことにしても、画像には入れない
+    const m = repCardModel(
+      dissolved,
+      groups,
+      { "single-member": 0, "pr-block": 2, "councillor-prefectural": 3 },
+      meta,
+    );
+    expect(m?.sections.map((s) => s.name)).toEqual(["A県選挙区"]);
+  });
+
+  it("入れなかったことを、院ごとに1回だけ書く（区ごとの人数は書かない）", () => {
+    for (const postal of ["0000001", "0000002"]) {
+      const groups = groupsOf(postal, dissolved);
+      const m = repCardModel(dissolved, groups, defaultChoice(dissolved, groups), meta);
+      expect(m?.notes.filter((n) => n === card)).toHaveLength(1);
+      expect(m?.notes.join("")).not.toMatch(/衆議院 (小選挙区|比例代表ブロック)/);
+      // 解散したときの議員の出典は入れず、解散の日の出典（国会会期一覧）だけを入れる
+      expect(m?.sources.filter((x) => x.includes("衆議院"))).toEqual([
+        "出典：衆議院のウェブサイト（取得日 2026年12月17日）",
+        "参議院ホームページ・衆議院のウェブサイトの情報をもとに、議会レンズが整理・整形しています。",
+      ]);
+    }
+  });
+
+  it("参議院の選挙区を入れなければ、画像は作らない", () => {
+    const groups = groupsOf("0000001", dissolved);
+    expect(repCardModel(dissolved, groups, { "councillor-prefectural": null }, meta)).toBeNull();
+  });
+});
+
 describe("画像の中身", () => {
   it("どの議員も、同じ項目を同じ順に出す（多い・少ないの印や、ほかの項目は付けない）", () => {
     const people = modelOf(one, { "single-member": 0, "pr-block": 2, "councillor-prefectural": 3 });

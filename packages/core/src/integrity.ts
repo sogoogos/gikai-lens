@@ -238,9 +238,16 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   // 最近の変更（決定事項36）：人・院があること、日付が古い順で、資料の取得日より前でないこと、役職の書き方
   let lastChange = "";
   for (const c of ds.changes) {
-    const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : `/${c.personId}`}`;
-    if (c.kind !== "org" && c.personId !== null && !personIds.has(c.personId))
+    const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : c.kind === "dissolution" ? `/${c.chamberId}` : `/${c.personId}`}`;
+    if (
+      c.kind !== "org" &&
+      c.kind !== "dissolution" &&
+      c.personId !== null &&
+      !personIds.has(c.personId)
+    )
       err(`${where}: 人 ${c.personId} がない`);
+    if (c.kind === "dissolution" && c.dissolvedOn > c.date)
+      err(`${where}: 解散の日 ${c.dissolvedOn} が、確かめた日より後`);
     if ("chamberId" in c && c.chamberId !== null && !chamberIds.has(c.chamberId))
       err(`${where}: 院 ${c.chamberId} がない`);
     if (c.date < lastChange) err(`${where}: 日付が古い順に並んでいない`);

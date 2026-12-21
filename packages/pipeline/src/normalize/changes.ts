@@ -1,8 +1,8 @@
 /**
  * 最近の変更（docs/plan.md の決定事項36）：前回のデータと今回のデータを比べて、公式の資料の変更を1件ずつ記録する。
  *
- * - 記録するのは、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、委員会・会派ができた・なくなった、
- *   政党の一覧に載った・載らなくなった、政党の代表者（決定事項45）だけ
+ * - 記録するのは、院の解散（決定事項47⑥）、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、
+ *   委員会・会派ができた・なくなった、政党の一覧に載った・載らなくなった、政党の代表者（決定事項45）だけ
  * - 日付は、取り込みで確かめた日。実際に変わった日は資料から分からないことが多い
  * - 出典の原本が前回と同じなのに値が変わったものは、公式の資料の変更ではない（取り込みの側の変更）。記録せずに知らせる。
  *   議会レンズ側の訂正は、docs/corrections/ に文で書く
@@ -71,6 +71,19 @@ export function recordChanges(
     if (source) changes.push(make(snapshot(source)));
     else ours.push(what);
   };
+
+  // ---- 院の解散（決定事項47⑥）。解散したときの議員ごとには書かずに、院ごとに1件で書く ----
+  for (const c of next.chambers) {
+    const d = c.dissolution;
+    if (!d || prev.chambers.find((x) => x.id === c.id)?.dissolution?.date === d.date) continue;
+    add(`${c.name}の解散（${d.date}）`, nextSources.get(d.sourceId), (source) => ({
+      kind: "dissolution",
+      date,
+      source,
+      chamberId: c.id,
+      dissolvedOn: d.date,
+    }));
+  }
 
   // ---- 議員一覧と会派 ----
   const open = (ds: ChangeInput) =>
@@ -330,7 +343,7 @@ export function recordChanges(
   // 並び：院（内閣、政党は最後）→ 種類 → 委員会・政党の並び → 五十音。順位や評価にならないように、件数などでは並べない
   const chamberOrder = new Map(next.chambers.map((c, i) => [c.id, i]));
   const committeeOrder = new Map([...committees.keys()].map((id, i) => [id, i]));
-  const kindOrder = { member: 0, org: 1, faction: 2, role: 3 } as const;
+  const kindOrder = { dissolution: 0, member: 1, org: 2, faction: 3, role: 4 } as const;
   const partyOrder = new Map(next.parties.map((p, i) => [p.id, i]));
   const orderOf = (x: { from: string | null; to: string | null }) =>
     x.from === null ? 0 : x.to === null ? 1 : 2;
@@ -345,6 +358,8 @@ export function recordChanges(
   ];
   const keyOf = (c: Change): (number | string)[] => {
     if (c.kind === "party" || c.kind === "party-leader") return partyKey(c);
+    if (c.kind === "dissolution")
+      return [chamberOrder.get(c.chamberId) ?? 98, kindOrder.dissolution, 0, 0, 0, "", ""];
     return [
       c.chamberId === null ? 99 : (chamberOrder.get(c.chamberId) ?? 98),
       kindOrder[c.kind],

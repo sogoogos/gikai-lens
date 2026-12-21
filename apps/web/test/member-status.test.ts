@@ -34,4 +34,10 @@ describe("議員ページの、在職中と元議員の書き分け", () => {
     expect(memberLabel("衆議院", true)).toBe("衆議院議員");
     expect(memberLabel("参議院", false)).toBe("元参議院議員");
   });
+
+  it("院の解散中は、解散したときの議員を「前{院}議員」と書く。在職が終わった人は「元」のまま（決定事項47②）", () => {
+    expect(memberLabel("衆議院", true, true)).toBe("前衆議院議員");
+    expect(memberLabel("衆議院", false, true)).toBe("元衆議院議員");
+    expect(memberLabel("衆議院", true, false)).toBe("衆議院議員");
+  });
 });

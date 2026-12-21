@@ -11,6 +11,7 @@ import type { Chamber, Membership } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import CiteList from "../../../../components/CiteList.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import LensNav from "../../../../components/LensNav.astro";
 import SeatChart from "../../../../components/SeatChart.astro";
@@ -23,6 +24,7 @@ import {
   assemblyById,
   currentMembers,
   currentRolesOf,
+  dissolutionOf,
   districtOf,
   ds,
   factionOf,
@@ -71,7 +73,10 @@ const viaAndRegion = (m: Membership) => {
     return { via: "district", region: d.slug, label: d.name };
   return { via: "pr", region: d.slug, label: d.name };
 };
-const committeeSlug = new Map(ds.committees.map((c) => [c.id, c.slug]));
+// この院の委員会だけ（解散中に参議院へ移った人の、参議院の委員会を、衆議院の委員会と取り違えないように）
+const committeeSlug = new Map(
+  ds.committees.filter((c) => c.chamberId === chamber.id).map((c) => [c.id, c.slug]),
+);
 const committeesOf = (personId: string) =>
   currentRolesOf(personId)
     .filter((r) => r.kind === "committee" && r.orgId !== null)
@@ -181,12 +186,16 @@ const memberIds = [
 ];
 c.add(...memberIds, ...factionSourceIds(chamber));
 
+const dissolution = dissolutionOf(chamber);
+// 解散の日の出典（国会会期一覧）も、ページの出典の一覧と画像の出典に入れる
+if (chamber.dissolution) c.add(chamber.dissolution.sourceId);
 // 画像にして保存するときに入れる、基準日と出典（ページの出典の一覧と同じもの）
 const imageData = {
   chamberSlug: chamber.slug,
   title: `${chamber.name}：条件を組み合わせて議員を見る`,
   sample: isSample,
-  refDateLine: `基準日：${formatDate(refDate)}（データの作成日）。年代はこの日の年齢です。会派・当選回数・委員会などは、出典の取得日の時点のものです。`,
+  // 解散中は、画像にも解散したときの議員であることを書く（画像は説明なしで広まりやすい。決定事項47②）
+  refDateLine: `${dissolution ? `${chamber.name}は${formatDate(dissolution.date)}に解散しました。議席図は解散したときの議員です。` : ""}基準日：${formatDate(refDate)}（データの作成日）。年代はこの日の年齢です。会派・当選回数・委員会などは、出典の取得日の時点のものです。`,
   sources: sourceLines(c.list().map(({ source }) => source)),
 };
 
@@ -218,6 +227,8 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         条件を選ぶと、すべてに当てはまる議員の席が強調されます。同じ項目の中は「または」、項目どうしは「かつ」で絞り込みます。
       </p>
     </header>
+
+    <DissolutionNotice chamber={chamber} roles />
 
     <LensNav chamber={chamber} lenses={shownLensesFor(chamber)} current={null} />
 

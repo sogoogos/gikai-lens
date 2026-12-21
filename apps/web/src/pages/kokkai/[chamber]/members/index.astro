@@ -2,6 +2,7 @@
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
 import SourceList from "../../../../components/SourceList.astro";
@@ -10,6 +11,7 @@ import {
   assemblyById,
   byKana,
   currentMembers,
+  dissolutionOf,
   ds,
   get,
   hasMemberData,
@@ -36,6 +38,9 @@ const members = currentMembers(chamber).sort((a, b) =>
 );
 // 議員のデータがない院（参議院。#20）は「準備中」と書く
 const pending = !hasMemberData(chamber);
+// 解散中は、解散したときの議員（決定事項47②）
+const dissolved = dissolutionOf(chamber) !== null;
+const listName = `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧`;
 // 表の行の値の出典（表を描く前に登録して番号を決める）
 const c = new Citations();
 for (const m of members) c.add(...memberRowSourceIds(m, null));
@@ -43,16 +48,16 @@ for (const m of members) c.add(...memberRowSourceIds(m, null));
 
 <EntityPage
   share={!pending}
-  title={pending ? `${chamber.name}議員の一覧（準備中）｜議会レンズ` : `${chamber.name}議員の一覧（${members.length}人）｜議会レンズ`}
-  description={pending ? `${memberDataPending(chamber)}。` : `${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
+  title={pending ? `${chamber.name}議員の一覧（準備中）｜議会レンズ` : `${listName}（${members.length}人）｜議会レンズ`}
+  description={pending ? `${memberDataPending(chamber)}。` : `${dissolved ? "解散したときの" : ""}${chamber.name}議員${members.length}人の一覧。会派・選挙区・当選回数を五十音順に掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
     { name: chamber.name, href: urls.chamber(chamber) },
     { name: "議員一覧", href: urls.members(chamber) },
   ]}
-  heading={`${chamber.name}議員の一覧`}
-  lead={pending ? memberDataPending(chamber) : `現職 ${members.length}人（五十音順）`}
+  heading={listName}
+  lead={pending ? memberDataPending(chamber) : `${dissolved ? "解散したときの議員" : "現職"} ${members.length}人（五十音順）`}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
   noindex={pending}
   searchable={!pending}
@@ -64,6 +69,7 @@ for (const m of members) c.add(...memberRowSourceIds(m, null));
   </section>
   ) : (
   <>
+  <DissolutionNotice chamber={chamber} />
   <nav class="related small" aria-label="関連">
     <a href={urls.chamber(chamber)}>議席図で見る</a>
     <a href={urls.factions(chamber)}>会派から探す</a>
@@ -77,7 +83,7 @@ for (const m of members) c.add(...memberRowSourceIds(m, null));
       <input id="member-filter" type="search" autocomplete="off" data-member-filter />
       <p class="small sub" aria-live="polite" data-filter-status></p>
     </div>
-    <MemberTable members={members} caption={`${chamber.name}議員の一覧`} captionHidden c={c} />
+    <MemberTable members={members} caption={listName} captionHidden c={c} />
   </section>
   {c.size > 0 && <SourceList c={c} />}
   </>

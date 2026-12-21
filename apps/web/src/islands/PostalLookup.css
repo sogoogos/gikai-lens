@@ -80,6 +80,12 @@
 .lookup .note p {
   margin: 0;
 }
+/* 解散中の院の断り書き（ページの断り書きと同じく、点線の枠。色で目立たせない） */
+.lookup .note.dissolved {
+  margin: 0;
+  background: var(--bg);
+  border: 1px dashed var(--text-sub);
+}
 .lookup .reasons {
   margin: 6px 0 0;
   padding-left: 1.2em;

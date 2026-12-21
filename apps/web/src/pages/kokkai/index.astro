@@ -1,6 +1,14 @@
 ---
+import DissolutionNotice from "../../components/DissolutionNotice.astro";
 import Base from "../../layouts/Base.astro";
-import { currentMembers, ds, hasMemberData, partyDataPending, seatTotal } from "../../lib/data.ts";
+import {
+  currentMembers,
+  dissolutionOf,
+  ds,
+  hasMemberData,
+  partyDataPending,
+  seatTotal,
+} from "../../lib/data.ts";
 import { electionsOf } from "../../lib/elections.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -25,8 +33,9 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
               <a href={urls.chamber(c)}>{c.name}</a>
             </h2>
             <p class="sub num">
-              定数 {seatTotal(c)} ／ {hasMemberData(c) ? `現員 ${currentMembers(c).length}人` : "議員のデータは準備中"}
+              定数 {seatTotal(c)} ／ {hasMemberData(c) ? `${dissolutionOf(c) ? "解散したときの議員" : "現員"} ${currentMembers(c).length}人` : "議員のデータは準備中"}
             </p>
+            <DissolutionNotice chamber={c} />
             <p class="links">
               {hasMemberData(c) && <a href={urls.members(c)}>議員の一覧</a>}
               {electionsOf(c).length > 0 && <a href={urls.elections(c)}>選挙の結果</a>}

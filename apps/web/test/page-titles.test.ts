@@ -87,6 +87,16 @@ describe("委員会のページの題名と説明文", () => {
     );
   });
 
+  it("院の解散中は、解散したときの委員と書く（決定事項47②）", () => {
+    const dissolved = { ...committee, chamber: "衆議院", dissolved: true };
+    expect(committeeTitle(dissolved, "議会レンズ")).toBe(
+      "衆議院 見本委員会の委員名簿（解散したときの4人）｜議会レンズ",
+    );
+    expect(committeeDescription(dissolved)).toMatch(
+      /^衆議院の見本委員会の、解散したときの委員4人の一覧（衆議院の委員名簿をもとに作成。/,
+    );
+  });
+
   it("会長・幹事の会は、その役職の名前で書く", () => {
     const members = [
       { title: "会長", name: "架空 一郎", faction: null },

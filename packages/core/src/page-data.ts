@@ -5,7 +5,13 @@ import {
   changesOfParty,
   changesOfPerson,
 } from "./changes.ts";
-import { affiliationAt, currentMemberships, currentPartyMemberships } from "./dataset-helpers.ts";
+import {
+  affiliationAt,
+  currentMemberships,
+  currentPartyMemberships,
+  endedAtDissolution,
+  memberDate,
+} from "./dataset-helpers.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
 /**
@@ -20,8 +26,13 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   const personById = new Map(ds.people.map((p) => [p.id, p]));
   const nameOf = (personId: string) => personById.get(personId)?.name.value ?? null;
 
+  const chamberById = new Map(ds.chambers.map((c) => [c.id, c]));
   for (const chamber of ds.chambers) {
-    const current = currentMemberships(ds, chamber.id, refDate);
+    // 解散中は、解散したときの議員を、解散の日の所属で出す（決定事項47②）
+    const asOf = memberDate(chamber, refDate);
+    const current = currentMemberships(ds, chamber.id, asOf);
+    const dissolution = dissolutionData(chamber);
+    const moved = endedAtDissolution(ds, chamber).length;
     out.set(`chamber:${chamber.id}`, {
       chamber,
       factions: ds.factions.filter((f) => f.chamberId === chamber.id),
@@ -47,15 +58,18 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
+        // 廃止された区のページも、選挙の結果の説明（「解散したときの議員」）が変わるので入れる
+        ...dissolution,
       });
     }
     for (const f of ds.factions.filter((x) => x.chamberId === chamber.id)) {
       out.set(`faction:${f.id}`, {
         faction: f,
         members: current
-          .filter((m) => affiliationAt(m, refDate)?.factionId === f.id)
+          .filter((m) => affiliationAt(m, asOf)?.factionId === f.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         ...changesData(changesOfFaction(ds.changes, f.id)),
+        ...dissolution,
       });
     }
     // 選挙の結果（院の一覧と回ごとのページ）
@@ -83,9 +97,18 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((r) => r.kind === "committee" && r.orgId === c.id)
           .map((r) => ({ ...r, name: nameOf(r.personId) })),
         ...changesData(changesOfCommittee(ds.changes, c.id)),
+        ...dissolution,
+        // 移った人の役職を載せていないことの断り書き（人数を書く）
+        ...(moved > 0 ? { movedAtDissolution: moved } : {}),
       });
     }
   }
+
+  // 解散中の院（政党・都道府県のページと地図は、院をまたいで出すので、まとめて入れる）
+  const dissolved = ds.chambers.flatMap((c) =>
+    c.dissolution ? [{ chamberId: c.id, ...c.dissolution }] : [],
+  );
+  const dissolvedChambers = dissolved.length > 0 ? { dissolved } : {};
 
   // 政党のページ：いまの所属議員（政党の一覧に載っている、在職中の議員。決定事項33）
   for (const party of ds.parties) {
@@ -97,10 +120,15 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const members = ds.memberships
       .filter((m) => inParty.has(m.personId) && m.to === null)
       .map((m) => ({ personId: m.personId, chamberId: m.chamberId, name: nameOf(m.personId) }));
+    // 解散中の院に、解散したときの議員がいる党だけ（そのページに断り書きを出す）
+    const partyDissolved = dissolved.filter((x) =>
+      currentMemberships(ds, x.chamberId, x.date).some((m) => inParty.has(m.personId)),
+    );
     out.set(`party:${party.id}`, {
       party,
       members,
       ...changesData(changesOfParty(ds.changes, party.id)),
+      ...(partyDissolved.length > 0 ? { dissolved: partyDissolved } : {}),
     });
   }
 
@@ -111,6 +139,11 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       .filter((m) => m.personId === person.id)
       .sort((a, b) => (a.id < b.id ? -1 : 1));
     const chamberId = primaryChamberOf(memberships);
+    // 解散したときの議員のページ（「前衆議院議員」と断り書きを出す。決定事項47②）
+    const primaryChamber = chamberId ? chamberById.get(chamberId) : undefined;
+    const servingAtDissolution = memberships.some(
+      (m) => m.chamberId === chamberId && m.to === null,
+    );
     const districtIds = new Set(memberships.map((m) => m.districtId.value));
     const factionIds = new Set(
       memberships.flatMap((m) => m.affiliations.map((a) => a.value?.factionId)),
@@ -136,6 +169,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       // 数値か理由つきの「データなし」を出した日に進む）。読み取った日は数値が変わらなくても進むので含めない
       ...fundsPageData(chamberId ? memberFunds(funds, person.id, chamberId) : null),
       ...changesData(changesOfPerson(ds.changes, person.id)),
+      ...(servingAtDissolution ? dissolutionData(primaryChamber) : {}),
     });
   }
 
@@ -145,7 +179,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     { personId: string; name: string | null; factionId: string | null }[]
   >();
   for (const chamber of ds.chambers) {
-    for (const m of currentMemberships(ds, chamber.id, refDate)) {
+    const asOf = memberDate(chamber, refDate);
+    for (const m of currentMemberships(ds, chamber.id, asOf)) {
       const id = m.districtId.value;
       if (!id) continue;
       districtMembers.set(id, [
@@ -153,7 +188,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         {
           personId: m.personId,
           name: nameOf(m.personId),
-          factionId: affiliationAt(m, refDate)?.factionId ?? null,
+          factionId: affiliationAt(m, asOf)?.factionId ?? null,
         },
       ]);
     }
@@ -170,38 +205,45 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           seats: d.seats.value,
           members: districtMembers.get(d.id) ?? [],
         })),
+      ...dissolvedChambers,
     });
   }
   // 地図のタイルは、区ごとのいまの議員（氏名は四角の説明に出す）と会派の色を出すので、それも中身に入れる
   const factionById = new Map(ds.factions.map((f) => [f.id, f]));
   const memberOfDistrict = new Map<string, { personId: string; name: unknown; faction: unknown }>();
   for (const chamber of ds.chambers)
-    for (const m of currentMemberships(ds, chamber.id, refDate)) {
+    for (const m of currentMemberships(ds, chamber.id, memberDate(chamber, refDate))) {
       if (!m.districtId.value) continue;
-      const f = factionById.get(affiliationAt(m, refDate)?.factionId ?? "");
+      const f = factionById.get(affiliationAt(m, memberDate(chamber, refDate))?.factionId ?? "");
       memberOfDistrict.set(m.districtId.value, {
         personId: m.personId,
         name: nameOf(m.personId),
         faction: f ? { id: f.id, shortName: f.shortName, colorToken: f.colorToken } : null,
       });
     }
-  out.set(
-    "map",
-    ds.prefectures.map((p) => ({
-      code: p.code,
-      name: p.name,
-      districts: ds.districts
-        .filter((d) => d.prefCodes.includes(p.code) && !d.abolished)
-        .map((d) => d.id),
-      smdMembers: ds.districts
-        .filter((d) => d.prefCodes.includes(p.code) && !d.abolished && d.kind === "single-member")
-        .map((d) => ({ districtId: d.id, member: memberOfDistrict.get(d.id) ?? null })),
-    })),
-  );
+  const mapData = ds.prefectures.map((p) => ({
+    code: p.code,
+    name: p.name,
+    districts: ds.districts
+      .filter((d) => d.prefCodes.includes(p.code) && !d.abolished)
+      .map((d) => d.id),
+    smdMembers: ds.districts
+      .filter((d) => d.prefCodes.includes(p.code) && !d.abolished && d.kind === "single-member")
+      .map((d) => ({ districtId: d.id, member: memberOfDistrict.get(d.id) ?? null })),
+  }));
+  // 解散していないときは、これまでと同じ中身にする（更新日を進めない）
+  out.set("map", dissolved.length > 0 ? { prefectures: mapData, ...dissolvedChambers } : mapData);
 
   out.set("postal", ds.postal);
   return out;
 }
+
+/**
+ * 解散中の院の、解散の日と出典（ページに断り書きを出す。決定事項47②）。解散していなければ何も入れない
+ * （これまでと同じ中身にして、更新日を進めない）
+ */
+const dissolutionData = (chamber: Pick<Dataset["chambers"][number], "dissolution"> | undefined) =>
+  chamber?.dissolution ? { dissolution: chamber.dissolution } : {};
 
 /** ページに出す最近の変更。なければ何も入れない（記録を始めても、変更のないページの更新日を進めない） */
 const changesData = (changes: Dataset["changes"]) => (changes.length > 0 ? { changes } : {});

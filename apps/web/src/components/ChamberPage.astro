@@ -10,6 +10,7 @@ import {
   currentDistricts,
   currentMembers,
   currentRolesOf,
+  dissolutionOf,
   factionOf,
   factionSourceIds,
   get,
@@ -28,6 +29,7 @@ import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
 import Cite from "./Cite.astro";
 import CiteList from "./CiteList.astro";
+import DissolutionNotice from "./DissolutionNotice.astro";
 import FactionBars from "./FactionBars.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
 import LensNav from "./LensNav.astro";
@@ -58,6 +60,10 @@ const lensExamples = view.lenses
   .map((l) => l.label)
   .join("・");
 const hasDistricts = currentDistricts.some((d) => d.chamberId === chamber.id);
+// 解散中は、解散したときの議員を出す（決定事項47②）。人数を「現員」と書かない
+const dissolved = dissolutionOf(chamber) !== null;
+const membersWord = dissolved ? "解散したときの議員" : "現員";
+const titleNote = dissolved ? "（解散したときの議員）" : "";
 
 // 定義の文に添える説明（#107）：年齢の基準日（決定事項4）、ほかの院での当選
 const lensNote =
@@ -102,25 +108,26 @@ const title = pending
     ? `${chamber.name}（議員のデータは準備中）｜議会レンズ`
     : `${chamber.name}のレンズ「${lens.label}」（議員のデータは準備中）｜議会レンズ`
   : isAll
-    ? `${chamber.name}の議席図と会派別の人数｜議会レンズ`
+    ? `${chamber.name}の議席図と会派別の人数${titleNote}｜議会レンズ`
     : lensPending
       ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
       : view.official
         ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
-          `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）｜議会レンズ`
-        : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図｜議会レンズ`;
+          `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）${titleNote}｜議会レンズ`
+        : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図${titleNote}｜議会レンズ`;
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
     ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし）`
     : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
+const dissolvedNote = dissolved ? `${chamber.name}の解散したときの議員です。` : "";
 const description = pending
   ? `${chamber.name}（定数${view.seatTotal}）。${memberDataPending(chamber)}。`
   : lensPending
     ? `${lens.definition} ${chamber.name}のこのレンズは準備中です。${lensPending}`
     : isAll
-      ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。`
-      : `${lens.definition} ${chamber.name}で該当するのは${summary}。`;
+      ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。${dissolvedNote}`
+      : `${lens.definition} ${chamber.name}で該当するのは${summary}。${dissolvedNote}`;
 
 // 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、議席図の席の議員、表の行、院の公表数
 const seatSourceId = seatTotalSourceId(chamber);
@@ -227,7 +234,7 @@ const breadcrumbs = [
           isAll ? (
             <>
               定数{view.seatTotal}
-              {seatSourceId && <Cite c={c} sourceId={seatSourceId} />}・現員{view.memberCount}人
+              {seatSourceId && <Cite c={c} sourceId={seatSourceId} />}・{membersWord}{view.memberCount}人
               {view.vacancies > 0 && `（欠員${view.vacancies}）`}
               {factionIds.map((id) => (
                 <Cite c={c} sourceId={id} />
@@ -240,6 +247,8 @@ const breadcrumbs = [
         }
       </p>
     </header>
+
+    <DissolutionNotice chamber={chamber} roles />
 
     <LensNav chamber={chamber} lenses={view.lenses} current={lens} />
 
@@ -294,7 +303,7 @@ const breadcrumbs = [
 
     <section class="card" id="members" aria-labelledby="members-h">
       <h2 id="members-h" class="card-title">
-        {isAll ? `${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する議員（${view.tally.matched}人）`}
+        {isAll ? `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する議員（${view.tally.matched}人）`}
       </h2>
       {
         isAll ? (

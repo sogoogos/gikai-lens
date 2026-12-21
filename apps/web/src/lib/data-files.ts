@@ -13,6 +13,7 @@ import {
   currentMemberships,
   electedInText,
   fundsContext,
+  memberDate,
   within,
 } from "@gikai-lens/core";
 import type {
@@ -25,6 +26,7 @@ import type {
   Person,
   Source,
 } from "@gikai-lens/schema";
+import { formatDate } from "./format.ts";
 import { servingConfirmedBy } from "./notes.ts";
 import { preliminaryNoteByRound } from "./preliminary.ts";
 
@@ -160,15 +162,28 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       : null;
   };
   const chamberName = (id: string) => must(chambers, id).name;
+  // 解散中の院（決定事項47②）。議員と役職の表は基準日のまま（解散したときの議員の在職は、切り替えるまで終わらせずに
+  // 残している）にし、注記で断る。会派の表の議員数は、サイトと同じく解散の日の人数にする
+  const dissolved = ds.chambers.flatMap((c) => (c.dissolution ? [{ c, d: c.dissolution }] : []));
+  const dissolvedNames = dissolved.map(({ c }) => c.name).join("・");
+  const dissolvedNotes = (text: (name: string) => string) =>
+    dissolved.map(({ c, d }) => `${c.name}は${formatDate(d.date)}に解散しました。${text(c.name)}`);
+  const servingText =
+    dissolved.length > 0
+      ? `国会議員（${dissolvedNames}は解散したときの議員）`
+      : "いま在職している国会議員";
 
   const memberFile = table(
     {
       slug: "members",
       name: "国会議員の一覧",
-      description:
-        "いま在職している国会議員の一覧。氏名・ふりがな・生年月日・会派・選挙区・当選の方法・当選回数と、元官僚に当たるか。",
+      description: `${servingText}の一覧。氏名・ふりがな・生年月日・会派・選挙区・当選の方法・当選回数と、元官僚に当たるか。`,
       notes: [
         "基準日に在職している議員だけです。",
+        ...dissolvedNotes(
+          (name) =>
+            `${name}の行は、解散したときの議員です（候補者の一覧ではありません）。解散のあいだにほかの院の議員になった人は、その院の行にだけ入れています。`,
+        ),
         withoutParties("政党への所属"),
         withoutFunds,
         "性別・世襲は、サイトでも準備中か「データなし」のため、入れていません。",
@@ -251,6 +266,22 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ],
   );
 
+  // 会派の表の議員：院ごとに、議員を数える日（解散中の院は解散の日。サイトの会派のページと同じ）の所属
+  // （並びは議員の表と同じ。出典の並びを変えないため）
+  const factionRows = ds.chambers
+    .flatMap((c) => {
+      const at = memberDate(c, refDate);
+      return currentMemberships(ds, c.id, at).map((m) => ({
+        m,
+        p: must(people, m.personId),
+        affiliation: affiliationAt(m, at),
+      }));
+    })
+    .sort(
+      (a, b) =>
+        byChamber(a.m.chamberId, b.m.chamberId) ||
+        compareKana(a.p.nameKana.value ?? "", b.p.nameKana.value ?? ""),
+    );
   const factionFile = table(
     {
       slug: "factions",
@@ -258,18 +289,32 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description: "衆議院・参議院の会派の一覧。名前・略称・議員数と、院が公表する女性の議員数。",
       notes: [
         "会派は国会の中での活動のまとまりで、政党とは違います。",
-        "議員数は、「国会議員の一覧」の会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。",
+        dissolved.length > 0
+          ? "議員数は、会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。"
+          : "議員数は、「国会議員の一覧」の会派ごとの人数です。女性の議員数は院が公表した人数で、時点が違うことがあります。",
+        ...dissolvedNotes(
+          (name) =>
+            `${name}の会派の議員数は、サイトの会派のページと同じく、解散の日の人数です（解散のあいだにほかの院の議員になった人も数えるので、「国会議員の一覧」の行の数と違うことがあります）。`,
+        ),
       ],
     },
     ds.factions
-      .map((f) => ({ f, rows: members.filter(({ m }) => affiliationOf(m)?.faction.id === f.id) }))
+      .map((f) => ({
+        f,
+        rows: factionRows.filter((r) => r.affiliation?.factionId === f.id),
+      }))
       .filter(({ rows }) => rows.length > 0)
       .sort((a, b) => byChamber(a.f.chamberId, b.f.chamberId) || compareKana(a.f.name, b.f.name)),
     [
       ["chamber", "院", "衆議院・参議院", ({ f }) => chamberName(f.chamberId)],
       ["name", "会派", "院の表記", ({ f }) => f.name],
       ["shortName", "会派の略称", "院の表記", ({ f }) => f.shortName],
-      ["members", "議員数", "基準日の人数", ({ rows }) => rows.length],
+      [
+        "members",
+        "議員数",
+        dissolved.length > 0 ? `基準日の人数（${dissolvedNames}は解散の日の人数）` : "基準日の人数",
+        ({ rows }) => rows.length,
+      ],
       [
         "women",
         "女性の議員数",
@@ -281,7 +326,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ({ f, rows }) => [
       f.sourceId,
       f.womenCount?.sourceId,
-      ...rows.map(({ m }) => affiliationOf(m)?.sourceId),
+      ...rows.map(
+        ({ m, affiliation }) => m.affiliations.find((a) => a.value === affiliation)?.sourceId,
+      ),
     ],
   );
 
@@ -289,10 +336,13 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     {
       slug: "roles",
       name: "国会議員の委員会と役職",
-      description:
-        "いま在職している国会議員の、所属する委員会・調査会・審査会とその役職、議長・副議長、内閣の役職。1つの役職を1行にしています。",
+      description: `${servingText}の、所属する委員会・調査会・審査会とその役職、議長・副議長、内閣の役職。1つの役職を1行にしています。`,
       notes: [
         "基準日の時点の役職です。委員会の所属や役職は日々変わるので、出典の取得日の時点の情報として使ってください。",
+        ...dissolvedNotes(
+          (name) =>
+            `${name}の委員会と院の役職は、解散したときのものです。解散のあいだにほかの院の議員になった人の、${name}の役職は入れていません。`,
+        ),
         withoutParties("政党の役職（代表者）"),
       ],
     },
@@ -354,12 +404,15 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     {
       slug: "speech-counts",
       name: "国会での発言件数",
-      description:
-        "いま在職している国会議員の、いまの任期に入ってからの発言件数。国会会議録の発言の単位で数え、議員として・政府の立場として・議事進行に分けています。",
+      description: `${servingText}の、いまの任期に入ってからの発言件数。国会会議録の発言の単位で数え、議員として・政府の立場として・議事進行に分けています。`,
       notes: [
         "質疑の短いやりとりも1件と数えます。件数は立場（大臣・委員長など）によって大きく違い、活動の評価や順位を表すものではありません。",
         "会議録の公開には数週間かかるので、直近の発言は入っていないことがあります。数えた日は議員によって違います。",
         "発言の内容は入れていません。発言の著作権は発言者にあります。",
+        ...dissolvedNotes(
+          (name) =>
+            `${name}の行は、解散したときの議員の、解散したときの任期の件数です。解散のあいだにほかの院の議員になった人は、その院の行にだけ入れています。`,
+        ),
       ],
     },
     ds.speechStats

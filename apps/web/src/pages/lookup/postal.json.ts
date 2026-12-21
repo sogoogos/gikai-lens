@@ -2,11 +2,14 @@
  * 郵便番号 → 選挙区の対応表（静的ファイルとして出力）。
  * 入力した郵便番号を送らないため、全員に同じファイルを丸ごと配る（番号の一部で分けて配ると、その一部が伝わる）。
  */
+
+import type { Membership } from "@gikai-lens/schema";
 import type { APIRoute } from "astro";
 import {
   byKana,
   currentAffiliation,
   currentMembers,
+  dissolutionOf,
   ds,
   factionOf,
   get,
@@ -16,9 +19,9 @@ import {
   partyListCheck,
   personById,
   prefByCode,
-  primaryMembership,
   resolveSource,
 } from "../../lib/data.ts";
+import { dissolutionText, dissolvedCardText } from "../../lib/dissolution.ts";
 import { formatDate } from "../../lib/format.ts";
 import { partyListCheckNote } from "../../lib/notes.ts";
 import {
@@ -35,11 +38,12 @@ export const GET: APIRoute = () => {
   const districtIndex = new Map<string, number>();
   const districts: PostalPayload["districts"] = [];
 
-  const membersOf = new Map<string, string[]>();
+  // 区ごとの議員の在職。解散中の院は、解散したときの議員（解散中に参議院へ移った人は、衆議院の区では衆議院の在職で出す）
+  const membersOf = new Map<string, Membership[]>();
   for (const chamber of ds.chambers) {
     for (const m of currentMembers(chamber)) {
       const d = m.districtId.value;
-      if (d) membersOf.set(d, [...(membersOf.get(d) ?? []), m.personId]);
+      if (d) membersOf.set(d, [...(membersOf.get(d) ?? []), m]);
     }
   }
   const memberSources: PostalPayload["memberSources"] = [];
@@ -59,11 +63,11 @@ export const GET: APIRoute = () => {
     memberSourceIndex.set(key, memberSources.length - 1);
     return memberSources.length - 1;
   };
-  const memberIdx = (personId: string) => {
-    const existing = memberIndex.get(personId);
+  const memberIdx = (m: Membership) => {
+    const personId = m.personId;
+    const existing = memberIndex.get(m.id);
     if (existing !== undefined) return existing;
     const p = get(personById, personId);
-    const m = primaryMembership(personId);
     const f = factionOf(m);
     const affiliation = currentAffiliation(m);
     const parties = partiesOf(personId, null);
@@ -98,7 +102,7 @@ export const GET: APIRoute = () => {
       url: urls.member(p),
       src: [...new Set(sourceIds.map(memberSourceIdx))].sort((a, b) => a - b),
     });
-    memberIndex.set(personId, members.length - 1);
+    memberIndex.set(m.id, members.length - 1);
     return members.length - 1;
   };
   const districtIdx = (id: string) => {
@@ -113,9 +117,8 @@ export const GET: APIRoute = () => {
       chamber: chamber?.name ?? "",
       url: urls.district(d),
       members: (membersOf.get(d.id) ?? [])
-        .map((pid) => get(personById, pid))
-        .sort(byKana)
-        .map((p) => memberIdx(p.id)),
+        .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId)))
+        .map(memberIdx),
       ...(chamber && !hasMemberData(chamber) ? { pending: true as const } : {}),
     });
     districtIndex.set(id, districts.length - 1);
@@ -141,6 +144,25 @@ export const GET: APIRoute = () => {
     ? currentMembers(nationalChamber).filter((m) => m.districtId.value === national?.id)
     : [];
 
+  // 解散中の院（決定事項47②③）
+  const dissolved: NonNullable<PostalPayload["dissolved"]> = ds.chambers.flatMap((chamber) => {
+    const d = dissolutionOf(chamber);
+    if (!d) return [];
+    return [
+      {
+        chamber: chamber.name,
+        notice: dissolutionText(chamber.name, d.date, "list"),
+        card: dissolvedCardText(chamber.name, d.date),
+        source: {
+          title: d.source.title,
+          publisher: d.source.publisher,
+          url: d.source.url,
+          retrievedAt: d.source.retrievedAt,
+        },
+      },
+    ];
+  });
+
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
     v: 5,
@@ -161,6 +183,7 @@ export const GET: APIRoute = () => {
         }
       : {}),
     ...(partyListCheck ? { partyCheck: partyListCheckNote(partyListCheck, formatDate) } : {}),
+    ...(dissolved.length > 0 ? { dissolved } : {}),
     ...encodePostalAreas(areas),
   };
   return new Response(JSON.stringify(payload), {

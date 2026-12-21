@@ -1,0 +1,46 @@
+---
+/**
+ * 解散中の院の断り書き（決定事項47②）。解散していなければ何も出さない。
+ * 解散の日の出典（衆議院の「国会会期一覧」）は、どのページに置いてもたどれるように、文の中にリンクで書く
+ */
+import type { Chamber } from "@gikai-lens/schema";
+import { dissolutionOf, movedAtDissolution } from "../lib/data.ts";
+import { type DissolutionNoticeKind, dissolutionText, movedRolesText } from "../lib/dissolution.ts";
+import { formatDate } from "../lib/format.ts";
+
+interface Props {
+  chamber: Chamber;
+  kind?: DissolutionNoticeKind;
+  /** 委員会と院の役職を出すところ：解散中にほかの院の議員になった人の役職を載せていないことも書く */
+  roles?: boolean;
+}
+const { chamber, kind = "list", roles = false } = Astro.props;
+const d = dissolutionOf(chamber);
+const moved = roles ? movedAtDissolution(chamber).length : 0;
+---
+
+{
+  d && (
+    <p class="dissolution" role="note" data-pagefind-ignore>
+      {dissolutionText(chamber.name, d.date, kind)}
+      {moved > 0 && movedRolesText(chamber.name, moved)}
+      <span class="sub">（解散の日の出典：<a href={d.source.url} rel="noopener">{d.source.publisher}「{d.source.title}」</a>、{formatDate(d.source.retrievedAt)}取得）</span>
+    </p>
+  )
+}
+
+<style>
+  /* 枠の中にも外にも置くので、カードにはしない。運営者の判断ではなく事実の断り書きなので、色で目立たせない */
+  .dissolution {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    border: 1px dashed var(--text-sub);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+  .dissolution .sub {
+    font-size: 13px;
+  }
+</style>

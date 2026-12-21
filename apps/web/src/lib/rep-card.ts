@@ -11,7 +11,12 @@
 import type { DistrictKind } from "@gikai-lens/schema";
 import { IMAGE_COLORS as COLORS, sourceLines, wrapText } from "./image-text.ts";
 import { PALETTE } from "./palette.ts";
-import { type LookupGroup, type PostalPayload, UNLISTED_TEXT } from "./postal-lookup.ts";
+import {
+  dissolvedOf,
+  type LookupGroup,
+  type PostalPayload,
+  UNLISTED_TEXT,
+} from "./postal-lookup.ts";
 
 /** 選んだ選挙区：選挙区の種類ごとに、districts の添字か、入れない（null） */
 export type RepCardChoice = Partial<Record<DistrictKind, number | null>>;
@@ -49,9 +54,14 @@ export interface RepCardModel extends RepCardMeta {
 export const REP_CARD_TITLE = "わたしの代表";
 const VACANT = "現職の議員はいません（欠員）";
 
-/** 画像に入れられる選挙区（議員のデータがない院の選挙区は入れられない） */
+/**
+ * 画像に入れられる選挙区。議員のデータがない院の選挙区と、解散中の院の選挙区（決定事項47③）は入れられない。
+ * 解散したときの議員を入れないのは、画像は説明なしで広まりやすく、選挙の時期に特定の人の応援と受け取られるおそれがあるため
+ */
 export function choosable(payload: PostalPayload, group: LookupGroup): number[] {
-  return group.districts.filter((i) => payload.districts[i] && !payload.districts[i]?.pending);
+  return group.districts.filter(
+    (i) => payload.districts[i] && !payload.districts[i]?.pending && !dissolvedOf(payload, i),
+  );
 }
 
 /**
@@ -87,9 +97,18 @@ function personOf(m: PostalPayload["members"][number]): RepCardPerson {
  * 出典の行：政党の一覧は党ごとに分けず、1行にまとめる（どの党の一覧かは並べて書く）。
  * shown は画像に出した議員の出典、counted は注記に人数だけを書いた議員の出典（人数は院の議員一覧によるので、政党は除く）
  */
-function cardSources(payload: PostalPayload, shown: number[], counted: number[]): string[] {
+function cardSources(
+  payload: PostalPayload,
+  shown: number[],
+  counted: number[],
+  /** 議員の値のほかに使った出典（解散の日の国会会期一覧など） */
+  extra: { publisher: string; retrievedAt: string }[] = [],
+): string[] {
   const ids = new Set([...shown, ...counted.filter((i) => !payload.memberSources[i]?.party)]);
-  const used = payload.memberSources.filter((_, i) => ids.has(i));
+  const used: PostalPayload["memberSources"] = [
+    ...payload.memberSources.filter((_, i) => ids.has(i)),
+    ...extra.map(({ publisher, retrievedAt }) => ({ publisher, retrievedAt })),
+  ];
   const parties = used.filter((s) => s.party);
   const lines = sourceLines(used.filter((s) => !s.party));
   if (parties.length === 0) return lines;
@@ -116,7 +135,19 @@ export function repCardModel(
   /** 注記に人数を書いた議員の出典（memberSources の添字） */
   const counted: number[] = [];
   const srcOf = (ids: number[]) => ids.flatMap((i) => payload.members[i]?.src ?? []);
+  /** 解散の日の出典（国会会期一覧）。画像だけが広まっても、解散の日をたどれるように出典の行に入れる */
+  const dissolutionSources: { publisher: string; retrievedAt: string }[] = [];
   for (const g of groups) {
+    // 解散中の院の区は入れず、そのことを院ごとに1回だけ書く
+    const dissolved =
+      g.districts.length > 0 ? dissolvedOf(payload, g.districts[0] ?? -1) : undefined;
+    if (dissolved) {
+      if (!notes.includes(dissolved.card)) {
+        notes.push(dissolved.card);
+        dissolutionSources.push(dissolved.source);
+      }
+      continue;
+    }
     const chosen = choice[g.kind] ?? null;
     // 候補にない選挙区は入れない
     const d =
@@ -161,7 +192,7 @@ export function repCardModel(
     title: REP_CARD_TITLE,
     sections,
     notes,
-    sources: cardSources(payload, srcOf(shown), counted),
+    sources: cardSources(payload, srcOf(shown), counted, dissolutionSources),
   };
 }
 

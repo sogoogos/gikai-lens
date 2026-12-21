@@ -6,6 +6,7 @@
  */
 import { partyListName } from "@gikai-lens/core";
 import type { Change, ChangeOrg, ChangeSource } from "@gikai-lens/schema";
+import { formatDate } from "./format.ts";
 
 export interface ChangeLinks {
   personName: (id: string) => string;
@@ -67,6 +68,14 @@ function place(
     href: l.personHref(id),
     detail,
   });
+  // 院の解散（決定事項47⑥）：解散したときの議員ごとには書かずに1件で
+  if (c.kind === "dissolution")
+    return {
+      heading: `${l.chamberName(c.chamberId)}が解散した`,
+      href: null,
+      label: "解散の日",
+      item: { name: formatDate(c.dissolvedOn), href: null, detail: null },
+    };
   if (c.kind === "member")
     return {
       heading: `${l.chamberName(c.chamberId)}の議員一覧`,
@@ -165,7 +174,7 @@ export interface PersonChange {
 
 export function personChanges(changes: readonly Change[], links: ChangeLinks): PersonChange[] {
   return [...changes].reverse().flatMap((c): PersonChange[] => {
-    if (c.kind === "org") return [];
+    if (c.kind === "org" || c.kind === "dissolution") return [];
     const at = { date: c.date, source: c.source };
     if (c.kind === "member")
       return [

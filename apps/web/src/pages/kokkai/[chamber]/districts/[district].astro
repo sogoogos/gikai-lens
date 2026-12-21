@@ -3,6 +3,7 @@ import type { CandidateResult, District, DistrictKind, Election } from "@gikai-l
 import type { GetStaticPaths } from "astro";
 import CandidateResults from "../../../../components/CandidateResults.astro";
 import Cite from "../../../../components/Cite.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
@@ -13,6 +14,7 @@ import {
   chamberById,
   currentDistricts,
   currentMembers,
+  dissolutionOf,
   districtById,
   ds,
   get,
@@ -121,6 +123,8 @@ const title = district.abolished
   : isSingle
     ? `${district.name}の${chamber.name}議員・区割り${history.length > 1 ? "・歴代当選者" : ""}｜議会レンズ`
     : `${district.name}の${chamber.name}議員｜議会レンズ`;
+// 解散中は、解散したときの議員（決定事項47②）
+const membersWord = dissolutionOf(chamber) ? "解散したときの議員" : "現職議員";
 // 現職も区割りもないページ（廃止された区など）は中身が乏しいので検索に載せない
 const thin = members.length === 0 && munis.length === 0;
 ---
@@ -130,7 +134,7 @@ const thin = members.length === 0 && munis.length === 0;
   title={title}
   description={district.abolished
     ? `${chamber.name}の${district.name}（廃止された区）。${lastElection ? `${lastElection.name}まで` : ""}の歴代当選者と候補者ごとの得票数を出典付きで掲載。`
-    : `${chamber.name}の${district.name}（${kindLabel[district.kind]}）。現職議員${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
+    : `${chamber.name}の${district.name}（${kindLabel[district.kind]}）。${membersWord}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -155,11 +159,13 @@ const thin = members.length === 0 && munis.length === 0;
         </p>
       </section>
     ) : (
+      <>
+      {hasMemberData(chamber) && <DissolutionNotice chamber={chamber} />}
       <section class="card">
         {hasMemberData(chamber) ? (
           <>
-            <h2 class="card-title">現職議員（{members.length}人）</h2>
-            {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の現職議員`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
+            <h2 class="card-title">{membersWord}（{members.length}人）</h2>
+            {members.length > 0 ? <MemberTable members={members} caption={`${district.name}の${membersWord}`} captionHidden /> : <p class="sub">{NO_DATA}</p>}
           </>
         ) : (
           <>
@@ -168,6 +174,7 @@ const thin = members.length === 0 && munis.length === 0;
           </>
         )}
       </section>
+      </>
     )
   }
 
