@@ -528,22 +528,21 @@ describe("報告書を読んで記録する", () => {
   });
 
   it("同じ実行の中で2つの団体が同じ PDF なら、どちらが取り違えか分からないので、先のほうも取り下げる", async () => {
-    const two = ds.politicalOrganizations.slice(0, 2);
-    const ids = new Set(two.map((o) => o.personId));
+    // 3つ目からも止まる（取り下げたあとも、同じ PDF を見たことを覚えておく）
+    const same = ds.politicalOrganizations.slice(0, 3);
+    const ids = new Set(same.map((o) => o.personId));
     const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
     const fresh = { ...ds, fundReports: ds.fundReports.filter((x) => !ids.has(x.personId)) };
     const r = await buildFundReports(fresh, context({ office: office(hit), only: ids }));
     expect(r.reports).toEqual([]);
     expect(r.sources).toEqual([]);
-    expect(r.logs.map((l) => l.status)).toEqual(["error", "error"]);
-    expect(r.logs.map((l) => l.detail)).toEqual(
-      [...two]
-        .reverse()
-        .map(
-          (o) =>
-            `ほかの議員（${o.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
-        ),
-    );
+    expect(r.logs.map((l) => l.status)).toEqual(["error", "error", "error"]);
+    const [a, b] = same.map((o) => o.personId);
+    const by = (personId: string | undefined) =>
+      `ほかの議員（${personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
+    // 1つ目は2つ目と、2つ目と3つ目は1つ目と同じ
+    expect(r.logs.map((l) => l.detail)).toEqual([by(b), by(a), by(a)]);
+    expect(r.logs.every((l) => l.values === undefined)).toBe(true);
   });
 
   it("団体ごとの使用量を記録に残す", async () => {
