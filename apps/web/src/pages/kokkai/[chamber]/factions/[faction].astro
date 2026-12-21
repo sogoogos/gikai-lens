@@ -45,7 +45,7 @@ const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員"
 <EntityPage
   share
   title={`${chamber.name}の会派「${faction.name}」の${membersWord}（${members.length}人）｜議会レンズ`}
-  description={`${chamber.name}の会派「${faction.name}」の${membersWord}${members.length}人の一覧。`}
+  description={dissolutionOf(chamber) ? `${chamber.name}の会派「${faction.name}」の${membersWord}${members.length}人の一覧。` : `${chamber.name}の会派「${faction.name}」に所属する議員${members.length}人の一覧。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },

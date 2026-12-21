@@ -482,7 +482,41 @@ describe("解散中の院（決定事項47②）", () => {
     expect(file("roles", dissolved).notes.join("")).toContain(
       "衆議院の委員会と院の役職は、解散したときのものです。",
     );
-    for (const slug of ["members", "roles"])
+    for (const slug of ["members", "roles", "factions", "speech-counts"])
       expect(file(slug).notes.join("")).not.toContain("解散");
+    expect(file("factions", dissolved).notes.join("")).toContain("解散の日の人数です");
+    expect(file("speech-counts", dissolved).notes.join("")).toContain("解散したときの任期の件数");
+  });
+
+  it("解散中に参議院へ移った人は、議員の表には入れず、会派の表の人数には解散の日の会派で数える（サイトの会派のページと同じ）", () => {
+    const D = "2026-11-20";
+    const moved = ds.memberships.find((m) => m.chamberId === "kokkai-shugiin" && m.to === null);
+    if (!moved) throw new Error("衆議院の議員がいない");
+    const ended = {
+      ...moved,
+      to: D,
+      affiliations: moved.affiliations.map((a) =>
+        a.value && a.value.to === null ? { ...a, value: { ...a.value, to: D } } : a,
+      ),
+    };
+    const withMover = buildDataFiles(
+      {
+        ...ds,
+        chambers: ds.chambers.map((c) =>
+          c.id === "kokkai-shugiin"
+            ? { ...c, dissolution: { date: D, sourceId: ds.sources[0]?.id ?? "" } }
+            : c,
+        ),
+        memberships: ds.memberships.map((m) => (m.id === moved.id ? ended : m)),
+      },
+      refDate,
+      links,
+    );
+    const ids = (f: typeof files) => file("members", f).rows.map((r) => r.cells[0]);
+    expect(ids(files)).toContain(moved.personId);
+    expect(ids(withMover)).not.toContain(moved.personId);
+    // 会派ごとの人数は、移った人を含めて、解散していないときと同じ
+    const counts = (f: typeof files) => file("factions", f).rows.map((r) => r.cells.slice(0, 4));
+    expect(counts(withMover)).toEqual(counts(files));
   });
 });

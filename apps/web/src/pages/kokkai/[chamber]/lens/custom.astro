@@ -187,6 +187,8 @@ const memberIds = [
 c.add(...memberIds, ...factionSourceIds(chamber));
 
 const dissolution = dissolutionOf(chamber);
+// 解散の日の出典（国会会期一覧）も、ページの出典の一覧と画像の出典に入れる
+if (chamber.dissolution) c.add(chamber.dissolution.sourceId);
 // 画像にして保存するときに入れる、基準日と出典（ページの出典の一覧と同じもの）
 const imageData = {
   chamberSlug: chamber.slug,
@@ -226,7 +228,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       </p>
     </header>
 
-    <DissolutionNotice chamber={chamber} />
+    <DissolutionNotice chamber={chamber} roles />
 
     <LensNav chamber={chamber} lenses={shownLensesFor(chamber)} current={null} />
 

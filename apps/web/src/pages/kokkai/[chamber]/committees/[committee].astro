@@ -92,7 +92,7 @@ const titleInput = {
   searchable={roles.length > 0}
   updatedAt={lastmodOf(`committee:${committee.id}`)}
 >
-  {roles.length > 0 && <DissolutionNotice chamber={chamber} />}
+  {roles.length > 0 && <DissolutionNotice chamber={chamber} roles />}
   <section class="card">
     <div class="table-wrap">
       <table class="data">

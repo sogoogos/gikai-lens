@@ -97,9 +97,18 @@ function personOf(m: PostalPayload["members"][number]): RepCardPerson {
  * 出典の行：政党の一覧は党ごとに分けず、1行にまとめる（どの党の一覧かは並べて書く）。
  * shown は画像に出した議員の出典、counted は注記に人数だけを書いた議員の出典（人数は院の議員一覧によるので、政党は除く）
  */
-function cardSources(payload: PostalPayload, shown: number[], counted: number[]): string[] {
+function cardSources(
+  payload: PostalPayload,
+  shown: number[],
+  counted: number[],
+  /** 議員の値のほかに使った出典（解散の日の国会会期一覧など） */
+  extra: { publisher: string; retrievedAt: string }[] = [],
+): string[] {
   const ids = new Set([...shown, ...counted.filter((i) => !payload.memberSources[i]?.party)]);
-  const used = payload.memberSources.filter((_, i) => ids.has(i));
+  const used: PostalPayload["memberSources"] = [
+    ...payload.memberSources.filter((_, i) => ids.has(i)),
+    ...extra.map(({ publisher, retrievedAt }) => ({ publisher, retrievedAt })),
+  ];
   const parties = used.filter((s) => s.party);
   const lines = sourceLines(used.filter((s) => !s.party));
   if (parties.length === 0) return lines;
@@ -126,12 +135,17 @@ export function repCardModel(
   /** 注記に人数を書いた議員の出典（memberSources の添字） */
   const counted: number[] = [];
   const srcOf = (ids: number[]) => ids.flatMap((i) => payload.members[i]?.src ?? []);
+  /** 解散の日の出典（国会会期一覧）。画像だけが広まっても、解散の日をたどれるように出典の行に入れる */
+  const dissolutionSources: { publisher: string; retrievedAt: string }[] = [];
   for (const g of groups) {
     // 解散中の院の区は入れず、そのことを院ごとに1回だけ書く
     const dissolved =
       g.districts.length > 0 ? dissolvedOf(payload, g.districts[0] ?? -1) : undefined;
     if (dissolved) {
-      if (!notes.includes(dissolved.card)) notes.push(dissolved.card);
+      if (!notes.includes(dissolved.card)) {
+        notes.push(dissolved.card);
+        dissolutionSources.push(dissolved.source);
+      }
       continue;
     }
     const chosen = choice[g.kind] ?? null;
@@ -178,7 +192,7 @@ export function repCardModel(
     title: REP_CARD_TITLE,
     sections,
     notes,
-    sources: cardSources(payload, srcOf(shown), counted),
+    sources: cardSources(payload, srcOf(shown), counted, dissolutionSources),
   };
 }
 

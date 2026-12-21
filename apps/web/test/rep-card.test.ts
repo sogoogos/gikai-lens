@@ -182,8 +182,11 @@ describe("解散中の院（決定事項47③）", () => {
       const m = repCardModel(dissolved, groups, defaultChoice(dissolved, groups), meta);
       expect(m?.notes.filter((n) => n === card)).toHaveLength(1);
       expect(m?.notes.join("")).not.toMatch(/衆議院 (小選挙区|比例代表ブロック)/);
-      // 解散したときの議員の出典も、画像の出典に入れない
-      expect(m?.sources.join("")).not.toContain("衆議院");
+      // 解散したときの議員の出典は入れず、解散の日の出典（国会会期一覧）だけを入れる
+      expect(m?.sources.filter((x) => x.includes("衆議院"))).toEqual([
+        "出典：衆議院のウェブサイト（取得日 2026年12月17日）",
+        "参議院ホームページ・衆議院のウェブサイトの情報をもとに、議会レンズが整理・整形しています。",
+      ]);
     }
   });
 

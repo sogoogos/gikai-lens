@@ -37,6 +37,10 @@ function prefecturesSorted() {
 
 // 小選挙区ごとの、いまの議員の会派（議席図と同じ色。政党ではなく会派で示す）
 const showFactions = hasMemberData(shugiin);
+// 解散中は「現職」と書かない（決定事項47②）
+const membersText = dissolutionOf(shugiin)
+  ? `国会議員（${shugiin.name}は解散したときの議員）`
+  : "現職の国会議員";
 const smdIds = new Set(
   currentDistricts
     .filter((d) => d.chamberId === shugiin.id && d.kind === "single-member")
@@ -137,7 +141,7 @@ const groups = geographic
 <EntityPage
   share
   title="地図から探す：都道府県ごとの国会議員と選挙区｜議会レンズ"
-  description="都道府県を選ぶと、その都道府県の衆議院の小選挙区・比例代表ブロック、参議院の選挙区と、現職の国会議員がわかります。"
+  description={`都道府県を選ぶと、その都道府県の衆議院の小選挙区・比例代表ブロック、参議院の選挙区と、${membersText}がわかります。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "国会", href: "/kokkai/" },
@@ -145,8 +149,8 @@ const groups = geographic
   ]}
   heading="地図から探す"
   lead={showFactions
-    ? `都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの中の四角は衆議院の小選挙区で、色はその区の議員の${dissolutionOf(shugiin) ? "解散したときの" : "いまの"}会派です。`
-    : "都道府県を選ぶと、その都道府県の選挙区と現職の国会議員を表示します。タイルの数字は衆議院の小選挙区の数です。"}
+    ? `都道府県を選ぶと、その都道府県の選挙区と${membersText}を表示します。タイルの中の四角は衆議院の小選挙区で、色はその区の議員の${dissolutionOf(shugiin) ? "解散したときの" : "いまの"}会派です。`
+    : `都道府県を選ぶと、その都道府県の選挙区と${membersText}を表示します。タイルの数字は衆議院の小選挙区の数です。`}
   updatedAt={lastmodOf("map")}
 >
   <DissolutionNotice chamber={shugiin} kind="mixed" />

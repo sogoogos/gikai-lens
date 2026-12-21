@@ -57,12 +57,18 @@ const sections = kokkai.map((chamber) => {
   };
 });
 const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 0;
+// 解散中の院があれば、「現職」と書かずに、どの院が解散したときの議員かを書く（決定事項47②）
+const dissolvedNames = kokkai.filter((c) => dissolutionOf(c)).map((c) => c.name);
+const membersText = (current: string) =>
+  dissolvedNames.length > 0
+    ? `国会議員（${dissolvedNames.join("・")}は解散したときの議員）`
+    : current;
 ---
 
 <EntityPage
   share
   title={`${prefecture.name}の国会議員と選挙区｜議会レンズ`}
-  description={`${prefecture.name}の衆議院の小選挙区（${smd}区）・比例代表ブロックと参議院の選挙区、それぞれの現職の国会議員の一覧です。`}
+  description={`${prefecture.name}の衆議院の小選挙区（${smd}区）・比例代表ブロックと参議院の選挙区、それぞれの${membersText("現職の国会議員")}の一覧です。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "国会", href: "/kokkai/" },
@@ -70,7 +76,7 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
     { name: prefecture.name, href: urls.prefecture(prefecture) },
   ]}
   heading={`${prefecture.name}の国会議員`}
-  lead={`${prefecture.name}の選挙区と、その現職の議員です。住所によって選挙区が分かれる市区町村もあるので、自分の選挙区は郵便番号から確かめてください。`}
+  lead={`${prefecture.name}の選挙区と、その${membersText("現職の議員")}です。住所によって選挙区が分かれる市区町村もあるので、自分の選挙区は郵便番号から確かめてください。`}
   updatedAt={lastmodOf(`prefecture:${prefecture.code}`)}
 >
   {
@@ -85,7 +91,7 @@ const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 
         ) : (
           <div class="table-wrap">
             <table>
-              <caption class="visually-hidden">{`${prefecture.name}の${chamber.name}の選挙区と${membersWord}`}</caption>
+              <caption class="visually-hidden">{`${prefecture.name}の${chamber.name}の選挙区と${membersWord === "現職の議員" ? "現職議員" : membersWord}`}</caption>
               <thead>
                 <tr>
                   <th scope="col">選挙区</th>

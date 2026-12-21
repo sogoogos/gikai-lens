@@ -56,7 +56,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
-        ...dissolution,
+        // 廃止された区のページには、断り書きを出さない
+        ...(d.abolished ? {} : dissolution),
       });
     }
     for (const f of ds.factions.filter((x) => x.chamberId === chamber.id)) {
@@ -115,11 +116,15 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const members = ds.memberships
       .filter((m) => inParty.has(m.personId) && m.to === null)
       .map((m) => ({ personId: m.personId, chamberId: m.chamberId, name: nameOf(m.personId) }));
+    // 解散中の院に、解散したときの議員がいる党だけ（そのページに断り書きを出す）
+    const partyDissolved = dissolved.filter((x) =>
+      currentMemberships(ds, x.chamberId, x.date).some((m) => inParty.has(m.personId)),
+    );
     out.set(`party:${party.id}`, {
       party,
       members,
       ...changesData(changesOfParty(ds.changes, party.id)),
-      ...dissolvedChambers,
+      ...(partyDissolved.length > 0 ? { dissolved: partyDissolved } : {}),
     });
   }
 

@@ -246,6 +246,18 @@ export function currentMembers(chamber: Chamber): Membership[] {
  * 解散中の院の、解散の日と出典（国会会期一覧）。解散していなければ null。
  * 解散中は、議席図・一覧・議員のページなどを解散したときの姿のまま残し、断り書きを出す（決定事項47②）
  */
+/**
+ * 解散中に、ほかの院の議員になった人の、この院の在職（解散の日で終えたもの）。解散したときの議員には入るが、
+ * 取り込みが役職を消しているので、この院の委員会と院の役職には入っていない（総選挙のあとの切り替えで、役職の終え方と一緒に決める）
+ */
+export function movedAtDissolution(chamber: Chamber): Membership[] {
+  const d = chamber.dissolution;
+  if (!d) return [];
+  return ds.memberships.filter(
+    (m) => m.chamberId === chamber.id && m.to === d.date && m.end?.sourceId === d.sourceId,
+  );
+}
+
 export function dissolutionOf(chamber: Chamber): { date: string; source: Source } | null {
   const d = chamber.dissolution;
   return d ? { date: d.date, source: resolveSource(d.sourceId) } : null;

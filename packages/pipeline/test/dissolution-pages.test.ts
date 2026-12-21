@@ -11,14 +11,30 @@ const SHU = "kokkai-shugiin";
 /** 解散の日（基準日より前） */
 const D = "2026-11-20";
 
-/** 衆議院を解散中にし、1人を「解散中に参議院へ移った人」と同じく、解散の日で在職を終えたデータ */
+/** 衆議院を解散中にしただけのデータ（だれも移っていない） */
+function dissolvedOnly(): Dataset {
+  const ds = generateSampleDataset();
+  const sourceId = ds.sources[0]?.id ?? "";
+  return {
+    ...ds,
+    chambers: ds.chambers.map((c) =>
+      c.id === SHU ? { ...c, dissolution: { date: D, sourceId } } : c,
+    ),
+  };
+}
+
+/**
+ * 衆議院を解散中にし、小選挙区の1人を「解散中に参議院へ移った人」と同じく、解散の日で在職を終えたデータ
+ * （参議院の在職は足していない。ページの中身は、どちらの院かを在職ごとに見るので要らない）
+ */
 function dissolvedSample(): { ds: Dataset; moved: Membership; sourceId: string } {
   const ds = generateSampleDataset();
   const sourceId = ds.sources[0]?.id ?? "";
-  const shu = ds.chambers.find((c) => c.id === SHU);
-  if (!shu) throw new Error("衆議院がない");
-  const moved = currentMemberships(ds, SHU, SAMPLE_DATE)[0];
-  if (!moved) throw new Error("衆議院の議員がいない");
+  const smd = new Set(ds.districts.filter((d) => d.kind === "single-member").map((d) => d.id));
+  const moved = currentMemberships(ds, SHU, SAMPLE_DATE).find((m) =>
+    smd.has(m.districtId.value ?? ""),
+  );
+  if (!moved) throw new Error("衆議院の小選挙区の議員がいない");
   const ended: Membership = {
     ...moved,
     to: D,
@@ -102,6 +118,79 @@ describe("ページの中身（ページの更新日のもと）", () => {
         !k.includes("shugiin"),
     );
     expect(sangiinKeys).toEqual([]);
+  });
+
+  it("だれも移っていない解散：断り書きを出すページだけ変わる", () => {
+    const base = generateSampleDataset();
+    const ds = dissolvedOnly();
+    const before = pageDataEntries(base, SAMPLE_DATE);
+    const after = pageDataEntries(ds, SAMPLE_DATE);
+    const changed = (k: string) => JSON.stringify(after.get(k)) !== JSON.stringify(before.get(k));
+    const keys = [...after.keys()];
+    const shuDistricts = base.districts.filter((d) => d.chamberId === SHU);
+    // 変わる：衆議院の院・会派・委員会・いまの区、都道府県、地図、衆議院の議員がいる政党、解散したときの議員のページ
+    expect(changed(`chamber:${SHU}`)).toBe(true);
+    for (const d of shuDistricts) expect(changed(`district:${d.id}`)).toBe(!d.abolished);
+    expect(shuDistricts.some((d) => d.abolished)).toBe(true);
+    for (const f of base.factions.filter((x) => x.chamberId === SHU))
+      expect(changed(`faction:${f.id}`)).toBe(true);
+    for (const c of base.committees.filter((x) => x.chamberId === SHU))
+      expect(changed(`committee:${c.id}`)).toBe(true);
+    for (const k of keys.filter((x) => x.startsWith("prefecture:"))) expect(changed(k)).toBe(true);
+    expect(changed("map")).toBe(true);
+    const shuNow = new Set(currentMemberships(base, SHU, SAMPLE_DATE).map((m) => m.personId));
+    for (const party of base.parties) {
+      const inParty = base.partyMemberships.some(
+        (pm) => pm.partyId === party.id && pm.to === null && shuNow.has(pm.personId),
+      );
+      expect(changed(`party:${party.id}`)).toBe(inParty);
+    }
+    // 衆議院の議員がいない党のページは変わらない（サンプルにはないので、1つの党から衆議院の人を除いて確かめる）
+    const target = base.parties[0]?.id ?? "";
+    const strip = (x: Dataset): Dataset => ({
+      ...x,
+      partyMemberships: x.partyMemberships.filter(
+        (pm) => pm.partyId !== target || !shuNow.has(pm.personId),
+      ),
+    });
+    expect(JSON.stringify(pageDataEntries(strip(ds), SAMPLE_DATE).get(`party:${target}`))).toBe(
+      JSON.stringify(pageDataEntries(strip(base), SAMPLE_DATE).get(`party:${target}`)),
+    );
+    for (const p of base.people) {
+      const latest = base.memberships
+        .filter((m) => m.personId === p.id)
+        .sort((a, b) => (a.from < b.from ? 1 : -1))[0];
+      // 在職が続いている衆議院の議員だけ。元議員と参議院の議員のページは変わらない
+      expect(changed(`member:${p.id}`)).toBe(latest?.chamberId === SHU && latest.to === null);
+    }
+    expect(base.people.some((p) => !changed(`member:${p.id}`) && !shuNow.has(p.id))).toBe(true);
+    // 変わらない：参議院のページ、選挙の結果、郵便番号
+    for (const k of keys.filter((x) => !x.startsWith("member:") && !x.startsWith("party:"))) {
+      if (k.includes("sangiin") || k.startsWith("election") || k === "postal")
+        expect(changed(k)).toBe(false);
+    }
+  });
+
+  it("移った人のいる解散：会派・都道府県・地図の中身に、移った人が解散の日の会派で入る", () => {
+    const { ds, moved } = dissolvedSample();
+    const entries = pageDataEntries(ds, SAMPLE_DATE);
+    const factionId = moved.affiliations.at(-1)?.value?.factionId ?? "";
+    const faction = entries.get(`faction:${factionId}`) as { members: { personId: string }[] };
+    expect(faction.members.map((m) => m.personId)).toContain(moved.personId);
+    const district = ds.districts.find((d) => d.id === moved.districtId.value);
+    const pref = entries.get(`prefecture:${district?.prefCodes[0]}`) as {
+      districts: { id: string; members: { personId: string; factionId: string | null }[] }[];
+    };
+    expect(pref.districts.find((d) => d.id === district?.id)?.members).toContainEqual(
+      expect.objectContaining({ personId: moved.personId, factionId }),
+    );
+    const map = entries.get("map") as {
+      prefectures: { smdMembers: { districtId: string; member: { personId: string } | null }[] }[];
+    };
+    const square = map.prefectures
+      .flatMap((p) => p.smdMembers)
+      .find((x) => x.districtId === district?.id);
+    expect(square?.member?.personId).toBe(moved.personId);
   });
 
   it("院のページの議員は、解散の日の議員（解散の日で在職を終えた人を含む）", () => {

@@ -241,7 +241,9 @@ for (const chamber of data.chambers) {
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);
-    const dissolved = dissolvedLine(chamber);
+    // 左の欄は狭く、人数の説明が2行になるレンズもあるので、1行に収まる短い文にする（院の名前は上に書いてある）
+    const dissolvedOn = data.dissolutionOf(chamber)?.date;
+    const dissolved = dissolvedOn ? `${formatDate(dissolvedOn)}に解散したときの議員` : null;
     jobs.push({
       file: urls.ogLens(chamber, lens).slice(1),
       element: frame(

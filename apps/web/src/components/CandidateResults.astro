@@ -8,7 +8,14 @@
  */
 import type { CandidateResult, District, Election } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
-import { districtById, get, personById, resolveSource } from "../lib/data.ts";
+import {
+  chamberById,
+  dissolutionOf,
+  districtById,
+  get,
+  personById,
+  resolveSource,
+} from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
 import { preliminaryNote } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
@@ -23,6 +30,10 @@ interface Props {
   partial?: boolean;
 }
 const { district, election, results, c, embedded = false, partial = false } = Astro.props;
+// 解散中の院は、記録している「いまの議員」が、解散したときの議員（決定事項47②）
+const nowMembers = dissolutionOf(get(chamberById, district.chamberId))
+  ? "解散したときの議員"
+  : "いまの議員";
 const single = district.kind === "single-member";
 const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
 const fmtVotes = (n: number) =>
@@ -56,7 +67,7 @@ const Wrapper = embedded ? "div" : "section";
     )
   }
   <p class="small sub lead">
-    {formatDate(election.date)}執行。{single ? (partial ? "当選人・比例代表で当選した落選者と、いまの議員を、得票の多い順に並べています。" : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}{preliminary}
+    {formatDate(election.date)}執行。{single ? (partial ? `当選人・比例代表で当選した落選者と、${nowMembers}を、得票の多い順に並べています。` : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}{preliminary}
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>
@@ -132,7 +143,7 @@ const Wrapper = embedded ? "div" : "section";
   </div>
   <ul class="small sub notes">
     <li>届出の名前は、立候補の届出のとおりです（ひらがなの通称を含みます）。年齢・職業は載せていません。</li>
-    {single && partial && <li>過去の回は、当選人・比例代表で当選した落選者と、いまの議員として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
+    {single && partial && <li>過去の回は、当選人・比例代表で当選した落選者と、{nowMembers}として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
     {single && <li>新前元は、総務省の資料の区分（新人・前職・元職）です。</li>}
     {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
     {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}

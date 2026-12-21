@@ -3,7 +3,15 @@ import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DissolutionNotice from "../../components/DissolutionNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import PostalLookup from "../../islands/PostalLookup.tsx";
-import { districtById, ds, get, isSample, refDate, shugiin } from "../../lib/data.ts";
+import {
+  dissolutionOf,
+  districtById,
+  ds,
+  get,
+  isSample,
+  refDate,
+  shugiin,
+} from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
 import { formatPostal } from "../../lib/postal-lookup.ts";
 import { shareTitle } from "../../lib/share.ts";
@@ -39,6 +47,10 @@ const placeholderPostal = isSample
 const placeholder = placeholderPostal ? `例：${formatPostal(placeholderPostal)}` : undefined;
 
 const title = "郵便番号から、あなたの代表を調べる｜議会レンズ";
+// 解散中は「現職」と書かない（決定事項47②）
+const membersText = dissolutionOf(shugiin)
+  ? `議員（${shugiin.name}は解散したときの議員）`
+  : "現職議員";
 // わたしの代表カード（決定事項46）に入れる文。共有の文は、ほかのページと同じく題名・URL・ハッシュタグだけ（決定事項42）
 const card = {
   siteName: siteConfig.name,
@@ -52,13 +64,13 @@ const card = {
 
 <EntityPage
   title={title}
-  description="郵便番号を入れると、その地域の衆議院小選挙区・比例代表ブロック・参議院選挙区と現職議員を表示します。入力した番号はどこにも送信しません。"
+  description={`郵便番号を入れると、その地域の衆議院小選挙区・比例代表ブロック・参議院選挙区と${membersText}を表示します。入力した番号はどこにも送信しません。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "地元の代表", href: urls.area() },
   ]}
   heading="地元の代表を調べる"
-  lead="郵便番号から、衆議院の小選挙区・比例代表ブロックと参議院の選挙区、その現職議員を表示します。"
+  lead={`郵便番号から、衆議院の小選挙区・比例代表ブロックと参議院の選挙区、その${membersText}を表示します。`}
 >
   <DissolutionNotice chamber={shugiin} kind="mixed" />
   <section class="card">

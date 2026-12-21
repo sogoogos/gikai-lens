@@ -25,6 +25,11 @@ export function dissolutionText(
   return `${head}解散したときの議員で、候補者の一覧ではありません。`;
 }
 
+/** 解散中にほかの院の議員になった人の役職を載せていないことの断り（委員会と院の役職を出すところ） */
+export function movedRolesText(chamberName: string, count: number): string {
+  return `解散のあいだにほかの院の議員になった${count}人の、${chamberName}の委員会と役職は載せていません。`;
+}
+
 /** わたしの代表カード（決定事項46）に、解散中の院の議員を入れないことの説明（画面と画像に書く） */
 export function dissolvedCardText(chamberName: string, date: string): string {
   return `${chamberName}は${formatDate(date)}に解散したので、${chamberName}の議員（解散したときの議員）はこの画像に入れていません。`;
