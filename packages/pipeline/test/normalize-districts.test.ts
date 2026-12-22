@@ -160,8 +160,12 @@ describe("法令のその部分が今の内容になった改正", () => {
     expect(one.since.law_revision_id).toBe("b");
     expect(one.waiting.map((x) => x.law_revision_id)).toEqual(["c"]);
     expect(one.upcoming.map((x) => x.law_revision_id)).toEqual(["e"]);
-    // 内容を変えていない改正（d）の登録では、版を替えない
-    expect((await contentInUse(revisions, load, waiting("d"))).content).toBe("X");
+    // 内容を変えていない改正（d）の登録は、誤りなので止める
+    await expect(contentInUse(revisions, load, waiting("d"))).rejects.toThrow("登録を外す");
+    // 待ちの改正（b）のあとに、同じ部分を変える改正（c）が施行されたら、c も待ちにするまで止める
+    await expect(contentInUse(revisions, load, waiting("b"))).rejects.toThrow(
+      "改正法b（架空b号）の前の版に戻れない。あとから施行された 改正法c（架空c号）も",
+    );
     // 待ちが重なっていれば、どちらより前の版まで戻る
     const two = await contentInUse(revisions, load, waiting("b", "c"));
     expect(two.content).toBe("X");

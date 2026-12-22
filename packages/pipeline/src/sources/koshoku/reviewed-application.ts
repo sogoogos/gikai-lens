@@ -23,21 +23,33 @@ export interface Application {
 }
 
 /** 施行されたが、まだ使われていない改正 */
-export interface Waiting {
+export type Waiting = {
   waiting: true;
-  /** 初めて使われる選挙の院（その院の選挙の結果が新しく出たら知らせる）。日付で決まるなら null */
-  chamberId: "kokkai-shugiin" | "kokkai-sangiin" | null;
-  /** 日付で決まるなら、使われ始める日。選挙からなら null */
-  from: string | null;
   /** 根拠（附則の条項と、いつから使われるか） */
   note: string;
-}
+} & (
+  | {
+      /** 初めて使われる選挙の院（その院の選挙の結果が新しく出たら知らせる） */
+      chamberId: "kokkai-shugiin" | "kokkai-sangiin";
+      from: null;
+    }
+  | {
+      chamberId: null;
+      /** 日付で決まるなら、使われ始める日 */
+      from: string;
+    }
+);
+
+/**
+ * 改正法ごとの登録。参議院の比例代表の議員数（nationalPr）は、定数（sangiinSeats）と同じ第四条第二項にあり、
+ * 片方だけを前の版にはできないので、待ちは sangiinSeats にだけ書く
+ */
+type Registrations = Partial<Record<Exclude<LawPart, "nationalPr">, Application | Waiting>> & {
+  nationalPr?: Application;
+};
 
 /** 改正法の番号（e-Gov 法令 API の amendment_law_num）→ 部分 → 使われ始めた日 */
-export const REVIEWED_APPLICATIONS: Record<
-  string,
-  Partial<Record<LawPart, Application | Waiting>>
-> = {
+export const REVIEWED_APPLICATIONS: Record<string, Registrations> = {
   // 附則第三条第一項：一部施行日（2017-07-16）以後初めてその期日を公示される総選挙から（公示 2017-10-10）
   平成二十八年法律第四十九号: {
     shugiinSeats: {

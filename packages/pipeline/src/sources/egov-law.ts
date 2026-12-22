@@ -136,6 +136,19 @@ export async function contentInUse(
     list = [{ ...before, current_revision_status: "CurrentEnforced" }, ...older];
     now = await contentSince(list, load);
   }
+  // 待ちの改正のあとに、同じ部分を変える別の改正が施行されると、さかのぼりがそこで止まり、待ちの改正の内容が入った版を
+  // 使ってしまう。選挙の前に新しい区割りを載せないよう、戻れていない待ちの改正があれば止める
+  const reverted = new Set(waiting.map((w) => w.amendment_law_num));
+  const buried = revisions.find(
+    (r) =>
+      r.current_revision_status !== "UnEnforced" &&
+      isWaiting(r.amendment_law_num) &&
+      !reverted.has(r.amendment_law_num),
+  );
+  if (buried)
+    throw new Error(
+      `「待ち」で登録した ${buried.amendment_law_title}（${buried.amendment_law_num}）の前の版に戻れない。あとから施行された ${now.since.amendment_law_title}（${now.since.amendment_law_num}）も同じ部分を変えているなら、その改正も「待ち」で登録する。この部分を変えていない改正なら、登録を外す`,
+    );
   const current = list.find((r) => r.current_revision_status === "CurrentEnforced");
   return {
     since: now.since,

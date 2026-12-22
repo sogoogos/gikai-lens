@@ -348,7 +348,8 @@ const sinceOf = async <T>(
   // 施行前の版が読めなくても、いつの改正で今の内容になったかには関係しない
   const unreadable = r.unreadable.filter((u) => !r.upcoming.includes(u));
   const base = applied(label, law, part, unreadable);
-  const [next] = waitingLaws.filter((w) => w.label === label);
+  // 待ちが重なっていれば、次に使われる（いちばん古い）改正
+  const next = waitingLaws.filter((w) => w.label === label).at(-1);
   // 出典の法令のページは施行中の版なので、1つ前の版を使っていることを注記に書く
   const result: Since = {
     ...law,
