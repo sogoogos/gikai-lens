@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
-import type { FundReport } from "@gikai-lens/schema";
+import { FundReport } from "@gikai-lens/schema";
 import { describe, expect, it, vi } from "vitest";
 import {
   buildFundReports,
@@ -559,6 +559,57 @@ describe("報告書を読んで記録する", () => {
     } finally {
       grid = GRID;
     }
+  });
+
+  it("同じ実行の中で「別・同じ・別・同じ」なら、同じ PDF の2つだけを取り下げ、別の2つは記録する", async () => {
+    const four = ds.politicalOrganizations.slice(0, 4);
+    const ids = new Set(four.map((o) => o.personId));
+    const twins = new Set([four[1]?.id, four[3]?.id]);
+    const urlOf = (orgId: string) =>
+      twins.has(orgId) ? "https://a.example/same.pdf" : `https://a.example/${orgId}.pdf`;
+    const each: FundsOffice = {
+      ...office({ kind: "found", pdfUrl: PDF_URL, source }),
+      locate: async (o) => ({
+        kind: "found",
+        pdfUrl: urlOf(o.id),
+        source: { ...source, id: `src-pref-fund-report-2025-${o.personId}` },
+      }),
+    };
+    // PDF の中身は URL ごとに違う
+    const byUrl = new PoliteFetcher({
+      retries: 0,
+      minIntervalMs: 0,
+      fetchImpl: (async (u: string) =>
+        new Response(new TextEncoder().encode(String(u)))) as unknown as typeof fetch,
+    });
+    const fresh = { ...ds, fundReports: ds.fundReports.filter((x) => !ids.has(x.personId)) };
+    const r = await buildFundReports(fresh, context({ office: each, fetcher: byUrl, only: ids }));
+    const [a, b, c, d] = four.map((o) => o.personId);
+    expect(r.logs.map((l) => [l.personId, l.status])).toEqual([
+      [a, "ok"],
+      [b, "error"],
+      [c, "ok"],
+      [d, "error"],
+    ]);
+    expect(r.reports.map((x) => x.personId)).toEqual([a, c]);
+    expect(r.sources.map((s) => s.id)).toEqual([a, c].map((p) => `src-pref-fund-report-2025-${p}`));
+  });
+
+  it("記録の項目の並びはスキーマと同じ（違うと、次にデータを書き出す PR に、中身は同じでも並びだけの差分が出る）", async () => {
+    const found = { kind: "found" as const, pdfUrl: PDF_URL, source };
+    const wrong = { ...READ, expenditureTotal: 1, corrections: ["summary.incomeTotal"] };
+    const runs = [
+      await buildFundReports(ds, context({ office: office(found) })),
+      await buildFundReports(ds, context({ office: office(found), client: answering(wrong) })),
+      await buildFundReports(
+        ds,
+        context({ office: office({ kind: "absent", status: "not-collected", source, note: "x" }) }),
+      ),
+    ];
+    const reports = runs.flatMap((r) => r.reports);
+    expect(reports.map((r) => r.status)).toEqual(["ok", "mismatch", "not-collected"]);
+    expect(reports[1]).toHaveProperty("corrections");
+    for (const r of reports) expect(JSON.stringify(r)).toBe(JSON.stringify(FundReport.parse(r)));
   });
 
   it("団体ごとの使用量を記録に残す", async () => {

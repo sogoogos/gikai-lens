@@ -178,7 +178,16 @@ export function prefectureOffice(args: {
         throw new Error(`都道府県届出ではない団体：${org.id}`);
       const code = org.filedWith.prefCode;
       const publisher = publisherOf(code);
-      const common = { publisher, licenseId: "prefecture" as const };
+      // 出典の項目の並びはスキーマと同じにする（publisher は retrievedAt の前。違うと、次にデータを書き出す PR に、
+      // 中身は同じでも並びだけの差分が出る）
+      const sourceOf = (s: Pick<Source, "id" | "url" | "title" | "retrievedAt">): Source => ({
+        id: s.id,
+        url: s.url,
+        title: s.title,
+        publisher,
+        retrievedAt: s.retrievedAt,
+        licenseId: "prefecture",
+      });
       const stop = blocked.get(code);
       const manual = stop && args.manualDir ? join(args.manualDir, `${org.personId}.pdf`) : null;
       if (stop && manual && existsSync(manual)) {
@@ -201,13 +210,12 @@ export function prefectureOffice(args: {
           pdfUrl: stop.url,
           localPath: manual,
           notLinked: true,
-          source: {
+          source: sourceOf({
             id: `src-pref-fund-report-${year}-${org.personId}`,
             url: stop.url,
             title: `${org.name} 収支報告書（${yearText}。${where}に掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
             retrievedAt: saved,
-            ...common,
-          },
+          }),
           note: "運営者が保存した PDF を読んだ。",
         };
       }
@@ -215,13 +223,12 @@ export function prefectureOffice(args: {
         return {
           kind: "absent",
           status: "not-collected",
-          source: {
+          source: sourceOf({
             id: `src-pref-fund-reports-${year}-${code}`,
             url: stop.url,
             title: `${prefName.get(code) ?? code}のサイト（収支報告書は${publisher}が公表）`,
             retrievedAt: stop.checkedOn,
-            ...common,
-          },
+          }),
           note: stop.reason,
         };
       const site = sites.get(code);
@@ -258,14 +265,13 @@ export function prefectureOffice(args: {
         return {
           kind: "absent",
           status: "not-found",
-          source: {
+          source: sourceOf({
             // 団体ごとに、確かめたページが違うことがある
             id: `src-pref-fund-reports-${year}-${code}-${org.personId}`,
             url: site.cite.to === "top" ? site.cite.url : known.page,
             title: `${pageName || "収支報告書の公表の一覧"}（${yearText}）`,
             retrievedAt: args.today,
-            ...common,
-          },
+          }),
           note: `${publisher}の${yearText}の公表の一覧に、この団体の報告書が見つからない`,
         };
       }
@@ -280,7 +286,7 @@ export function prefectureOffice(args: {
       return {
         kind: "found",
         pdfUrl: row.pdfUrl,
-        source: {
+        source: sourceOf({
           id: `src-pref-fund-report-${year}-${org.personId}`,
           url:
             site.cite.to === "pdf"
@@ -290,8 +296,7 @@ export function prefectureOffice(args: {
                 : site.cite.url,
           title: `${org.name} 収支報告書（${yearText}${row.correction ? `。${row.correction}` : ""}${where}）`,
           retrievedAt: args.today,
-          ...common,
-        },
+        }),
         ...(site.cite.to === "pdf" ? {} : { notLinked: true as const }),
         note: row.correction ? `一覧に「${row.correction}」とある。` : "",
       };

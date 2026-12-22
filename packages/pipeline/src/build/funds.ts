@@ -335,8 +335,8 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
   const reports: FundReport[] = [];
   const sources: Source[] = [];
   const logs: FundLog[] = [];
-  /** この実行で読んだ PDF のハッシュ → 先に読んだ人（取り下げた分も残す） */
-  const seen = new Map<string, string>();
+  /** この実行で読んだ PDF のハッシュ → 先に読んだ団体（取り下げた分も残す） */
+  const seen = new Map<string, { orgId: string; personId: string }>();
   const sameAs = (personId: string) =>
     `ほかの議員（${personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
@@ -365,8 +365,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       orgId: org.id,
       personId: org.personId,
       year: office.year,
-      checkedOn: ctx.today,
     };
+    // 記録の項目の並びはスキーマと同じにする（checkedOn は最後。違うと、次にデータを書き出す PR に、中身は同じでも
+    // 並びだけの差分が出る）
+    const checkedOn = ctx.today;
     let hit: LocatedReport;
     try {
       hit = await office.locate(org, personName);
@@ -380,7 +382,13 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       continue;
     }
     if (hit.kind === "absent") {
-      reports.push({ ...base, status: hit.status, sourceId: hit.source.id, note: hit.note });
+      reports.push({
+        ...base,
+        status: hit.status,
+        sourceId: hit.source.id,
+        note: hit.note,
+        checkedOn,
+      });
       if (!sources.some((x) => x.id === hit.source.id)) sources.push(hit.source);
       log({ status: hit.status, detail: hit.note });
       continue;
@@ -407,13 +415,13 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       // ほかの団体の報告書と同じ PDF なら、取り違え（運営者が保存した PDF の名前の付け違い、一覧の団体名の取り違えなど）
       const before = ds.fundReports.find((r) => r.orgId !== org.id && r.pdf?.sha256 === digest);
       const first = seen.get(digest);
-      if (first === undefined) seen.set(digest, org.personId);
+      if (first === undefined) seen.set(digest, { orgId: org.id, personId: org.personId });
       else {
         // この実行で先に読んだ団体と同じなら、どちらが取り違えか分からないので、先のほうも記録せずに取り下げる
         // （取り下げたあとも seen に残すので、3つ目からも止まる）
-        // 先のほうがページを見分けられずに「合わない」で止まったときは、記録に PDF の情報がないので、人で探す
+        // 先のほうがページを見分けられずに「合わない」で止まったときは、記録に PDF の情報がないので、団体で探す
         // （この実行の記録は、1つの団体に1つだけ）
-        const earlier = reports.findIndex((r) => r.personId === first);
+        const earlier = reports.findIndex((r) => r.orgId === first.orgId);
         const withdrawn = reports[earlier];
         if (withdrawn) {
           reports.splice(earlier, 1);
@@ -421,7 +429,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           const at = sources.findIndex((s) => s.id === withdrawn.sourceId);
           if (at >= 0 && !used.has(withdrawn.sourceId)) sources.splice(at, 1);
           const entry = logs.find(
-            (l) => l.personId === first && (l.status === "ok" || l.status === "mismatch"),
+            (l) => l.personId === first.personId && (l.status === "ok" || l.status === "mismatch"),
           );
           if (entry) {
             entry.status = "error";
@@ -430,7 +438,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           }
         }
       }
-      const other = before?.personId ?? first;
+      const other = before?.personId ?? first?.personId;
       if (other !== undefined) throw new Error(sameAs(other));
       const pages = await pageCount(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
@@ -463,9 +471,10 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           ...base,
           status: "mismatch",
           sourceId,
-          note,
           ...(info ? { pdf: info } : {}),
           ...extra,
+          note,
+          checkedOn,
         });
         sources.push(source);
         log({
@@ -536,7 +545,15 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       const corrections = value.corrections.length > 0 ? { corrections: value.corrections } : {};
       if (check.ok && check.sections) {
         const values = valuesOf(value, check.sections);
-        reports.push({ ...base, status: "ok", sourceId, pdf: pdfInfo, values, ...corrections });
+        reports.push({
+          ...base,
+          status: "ok",
+          sourceId,
+          pdf: pdfInfo,
+          values,
+          ...corrections,
+          checkedOn,
+        });
         sources.push(source);
         log({ status: "ok", detail: where(), values, ...corrections, usage: u });
       } else {
