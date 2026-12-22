@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { District, Election, Membership, Role } from "@gikai-lens/schema";
@@ -716,11 +716,16 @@ describe("議員プロフィールを取得し直す日", () => {
 
   it("マージ前の夜間のデータは、出典と役職のファイルだけを読む（ほかのファイルがなくても読める）", async () => {
     const dir = await mkdtemp(join(tmpdir(), "pending-"));
-    await writeFile(join(dir, "sources.json"), "[]");
-    await writeFile(join(dir, "roles.json"), "[]");
-    await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });
-    await writeFile(join(dir, "roles.json"), '[{"kind":1}]');
-    await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
+    // 一時フォルダは、確かめが落ちても消す
+    try {
+      await writeFile(join(dir, "sources.json"), "[]");
+      await writeFile(join(dir, "roles.json"), "[]");
+      await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });
+      await writeFile(join(dir, "roles.json"), '[{"kind":1}]');
+      await expect(readPendingNightly(dir)).rejects.toThrow("roles.json の形が違う");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it("取得しない日も、前回のデータの「当選した回」で作り、出典の中身のハッシュが取得した日と同じになる（決定事項35・39）", () => {
