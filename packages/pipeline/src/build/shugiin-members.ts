@@ -294,6 +294,9 @@ export async function buildShugiinMembersFromSite(
     const faction = aff ? prevFactions.get(aff.factionId) : undefined;
     const election = ms?.electionId ? electionById.get(ms.electionId) : undefined;
     if (!ms || !src?.raw || !faction || !election) return null;
+    // 総選挙のあと一覧だけで作った在職（当選した回がない）は、個別のページができた晩に、全員分を読み直して埋める。
+    // 出典に残っている議員プロフィールは解散の前のものなので、使い回さない（決定事項47④）
+    if (!ms.electedIn) return null;
     const same =
       src.url === m.profileUrl &&
       factionMatches(faction, m.factionShort) &&

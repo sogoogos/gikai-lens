@@ -89,6 +89,9 @@ export interface ShugiinMembersInput {
   noticePeople?: Person[];
 }
 
+/** 一覧だけで載せた議員の、当選の方法が推定であることの書き方（注記の中。個別のページができた晩に、これで見分ける） */
+const GUESSED = "とみられる";
+
 /** 切り替える晩に、当選回数が合わず別の人にしてよい人数（超えたら切り替えない。2026-12-22 決定） */
 export const MAX_MISMATCHED_AT_SWITCH = 5;
 
@@ -522,28 +525,58 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     return affiliations;
   };
 
+  /** いまの衆議院議員ではない人の、衆議院での最後の在職 */
+  const formerTerms = () =>
+    input.prev.people.flatMap((p) => {
+      const ms = lastMembershipIn(p.id, chamberId);
+      return ms && ms.to !== null ? [ms] : [];
+    });
+  /**
+   * 任期の途中に、リンクのない行で新しく載った議員の当選の方法（2026-12-22 決定）。任期の途中に議員になる道は、
+   * 比例代表なら繰上当選、小選挙区なら補欠選挙とみて、推定であることを注記する。個別のページができた晩に確かめて書き直す
+   */
+  const midTermVia = (
+    m: ListedMember,
+    election: Election,
+    listSourceId: string,
+    seen: { label: string },
+  ): Membership["electedVia"] => {
+    const pr = m.district.kind === "pr-block";
+    return {
+      value: pr ? "pr-replacement" : "district",
+      sourceId: listSourceId,
+      note: `${pr ? "繰上当選" : "補欠選挙で当選"}${GUESSED}（${election.name}の後の任期の途中に、${pr ? "比例代表" : "小選挙区"}の議員として議員一覧に載ったため。議員個人のページができしだい確かめる）。在職の始まりの日は、議員になった日ではなく、衆議院の議員一覧（${seen.label}）で確かめた日`,
+    };
+  };
+
   /**
    * 一覧の行にリンクがない議員（総選挙のあと、個別のページができるまで）を、一覧だけで作る（決定事項47④）。
    * 生年が分からないので、解散したときの議員と同じ人かは、ふりがなが同じで、当選回数が前の回数＋1かで決める。
    * 同じ人なら生年・元官僚などを前の記録（前の議員プロフィールの出典ごと）から引き継ぎ、新しい人は「準備中」にする
-   * （個別のページができた晩に埋める）。当選した回は書かない（準備中）
+   * （個別のページができた晩に埋める）。当選した回は書かない（準備中）。
+   * midTerm は、切り替えたあと、個別のページができるまでに入った議員（繰上当選・補欠選挙）。前の在職と突き合わせる相手は、
+   * 氏名も同じ元議員にする
    */
   const listOnly = (
     m: ListedMember,
     election: Election,
     listSourceId: string,
     seen: { date: string; label: string },
+    midTerm = false,
   ) => {
-    const sameKana = atDissolution.flatMap((ms) => {
+    const sameKana = (midTerm ? formerTerms() : atDissolution).flatMap((ms) => {
       const p = prevPeopleById.get(ms.personId);
-      return p && p.nameKana.value === m.nameKana ? [{ ms, p }] : [];
+      return p && p.nameKana.value === m.nameKana && (!midTerm || p.name.value === m.name)
+        ? [{ ms, p }]
+        : [];
     });
+    const before = midTerm ? "元衆議院議員" : "解散したときの議員";
     const fits = sameKana.filter(
       ({ ms }) => ms.timesElected.value !== null && ms.timesElected.value + 1 === m.timesElected,
     );
     if (fits.length > 1) {
       problems.push(
-        `解散したときの議員に、ふりがなが同じで当選回数が前の回数＋1の人が複数いて、見分けられない：${m.name}（${fits.map(({ p }) => p.id).join("、")}）`,
+        `${before}に、ふりがなが同じで当選回数が前の回数＋1の人が複数いて、見分けられない：${m.name}（${fits.map(({ p }) => p.id).join("、")}）`,
       );
       return;
     }
@@ -588,7 +621,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       for (const { ms, p } of sameKana) {
         mismatched.push(where);
         notes.push(
-          `${where}は、解散したときの議員 ${p.name.value}（${p.id}）とふりがなが同じだが、当選回数が合わない（解散したとき ${ms.timesElected.value ?? "データなし"}回、今回 ${m.timesElected}回）ので、別の人として新しい ID を付けた。個別のページができたら、生年で確かめる`,
+          `${where}は、${before} ${p.name.value}（${p.id}）とふりがなが同じだが、当選回数が合わない（${midTerm ? "前の在職" : "解散したとき"} ${ms.timesElected.value ?? "データなし"}回、今回 ${m.timesElected}回）ので、別の人として新しい ID を付けた。個別のページができたら、生年で確かめる`,
         );
       }
       // 解散したときの議員のほか（参議院議員・元議員など）に、同じふりがなの人がいれば知らせる（突き合わせには使わない）
@@ -596,7 +629,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       for (const p of input.noticePeople ?? [])
         if (p.nameKana.value === m.nameKana && !atDissolutionIds.has(p.id))
           notes.push(
-            `${where}は、前のデータの ${p.name.value}（${p.id}。参議院議員や元議員など）とふりがなが同じだが、個別のページがなく生年で確かめられないので、別の人として新しい ID を付けた${m.councillorTimesElected ? `（一覧に、参議院議員として${m.councillorTimesElected}回当選とある）` : ""}。同じ人なら、この Pull Request はマージせずに、個別のページができるのを待つ（できた晩に、生年で同じ人につながる）`,
+            `${where}は、前のデータの ${p.name.value}（${p.id}。参議院議員や元議員など）とふりがなが同じだが、個別のページがなく生年で確かめられないので、別の人として新しい ID を付けた${m.councillorTimesElected ? `（一覧に、参議院議員として${m.councillorTimesElected}回当選とある）` : ""}。同じ人だと分かっていれば、この Pull Request はマージしない（マージすると、同じ人に2つの ID が付く）。分からなければ、個別のページができた晩に生年で確かめて、同じ人なら知らせる`,
           );
     }
     const { faction, did } = factionAndDistrict(m, where);
@@ -627,14 +660,14 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       id: membershipId(id, chamberId, input.prev.memberships),
       personId: id,
       chamberId,
-      electionId: election.id,
-      from: election.date,
+      ...(midTerm
+        ? { electionId: m.district.kind === "pr-block" ? election.id : null, from: seen.date }
+        : { electionId: election.id, from: election.date }),
       to: null,
       districtId: { value: did, sourceId: listSourceId },
-      electedVia: {
-        value: m.district.kind === "pr-block" ? "pr" : "district",
-        sourceId: listSourceId,
-      },
+      electedVia: midTerm
+        ? midTermVia(m, election, listSourceId, seen)
+        : { value: m.district.kind === "pr-block" ? "pr" : "district", sourceId: listSourceId },
       timesElected: timesOf(m, listSourceId),
       affiliations: faction ? [newAffiliation(faction, listSourceId, seen)] : [],
     });
@@ -651,6 +684,17 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       .filter((x) => x.chamberId === chamberId && x.to === null)
       .map((x) => [x.personId, x]),
   );
+  /**
+   * 総選挙のあと、個別のページができるまでのあいだなら、その総選挙。いまの議員に、当選した回のない在職（一覧だけで
+   * 作ったもの）があるかで決める。ふだんの晩に、新しい人の行のリンクだけが落ちていたら、作らずに止める
+   */
+  const listOnlyTerm =
+    input.elections
+      .filter((e) => e.chamberId === chamberId && e.kind === "general" && e.date <= asOf)
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .find((e) =>
+        [...prevCurrentMs.values()].some((x) => x.electionId === e.id && !x.electedIn),
+      ) ?? null;
   const continueWithoutProfile = (
     m: ListedMember,
     listSourceId: string,
@@ -664,9 +708,19 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     );
     const p = hits[0];
     const ms = p ? prevCurrentMs.get(p.id) : undefined;
+    if (hits.length === 0 && listOnlyTerm) {
+      const count = people.length;
+      listOnly(m, listOnlyTerm, listSourceId, seen, true);
+      const added = people[count];
+      if (!added) return;
+      notes.push(
+        `${m.name}（${added.id}）が、個別のページがまだないあいだに議員一覧に新しく載ったので、一覧だけで載せた（${m.district.kind === "pr-block" ? "比例代表なので繰上当選" : "小選挙区なので補欠選挙で当選"}とみた）`,
+      );
+      return;
+    }
     if (hits.length !== 1 || !p || !ms) {
       problems.push(
-        `一覧の行に議員プロフィールへのリンクがなく、${hits.length > 1 ? "前回のいまの議員に、氏名・ふりがな・当選回数が同じ人が複数いる" : "前回のいまの議員に、氏名・ふりがな・当選回数が同じ人がいない"}：${m.name}（一覧だけで新しい議員を作るのは、総選挙のあとに議員を切り替えるときだけ）`,
+        `一覧の行に議員プロフィールへのリンクがなく、${hits.length > 1 ? "前回のいまの議員に、氏名・ふりがな・当選回数が同じ人が複数いる" : "前回のいまの議員に、氏名・ふりがな・当選回数が同じ人がいない"}：${m.name}（一覧だけで新しい議員を作るのは、総選挙のあと、個別のページができるまでのあいだだけ）`,
       );
       return;
     }
@@ -728,7 +782,32 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     }
     const f = prof.parsed;
     const birth = acceptedBirth(f);
-    const match = matchPerson(input.prev.people, m.nameKana, birth);
+    // 前回のいまの議員に、氏名・ふりがな・当選回数が同じ人が1人だけいれば、その人（生年が準備中の人と、生年まで同じ
+    // 元議員の両方に当たっても、いまの議員の ID と URL を変えない）
+    const serving = switchedTo
+      ? []
+      : input.prev.people.filter(
+          (p) =>
+            p.name.value === m.name &&
+            p.nameKana.value === m.nameKana &&
+            prevCurrentMs.get(p.id)?.timesElected.value === m.timesElected &&
+            compatibleDates(p.birthDate.value, birth),
+        );
+    const [same] = serving;
+    const match =
+      same && serving.length === 1
+        ? { person: same, ambiguous: false }
+        : matchPerson(input.prev.people, m.nameKana, birth);
+    if (birth !== null && match.person?.birthDate.pending)
+      for (const p of input.noticePeople ?? [])
+        if (
+          p.id !== match.person.id &&
+          p.nameKana.value === m.nameKana &&
+          p.birthDate.value === birth
+        )
+          notes.push(
+            `個別のページができて生年が分かった ${m.name}（${match.person.id}）は、前からいる ${p.name.value}（${p.id}）と、ふりがなと生年が同じ。同じ人に2つの ID が付いているおそれがある。同じ人なら、マージせずに、docs/data-pipeline.md の「在職が終わった議員」にある、ID を1つにまとめる手順で直す。別の人なら、そのままマージしてよい`,
+          );
     if (match.ambiguous)
       problems.push(`前回のデータに、ふりがなと生年が同じで見分けられない人が複数いる：${m.name}`);
     const prev = match.person;
@@ -887,7 +966,17 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
                   sourceId: profileSourceId,
                 },
               };
-    if (prevMs && prevMs.electionId !== placed.electionId)
+    // 一覧だけで載せたときに推定した当選の方法（midTermVia）は、個別のページの記載で書き直す
+    const guessed = !prevMs?.electedIn && prevMs?.electedVia.note?.includes(GUESSED);
+    if (
+      guessed &&
+      (prevMs?.electionId !== placed.electionId ||
+        prevMs.electedVia.value !== placed.electedVia.value)
+    )
+      notes.push(
+        `${where}の当選の方法を、一覧だけで載せたときの推定から、議員プロフィールの記載（${lastTerm ? `第${lastTerm.term}回、${{ general: "総選挙", "by-election": "補欠選挙", replacement: "繰上当選" }[lastTerm.via]}` : "記載なし"}）に直した`,
+      );
+    else if (prevMs && prevMs.electionId !== placed.electionId)
       problems.push(
         `最後に当選した総選挙が前回（${prevMs.electionId}）から変わった：${where}（在職の切り替えはまだ作っていない）`,
       );
