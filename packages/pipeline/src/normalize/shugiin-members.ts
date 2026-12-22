@@ -525,6 +525,14 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
         return;
       }
       prev = moved[0];
+      // 前回のデータで、まだ参議院のいまの議員（参議院の一覧から外れるのが遅れている）なら、同じ人が両院の議員に
+      // なってしまうので止める（衆議院だけ前回のまま進み、参議院の一覧から外れた晩に切り替わる）
+      if (prev && lastMembershipIn(prev.id, CHAMBER_IDS.sangiin)?.to === null) {
+        problems.push(
+          `${m.name}（${prev.id}）は、参議院から移った人とみられるが、前回のデータではまだ参議院のいまの議員なので、つながない（参議院の一覧から外れた晩に、同じ ID につなぐ）`,
+        );
+        return;
+      }
       if (prev)
         notes.push(
           `${m.name}（${prev.id}）は、参議院議員だった ${prev.name.value}（${prev.id}）と、氏名・ふりがなと参議院での当選回数（${councillorTimes}回）が同じなので、参議院から移った同じ人とみて、同じ ID につないだ。別の人なら、この Pull Request はマージしない`,

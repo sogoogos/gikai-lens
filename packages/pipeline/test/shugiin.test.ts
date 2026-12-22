@@ -1402,7 +1402,7 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
   });
 
   it("参議院から移った人は、氏名・ふりがなと参議院での当選回数が同じなら、同じ ID につなぐ（2026-12-22 決定）", () => {
-    const night = (councillorTimes: number) => {
+    const night = (councillorTimes: number, sangiinTo: string | null = "2027-01-10") => {
       const { next } = switchNight();
       const p1 = next.prev.people.find((p) => p.id === "m1");
       const ms1 = next.prev.memberships.find((m) => m.personId === "m1");
@@ -1422,8 +1422,8 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
         personId: "m8",
         chamberId: "kokkai-sangiin",
         from: "2022-07-10",
-        to: "2027-01-10",
-        end: { sourceId: "src-sangiin-giin-list" },
+        to: sangiinTo,
+        ...(sangiinTo ? { end: { sourceId: "src-sangiin-giin-list" } } : {}),
         timesElected: { value: 2, sourceId: "src-sangiin-giin-list" },
       };
       next.noticePeople = [...next.prev.people, councillor];
@@ -1462,6 +1462,12 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     const other = night(3);
     expect(other.people.map((p) => p.id)).toEqual(["m1", "m3", "m4"]);
     expect(other.notes).toContainEqual(expect.stringContaining("参議院議員や元議員など"));
+    // 前回のデータで、まだ参議院のいまの議員なら、つながずに止める（同じ人が両院の議員にならないように）
+    expect(night(2, null).problems).toContainEqual(
+      expect.stringContaining(
+        "新人 太郎（m8）は、参議院から移った人とみられるが、前回のデータではまだ参議院のいまの議員",
+      ),
+    );
   });
 
   it("参議院議員・元議員と同じふりがなの新しい人は、知らせる（突き合わせには使わない）", () => {
