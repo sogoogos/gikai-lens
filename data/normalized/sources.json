@@ -19493,14 +19493,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-pref-fund-report-2025-m181",
-    "url": "https://www.pref.fukui.lg.jp/",
-    "title": "斉木武志後援会 収支報告書（令和7年分。令和8年12月1日訂正。福井県のサイトの「令和７年分政治資金収支報告書 国会議員関係政治団体（政党の支部を除く）」のページに掲載）",
-    "publisher": "福井県選挙管理委員会",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-pref-fund-report-2025-m201",
     "url": "https://www.pref.saitama.lg.jp/documents/289587/07_100310.pdf",
     "title": "昌政会 収支報告書（令和7年分）",
@@ -20186,5 +20178,13 @@
     "publisher": "総務省",
     "retrievedAt": "2026-12-22",
     "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m181",
+    "url": "https://www.pref.fukui.lg.jp/",
+    "title": "斉木武志後援会 収支報告書（令和7年分。令和8年12月1日訂正。福井県のサイトの「令和７年分政治資金収支報告書 国会議員関係政治団体（政党の支部を除く）」のページに掲載）",
+    "retrievedAt": "2026-12-22",
+    "publisher": "福井県選挙管理委員会",
+    "licenseId": "prefecture"
   }
 ]
