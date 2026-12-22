@@ -1,7 +1,7 @@
 import { mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Dataset, FundReport, Source } from "@gikai-lens/schema";
+import { type Dataset, type FundReport, Source } from "@gikai-lens/schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ministerOffice, prefectureOffice } from "../src/build/fund-offices.ts";
 import { errorDetail, mergeFundReports, pdfInfoOf } from "../src/build/funds.ts";
@@ -388,6 +388,27 @@ describe("都道府県の届出先", () => {
       source: { url: "https://b.example/", retrievedAt: "2026-12-10" },
     });
     expect(fetched).toEqual([]);
+  });
+
+  it("出典の項目の並びはスキーマと同じ（違うと、次にデータを書き出す PR に、中身は同じでも並びだけの差分が出る）", async () => {
+    const saved = await mkdtemp(join(dir, "saved-"));
+    const file = join(saved, "m1.pdf");
+    await writeFile(file, "%PDF-1.4");
+    await utimes(file, new Date("2026-12-15T16:00:00Z"), new Date("2026-12-15T16:00:00Z"));
+    const notListed = site({
+      years: { 2025: { pages: [{ url: PAGE }], notListed: [{ org: "ない会", page: PAGE }] } },
+    });
+    const hits = [
+      await open([site()]).office.locate(org("架空会"), ""),
+      await open([notListed]).office.locate(org("ない会"), ""),
+      await open([site()]).office.locate(org("架空会", "23"), ""),
+      await open([site()], undefined, saved).office.locate(org("架空会", "23"), ""),
+    ];
+    expect(hits.map((h) => h.kind)).toEqual(["found", "absent", "absent", "found"]);
+    for (const h of hits) {
+      const source = (h as { source: Source }).source;
+      expect(JSON.stringify(source)).toBe(JSON.stringify(Source.parse(source)));
+    }
   });
 
   it("自動の取得を断っている都道府県でも、運営者が保存した PDF があれば、つながずにそれを読む", async () => {

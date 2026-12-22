@@ -477,9 +477,13 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       id: prevMs?.id ?? membershipId(id, chamberId, input.prev.memberships),
       personId: id,
       chamberId,
-      ...placed,
+      // 項目の並びはスキーマと同じにする（参議院を前回のまま進む晩や政治資金の取り込みは、スキーマで読み直した並びで
+      // 書き出すので、違うと中身は同じでも在職のファイル全体が差分に出る）
+      electionId: placed.electionId,
+      from: placed.from,
       to: null,
       districtId: { value: did, sourceId: SANGIIN_SOURCE_IDS.list },
+      electedVia: placed.electedVia,
       timesElected: {
         value: prof.fromPrevious && prevMs ? prevMs.timesElected.value : f.timesElected,
         sourceId: profileSourceId,
