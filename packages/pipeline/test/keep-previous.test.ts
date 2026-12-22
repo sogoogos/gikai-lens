@@ -17,6 +17,7 @@ import { buildSangiinOrKeepPrevious, SANGIIN_HOST_INTERVAL } from "../src/build/
 import { buildShugiinCommitteesOrKeepPrevious } from "../src/build/shugiin-committees.ts";
 import {
   buildShugiinMembersOrKeepPrevious,
+  profileDue,
   SHUGIIN_HOST_INTERVAL,
 } from "../src/build/shugiin-members.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
@@ -249,6 +250,61 @@ describe("衆議院の議員を取り込めない晩", () => {
     const shu = await buildShugiinMembersOrKeepPrevious(fetcher, root(), shugiinCtx, PREV);
     expect(shu.kept?.details).toEqual([expect.stringContaining(PROFILE)]);
     expect(shu.kept?.expected).toBe(false);
+  });
+
+  it("当選した回がない在職（総選挙のあと一覧だけで作ったもの）は、個別のページができた晩に、前のプロフィールを使い回さず読み直す", async () => {
+    const row = `<TR><TD><a href='${PROFILE}'>架空　一郎君</a></TD><TD>かくう　いちろう</TD><TD>甲</TD><TD>青森1</TD><TD>1</TD></TR>`;
+    const night = async (electedIn: object) => {
+      const { fetcher, urls } = fetcherOf(SHUGIIN_HOST_INTERVAL, (url) => {
+        if (url === PROFILE) return missing();
+        const html = url === FACTION_COUNTS_URL ? COUNTS : LIST;
+        const list = url === memberListUrl(1) ? LIST.replace("</table>", `${row}</table>`) : html;
+        return new Response(sjis(list), { status: 200 });
+      });
+      // 週1回の取り直しの日に当たらない ID
+      const id = ["m1", "m2", "m3"].find((x) => !profileDue(x, shugiinCtx.today)) ?? "";
+      const p = {
+        ...person(id),
+        name: { value: "架空 一郎", sourceId: "x" },
+        nameKana: { value: "かくう いちろう", sourceId: "x" },
+      };
+      const ms = {
+        ...membership(id, SHU),
+        electionId: "e51",
+        districtId: { value: "shugiin-02-1", sourceId: "x" },
+        timesElected: { value: 1, sourceId: "x" },
+        electedVia: { value: "district", sourceId: "x" },
+        affiliations: [{ value: { factionId: "shugiin-ko", from: "2026-02-08", to: null } }],
+        ...electedIn,
+      };
+      const ctx = {
+        ...shugiinCtx,
+        districts: [{ id: "shugiin-02-1", kind: "single-member", prefCodes: ["02"], number: 1 }],
+        elections: [{ id: "e51", chamberId: SHU, kind: "general", slug: "51", date: "2026-02-08" }],
+        prev: {
+          ...shugiinCtx.prev,
+          people: [p],
+          memberships: [ms],
+          factions: [
+            { id: "shugiin-ko", chamberId: SHU, name: "甲", shortName: "甲", validTo: null },
+          ],
+          roles: [],
+          sources: [
+            {
+              ...source(`src-shugiin-profile-${id}`),
+              url: PROFILE,
+              raw: { path: "x", sha256: "0" },
+            },
+          ],
+        },
+      } as unknown as typeof shugiinCtx;
+      await buildShugiinMembersOrKeepPrevious(fetcher, root(), ctx, PREV);
+      return urls.includes(PROFILE);
+    };
+    expect(
+      await night({ electedIn: { value: [{ term: 51, via: "general" }], sourceId: "x" } }),
+    ).toBe(false);
+    expect(await night({})).toBe(true);
   });
 
   it("取得の失敗などは、前回のまま進み、人が直すまで続くものとして知らせる", async () => {

@@ -10,6 +10,7 @@ import {
   profileDue,
   readPendingNightly,
 } from "../src/build/shugiin-members.ts";
+import { firstConfirmed } from "../src/normalize/former-members.ts";
 import { keepUnchangedSources } from "../src/normalize/kokkai-dataset.ts";
 import {
   allTerms,
@@ -1394,6 +1395,189 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     expect(r.problems).toEqual([]);
     expect(r.roles).toEqual([gicho]);
     expect(r.sources.filter((s) => s.id === "src-shugiin-profile-m1")).toHaveLength(1);
+  });
+
+  /** 切り替えたあとの晩の入力（前の晩＝切り替えた晩） */
+  const nightAfter = () => {
+    const switched = buildShugiinMembers(switchNight().next);
+    const { next } = switchNight({
+      prev: {
+        lastPersonNumber: switched.lastPersonNumber,
+        people: switched.people,
+        memberships: switched.memberships,
+        factions: switched.factions,
+        sources: switched.sources,
+      },
+    });
+    const list = next.lists[0];
+    if (!list) throw new Error("fixture");
+    return { next, switched, list };
+  };
+
+  it("個別のページができるまでに入った議員は、比例代表なら繰上当選、小選挙区なら補欠選挙とみて、一覧だけで載せる", () => {
+    const { next, list } = nightAfter();
+    // 前に衆議院議員だった人（1回）と、初めての人
+    const p1 = next.prev.people[0];
+    const ms1 = next.prev.memberships[0];
+    if (!p1 || !ms1) throw new Error("fixture");
+    const former = {
+      ...p1,
+      id: "m9",
+      slug: "m9-moto-giin",
+      name: { ...p1.name, value: "元 議員" },
+      nameKana: { ...p1.nameKana, value: "もと ぎいん" },
+    };
+    next.prev.people = [...next.prev.people, former];
+    next.prev.memberships = [
+      ...next.prev.memberships,
+      {
+        ...ms1,
+        id: "ms-m9-shugiin",
+        personId: "m9",
+        from: "2024-10-27",
+        to: "2027-02-01",
+        timesElected: { ...ms1.timesElected, value: 1 },
+      },
+    ];
+    next.prev.lastPersonNumber = 9;
+    list.parsed.members = [
+      ...list.parsed.members,
+      listed("元 議員", "もと ぎいん", "甲", 2, TOHOKU),
+      listed("補欠 花子", "ほけつ はなこ", "甲", 1, AOMORI_1),
+    ];
+    next.factionCounts.parsed = {
+      ...next.factionCounts.parsed,
+      factions: [
+        { name: "甲党・無所属の会", shortName: "甲", members: 4, women: 0 },
+        { name: "乙党", shortName: "乙", members: 1, women: 1 },
+      ],
+      total: 5,
+    };
+    const r = buildShugiinMembers(next);
+    expect(r.problems).toEqual([]);
+    expect(r.people.map((p) => p.id)).toEqual(["m1", "m3", "m4", "m9", "m10"]);
+    const [pr, by] = r.memberships.slice(3);
+    expect(pr).toMatchObject({
+      id: "ms-m9-shugiin-2",
+      electionId: "election-shugiin-52",
+      from: "2027-03-20",
+      electedVia: { value: "pr-replacement", note: expect.stringContaining("繰上当選とみられる") },
+    });
+    expect(by).toMatchObject({
+      id: "ms-m10-shugiin",
+      electionId: null,
+      from: "2027-03-20",
+      electedVia: { value: "district", note: expect.stringContaining("補欠選挙で当選とみられる") },
+    });
+    // 元議員の生年は引き継ぎ、初めての人は準備中
+    expect(r.people[3]?.birthDate).toEqual(former.birthDate);
+    expect(r.people[4]?.birthDate.pending).toBe(true);
+    expect(r.notes.filter((n) => n.includes("一覧だけで載せた"))).toHaveLength(2);
+    for (const m of r.memberships)
+      expect(JSON.stringify(MembershipSchema.parse(m))).toBe(JSON.stringify(m));
+    // 初めて確かめた日と、その書き方は、個別のページができた晩に引き継げる
+    expect(firstConfirmed(pr, { date: "2027-05-01", label: "2027-05-01現在" })).toEqual({
+      date: "2027-03-20",
+      label: "2027-03-20現在",
+    });
+    // 個別のページができて、推定と違っていたら（ここでは補欠選挙ではなく総選挙）、ページの記載に直して知らせる
+    const page = nightAfter().next;
+    page.prev = {
+      ...page.prev,
+      lastPersonNumber: r.lastPersonNumber,
+      people: [...next.prev.people.filter((p) => p.id === "m20"), ...r.people],
+      memberships: r.memberships,
+      sources: r.sources,
+    };
+    page.factionCounts.parsed = next.factionCounts.parsed;
+    if (!page.lists[0]) throw new Error("fixture");
+    page.lists[0].parsed = {
+      asOf: "2027-04-01",
+      members: list.parsed.members.map((m) =>
+        m.name === "補欠 花子" ? { ...m, profileUrl: P1 } : m,
+      ),
+    };
+    page.factionCounts.parsed = { ...page.factionCounts.parsed, asOf: "2027-04-01" };
+    const facts = (via: "general" | "by-election") =>
+      profileOf({
+        name: "補欠 花子",
+        nameKana: "ほけつ はなこ",
+        electedTerms: [{ term: 52, via }],
+        timesElected: 1,
+      });
+    page.profiles = new Map([[P1, fetched(P1, facts("general"))]]);
+    const fixed = buildShugiinMembers(page);
+    expect(fixed.problems).toEqual([]);
+    expect(fixed.memberships[4]).toMatchObject({
+      id: "ms-m10-shugiin",
+      electionId: "election-shugiin-52",
+      from: "2027-03-14",
+    });
+    expect(fixed.memberships[4]?.electedVia.note).toBeUndefined();
+    expect(fixed.notes).toContainEqual(expect.stringContaining("推定から、議員プロフィールの記載"));
+    // 推定どおりなら、確かめた日を引き継いで、推定の注記だけが消える
+    page.profiles = new Map([[P1, fetched(P1, facts("by-election"))]]);
+    const same = buildShugiinMembers(page);
+    expect(same.problems).toEqual([]);
+    expect(same.memberships[4]?.from).toBe("2027-03-20");
+    expect(same.memberships[4]?.electedVia.note).toContain("2027-03-20現在");
+    expect(same.memberships[4]?.electedVia.note).not.toContain("とみられる");
+    expect(same.notes.some((n) => n.includes("推定から"))).toBe(false);
+    // 個別のページがそろったあと（いまの議員に当選した回がある）なら、これまでどおり止める
+    next.prev.memberships = next.prev.memberships.map((m) =>
+      m.to === null
+        ? {
+            ...m,
+            electedIn: { value: [{ term: 52, via: "general" as const }], sourceId: "src-x" },
+          }
+        : m,
+    );
+    expect(buildShugiinMembers(next).problems).toContainEqual(
+      expect.stringContaining("同じ人がいない：補欠 花子"),
+    );
+  });
+
+  it("個別のページができた晩に、準備中を埋める。生年まで同じ元議員がいても ID を変えず、知らせる", () => {
+    const { next, list } = nightAfter();
+    const row = list.parsed.members[2];
+    const m4 = next.prev.people.find((p) => p.id === "m4");
+    if (!row || !m4) throw new Error("fixture");
+    list.parsed.members[2] = { ...row, profileUrl: P1 };
+    const facts = profileOf({
+      name: "新人 太郎",
+      nameKana: "しんじん たろう",
+      electedFrom: "比例代表（東北）",
+      birth: { date: "1980-05", wording: "born" },
+      electedTerms: [{ term: 52, via: "general" }],
+      timesElected: 1,
+    });
+    next.profiles = new Map([[P1, fetched(P1, facts)]]);
+    const twin = {
+      ...m4,
+      id: "m20",
+      slug: "m20-shinjin-taro",
+      birthDate: { value: "1980-05", sourceId: "src-shugiin-profile-m20" },
+    };
+    next.prev.people = [twin, ...next.prev.people];
+    next.noticePeople = next.prev.people;
+    const r = buildShugiinMembers(next);
+    expect(r.problems).toEqual([]);
+    const filled = r.people.find((p) => p.id === "m4");
+    expect(filled?.birthDate).toEqual({ value: "1980-05", sourceId: "src-shugiin-profile-m4" });
+    expect(filled?.exBureaucrat.pending).toBeUndefined();
+    const ms = r.memberships.find((m) => m.personId === "m4");
+    expect(ms?.id).toBe("ms-m4-shugiin");
+    expect(ms?.electedIn?.value).toEqual([{ term: 52, via: "general" }]);
+    expect(r.notes).toContainEqual(
+      expect.stringContaining("新人 太郎（m4）は、前からいる 新人 太郎（m20）と"),
+    );
+    // 次の晩も同じ ID のまま（両方の生年が分かっていても、いまの議員を選ぶ）
+    next.prev.people = [twin, ...r.people];
+    next.prev.memberships = r.memberships;
+    const again = buildShugiinMembers(next);
+    expect(again.problems).toEqual([]);
+    expect(again.people.map((p) => p.id)).toEqual(["m1", "m3", "m4"]);
+    expect(again.notes.some((n) => n.includes("2つの ID"))).toBe(false);
   });
 
   it("切り替えたあとの晩は、もう一度は切り替えず、リンクのない行は前の記録で続ける（会派の異動は一覧で入れる）", () => {
