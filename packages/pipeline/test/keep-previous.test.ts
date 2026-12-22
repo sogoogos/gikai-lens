@@ -335,6 +335,25 @@ describe("衆議院の委員会を取り込めない晩", () => {
   });
 });
 
+describe("総選挙のあとの議員に切り替えた晩の、衆議院の委員会（決定事項47）", () => {
+  it("名簿を取り込めなければ、委員会だけを残し、解散したときの役職は載せない", async () => {
+    const { fetcher } = fetcherOf(SHUGIIN_HOST_INTERVAL, hidden);
+    const iin = await buildShugiinCommitteesOrKeepPrevious(
+      fetcher,
+      root(),
+      { people: PREV.people, memberships: PREV.memberships, prevRoles: PREV.roles, newTerm: true },
+      PREV,
+      false,
+    );
+    expect(iin.committees.map((c) => c.id)).toEqual(["c-shu"]);
+    expect(iin.roles).toEqual([]);
+    // 委員会が使う出典だけを残す
+    const used = new Set(iin.committees.map((c) => c.sourceId));
+    expect(iin.sources.every((s) => used.has(s.id))).toBe(true);
+    expect(iin.kept?.message).toContain("名簿を取り込めるまで載せない");
+  });
+});
+
 describe("参議院・内閣・政党", () => {
   it("参議院を取り込めなければ、参議院だけ前回のまま進む", async () => {
     const { fetcher } = fetcherOf(SANGIIN_HOST_INTERVAL, missing);

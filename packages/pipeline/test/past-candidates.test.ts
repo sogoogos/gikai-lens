@@ -347,6 +347,33 @@ describe("過去の回の候補者を、いまの議員と確かなときだけ�
       ).toEqual(["m1", "m1", "m1"]);
   });
 
+  it("いまの在職に当選した回がなければ（総選挙のあと、個別のページができるまで）、前の在職の記録で結ぶ", () => {
+    const rows = [
+      result({ electionId: "e1", elected: true, status: "new" }),
+      result({ electionId: "e2", elected: true, status: "new" }),
+      latest,
+    ];
+    const [t1, t2] = [base.electionTerms.get("e1"), base.electionTerms.get("e2")];
+    const old = {
+      ...membership("m1", "d1", 1),
+      id: "ms-m1-old",
+      from: "2020-01-01",
+      to: "2024-01-01",
+      // e2 だけで当選した
+      electedIn: { value: [{ term: t2 as number, via: "general" as const }], sourceId: "src-x" },
+    };
+    expect(t1).toBeDefined();
+    const r = linkPastResults({
+      ...base,
+      candidateResults: rows,
+      readings: new Map(),
+      memberships: [old, membership("m1", "d1", 3)],
+    });
+    // e1 の当選人は、当選した回が合わないので別の人
+    expect(r.candidateResults.map((x) => x.personId)).toEqual([null, "m1", "m1"]);
+    expect(r.missing).toEqual([]);
+  });
+
   it("読みが違う、当選回数を超える、「新」の前に当選がある、のどれかなら結ばない", () => {
     const rows = [result({ electionId: "e1" }), result({ electionId: "e2" }), latest];
     const wrongReading = linkPastResults({

@@ -94,7 +94,8 @@ const titleInput = {
 >
   {roles.length > 0 && <DissolutionNotice chamber={chamber} roles />}
   <section class="card">
-    <div class="table-wrap">
+    {roles.length === 0 && <p>いまの委員は、委員名簿をまだ取り込んでいないため、載せていません。</p>}
+    <div class="table-wrap" hidden={roles.length === 0}>
       <table class="data">
         <caption class="visually-hidden">{committee.name}の委員</caption>
         <thead>

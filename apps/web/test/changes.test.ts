@@ -247,6 +247,28 @@ describe("最近の変更を、日付と委員会でまとめる（決定事項3
     ]);
   });
 
+  it("総選挙のあとの切り替えは1件だけ書き、議員のページには出さない（決定事項47）", () => {
+    const changes: Change[] = [
+      {
+        kind: "general-election",
+        date: "2026-12-17",
+        source: src("議員一覧", "2026-12-17"),
+        chamberId: "kokkai-shugiin",
+        electionId: "election-shugiin-52",
+        electionName: "第52回衆議院議員総選挙",
+      },
+    ];
+    const [day] = changeDays(changes, links);
+    expect(day?.count).toBe(1);
+    expect(day?.groups[0]).toMatchObject({
+      heading: "衆議院の議員を、総選挙のあとの議員に切り替えた",
+      lines: [
+        { label: "総選挙", items: [{ name: "第52回衆議院議員総選挙", href: null, detail: null }] },
+      ],
+    });
+    expect(personChanges(changes, links)).toEqual([]);
+  });
+
   it("月の一覧と書き方", () => {
     expect(monthsOf(["2026-12-16", "2027-01-03", "2026-12-12"])).toEqual(["2027-01", "2026-12"]);
     expect(monthLabel("2027-01")).toBe("2027年1月");

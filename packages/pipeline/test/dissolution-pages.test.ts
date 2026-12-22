@@ -4,6 +4,7 @@
  */
 import {
   checkIntegrity,
+  currentFactions,
   currentMemberships,
   endedAtDissolution,
   memberDate,
@@ -274,6 +275,63 @@ describe("ページの中身（ページの更新日のもと）", () => {
 describe("整合性の検査", () => {
   it("解散したサンプルでも通る", () => {
     expect(checkIntegrity(dissolvedSample().ds, SAMPLE_DATE)).toEqual([]);
+  });
+
+  it("総選挙のあと、いまの在職に当選した回がなくても、前の在職の記録で新しい選挙の結果を食い違いとみない", () => {
+    const ds = generateSampleDataset();
+    const latest = ds.elections
+      .filter((e) => e.chamberId === SHU && e.kind === "general")
+      .sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+    const winners = new Set(
+      ds.candidateResults.flatMap((r) =>
+        r.electionId === latest?.id && r.elected && r.personId ? [r.personId] : [],
+      ),
+    );
+    const i = ds.memberships.findIndex(
+      (m) =>
+        winners.has(m.personId) &&
+        m.chamberId === SHU &&
+        m.to === null &&
+        m.electedIn?.value?.some((t) => "term" in t && t.term === Number(latest?.slug)),
+    );
+    const now = ds.memberships[i];
+    if (!latest || !now?.electedIn?.value) throw new Error("サンプルデータに当選した議員がいない");
+    // 前の任期の記録（直近の総選挙の回は入っていない）と、当選した回のない、いまの在職
+    const terms = now.electedIn.value.filter(
+      (t) => !("term" in t) || t.term !== Number(latest.slug),
+    );
+    const old = {
+      ...now,
+      id: `${now.id}-old`,
+      from: "2020-01-01",
+      to: "2020-12-31",
+      electedIn: {
+        ...now.electedIn,
+        value: terms.length > 0 ? terms : [{ term: 1, via: "general" as const }],
+      },
+    };
+    const { electedIn: _, ...pending } = now;
+    const clash = (memberships: Dataset["memberships"]) =>
+      checkIntegrity({ ...ds, memberships }, SAMPLE_DATE).filter((e) =>
+        e.includes("当選した回と食い違う"),
+      );
+    const rest = ds.memberships.filter((_m, j) => j !== i);
+    expect(clash([...rest, old, pending])).toEqual([]);
+    // いまの在職の記録なら、食い違いとして止める
+    expect(clash([...rest, { ...old, id: now.id, from: now.from, to: null }])).not.toEqual([]);
+  });
+
+  it("なくなった会派は、いまの会派に入れない", () => {
+    const ds = generateSampleDataset();
+    const [f] = ds.factions.filter((x) => x.chamberId === SHU);
+    if (!f) throw new Error("サンプルデータに会派がない");
+    const closed = { ...f, id: `${f.id}-old`, slug: `${f.slug}-old`, validTo: D };
+    const factions = [...ds.factions, closed];
+    expect(currentFactions({ factions }, SHU)).toEqual(currentFactions(ds, SHU));
+    const key = `chamber:${SHU}`;
+    expect(pageDataEntries({ ...ds, factions }, SAMPLE_DATE).get(key)).toEqual(
+      pageDataEntries(ds, SAMPLE_DATE).get(key),
+    );
   });
 
   it("「最近の変更」の解散の日が、確かめた日より後なら止める", () => {

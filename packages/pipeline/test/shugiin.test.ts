@@ -1302,6 +1302,100 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     );
   });
 
+  it("総選挙のあとの表にない会派は、解散の日までの会派として残し、次の晩からも引き継ぐ", () => {
+    const only = (n: ShugiinMembersInput) => {
+      const list = n.lists[0];
+      if (!list) throw new Error("fixture");
+      list.parsed.members = list.parsed.members.map((m) => ({ ...m, factionShort: "甲" }));
+      n.factionCounts.parsed.factions = [
+        { name: "甲党・無所属の会", shortName: "甲", members: 3, women: 1 },
+      ];
+      return n;
+    };
+    const { next, first } = switchNight();
+    const r = buildShugiinMembers(only(next));
+    expect(r.problems).toEqual([]);
+    const frozen = first.sources.find((s) => s.id === "src-shugiin-kaiha");
+    const id = `src-shugiin-kaiha-${frozen?.retrievedAt.replaceAll("-", "")}`;
+    const before = first.factions.find((f) => f.id === "shugiin-otsu");
+    const closed = {
+      ...before,
+      sourceId: id,
+      womenCount: { ...before?.womenCount, sourceId: id },
+      validTo: "2027-02-01",
+    };
+    expect(r.factions.map((f) => f.id)).toEqual(["shugiin-ko", "shugiin-otsu"]);
+    expect(r.factions[1]).toEqual(closed);
+    expect(r.sources.find((s) => s.id === id)).toEqual({ ...frozen, id });
+    expect(r.notes).toContainEqual(expect.stringContaining("解散したときの会派「乙党」"));
+
+    const prev = {
+      lastPersonNumber: r.lastPersonNumber,
+      people: r.people,
+      memberships: r.memberships,
+      factions: r.factions,
+      sources: r.sources,
+    };
+    const later = buildShugiinMembers(only(switchNight({ prev }).next));
+    expect(later.problems).toEqual([]);
+    expect(later.factions[1]).toEqual(closed);
+    expect(later.sources.map((s) => s.id)).toContain(id);
+    // 同じ会派がまたできたら、いまの会派に戻す
+    const back = buildShugiinMembers(switchNight({ prev }).next);
+    expect(back.factions.map((f) => [f.id, f.validTo])).toEqual([
+      ["shugiin-ko", null],
+      ["shugiin-otsu", null],
+    ]);
+    // 切り替えない晩になくなったら、これまでどおり人が確かめる
+    const gone = buildShugiinMembers(
+      only(switchNight({ prev: { ...prev, factions: first.factions } }).next),
+    );
+    expect(gone.problems).toContainEqual(expect.stringContaining("前回あった会派「乙党」"));
+  });
+
+  it("リンクのない行を前の記録で続けるときは、議長・副議長も続ける。切り替える晩は引き継がない", () => {
+    const { next } = switchNight();
+    const gicho: Role = {
+      id: "role-kokkai-shugiin-gicho-m1",
+      personId: "m1",
+      kind: "chamber",
+      title: "議長",
+      orgId: "kokkai-shugiin",
+      from: "2026-02-18",
+      to: null,
+      sourceId: "src-shugiin-profile-m1",
+    };
+    next.prev.roles = [gicho];
+    const switched = buildShugiinMembers(next);
+    expect(switched.roles).toEqual([]);
+    // 個別のページがもうあって、また議長になっていても、始まりは前の任期から引き継がず、確かめた日にする
+    const linked = switchNight({ prev: next.prev }).next;
+    const row = linked.lists[0]?.parsed.members[0];
+    if (!linked.lists[0] || !row) throw new Error("fixture");
+    linked.lists[0].parsed.members[0] = { ...row, profileUrl: P1 };
+    const electedTerms = [50, 51, 52].map((term) => ({ term, via: "general" as const }));
+    linked.profiles = new Map([
+      [P1, fetched(P1, profileOf({ headingTitle: "衆議院議長", timesElected: 3, electedTerms }))],
+    ]);
+    const again = buildShugiinMembers(linked);
+    expect(again.problems).toEqual([]);
+    expect(again.roles.map((r) => [r.id, r.from])).toEqual([[gicho.id, "2026-12-07"]]);
+    const after = switchNight({
+      prev: {
+        lastPersonNumber: switched.lastPersonNumber,
+        people: switched.people,
+        memberships: switched.memberships,
+        factions: switched.factions,
+        sources: switched.sources,
+        roles: [gicho],
+      },
+    }).next;
+    const r = buildShugiinMembers(after);
+    expect(r.problems).toEqual([]);
+    expect(r.roles).toEqual([gicho]);
+    expect(r.sources.filter((s) => s.id === "src-shugiin-profile-m1")).toHaveLength(1);
+  });
+
   it("切り替えたあとの晩は、もう一度は切り替えず、リンクのない行は前の記録で続ける（会派の異動は一覧で入れる）", () => {
     const { next } = switchNight();
     const switched = buildShugiinMembers(next);
@@ -1393,7 +1487,7 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
       return buildShugiinMembers(next);
     };
     const five = night(5);
-    expect(five.notes).toHaveLength(5);
+    expect(five.notes.filter((n) => n.includes("当選回数が合わない"))).toHaveLength(5);
     expect(five.problems.some((p) => p.includes("当選回数が合わない人が"))).toBe(false);
     const six = night(6);
     expect(six.problems).toContainEqual(

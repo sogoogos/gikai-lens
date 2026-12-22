@@ -238,14 +238,11 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   // 最近の変更（決定事項36）：人・院があること、日付が古い順で、資料の取得日より前でないこと、役職の書き方
   let lastChange = "";
   for (const c of ds.changes) {
-    const where = `change ${c.date}/${c.kind}${c.kind === "org" ? `/${c.org.id}` : c.kind === "dissolution" ? `/${c.chamberId}` : `/${c.personId}`}`;
-    if (
-      c.kind !== "org" &&
-      c.kind !== "dissolution" &&
-      c.personId !== null &&
-      !personIds.has(c.personId)
-    )
+    const where = `change ${c.date}/${c.kind}/${c.kind === "org" ? c.org.id : "personId" in c ? c.personId : c.chamberId}`;
+    if ("personId" in c && c.personId !== null && !personIds.has(c.personId))
       err(`${where}: 人 ${c.personId} がない`);
+    if (c.kind === "general-election" && !electionIds.has(c.electionId))
+      err(`${where}: 選挙 ${c.electionId} がない`);
     if (c.kind === "dissolution" && c.dissolvedOn > c.date)
       err(`${where}: 解散の日 ${c.dissolvedOn} が、確かめた日より後`);
     if ("chamberId" in c && c.chamberId !== null && !chamberIds.has(c.chamberId))
@@ -377,13 +374,16 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   const winners = new Map<string, number>();
   const seenCandidate = new Set<string>();
   const linked = new Set<string>();
-  // 同じ院の在職が2つあれば、新しいほうの記録でみる
+  // 同じ院の在職が2つあれば、新しいほうの記録でみる。総選挙のあと、議員個人のページができるまでは、いまの在職に
+  // 当選した回がないので前の在職の記録を使うが、それより後の選挙は確かめられない（until）
   const electedTermsByPerson = new Map(
     [...ds.memberships]
       .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
       .flatMap((m) => {
         const terms = electedTermsOf(m.electedIn?.value);
-        return terms.length > 0 ? [[`${m.personId}|${m.chamberId}`, terms] as const] : [];
+        return terms.length > 0
+          ? [[`${m.personId}|${m.chamberId}`, { terms, until: m.to }] as const]
+          : [];
       }),
   );
   for (const r of ds.candidateResults) {
@@ -436,8 +436,13 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         err(`${where}: ${r.personId} が同じ選挙・区分で2人の候補者にひも付いている`);
       linked.add(lk);
       // 衆議院のサイトの「当選した回」と食い違う候補者には結ばない（決定事項39）
-      const terms = electedTermsByPerson.get(`${r.personId}|${e?.chamberId}`);
-      if (e && terms && !agreesWithElectedTerms(r, Number(e.slug), terms))
+      const known = electedTermsByPerson.get(`${r.personId}|${e?.chamberId}`);
+      if (
+        e &&
+        known &&
+        (known.until === null || e.date <= known.until) &&
+        !agreesWithElectedTerms(r, Number(e.slug), known.terms)
+      )
         err(`${where}: ${r.personId} の当選した回と食い違う`);
     }
     if (r.elected)

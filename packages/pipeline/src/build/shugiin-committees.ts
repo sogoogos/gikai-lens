@@ -5,6 +5,7 @@
 import type { Membership, Person, Role } from "@gikai-lens/schema";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
+import { sourceIdsOf } from "../normalize/former-members.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
 import { buildShugiinCommittees, type ShugiinCommittees } from "../normalize/shugiin-committees.ts";
 import type { Fetched } from "../normalize/shugiin-members.ts";
@@ -64,6 +65,11 @@ interface ShugiinCommitteesContext {
   people: Person[];
   memberships: Membership[];
   prevRoles: Role[];
+  /**
+   * 総選挙のあとの議員に切り替えた晩（決定事項47）。解散したときの委員会の役職は引き継がない。名簿を取り込めなければ、
+   * 委員会だけを前回のまま残し、役職は載せずに待つ
+   */
+  newTerm?: boolean;
 }
 
 /**
@@ -78,18 +84,24 @@ export async function buildShugiinCommitteesOrKeepPrevious(
   membersKept: boolean,
 ): Promise<ShugiinCommittees & { fetched: number; kept: Kept | null }> {
   checkShugiinInterval(fetcher);
-  const keep = (kept: Kept | null) => ({
-    ...previousCommittees(
+  const keep = (kept: Kept | null) => {
+    const p = previousCommittees(
       previous ?? { committees: [], roles: [], sources: [] },
-      ctx.memberships,
+      ctx.newTerm ? [] : ctx.memberships,
       CHAMBER_IDS.shugiin,
       "src-shugiin-iin-",
-    ),
-    notes: [],
-    problems: [],
-    fetched: 0,
-    kept,
-  });
+    );
+    // 役職を載せないときは、役職だけが使っていた名簿の出典も外す
+    const used = sourceIdsOf(p.committees);
+    return {
+      ...p,
+      sources: ctx.newTerm ? p.sources.filter((s) => used.has(s.id)) : p.sources,
+      notes: [],
+      problems: [],
+      fetched: 0,
+      kept,
+    };
+  };
   // 理由は、議員の手順で知らせてある
   if (previous && membersKept) return keep(null);
   let details: string[];
@@ -104,7 +116,7 @@ export async function buildShugiinCommitteesOrKeepPrevious(
     expected = e instanceof ShugiinUnavailableError && e.wholeSection;
   }
   return keep({
-    message: `${expected ? "衆議院のサイトが、委員名簿をいまは見せていない" : "衆議院の委員会を取り込めなかった"}ので、衆議院の委員会と委員会の役職は前回のデータのままにした：${reasonText(details)}`,
+    message: `${expected ? "衆議院のサイトが、委員名簿をいまは見せていない" : "衆議院の委員会を取り込めなかった"}ので、${ctx.newTerm ? "衆議院の委員会は前回のデータのままにし、総選挙のあとの委員会の役職は、名簿を取り込めるまで載せない" : "衆議院の委員会と委員会の役職は前回のデータのままにした"}：${reasonText(details)}`,
     expected,
     details,
   });
@@ -145,7 +157,7 @@ export async function buildShugiinCommitteesFromSite(
     rosters,
     people: ctx.people,
     memberships: ctx.memberships,
-    prevRoles: ctx.prevRoles,
+    prevRoles: ctx.newTerm ? [] : ctx.prevRoles,
     readings: SHUGIIN_COMMITTEE_READINGS,
   });
   return { ...built, fetched };

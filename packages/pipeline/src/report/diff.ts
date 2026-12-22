@@ -523,6 +523,7 @@ export function diffReport(
   const newChanges = next.changes.slice(p.changes.length);
   const KIND: Record<(typeof newChanges)[number]["kind"], string> = {
     dissolution: "院の解散",
+    "general-election": "総選挙のあとの切り替え",
     member: "議員一覧",
     org: "委員会・会派の新設と廃止",
     faction: "会派の異動",

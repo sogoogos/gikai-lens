@@ -1,5 +1,5 @@
 ---
-import { orderFactionsBySize } from "@gikai-lens/core";
+import { currentFactions, orderFactionsBySize } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
@@ -33,10 +33,7 @@ for (const m of currentMembers(chamber)) {
   const f = factionOf(m);
   if (f) counts.set(f.id, (counts.get(f.id) ?? 0) + 1);
 }
-const factions = orderFactionsBySize(
-  ds.factions.filter((f) => f.chamberId === chamber.id),
-  counts,
-);
+const factions = orderFactionsBySize(currentFactions(ds, chamber.id), counts);
 // 議員のデータがない院（参議院。#20）は「準備中」と書く
 const pending = !hasMemberData(chamber);
 ---

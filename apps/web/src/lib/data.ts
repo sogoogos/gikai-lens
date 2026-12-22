@@ -7,6 +7,7 @@ import {
   ageText,
   checkIntegrity,
   compareKana,
+  currentFactions,
   currentMemberships,
   currentPartyMemberships,
   endedAtDissolution,
@@ -272,7 +273,7 @@ export function seatTotalSourceId(chamber: Chamber): string | null {
 
 /** 院の会派（名前・人数）の出典ID（衆議院の「会派名及び会派別所属議員数」など） */
 export function factionSourceIds(chamber: Chamber): string[] {
-  const ids = ds.factions.filter((f) => f.chamberId === chamber.id).map((f) => f.sourceId);
+  const ids = currentFactions(ds, chamber.id).map((f) => f.sourceId);
   return [...new Set(ids.filter((id): id is string => id !== undefined))];
 }
 
