@@ -1340,6 +1340,9 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     expect(r.switchedTo).toBeNull();
     expect(r.endedAtDissolution).toEqual([]);
     expect(r.departed).toEqual([]);
+    expect(r.notes).toEqual([
+      "衆議院の議員一覧の行に議員プロフィールへのリンクがない 3人を、前回の記録で続けた（氏名・ふりがな・当選回数が前回と同じ人。会派の異動と選挙区は一覧で入れた）",
+    ]);
     // 人と在職は前の晩のまま（準備中も、在職の ID も）
     expect(r.people.map((p) => [p.id, p.birthDate.pending ?? false])).toEqual([
       ["m1", false],
@@ -1396,6 +1399,69 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     expect(six.problems).toContainEqual(
       expect.stringContaining("当選回数が合わない人が 6人いる（5人を超えると"),
     );
+  });
+
+  it("参議院から移った人は、氏名・ふりがなと参議院での当選回数が同じなら、同じ ID につなぐ（2026-12-22 決定）", () => {
+    const night = (councillorTimes: number) => {
+      const { next } = switchNight();
+      const p1 = next.prev.people.find((p) => p.id === "m1");
+      const ms1 = next.prev.memberships.find((m) => m.personId === "m1");
+      if (!p1 || !ms1) throw new Error("fixture");
+      // 参議院議員だった m8（参議院の紹介ページが生年の出典。参議院で2回当選）
+      const councillor = {
+        ...p1,
+        id: "m8",
+        slug: "m8-shinjin-taro",
+        name: { ...p1.name, value: "新人 太郎" },
+        nameKana: { ...p1.nameKana, value: "しんじん たろう" },
+        birthDate: { value: "1965-04", sourceId: "src-sangiin-profile-m8" },
+      };
+      const sangiin: Membership = {
+        ...ms1,
+        id: "ms-m8-sangiin",
+        personId: "m8",
+        chamberId: "kokkai-sangiin",
+        from: "2022-07-10",
+        to: "2027-01-10",
+        end: { sourceId: "src-sangiin-giin-list" },
+        timesElected: { value: 2, sourceId: "src-sangiin-giin-list" },
+      };
+      next.noticePeople = [...next.prev.people, councillor];
+      next.prev.memberships = [...next.prev.memberships, sangiin];
+      next.prev.sources = [
+        ...(next.prev.sources ?? []),
+        {
+          id: "src-sangiin-profile-m8",
+          url: "https://www.sangiin.go.jp/x.htm",
+          title: "x",
+          publisher: "参議院",
+          retrievedAt: "2026-12-01",
+          licenseId: "sangiin",
+        },
+      ];
+      const list = next.lists[0];
+      const row = list?.parsed.members[2];
+      if (!list || !row) throw new Error("fixture");
+      list.parsed.members[2] = { ...row, councillorTimesElected: councillorTimes };
+      return buildShugiinMembers(next);
+    };
+    const r = night(2);
+    expect(r.problems).toEqual([]);
+    expect(r.people.map((p) => p.id)).toEqual(["m1", "m3", "m8"]);
+    // 生年などは参議院の記録から、出典ごと引き継ぐ（準備中にしない）
+    expect(r.people[2]?.birthDate).toEqual({
+      value: "1965-04",
+      sourceId: "src-sangiin-profile-m8",
+    });
+    expect(r.sources.map((x) => x.id)).toContain("src-sangiin-profile-m8");
+    expect(r.memberships[2]).toMatchObject({ id: "ms-m8-shugiin", personId: "m8" });
+    expect(r.notes).toContainEqual(
+      expect.stringContaining("参議院から移った同じ人とみて、同じ ID につないだ"),
+    );
+    // 参議院での当選回数が違えば、つながない（新しい ID を付けて知らせる）
+    const other = night(3);
+    expect(other.people.map((p) => p.id)).toEqual(["m1", "m3", "m4"]);
+    expect(other.notes).toContainEqual(expect.stringContaining("参議院議員や元議員など"));
   });
 
   it("参議院議員・元議員と同じふりがなの新しい人は、知らせる（突き合わせには使わない）", () => {
