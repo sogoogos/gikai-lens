@@ -81,6 +81,12 @@ export const PREF_FUNDS_BLOCKED: readonly PrefFundsBlocked[] = [
     url: "https://www.pref.aichi.jp/",
     reason: "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
     checkedOn: "2026-12-10",
+    // 運営者がブラウザで開いて確かめた（2026-12-22）。令和7年分の定期公表のページ
+    // （https://www.pref.aichi.jp/soshiki/senkyo/081127.html）に、資金管理団体は「その他の政治団体」に含めて、
+    // 団体名の50音のページに分けて載っている
+    manualWhere: {
+      2025: "愛知県のサイトの「政治資金収支報告書（令和8年11月27日公表（令和7年分　定期公表））」から開く「その他の政治団体」の50音順のページ",
+    },
   },
 ];
 
