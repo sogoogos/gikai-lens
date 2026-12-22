@@ -1,6 +1,3 @@
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import type { District, Membership, Person, PoliticalOrganization } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { buildFundOrgsOrKeepPrevious, FUND_ORG_SOURCE_ID } from "../src/build/fund-orgs.ts";
@@ -15,6 +12,7 @@ import {
   parseFundOrgList,
 } from "../src/sources/soumu-fund-orgs.ts";
 import { type PdfGlyph, type PdfPage, UNREADABLE } from "../src/util/pdf.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 名簿の PDF と同じ並び（表の1行が x の位置1つ、行の中の欄は y の方向）の架空のページ
 const SIZE = 11.64;
@@ -312,12 +310,10 @@ describe("取り込みに失敗したら、前回のデータのまま進む", (
   };
 
   it("前回の団体（いまの議員の分だけ）と前回の名簿の出典を残し、失敗の理由を返す", async () => {
-    const out = await buildFundOrgsOrKeepPrevious(
-      failing(),
-      mkdtempSync(join(tmpdir(), "fund-orgs-")),
-      ctx,
-      { orgs: [org(first.id), org("m99999")], sources: [roster, ...sample.sources.slice(0, 1)] },
-    );
+    const out = await buildFundOrgsOrKeepPrevious(failing(), tempDir("fund-orgs-"), ctx, {
+      orgs: [org(first.id), org("m99999")],
+      sources: [roster, ...sample.sources.slice(0, 1)],
+    });
     expect(out.orgs.map((o) => o.personId)).toEqual([first.id]);
     expect(out.sources.map((s) => s.id)).toEqual([FUND_ORG_SOURCE_ID]);
     expect(out.fallback).toMatch(/取り込みに失敗したので、前回のデータのまま（1人）/);
@@ -326,12 +322,7 @@ describe("取り込みに失敗したら、前回のデータのまま進む", (
   });
 
   it("前回のデータがなければ、団体も出典もなしで進む", async () => {
-    const out = await buildFundOrgsOrKeepPrevious(
-      failing(),
-      mkdtempSync(join(tmpdir(), "fund-orgs-")),
-      ctx,
-      null,
-    );
+    const out = await buildFundOrgsOrKeepPrevious(failing(), tempDir("fund-orgs-"), ctx, null);
     expect(out.orgs).toEqual([]);
     expect(out.sources).toEqual([]);
     expect(out.fallback).toMatch(/前回のデータのまま（0人）/);

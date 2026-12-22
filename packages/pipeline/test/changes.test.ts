@@ -1,5 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   changesOfCommittee,
@@ -13,6 +12,7 @@ import { Change, type Dataset, type Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { type ChangeInput, recordChanges } from "../src/normalize/changes.ts";
 import { generateSampleDataset, SAMPLE_DATE } from "../src/sample/generate.ts";
+import { tempDir } from "./temp-dir.ts";
 
 const DATE = "2026-12-17";
 const SHU = "kokkai-shugiin";
@@ -689,7 +689,7 @@ describe("最近の変更のデータ", () => {
   const ds = generateSampleDataset();
 
   it("書き出して読み直しても同じで、1件を1行に書く。記録がなければファイルを作らない", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "changes-"));
+    const dir = tempDir("changes-");
     const withLastmod = { ...ds, pageLastmod: {} };
     await writeDataset(dir, withLastmod);
     const text = readFileSync(join(dir, "changes.json"), "utf8");

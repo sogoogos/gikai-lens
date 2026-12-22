@@ -1,8 +1,8 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { readCuratedDepartures } from "../src/curated/departures.ts";
+import { tempDir } from "./temp-dir.ts";
 
 const entry = {
   membershipId: "ms-m1-shugiin",
@@ -19,7 +19,7 @@ const entry = {
   checkedAt: "2026-12-17",
 };
 const dirWith = (file: string, json: unknown) => {
-  const dir = mkdtempSync(join(tmpdir(), "departures-"));
+  const dir = tempDir("departures-");
   writeFileSync(join(dir, file), JSON.stringify(json));
   return dir;
 };

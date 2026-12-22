@@ -1,7 +1,4 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { type District, type Election, Membership } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
@@ -41,6 +38,7 @@ import {
   parseResearchIndex,
 } from "../src/sources/sangiin.ts";
 import { birthFromCareer } from "../src/sources/shugiin.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 参議院のサイトと同じ作りの、架空の議員・会派のページ
 const O = "https://www.sangiin.go.jp";
@@ -726,7 +724,7 @@ describe("参議院のサイトは日本時間の夜間（0時〜6時）にだ�
 
 describe("参議院のサイトへの取得そのものも、夜間だけにする", () => {
   it("時間帯の外は、取得する（ネットにつなぐ）前に止める。取得済みの原本を読むだけなら、いつでもよい", async () => {
-    const root = mkdtempSync(join(tmpdir(), "sangiin-"));
+    const root = tempDir("sangiin-");
     let calls = 0;
     const fetcher = new PoliteFetcher({
       hostIntervalsMs: SANGIIN_HOST_INTERVAL,
@@ -824,7 +822,7 @@ describe("参議院のページは読めても、確かめに通らない晩（�
       today: "2026-12-10",
       now: () => new Date("2026-12-09T18:17:00Z"),
     };
-    const root = () => mkdtempSync(join(tmpdir(), "sangiin-keep-"));
+    const root = () => tempDir("sangiin-keep-");
     const san = await buildSangiinOrKeepPrevious(fetcher, root(), ctx, previous);
     expect(san.kept?.expected).toBe(false);
     expect(san.kept?.details.join()).toContain("架空党・無所属の会");

@@ -1,6 +1,3 @@
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import type { Committee, Faction, Membership, Person, Role, Source } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
@@ -32,6 +29,7 @@ import {
 } from "../src/sources/shugiin.ts";
 import { SOUMU } from "../src/sources/soumu-election.ts";
 import { makeZip } from "./fixtures/zip.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 取り込みの一部がうまくいかない晩（決定事項47）。人・会派・政党の名前は架空
 
@@ -163,7 +161,7 @@ const PREV: PreviousData = {
   ].map(source),
 };
 
-const root = () => mkdtempSync(join(tmpdir(), "keep-previous-"));
+const root = () => tempDir("keep-previous-");
 const fetcherOf = (intervals: Record<string, number>, reply: (url: string) => Response) => {
   const urls: string[] = [];
   const fetcher = new PoliteFetcher({

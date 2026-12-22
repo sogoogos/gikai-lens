@@ -1,6 +1,3 @@
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import {
   Chamber,
   type Election,
@@ -23,6 +20,7 @@ import { SHUGIIN_HOST_INTERVAL } from "../src/build/shugiin-members.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildFormerMembers, endAtDissolution } from "../src/normalize/former-members.ts";
 import { parseDissolutions, SESSIONS_URL } from "../src/sources/shugiin.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 衆議院の解散（決定事項47）。国会の回次・日付は、表の作りを確かめるための架空のもの
 
@@ -146,7 +144,7 @@ describe("解散しているか", () => {
   });
 });
 
-const root = () => mkdtempSync(join(tmpdir(), "dissolution-"));
+const root = () => tempDir("dissolution-");
 const fetcherOf = (reply: () => Response) => {
   const urls: string[] = [];
   const fetcher = new PoliteFetcher({
