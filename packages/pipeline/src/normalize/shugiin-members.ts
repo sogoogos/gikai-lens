@@ -29,7 +29,13 @@ import type {
 } from "../sources/shugiin.ts";
 import { kanjiNumber, SHUGIIN_SITE } from "../sources/shugiin.ts";
 import { dayBefore } from "../util/date.ts";
-import { closeDeparted, firstConfirmed, listConfirmedOn, membershipId } from "./former-members.ts";
+import {
+  closeDeparted,
+  endMembership,
+  firstConfirmed,
+  listConfirmedOn,
+  membershipId,
+} from "./former-members.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
 /** 取得して読んだページ */
@@ -70,6 +76,11 @@ export interface ShugiinMembersInput {
   };
   /** 会派名 → URL 用の名前 */
   factionSlugs: Record<string, string>;
+  /**
+   * 衆議院の解散の日と、その出典（院の記録の dissolution。決定事項47）。解散のあとの総選挙が elections にあり、
+   * 一覧がその日以後のものなら、総選挙のあとの議員に切り替える（switchElectionOf）
+   */
+  dissolution?: { date: string; sourceId: string; locator?: string | undefined } | null;
 }
 
 export interface ShugiinMembers {
@@ -83,8 +94,34 @@ export interface ShugiinMembers {
   sources: Source[];
   /** 発番済みの人の ID の最大の番号（今回付けた ID を含む） */
   lastPersonNumber: number;
+  /** 総選挙のあとの議員に切り替えた晩は、その総選挙。ほかの晩は null */
+  switchedTo: Election | null;
+  /** 切り替えた晩に、解散の日で終えた、解散したときの在職（元議員の手順に渡す） */
+  endedAtDissolution: Membership[];
+  /** 夜間の Pull Request の本文に出す知らせ */
+  notes: string[];
   /** これがあれば書き出さない */
   problems: string[];
+}
+
+/**
+ * 総選挙のあとの議員に切り替える総選挙（決定事項47⑤）。解散していて、解散の日より後の総選挙が選挙のデータにあり、
+ * 一覧の「現在」の日付がその総選挙の日以後なら、その総選挙。ほかは null
+ */
+export function switchElectionOf(
+  dissolution: { date: string } | null | undefined,
+  elections: readonly Election[],
+  asOf: string,
+): Election | null {
+  if (!dissolution) return null;
+  const after = elections
+    .filter(
+      (e) =>
+        e.chamberId === CHAMBER_IDS.shugiin && e.kind === "general" && e.date > dissolution.date,
+    )
+    .sort((a, b) => (a.date < b.date ? -1 : 1))
+    .at(-1);
+  return after && asOf >= after.date ? after : null;
 }
 
 const GYO = ["あ行", "か行", "さ行", "た行", "な行", "は行", "ま行", "や行", "ら行", "わ行"];
@@ -245,6 +282,15 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       `議員一覧と会派別の議員数の「現在」の日付がそろっていない（${[...asOfs].join("、")}）`,
     );
   const asOf = fc.parsed.asOf;
+  const notes: string[] = [];
+
+  // ---- 総選挙のあとの切り替え（決定事項47⑤）----
+  // 解散したときの在職は解散の日で終え、一覧の議員には新しい任期の在職を作る（同じ人も、在職は任期ごとに分ける）
+  const dissolution = input.dissolution ?? null;
+  const switchedTo = switchElectionOf(dissolution, input.elections, asOf);
+  const atDissolution = switchedTo
+    ? input.prev.memberships.filter((x) => x.chamberId === chamberId && x.to === null)
+    : [];
 
   // ---- 出典 ----
   const sources: Source[] = lists.map((l, i) => ({
@@ -356,6 +402,110 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
   const memberCountByFaction = new Map<string, number>();
 
   const prevSources = new Map((input.prev.sources ?? []).map((s) => [s.id, s]));
+  const prevPeopleById = new Map(input.prev.people.map((p) => [p.id, p]));
+  /** 一覧の会派と選挙区（会派ごとの人数も数える） */
+  const factionAndDistrict = (m: ListedMember, where: string) => {
+    const faction = factionByShort.get(m.factionShort);
+    if (!faction) problems.push(`会派「${m.factionShort}」が会派別の議員数の表にない：${where}`);
+    else memberCountByFaction.set(faction.id, (memberCountByFaction.get(faction.id) ?? 0) + 1);
+    const did = districtId(m);
+    if (!did) problems.push(`選挙区が見つからない：${where}`);
+    return { faction, did };
+  };
+  const timesOf = (m: ListedMember, listSourceId: string): Membership["timesElected"] => ({
+    value: m.timesElected,
+    sourceId: listSourceId,
+    ...(m.councillorTimesElected
+      ? { note: `ほかに参議院議員として${m.councillorTimesElected}回当選` }
+      : {}),
+  });
+  const newAffiliation = (
+    faction: Faction,
+    listSourceId: string,
+    seen: { date: string; label: string },
+  ): Membership["affiliations"][number] => ({
+    value: { factionId: faction.id, from: seen.date, to: null },
+    sourceId: listSourceId,
+    note: `会派に入った日ではなく、衆議院の議員一覧（${seen.label}）で確かめた日`,
+  });
+
+  /**
+   * 一覧の行にリンクがない議員（総選挙のあと、個別のページができるまで）を、一覧だけで作る（決定事項47④）。
+   * 生年が分からないので、解散したときの議員と同じ人かは、ふりがなが同じで、当選回数が前の回数＋1かで決める。
+   * 同じ人なら生年・元官僚などを前の記録（前の議員プロフィールの出典ごと）から引き継ぎ、新しい人は「準備中」にする
+   * （個別のページができた晩に埋める）。当選した回は書かない（準備中）
+   */
+  const listOnly = (
+    m: ListedMember,
+    election: Election,
+    listSourceId: string,
+    seen: { date: string; label: string },
+  ) => {
+    const sameKana = atDissolution.flatMap((ms) => {
+      const p = prevPeopleById.get(ms.personId);
+      return p && p.nameKana.value === m.nameKana ? [{ ms, p }] : [];
+    });
+    const fits = sameKana.filter(
+      ({ ms }) => ms.timesElected.value !== null && ms.timesElected.value + 1 === m.timesElected,
+    );
+    if (fits.length > 1) {
+      problems.push(
+        `解散したときの議員に、ふりがなが同じで当選回数が前の回数＋1の人が複数いて、見分けられない：${m.name}（${fits.map(({ p }) => p.id).join("、")}）`,
+      );
+      return;
+    }
+    const prev = fits[0]?.p;
+    if (prev && matchedIds.has(prev.id))
+      problems.push(`前回の同じ人（${prev.id}）に、今回の議員が2人当たった：${m.name}`);
+    if (prev) matchedIds.add(prev.id);
+    const id = prev?.id ?? `m${++lastPersonNumber}`;
+    const where = `${m.name}（${id}）`;
+    if (!prev)
+      for (const { ms, p } of sameKana)
+        notes.push(
+          `${where}は、解散したときの議員 ${p.name.value}（${p.id}）とふりがなが同じだが、当選回数が合わない（解散したとき ${ms.timesElected.value ?? "データなし"}回、今回 ${m.timesElected}回）ので、別の人として新しい ID を付けた。個別のページができたら、生年で確かめる`,
+        );
+    const { faction, did } = factionAndDistrict(m, where);
+
+    // 前の記録の生年・元官僚などは、前の議員プロフィールで確かめたものなので、その出典ごと引き継ぐ
+    const prevProfile = prev ? prevSources.get(SHUGIIN_SOURCE_IDS.profile(prev.id)) : undefined;
+    if (prevProfile) sources.push(prevProfile);
+    const pending = { value: null, sourceId: listSourceId, pending: true as const };
+    people.push({
+      id,
+      slug: prev?.slug ?? personSlug(id, m.nameKana),
+      name: { value: m.name, sourceId: listSourceId },
+      nameKana: { value: m.nameKana, sourceId: listSourceId },
+      birthDate: prev?.birthDate ?? pending,
+      gender: prev?.gender ?? {
+        value: null,
+        sourceId: listSourceId,
+        note: "衆議院のサイトに記載がない",
+      },
+      career: [],
+      // 世襲：人が出典を調べて登録したもの（data/curated/hereditary/）を、あとで反映する（決定事項22）
+      hereditary: unregisteredHereditary(prev?.gender.sourceId ?? listSourceId),
+      exBureaucrat: prev?.exBureaucrat ?? pending,
+      photo: null,
+      selfReportedTags: prev?.selfReportedTags ?? [],
+    });
+    memberships.push({
+      id: membershipId(id, chamberId, input.prev.memberships),
+      personId: id,
+      chamberId,
+      electionId: election.id,
+      from: election.date,
+      to: null,
+      districtId: { value: did, sourceId: listSourceId },
+      electedVia: {
+        value: m.district.kind === "pr-block" ? "pr" : "district",
+        sourceId: listSourceId,
+      },
+      timesElected: timesOf(m, listSourceId),
+      affiliations: faction ? [newAffiliation(faction, listSourceId, seen)] : [],
+    });
+  };
+
   for (const { m, page } of listed) {
     const listSourceId = SHUGIIN_SOURCE_IDS.list(page);
     // この一覧で確かめた日（新しい議員・会派の変化の日付に使う）
@@ -364,6 +514,14 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       retrievedOn: fc.retrievedOn,
       lastVersionOn: prevSources.get(listSourceId)?.retrievedAt,
     });
+    if (m.profileUrl === null) {
+      if (switchedTo) listOnly(m, switchedTo, listSourceId, seen);
+      else
+        problems.push(
+          `一覧の行に議員プロフィールへのリンクがない：${m.name}（一覧だけで作るのは、総選挙のあとに議員を切り替えるときだけ）`,
+        );
+      continue;
+    }
     const prof = input.profiles.get(m.profileUrl);
     if (!prof) {
       problems.push(`プロフィールがない：${m.name}（${m.profileUrl}）`);
@@ -381,11 +539,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     const id = prev?.id ?? `m${++lastPersonNumber}`;
     const where = `${m.name}（${id}）`;
 
-    const faction = factionByShort.get(m.factionShort);
-    if (!faction) problems.push(`会派「${m.factionShort}」が会派別の議員数の表にない：${where}`);
-    else memberCountByFaction.set(faction.id, (memberCountByFaction.get(faction.id) ?? 0) + 1);
-    const did = districtId(m);
-    if (!did) problems.push(`選挙区が見つからない：${where}`);
+    const { faction, did } = factionAndDistrict(m, where);
 
     // 一覧とプロフィールの突き合わせ（今回取得したプロフィールだけ）
     if (!prof.fromPrevious) {
@@ -487,9 +641,16 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       });
     }
 
-    const prevMs = input.prev.memberships.find(
-      (x) => x.personId === id && x.chamberId === chamberId && x.to === null,
-    );
+    // 総選挙のあとに切り替える晩は、前の在職を続けず、新しい任期の在職を作る（前の在職は解散の日で終える）
+    const prevMs = switchedTo
+      ? undefined
+      : input.prev.memberships.find(
+          (x) => x.personId === id && x.chamberId === chamberId && x.to === null,
+        );
+    if (switchedTo && via === "general" && election && election.id !== switchedTo.id)
+      problems.push(
+        `議員プロフィールの当選した回に、${switchedTo.name}がまだない：${where}（最後は第${lastTerm?.term}回）`,
+      );
     // 繰上当選・補欠選挙で議席を得た議員は、議員になった日が衆議院のサイトに書かれていない。在職の始まりは、
     // 議員一覧で初めて確かめた日にして、そのことを当選の方法に注記する（参議院と同じ。決定事項35）。
     // 今回プロフィールを取得していなければ、前回の記録をそのまま使う
@@ -543,11 +704,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
           note: `${lastEntry.note ? `${lastEntry.note}。` : ""}終わりの日は、会派を離れた日ではなく、衆議院の議員一覧（${seen.label}）で変わっていたことを確かめた日の前日`,
         };
       }
-      affiliations.push({
-        value: { factionId: faction.id, from: seen.date, to: null },
-        sourceId: listSourceId,
-        note: `会派に入った日ではなく、衆議院の議員一覧（${seen.label}）で確かめた日`,
-      });
+      affiliations.push(newAffiliation(faction, listSourceId, seen));
     }
     memberships.push({
       id: prevMs?.id ?? membershipId(id, chamberId, input.prev.memberships),
@@ -558,13 +715,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       to: null,
       districtId: { value: did, sourceId: listSourceId },
       electedVia: placed.electedVia,
-      timesElected: {
-        value: m.timesElected,
-        sourceId: listSourceId,
-        ...(m.councillorTimesElected
-          ? { note: `ほかに参議院議員として${m.councillorTimesElected}回当選` }
-          : {}),
-      },
+      timesElected: timesOf(m, listSourceId),
       ...(allTerms(f) ? { electedIn: { value: allTerms(f), sourceId: profileSourceId } } : {}),
       affiliations,
     });
@@ -585,16 +736,29 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
   const prevPeople = new Map(input.prev.people.map((p) => [p.id, p]));
   const listSourceId = (m: Membership) =>
     prevPeople.get(m.personId)?.name.sourceId ?? m.districtId.sourceId;
-  const left = closeDeparted({
-    chamberId,
-    asOf,
-    retrievedOn: fc.retrievedOn,
-    lastVersionOn: (m) => prevSources.get(listSourceId(m))?.retrievedAt,
-    prevMemberships: input.prev.memberships,
-    listed: new Set(people.map((p) => p.id)),
-    listSourceId,
-  });
+  // 総選挙のあとに切り替える晩は、解散したときの在職をすべて解散の日で終える（出典は国会会期一覧）ので、外れた議員はいない
+  const left = switchedTo
+    ? { departed: [], problems: [] }
+    : closeDeparted({
+        chamberId,
+        asOf,
+        retrievedOn: fc.retrievedOn,
+        lastVersionOn: (m) => prevSources.get(listSourceId(m))?.retrievedAt,
+        prevMemberships: input.prev.memberships,
+        listed: new Set(people.map((p) => p.id)),
+        listSourceId,
+      });
   problems.push(...left.problems);
+  const endedAtDissolution =
+    switchedTo && dissolution
+      ? atDissolution.map((ms) =>
+          endMembership(ms, dissolution.date, {
+            sourceId: dissolution.sourceId,
+            ...(dissolution.locator ? { locator: dissolution.locator } : {}),
+            note: "衆議院の解散の日",
+          }),
+        )
+      : [];
 
   return {
     people,
@@ -604,6 +768,9 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     roles,
     sources,
     lastPersonNumber,
+    switchedTo,
+    endedAtDissolution,
+    notes,
     problems,
   };
 }

@@ -703,6 +703,8 @@ const shuBuilt = await buildShugiinMembersOrKeepPrevious(
     today: jstDate(),
     allProfiles: args["all-profiles"],
     pending,
+    // 解散のあとの総選挙の結果があり、一覧が総選挙のあとのものなら、新しい議員に切り替える（決定事項47⑤）
+    dissolution,
   },
   prevDs ?? null,
 );
@@ -710,6 +712,13 @@ const shuBuilt = await buildShugiinMembersOrKeepPrevious(
 shuBuilt.kept = explainUnavailable(shuBuilt.kept, dissolution, jstDate());
 reportKept(shuBuilt.kept);
 for (const p of shuBuilt.problems) problems.push(`衆議院：${p}`);
+if (shuBuilt.switchedTo) {
+  const pendingCount = shuBuilt.people.filter((p) => p.birthDate.pending).length;
+  reviewNotes.push(
+    `${shuBuilt.switchedTo.name}のあとの衆議院議員（${shuBuilt.memberships.length}人）に切り替えた。解散したときの議員の在職（${shuBuilt.endedAtDissolution.length}件）は、解散の日で終えた。個別のページがまだない議員は一覧だけで作り、新しい議員 ${pendingCount}人の生年・元官僚は「準備中」にした`,
+  );
+}
+reviewNotes.push(...shuBuilt.notes);
 console.log(
   `  議員 ${shuBuilt.people.length}人・会派 ${shuBuilt.factions.length}（${shuBuilt.factions.map((f) => f.shortName).join("、")}）、${shuBuilt.kept ? "前回のデータのまま" : `新たに取得 ${shuBuilt.fetched}件（プロフィールのうち ${shuBuilt.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用。${shuBuilt.pendingProfiles}件はマージ前の夜間のデータでプロフィールが変わっていた、または議長・副議長なので取り直し）`}`,
 );
@@ -794,7 +803,8 @@ const former = buildFormerMembers({
   },
   currentPeople: [shu.people, san.members.people],
   departed: [...shu.departed, ...san.members.departed],
-  dissolved: movedAtDissolution?.ended ?? [],
+  // 解散中に参議院へ移った人と、総選挙のあとに切り替えた晩の、解散したときの議員の在職（どちらも解散の日で終えた）
+  dissolved: [...(movedAtDissolution?.ended ?? []), ...shu.endedAtDissolution],
   // 移った人だけが使っていた一覧のページも、終えた在職の出典を「載っていたときの版」に替えるため、外す前の出典を渡す
   liveSources: [...shuBuilt.sources, ...san.members.sources],
   registered: departures,

@@ -128,8 +128,11 @@ export interface ListedMember {
   timesElected: number;
   /** 参議院での当選回数（「1（参2）」の 2。なければ null） */
   councillorTimesElected: number | null;
-  /** 議員プロフィールの URL */
-  profileUrl: string;
+  /**
+   * 議員プロフィールの URL。一覧の行にリンクがなければ null（総選挙のあと、個別のページができるまで。
+   * これまでは3か月から半年ほど。docs/data-pipeline.md の「総選挙の前後の衆議院のサイト」）
+   */
+  profileUrl: string | null;
 }
 
 export interface MemberListPage {
@@ -186,10 +189,11 @@ export function parseMemberList(html: string, pageUrl: string): MemberListPage {
     const href = /<a\b[^>]*href\s*=\s*['"]?([^'"\s>]*itdb_giinprof\.nsf[^'"\s>]*)/i.exec(
       inner,
     )?.[1];
-    if (!href) continue;
     const cells = [...inner.matchAll(/<TD\b[^>]*>([\s\S]*?)<\/TD>/gi)].map((c) =>
       cellText(c[1] ?? ""),
     );
+    // リンクのない行は、5つの欄があり氏名が「君」で終わるものだけを議員の行とみる（見出しの行などを除く）
+    if (!href && !(cells.length === 5 && cells[0]?.endsWith("君"))) continue;
     if (cells.length !== 5)
       throw new Error(`一覧の行の欄が ${cells.length} 個: ${cells.join(" | ")}`);
     const [nameCell = "", kana = "", faction = "", district = "", times = ""] = cells;
@@ -203,7 +207,7 @@ export function parseMemberList(html: string, pageUrl: string): MemberListPage {
       district: parseDistrictCell(district),
       timesElected: t.times,
       councillorTimesElected: t.councillor,
-      profileUrl: new URL(href, pageUrl).toString(),
+      profileUrl: href ? new URL(href, pageUrl).toString() : null,
     });
   }
   return { asOf, members };

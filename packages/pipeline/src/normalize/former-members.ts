@@ -131,7 +131,12 @@ export function closeDeparted(args: {
  * 在職の終わりの日と、最後の会派の所属の終わりの日をそろえて書く。
  * 項目の並びはスキーマの順にする（翌日に読み直して書き出したとき、並びだけの差分を出さないため）
  */
-function endMembership(m: Membership, to: string, end: NonNullable<Membership["end"]>): Membership {
+/** 在職を、その日で終える（会派への所属の最後の1つも同じ日で終える） */
+export function endMembership(
+  m: Membership,
+  to: string,
+  end: NonNullable<Membership["end"]>,
+): Membership {
   const i = m.affiliations.length - 1;
   return {
     id: m.id,

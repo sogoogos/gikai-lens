@@ -67,9 +67,15 @@ console.log(`会派別の議員数：${fc.snapshot.path}（${fc.body.length} バ
 const profiles: { member: ListedMember; facts: ProfileFacts }[] = [];
 const failures: string[] = [];
 for (const [i, m] of listed.entries()) {
-  const o = await get(m.profileUrl);
+  const url = m.profileUrl;
+  // 一覧の行にリンクがない（総選挙のあと、個別のページができるまで）
+  if (url === null) {
+    failures.push(`${m.name}：一覧の行に議員プロフィールへのリンクがない`);
+    continue;
+  }
+  const o = await get(url);
   try {
-    profiles.push({ member: m, facts: parseProfile(decodeShiftJis(o.body), m.profileUrl) });
+    profiles.push({ member: m, facts: parseProfile(decodeShiftJis(o.body), url) });
   } catch (e) {
     failures.push(`${m.name}：${(e as Error).message}`);
   }

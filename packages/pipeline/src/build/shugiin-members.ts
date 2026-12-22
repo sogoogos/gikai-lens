@@ -26,6 +26,7 @@ import {
   listedDistrictId,
   SHUGIIN_SOURCE_IDS,
   type ShugiinMembers,
+  type ShugiinMembersInput,
 } from "../normalize/shugiin-members.ts";
 import {
   type ElectedTerm,
@@ -160,6 +161,8 @@ export interface ShugiinMembersContext {
   allProfiles?: boolean;
   /** マージ前の夜間のデータ（議員プロフィールが変わった議員などを、今夜も取り直すため。#45） */
   pending?: PendingNightly;
+  /** 衆議院の解散の日と出典（総選挙のあとの議員に切り替えるため。buildShugiinMembers） */
+  dissolution?: ShugiinMembersInput["dissolution"];
 }
 
 export type ShugiinMembersBuild = ShugiinMembers & {
@@ -195,6 +198,9 @@ export async function buildShugiinMembersOrKeepPrevious(
     ...p,
     departed: [],
     lastPersonNumber: ctx.prev.lastPersonNumber,
+    switchedTo: null,
+    endedAtDissolution: [],
+    notes: [],
     problems: [],
     fetched: 0,
     reusedProfiles: 0,
@@ -268,7 +274,7 @@ export async function buildShugiinMembersFromSite(
   );
   const pending = pendingProfileChanges(prev.sources, ctx.pending ?? { sources: [], roles: [] });
   let pendingProfiles = 0;
-  const fromPrevious = (m: ListedMember): Fetched<ProfileFacts> | null => {
+  const fromPrevious = (m: ListedMember & { profileUrl: string }): Fetched<ProfileFacts> | null => {
     const p = prevByName.get(`${m.name}|${m.nameKana}`);
     if (p && pending.has(p.id) && !chamberRoleHolders.has(p.id) && !profileDue(p.id, ctx.today))
       pendingProfiles++;
@@ -314,7 +320,11 @@ export async function buildShugiinMembersFromSite(
 
   const profiles = new Map<string, Fetched<ProfileFacts>>();
   let reusedProfiles = 0;
-  for (const m of lists.flatMap((l) => l.parsed.members)) {
+  for (const listed of lists.flatMap((l) => l.parsed.members)) {
+    // 一覧の行にリンクがない（総選挙のあと、個別のページができるまで）議員は、一覧だけで作る（buildShugiinMembers）
+    const { profileUrl } = listed;
+    if (profileUrl === null) continue;
+    const m = { ...listed, profileUrl };
     const reuse = fromPrevious(m);
     if (reuse) {
       profiles.set(m.profileUrl, reuse);
@@ -336,6 +346,7 @@ export async function buildShugiinMembersFromSite(
     elections: ctx.elections,
     prev: ctx.prev,
     factionSlugs: SHUGIIN_FACTION_SLUGS,
+    dissolution: ctx.dissolution ?? null,
   });
   return { ...built, fetched, reusedProfiles, pendingProfiles };
 }
