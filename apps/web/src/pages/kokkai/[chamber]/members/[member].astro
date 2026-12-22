@@ -1,5 +1,5 @@
 ---
-import { electedInLabels, evaluateLens } from "@gikai-lens/core";
+import { electedInLabels, evaluateLens, lensValuePending } from "@gikai-lens/core";
 import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
@@ -46,7 +46,7 @@ import {
   speechStatsOf,
 } from "../../../../lib/data.ts";
 import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
-import { formatDate, NO_DATA } from "../../../../lib/format.ts";
+import { formatDate, NO_DATA, PENDING, PROFILE_PENDING_NOTE } from "../../../../lib/format.ts";
 import type { GlossarySlug } from "../../../../lib/glossary.ts";
 import { memberLabel, shownAffiliation } from "../../../../lib/member-status.ts";
 import {
@@ -247,6 +247,8 @@ const lensResults = lensesFor(chamber)
   .map((lens) => ({
     lens,
     result: current ? evaluateLens(lens.predicate, { person, membership, refDate }) : null,
+    // 判定できないのが、値が準備中（#162）のためか
+    pending: lensValuePending(lens.predicate, person),
   }));
 
 // 最近の変更（決定事項36）。出典は、確かめたときの資料の写しなので、出典番号ではなくその場にリンクを書く
@@ -351,7 +353,7 @@ const breadcrumbs = [
           current && (
             <div>
               <dt>年齢</dt>
-              <dd class="num">{age === null ? NO_DATA : <>{age}<small>歳</small></>}</dd>
+              <dd class="num">{age === null ? (person.birthDate.pending ? PENDING : NO_DATA) : <>{age}<small>歳</small></>}</dd>
             </div>
           )
         }
@@ -671,14 +673,24 @@ const breadcrumbs = [
           <dd>{kana || NO_DATA}<Cite c={c} sourceId={person.nameKana.sourceId} /></dd>
           <dt>生年月日</dt>
           <dd>
-            {formatDate(person.birthDate.value)}
-            {person.birthDate.note && <span class="sub small">{noteOf(person.birthDate)}</span>}
+            {person.birthDate.pending ? (
+              <>{PENDING}<span class="sub small">（{person.birthDate.note ?? PROFILE_PENDING_NOTE}）</span></>
+            ) : (
+              <>
+                {formatDate(person.birthDate.value)}
+                {person.birthDate.note && <span class="sub small">{noteOf(person.birthDate)}</span>}
+              </>
+            )}
             <Cite c={c} sourceId={person.birthDate.sourceId} />
           </dd>
           <dt>年齢</dt>
           <dd class="num">
             {current ? (
-              <>{age === null ? NO_DATA : `${age}歳`}<span class="sub small">（{formatDate(refDate)}時点）</span></>
+              person.birthDate.pending ? (
+                PENDING
+              ) : (
+                <>{age === null ? NO_DATA : `${age}歳`}<span class="sub small">（{formatDate(refDate)}時点）</span></>
+              )
             ) : (
               "在職が終わった議員には出していません"
             )}
@@ -698,7 +710,9 @@ const breadcrumbs = [
         <dl class="kv career-facts">
           <dt>府省庁での勤務</dt>
           <dd>
-            {person.exBureaucrat.value === null ? (
+            {person.exBureaucrat.pending ? (
+              <>{PENDING}<span class="sub small">（{person.exBureaucrat.note ?? PROFILE_PENDING_NOTE}）</span></>
+            ) : person.exBureaucrat.value === null ? (
               <>{NO_DATA}<span class="sub small">{noteOf(person.exBureaucrat)}</span></>
             ) : person.exBureaucrat.value.isExBureaucrat ? (
               person.exBureaucrat.value.organizations.join("、")
@@ -938,10 +952,10 @@ const breadcrumbs = [
         {
           current ? (
             <ul class="lens-list">
-              {lensResults.map(({ lens, result }) => (
+              {lensResults.map(({ lens, result, pending }) => (
                 <li>
                   <a href={urls.lens(chamber, lens)}>{lens.label}</a>
-                  <span class="pill">{lens.pending ? "準備中" : result === null ? NO_DATA : result ? "該当" : "非該当"}</span>
+                  <span class="pill">{lens.pending || (result === null && pending) ? PENDING : result === null ? NO_DATA : result ? "該当" : "非該当"}</span>
                 </li>
               ))}
             </ul>

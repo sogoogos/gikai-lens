@@ -39,23 +39,43 @@ export function evaluateLens(predicate: LensPredicate, ctx: LensContext): LensRe
   }
 }
 
+/**
+ * 判定できない（null）のが、値が「準備中」（#162。総選挙のあと、議員個人のページができるまで）のためか。
+ * 準備中の人も「データなし」に数え、そのうちの人数として添える
+ */
+export function lensValuePending(predicate: LensPredicate, person: Person): boolean {
+  switch (predicate) {
+    case "ex-bureaucrat":
+      return person.exBureaucrat.pending === true;
+    case "age-70-plus":
+      return person.birthDate.pending === true;
+    default:
+      return false;
+  }
+}
+
 export type LensTally = {
   matched: number;
   notMatched: number;
   unknown: number;
+  /** unknown のうち、値が「準備中」の人数 */
+  pending: number;
   /** 判定できた人数（matched + notMatched）。割合の分母 */
   known: number;
   total: number;
 };
 
 export function emptyTally(): LensTally {
-  return { matched: 0, notMatched: 0, unknown: 0, known: 0, total: 0 };
+  return { matched: 0, notMatched: 0, unknown: 0, pending: 0, known: 0, total: 0 };
 }
 
-export function addToTally(t: LensTally, r: LensResult): void {
+/** pending は、判定できないのが「準備中」のためか（lensValuePending）。判定できたときは見ない */
+export function addToTally(t: LensTally, r: LensResult, pending = false): void {
   t.total++;
-  if (r === null) t.unknown++;
-  else {
+  if (r === null) {
+    t.unknown++;
+    if (pending) t.pending++;
+  } else {
     t.known++;
     if (r) t.matched++;
     else t.notMatched++;

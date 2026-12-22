@@ -21,6 +21,10 @@ export interface MemberAttrs {
   /** いま所属する委員会の slug */
   committees: string[];
   exBureaucrat: boolean | null;
+  /** 生年が準備中（#162。議員個人のページができるまで）。このとき age は null */
+  agePending?: boolean;
+  /** 元官僚かが準備中。このとき exBureaucrat は null */
+  exBureaucratPending?: boolean;
 }
 
 export interface Conditions {
@@ -106,6 +110,17 @@ export function matchMember(m: MemberAttrs, c: Conditions): Result {
   if (results.includes(false)) return false;
   if (results.includes(null)) return null;
   return true;
+}
+
+/**
+ * 判定できない（null）のが、値が準備中（#162）のためか。選んだ条件のうち、準備中の値を使うものがあれば true。
+ * 判定が null のときだけ使う（ほかの条件で非該当なら、準備中でも非該当）
+ */
+export function pendingFor(m: MemberAttrs, c: Conditions): boolean {
+  return (
+    (c.decade.length > 0 && m.agePending === true) ||
+    (c.exBureaucrat.length > 0 && m.exBureaucratPending === true)
+  );
 }
 
 export const hasConditions = (c: Conditions) =>

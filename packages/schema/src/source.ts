@@ -65,11 +65,36 @@ export function sourced<T extends z.ZodType>(value: T) {
   return z.strictObject({ value: value.nullable(), ...sourceRefShape });
 }
 
+/**
+ * 「準備中」にできる出典付きの値（#162 の3段目）。pending が true のときは、出典にまだ載っていない（総選挙のあと、
+ * 議員個人のページができるまでなど）ので値は null にし、画面では「データなし」と分けて「準備中」と出す。
+ * 出典（sourceId）は、載るはずの資料か、いまの在職を確かめた資料にする。
+ * 載っているのに書かれていない（資料に記載がない）ときは pending を付けず「データなし」にする
+ */
+export function pendableSourced<T extends z.ZodType>(value: T) {
+  return z
+    .strictObject({
+      value: value.nullable(),
+      ...sourceRefShape,
+      pending: z.literal(true).optional(),
+    })
+    .refine(
+      (s) => {
+        // 型引数のままでは value の型が引けないので、見る項目だけの型にする
+        const x = s as unknown as { value: unknown; pending?: true };
+        return x.pending !== true || x.value === null;
+      },
+      { message: "準備中（pending）の値は null にする", path: ["value"] },
+    );
+}
+
 export type Sourced<T> = {
   value: T | null;
   sourceId: string;
   locator?: string | undefined;
   note?: string | undefined;
+  /** 準備中（pendableSourced の値だけ）。このときは value が null */
+  pending?: true | undefined;
 };
 
 /** 画面側の型（仕様 4章の Sourced<T> と同じ形） */
@@ -78,4 +103,5 @@ export type ResolvedSourced<T> = {
   source: { url: string; title: string; publisher: string; retrievedAt: string };
   locator?: string | undefined;
   note?: string | undefined;
+  pending?: true | undefined;
 };

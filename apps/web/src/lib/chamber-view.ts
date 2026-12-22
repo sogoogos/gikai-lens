@@ -9,6 +9,7 @@ import {
   type LensResult,
   type LensTally,
   layoutHemicycle,
+  lensValuePending,
   orderFactionsBySize,
 } from "@gikai-lens/core";
 import type { Chamber, ColorToken, Faction, Lens, Membership, Person } from "@gikai-lens/schema";
@@ -37,6 +38,8 @@ export type SeatView = {
   colorToken: ColorToken;
   /** 選択中のレンズの判定 */
   result: LensResult;
+  /** 判定できない（null）のが、値が準備中（#162）のためか */
+  pending: boolean;
 };
 
 export type FactionRow = {
@@ -132,15 +135,16 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
       r: layout.seatRadius * VIEW.radius,
     };
     if (key === null) {
-      return { ...pos, member: null, colorToken: "neutral", result: null };
+      return { ...pos, member: null, colorToken: "neutral", result: null, pending: false };
     }
     const membership = queue[qi++];
     if (!membership) throw new Error("議席の割り当てがずれた");
     const person = get(personById, membership.personId);
     const result = evaluateLens(lens.predicate, { person, membership, refDate });
-    addToTally(tally, result);
+    const pending = result === null && lensValuePending(lens.predicate, person);
+    addToTally(tally, result, pending);
     const ft = factionTallies.get(key);
-    if (ft) addToTally(ft, result);
+    if (ft) addToTally(ft, result, pending);
     if (result === true) matched.push(membership);
     if (result === null) unknown.push(membership);
     const faction = ordered.find((f) => f.id === key);
@@ -149,6 +153,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
       member: { person, membership, href: urls.member(person) },
       colorToken: faction?.colorToken ?? "neutral",
       result,
+      pending,
     };
   });
 
@@ -168,7 +173,14 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     for (const f of ordered) {
       const n = counts.get(f.id) ?? 0;
       const women = f.womenCount?.value ?? 0;
-      const t = { matched: women, notMatched: n - women, unknown: 0, known: n, total: n };
+      const t = {
+        matched: women,
+        notMatched: n - women,
+        unknown: 0,
+        pending: 0,
+        known: n,
+        total: n,
+      };
       factionTallies.set(f.id, t);
       sum.matched += t.matched;
       sum.notMatched += t.notMatched;

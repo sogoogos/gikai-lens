@@ -7,6 +7,7 @@ import {
   type MemberAttrs,
   matchMember,
   parseConditions,
+  pendingFor,
   timesBucketOf,
 } from "../src/lib/custom-lens.ts";
 
@@ -73,6 +74,31 @@ describe("条件を掛け合わせるレンズの判定", () => {
   it("元官僚：該当・非該当", () => {
     expect(matchMember(member({ exBureaucrat: true }), cond({ exBureaucrat: ["yes"] }))).toBe(true);
     expect(matchMember(member({ exBureaucrat: true }), cond({ exBureaucrat: ["no"] }))).toBe(false);
+  });
+});
+
+describe("準備中（#162）", () => {
+  it("判定できないのが、選んだ条件の値が準備中のためか", () => {
+    const m = member({
+      age: null,
+      agePending: true,
+      exBureaucrat: null,
+      exBureaucratPending: true,
+    });
+    const decade = cond({ decade: [50] });
+    expect(matchMember(m, decade)).toBeNull();
+    expect(pendingFor(m, decade)).toBe(true);
+    expect(pendingFor(m, cond({ exBureaucrat: ["yes"] }))).toBe(true);
+    // 準備中の値を使わない条件だけなら、準備中ではない
+    expect(pendingFor(m, cond({ faction: ["kakuu"] }))).toBe(false);
+    // ほかの条件で非該当なら、準備中でも非該当（数えるのは判定が null のときだけ）
+    expect(matchMember(m, cond({ decade: [50], faction: ["other"] }))).toBe(false);
+  });
+
+  it("資料に記載がないだけの値は、準備中ではない", () => {
+    const m = member({ age: null });
+    expect(matchMember(m, cond({ decade: [50] }))).toBeNull();
+    expect(pendingFor(m, cond({ decade: [50] }))).toBe(false);
   });
 });
 

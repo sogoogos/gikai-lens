@@ -198,7 +198,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       [
         "birthDate",
         "生年月日",
-        "YYYY-MM-DD。資料に年や年月だけがあるときは YYYY・YYYY-MM",
+        "YYYY-MM-DD。資料に年や年月だけがあるときは YYYY・YYYY-MM。空は、資料に記載がないか、議員個人のページがまだない（サイトでは「準備中」）議員",
         ({ p }) => p.birthDate.value,
       ],
       [
@@ -241,7 +241,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       [
         "exBureaucrat",
         "元官僚",
-        "中央省庁に採用されて職員として勤務した経歴が、出典で確かめられれば true。経歴に書かれていなければ false",
+        "中央省庁に採用されて職員として勤務した経歴が、出典で確かめられれば true。経歴に書かれていなければ false。空は、経歴が載っていないか、議員個人のページがまだない（サイトでは「準備中」）議員",
         ({ p }) => p.exBureaucrat.value?.isExBureaucrat ?? null,
       ],
       [

@@ -91,6 +91,10 @@ const seatAttrs = (s: (typeof view.seats)[number]): Record<string, string> => {
   const age = ageRange(person.birthDate.value, refDate);
   const vr = viaAndRegion(m);
   const exb = person.exBureaucrat.value?.isExBureaucrat;
+  const pendingKeys = [
+    ...(person.birthDate.pending ? ["a"] : []),
+    ...(exBureaucratShown && person.exBureaucrat.pending ? ["x"] : []),
+  ];
   return {
     "data-c-f": factionOf(m)?.slug ?? "",
     "data-c-age": age ? `${age.min}-${age.max}` : "",
@@ -100,6 +104,8 @@ const seatAttrs = (s: (typeof view.seats)[number]): Record<string, string> => {
     "data-c-cm": committeesOf(m.personId).join(" "),
     // 元官僚の条件を出さない院（固定のレンズが準備中）では、議員ごとの判定を書き出さない
     "data-c-x": !exBureaucratShown || exb === undefined || exb === null ? "" : exb ? "1" : "0",
+    // 値が準備中（#162）の項目（年代は a、元官僚は x）。ない議員には書かない
+    ...(pendingKeys.length > 0 ? { "data-c-p": pendingKeys.join(" ") } : {}),
   };
 };
 
@@ -427,6 +433,9 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       <details class="unknown" data-unknown-wrap hidden>
         <summary>データなし<span data-unknown-count></span></summary>
         <p class="small sub">選んだ条件の判定に要るデータがなく、該当・非該当を判定していない議員です。</p>
+        <p class="small sub" data-unknown-pending hidden>
+          「準備中」は、議員個人のページがまだなく、生年{exBureaucratShown ? "や元官僚か" : ""}を載せていない議員です（ページができしだい載せます）。
+        </p>
         <ul class="members" data-custom-unknown></ul>
       </details>
       <p class="small sub">
@@ -448,6 +457,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     type MemberAttrs,
     matchMember,
     parseConditions,
+    pendingFor,
   } from "../../../../lib/custom-lens.ts";
   import {
     conditionLines,
@@ -474,6 +484,8 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           region: d.cR || null,
           committees: (d.cCm ?? "").split(" ").filter(Boolean),
           exBureaucrat: d.cX === "1" ? true : d.cX === "0" ? false : null,
+          agePending: (d.cP ?? "").split(" ").includes("a"),
+          exBureaucratPending: (d.cP ?? "").split(" ").includes("x"),
         };
         return {
           a,
@@ -505,6 +517,13 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     const unknownList = root.querySelector<HTMLUListElement>("[data-custom-unknown]");
     const listCount = root.querySelector<HTMLElement>("[data-list-count]");
     const unknownCount = root.querySelector<HTMLElement>("[data-unknown-count]");
+    const unknownPendingNote = root.querySelector<HTMLElement>("[data-unknown-pending]");
+    type FactionCount = { matched: number; unknown: number; pending: number };
+    /** 会派ごとの「データなし」の人数（準備中がいれば添える。画面の会派別の該当数と同じ書き方） */
+    const unknownText = (row: FactionCount) =>
+      row.unknown > 0
+        ? `（データなし${row.unknown}${row.pending > 0 ? `、うち準備中${row.pending}` : ""}）`
+        : "";
     const boxes = [...form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
     const collator = new Intl.Collator("ja");
     const pct = (n: number, d: number) => (d === 0 ? "—" : `${((n / d) * 100).toFixed(1)}%`);
@@ -540,7 +559,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     let last: {
       c: Conditions;
       text: string;
-      byFaction: Map<string, { matched: number; unknown: number }>;
+      byFaction: Map<string, FactionCount>;
     } | null = null;
 
     const render = () => {
@@ -548,13 +567,16 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       const active = hasConditions(c);
       let matched = 0;
       let unknown = 0;
-      const byFaction = new Map<string, { matched: number; unknown: number }>();
+      // データなしのうち、値が準備中（#162）の人数
+      let pending = 0;
+      const byFaction = new Map<string, FactionCount>();
       const hits: typeof seats = [];
       const unknowns: typeof seats = [];
       for (const s of seats) {
         const r = active ? matchMember(s.attrs, c) : true;
         const f = s.attrs.faction ?? "";
-        const row = byFaction.get(f) ?? { matched: 0, unknown: 0 };
+        const row = byFaction.get(f) ?? { matched: 0, unknown: 0, pending: 0 };
+        const isPending = active && r === null && pendingFor(s.attrs, c);
         if (r === true) {
           matched++;
           row.matched++;
@@ -563,6 +585,10 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           unknown++;
           row.unknown++;
           unknowns.push(s);
+          if (isPending) {
+            pending++;
+            row.pending++;
+          }
         }
         byFaction.set(f, row);
         s.circle?.setAttribute(
@@ -571,12 +597,12 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         );
         // 席のカードに判定を出す（固定のレンズのページと同じ）
         if (active)
-          s.a.dataset.result = `選んだ条件：${r === true ? "該当" : r === null ? "データなし" : "非該当"}`;
+          s.a.dataset.result = `選んだ条件：${r === true ? "該当" : r === null ? (isPending ? "準備中" : "データなし") : "非該当"}`;
         else delete s.a.dataset.result;
       }
       const known = seats.length - unknown;
       const text = active
-        ? `該当 ${matched}人（判定できた${known}人のうち${pct(matched, known)}）${unknown > 0 ? `、データなし ${unknown}人` : ""}`
+        ? `該当 ${matched}人（判定できた${known}人のうち${pct(matched, known)}）${unknown > 0 ? `、データなし ${unknown}人${pending > 0 ? `（うち準備中 ${pending}人）` : ""}` : ""}`
         : `条件なし：議員全員（${seats.length}人）`;
       if (summary) summary.textContent = text;
       svg?.setAttribute("aria-label", `議席図。${text}。`);
@@ -588,11 +614,11 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         bottom.textContent = active ? `${pct(matched, known)}（${known}人中）` : "人";
       }
       for (const li of root.querySelectorAll<HTMLElement>("[data-faction-row]")) {
-        const row = byFaction.get(li.dataset.factionRow ?? "") ?? { matched: 0, unknown: 0 };
+        const row = byFaction.get(li.dataset.factionRow ?? "") ?? { matched: 0, unknown: 0, pending: 0 };
         const m = li.querySelector("[data-faction-matched]");
         const u = li.querySelector("[data-faction-unknown]");
         if (m) m.textContent = String(row.matched);
-        if (u) u.textContent = row.unknown > 0 ? `（データなし${row.unknown}）` : "";
+        if (u) u.textContent = unknownText(row);
       }
       const byKana = (a: (typeof seats)[number], b: (typeof seats)[number]) =>
         collator.compare(a.kana, b.kana) || a.idNumber - b.idNumber;
@@ -600,7 +626,9 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       if (listCount) listCount.textContent = `（${hits.length}人）`;
       if (unknownWrap) unknownWrap.hidden = unknowns.length === 0;
       unknownList?.replaceChildren(...unknowns.sort(byKana).map(item));
-      if (unknownCount) unknownCount.textContent = `（${unknowns.length}人）`;
+      if (unknownCount)
+        unknownCount.textContent = `（${unknowns.length}人${pending > 0 ? `。うち準備中 ${pending}人` : ""}）`;
+      if (unknownPendingNote) unknownPendingNote.hidden = pending === 0;
       for (const d of form.querySelectorAll<HTMLElement>("[data-count-for]")) {
         const n = (c[d.dataset.countFor as keyof Conditions] as unknown[]).length;
         const span = d.querySelector("[data-selected-count]");
@@ -667,7 +695,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       // 会派別の該当数：会派の色の印つき（画面の「会派別の該当数」と同じ並び）
       const factions = [...root.querySelectorAll<HTMLElement>("[data-faction-row]")].map((li) => {
         const slug = li.dataset.factionRow ?? "";
-        const row = byFaction.get(slug) ?? { matched: 0, unknown: 0 };
+        const row = byFaction.get(slug) ?? { matched: 0, unknown: 0, pending: 0 };
         const swatch = li.querySelector(".swatch");
         const mark = swatch ? getComputedStyle(swatch) : null;
         return {
@@ -675,7 +703,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           stroke: mark?.borderTopColor ?? "none",
           strokeWidth: 2,
           dash: [],
-          text: `${labelOf("faction", slug)} ${row.matched}${row.unknown > 0 ? `（データなし${row.unknown}）` : ""}`,
+          text: `${labelOf("faction", slug)} ${row.matched}${unknownText(row)}`,
         };
       });
       const vb = (svg as unknown as SVGSVGElement).viewBox.baseVal;

@@ -102,6 +102,10 @@
         "note": {
           "type": "string",
           "minLength": 1
+        },
+        "pending": {
+          "type": "boolean",
+          "const": true
         }
       },
       "required": [
@@ -352,6 +356,10 @@
         "note": {
           "type": "string",
           "minLength": 1
+        },
+        "pending": {
+          "type": "boolean",
+          "const": true
         }
       },
       "required": [
