@@ -192,6 +192,8 @@ export function prefectureOffice(args: {
       const manual = stop && args.manualDir ? join(args.manualDir, `${org.personId}.pdf`) : null;
       if (stop && manual && existsSync(manual)) {
         const where = stop.manualWhere?.[year];
+        // 報告書の団体名が名簿と違う書き方なら、出典の題名は報告書の書き方にする（運営者が確かめたものだけ）
+        const reportName = stop.manualNames?.[year]?.[org.name];
         if (!where)
           return {
             kind: "unresolved",
@@ -213,7 +215,7 @@ export function prefectureOffice(args: {
           source: sourceOf({
             id: `src-pref-fund-report-${year}-${org.personId}`,
             url: stop.url,
-            title: `${org.name} 収支報告書（${yearText}。${where}に掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
+            title: `${reportName ?? org.name} 収支報告書（${yearText}。${reportName ? `総務省の名簿では「${org.name}」。` : ""}${where}に掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）`,
             retrievedAt: saved,
           }),
           note: "運営者が保存した PDF を読んだ。",
