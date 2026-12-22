@@ -1,14 +1,21 @@
 /**
  * 最近の変更（docs/plan.md の決定事項36）：前回のデータと今回のデータを比べて、公式の資料の変更を1件ずつ記録する。
  *
- * - 記録するのは、院の解散（決定事項47⑥）、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、
+ * - 記録するのは、院の解散（決定事項47⑥）、総選挙のあとの議員への切り替え（1件だけ）、議員一覧に載った・外れた、会派の異動、委員会・院・内閣の役職、
  *   委員会・会派ができた・なくなった、政党の一覧に載った・載らなくなった、政党の代表者（決定事項45）だけ
  * - 日付は、取り込みで確かめた日。実際に変わった日は資料から分からないことが多い
  * - 出典の原本が前回と同じなのに値が変わったものは、公式の資料の変更ではない（取り込みの側の変更）。記録せずに知らせる。
  *   議会レンズ側の訂正は、docs/corrections/ に文で書く
  * - 初めて取り込んだ院の議員・役職、政党は、変更として数えない
  */
-import type { Change, ChangeOrg, ChangeSource, Dataset, Source } from "@gikai-lens/schema";
+import type {
+  Change,
+  ChangeOrg,
+  ChangeSource,
+  Dataset,
+  Election,
+  Source,
+} from "@gikai-lens/schema";
 import { comparableName } from "../util/japanese-name.ts";
 
 export type ChangeInput = Pick<
@@ -40,7 +47,14 @@ export function recordChanges(
   next: ChangeInput,
   /** 取り込んだ日（YYYY-MM-DD） */
   date: string,
+  /**
+   * 総選挙のあとの議員に切り替えた晩は、その総選挙。その院の議員・会派・委員会・役職の変更は1つずつ書かずに、
+   * 「切り替えた」の1件にする（決定事項47）
+   */
+  switchedTo: Pick<Election, "id" | "name" | "chamberId"> | null = null,
 ): { changes: Change[]; notes: string[] } {
+  const switched = (chamberId: string | null) =>
+    switchedTo !== null && chamberId === switchedTo.chamberId;
   const prevSources = new Map(prev.sources.map((s) => [s.id, s]));
   const nextSources = new Map(next.sources.map((s) => [s.id, s]));
   /** 今回の資料のうち、原本が前回と違うもの。同じなら（中身が変わっていないので）undefined */
@@ -96,6 +110,17 @@ export function recordChanges(
   const after = open(next);
   /** 前回、その院の議員を取り込んでいたか */
   const hadMembers = new Set([...before.values()].map((m) => m.chamberId));
+  if (switchedTo) {
+    const listed = [...after.values()].find((m) => switched(m.chamberId));
+    add(`${switchedTo.name}のあとの議員`, renewed(listed?.districtId.sourceId), (source) => ({
+      kind: "general-election",
+      date,
+      source,
+      chamberId: switchedTo.chamberId,
+      electionId: switchedTo.id,
+      electionName: switchedTo.name,
+    }));
+  }
   /** 今回、議員一覧から外れた人 → 一覧の出典 */
   const leftBy = new Map<string, Source | undefined>();
   /**
@@ -104,7 +129,7 @@ export function recordChanges(
    */
   const dissolvedKeys = new Set<string>();
   for (const [key, m] of after) {
-    if (!hadMembers.has(m.chamberId)) continue;
+    if (!hadMembers.has(m.chamberId) || switched(m.chamberId)) continue;
     const old = before.get(key);
     const who = name.get(m.personId) ?? m.personId;
     if (!old) {
@@ -135,6 +160,10 @@ export function recordChanges(
   }
   for (const [key, m] of before) {
     if (after.has(key)) continue;
+    if (switched(m.chamberId)) {
+      dissolvedKeys.add(key);
+      continue;
+    }
     // 終わりの日の出典（載っていないことを確かめた一覧か、運営者が登録した資料）
     const ended = next.memberships.find((x) => x.id === m.id);
     const dissolution = next.chambers.find((c) => c.id === m.chamberId)?.dissolution;
@@ -161,7 +190,12 @@ export function recordChanges(
   // ---- 委員会・会派ができた・なくなった ----
   const orgs = [
     { orgKind: "committee" as const, a: prev.committees, b: next.committees },
-    { orgKind: "faction" as const, a: prev.factions, b: next.factions },
+    {
+      orgKind: "faction" as const,
+      // なくなった会派の記録（解散したときの在職の会派として残すもの）は、もうない会派として比べる
+      a: prev.factions.filter((f) => f.validTo === null),
+      b: next.factions.filter((f) => f.validTo === null),
+    },
   ];
   for (const { orgKind, a, b } of orgs) {
     const had = new Set(a.map((x) => x.chamberId));
@@ -169,7 +203,8 @@ export function recordChanges(
     const was = ids(a);
     const is = ids(b);
     const label = orgKind === "committee" ? "委員会" : "会派";
-    const push = (x: (typeof a)[number], change: "added" | "removed") =>
+    const push = (x: (typeof a)[number], change: "added" | "removed") => {
+      if (switched(x.chamberId)) return;
       // 出典は、委員会の一覧・会派の一覧（なくなったときも、今回の一覧に載っていないことが根拠）
       add(
         `${label}「${x.name}」が${change === "added" ? "できた" : "なくなった"}`,
@@ -185,6 +220,7 @@ export function recordChanges(
           change,
         }),
       );
+    };
     for (const x of b) if (had.has(x.chamberId) && !was.has(x.id)) push(x, "added");
     for (const x of a) if (!is.has(x.id)) push(x, "removed");
   }
@@ -193,13 +229,19 @@ export function recordChanges(
   type Role = ChangeInput["roles"][number];
   const tracked = (r: Role): r is Role & { kind: RoleKind } =>
     (ROLE_KINDS as readonly string[]).includes(r.kind);
-  const hadCommittees = new Set(prev.committees.map((c) => c.chamberId));
   const chamberOf = (r: Role) =>
     r.kind === "committee"
       ? (committees.get(r.orgId ?? "")?.chamberId ?? null)
       : r.kind === "chamber"
         ? r.orgId
         : null;
+  /**
+   * 前回、委員会の役職を取り込んでいた院。総選挙のあとに切り替えてから名簿を取り込めるまでは、委員会だけがあって役職がない。
+   * そのあと初めて載る役職を、1つずつ変更として書かない
+   */
+  const hadCommittees = new Set(
+    prev.roles.filter((r) => r.kind === "committee").map((r) => chamberOf(r)),
+  );
   /** 前回も、その役職の資料を取り込んでいたか（初めて取り込んだ院の分を、変更として数えない） */
   const comparable = (r: Role) => {
     const chamberId = chamberOf(r);
@@ -237,7 +279,7 @@ export function recordChanges(
     );
   };
   for (const r of nextRoles.values()) {
-    if (!comparable(r)) continue;
+    if (!comparable(r) || switched(chamberOf(r))) continue;
     const old = prevRoles.get(r.id);
     if (!old) roleChange(r, null, r.title, renewed(r.sourceId));
     else if (old.title !== r.title) roleChange(r, old.title, r.title, renewed(r.sourceId));
@@ -245,8 +287,11 @@ export function recordChanges(
   for (const r of prevRoles.values()) {
     if (nextRoles.has(r.id)) continue;
     const chamberId = chamberOf(r);
+    if (switched(chamberId)) continue;
     if (chamberId !== null && dissolvedKeys.has(`${r.personId}|${chamberId}`)) continue;
-    const departed = [...leftBy.keys()].some((key) => key.startsWith(`${r.personId}|`));
+    const departed =
+      [...leftBy.keys()].some((key) => key.startsWith(`${r.personId}|`)) ||
+      (switchedTo !== null && dissolvedKeys.has(`${r.personId}|${switchedTo.chamberId}`));
     // 内閣の役職は、議員一覧から外れると載せなくなるだけで、内閣の名簿から外れたとは限らないので、変更として書かない
     if (r.kind === "cabinet" && departed) continue;
     // 議員一覧から外れた人の委員会・院の役職は、名簿がまだ前のままでも外れたとみる。根拠は、名簿ではなく議員一覧
@@ -296,7 +341,14 @@ export function recordChanges(
         renewedParty(sourceId),
         (source) => ({ kind: "party", date, source, personId, party, change }),
       );
-    for (const [id, pm] of is) if (!was.has(id)) push(id, pm.sourceId, "listed");
+    for (const [id, pm] of is) {
+      // 総選挙で新しく議員になった人が、国会議員の一覧に載るのは当たり前なので、切り替えた晩は1人ずつ書かない
+      const newcomer =
+        switchedTo !== null &&
+        after.has(`${id}|${switchedTo.chamberId}`) &&
+        ![...before.values()].some((m) => m.personId === id);
+      if (!was.has(id) && !newcomer) push(id, pm.sourceId, "listed");
+    }
     for (const id of was.keys()) {
       // 議員でなくなった人が国会議員の一覧から外れるのは当たり前で、離党と読み違えられるので書かない
       if (is.has(id) || !serving.has(id)) continue;
@@ -343,7 +395,14 @@ export function recordChanges(
   // 並び：院（内閣、政党は最後）→ 種類 → 委員会・政党の並び → 五十音。順位や評価にならないように、件数などでは並べない
   const chamberOrder = new Map(next.chambers.map((c, i) => [c.id, i]));
   const committeeOrder = new Map([...committees.keys()].map((id, i) => [id, i]));
-  const kindOrder = { dissolution: 0, member: 1, org: 2, faction: 3, role: 4 } as const;
+  const kindOrder = {
+    dissolution: 0,
+    "general-election": 1,
+    member: 2,
+    org: 3,
+    faction: 4,
+    role: 5,
+  } as const;
   const partyOrder = new Map(next.parties.map((p, i) => [p.id, i]));
   const orderOf = (x: { from: string | null; to: string | null }) =>
     x.from === null ? 0 : x.to === null ? 1 : 2;
@@ -358,8 +417,8 @@ export function recordChanges(
   ];
   const keyOf = (c: Change): (number | string)[] => {
     if (c.kind === "party" || c.kind === "party-leader") return partyKey(c);
-    if (c.kind === "dissolution")
-      return [chamberOrder.get(c.chamberId) ?? 98, kindOrder.dissolution, 0, 0, 0, "", ""];
+    if (c.kind === "dissolution" || c.kind === "general-election")
+      return [chamberOrder.get(c.chamberId) ?? 98, kindOrder[c.kind], 0, 0, 0, "", ""];
     return [
       c.chamberId === null ? 99 : (chamberOrder.get(c.chamberId) ?? 98),
       kindOrder[c.kind],

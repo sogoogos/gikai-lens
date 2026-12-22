@@ -21,6 +21,7 @@ import {
   partyById,
   personById,
 } from "../../../../lib/data.ts";
+import { formatDate } from "../../../../lib/format.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -40,12 +41,16 @@ const parties = faction.partyIds.map((id) => get(partyById, id));
 const c = new Citations().addFrom(members.map((m) => m.affiliations));
 // 解散中は、解散したときの所属議員（決定事項47②）
 const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員" : "所属議員";
+// なくなった会派（総選挙のあとの会派別の議員数の表にない会派）。前の議員のページからリンクしているので、ページは残す
+const closed = faction.validTo;
+if (closed) c.add(...[faction.sourceId].filter((id) => id !== undefined));
 ---
 
 <EntityPage
   share
-  title={`${chamber.name}の会派「${faction.name}」の${membersWord}（${members.length}人）｜議会レンズ`}
-  description={dissolutionOf(chamber) ? `${chamber.name}の会派「${faction.name}」の${membersWord}${members.length}人の一覧。` : `${chamber.name}の会派「${faction.name}」に所属する議員${members.length}人の一覧。`}
+  noindex={closed !== null}
+  title={closed ? `${chamber.name}の会派「${faction.name}」（${formatDate(closed)}まで）｜議会レンズ` : `${chamber.name}の会派「${faction.name}」の${membersWord}（${members.length}人）｜議会レンズ`}
+  description={closed ? `${chamber.name}にあった会派「${faction.name}」。いまはありません。` : dissolutionOf(chamber) ? `${chamber.name}の会派「${faction.name}」の${membersWord}${members.length}人の一覧。` : `${chamber.name}の会派「${faction.name}」に所属する議員${members.length}人の一覧。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -54,9 +59,9 @@ const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員"
     { name: faction.name, href: urls.faction(faction) },
   ]}
   heading={faction.name}
-  lead={`${chamber.name}の会派・${membersWord} ${members.length}人`}
+  lead={closed ? `${chamber.name}にあった会派` : `${chamber.name}の会派・${membersWord} ${members.length}人`}
   updatedAt={lastmodOf(`faction:${faction.id}`)}
-  searchable
+  searchable={closed === null}
   searchKeys={[faction.shortName]}
 >
   {
@@ -74,7 +79,13 @@ const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員"
   }
   <DissolutionNotice chamber={chamber} />
   <section class="card">
-    <MemberTable members={members} caption={`会派「${faction.name}」の${membersWord}`} captionHidden />
+    {closed ? (
+      <p>
+        この会派は、いまはありません。衆議院が解散した日（{formatDate(closed)}）までの記録で、総選挙のあとの会派の一覧には載っていません。<a href={urls.factions(chamber)}>いまの会派</a>
+      </p>
+    ) : (
+      <MemberTable members={members} caption={`会派「${faction.name}」の${membersWord}`} captionHidden />
+    )}
   </section>
   <SubjectChanges days={changesForFaction(faction.id)} headless />
   <SourceList c={c} />

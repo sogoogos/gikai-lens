@@ -33,6 +33,7 @@ import {
   closeDeparted,
   endMembership,
   firstConfirmed,
+  frozenSourceId,
   listConfirmedOn,
   membershipId,
 } from "./former-members.ts";
@@ -330,7 +331,9 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
 
   // ---- 会派 ----
   const prevFactions = new Map(
-    input.prev.factions.filter((f) => f.chamberId === chamberId).map((f) => [f.id, f]),
+    input.prev.factions
+      .filter((f) => f.chamberId === chamberId && f.validTo === null)
+      .map((f) => [f.id, f]),
   );
   const ordered = [...fc.parsed.factions].sort((a, b) => b.members - a.members);
   const used = new Set<ColorToken>();
@@ -375,8 +378,45 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       used.add(free);
     }
   }
+  // なくなった会派の記録（前からのものと、この晩に総選挙のあとの表から消えたもの）。解散したときの在職の会派として残す
+  const closedFactions = input.prev.factions.filter(
+    (f) =>
+      f.chamberId === chamberId && f.validTo !== null && !factions.some((now) => now.id === f.id),
+  );
+  /** 前回の出典（なくなった会派の記録が使う） */
+  const sourceBefore = new Map((input.prev.sources ?? []).map((s) => [s.id, s]));
+  const keepSource = (id: string | undefined) => {
+    const s = id === undefined ? undefined : sourceBefore.get(id);
+    if (s && !sources.some((x) => x.id === s.id)) sources.push(s);
+  };
+  for (const f of closedFactions) {
+    keepSource(f.sourceId);
+    keepSource(f.womenCount?.sourceId);
+  }
   for (const p of prevFactions.values()) {
-    if (!factions.some((f) => f.id === p.id))
+    if (factions.some((f) => f.id === p.id)) continue;
+    // 総選挙のあとに会派の顔ぶれが変わるのはふつうなので、切り替える晩は止めずに、解散の日までの会派として残す。
+    // 会派別の議員数の表は中身が入れ替わるので、出典は載っていたときの版にする
+    if (switchedTo && dissolution) {
+      const freeze = (id: string) => {
+        const s = sourceBefore.get(id);
+        if (!s) return id;
+        const frozen = { ...s, id: frozenSourceId(s) };
+        if (!sources.some((x) => x.id === frozen.id)) sources.push(frozen);
+        return frozen.id;
+      };
+      closedFactions.push({
+        ...p,
+        ...(p.sourceId ? { sourceId: freeze(p.sourceId) } : {}),
+        ...(p.womenCount
+          ? { womenCount: { ...p.womenCount, sourceId: freeze(p.womenCount.sourceId) } }
+          : {}),
+        validTo: dissolution.date,
+      });
+      notes.push(
+        `解散したときの会派「${p.name}」（${p.id}）は、総選挙のあとの会派別の議員数の表にないので、解散の日（${dissolution.date}）までの会派として残した。名前が変わっただけの会派でも、別の会派になる`,
+      );
+    } else
       problems.push(
         `前回あった会派「${p.name}」が会派別の議員数の表にない（解散・改称など。人が確かめる）`,
       );
@@ -414,7 +454,8 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
   const people: Person[] = [];
   const memberships: Membership[] = [];
   const roles: Role[] = [];
-  const prevRoles = new Map((input.prev.roles ?? []).map((r) => [r.id, r]));
+  // 切り替える晩は、解散したときの議長・副議長の始まりの日を引き継がない（任期が分かれるため）
+  const prevRoles = new Map(switchedTo ? [] : (input.prev.roles ?? []).map((r) => [r.id, r]));
   const memberCountByFaction = new Map<string, number>();
 
   const prevSources = new Map((input.prev.sources ?? []).map((s) => [s.id, s]));
@@ -647,6 +688,18 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       // 世襲：人が出典を調べて登録したもの（data/curated/hereditary/）を、あとで反映する（決定事項22）
       hereditary: unregisteredHereditary(p.gender.sourceId),
     });
+    // 議長・副議長は個別のページからしか分からないので、前の記録で続ける
+    for (const r of prevRoles.values())
+      if (
+        r.kind === "chamber" &&
+        r.orgId === chamberId &&
+        r.personId === p.id &&
+        r.to === null &&
+        r.sourceId
+      ) {
+        keepSource(r.sourceId);
+        roles.push(r);
+      }
     memberships.push({
       ...ms,
       districtId: { value: did, sourceId: listSourceId },
@@ -909,7 +962,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     people,
     memberships,
     departed: left.departed,
-    factions,
+    factions: [...factions, ...closedFactions],
     roles,
     sources,
     lastPersonNumber,

@@ -663,14 +663,6 @@ if (
   reviewNotes.push(
     `衆議院の解散（${dissolution.date}）を、国会会期一覧から記録した。総選挙のあとに議員を切り替えるまで、解散したときの議員のまま載せる`,
   );
-{
-  const late = overdueMessage(dissolution, jstDate());
-  if (late) {
-    reviewNotes.push(late);
-    fallbacks.push(late);
-  }
-}
-
 // 8. 衆議院の議員と会派（衆議院のウェブサイト）
 console.log("\n衆議院の議員と会派（衆議院のウェブサイト）：");
 // マージ前の夜間のデータ（--pending）。取得し直す議員を決めるための出典と役職だけを読む。
@@ -728,6 +720,15 @@ console.log(
 // 8b. 参議院の議員・会派と、委員会・調査会・審査会（参議院のウェブサイト。決定事項32）
 console.log("\n参議院の議員・会派と委員会（参議院のウェブサイト）：");
 const shuIds = new Set(shuBuilt.people.map((p) => p.id));
+/** いま解散しているか：総選挙のあとの議員に切り替えた晩からは、解散していない（院の記録から解散の日を外す） */
+const stillDissolved = shuBuilt.switchedTo ? null : dissolution;
+{
+  const late = overdueMessage(stillDissolved, jstDate());
+  if (late) {
+    reviewNotes.push(late);
+    fallbacks.push(late);
+  }
+}
 // 参議院のサイトは、日本時間の夜間（0時〜6時）にだけ取得する。予定の時刻が遅れて時間帯の外になったら、前回のデータのまま進む（決定事項32）
 const sangiinNow = sangiinFetchAllowed(new Date());
 if (!sangiinNow)
@@ -739,7 +740,7 @@ if (!sangiinNow)
  * 解散の日に衆議院議員でなくなっているので、参議院の一覧に載れば院を移った同じ人として、同じ ID につなぐ
  */
 const prevForSangiin = {
-  people: (prevDs?.people ?? []).filter((p) => dissolution !== null || !shuIds.has(p.id)),
+  people: (prevDs?.people ?? []).filter((p) => stillDissolved !== null || !shuIds.has(p.id)),
   memberships: prevDs?.memberships ?? [],
   factions: prevDs?.factions ?? [],
   committees: prevDs?.committees ?? [],
@@ -765,10 +766,10 @@ const san = !sangiinNow
 reportKept(san.kept);
 // 衆議院の解散中に参議院の一覧に載った、解散したときの衆議院議員は、衆議院の在職を解散の日で終える
 const movedIds = new Set(
-  dissolution ? san.members.people.filter((p) => shuIds.has(p.id)).map((p) => p.id) : [],
+  stillDissolved ? san.members.people.filter((p) => shuIds.has(p.id)).map((p) => p.id) : [],
 );
 const movedAtDissolution =
-  dissolution && movedIds.size > 0 ? endAtDissolution(shuBuilt, movedIds, dissolution) : null;
+  stillDissolved && movedIds.size > 0 ? endAtDissolution(shuBuilt, movedIds, stillDissolved) : null;
 const shu = movedAtDissolution?.shugiin ?? shuBuilt;
 for (const p of san.members.people.filter((x) => movedIds.has(x.id))) {
   const was = shuBuilt.people.find((x) => x.id === p.id);
@@ -913,7 +914,12 @@ console.log("\n衆議院の委員会と役職（委員名簿）：");
 const iin = await buildShugiinCommitteesOrKeepPrevious(
   fetcher,
   repoRoot,
-  { people: shugiinPeople, memberships: shugiinAll, prevRoles: prevDs?.roles ?? [] },
+  {
+    people: shugiinPeople,
+    memberships: shugiinAll,
+    prevRoles: prevDs?.roles ?? [],
+    newTerm: shu.switchedTo !== null,
+  },
   prevDs ?? null,
   plan.keepShugiinCommittees,
 );
@@ -1058,7 +1064,7 @@ const assembled = assembleKokkaiDataset({
     seats,
     { shugiin: since.shugiinSeats, sangiin: since.sangiinSeats },
     "src-egov-koshoku",
-    dissolution,
+    stillDissolved,
   ),
   districts: out,
   elections: {
@@ -1103,7 +1109,9 @@ const draft = recordFundsPublication(
 );
 const today = jstDate();
 // 最近の変更：前回のデータと比べて、公式の資料の変更を足す（決定事項36）。マージするまでは毎晩 main から作り直す
-const recorded = prevDs ? recordChanges(prevDs, draft, today) : { changes: [], notes: [] };
+const recorded = prevDs
+  ? recordChanges(prevDs, draft, today, shu.switchedTo)
+  : { changes: [], notes: [] };
 for (const n of recorded.notes) {
   reviewNotes.push(n);
   console.log(`  ！ ${n}`);

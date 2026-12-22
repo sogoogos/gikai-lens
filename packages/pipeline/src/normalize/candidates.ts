@@ -609,6 +609,16 @@ export function linkPastResults(input: LinkPastInput): {
       .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
       .map((m) => [m.personId, m]),
   );
+  // 当選した回：総選挙のあと、議員個人のページができるまでは、いまの在職に書いていないので、前の在職の記録を使う
+  // （結ぶのは過去の回だけなので、直近の回がなくてもよい）
+  const termsOfPerson = new Map(
+    [...input.memberships]
+      .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
+      .flatMap((m) => {
+        const terms = termsOf(m);
+        return terms ? [[m.personId, terms] as const] : [];
+      }),
+  );
   const people = input.people.filter((p) => memberOf.has(p.id));
   const order = new Map(input.electionOrder.map((id, i) => [id, i]));
   const homeBlock = (personId: string) =>
@@ -620,7 +630,7 @@ export function linkPastResults(input: LinkPastInput): {
    * どれが本人か決められない
    */
   const settle = (personId: string, all: number[]) => {
-    const known = termsOf(memberOf.get(personId) as Membership) !== null;
+    const known = termsOfPerson.has(personId);
     const row = (i: number) => input.candidateResults[i] as CandidateResult;
     const onePerson = (is: number[]) => {
       const singles = is.map(row).filter((r) => r.kind === "single-member");
@@ -655,7 +665,7 @@ export function linkPastResults(input: LinkPastInput): {
     const term = input.electionTerms.get(r.electionId);
     const atHome = (p: Person) => homeBlock(p.id) === block;
     const all = people.filter((p) => {
-      const terms = termsOf(memberOf.get(p.id) as Membership);
+      const terms = termsOfPerson.get(p.id) ?? null;
       const away = !atHome(p);
       if (terms && (term === undefined || !agreesWithElectedTerms(r, term, terms))) return false;
       if (away && !(terms && (isWin(r) || wonBlocks.get(p.id)?.has(block)))) return false;
@@ -768,8 +778,8 @@ export function linkPastResults(input: LinkPastInput): {
     linkedPeople++;
   }
   // 当選した回なのに、取り込んでいる回の当選人の中に見つからない（名前の書き方が大きく違うなど）
-  for (const [personId, m] of memberOf) {
-    for (const t of termsOf(m) ?? []) {
+  for (const personId of memberOf.keys()) {
+    for (const t of termsOfPerson.get(personId) ?? []) {
       if (t.via !== "general") continue;
       const e = input.electionOrder.find((id) => input.electionTerms.get(id) === t.term);
       if (!e || e === input.latestElectionId) continue;

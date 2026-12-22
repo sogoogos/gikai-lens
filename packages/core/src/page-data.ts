@@ -7,6 +7,7 @@ import {
 } from "./changes.ts";
 import {
   affiliationAt,
+  currentFactions,
   currentMemberships,
   currentPartyMemberships,
   endedAtDissolution,
@@ -35,7 +36,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const moved = endedAtDissolution(ds, chamber).length;
     out.set(`chamber:${chamber.id}`, {
       chamber,
-      factions: ds.factions.filter((f) => f.chamberId === chamber.id),
+      factions: currentFactions(ds, chamber.id),
       lenses: ds.lenses.filter((l) => l.chamberIds.includes(chamber.id)),
       members: current.map((m) => {
         const p = personById.get(m.personId);

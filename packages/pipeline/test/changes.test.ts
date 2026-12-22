@@ -94,8 +94,8 @@ const base = (sha: string): ChangeInput => ({
   ],
   memberships: [membership("m1"), membership("m2")],
   factions: [
-    { id: "shugiin-ko", chamberId: SHU, name: "甲党", sourceId: "src-factions" },
-    { id: "shugiin-otsu", chamberId: SHU, name: "乙党", sourceId: "src-factions" },
+    { id: "shugiin-ko", chamberId: SHU, name: "甲党", sourceId: "src-factions", validTo: null },
+    { id: "shugiin-otsu", chamberId: SHU, name: "乙党", sourceId: "src-factions", validTo: null },
   ] as Dataset["factions"],
   committees: [committee("shugiin-naikaku", "内閣委員会")],
   roles: [role("m1", "委員")],
@@ -120,8 +120,91 @@ const brief = (cs: Change[]) =>
               ? `${c.personId} ${c.name} ${c.party.name} ${c.from}→${c.to}`
               : c.kind === "dissolution"
                 ? `${c.chamberId} 解散 ${c.dissolvedOn}`
-                : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
+                : c.kind === "general-election"
+                  ? `${c.chamberId} 切り替え ${c.electionName}`
+                  : `${c.personId} ${c.committee?.name ?? c.roleKind} ${c.from}→${c.to}`,
   );
+
+describe("総選挙のあとの議員に切り替えた晩（決定事項47）", () => {
+  const D = "2026-12-01";
+  const election = { id: "election-52", name: "第52回衆議院議員総選挙", chamberId: SHU };
+  const ended = (id: string) => membership(id, "shugiin-ko", { to: D, end: { sourceId: "src-x" } });
+  const again = (id: string, factionId = "shugiin-otsu") =>
+    membership(id, factionId, { id: `ms-${id}-shugiin-2`, from: "2026-12-10" });
+  const san = { ...membership("m3", "sangiin-hei"), id: "ms-m3-sangiin", chamberId: SAN };
+  const party = (over = {}) =>
+    ({
+      id: "party-ko",
+      name: "甲",
+      leader: { value: null, sourceId: "src-party" },
+      ...over,
+    }) as Dataset["parties"][number];
+  const listed = (personId: string) =>
+    ({
+      personId,
+      partyId: "party-ko",
+      from: "2026-12-01",
+      to: null,
+      sourceId: "src-party",
+    }) as Dataset["partyMemberships"][number];
+  const prev: ChangeInput = {
+    ...base("0"),
+    chambers: [
+      { id: SHU, dissolution: { date: D, sourceId: "src-x" } },
+      { id: SAN },
+    ] as Dataset["chambers"],
+    memberships: [membership("m1"), membership("m2"), san],
+    roles: [
+      role("m1", "委員"),
+      role("m1", "議長", SHU, "chamber"),
+      role("m2", "国務大臣", null, "cabinet"),
+      role("m3", "議長", SAN, "chamber"),
+    ],
+    parties: [party()],
+    partyMemberships: [listed("m2")],
+  };
+  // m1 は再選して会派が変わり、m2 は当選せず、m4 は初めて当選した
+  const next: ChangeInput = {
+    ...base("1"),
+    people: [...base("1").people, person("m4", "青空 四郎", "あおぞら しろう")],
+    memberships: [ended("m1"), ended("m2"), again("m1"), again("m4"), san],
+    factions: [
+      { ...base("1").factions[0], validTo: D },
+      base("1").factions[1],
+      { id: "shugiin-tei", chamberId: SHU, name: "丁党", sourceId: "src-factions", validTo: null },
+    ] as Dataset["factions"],
+    committees: [committee("shugiin-new", "新しい委員会")],
+    roles: [role("m4", "委員", "shugiin-new"), role("m3", "副議長", SAN, "chamber")],
+    parties: [party()],
+    partyMemberships: [listed("m1"), listed("m4")],
+  };
+
+  it("衆議院は1件だけにし、参議院の役職と、前からの議員の政党の変更は書く", () => {
+    const r = recordChanges(prev, next, DATE, election);
+    expect(brief(r.changes)).toEqual([
+      `${SHU} 切り替え 第52回衆議院議員総選挙`,
+      "m3 chamber 議長→副議長",
+      "m1 甲 listed",
+    ]);
+    expect(r.changes[0]).toMatchObject({
+      source: { title: "資料 src-list" },
+      electionId: "election-52",
+    });
+    expect(r.changes.map((c) => Change.parse(c))).toEqual(r.changes);
+    expect(r.notes).toEqual([]);
+  });
+
+  it("委員名簿をあとから取り込めた晩も、委員を1人ずつ書かない。その次の晩からは書く", () => {
+    const waiting = { ...next, roles: [] };
+    const filled = { ...next, roles: [role("m4", "委員", "shugiin-new")] };
+    const sources = base("2").sources;
+    expect(recordChanges(waiting, { ...filled, sources }, DATE).changes).toEqual([]);
+    const added = { ...filled, roles: [...filled.roles, role("m1", "委員", "shugiin-new")] };
+    expect(brief(recordChanges(filled, { ...added, sources }, DATE).changes)).toEqual([
+      "m1 新しい委員会 null→委員",
+    ]);
+  });
+});
 
 describe("最近の変更を記録する（決定事項36）", () => {
   it("変わっていなければ、資料が新しくなっても記録しない", () => {
@@ -321,6 +404,7 @@ describe("最近の変更を記録する（決定事項36）", () => {
       name: "丙党",
       sourceId: "src-factions",
       womenCount: { value: 0, sourceId: "src-chamber" },
+      validTo: null,
     } as Dataset["factions"][number];
     const sources = base("1").sources.map((s) =>
       s.id === "src-factions" ? source(s.id, "0", "2026-12-10") : s,
@@ -345,6 +429,8 @@ describe("最近の変更を記録する（決定事項36）", () => {
         committee("shugiin-aaa", "あ委員会"),
         committee("sangiin-somu", "総務委員会", SAN),
       ],
+      // 参議院の委員会の役職を、前回も取り込んでいた
+      roles: [role("m1", "委員"), role("m3", "理事", "sangiin-somu")],
     };
     const r = run(
       {
@@ -360,6 +446,7 @@ describe("最近の変更を記録する（決定事項36）", () => {
           role("m1", "委員"),
           role("m3", "国務大臣", null, "cabinet"),
           role("m3", "委員", "sangiin-somu"),
+          role("m1", "委員"),
           role("m2", "委員", "shugiin-aaa"),
           role("m2", "委員"),
           role("m2", "議長", SHU, "chamber"),
@@ -374,7 +461,7 @@ describe("最近の変更を記録する（決定事項36）", () => {
       "m2 内閣委員会 null→委員",
       "m2 あ委員会 null→委員",
       "m2 chamber null→議長",
-      "m3 総務委員会 null→委員",
+      "m3 総務委員会 理事→委員",
       "m3 cabinet null→国務大臣",
     ]);
   });
@@ -764,7 +851,7 @@ describe("最近の変更のデータ", () => {
       ds.changes.flatMap((c) =>
         c.kind === "org"
           ? [`${c.orgKind}:${c.org.id}`]
-          : c.kind === "dissolution"
+          : c.kind === "dissolution" || c.kind === "general-election"
             ? []
             : [
                 ...(c.personId === null ? [] : [`member:${c.personId}`]),

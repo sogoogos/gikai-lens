@@ -55,6 +55,11 @@ export function currentMemberships(
   return ds.memberships.filter((m) => m.chamberId === chamberId && within(refDate, m.from, m.to));
 }
 
+/** 院のいまの会派。なくなった会派（解散したときの在職の会派として残した記録。validTo がある）は入らない */
+export function currentFactions(ds: Pick<Dataset, "factions">, chamberId: string): Faction[] {
+  return ds.factions.filter((f) => f.chamberId === chamberId && f.validTo === null);
+}
+
 /** 基準日時点の所属（会派・政党） */
 export function affiliationAt(m: Membership, refDate: string): Affiliation | null {
   for (const a of m.affiliations) {

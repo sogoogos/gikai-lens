@@ -40,6 +40,18 @@ export const Change = z.discriminatedUnion("kind", [
     chamberId: EntityId,
     dissolvedOn: IsoDate,
   }),
+  /**
+   * 総選挙のあとの議員に切り替えた（決定事項47）。議員・会派・役職ごとには書かずに1件にする。出典は議員一覧。
+   * date は取り込みで確かめた日
+   */
+  z.strictObject({
+    kind: z.literal("general-election"),
+    ...base,
+    chamberId: EntityId,
+    electionId: EntityId,
+    /** 選挙の名前（「第52回衆議院議員総選挙」） */
+    electionName: z.string().min(1),
+  }),
   /** 議員一覧に載った・一覧から外れた */
   z.strictObject({
     kind: z.literal("member"),

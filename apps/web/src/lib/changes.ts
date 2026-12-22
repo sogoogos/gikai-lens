@@ -76,6 +76,14 @@ function place(
       label: "解散の日",
       item: { name: formatDate(c.dissolvedOn), href: null, detail: null },
     };
+  // 総選挙のあとの切り替え（決定事項47）：議員ごとには書かずに1件で
+  if (c.kind === "general-election")
+    return {
+      heading: `${l.chamberName(c.chamberId)}の議員を、総選挙のあとの議員に切り替えた`,
+      href: null,
+      label: "総選挙",
+      item: { name: c.electionName, href: null, detail: null },
+    };
   if (c.kind === "member")
     return {
       heading: `${l.chamberName(c.chamberId)}の議員一覧`,
@@ -174,7 +182,7 @@ export interface PersonChange {
 
 export function personChanges(changes: readonly Change[], links: ChangeLinks): PersonChange[] {
   return [...changes].reverse().flatMap((c): PersonChange[] => {
-    if (c.kind === "org" || c.kind === "dissolution") return [];
+    if (c.kind === "org" || c.kind === "dissolution" || c.kind === "general-election") return [];
     const at = { date: c.date, source: c.source };
     if (c.kind === "member")
       return [
