@@ -451,6 +451,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
 <script>
   import {
     type Conditions,
+    countTexts,
     EMPTY_CONDITIONS,
     formatConditions,
     hasConditions,
@@ -465,7 +466,6 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
     type ImageModel,
     imageText,
   } from "../../../../lib/custom-lens-image.ts";
-  import { RATIO_HIDDEN_NOTE } from "../../../../lib/format.ts";
 
   const root = document.querySelector<HTMLElement>("[data-custom-lens]");
   const form = root?.querySelector<HTMLFormElement>("[data-custom-form]");
@@ -527,7 +527,6 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         : "";
     const boxes = [...form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
     const collator = new Intl.Collator("ja");
-    const pct = (n: number, d: number) => (d === 0 ? "—" : `${((n / d) * 100).toFixed(1)}%`);
 
     const read = (): Conditions => {
       const c: Conditions = structuredClone(EMPTY_CONDITIONS);
@@ -601,11 +600,8 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
           s.a.dataset.result = `選んだ条件：${r === true ? "該当" : r === null ? (isPending ? "準備中" : "データなし") : "非該当"}`;
         else delete s.a.dataset.result;
       }
-      const known = seats.length - unknown;
-      const text = active
-        ? // 準備中の人がいるあいだは割合を出さない（固定のレンズと同じ）
-          `該当 ${matched}人（判定できた${known}人${pending > 0 ? "中" : `のうち${pct(matched, known)}`}）${unknown > 0 ? `、データなし ${unknown}人${pending > 0 ? `（うち準備中 ${pending}人）` : ""}` : ""}${pending > 0 ? `。${RATIO_HIDDEN_NOTE}` : ""}`
-        : `条件なし：議員全員（${seats.length}人）`;
+      const counted = countTexts({ matched, unknown, pending, total: seats.length }, active);
+      const text = counted.summary;
       if (summary) summary.textContent = text;
       svg?.setAttribute("aria-label", `議席図。${text}。`);
       // 中央の数字（議席図の部品の要素の文字だけを書き換える。部品の CSS が効くように）
@@ -613,11 +609,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
       if (top && big && bottom) {
         top.textContent = active ? "条件に該当" : "議員全員";
         big.textContent = String(active ? matched : seats.length);
-        bottom.textContent = active
-          ? pending > 0
-            ? `判定できた${known}人中`
-            : `${pct(matched, known)}（${known}人中）`
-          : "人";
+        bottom.textContent = counted.center;
       }
       for (const li of root.querySelectorAll<HTMLElement>("[data-faction-row]")) {
         const row = byFaction.get(li.dataset.factionRow ?? "") ?? { matched: 0, unknown: 0, pending: 0 };

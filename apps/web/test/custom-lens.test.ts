@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   type Conditions,
+  countTexts,
   EMPTY_CONDITIONS,
   formatConditions,
   hasConditions,
@@ -129,6 +130,31 @@ describe("準備中（#162）", () => {
     const m = member({ age: null });
     expect(matchMember(m, cond({ decade: [50] }))).toBeNull();
     expect(pendingFor(m, cond({ decade: [50] }))).toBe(false);
+  });
+});
+
+describe("人数の文", () => {
+  it("準備中の人がいなければ、判定できた人のうちの割合を出す", () => {
+    const t = countTexts({ matched: 10, unknown: 2, pending: 0, total: 42 }, true);
+    expect(t.summary).toBe("該当 10人（判定できた40人のうち25.0%）、データなし 2人");
+    expect(t.center).toBe("25.0%（40人中）");
+  });
+
+  it("準備中の人がいるあいだは、割合を出さず人数だけにする（#162。2026-12-22 決定）", () => {
+    const t = countTexts({ matched: 10, unknown: 2, pending: 1, total: 42 }, true);
+    expect(t.summary).toBe(
+      "該当 10人（判定できた40人中）、データなし 2人（うち準備中 1人）。準備中の議員がいるあいだは、割合を出していません（値のある議員だけで計算すると偏るため）",
+    );
+    expect(t.center).toBe("判定できた40人中");
+    expect(t.summary).not.toContain("%");
+    expect(t.center).not.toContain("%");
+  });
+
+  it("条件がなければ、議員全員", () => {
+    expect(countTexts({ matched: 42, unknown: 0, pending: 0, total: 42 }, false)).toEqual({
+      summary: "条件なし：議員全員（42人）",
+      center: "人",
+    });
   });
 });
 
