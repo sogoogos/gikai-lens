@@ -1,10 +1,10 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readCuratedPartyLists } from "../src/curated/party-lists.ts";
 import { PARTY_SITES } from "../src/sources/party-sites.ts";
+import { tempDir } from "./temp-dir.ts";
 
 const entry = {
   partyId: "party-a",
@@ -16,7 +16,7 @@ const entry = {
   checkedAt: "2026-12-19",
 };
 const dirWith = (file: string, body: unknown) => {
-  const dir = mkdtempSync(join(tmpdir(), "party-lists-"));
+  const dir = tempDir("party-lists-");
   writeFileSync(join(dir, file), JSON.stringify(body));
   return dir;
 };

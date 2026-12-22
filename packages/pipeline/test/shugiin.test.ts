@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { District, Election, Membership, Role } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
@@ -38,6 +37,7 @@ import {
   warekiDate,
   westernYear,
 } from "../src/sources/shugiin.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 衆議院の議員一覧と同じ作りの架空のページ（人名・会派名は架空）
 const row = (
@@ -715,7 +715,7 @@ describe("議員プロフィールを取得し直す日", () => {
   });
 
   it("マージ前の夜間のデータは、出典と役職のファイルだけを読む（ほかのファイルがなくても読める）", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "pending-"));
+    const dir = tempDir("pending-");
     await writeFile(join(dir, "sources.json"), "[]");
     await writeFile(join(dir, "roles.json"), "[]");
     await expect(readPendingNightly(dir)).resolves.toEqual({ sources: [], roles: [] });

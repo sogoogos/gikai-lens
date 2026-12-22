@@ -1,6 +1,3 @@
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { checkIntegrity, partyListedNote } from "@gikai-lens/core";
 import {
   type CuratedPartyList,
@@ -29,6 +26,7 @@ import {
 import { generateSampleDataset } from "../src/sample/generate.ts";
 import type { House, ListedMember } from "../src/sources/party-lists.ts";
 import type { PartySite } from "../src/sources/party-sites.ts";
+import { tempDir } from "./temp-dir.ts";
 
 // 架空の議員と、架空の政党の一覧
 const person = (id: string, name: string, kana: string): Person =>
@@ -747,13 +745,11 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       ...fakeSite({ status: "pending", inquiredOn: null }, async () => []),
       name: "B党",
     };
-    const r = await buildPartyListsOrKeepPrevious(
-      fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
-      ctx,
-      null,
-      [ok, pending, notYet],
-    );
+    const r = await buildPartyListsOrKeepPrevious(fetcher, tempDir("party-"), ctx, null, [
+      ok,
+      pending,
+      notYet,
+    ]);
     expect(requested).toEqual([]);
     expect(r).toMatchObject({ parties: [], partyMemberships: [], sources: [], fallback: null });
     expect(r.summary[0]).toBe(
@@ -767,13 +763,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       const url = "https://example.com/list";
       return [{ url, house: null, rawUrl: url, members: [listed(await get(url), null, "衆議院")] }];
     });
-    const r = await buildPartyListsOrKeepPrevious(
-      fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
-      ctx,
-      null,
-      [s],
-    );
+    const r = await buildPartyListsOrKeepPrevious(fetcher, tempDir("party-"), ctx, null, [s]);
     expect(r.fallback).toBeNull();
     // 代表者は一覧と同じページなので、取得は1回
     expect(requested).toEqual(["https://example.com/list"]);
@@ -785,7 +775,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     // リンク先を規約で決めている党は、一覧も代表者のページも、出典のリンクをそこにする（取得するページは同じ）
     const top = await buildPartyListsOrKeepPrevious(
       fetcherWith("架空 一郎").fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
+      tempDir("party-"),
       ctx,
       null,
       [{ ...s, citeTop: { url: "https://example.com/", listPage: "議員検索" } }],
@@ -833,13 +823,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       return [];
     });
     const { fetcher } = fetcherWith("x", 404);
-    const r = await buildPartyListsOrKeepPrevious(
-      fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
-      ctx,
-      prev,
-      [failing],
-    );
+    const r = await buildPartyListsOrKeepPrevious(fetcher, tempDir("party-"), ctx, prev, [failing]);
     expect(r.fallback).toContain("政党の所属の取り込みに失敗したので、前回のデータのまま");
     expect(r.roles).toEqual([keptRole]);
     expect(r.sources.map((x) => x.id)).toEqual(["src-party-a-leader"]);
@@ -856,7 +840,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     });
     const r2 = await buildPartyListsOrKeepPrevious(
       fetcherWith("x").fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
+      tempDir("party-"),
       ctx,
       prev,
       [unknown],
@@ -865,7 +849,7 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     const tooFast = { ...unknown, minIntervalMs: 5000 };
     const r3 = await buildPartyListsOrKeepPrevious(
       fetcherWith("x").fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
+      tempDir("party-"),
       ctx,
       prev,
       [tooFast],
@@ -884,13 +868,11 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
       name,
     });
     const { fetcher, requested } = fetcherWith("x");
-    const r = await buildPartyListsOrKeepPrevious(
-      fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
-      ctx,
-      null,
-      [list("A党", "a", null), list("B党", "b", "架空 一郎"), list("C党", "c", null)],
-    );
+    const r = await buildPartyListsOrKeepPrevious(fetcher, tempDir("party-"), ctx, null, [
+      list("A党", "a", null),
+      list("B党", "b", "架空 一郎"),
+      list("C党", "c", null),
+    ]);
     expect(requested.filter((u) => /\/[abc]$/.test(u))).toHaveLength(3);
     expect(r.fallback).toContain("A党：a が読めない / C党：c が読めない（3党のうち、読めた党 1）");
     expect([r.parties, r.partyMemberships, r.sources]).toEqual([[], [], []]);
@@ -949,7 +931,7 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     });
     const r = await buildPartyListsOrKeepPrevious(
       fetcher,
-      mkdtempSync(join(tmpdir(), "party-")),
+      tempDir("party-"),
       {
         people: PEOPLE,
         memberships: over.memberships ?? MEMBERSHIPS,
