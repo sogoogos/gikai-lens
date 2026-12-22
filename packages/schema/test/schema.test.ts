@@ -184,6 +184,21 @@ describe("Person", () => {
     const bad = { ...person, nameKana: { value: "架空", ...ref } };
     expect(Person.safeParse(bad).success).toBe(false);
   });
+
+  it("生年と元官僚は「準備中」にできる。準備中なら値は空（#162）", () => {
+    const pending = { value: null, ...ref, pending: true };
+    expect(Person.safeParse({ ...person, birthDate: pending, exBureaucrat: pending }).success).toBe(
+      true,
+    );
+    // 値があるのに準備中
+    const withValue = { ...person, birthDate: { value: "1960-01-01", ...ref, pending: true } };
+    expect(Person.safeParse(withValue).success).toBe(false);
+    // 印は true だけ（false で「準備中ではない」とは書かない）
+    const no = { ...person, birthDate: { value: null, ...ref, pending: false } };
+    expect(Person.safeParse(no).success).toBe(false);
+    // ほかの項目には付けられない
+    expect(Person.safeParse({ ...person, gender: pending }).success).toBe(false);
+  });
 });
 
 describe("Hereditary", () => {

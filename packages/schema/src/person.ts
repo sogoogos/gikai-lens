@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IsoDate, PartialDate, PersonId, Slug, SourceId } from "./primitives.ts";
-import { sourced } from "./source.ts";
+import { pendableSourced, sourced } from "./source.ts";
 
 /** 経歴の分類。レンズ判定には使わず（元官僚は exBureaucrat で明示）、表示のアイコン等に使う */
 export const CareerCategory = z.enum([
@@ -103,11 +103,13 @@ export const Person = z
     slug: Slug,
     name: sourced(z.string().min(1)),
     nameKana: sourced(Kana),
-    birthDate: sourced(PartialDate),
+    /** 総選挙のあと、議員個人のページができるまでは「準備中」（#162） */
+    birthDate: pendableSourced(PartialDate),
     gender: sourced(Gender),
     career: z.array(sourced(CareerEntry)),
     hereditary: sourced(Hereditary),
-    exBureaucrat: sourced(ExBureaucrat),
+    /** 生年と同じく、議員個人のページができるまでは「準備中」 */
+    exBureaucrat: pendableSourced(ExBureaucrat),
     photo: Photo.nullable(),
     selfReportedTags: z.array(SelfReportedTag),
   })

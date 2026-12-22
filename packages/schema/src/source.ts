@@ -65,6 +65,33 @@ export function sourced<T extends z.ZodType>(value: T) {
   return z.strictObject({ value: value.nullable(), ...sourceRefShape });
 }
 
+/**
+ * 「準備中」にできる出典付きの値（#162 の3段目）。pending が true のときは、出典にまだ載っていない（総選挙のあと、
+ * 議員個人のページができるまでなど）ので値は null にし、画面では「データなし」と分けて「準備中」と出す。
+ * 出典（sourceId）は、載るはずの資料か、いまの在職を確かめた資料にする。
+ * 載っているのに書かれていない（資料に記載がない）ときは pending を付けず「データなし」にする
+ */
+export function pendableSourced<T extends z.ZodType>(value: T) {
+  return z
+    .strictObject({
+      value: value.nullable(),
+      ...sourceRefShape,
+      // 公開する JSON Schema に、印の意味と「値は null」を書く（refine は JSON Schema に出ないため）
+      pending: z
+        .literal(true)
+        .optional()
+        .meta({ description: "準備中（出典にまだ載っていない）。このときは value を null にする" }),
+    })
+    .refine(
+      (s) => {
+        // 型引数のままでは value の型が引けないので、見る項目だけの型にする
+        const x = s as unknown as { value: unknown; pending?: true };
+        return x.pending !== true || x.value === null;
+      },
+      { message: "準備中（pending）の値は null にする", path: ["value"] },
+    );
+}
+
 export type Sourced<T> = {
   value: T | null;
   sourceId: string;

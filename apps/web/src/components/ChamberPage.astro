@@ -118,8 +118,10 @@ const title = pending
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
-    ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし）`
-    : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
+    ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし${view.tally.pending > 0 ? `で、うち${view.tally.pending}人は準備中` : ""}）`
+    : view.tally.pending > 0
+      ? `${view.tally.matched}人（判定できた${view.tally.known}人中。準備中の議員が${view.tally.pending}人いるため、割合は出していません）`
+      : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
 const dissolvedNote = dissolved ? `${chamber.name}の解散したときの議員です。` : "";
 const description = pending
   ? `${chamber.name}（定数${view.seatTotal}）。${memberDataPending(chamber)}。`
@@ -145,10 +147,12 @@ const c =
     ? new Citations().add(seatSourceId, ...factionIds, ...seatMemberIds)
     : new Citations().add(...seatMemberIds, ...factionIds);
 if (lensPending === null && officerNote) c.add(...officerNote.sourceIds);
+// 判定できない議員のうち、値が準備中（#162）の議員は、一覧を分けて出す（並びは五十音順のまま）
+const { unknownPending, unknownOther } = view;
 if (showTable) {
   for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
   // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）
-  for (const m of view.unknown) c.add(...memberRowSourceIds(m, null));
+  for (const m of [...unknownPending, ...unknownOther]) c.add(...memberRowSourceIds(m, null));
 }
 if (!pending && lensPending === null && view.official) c.add(...view.official.sourceIds);
 
@@ -334,14 +338,33 @@ const breadcrumbs = [
             />
             {view.unknown.length > 0 && (
               <details class="unknown">
-                <summary>データなし（{view.unknown.length}人）</summary>
-                <p class="small sub">出典で確認できず、該当・非該当を判定していない議員です。</p>
-                <MemberTable
-                  members={view.unknown}
-                  caption={`「${lens.label}」の判定に必要なデータがない${chamber.name}議員`}
-                  captionHidden
-                  c={c}
-                />
+                <summary>データなし（{view.unknown.length}人{view.tally.pending > 0 && `。うち準備中 ${view.tally.pending}人`}）</summary>
+                {unknownPending.length > 0 && (
+                  <>
+                    <p class="small sub">
+                      準備中（{unknownPending.length}人）：議員個人のページがまだなく、判定に使う値を載せていない議員です。ページができしだい載せます。
+                    </p>
+                    <MemberTable
+                      members={unknownPending}
+                      caption={`「${lens.label}」の判定に使う値が準備中の${chamber.name}議員`}
+                      captionHidden
+                      c={c}
+                    />
+                  </>
+                )}
+                {unknownOther.length > 0 && (
+                  <>
+                    <p class="small sub">
+                      {unknownPending.length > 0 && `そのほか（${unknownOther.length}人）：`}出典で確認できず、該当・非該当を判定していない議員です。
+                    </p>
+                    <MemberTable
+                      members={unknownOther}
+                      caption={`「${lens.label}」の判定に必要なデータがない${chamber.name}議員`}
+                      captionHidden
+                      c={c}
+                    />
+                  </>
+                )}
               </details>
             )}
           </>

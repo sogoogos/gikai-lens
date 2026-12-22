@@ -6,6 +6,7 @@
  *   非該当がなく、どれかがデータなしならデータなし（いまの固定のレンズと同じく、データなしは割合の分母から除く）
  * - 条件は URL に入れる（開き直すと同じ表示になる）
  */
+import { RATIO_HIDDEN_NOTE } from "./format.ts";
 
 /** 議員ごとの、絞り込みに使う値（ビルド時に議席図の席に書き出す） */
 export interface MemberAttrs {
@@ -21,6 +22,10 @@ export interface MemberAttrs {
   /** いま所属する委員会の slug */
   committees: string[];
   exBureaucrat: boolean | null;
+  /** 生年が準備中（#162。議員個人のページができるまで）。このとき age は null */
+  agePending?: boolean;
+  /** 元官僚かが準備中。このとき exBureaucrat は null */
+  exBureaucratPending?: boolean;
 }
 
 export interface Conditions {
@@ -106,6 +111,55 @@ export function matchMember(m: MemberAttrs, c: Conditions): Result {
   if (results.includes(false)) return false;
   if (results.includes(null)) return null;
   return true;
+}
+
+/**
+ * 判定できない（null）のが、値が準備中（#162）のためか。準備中の値を使う条件を除けば判定できる人だけ true
+ * （ほかにも判定できない条件がある人は、ページができても判定できないので「データなし」のまま）。
+ * 判定できた人（ほかの条件で非該当の人を含む）は false
+ */
+export function pendingFor(m: MemberAttrs, c: Conditions): boolean {
+  if (matchMember(m, c) !== null) return false;
+  const age = c.decade.length > 0 && m.agePending === true;
+  const exb = c.exBureaucrat.length > 0 && m.exBureaucratPending === true;
+  if (!age && !exb) return false;
+  const rest = {
+    ...c,
+    decade: age ? [] : c.decade,
+    exBureaucrat: exb ? [] : c.exBureaucrat,
+  };
+  return matchMember(m, rest) !== null;
+}
+
+/** 選んだ条件で数えた人数（ブラウザで数える） */
+export interface Counts {
+  matched: number;
+  /** データなし（準備中を含む） */
+  unknown: number;
+  /** unknown のうち準備中 */
+  pending: number;
+  /** 議員全員 */
+  total: number;
+}
+
+const percent = (n: number, d: number) => (d === 0 ? "—" : `${((n / d) * 100).toFixed(1)}%`);
+
+/**
+ * 人数の文（画面の要約・議席図の代替テキスト・共有の画像に使う）と、議席図の中央の下の行。
+ * 準備中（#162）の人がいるあいだは割合を出さず人数だけにする（固定のレンズと同じ。core の ratio）
+ */
+export function countTexts(n: Counts, active: boolean): { summary: string; center: string } {
+  if (!active) return { summary: `条件なし：議員全員（${n.total}人）`, center: "人" };
+  const known = n.total - n.unknown;
+  const hidden = n.pending > 0;
+  const unknown =
+    n.unknown > 0
+      ? `、データなし ${n.unknown}人${hidden ? `（うち準備中 ${n.pending}人）` : ""}`
+      : "";
+  return {
+    summary: `該当 ${n.matched}人（判定できた${known}人${hidden ? "中" : `のうち${percent(n.matched, known)}`}）${unknown}${hidden ? `。${RATIO_HIDDEN_NOTE}` : ""}`,
+    center: hidden ? `判定できた${known}人中` : `${percent(n.matched, known)}（${known}人中）`,
+  };
 }
 
 export const hasConditions = (c: Conditions) =>

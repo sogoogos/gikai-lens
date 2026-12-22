@@ -39,30 +39,54 @@ export function evaluateLens(predicate: LensPredicate, ctx: LensContext): LensRe
   }
 }
 
+/**
+ * 判定できない（null）のが、値が「準備中」（#162。総選挙のあと、議員個人のページができるまで）のためか。
+ * 準備中の人も「データなし」に数え、そのうちの人数として添える
+ */
+export function lensValuePending(predicate: LensPredicate, person: Person): boolean {
+  switch (predicate) {
+    case "ex-bureaucrat":
+      return person.exBureaucrat.pending === true;
+    case "age-70-plus":
+      return person.birthDate.pending === true;
+    default:
+      return false;
+  }
+}
+
 export type LensTally = {
   matched: number;
   notMatched: number;
   unknown: number;
+  /** unknown のうち、値が「準備中」の人数 */
+  pending: number;
   /** 判定できた人数（matched + notMatched）。割合の分母 */
   known: number;
   total: number;
 };
 
 export function emptyTally(): LensTally {
-  return { matched: 0, notMatched: 0, unknown: 0, known: 0, total: 0 };
+  return { matched: 0, notMatched: 0, unknown: 0, pending: 0, known: 0, total: 0 };
 }
 
-export function addToTally(t: LensTally, r: LensResult): void {
+/** pending は、判定できないのが「準備中」のためか（lensValuePending）。判定できたときは見ない */
+export function addToTally(t: LensTally, r: LensResult, pending = false): void {
   t.total++;
-  if (r === null) t.unknown++;
-  else {
+  if (r === null) {
+    t.unknown++;
+    if (pending) t.pending++;
+  } else {
     t.known++;
     if (r) t.matched++;
     else t.notMatched++;
   }
 }
 
-/** 割合（%）。分母は「データなし」を除いた人数 */
+/**
+ * 割合（%）。分母は「データなし」を除いた人数。
+ * 準備中（#162）の人がいるあいだは出さない（null）。総選挙のあとは、値のある人（おもに再選された議員）だけで
+ * 計算することになり、割合が偏るため（2026-12-22 決定）
+ */
 export function ratio(t: LensTally): number | null {
-  return t.known === 0 ? null : (t.matched / t.known) * 100;
+  return t.known === 0 || t.pending > 0 ? null : (t.matched / t.known) * 100;
 }

@@ -1,7 +1,7 @@
 import type { FinanceReport, Membership, Person } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import { consolidatedIncome, reconcileFinance } from "../src/finance.ts";
-import { addToTally, emptyTally, evaluateLens, ratio } from "../src/lens.ts";
+import { addToTally, emptyTally, evaluateLens, lensValuePending, ratio } from "../src/lens.ts";
 
 const ref = { sourceId: "src-sample-x" };
 
@@ -64,14 +64,52 @@ describe("evaluateLens", () => {
     const p = person({ birthDate: { value: "1956", ...ref } });
     expect(evaluateLens("age-70-plus", { person: p, membership, refDate })).toBeNull();
   });
+
+  it("値が準備中なら判定は null で、準備中のためと分かる（#162）", () => {
+    const p = person({
+      birthDate: { value: null, ...ref, pending: true },
+      exBureaucrat: { value: null, ...ref, pending: true },
+    });
+    const ctx = { person: p, membership, refDate };
+    expect(evaluateLens("age-70-plus", ctx)).toBeNull();
+    expect(evaluateLens("ex-bureaucrat", ctx)).toBeNull();
+    expect(lensValuePending("age-70-plus", p)).toBe(true);
+    expect(lensValuePending("ex-bureaucrat", p)).toBe(true);
+    // 準備中の値を使わないレンズは、準備中ではない
+    expect(lensValuePending("first-term", p)).toBe(false);
+    expect(lensValuePending("hereditary", p)).toBe(false);
+    // 資料に記載がないだけの「データなし」は、準備中ではない
+    const none = person({ birthDate: { value: null, ...ref } });
+    expect(lensValuePending("age-70-plus", none)).toBe(false);
+  });
+
+  it("生年だけ・元官僚だけが準備中なら、その値を使うレンズだけが準備中", () => {
+    const birthOnly = person({ birthDate: { value: null, ...ref, pending: true } });
+    expect(lensValuePending("age-70-plus", birthOnly)).toBe(true);
+    expect(lensValuePending("ex-bureaucrat", birthOnly)).toBe(false);
+    const exbOnly = person({ exBureaucrat: { value: null, ...ref, pending: true } });
+    expect(lensValuePending("age-70-plus", exbOnly)).toBe(false);
+    expect(lensValuePending("ex-bureaucrat", exbOnly)).toBe(true);
+  });
 });
 
 describe("tally", () => {
   it("割合の分母からデータなしを除く", () => {
     const t = emptyTally();
     for (const r of [true, true, false, null] as const) addToTally(t, r);
-    expect(t).toEqual({ matched: 2, notMatched: 1, unknown: 1, known: 3, total: 4 });
+    expect(t).toEqual({ matched: 2, notMatched: 1, unknown: 1, pending: 0, known: 3, total: 4 });
     expect(ratio(t)).toBeCloseTo(66.666, 2);
+  });
+
+  it("準備中の人はデータなしに数え、そのうちの人数も数える（判定できた人の準備中は数えない）", () => {
+    const t = emptyTally();
+    addToTally(t, true);
+    addToTally(t, null, true);
+    addToTally(t, null, false);
+    addToTally(t, false, true);
+    expect(t).toEqual({ matched: 1, notMatched: 1, unknown: 2, pending: 1, known: 2, total: 4 });
+    // 準備中の人がいるあいだは割合を出さない（値のある人だけで計算すると偏るため）
+    expect(ratio(t)).toBeNull();
   });
 });
 

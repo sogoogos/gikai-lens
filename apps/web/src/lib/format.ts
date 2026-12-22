@@ -19,3 +19,21 @@ export function formatPercent(n: number | null, digits = 1): string {
 }
 
 export const NO_DATA = "データなし";
+
+/**
+ * 準備中（#162）：出典にまだ載っていない値（総選挙のあと、議員個人のページができるまでの生年・元官僚など）。
+ * 資料に記載がない「データなし」と分けて出す
+ */
+export const PENDING = "準備中";
+
+/** 準備中の理由（値に注記がないとき） */
+export const PROFILE_PENDING_NOTE = "議員個人のページができしだい載せます";
+
+/** 準備中の人がいて、割合を出さないときの説明（core の ratio） */
+export const RATIO_HIDDEN_NOTE =
+  "準備中の議員がいるあいだは、割合を出していません（値のある議員だけで計算すると偏るため）";
+
+/** 「データなし N人」に添える、そのうち準備中の人数（いなければ空） */
+export function pendingPart(pending: number): string {
+  return pending > 0 ? `（うち準備中 ${pending}人）` : "";
+}

@@ -278,7 +278,10 @@ for (const chamber of data.chambers) {
                   ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
                   : view.positiveOnly
                     ? "出典で確かめられた人数"
-                    : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
+                    : view.tally.pending > 0
+                      ? // 準備中の人がいるあいだは割合を出さない（core の ratio）
+                        `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
+                      : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
             ),
             dissolved && h("div", { fontSize: 20, color: C.sub, lineHeight: 1.5 }, dissolved),
           ),
