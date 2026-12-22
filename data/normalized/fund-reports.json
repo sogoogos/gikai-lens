@@ -2235,10 +2235,76 @@
     "orgId": "fund-org-m135",
     "personId": "m135",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m135",
+    "pdf": {
+      "sha256": "49983fa81ebaeb7166730e4f09f3665fbdab91af7901c9aec5d0eb7f5e6710e9",
+      "pages": 42,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 12,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 43167151,
+        "carriedFromLastYear": 9490301,
+        "incomeThisYear": 33676850,
+        "expenditureTotal": 33368253,
+        "carriedToNextYear": 9798898
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 12511222,
+          "corporate": 0,
+          "politicalOrg": 801791,
+          "subtotal": 13313013,
+          "partyAnonymous": 0,
+          "total": 13313013
+        },
+        "business": 20053000,
+        "loans": 0,
+        "grants": 0,
+        "other": 310837
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 8871868,
+          "utilities": 287954,
+          "supplies": 1549420,
+          "office": 2675353,
+          "subtotal": 13384595
+        },
+        "political": {
+          "organization": 4304407,
+          "election": 0,
+          "business": {
+            "total": 9861201,
+            "publication": 0,
+            "advertising": 1367250,
+            "fundraisingParty": 4080951,
+            "other": 4413000
+          },
+          "research": 18050,
+          "donationsGrants": 5200000,
+          "other": 600000,
+          "subtotal": 19983658
+        },
+        "total": 33368253
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m136",
@@ -3608,10 +3674,76 @@
     "orgId": "fund-org-m156",
     "personId": "m156",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m156",
+    "pdf": {
+      "sha256": "2459a5ea7f395532fb622f08ada70d4ace43af1396653e02eab2b78a911c6976",
+      "pages": 14,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 9978767,
+        "carriedFromLastYear": 33687,
+        "incomeThisYear": 9945080,
+        "expenditureTotal": 9933848,
+        "carriedToNextYear": 44919
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1260000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1260000,
+          "partyAnonymous": 0,
+          "total": 1260000
+        },
+        "business": 8685000,
+        "loans": 0,
+        "grants": 0,
+        "other": 80
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 742150,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 477632,
+          "subtotal": 1219782
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 8714066,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 8714066
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 8714066
+        },
+        "total": 9933848
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m157",
@@ -5386,7 +5518,6 @@
     "orgId": "fund-org-m181",
     "personId": "m181",
     "year": 2025,
-    "checkedOn": "2026-12-22",
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m181",
     "pdf": {
@@ -5459,7 +5590,8 @@
       "donations.politicalOrg",
       "donations.subtotal",
       "donations.total"
-    ]
+    ],
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m183",
@@ -7363,10 +7495,26 @@
     "orgId": "fund-org-m214",
     "personId": "m214",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "mismatch",
+    "sourceId": "src-pref-fund-report-2025-m214",
+    "pdf": {
+      "sha256": "af177525617abaae24b80ac7d2a9bbb6565d9cc57907fb96f85cd0e43004ee20",
+      "pages": 19,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m215",
@@ -10403,10 +10551,74 @@
     "orgId": "fund-org-m263",
     "personId": "m263",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m263",
+    "pdf": {
+      "sha256": "6fb9466ac162249de00cc4537c4531c6721a5f218e2ba9fb81593c34a9eda4e1",
+      "pages": 12,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 4096711,
+        "carriedFromLastYear": 1647470,
+        "incomeThisYear": 2449241,
+        "expenditureTotal": 2599984,
+        "carriedToNextYear": 1496727
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 2447291,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 2447291,
+          "partyAnonymous": 0,
+          "total": 2447291
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 1950
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 71959,
+          "office": 385192,
+          "subtotal": 457151
+        },
+        "political": {
+          "organization": 161000,
+          "election": 0,
+          "business": {
+            "total": 1981833,
+            "publication": 0,
+            "advertising": 1981833,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 2142833
+        },
+        "total": 2599984
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m264",
@@ -11348,10 +11560,87 @@
     "orgId": "fund-org-m28",
     "personId": "m28",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m28",
+    "pdf": {
+      "sha256": "662e46759eaec74d360cbf9d9072545c0bb1bb17da130f86c9e45cab34fd1e4f",
+      "pages": 13,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 936004,
+        "carriedFromLastYear": 0,
+        "incomeThisYear": 936004,
+        "expenditureTotal": 867378,
+        "carriedToNextYear": 68626
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 273000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 273000,
+          "partyAnonymous": 0,
+          "total": 273000
+        },
+        "business": 663000,
+        "loans": 0,
+        "grants": 0,
+        "other": 4
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 33000,
+          "subtotal": 33000
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 594378,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 594378
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 240000,
+          "subtotal": 834378
+        },
+        "total": 867378
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.expenditureTotal",
+      "donations.individual",
+      "donations.subtotal",
+      "donations.total",
+      "political.other",
+      "political.subtotal",
+      "expenditureTotal"
+    ],
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m281",
@@ -11494,10 +11783,33 @@
     "orgId": "fund-org-m283",
     "personId": "m283",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "mismatch",
+    "sourceId": "src-pref-fund-report-2025-m283",
+    "pdf": {
+      "sha256": "4dbca9cad9cd36a6ed4db2c5a28f633b1db4b4f4401dc8ed2d070c1605274055",
+      "pages": 28,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "corrections": [
+      "summary.expenditureTotal",
+      "summary.carriedToNextYear",
+      "political.other",
+      "political.subtotal",
+      "expenditureTotal"
+    ],
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m285",
@@ -13426,10 +13738,80 @@
     "orgId": "fund-org-m318",
     "personId": "m318",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m318",
+    "pdf": {
+      "sha256": "63abff05580337d5647f9cf422be7c220b06c4b5dcb9437255fb9496ce91aafa",
+      "pages": 49,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 13,
+        "income": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "incomeBands": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 76149377,
+        "carriedFromLastYear": 39380147,
+        "incomeThisYear": 36769230,
+        "expenditureTotal": 37040771,
+        "carriedToNextYear": 39108606
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 7535285,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 7535285,
+          "partyAnonymous": 0,
+          "total": 7535285
+        },
+        "business": 29200000,
+        "loans": 0,
+        "grants": 0,
+        "other": 33945
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 15894730,
+          "utilities": 138523,
+          "supplies": 2107506,
+          "office": 2344036,
+          "subtotal": 20484795
+        },
+        "political": {
+          "organization": 4803097,
+          "election": 0,
+          "business": {
+            "total": 5873908,
+            "publication": 0,
+            "advertising": 144000,
+            "fundraisingParty": 5729908,
+            "other": 0
+          },
+          "research": 94590,
+          "donationsGrants": 2000000,
+          "other": 3784381,
+          "subtotal": 16555976
+        },
+        "total": 37040771
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m319",
@@ -13719,10 +14101,76 @@
     "orgId": "fund-org-m322",
     "personId": "m322",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m322",
+    "pdf": {
+      "sha256": "ec487282b4431c95f7e4ed518c0ec1f613417f1207c1f42d90c1f10e7bbdc3e4",
+      "pages": 22,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 20666339,
+        "carriedFromLastYear": 53816,
+        "incomeThisYear": 20612523,
+        "expenditureTotal": 20621838,
+        "carriedToNextYear": 44501
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4952131,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4952131,
+          "partyAnonymous": 0,
+          "total": 4952131
+        },
+        "business": 15660000,
+        "loans": 0,
+        "grants": 0,
+        "other": 392
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2325275,
+          "utilities": 0,
+          "supplies": 160000,
+          "office": 6132,
+          "subtotal": 2491407
+        },
+        "political": {
+          "organization": 1022895,
+          "election": 0,
+          "business": {
+            "total": 5157536,
+            "publication": 0,
+            "advertising": 1446856,
+            "fundraisingParty": 3710680,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 11950000,
+          "other": 0,
+          "subtotal": 18130431
+        },
+        "total": 20621838
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m323",
@@ -15094,10 +15542,74 @@
     "orgId": "fund-org-m344",
     "personId": "m344",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m344",
+    "pdf": {
+      "sha256": "a2b3426352fedb88eaaf563f44b6c363bd7679a0842de1592335956fe85ae445",
+      "pages": 15,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 13227823,
+        "carriedFromLastYear": 6240671,
+        "incomeThisYear": 6987152,
+        "expenditureTotal": 3977308,
+        "carriedToNextYear": 9250515
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 6931740,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 6931740,
+          "partyAnonymous": 0,
+          "total": 6931740
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 55412
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3194881,
+          "utilities": 0,
+          "supplies": 55865,
+          "office": 61753,
+          "subtotal": 3312499
+        },
+        "political": {
+          "organization": 371358,
+          "election": 0,
+          "business": {
+            "total": 293451,
+            "publication": 0,
+            "advertising": 293451,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 664809
+        },
+        "total": 3977308
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m345",
@@ -15825,10 +16337,70 @@
     "orgId": "fund-org-m354",
     "personId": "m354",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m354",
+    "pdf": {
+      "sha256": "5d7c1964e11ca007115319b68669d3aa2e8ba57d7569f16c5df98893f76b0b08",
+      "pages": 8,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [],
+        "incomeBands": []
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 2326444,
+        "carriedFromLastYear": 356444,
+        "incomeThisYear": 1970000,
+        "expenditureTotal": 126000,
+        "carriedToNextYear": 2200444
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1970000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1970000,
+          "partyAnonymous": 0,
+          "total": 1970000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 0,
+          "subtotal": 0
+        },
+        "political": {
+          "organization": 126000,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 126000
+        },
+        "total": 126000
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m355",
@@ -18524,10 +19096,76 @@
     "orgId": "fund-org-m395",
     "personId": "m395",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m395",
+    "pdf": {
+      "sha256": "c3c23104dfb7ef43645b5f78cfc3355e5e4d167aea730e5fd772d7d36e9f595c",
+      "pages": 22,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 7,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 15159208,
+        "carriedFromLastYear": 6058259,
+        "incomeThisYear": 9100949,
+        "expenditureTotal": 3609785,
+        "carriedToNextYear": 11549423
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 300000,
+          "subtotal": 300000,
+          "partyAnonymous": 0,
+          "total": 300000
+        },
+        "business": 8800000,
+        "loans": 0,
+        "grants": 0,
+        "other": 949
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 154486,
+          "subtotal": 154486
+        },
+        "political": {
+          "organization": 977497,
+          "election": 0,
+          "business": {
+            "total": 2477802,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 2466802,
+            "other": 11000
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 3455299
+        },
+        "total": 3609785
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m396",
@@ -22052,10 +22690,76 @@
     "orgId": "fund-org-m455",
     "personId": "m455",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m455",
+    "pdf": {
+      "sha256": "031e8195ae3a2b33324975fdec8240b6649ae6f92a1e159fe7cb4f14d453692a",
+      "pages": 19,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 5288275,
+        "carriedFromLastYear": 834148,
+        "incomeThisYear": 4454127,
+        "expenditureTotal": 5206197,
+        "carriedToNextYear": 82078
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 3661573,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 3661573,
+          "partyAnonymous": 0,
+          "total": 3661573
+        },
+        "business": 792000,
+        "loans": 0,
+        "grants": 0,
+        "other": 554
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 2051771,
+          "utilities": 0,
+          "supplies": 892736,
+          "office": 423646,
+          "subtotal": 3368153
+        },
+        "political": {
+          "organization": 1838044,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 1838044
+        },
+        "total": 5206197
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m456",
@@ -22862,10 +23566,76 @@
     "orgId": "fund-org-m5",
     "personId": "m5",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m5",
+    "pdf": {
+      "sha256": "220ccc362a825e0b23e12c2b460304eda7d04c9274365c14e33db3bed010c518",
+      "pages": 24,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 8,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 18926647,
+        "carriedFromLastYear": 16503483,
+        "incomeThisYear": 2423164,
+        "expenditureTotal": 3683530,
+        "carriedToNextYear": 15243117
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 1240000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 1240000,
+          "partyAnonymous": 0,
+          "total": 1240000
+        },
+        "business": 1156000,
+        "loans": 0,
+        "grants": 0,
+        "other": 27164
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 28792,
+          "office": 71664,
+          "subtotal": 100456
+        },
+        "political": {
+          "organization": 2358294,
+          "election": 0,
+          "business": {
+            "total": 1222272,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 1222272
+          },
+          "research": 2508,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 3583074
+        },
+        "total": 3683530
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m50",
@@ -23375,10 +24145,74 @@
     "orgId": "fund-org-m59",
     "personId": "m59",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-23",
-    "note": "愛知県のサイトが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m59",
+    "pdf": {
+      "sha256": "88e6734fa671fb61f1dbaae92649acda630efdac775cab680ec8dbf975ae1837",
+      "pages": 34,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 6,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 38011447,
+        "carriedFromLastYear": 7735447,
+        "incomeThisYear": 30276000,
+        "expenditureTotal": 32209794,
+        "carriedToNextYear": 5801653
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 15216000,
+          "corporate": 0,
+          "politicalOrg": 13500000,
+          "subtotal": 28716000,
+          "partyAnonymous": 0,
+          "total": 28716000
+        },
+        "business": 1560000,
+        "loans": 0,
+        "grants": 0,
+        "other": 0
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 235538,
+          "utilities": 287602,
+          "supplies": 5443129,
+          "office": 21616513,
+          "subtotal": 27582782
+        },
+        "political": {
+          "organization": 3435180,
+          "election": 0,
+          "business": {
+            "total": 1191832,
+            "publication": 840972,
+            "advertising": 350860,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 4627012
+        },
+        "total": 32209794
+      }
+    },
+    "checkedOn": "2026-12-22"
   },
   {
     "id": "fund-report-2025-fund-org-m6",

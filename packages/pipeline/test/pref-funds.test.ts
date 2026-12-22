@@ -411,6 +411,28 @@ describe("都道府県の届出先", () => {
     }
   });
 
+  it("保存した報告書の団体名が名簿と違う書き方なら、出典の題名は報告書の書き方にし、名簿での書き方を添える", async () => {
+    const saved = await mkdtemp(join(dir, "saved-"));
+    const file = join(saved, "m1.pdf");
+    await writeFile(file, "%PDF-1.4");
+    await utimes(file, new Date("2026-12-15T16:00:00Z"), new Date("2026-12-15T16:00:00Z"));
+    const named = (manualNames?: PrefFundsBlocked["manualNames"]) =>
+      open([site()], undefined, saved, [
+        { ...(blocked[0] as PrefFundsBlocked), ...{ manualNames } },
+      ])
+        .office.locate(org("架空会", "23"), "")
+        .then((h) => (h as { source: Source }).source.title);
+    expect(await named({ 2025: { 架空会: "架空の会" } })).toBe(
+      "架空の会 収支報告書（令和7年分。総務省の名簿では「架空会」。見本県のサイトの「収支報告書の公表」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
+    );
+    // 別の年分や別の団体の登録は使わない
+    for (const other of [
+      { 2024: { 架空会: "架空の会" } },
+      { 2025: { 見本の会: "見本会" } },
+    ] as PrefFundsBlocked["manualNames"][])
+      expect(await named(other)).toMatch(/^架空会 収支報告書（令和7年分。見本県/);
+  });
+
   it("自動の取得を断っている都道府県でも、運営者が保存した PDF があれば、つながずにそれを読む", async () => {
     const saved = await mkdtemp(join(dir, "saved-"));
     const file = join(saved, "m1.pdf");
