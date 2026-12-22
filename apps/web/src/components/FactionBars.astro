@@ -4,7 +4,7 @@
  * 増減や良し悪しを表す色は使わない。
  */
 import type { ChamberView } from "../lib/chamber-view.ts";
-import { pendingPart } from "../lib/format.ts";
+import { pendingPart, RATIO_HIDDEN_NOTE } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
 import OfficialCountSource from "./OfficialCountSource.astro";
 
@@ -68,7 +68,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
     ) : (
       !isAll && (
         <p class="small sub note">
-          全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人{pendingPart(view.tally.pending)}。割合は「データなし」を除いた人数を分母にしています。
+          全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人{pendingPart(view.tally.pending)}。{view.tally.pending > 0 ? `${RATIO_HIDDEN_NOTE}。` : "割合は「データなし」を除いた人数を分母にしています。"}
           {/* 準備中（#162）：総選挙のあと、議員個人のページができるまで判定できない人 */}
           {view.tally.pending > 0 && `「準備中」は、議員個人のページがまだなく、${view.lens.label}かを判定できない議員です（ページができしだい載せます）。`}
           {/* 元官僚の「非該当」は、勤務していないと確かめたのではなく、経歴に書かれていないこと（決定事項23。#103） */}

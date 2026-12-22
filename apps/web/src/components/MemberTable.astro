@@ -3,7 +3,7 @@
 import type { LensPredicate, Membership } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
 import { ageOf, districtOf, factionOf, get, personById } from "../lib/data.ts";
-import { NO_DATA, PENDING } from "../lib/format.ts";
+import { NO_DATA } from "../lib/format.ts";
 import { LENS_COLUMN, memberRowSources } from "../lib/member-table.ts";
 import { filterHaystack } from "../lib/text-filter.ts";
 import { urls } from "../lib/urls.ts";
@@ -36,14 +36,11 @@ function extraCell(m: Membership): string {
           .map((r) => `${r.relation}：${r.name}（${r.offices.join("・")}）`)
           .join("、") || NO_DATA
       );
-    // 準備中（#162）の値は「データなし」と分ける
     case "ex-bureaucrat":
-      return p.exBureaucrat.pending
-        ? PENDING
-        : p.exBureaucrat.value?.organizations.join("、") || NO_DATA;
+      return p.exBureaucrat.value?.organizations.join("、") || NO_DATA;
     case "age-70-plus": {
       const a = ageOf(p);
-      return a === null ? (p.birthDate.pending ? PENDING : NO_DATA) : `${a}歳`;
+      return a === null ? NO_DATA : `${a}歳`;
     }
     default:
       return "";

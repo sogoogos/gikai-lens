@@ -113,14 +113,21 @@ export function matchMember(m: MemberAttrs, c: Conditions): Result {
 }
 
 /**
- * 判定できない（null）のが、値が準備中（#162）のためか。選んだ条件のうち、準備中の値を使うものがあれば true。
- * 判定が null のときだけ使う（ほかの条件で非該当なら、準備中でも非該当）
+ * 判定できない（null）のが、値が準備中（#162）のためか。準備中の値を使う条件を除けば判定できる人だけ true
+ * （ほかにも判定できない条件がある人は、ページができても判定できないので「データなし」のまま）。
+ * 判定できた人（ほかの条件で非該当の人を含む）は false
  */
 export function pendingFor(m: MemberAttrs, c: Conditions): boolean {
-  return (
-    (c.decade.length > 0 && m.agePending === true) ||
-    (c.exBureaucrat.length > 0 && m.exBureaucratPending === true)
-  );
+  if (matchMember(m, c) !== null) return false;
+  const age = c.decade.length > 0 && m.agePending === true;
+  const exb = c.exBureaucrat.length > 0 && m.exBureaucratPending === true;
+  if (!age && !exb) return false;
+  const rest = {
+    ...c,
+    decade: age ? [] : c.decade,
+    exBureaucrat: exb ? [] : c.exBureaucrat,
+  };
+  return matchMember(m, rest) !== null;
 }
 
 export const hasConditions = (c: Conditions) =>

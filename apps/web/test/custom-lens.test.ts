@@ -91,8 +91,38 @@ describe("準備中（#162）", () => {
     expect(pendingFor(m, cond({ exBureaucrat: ["yes"] }))).toBe(true);
     // 準備中の値を使わない条件だけなら、準備中ではない
     expect(pendingFor(m, cond({ faction: ["kakuu"] }))).toBe(false);
-    // ほかの条件で非該当なら、準備中でも非該当（数えるのは判定が null のときだけ）
-    expect(matchMember(m, cond({ decade: [50], faction: ["other"] }))).toBe(false);
+    // ほかの条件で非該当なら、準備中でも非該当で、準備中には数えない
+    const judged = cond({ decade: [50], faction: ["other"] });
+    expect(matchMember(m, judged)).toBe(false);
+    expect(pendingFor(m, judged)).toBe(false);
+  });
+
+  it("生年だけが準備中なら、年代の条件だけが準備中", () => {
+    const m = member({ age: null, agePending: true });
+    expect(pendingFor(m, cond({ decade: [50] }))).toBe(true);
+    // 元官僚の値はあるので判定できる
+    expect(matchMember(m, cond({ exBureaucrat: ["no"] }))).toBe(true);
+    expect(pendingFor(m, cond({ exBureaucrat: ["no"] }))).toBe(false);
+    // 元官僚だけが準備中なら、年代の条件では準備中ではない
+    const x = member({ exBureaucrat: null, exBureaucratPending: true });
+    expect(pendingFor(x, cond({ decade: [50] }))).toBe(false);
+    expect(pendingFor(x, cond({ exBureaucrat: ["yes"] }))).toBe(true);
+  });
+
+  it("準備中のほかにも判定できない条件があれば、準備中ではなくデータなし", () => {
+    // 生年は準備中、選出方法は資料に記載がない
+    const m = member({ age: null, agePending: true, via: null });
+    const c = cond({ decade: [50], via: ["district"] });
+    expect(matchMember(m, c)).toBeNull();
+    expect(pendingFor(m, c)).toBe(false);
+    // 生年と元官僚がどちらも準備中なら、両方を選んでも準備中
+    const both = member({
+      age: null,
+      agePending: true,
+      exBureaucrat: null,
+      exBureaucratPending: true,
+    });
+    expect(pendingFor(both, cond({ decade: [50], exBureaucrat: ["yes"] }))).toBe(true);
   });
 
   it("資料に記載がないだけの値は、準備中ではない", () => {

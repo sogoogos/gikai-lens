@@ -106,7 +106,6 @@ export function resolve<T>(s: Sourced<T>): ResolvedSourced<T> {
     },
     locator: s.locator,
     note: s.note,
-    pending: s.pending,
   };
 }
 

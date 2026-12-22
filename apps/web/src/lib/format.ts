@@ -29,6 +29,10 @@ export const PENDING = "準備中";
 /** 準備中の理由（値に注記がないとき） */
 export const PROFILE_PENDING_NOTE = "議員個人のページができしだい載せます";
 
+/** 準備中の人がいて、割合を出さないときの説明（core の ratio） */
+export const RATIO_HIDDEN_NOTE =
+  "準備中の議員がいるあいだは、割合を出していません（値のある議員だけで計算すると偏るため）";
+
 /** 「データなし N人」に添える、そのうち準備中の人数（いなければ空） */
 export function pendingPart(pending: number): string {
   return pending > 0 ? `（うち準備中 ${pending}人）` : "";

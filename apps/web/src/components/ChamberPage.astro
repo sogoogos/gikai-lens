@@ -119,7 +119,9 @@ const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
     ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし${view.tally.pending > 0 ? `で、うち${view.tally.pending}人は準備中` : ""}）`
-    : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
+    : view.tally.pending > 0
+      ? `${view.tally.matched}人（判定できた${view.tally.known}人中。準備中の議員が${view.tally.pending}人いるため、割合は出していません）`
+      : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
 const dissolvedNote = dissolved ? `${chamber.name}の解散したときの議員です。` : "";
 const description = pending
   ? `${chamber.name}（定数${view.seatTotal}）。${memberDataPending(chamber)}。`
@@ -146,11 +148,7 @@ const c =
     : new Citations().add(...seatMemberIds, ...factionIds);
 if (lensPending === null && officerNote) c.add(...officerNote.sourceIds);
 // 判定できない議員のうち、値が準備中（#162）の議員は、一覧を分けて出す（並びは五十音順のまま）
-const pendingMemberIds = new Set(
-  view.seats.flatMap((s) => (s.pending && s.member ? [s.member.membership.id] : [])),
-);
-const unknownPending = view.unknown.filter((m) => pendingMemberIds.has(m.id));
-const unknownOther = view.unknown.filter((m) => !pendingMemberIds.has(m.id));
+const { unknownPending, unknownOther } = view;
 if (showTable) {
   for (const m of view.matched) c.add(...memberRowSourceIds(m, lens.predicate));
   // データなしの議員は、レンズの列を出さない（出典で確かめられなかった値の出典を、全員分並べない）

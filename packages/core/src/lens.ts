@@ -82,7 +82,11 @@ export function addToTally(t: LensTally, r: LensResult, pending = false): void {
   }
 }
 
-/** 割合（%）。分母は「データなし」を除いた人数 */
+/**
+ * 割合（%）。分母は「データなし」を除いた人数。
+ * 準備中（#162）の人がいるあいだは出さない（null）。総選挙のあとは、値のある人（おもに再選された議員）だけで
+ * 計算することになり、割合が偏るため（2026-12-22 決定）
+ */
 export function ratio(t: LensTally): number | null {
-  return t.known === 0 ? null : (t.matched / t.known) * 100;
+  return t.known === 0 || t.pending > 0 ? null : (t.matched / t.known) * 100;
 }

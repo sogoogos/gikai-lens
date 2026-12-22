@@ -82,6 +82,15 @@ describe("evaluateLens", () => {
     const none = person({ birthDate: { value: null, ...ref } });
     expect(lensValuePending("age-70-plus", none)).toBe(false);
   });
+
+  it("生年だけ・元官僚だけが準備中なら、その値を使うレンズだけが準備中", () => {
+    const birthOnly = person({ birthDate: { value: null, ...ref, pending: true } });
+    expect(lensValuePending("age-70-plus", birthOnly)).toBe(true);
+    expect(lensValuePending("ex-bureaucrat", birthOnly)).toBe(false);
+    const exbOnly = person({ exBureaucrat: { value: null, ...ref, pending: true } });
+    expect(lensValuePending("age-70-plus", exbOnly)).toBe(false);
+    expect(lensValuePending("ex-bureaucrat", exbOnly)).toBe(true);
+  });
 });
 
 describe("tally", () => {
@@ -99,7 +108,8 @@ describe("tally", () => {
     addToTally(t, null, false);
     addToTally(t, false, true);
     expect(t).toEqual({ matched: 1, notMatched: 1, unknown: 2, pending: 1, known: 2, total: 4 });
-    expect(ratio(t)).toBe(50);
+    // 準備中の人がいるあいだは割合を出さない（値のある人だけで計算すると偏るため）
+    expect(ratio(t)).toBeNull();
   });
 });
 

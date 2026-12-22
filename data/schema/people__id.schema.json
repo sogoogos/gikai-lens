@@ -104,6 +104,7 @@
           "minLength": 1
         },
         "pending": {
+          "description": "準備中（出典にまだ載っていない）。このときは value を null にする",
           "type": "boolean",
           "const": true
         }
@@ -358,6 +359,7 @@
           "minLength": 1
         },
         "pending": {
+          "description": "準備中（出典にまだ載っていない）。このときは value を null にする",
           "type": "boolean",
           "const": true
         }

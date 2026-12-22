@@ -63,6 +63,10 @@ export type ChamberView = {
   matched: Membership[];
   /** 「データなし」の在職者 */
   unknown: Membership[];
+  /** unknown のうち、値が準備中（#162）の在職者（五十音順。レンズのページで一覧を分ける） */
+  unknownPending: Membership[];
+  /** unknown のうち、準備中ではない在職者 */
+  unknownOther: Membership[];
   /**
    * 議員ごとのデータがなく、院が公表する会派別の集計だけで示すレンズ（いまは女性。決定事項21）。
    * このときは席を強調せず、該当数と会派別のバーは集計の数を使う
@@ -125,6 +129,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
   const factionTallies = new Map(ordered.map((f) => [f.id, emptyTally()]));
   const matched: Membership[] = [];
   const unknown: Membership[] = [];
+  const pendingIds = new Set<string>();
 
   let qi = 0;
   const seats: SeatView[] = assigned.map(({ seat, key }) => {
@@ -147,6 +152,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     if (ft) addToTally(ft, result, pending);
     if (result === true) matched.push(membership);
     if (result === null) unknown.push(membership);
+    if (pending) pendingIds.add(membership.id);
     const faction = ordered.find((f) => f.id === key);
     return {
       ...pos,
@@ -211,6 +217,8 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     })),
     matched: matched.sort(sortByKana),
     unknown: unknown.sort(sortByKana),
+    unknownPending: unknown.filter((m) => pendingIds.has(m.id)),
+    unknownOther: unknown.filter((m) => !pendingIds.has(m.id)),
     official,
     positiveOnly:
       official === null && lens.predicate !== "all" && tally.notMatched === 0 && tally.unknown > 0,

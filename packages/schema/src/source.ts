@@ -76,7 +76,11 @@ export function pendableSourced<T extends z.ZodType>(value: T) {
     .strictObject({
       value: value.nullable(),
       ...sourceRefShape,
-      pending: z.literal(true).optional(),
+      // 公開する JSON Schema に、印の意味と「値は null」を書く（refine は JSON Schema に出ないため）
+      pending: z
+        .literal(true)
+        .optional()
+        .meta({ description: "準備中（出典にまだ載っていない）。このときは value を null にする" }),
     })
     .refine(
       (s) => {
@@ -93,8 +97,6 @@ export type Sourced<T> = {
   sourceId: string;
   locator?: string | undefined;
   note?: string | undefined;
-  /** 準備中（pendableSourced の値だけ）。このときは value が null */
-  pending?: true | undefined;
 };
 
 /** 画面側の型（仕様 4章の Sourced<T> と同じ形） */
@@ -103,5 +105,4 @@ export type ResolvedSourced<T> = {
   source: { url: string; title: string; publisher: string; retrievedAt: string };
   locator?: string | undefined;
   note?: string | undefined;
-  pending?: true | undefined;
 };
