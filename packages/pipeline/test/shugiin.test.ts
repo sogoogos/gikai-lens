@@ -1290,13 +1290,138 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
       expect(JSON.stringify(MembershipSchema.parse(m))).toBe(JSON.stringify(m));
   });
 
-  it("解散していなければ、リンクのない行は一覧だけで作らず、問題として止める", () => {
+  it("解散していなければ、リンクのない行で新しい議員は作らず、問題として止める", () => {
     const { next } = switchNight({ dissolution: null });
     const r = buildShugiinMembers(next);
     expect(r.switchedTo).toBeNull();
+    // 当選回数が前回と違うので、前回のいまの議員を続けることもできない
     expect(r.problems).toContainEqual(
-      expect.stringContaining("一覧の行に議員プロフィールへのリンクがない：架空 一郎"),
+      expect.stringContaining(
+        "一覧の行に議員プロフィールへのリンクがなく、前回のいまの議員に、氏名・ふりがな・当選回数が同じ人がいない：架空 一郎",
+      ),
     );
+  });
+
+  it("切り替えたあとの晩は、もう一度は切り替えず、リンクのない行は前の記録で続ける（会派の異動は一覧で入れる）", () => {
+    const { next } = switchNight();
+    const switched = buildShugiinMembers(next);
+    expect(switched.problems).toEqual([]);
+    // 次の晩：同じ一覧で、新人の会派だけが変わった。解散の記録はまだ残っている
+    const after = switchNight({
+      prev: {
+        lastPersonNumber: switched.lastPersonNumber,
+        people: switched.people,
+        memberships: switched.memberships,
+        factions: switched.factions,
+        sources: switched.sources,
+      },
+    }).next;
+    const list = after.lists[0];
+    if (!list) throw new Error("fixture");
+    list.parsed = {
+      asOf: "2027-04-01",
+      members: list.parsed.members.map((m) =>
+        m.nameKana === "しんじん たろう" ? { ...m, factionShort: "乙" } : m,
+      ),
+    };
+    after.factionCounts.parsed = {
+      ...after.factionCounts.parsed,
+      asOf: "2027-04-01",
+      factions: [
+        { name: "甲党・無所属の会", shortName: "甲", members: 1, women: 0 },
+        { name: "乙党", shortName: "乙", members: 2, women: 1 },
+      ],
+    };
+    expect(
+      switchElectionOf(DISSOLUTION, after.elections, "2027-04-01", after.prev.memberships),
+    ).toBeNull();
+    const r = buildShugiinMembers(after);
+    expect(r.problems).toEqual([]);
+    expect(r.switchedTo).toBeNull();
+    expect(r.endedAtDissolution).toEqual([]);
+    expect(r.departed).toEqual([]);
+    // 人と在職は前の晩のまま（準備中も、在職の ID も）
+    expect(r.people.map((p) => [p.id, p.birthDate.pending ?? false])).toEqual([
+      ["m1", false],
+      ["m3", true],
+      ["m4", true],
+    ]);
+    expect(r.memberships.map((m) => m.id)).toEqual(switched.memberships.map((m) => m.id));
+    expect(r.memberships[2]?.affiliations.map((a) => a.value)).toEqual([
+      { factionId: "shugiin-ko", from: "2027-03-20", to: "2027-03-31" },
+      { factionId: "shugiin-otsu", from: "2027-04-01", to: null },
+    ]);
+    for (const p of r.people) expect(JSON.stringify(PersonSchema.parse(p))).toBe(JSON.stringify(p));
+    for (const m of r.memberships)
+      expect(JSON.stringify(MembershipSchema.parse(m))).toBe(JSON.stringify(m));
+  });
+
+  it("当選回数が合わない人が多ければ（一覧の当選回数がまだ更新されていないおそれ）、切り替えずに止める", () => {
+    const night = (n: number) => {
+      const { next } = switchNight();
+      const p1 = next.prev.people.find((p) => p.id === "m1");
+      const ms1 = next.prev.memberships.find((m) => m.personId === "m1");
+      if (!p1 || !ms1) throw new Error("fixture");
+      const kana = (i: number) => `かくう ${"いろはにほへとちりぬ"[i]}`;
+      next.prev.people = Array.from({ length: n }, (_, i) => ({
+        ...p1,
+        id: `m${i + 1}`,
+        slug: `m${i + 1}-x`,
+        nameKana: { ...p1.nameKana, value: kana(i) },
+      }));
+      next.prev.memberships = next.prev.people.map((p) => ({
+        ...ms1,
+        id: `ms-${p.id}-shugiin`,
+        personId: p.id,
+      }));
+      next.prev.lastPersonNumber = n;
+      const list = next.lists[0];
+      if (!list) throw new Error("fixture");
+      // 一覧の当選回数が、解散したときの2回のまま（＋1になっていない）
+      list.parsed.members = next.prev.people.map((p, i) =>
+        listed(`架空 ${i}`, p.nameKana.value ?? "", "甲", 2, AOMORI_1),
+      );
+      next.factionCounts.parsed = {
+        ...next.factionCounts.parsed,
+        factions: [{ name: "甲党・無所属の会", shortName: "甲", members: n, women: 0 }],
+        vacancies: 0,
+        total: n,
+      };
+      return buildShugiinMembers(next);
+    };
+    const five = night(5);
+    expect(five.notes).toHaveLength(5);
+    expect(five.problems.some((p) => p.includes("当選回数が合わない人が"))).toBe(false);
+    const six = night(6);
+    expect(six.problems).toContainEqual(
+      expect.stringContaining("当選回数が合わない人が 6人いる（5人を超えると"),
+    );
+  });
+
+  it("参議院議員・元議員と同じふりがなの新しい人は、知らせる（突き合わせには使わない）", () => {
+    const { next } = switchNight();
+    const p1 = next.prev.people.find((p) => p.id === "m1");
+    if (!p1) throw new Error("fixture");
+    const councillor = {
+      ...p1,
+      id: "m8",
+      slug: "m8-shinjin-taro",
+      name: { ...p1.name, value: "新人 太郎" },
+      nameKana: { ...p1.nameKana, value: "しんじん たろう" },
+    };
+    next.noticePeople = [...next.prev.people, councillor];
+    const list = next.lists[0];
+    const row = list?.parsed.members[2];
+    if (!list || !row) throw new Error("fixture");
+    list.parsed.members[2] = { ...row, councillorTimesElected: 2 };
+    const r = buildShugiinMembers(next);
+    expect(r.people.map((p) => p.id)).toEqual(["m1", "m3", "m4"]);
+    expect(r.notes).toContainEqual(
+      expect.stringContaining(
+        "新人 太郎（m4）は、前のデータの 新人 太郎（m8。参議院議員や元議員など）とふりがなが同じだが",
+      ),
+    );
+    expect(r.notes).toContainEqual(expect.stringContaining("参議院議員として2回当選"));
   });
 
   it("解散したときの議員に、ふりがなが同じで当選回数が前の回数＋1の人が複数いれば止める", () => {

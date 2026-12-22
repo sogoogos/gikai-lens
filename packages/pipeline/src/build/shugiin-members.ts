@@ -163,6 +163,8 @@ export interface ShugiinMembersContext {
   pending?: PendingNightly;
   /** 衆議院の解散の日と出典（総選挙のあとの議員に切り替えるため。buildShugiinMembers） */
   dissolution?: ShugiinMembersInput["dissolution"];
+  /** 前回のデータの人すべて（同じふりがなの人を知らせるためだけに使う。buildShugiinMembers） */
+  noticePeople?: Person[];
 }
 
 export type ShugiinMembersBuild = ShugiinMembers & {
@@ -347,6 +349,7 @@ export async function buildShugiinMembersFromSite(
     prev: ctx.prev,
     factionSlugs: SHUGIIN_FACTION_SLUGS,
     dissolution: ctx.dissolution ?? null,
+    noticePeople: ctx.noticePeople ?? [],
   });
   return { ...built, fetched, reusedProfiles, pendingProfiles };
 }

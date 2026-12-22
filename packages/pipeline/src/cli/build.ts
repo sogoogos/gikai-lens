@@ -705,6 +705,8 @@ const shuBuilt = await buildShugiinMembersOrKeepPrevious(
     pending,
     // 解散のあとの総選挙の結果があり、一覧が総選挙のあとのものなら、新しい議員に切り替える（決定事項47⑤）
     dissolution,
+    // 一覧だけで新しい人を作るとき、同じふりがなの人（参議院議員・元議員など）がいれば知らせる
+    noticePeople: prevDs?.people ?? [],
   },
   prevDs ?? null,
 );
