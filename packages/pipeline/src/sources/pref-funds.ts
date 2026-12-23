@@ -545,7 +545,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     cite: { to: "pdf" },
     years: {
       2025: {
-        pages: [{ url: "https://www.pref.kagawa.lg.jp/senkyoi/seijishikin/teiki8/shikin_1.html" }],
+        // 2026-12-23 に、サイトの作りが変わって場所が移ったので直した（前の URL は 404）
+        pages: [
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029076/1029077.html",
+          },
+        ],
       },
     },
   },
