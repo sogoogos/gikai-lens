@@ -250,6 +250,7 @@ describe("都道府県の届出先", () => {
     only?: string[],
     manualDir?: string,
     blockedList: PrefFundsBlocked[] = blocked,
+    related = false,
   ) => {
     const fetched: string[] = [];
     const office = prefectureOffice({
@@ -281,9 +282,41 @@ describe("都道府県の届出先", () => {
       blocked: blockedList,
       ...(only ? { only: new Set(only) } : {}),
       ...(manualDir ? { manualDir } : {}),
+      ...(related ? { related } : {}),
     });
     return { office, fetched };
   };
+
+  it("政党の支部などを探すときだけ、relatedPages も読む。資金管理団体のときは取得もしない", async () => {
+    const OTHER = "https://a.example/other.html";
+    const sites = [
+      site({
+        cite: { to: "page" },
+        years: {
+          2025: {
+            pages: [{ url: PAGE }],
+            relatedPages: [{ url: OTHER, published: "令和8年11月30日の定期公表" }],
+          },
+        },
+      }),
+    ];
+    const fund = open(sites);
+    expect((await fund.office.locate(org("追加の会"), "架空 一郎")).kind).toBe("unresolved");
+    expect(fund.fetched).toEqual([PAGE]);
+    const related = open(sites, undefined, undefined, undefined, true);
+    expect(await related.office.locate(org("追加の会"), "架空 一郎")).toMatchObject({
+      kind: "found",
+      pdfUrl: "https://a.example/9.pdf",
+      source: {
+        url: OTHER,
+        pageUrl: OTHER,
+        title: expect.stringContaining("令和8年11月30日の定期公表"),
+      },
+    });
+    // 資金管理団体のページに載っている団体も、これまでどおり見つかる
+    expect((await related.office.locate(org("架空会"), "架空 一郎")).kind).toBe("found");
+    expect(related.fetched).toEqual([PAGE, OTHER]);
+  });
 
   it("報告書の PDF と出典を返す。一覧のページは1回だけ取得する", async () => {
     const { office, fetched } = open([site()]);
@@ -651,14 +684,17 @@ describe("公表のページの登録", () => {
   it("どの都道府県にも、いちばん新しい年分のページがある。どれも https で、取得してよいホストにある", () => {
     const year = latestPrefFundsYear();
     for (const s of PREF_FUNDS_SITES) {
-      const pages = s.years[year]?.pages ?? [];
+      const own = s.years[year]?.pages ?? [];
+      const pages = [...own, ...(s.years[year]?.relatedPages ?? [])];
       expect(pages.length, s.prefCode).toBeGreaterThan(0);
+      // 同じページを2回登録していない
+      expect(new Set(pages.map((p) => p.url)).size, s.prefCode).toBe(pages.length);
       for (const p of pages) {
         expect(p.url).toMatch(/^https:/);
         expect(SOURCE_HOSTS).toContain(new URL(p.url).host);
       }
       for (const n of s.years[year]?.notListed ?? [])
-        expect(pages.map((p) => p.url)).toContain(n.page);
+        expect(own.map((p) => p.url)).toContain(n.page);
     }
   });
 });

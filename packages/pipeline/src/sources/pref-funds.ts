@@ -41,7 +41,13 @@ export interface PrefFundsPage {
 }
 
 export interface PrefFundsYear {
+  /** 資金管理団体の報告書が載っているページ */
   pages: readonly PrefFundsPage[];
+  /**
+   * ほかの国会議員関係政治団体（政党の支部・後援会など。決定事項50）の報告書を探すときに、pages に加えて読むページ。
+   * 資金管理団体の読み取りと確かめ直しでは読まない（必要のないページを取得しない）
+   */
+  relatedPages?: readonly PrefFundsPage[];
   /** この年分の一覧に報告書がないと確かめた団体（名簿の団体名と、載っているはずのページ）。「報告書が見つからない」と記録する */
   notListed?: readonly { org: string; page: string }[];
   /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった）の、運営者が確かめた報告書 */
@@ -119,6 +125,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.iburi.pref.hokkaido.lg.jp/ts/tss/iburisenkan/273548.html" },
           { url: "https://www.oshima.pref.hokkaido.lg.jp/ts/tss/senkan/274035.html" },
         ],
+        relatedPages: [
+          { url: "https://www.kushiro.pref.hokkaido.lg.jp/ts/tss/sichoson/273622.html" },
+          { url: "https://www.pref.hokkaido.lg.jp/hs/seijishikinkouhyou/273359.html" },
+          { url: "https://www.iburi.pref.hokkaido.lg.jp/ts/tss/iburisenkan/273547.html" },
+          { url: "https://www.oshima.pref.hokkaido.lg.jp/ts/tss/senkan/274027.html" },
+          { url: "https://www.tokachi.pref.hokkaido.lg.jp/ts/tss/senkyo/seitou8.html" },
+        ],
       },
     },
   },
@@ -128,6 +141,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [{ url: "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html" }],
+        relatedPages: [{ url: "https://www.pref.aomori.lg.jp/soshiki/senkan/07_sonota.html" }],
       },
     },
   },
@@ -175,6 +189,14 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.fukushima.lg.jp/sec/62010a/syushihoukokusyo-7teiki-kokkaigiin-shikin.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.fukushima.lg.jp/sec/62010a/syushihoukokusyo-7teiki-kokkaigiin-seitou.html",
+          },
+          {
+            url: "https://www.pref.fukushima.lg.jp/sec/62010a/syushihoukokusyo-7teiki-kokkaigiin-sonota.html",
+          },
+        ],
       },
     },
   },
@@ -197,6 +219,23 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_kokkaina.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_kokumin.html",
+          },
+          {
+            url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_jiyuuminnshutou.html",
+          },
+          {
+            url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7-kokkaia.html",
+          },
+          {
+            url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_kokkaita.html",
+          },
+          {
+            url: "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_kokkaiha.html",
+          },
+        ],
       },
     },
   },
@@ -210,6 +249,23 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8kokkai_a.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8seitou_jimin.html",
+          },
+          {
+            url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8kokkai_ka.html",
+          },
+          {
+            url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8kokkai_sa.html",
+          },
+          {
+            url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8kokkai_ha.html",
+          },
+          {
+            url: "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho01/r8kokkai_ya.html",
+          },
+        ],
       },
     },
   },
@@ -219,6 +275,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [{ url: "https://www.pref.gunma.jp/page/758542.html" }],
+        relatedPages: [{ url: "https://www.pref.gunma.jp/page/758522.html" }],
       },
     },
   },
@@ -262,6 +319,30 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_e.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokumin.html",
+          },
+          { url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-jimin.html" },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-rikken.html",
+          },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_i.html",
+          },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_ko.html",
+          },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_su.html",
+          },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_na.html",
+          },
+          {
+            url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_no.html",
+          },
+        ],
       },
     },
   },
@@ -277,6 +358,19 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-shi.html" },
           { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-ma.html" },
           { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-ha.html" },
+        ],
+        relatedPages: [
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokumin.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/jimin.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/rikken.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-ku.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-ko.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-sa.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-se.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-chi.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-no.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-mo.html" },
+          { url: "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-wa.html" },
         ],
       },
     },
@@ -319,6 +413,23 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0144kuni_wa/index.html" },
           { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0206kanri_ka/index.html" },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0002kokuminnminnshutou/index.html",
+          },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/index.html" },
+          {
+            url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0006nipponishinnokai/index.html",
+          },
+          {
+            url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0008rikkenminsyutou/index.html",
+          },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0102kuni_i/index.html" },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0109kuni_ke/index.html" },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0121kuni_na/index.html" },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0138kuni_yo/index.html" },
+          { url: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0140kuni_ri/index.html" },
+        ],
         // 国会議員関係政治団体と資金管理団体の「か」のページに、この名前の団体がない（2026-12-17 に確かめた）
         notListed: [
           {
@@ -336,6 +447,10 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
       2025: {
         pages: [
           { url: "https://www.pref.niigata.lg.jp/sec/senkyo/r7-syusihoukokusyo-teiki-kokkai.html" },
+        ],
+        relatedPages: [
+          { url: "https://www.pref.niigata.lg.jp/sec/senkyo/r7-syusihoukokusyo-teiki-jimin.html" },
+          { url: "https://www.pref.niigata.lg.jp/sec/senkyo/r7-syusihoukokusyo-teiki-rikken.html" },
         ],
       },
     },
@@ -361,6 +476,11 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/kokkaigiin.html" },
         ],
+        relatedPages: [
+          { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/seitou_kokumin.html" },
+          { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/seitou_jimin.html" },
+          { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/seitou_rikken.html" },
+        ],
       },
     },
   },
@@ -383,6 +503,11 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.yamanashi.jp/senkyo/shushihoukoku/20261130teiki/kokkaigiin.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.yamanashi.jp/senkyo/shushihoukoku/20261130teiki/jiyuminnsyutou.html",
+          },
+        ],
       },
     },
   },
@@ -401,6 +526,19 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     },
   },
   {
+    prefCode: "21", // 岐阜県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "pdf" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [
+          { url: "https://www.pref.gifu.lg.jp/page/524566.html" },
+          { url: "https://www.pref.gifu.lg.jp/page/525460.html" },
+        ],
+      },
+    },
+  },
+  {
     prefCode: "22", // 静岡県
     cite: { to: "page" },
     years: {
@@ -408,6 +546,14 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           {
             url: "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+          },
+        ],
+        relatedPages: [
+          {
+            url: "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+          },
+          {
+            url: "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086361.html",
           },
         ],
       },
@@ -442,6 +588,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-kou.html" },
           { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-hon.html" },
         ],
+        relatedPages: [
+          { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8jiyuuminsyutou.html" },
+          { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8nihonishinnokai.html" },
+          { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-izumi.html" },
+          { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8-kokkai-ki.html" },
+          { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-zei.html" },
+        ],
       },
     },
   },
@@ -455,6 +608,17 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7kokkai.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7jiyuminsyu.html",
+          },
+          {
+            url: "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7ishin.html",
+          },
+          {
+            url: "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7komei.html",
+          },
+        ],
       },
     },
   },
@@ -465,6 +629,16 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
       2025: {
         pages: [
           { url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/kokkaikankei.html" },
+        ],
+        relatedPages: [
+          { url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/koumeitou.html" },
+          {
+            url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/kokuminminshutou.html",
+          },
+          { url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/jiyuuminshutou.html" },
+          {
+            url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/nipponishinnokai.html",
+          },
         ],
       },
     },
@@ -477,6 +651,27 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           { url: "https://www.pref.nara.lg.jp/n173/p029074.html" },
           { url: "https://www.pref.nara.lg.jp/n173/p029075.html" },
+        ],
+        relatedPages: [
+          { url: "https://www.pref.nara.lg.jp/n173/p029083.html" },
+          { url: "https://www.pref.nara.lg.jp/n173/p029065.html" },
+          { url: "https://www.pref.nara.lg.jp/n173/p029080.html" },
+          { url: "https://www.pref.nara.lg.jp/n173/p029082.html" },
+          { url: "https://www.pref.nara.lg.jp/n173/p029064.html" },
+        ],
+      },
+    },
+  },
+  {
+    prefCode: "30", // 和歌山県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "top", url: "https://www.pref.wakayama.lg.jp/" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [
+          {
+            url: "https://www.pref.wakayama.lg.jp/prefg/010600/wsenkan/kouhyou/r4teiki/d00223317.html",
+          },
         ],
       },
     },
@@ -492,6 +687,16 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             name: "政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 資金管理団体（ら～ろ）",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.tottori.lg.jp/330159.htm",
+            name: "政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 政党の支部（自由民主党）",
+          },
+          {
+            url: "https://www.pref.tottori.lg.jp/330174.htm",
+            name: "政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ その他の政治団体（あ～お）",
+          },
+        ],
       },
     },
   },
@@ -505,6 +710,17 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/sikinn_ta_r07.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/sonota_ta_r07.html",
+          },
+          {
+            url: "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/sonota_sa_r07.html",
+          },
+          {
+            url: "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/jiyuuminnshutou_r07.html",
+          },
+        ],
       },
     },
   },
@@ -514,6 +730,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [{ url: "https://www.pref.okayama.lg.jp/page/1063321.html" }],
+        relatedPages: [
+          { url: "https://www.pref.okayama.lg.jp/page/1063320.html" },
+          { url: "https://www.pref.okayama.lg.jp/page/1063322.html" },
+          { url: "https://www.pref.okayama.lg.jp/page/1063323.html" },
+          { url: "https://www.pref.okayama.lg.jp/page/1063325.html" },
+        ],
       },
     },
   },
@@ -528,6 +750,22 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             name: "令和8年11月27日公表 政治資金収支報告書（令和7年分定期公表） ＞ 国会議員関係政治団体（政党の支部を除く。）",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.hiroshima.lg.jp/site/sennkyokannriiinkai/shushihoukokusho-08teiki-seitoushibu.html",
+            name: "令和8年11月27日公表 政治資金収支報告書（令和7年分定期公表） ＞ 政党の支部",
+          },
+        ],
+      },
+    },
+  },
+  {
+    prefCode: "35", // 山口県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "pdf" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [{ url: "https://www.pref.yamaguchi.lg.jp/site/senkyo/350348.html" }],
       },
     },
   },
@@ -537,6 +775,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [{ url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316364/" }],
+        relatedPages: [
+          { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316303/" },
+          { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316368/" },
+          { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316374/" },
+          { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316382/" },
+        ],
       },
     },
   },
@@ -549,6 +793,29 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           {
             url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029076/1029077.html",
+          },
+        ],
+        relatedPages: [
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029066/1029068.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029066/1029071.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029066/1029075.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029079/1029080.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029079/1029082.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029079/1029083.html",
+          },
+          {
+            url: "https://www.pref.kagawa.lg.jp/kensei/senkyo/1019140/1019164/1029065/1029079/1029085.html",
           },
         ],
       },
@@ -565,6 +832,22 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             name: "令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.ehime.jp/page/146742.html",
+            name: "令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党",
+          },
+        ],
+      },
+    },
+  },
+  {
+    prefCode: "39", // 高知県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "top", url: "https://www.pref.kochi.lg.jp/" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [{ url: "https://www.pref.kochi.lg.jp/doc/2026111700149/" }],
       },
     },
   },
@@ -583,6 +866,28 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           },
         ],
       },
+    },
+  },
+  {
+    prefCode: "41", // 佐賀県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "top", url: "https://www.pref.saga.lg.jp/" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [
+          { url: "https://www.pref.saga.lg.jp/kiji003122044/index.html" },
+          { url: "https://www.pref.saga.lg.jp/kiji003122057/index.html" },
+          { url: "https://www.pref.saga.lg.jp/kiji003122058/index.html" },
+          { url: "https://www.pref.saga.lg.jp/kiji003122062/index.html" },
+        ],
+      },
+    },
+  },
+  {
+    prefCode: "42", // 長崎県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "top", url: "https://www.pref.nagasaki.jp/" },
+    years: {
+      2025: { pages: [], relatedPages: [{ url: "https://www.pref.nagasaki.jp/doc/55560.html" }] },
     },
   },
   {
@@ -618,6 +923,29 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/02sonotanoseijidantai_kokkaigiinkankeidantai.html",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/08rikkenminshutou.html",
+          },
+          {
+            url: "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/02kokuminminsyutou.html",
+          },
+          {
+            url: "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/05jiyuuminshutou.html",
+          },
+        ],
+      },
+    },
+  },
+  {
+    prefCode: "46", // 鹿児島県。衆議院議員の資金管理団体の届出はない（2026-12-23 の名簿）
+    cite: { to: "pdf" },
+    years: {
+      2025: {
+        pages: [],
+        relatedPages: [
+          { url: "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/seijishikin-r7.html" },
+        ],
       },
     },
   },
@@ -640,6 +968,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             name: "政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党以外）ハ行～ワ行",
           },
         ],
+        relatedPages: [
+          {
+            url: "https://www.pref.okinawa.lg.jp/kensei/senkyo/1004929/1042143.html",
+            name: "政治資金収支報告書の公表 ＞ 第12条関係（令和7年分政党）",
+          },
+        ],
       },
     },
   },
@@ -649,7 +983,9 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
 export const PREF_FUNDS_HOSTS: readonly string[] = [
   ...new Set(
     PREF_FUNDS_SITES.flatMap((s) =>
-      Object.values(s.years).flatMap((y) => y.pages.map((p) => new URL(p.url).host)),
+      Object.values(s.years).flatMap((y) =>
+        [...y.pages, ...(y.relatedPages ?? [])].map((p) => new URL(p.url).host),
+      ),
     ),
   ),
 ];
