@@ -20331,5 +20331,545 @@
       "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m1-82c97ee2dc",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102430_0022.pdf",
+    "title": "自由主義研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m1-32a2e2286c",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103870_0012.pdf",
+    "title": "東京逢友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-soumu-fund-reports-2025",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+    "title": "令和8年11月27日公表(令和7年分 定期公表) 総務大臣届出の国会議員関係政治団体の収支報告書",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-23/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+      "sha256": "8839918541ea8e8d88729a6b5a5e7ee5169f1d7bedda9f4e3d86c95a0ea34c0f"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m16-59bc704d0f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103170_0010.pdf",
+    "title": "戦略問題研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m18-0623f49a7a",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003470_0028.pdf",
+    "title": "自由民主党岡山県衆議院比例区第一支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m32-63b5ee6c75",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003450_0037.pdf",
+    "title": "自由民主党和歌山県衆議院比例区第一支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m40-023c6642ff",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102670_0005.pdf",
+    "title": "信政会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m45-bf17d44483",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103670_0021.pdf",
+    "title": "忠友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m59-3aa7db0ae6",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100560_0008.pdf",
+    "title": "今枝宗一郎君を内閣総理大臣にする会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m68-2c1aabde22",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100630_0010.pdf",
+    "title": "上野宏史後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m83-5f3c341155",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100790_0033.pdf",
+    "title": "大岡敏孝を支える会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m90-2e6fa07918",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001010_0014.pdf",
+    "title": "公明党衆議院比例区東京第１総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-0b9ddd3a5c",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102450_0019.pdf",
+    "title": "淳心会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-2d215ecaef",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103820_0014.pdf",
+    "title": "東京小川淳也後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m107-30c173e427",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101470_0009.pdf",
+    "title": "経翔会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m108-fc0cfad766",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001090_0024.pdf",
+    "title": "公明党衆議院比例区東京第３総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m120-9c93a8fc89",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101040_0010.pdf",
+    "title": "門山ひろあき後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m121-0d8f18e101",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104000_0016.pdf",
+    "title": "都市問題研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m126-cedbdbb5e9",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101060_0029.pdf",
+    "title": "かみかわ陽子後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m131-6b14168646",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101110_0006.pdf",
+    "title": "川崎ひでと後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m133-e3a1d9e35a",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001280_0030.pdf",
+    "title": "公明党参議院比例区第２０総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m148-d24a5bcebe",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104200_0013.pdf",
+    "title": "２１世紀懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m149-b6f5b7c47c",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001180_0022.pdf",
+    "title": "公明党衆議院比例区九州第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m153-a8df77296e",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003420_0034.pdf",
+    "title": "自由民主党新潟県衆議院比例区第二支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m168-215657d953",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001060_0022.pdf",
+    "title": "公明党衆議院比例区北関東第５総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m169-806cbeb955",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003440_0031.pdf",
+    "title": "自由民主党滋賀県衆議院比例区第一支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m194-eed272afbc",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001020_0031.pdf",
+    "title": "公明党衆議院比例区北海道第３総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m194-2903355df2",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105210_0022.pdf",
+    "title": "道の会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m206-b881704dca",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001030_0029.pdf",
+    "title": "公明党衆議院比例区東北第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m206-adeb0059df",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102480_0021.pdf",
+    "title": "庄子賢一東北後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m208-29d6c5a7c9",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102740_0016.pdf",
+    "title": "新谷正義後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m215-63905a0786",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102900_0021.pdf",
+    "title": "鈴木たかこを育てる会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m224-031b7b44e7",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103110_0006.pdf",
+    "title": "関よしひろ囲む会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m224-232f15fffa",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105090_0009.pdf",
+    "title": "マスタリークラブ「関よしひろを囲む会」 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m240-9a198310e9",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104280_0010.pdf",
+    "title": "２０５０年の明るい「みらい」研究会(Ａｓｓｏｃｉａｔｉｏｎ ｆｏｒ ｔｈｅ Ｂｒｉｇｈｔ Ｆｕｔｕｒｅ ２０５０) 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m242-ecd5ffe0da",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103860_0017.pdf",
+    "title": "東京日新会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m261-95e28f3716",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102350_0023.pdf",
+    "title": "社会保障政策懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m261-107d99db69",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102550_0006.pdf",
+    "title": "新環境政策研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m261-54eec21420",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105920_0013.pdf",
+    "title": "令和政経懇話会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m267-659a07f06b",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103310_0014.pdf",
+    "title": "大知会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m270-316553093f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001080_0017.pdf",
+    "title": "公明党衆議院比例区南関東第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m281-4744149f43",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001100_0024.pdf",
+    "title": "公明党衆議院比例区北陸信越第１総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m282-abc945a081",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001120_0026.pdf",
+    "title": "公明党衆議院比例区東海第３総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m289-fdfb26d0dc",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105840_0005.pdf",
+    "title": "隆元会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m308-0722145b0e",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001110_0027.pdf",
+    "title": "公明党衆議院比例区東海第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m320-9dd3c2a89e",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001070_0018.pdf",
+    "title": "公明党衆議院比例区南関東第１総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m330-9b814b833f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105410_0018.pdf",
+    "title": "ＭＥＤＩＣＡＬ ＤＲＡＧＯＮ ＳＯＣＩＥＴＹ 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m331-5f30e04acc",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/104960_0009.pdf",
+    "title": "文化の木 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m337-4d7dac89cf",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103030_0009.pdf",
+    "title": "靖智会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m337-ef39bd11ff",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103060_0009.pdf",
+    "title": "靖友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m338-b6aea4098b",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001190_0026.pdf",
+    "title": "公明党衆議院比例区九州第５総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m348-bc814eab01",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003460_0027.pdf",
+    "title": "自由民主党岡山県衆議院比例区第二支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m349-30d0b5cfaa",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001150_0019.pdf",
+    "title": "公明党衆議院比例区中国第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m353-3a1998a469",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001040_0031.pdf",
+    "title": "公明党衆議院比例区北関東第１総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m382-606466dae0",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105060_0063.pdf",
+    "title": "まえはら誠司後援会連合会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m406-a2527ab30c",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103210_0009.pdf",
+    "title": "創税会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m406-44bf1d13f7",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103240_0017.pdf",
+    "title": "創和会(宮下一郎後援会) 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m410-4f8c5fef2d",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105370_0016.pdf",
+    "title": "武藤容治政経フォーラム 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m413-2c34231b5f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105390_0009.pdf",
+    "title": "村岡敏英後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m414-36142815da",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003510_0030.pdf",
+    "title": "自由民主党愛媛県衆議院比例区第一支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m423-2d7c8f230f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105450_0017.pdf",
+    "title": "盛山正仁後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m424-15b030a2f4",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105350_0006.pdf",
+    "title": "みらくる会議 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m424-81aef850ba",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101740_0006.pdf",
+    "title": "宏友会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m431-e88625c7bd",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001160_0027.pdf",
+    "title": "公明党衆議院比例区四国第２総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m439-38ede3d90f",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105570_0008.pdf",
+    "title": "山本左近後援会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m446-8f3b291324",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/003500_0035.pdf",
+    "title": "自由民主党山口県衆議院比例区第一支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m447-40232664ff",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/001170_0021.pdf",
+    "title": "公明党衆議院比例区九州第１総支部 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "pdl-1.0"
   }
 ]
