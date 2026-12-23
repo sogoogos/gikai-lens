@@ -623,12 +623,12 @@ export function diffReport(
         ],
   );
 
-  // 議員に関係する国会議員関係政治団体（決定事項49。画面にはまだ出さない）。初めて取り込むときは千件を超えるので、件数だけ
+  // 議員に関係する国会議員関係政治団体（決定事項49）。初めて取り込むときは千件を超えるので、件数だけ
   const related = keyedDiff(p.relatedOrganizations, next.relatedOrganizations, (x) => x.id);
   const relatedText = (o: (typeof next.relatedOrganizations)[number]) =>
     `${personName.get(o.personId) ?? o.personId}：${orgText(o)}・区分${o.categories.join("・")}`;
   section(
-    "議員に関係する政治団体（画面には出していない）",
+    "議員に関係する政治団体",
     empty(related)
       ? []
       : [

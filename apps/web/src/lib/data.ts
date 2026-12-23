@@ -16,9 +16,11 @@ import {
   fundsContext,
   fundsOverview,
   type MemberFunds,
+  type MemberRelatedFunds,
   memberDate,
   memberFunds,
   partyMembershipsOn,
+  relatedFundsByPerson,
   seatCountAt,
 } from "@gikai-lens/core";
 import { loadDataset } from "@gikai-lens/core/node";
@@ -136,6 +138,15 @@ export const fundsCtx: FundsContext = fundsContext(ds, refDate);
 /** 政治資金の全体のまとめ（決定事項48）。出せない院・準備中は null */
 export const fundsOverviewOf = (chamber: Chamber): FundsOverview | null =>
   fundsOverview(ds, fundsCtx, chamber, refDate);
+
+const relatedFundsOfPerson = relatedFundsByPerson(ds, fundsCtx.year);
+
+/** ほかの国会議員関係政治団体を議員ページに出しているか */
+export const relatedFundsShown = relatedFundsOfPerson !== null;
+
+/** 議員ページの、ほかの国会議員関係政治団体（決定事項50）。出さないときは null */
+export const relatedFundsOf = (personId: string): MemberRelatedFunds | null =>
+  fundsOf(personId).kind === "pending" ? null : (relatedFundsOfPerson?.(personId) ?? null);
 
 /** 議員ページの政治資金の欄に出すもの（議員ページを置く院で決める） */
 export function fundsOf(personId: string): MemberFunds {

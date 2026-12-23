@@ -2,7 +2,15 @@
 import * as doc from "../../../../../docs/data-sources.md";
 import DocPage from "../../components/DocPage.astro";
 import { lensPending } from "../../lib/chamber-view.ts";
-import { chamberById, ds, fundsOf, get, isSample, primaryMembership } from "../../lib/data.ts";
+import {
+  chamberById,
+  ds,
+  fundsOf,
+  get,
+  isSample,
+  primaryMembership,
+  relatedFundsShown,
+} from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
 import { listedSources } from "../../lib/listed-sources.ts";
 
@@ -21,7 +29,7 @@ const hereditaryHidden = new Set(
 const fundsHidden = new Set(
   ds.people.filter((p) => fundsOf(p.id).kind === "pending").map((p) => p.id),
 );
-const sources = listedSources(ds, hereditaryHidden, fundsHidden);
+const sources = listedSources(ds, hereditaryHidden, fundsHidden, relatedFundsShown);
 ---
 
 <DocPage title={title} description={description} path="/about/data-sources/" draft={draft}>

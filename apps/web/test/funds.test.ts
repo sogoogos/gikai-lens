@@ -23,10 +23,12 @@ import {
   incomeRows,
   mismatchText,
   noOrgText,
+  noRelatedOrgText,
   notFoundText,
   overviewExpenditure,
   overviewIncome,
   pdfPageHref,
+  relatedNoDataText,
   rosterAsOf,
   shareText,
 } from "../src/lib/funds.ts";
@@ -315,5 +317,18 @@ describe("政治資金の全体のまとめの表（決定事項48。サンプ�
     const rows = excludedRows({ ...o.excluded, mismatch: 0 });
     expect(rows.map((r) => r.key)).not.toContain("mismatch");
     expect(rows.every((r) => r.count > 0)).toBe(true);
+  });
+});
+
+describe("ほかの国会議員関係政治団体の「データなし」の理由（決定事項50）", () => {
+  const text = (r: Parameters<typeof relatedNoDataText>[0]) =>
+    relatedNoDataText(r, "架空県選挙管理委員会", "令和7年分");
+  it("見つからない・確かめられない団体を、出していない・誤りがあると読める書き方をしない", () => {
+    expect(text(null)).toContain("まだ読み取っていません");
+    expect(text({ status: "not-found" })).toContain("提出されていないという意味ではありません");
+    expect(text({ status: "mismatch" })).toContain("報告書に誤りがあるという意味ではありません");
+    expect(noRelatedOrgText("名簿（令和8年3月31日時点）")).toContain("（令和8年3月31日時点）に");
+    expect(noRelatedOrgText("名簿")).toContain("あとに届け出た団体は、この名簿には載りません");
+    expect(text({ status: "not-collected", note: "断られている" })).toBe("断られている");
   });
 });

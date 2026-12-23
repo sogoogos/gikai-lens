@@ -15,6 +15,7 @@ import {
 } from "./dataset-helpers.ts";
 import { fundsOverview } from "./funds-overview.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
+import { type MemberRelatedFunds, relatedFundsByPerson } from "./related-funds.ts";
 
 /**
  * ページごとに「そのページが表示するデータ」を取り出す。
@@ -30,6 +31,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
 
   const chamberById = new Map(ds.chambers.map((c) => [c.id, c]));
   const fundsCtx = fundsContext(ds, refDate);
+  const relatedOf = relatedFundsByPerson(ds, fundsCtx.year);
   for (const chamber of ds.chambers) {
     // 政治資金の全体のまとめ（決定事項48）。出さない院・準備中は、ページがない
     const overview = fundsOverview(ds, fundsCtx, chamber, refDate);
@@ -172,7 +174,10 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         .map((c) => c.name),
       // 政治資金の欄に出すもの。準備中のあいだは入れない（議員のデータは変わっていないので、更新日を進めない。
       // 数値か理由つきの「データなし」を出した日に進む）。読み取った日は数値が変わらなくても進むので含めない
-      ...fundsPageData(chamberId ? memberFunds(fundsCtx, person.id, chamberId) : null),
+      ...fundsPageData(
+        chamberId ? memberFunds(fundsCtx, person.id, chamberId) : null,
+        relatedOf?.(person.id) ?? null,
+      ),
       ...changesData(changesOfPerson(ds.changes, person.id)),
       ...(servingAtDissolution ? dissolutionData(primaryChamber) : {}),
     });
@@ -264,11 +269,21 @@ export function canonicalJson(value: unknown): string {
 }
 
 /** 議員ページの政治資金の欄の中身（ページの更新日用）。準備中なら何も入れない。読み取った日（checkedOn）は除く */
-function fundsPageData(f: MemberFunds | null): { funds?: unknown } {
+function fundsPageData(
+  f: MemberFunds | null,
+  related: MemberRelatedFunds | null,
+): { funds?: unknown; relatedFunds?: unknown } {
   if (f === null || f.kind === "pending") return {};
-  if (f.kind !== "report") return { funds: f };
-  const { checkedOn: _, ...report } = f.report;
-  return { funds: { ...f, report } };
+  const withoutDate = <T extends { checkedOn: string }>({ checkedOn: _, ...report }: T) => report;
+  const items = (xs: MemberRelatedFunds["own"]) =>
+    xs.map((x) => ({ ...x, report: x.report && withoutDate(x.report) }));
+  return {
+    funds: f.kind === "report" ? { ...f, report: withoutDate(f.report) } : f,
+    // ほかの国会議員関係政治団体は、出しているときだけ入れる（出すまで、ページの更新日を進めない）
+    ...(related
+      ? { relatedFunds: { ...related, own: items(related.own), groups: items(related.groups) } }
+      : {}),
+  };
 }
 
 /**

@@ -45,7 +45,7 @@ import {
   sampleElectionResults,
   sampleElections,
 } from "./elections.ts";
-import { sampleFunds } from "./funds.ts";
+import { SAMPLE_FUNDS_YEAR, sampleFunds, sampleRelatedFunds } from "./funds.ts";
 import {
   COMPANIES,
   FACULTIES,
@@ -962,7 +962,7 @@ export function generateSampleDataset(): Dataset {
   }
 
   // 政治資金も別の乱数列で作る（議員のデータに影響させない）
-  const funds = sampleFunds(new Rng(SEED + 4), {
+  const fundsInput = {
     memberships,
     people,
     districts,
@@ -972,7 +972,9 @@ export function generateSampleDataset(): Dataset {
       reports: SRC.fundReports,
       publication: SRC.fundPublication,
     },
-  });
+  };
+  const funds = sampleFunds(new Rng(SEED + 4), fundsInput);
+  const relatedFunds = sampleRelatedFunds(new Rng(SEED + 5), fundsInput);
 
   // 在職が終わった人（決定事項35）。乱数を使わず、ほかのデータを作り終えてから足す（ほかの議員のデータを変えないため）。
   // 1人目は議員一覧から外れたのを確かめただけの人、2人目は院を移った人（いまの参議院議員の、前の衆議院での在職。終わりの日は登録したもの）
@@ -992,6 +994,7 @@ export function generateSampleDataset(): Dataset {
       generatedAt: SAMPLE_DATE,
       description: "開発用の架空のサンプルデータ。実在の議員・政党・地名・金額とは関係ありません。",
       lastPersonNumber: Math.max(0, ...people.map((p) => Number(p.id.slice(1)))),
+      relatedFundsPublishedYears: [SAMPLE_FUNDS_YEAR],
     },
     sources,
     assemblies,
@@ -1018,10 +1021,9 @@ export function generateSampleDataset(): Dataset {
     speechStats: sampleSpeechStats(new Rng(SEED + 2), memberships, roles),
     // 政治資金（決定事項31）。サンプルは、衆議院のいまの議員全員について数値か理由つきの「データなし」を決めておく
     politicalOrganizations: funds.politicalOrganizations,
-    // 画面に出していないので、サンプルには入れない（決定事項49）
-    relatedOrganizations: [],
+    relatedOrganizations: relatedFunds.relatedOrganizations,
     fundReports: funds.fundReports,
-    relatedFundReports: [],
+    relatedFundReports: relatedFunds.relatedFundReports,
     changes: sampleChanges({
       memberships,
       factions,

@@ -6,7 +6,13 @@
  * - ほかの団体はまとめない（総務大臣届出には、同じ名前の別の団体がある）
  * - 資金管理団体は除く（読み取り結果は fundReports にある）
  */
-import type { Dataset, PoliticalOrganization, RelatedOrganization } from "@gikai-lens/schema";
+import type {
+  Dataset,
+  Manifest,
+  PoliticalOrganization,
+  RelatedFundReport,
+  RelatedOrganization,
+} from "@gikai-lens/schema";
 
 export interface RelatedFundTarget {
   /** 読み取り結果の orgId。1人の団体は名簿の行の ID、まとめた団体は related-group-… */
@@ -58,4 +64,73 @@ export function relatedFundTargets(
       out.set(id, { id, name: o.name, filedWith: o.filedWith, group, personIds: [o.personId] });
   }
   return [...out.values()];
+}
+
+export interface RelatedFundItem {
+  org: RelatedFundTarget;
+  /** その年分の読み取り結果。まだ読み取っていなければ null */
+  report: RelatedFundReport | null;
+}
+
+/** 議員ページの「ほかの国会議員関係政治団体」に出すもの（決定事項50）。議員ごとの合計は持たない */
+export interface MemberRelatedFunds {
+  year: number;
+  /** 政党の支部・後援会など、その議員に関係する団体 */
+  own: RelatedFundItem[];
+  /** 政策研究団体（区分3。ほかの議員も関係することがある） */
+  groups: RelatedFundItem[];
+  /** 名簿の出典 */
+  rosterSourceId: string;
+}
+
+/** 公開した年分の記録（夜間の取り込みで、前回の manifest から引き継ぐもの） */
+export function publishedYearsOf(
+  prev: Pick<Manifest, "fundsPublishedYears" | "relatedFundsPublishedYears"> | undefined,
+): Pick<Manifest, "fundsPublishedYears" | "relatedFundsPublishedYears"> {
+  return {
+    ...(prev?.fundsPublishedYears ? { fundsPublishedYears: prev.fundsPublishedYears } : {}),
+    ...(prev?.relatedFundsPublishedYears
+      ? { relatedFundsPublishedYears: prev.relatedFundsPublishedYears }
+      : {}),
+  };
+}
+
+/**
+ * 議員ごとに、出す団体と読み取り結果をまとめる。出さないとき（公開した年分として manifest に記録していない・
+ * 資金管理団体の欄が準備中）は null。
+ * 公開は、読み取りが一通り終わってから運営者が決める（一部の議員だけに数値が出るのを避けるため。
+ * 資金管理団体のように全団体がそろうのを待つと、読めない団体が1つあるだけで出せない）
+ */
+export function relatedFundsByPerson(
+  ds: Pick<Dataset, "relatedOrganizations" | "politicalOrganizations" | "relatedFundReports"> & {
+    manifest: Pick<Manifest, "relatedFundsPublishedYears">;
+  },
+  fundsYear: number | null,
+): ((personId: string) => MemberRelatedFunds) | null {
+  const rosterSourceId = ds.relatedOrganizations[0]?.sourceId;
+  // 資金管理団体の欄が次の年分に進んでも、こちらの次の年分を公開するまでは、前の年分を出し続ける
+  const year = Math.max(
+    0,
+    ...(ds.manifest.relatedFundsPublishedYears ?? []).filter((y) => fundsYear && y <= fundsYear),
+  );
+  if (year === 0 || !rosterSourceId) return null;
+  const reports = new Map(
+    ds.relatedFundReports.filter((r) => r.year === year).map((r) => [r.orgId, r]),
+  );
+  const items = new Map<string, RelatedFundItem[]>();
+  for (const org of relatedFundTargets(ds))
+    for (const id of org.personIds) {
+      const list = items.get(id) ?? [];
+      list.push({ org, report: reports.get(org.id) ?? null });
+      items.set(id, list);
+    }
+  return (personId) => {
+    const mine = items.get(personId) ?? [];
+    return {
+      year,
+      own: mine.filter((x) => !x.org.group),
+      groups: mine.filter((x) => x.org.group),
+      rosterSourceId,
+    };
+  };
 }
