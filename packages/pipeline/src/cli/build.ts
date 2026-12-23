@@ -94,7 +94,7 @@ import {
 } from "../normalize/kokkai-districts.ts";
 import {
   appendixTable,
-  contentSince,
+  contentInUse,
   EGOV_LAW,
   type LawData,
   type LawNode,
@@ -136,9 +136,13 @@ import {
   applicationOf,
   applicationProblems,
   type LawPart,
+  type Waiting,
+  waitingOf,
+  waitingOver,
 } from "../sources/koshoku/reviewed-application.ts";
 import { REVIEWED_UNMATCHED_TOWNS, TOWN_ALIASES } from "../sources/koshoku/reviewed-towns.ts";
 import {
+  type ChamberSeats,
   KOSHOKU_LAW_ID,
   PREFECTURES,
   parseCouncillorDistricts,
@@ -254,11 +258,180 @@ console.log(
   `公職選挙法：${lawData.revision_info.law_revision_id}（施行 ${lawData.revision_info.amendment_enforcement_date ?? "不明"}）`,
 );
 
+/** 施行中の版の内容。まだ使われていない改正があれば、その部分は下で1つ前の版に替える */
 const root = lawData.law_full_text;
-const singles = parseSingleMemberDistricts(appendixTable(root, "別表第一"));
-const blocks = parsePrBlocks(appendixTable(root, "別表第二"));
-const councillor = parseCouncillorDistricts(appendixTable(root, "別表第三"));
-const seats = parseSeatsArticle(mainProvisionArticle(root, "4"));
+const enforced = {
+  singles: parseSingleMemberDistricts(appendixTable(root, "別表第一")),
+  blocks: parsePrBlocks(appendixTable(root, "別表第二")),
+  councillor: parseCouncillorDistricts(appendixTable(root, "別表第三")),
+  seats: parseSeatsArticle(mainProvisionArticle(root, "4")),
+};
+
+// 2a. 別表・第四条が、いつの改正で今の内容になったか（e-Gov 法令 API の改正履歴で、古い版へさかのぼって比べる）
+const revisionsRaw = await obtain(fetcher, repoRoot, lawRevisionsUrl(KOSHOKU_LAW_ID));
+const revisions = (
+  JSON.parse(new TextDecoder().decode(revisionsRaw.body)) as { revisions: LawRevision[] }
+).revisions;
+const current = revisions.find((r) => r.current_revision_status === "CurrentEnforced");
+check(
+  current?.law_revision_id === lawData.revision_info.law_revision_id,
+  `改正履歴の施行中の版（${current?.law_revision_id}）と、取得した法令の版（${lawData.revision_info.law_revision_id}）が違う`,
+);
+let fetchedElements = 0;
+const element = async (revisionId: string, elm: string): Promise<LawNode> => {
+  const o = await obtain(fetcher, repoRoot, lawElementUrl(revisionId, elm));
+  if (!o.reused) fetchedElements++;
+  return (JSON.parse(new TextDecoder().decode(o.body)) as { law_full_text: LawNode }).law_full_text;
+};
+const titled = (node: LawNode, title: string): LawNode => {
+  const head = node.children.find(
+    (c): c is LawNode => typeof c !== "string" && c.tag === "AppdxTableTitle",
+  );
+  if (node.tag !== "AppdxTable" || !head || textOf(head).trim() !== title)
+    throw new Error(`${title} ではありません`);
+  return node;
+};
+/** 附則の経過措置の登録から、使われ始めた日を決める。登録がなければ止める */
+const applied = (
+  label: string,
+  s: Omit<Since, "applied">,
+  part: LawPart,
+  unreadable: LawRevision[] = [],
+): Application => {
+  const a = applicationOf(s.lawNum, part);
+  check(
+    a !== null,
+    `${label}：${s.lawTitle}（${s.lawNum}、${s.date} 施行）の附則の経過措置を確かめていない。いつの選挙から使われるかを附則で確かめ、REVIEWED_APPLICATIONS に登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。まだ使われていない改正なら、「待ち」（waiting）で登録すると、使われ始めるまで1つ前の版を使う${
+      unreadable.length > 0
+        ? `。読めなかった版がある（${unreadable.map((r) => r.law_revision_id).join("、")}）ので、この改正で変わったのではないかもしれない。登録する前に、取り込み直して確かめる`
+        : ""
+    }`,
+  );
+  return a ?? { from: s.date, electionId: null, note: "未確認" };
+};
+/** 施行されたが、まだ使われていない改正（部分ごと） */
+const waitingLaws: { label: string; law: string; enforcedOn: string; registration: Waiting }[] = [];
+const sinceOf = async <T>(
+  label: string,
+  part: LawPart,
+  elm: string,
+  read: (node: LawNode) => T,
+  expected: T,
+): Promise<{ since: Since; value: T }> => {
+  const canonical = async (id: string) => JSON.stringify(read(await element(id, elm)));
+  const r = await contentInUse(revisions, canonical, (num) => waitingOf(num, part) !== null);
+  check(
+    (await canonical(current?.law_revision_id ?? "")) === JSON.stringify(expected),
+    `${label}：一部だけ取得した内容が、法令全体の内容と違う`,
+  );
+  for (const w of r.waiting) {
+    const registration = waitingOf(w.amendment_law_num, part);
+    if (!registration) continue;
+    const enforcedOn = w.amendment_enforcement_date ?? "";
+    waitingLaws.push({
+      label,
+      law: `${w.amendment_law_title}（${w.amendment_law_num}、${enforcedOn}施行）`,
+      enforcedOn,
+      registration,
+    });
+  }
+  check(
+    !r.reachedOldest,
+    `${label}：取得できるいちばん古い版（${r.since.amendment_enforcement_date}）まで同じ内容で、いつからの内容か分からない`,
+  );
+  const s = r.since;
+  const law = {
+    date: s.amendment_enforcement_date ?? "",
+    lawTitle: s.amendment_law_title,
+    lawNum: s.amendment_law_num,
+  };
+  // 施行前の版が読めなくても、いつの改正で今の内容になったかには関係しない
+  const unreadable = r.unreadable.filter((u) => !r.upcoming.includes(u));
+  const base = applied(label, law, part, unreadable);
+  // 待ちが重なっていれば、次に使われる（いちばん古い）改正
+  const next = waitingLaws.filter((w) => w.label === label).at(-1);
+  // 出典の法令のページは施行中の版なので、1つ前の版を使っていることを注記に書く
+  const result: Since = {
+    ...law,
+    applied: next
+      ? {
+          ...base,
+          note: `${base.note}。${next.law}の内容は、まだ使われていない（${next.registration.note}）`,
+        }
+      : base,
+  };
+  console.log(`${label}：${sinceNote("今の内容", result)}`);
+  for (const u of r.upcoming) {
+    reviewNotes.push(
+      r.unreadable.includes(u)
+        ? `公職選挙法の${label}：施行前の版（${u.law_revision_id}）を読めず、変わるかを確かめられない`
+        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ? `${u.amendment_enforcement_date}施行` : "施行日は未定"}）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめ、施行のあとの選挙から使われる改正なら「待ち」で登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts。その選挙まで前の版を使う）`,
+    );
+  }
+  return { since: result, value: JSON.parse(r.content) as T };
+};
+console.log("\n今の内容になった改正：");
+const parts = {
+  singles: await sinceOf(
+    "別表第一（小選挙区）",
+    "singles",
+    "AppdxTable[1]",
+    (n) => parseSingleMemberDistricts(titled(n, "別表第一")),
+    enforced.singles,
+  ),
+  blocks: await sinceOf(
+    "別表第二（比例代表ブロック）",
+    "blocks",
+    "AppdxTable[2]",
+    (n) => parsePrBlocks(titled(n, "別表第二")),
+    enforced.blocks,
+  ),
+  councillor: await sinceOf(
+    "別表第三（参議院選挙区）",
+    "councillor",
+    "AppdxTable[3]",
+    (n) => parseCouncillorDistricts(titled(n, "別表第三")),
+    enforced.councillor,
+  ),
+  shugiinSeats: await sinceOf(
+    "第四条第一項（衆議院の定数）",
+    "shugiinSeats",
+    "MainProvision-Article_4",
+    (n) => parseSeatsArticle(n).shugiin,
+    enforced.seats.shugiin,
+  ),
+  sangiinSeats: await sinceOf(
+    "第四条第二項（参議院の定数）",
+    "sangiinSeats",
+    "MainProvision-Article_4",
+    (n) => parseSeatsArticle(n).sangiin,
+    enforced.seats.sangiin,
+  ),
+};
+const since = {
+  singles: parts.singles.since,
+  blocks: parts.blocks.since,
+  councillor: parts.councillor.since,
+  shugiinSeats: parts.shugiinSeats.since,
+  sangiinSeats: parts.sangiinSeats.since,
+};
+/** 部分ごとの、いま使われている内容 */
+const used = {
+  singles: parts.singles.value,
+  blocks: parts.blocks.value,
+  councillor: parts.councillor.value,
+  shugiinSeats: parts.shugiinSeats.value,
+  sangiinSeats: parts.sangiinSeats.value,
+};
+// 比例代表（全国）の議員数は第四条第二項にある。使われ始めた日は、参議院の定数（日付で決まる）とは別に、選挙で決まる
+const nationalPr: Since = {
+  ...since.sangiinSeats,
+  applied: applied("第四条第二項（参議院の比例代表の議員数）", since.sangiinSeats, "nationalPr"),
+};
+console.log(`（版ごとの取得 ${fetchedElements} 件。同じ日に取得済みのものは再利用）`);
+
+const { singles, blocks, councillor } = used;
+const seats: ChamberSeats = { shugiin: used.shugiinSeats, sangiin: used.sangiinSeats };
 console.log(
   `第四条：衆議院 ${seats.shugiin.total}（小選挙区 ${seats.shugiin.singleMember}・比例代表 ${seats.shugiin.pr}）、参議院 ${seats.sangiin.total}（選挙区 ${seats.sangiin.prefectural}・比例代表 ${seats.sangiin.pr}）`,
 );
@@ -421,126 +594,6 @@ if (index.bureaus.length > 0) {
   );
 }
 
-// 5. 別表・第四条が、いつの改正で今の内容になったか（e-Gov 法令 API の改正履歴で、古い版へさかのぼって比べる）
-const revisionsRaw = await obtain(fetcher, repoRoot, lawRevisionsUrl(KOSHOKU_LAW_ID));
-const revisions = (
-  JSON.parse(new TextDecoder().decode(revisionsRaw.body)) as { revisions: LawRevision[] }
-).revisions;
-const current = revisions.find((r) => r.current_revision_status === "CurrentEnforced");
-check(
-  current?.law_revision_id === lawData.revision_info.law_revision_id,
-  `改正履歴の施行中の版（${current?.law_revision_id}）と、取得した法令の版（${lawData.revision_info.law_revision_id}）が違う`,
-);
-let fetchedElements = 0;
-const element = async (revisionId: string, elm: string): Promise<LawNode> => {
-  const o = await obtain(fetcher, repoRoot, lawElementUrl(revisionId, elm));
-  if (!o.reused) fetchedElements++;
-  return (JSON.parse(new TextDecoder().decode(o.body)) as { law_full_text: LawNode }).law_full_text;
-};
-const titled = (node: LawNode, title: string): LawNode => {
-  const head = node.children.find(
-    (c): c is LawNode => typeof c !== "string" && c.tag === "AppdxTableTitle",
-  );
-  if (node.tag !== "AppdxTable" || !head || textOf(head).trim() !== title)
-    throw new Error(`${title} ではありません`);
-  return node;
-};
-/** 附則の経過措置の登録から、使われ始めた日を決める。登録がなければ止める */
-const applied = (
-  label: string,
-  s: Omit<Since, "applied">,
-  part: LawPart,
-  unreadable: LawRevision[] = [],
-): Application => {
-  const a = applicationOf(s.lawNum, part);
-  check(
-    a !== null,
-    `${label}：${s.lawTitle}（${s.lawNum}、${s.date} 施行）の附則の経過措置を確かめていない。いつの選挙から使われるかを附則で確かめ、REVIEWED_APPLICATIONS に登録する（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。まだ使われていない改正なら、いまの議員が選ばれた区割り・定数は前の版のほうなので、取り込み方も見直す${
-      unreadable.length > 0
-        ? `。読めなかった版がある（${unreadable.map((r) => r.law_revision_id).join("、")}）ので、この改正で変わったのではないかもしれない。登録する前に、取り込み直して確かめる`
-        : ""
-    }`,
-  );
-  return a ?? { from: s.date, electionId: null, note: "未確認" };
-};
-const sinceOf = async (
-  label: string,
-  part: LawPart,
-  elm: string,
-  canonical: (node: LawNode) => string,
-  expected: string,
-): Promise<Since> => {
-  const r = await contentSince(revisions, async (id) => canonical(await element(id, elm)));
-  const nowContent = canonical(await element(current?.law_revision_id ?? "", elm));
-  check(nowContent === expected, `${label}：一部だけ取得した内容が、法令全体の内容と違う`);
-  check(
-    !r.reachedOldest,
-    `${label}：取得できるいちばん古い版（${r.since.amendment_enforcement_date}）まで同じ内容で、いつからの内容か分からない`,
-  );
-  const s = r.since;
-  const law = {
-    date: s.amendment_enforcement_date ?? "",
-    lawTitle: s.amendment_law_title,
-    lawNum: s.amendment_law_num,
-  };
-  // 施行前の版が読めなくても、いつの改正で今の内容になったかには関係しない
-  const unreadable = r.unreadable.filter((u) => !r.upcoming.includes(u));
-  const result: Since = { ...law, applied: applied(label, law, part, unreadable) };
-  console.log(`${label}：${sinceNote("今の内容", result)}`);
-  for (const u of r.upcoming) {
-    reviewNotes.push(
-      r.unreadable.includes(u)
-        ? `公職選挙法の${label}：施行前の版（${u.law_revision_id}）を読めず、変わるかを確かめられない`
-        : `公職選挙法の${label}：施行前の改正で変わる（${u.amendment_law_title}、${u.amendment_law_num}、${u.amendment_enforcement_date ? `${u.amendment_enforcement_date}施行` : "施行日は未定"}）。施行されると取り込みが止まるので、その前に附則の経過措置を確かめる。施行のあとの選挙から使われる改正なら、その選挙まで前の版を使い続ける取り込み方を用意する`,
-    );
-  }
-  return result;
-};
-console.log("\n今の内容になった改正：");
-const since = {
-  singles: await sinceOf(
-    "別表第一（小選挙区）",
-    "singles",
-    "AppdxTable[1]",
-    (n) => JSON.stringify(parseSingleMemberDistricts(titled(n, "別表第一"))),
-    JSON.stringify(singles),
-  ),
-  blocks: await sinceOf(
-    "別表第二（比例代表ブロック）",
-    "blocks",
-    "AppdxTable[2]",
-    (n) => JSON.stringify(parsePrBlocks(titled(n, "別表第二"))),
-    JSON.stringify(blocks),
-  ),
-  councillor: await sinceOf(
-    "別表第三（参議院選挙区）",
-    "councillor",
-    "AppdxTable[3]",
-    (n) => JSON.stringify(parseCouncillorDistricts(titled(n, "別表第三"))),
-    JSON.stringify(councillor),
-  ),
-  shugiinSeats: await sinceOf(
-    "第四条第一項（衆議院の定数）",
-    "shugiinSeats",
-    "MainProvision-Article_4",
-    (n) => JSON.stringify(parseSeatsArticle(n).shugiin),
-    JSON.stringify(seats.shugiin),
-  ),
-  sangiinSeats: await sinceOf(
-    "第四条第二項（参議院の定数）",
-    "sangiinSeats",
-    "MainProvision-Article_4",
-    (n) => JSON.stringify(parseSeatsArticle(n).sangiin),
-    JSON.stringify(seats.sangiin),
-  ),
-};
-// 比例代表（全国）の議員数は第四条第二項にある。使われ始めた日は、参議院の定数（日付で決まる）とは別に、選挙で決まる
-const nationalPr: Since = {
-  ...since.sangiinSeats,
-  applied: applied("第四条第二項（参議院の比例代表の議員数）", since.sangiinSeats, "nationalPr"),
-};
-console.log(`（版ごとの取得 ${fetchedElements} 件。同じ日に取得済みのものは再利用）`);
-
 // 6. サイトが読む形にして確かめる
 const sources: Source[] = [
   {
@@ -628,6 +681,21 @@ const holdNewElections = (chamberId: string) => {
       `${e.name}の結果は、議員の一覧を新しくする晩に一緒に載せるので、まだ載せていない`,
     );
 };
+// 待ちの改正が使われ始めたら、登録を書き換えるまで、その院の新しい選挙の結果は載せない（前の区割りの議員のまま続ける）
+{
+  const fresh = el.elections.filter((e) => knownElections && !knownElections.has(e.id));
+  for (const w of waitingLaws) {
+    const over = waitingOver(w, fresh, jstDate());
+    if (!over) {
+      console.log(`  ${w.label}：${w.law}は、まだ使われていないので、1つ前の版を使っている`);
+      continue;
+    }
+    if (w.registration.chamberId) holdNewElections(w.registration.chamberId);
+    const message = `公職選挙法の${w.label}：${w.law}は「待ち」で登録してあるが、${over}。附則でこの改正が使われることを確かめ、議員一覧が総選挙のあとのものになってから、REVIEWED_APPLICATIONS の登録を、使われ始めた日と選挙を書いたものに書き換える（packages/pipeline/src/sources/koshoku/reviewed-application.ts）。それまでは前の版のまま進む`;
+    reviewNotes.push(message);
+    fallbacks.push(message);
+  }
+}
 for (const p of applicationProblems(
   [...Object.values(since), nationalPr].map((s) => s.applied),
   el.elections,

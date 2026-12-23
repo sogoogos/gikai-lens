@@ -6,6 +6,7 @@ import {
   type Since,
 } from "../src/normalize/kokkai-districts.ts";
 import {
+  contentInUse,
   contentSince,
   type LawNode,
   type LawRevision,
@@ -17,6 +18,9 @@ import {
   applicationOf,
   applicationProblems,
   REVIEWED_APPLICATIONS,
+  type Waiting,
+  waitingOf,
+  waitingOver,
 } from "../src/sources/koshoku/reviewed-application.ts";
 import {
   type ChamberSeats,
@@ -39,7 +43,12 @@ describe("附則の経過措置の登録（#49）", () => {
   // 附則を読んで確かめた値。変えるときは、附則と選挙の期日を確かめ直す
   it("登録した表（改正法の番号・部分・使われ始めた日・初めて使われた選挙）", () => {
     const rows = Object.entries(REVIEWED_APPLICATIONS).flatMap(([lawNum, parts]) =>
-      Object.entries(parts).map(([part, a]) => [lawNum, part, a.from, a.electionId]),
+      Object.entries(parts).map(([part, a]) => [
+        lawNum,
+        part,
+        a.from,
+        "waiting" in a ? "待ち" : a.electionId,
+      ]),
     );
     expect(rows).toEqual([
       ["平成二十八年法律第四十九号", "shugiinSeats", "2017-10-22", "election-shugiin-48"],
@@ -60,7 +69,33 @@ describe("附則の経過措置の登録（#49）", () => {
 
   it("注記に、使われ始めた日が書いてある", () => {
     for (const a of Object.values(REVIEWED_APPLICATIONS).flatMap((x) => Object.values(x)))
-      expect(a.note).toMatch(new RegExp(`${a.from}(の|から)`));
+      if (!("waiting" in a)) expect(a.note).toMatch(new RegExp(`${a.from}(の|から)`));
+  });
+
+  it("まだ使われていない改正（待ち）は、使われている改正としては引けない（#158）", () => {
+    const waiting: Waiting = {
+      waiting: true,
+      chamberId: "kokkai-shugiin",
+      from: null,
+      note: "附則により、次の総選挙から",
+    };
+    const table = { 架空第二号: { singles: waiting } };
+    expect(waitingOf("架空第二号", "singles", table)).toBe(waiting);
+    expect(applicationOf("架空第二号", "singles", table)).toBeNull();
+    expect(waitingOf("架空第二号", "blocks", table)).toBeNull();
+    expect(waitingOf("令和四年法律第八十九号", "singles")).toBeNull();
+
+    // 施行のあとの、その院の新しい選挙の結果が出たら知らせる
+    const w = { registration: waiting, enforcedOn: "2030-01-01" };
+    const e = { name: "架空の総選挙", date: "2030-06-01", chamberId: "kokkai-shugiin" };
+    expect(waitingOver(w, [], "2030-07-01")).toBeNull();
+    expect(waitingOver(w, [{ ...e, chamberId: "kokkai-sangiin" }], "2030-07-01")).toBeNull();
+    expect(waitingOver(w, [{ ...e, date: "2029-12-01" }], "2030-07-01")).toBeNull();
+    expect(waitingOver(w, [e], "2030-07-01")).toContain("架空の総選挙（2030-06-01）の結果が出た");
+    // 日付で決まるもの
+    const byDate = { ...w, registration: { ...waiting, chamberId: null, from: "2030-07-26" } };
+    expect(waitingOver(byDate, [e], "2030-07-25")).toBeNull();
+    expect(waitingOver(byDate, [], "2030-07-26")).toContain("2030-07-26");
   });
 
   it("選挙の期日と名前が、取り込んだ選挙と違えば知らせる", () => {
@@ -110,6 +145,39 @@ describe("法令のその部分が今の内容になった改正", () => {
     expect(broken.unreadable.map((x) => x.law_revision_id)).toEqual(["c"]);
     expect(same.unreadable).toEqual([]);
   });
+  it("まだ使われていない改正があれば、その1つ前の版の内容を使う（#158）", async () => {
+    const waiting =
+      (...ids: string[]) =>
+      (num: string | null) =>
+        ids.some((i) => num === `架空${i}号`);
+    // 待ちがなければ、施行中の版をそのまま使う
+    const usual = await contentInUse(revisions, load, () => false);
+    expect(usual).toMatchObject({ ...(await contentSince(revisions, load)), content: "X" });
+    expect(usual.waiting).toEqual([]);
+    // c の改正（X にした）が待ちなら、b の内容（W）を使う。施行前の改正は、施行中の版と比べたまま
+    const one = await contentInUse(revisions, load, waiting("c"));
+    expect(one.content).toBe("W");
+    expect(one.since.law_revision_id).toBe("b");
+    expect(one.waiting.map((x) => x.law_revision_id)).toEqual(["c"]);
+    expect(one.upcoming.map((x) => x.law_revision_id)).toEqual(["e"]);
+    // 内容を変えていない改正（d）の登録は、誤りなので止める
+    await expect(contentInUse(revisions, load, waiting("d"))).rejects.toThrow("登録を外す");
+    // 待ちの改正（b）のあとに、同じ部分を変える改正（c）が施行されたら、c も待ちにするまで止める
+    await expect(contentInUse(revisions, load, waiting("b"))).rejects.toThrow(
+      "改正法b（架空b号）の前の版に戻れない。あとから施行された 改正法c（架空c号）も",
+    );
+    // 待ちが重なっていれば、どちらより前の版まで戻る
+    const two = await contentInUse(revisions, load, waiting("b", "c"));
+    expect(two.content).toBe("X");
+    expect(two.waiting.map((x) => x.law_revision_id)).toEqual(["c", "b"]);
+    // 1つ前の版が読めなければ止める（施行中の版で代えない）
+    const broken = async (id: string) => {
+      if (id === "b") throw new Error("400");
+      return contents[id] ?? "";
+    };
+    await expect(contentInUse(revisions, broken, waiting("c"))).rejects.toThrow("400");
+  });
+
   it("施行済みの版が新しい順でなければ止める", async () => {
     const bad = [rev("d", "2026-01-01", "CurrentEnforced"), rev("x", "2027-01-01")];
     await expect(contentSince(bad, load)).rejects.toThrow("新しい順");

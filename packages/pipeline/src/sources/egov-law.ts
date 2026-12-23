@@ -108,6 +108,59 @@ export async function contentSince(
   return { since, reachedOldest, upcoming, unreadable };
 }
 
+export interface ContentInUse extends ContentSince {
+  /** 使う版の内容（load の結果） */
+  content: string;
+  /** 施行されたが、まだ使われていない改正の版（新しい順）。なければ空で、施行中の版をそのまま使う */
+  waiting: LawRevision[];
+}
+
+/**
+ * 法令の一部（別表など）の、いま使われている内容（#158）。施行中の版の内容にした改正が、まだ使われていない
+ * （初めて使われる選挙を待っている）と登録してあれば、その改正の1つ前の版を使う。since は、使う内容になった改正
+ * @param isWaiting その改正法の番号が、まだ使われていないと登録してあるか
+ */
+export async function contentInUse(
+  revisions: LawRevision[],
+  load: (revisionId: string) => Promise<string>,
+  isWaiting: (lawNum: string | null) => boolean,
+): Promise<ContentInUse> {
+  const first = await contentSince(revisions, load);
+  const waiting: LawRevision[] = [];
+  let now = first;
+  let list = revisions;
+  while (isWaiting(now.since.amendment_law_num)) {
+    waiting.push(now.since);
+    const [before, ...older] = list.slice(list.indexOf(now.since) + 1);
+    if (!before) throw new Error(`${now.since.law_revision_id} の1つ前の版がありません`);
+    list = [{ ...before, current_revision_status: "CurrentEnforced" }, ...older];
+    now = await contentSince(list, load);
+  }
+  // 待ちの改正のあとに、同じ部分を変える別の改正が施行されると、さかのぼりがそこで止まり、待ちの改正の内容が入った版を
+  // 使ってしまう。選挙の前に新しい区割りを載せないよう、戻れていない待ちの改正があれば止める
+  const reverted = new Set(waiting.map((w) => w.amendment_law_num));
+  const buried = revisions.find(
+    (r) =>
+      r.current_revision_status !== "UnEnforced" &&
+      isWaiting(r.amendment_law_num) &&
+      !reverted.has(r.amendment_law_num),
+  );
+  if (buried)
+    throw new Error(
+      `「待ち」で登録した ${buried.amendment_law_title}（${buried.amendment_law_num}）の前の版に戻れない。あとから施行された ${now.since.amendment_law_title}（${now.since.amendment_law_num}）も同じ部分を変えているなら、その改正も「待ち」で登録する。この部分を変えていない改正なら、登録を外す`,
+    );
+  const current = list.find((r) => r.current_revision_status === "CurrentEnforced");
+  return {
+    since: now.since,
+    reachedOldest: now.reachedOldest,
+    unreadable: [...new Set([...first.unreadable, ...now.unreadable])],
+    // 施行前の改正で変わるかは、施行中の版と比べる
+    upcoming: first.upcoming,
+    content: await load(current?.law_revision_id ?? ""),
+    waiting,
+  };
+}
+
 /** 人が読むための法令ページの URL（出典として表示する） */
 export function lawPageUrl(lawId: string): string {
   return `${EGOV_LAW.pageBase}${lawId}`;
