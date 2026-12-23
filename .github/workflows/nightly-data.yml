@@ -112,7 +112,7 @@ jobs:
             printf '%s\n' "$out"
           fi
 
-      # 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないか（団体の訂正）を確かめる。毎晩12件ほどずつ、30日で
+      # 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないか（団体の訂正）を確かめる。毎晩35件ほどずつ、30日で
       # 1回りする。PDF はハッシュを比べるためだけに取得し、残さない。Claude の API は使わない（費用はかからない）。
       # 変わっていれば、次のジョブが Issue で知らせる（Pull Request の本文は毎晩作り直すので、そこだけだと見落とすと消える）。
       # 応答のないサイトがあっても、ジョブの上限の時間にかからないように、15分を過ぎたら新しく確かめ始めず、20分で打ち切る
@@ -238,9 +238,10 @@ jobs:
           if ! rows=$(jq -r '.changed[]
               | select((.office == "minister" and (.edition | test("\\ASS[0-9]{8}\\z")))
                   or (.office == "prefecture" and (.edition | test("\\A20[0-9]{2}\\z"))))
+              | select(.related | IN(true, false, null))
               | select(.items | (length > 0 and all((.personId | test("\\Am[0-9]+\\z"))
                   and (.change | IN("replaced", "unresolved", "listed", "moved")))))
-              | [.office, .edition, (.items | map(.personId) | join(",")), (.items | map(.change) | join(","))] | @tsv' "$f"); then
+              | [.office, .edition, (if .related == true then "related" else "fund" end), (.items | map(.personId) | join(",")), (.items | map(.change) | join(","))] | @tsv' "$f"); then
             echo "::warning::差し替えの結果を読めませんでした"
             exit 0
           fi
@@ -248,7 +249,9 @@ jobs:
           title="収支報告書の差し替えを読み直す"
           {
             echo "読み取り済みの収支報告書が、届出先のサイトで変わっているのを、夜間の取り込みで見つけました（団体が訂正を届け出たときなど）。いまのデータは、前に読んだ報告書のものです。"
-            while IFS=$'\t' read -r office edition ids changes; do
+            while IFS=$'\t' read -r office edition kind ids changes; do
+              echo
+              if [ "$kind" = "related" ]; then echo "政党の支部・後援会など："; else echo "資金管理団体："; fi
               echo
               IFS=, read -ra id_list <<< "$ids"
               IFS=, read -ra change_list <<< "$changes"
@@ -267,11 +270,13 @@ jobs:
               echo "Actions の「政治資金の取り込み」を、次の入力で起動すると読み直します（1件およそ 0.002 ドル）。"
               echo
               echo "- 届出先（office）：${office}"
+              if [ "$kind" = "related" ]; then echo "- 政党の支部・後援会などを読む（related）：オン"; fi
               if [ "$office" = "minister" ]; then echo "- 定期公表の回（publication）：${edition}"; else echo "- 年分（year）：${edition}"; fi
-              echo "- この議員の団体だけ読む（only）：${ids}"
+              echo "- この議員の団体だけ読む（only）：$(printf '%s\n' "${id_list[@]}" | awk '!seen[$0]++' | paste -sd, -)"
               echo "- 同じ年分の結果があっても、すべて読み直す（redo）：オン"
             done <<< "$rows"
             echo
+            echo "どの団体かは、この日の夜間の取り込みのログ（「収支報告書が差し替わっていないかを確かめる」の手順）にあります。"
             echo "読み直しの Pull Request をマージしたら、この Issue を閉じてください（docs/plan.md の決定事項41）。"
           } > "$RUNNER_TEMP/recheck-issue.md"
           if ! number=$(gh issue list --state open --limit 20 --search "${title} in:title" --json number,title --jq "map(select(.title == \"${title}\"))[0].number // empty"); then

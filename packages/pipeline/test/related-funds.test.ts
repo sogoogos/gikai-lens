@@ -7,14 +7,17 @@ import type { Dataset, RelatedOrganization, Source } from "@gikai-lens/schema";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { prefectureOffice } from "../src/build/fund-offices.ts";
 import type { FundsOffice, LocatedReport } from "../src/build/funds.ts";
+import { recheckTargets } from "../src/build/funds-recheck.ts";
 import {
   buildRelatedFundReports,
   type CoverReader,
   checkCover,
   coverNames,
+  isRelatedOrgId,
   keepRelatedFundReports,
   mergeRelatedFundReports,
   nameIdentifies,
+  relatedAsFunds,
 } from "../src/build/related-funds.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import type { GridResult } from "../src/funds/grid.ts";
@@ -358,6 +361,51 @@ describe("読み取り", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("差し替えの確かめ", () => {
+  it("資金管理団体と一緒に並べ、1人の複数の団体も、政策研究団体（1回だけ）も確かめる", () => {
+    const orgs = [
+      row(a, "架空党第一支部", "aaaa"),
+      row(a, "架空党第二支部", "bbbb"),
+      row(a, "架空政策研究会", "cccc", group),
+      row(b, "架空政策研究会", "cccc", group),
+    ];
+    const ds = withOrgs(orgs);
+    const reports = relatedFundTargets(ds).map((t) => ({
+      id: `related-fund-report-2025-${t.id}`,
+      orgId: t.id,
+      year: 2025,
+      status: "not-found" as const,
+      sourceId: SOURCE_ID,
+      note: "x",
+      checkedOn: "2026-12-23",
+    }));
+    const related = relatedAsFunds({ ...ds, relatedFundReports: reports });
+    // 何人もに関係する団体には、--only の議員がいれば、その人をあてる
+    const groupPerson = (only?: ReadonlySet<string>) =>
+      relatedAsFunds(ds, only).orgs.find((o) => o.id === "related-group-cccc")?.personId;
+    expect(groupPerson(new Set([a]))).toBe(a);
+    expect(groupPerson(new Set([b]))).toBe(b);
+    const own = recheckTargets(ds, 2025, null);
+    const all = recheckTargets(
+      {
+        politicalOrganizations: [...ds.politicalOrganizations, ...related.orgs],
+        fundReports: [...ds.fundReports, ...related.reports],
+      },
+      2025,
+      null,
+    );
+    expect(own.length).toBeGreaterThan(0);
+    expect(own.some((t) => isRelatedOrgId(t.org.id))).toBe(false);
+    expect(all).toHaveLength(own.length + 3);
+    expect(
+      all
+        .filter((t) => isRelatedOrgId(t.org.id))
+        .map((t) => t.org.id)
+        .sort(),
+    ).toEqual(["related-group-cccc", `related-org-${a}-aaaa`, `related-org-${a}-bbbb`]);
   });
 });
 

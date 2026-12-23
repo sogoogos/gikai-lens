@@ -52,6 +52,8 @@ export interface PrefFundsYear {
   notListed?: readonly { org: string; page: string }[];
   /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった）の、運営者が確かめた報告書 */
   picks?: readonly { org: string; pdf: string; reason: string }[];
+  /** 名前は同じだが、別の人の団体と運営者が確かめた報告書（名簿の団体名と、一覧の PDF の URL）。その団体の報告書とみない */
+  rejects?: readonly { org: string; pdf: string; reason: string }[];
 }
 
 export interface PrefFundsSite {

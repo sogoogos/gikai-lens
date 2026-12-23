@@ -251,7 +251,10 @@ export function prefectureOffice(args: {
           kind: "unresolved",
           detail: `${publisher}の${year}年分の一覧のページが登録されていない（sources/pref-funds.ts に足す）`,
         };
-      const rows = await rowsOf(site);
+      const rejected = new Set(
+        entry.rejects?.filter((r) => r.org === org.name).map((r) => r.pdf) ?? [],
+      );
+      const rows = (await rowsOf(site)).filter((r) => !rejected.has(r.pdfUrl));
       const pick = entry.picks?.find((p) => p.org === org.name);
       const picked = pick && rows.find((r) => r.pdfUrl === pick.pdf);
       if (pick && !picked)

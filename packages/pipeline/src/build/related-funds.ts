@@ -142,40 +142,62 @@ export interface RelatedFundsResult extends Omit<FundsResult, "reports"> {
   reports: RelatedFundReport[];
 }
 
+/**
+ * ほかの国会議員関係政治団体と読み取り結果を、資金管理団体と同じ形にする（読み取りと、差し替えの確かめに使う）。
+ * 団体に議員を1人あてるのは、氏名での照合・--only・知らせの文のためで、結果には残さない
+ */
+export function relatedAsFunds(
+  ds: Pick<
+    Dataset,
+    "memberships" | "relatedOrganizations" | "politicalOrganizations" | "relatedFundReports"
+  >,
+  only?: ReadonlySet<string>,
+): {
+  targets: Map<string, RelatedFundTarget>;
+  orgs: PoliticalOrganization[];
+  reports: FundReport[];
+} {
+  const current = new Set(ds.memberships.filter((m) => m.to === null).map((m) => m.personId));
+  const targets = new Map(relatedFundTargets(ds).map((t) => [t.id, t]));
+  // いま在職の人（--only があれば、その中の人）
+  const personOf = (t: RelatedFundTarget) =>
+    t.personIds.find((p) => only?.has(p) && current.has(p)) ??
+    t.personIds.find((p) => current.has(p)) ??
+    t.personIds[0] ??
+    "";
+  return {
+    targets,
+    orgs: [...targets.values()].map((t) => ({
+      id: t.id,
+      personId: personOf(t),
+      kind: "fund-management",
+      name: t.name,
+      filedWith: t.filedWith,
+      sourceId: "",
+    })),
+    reports: ds.relatedFundReports.map((r) => {
+      const t = targets.get(r.orgId);
+      return asFundReport(r, t ? personOf(t) : "");
+    }),
+  };
+}
+
+/** relatedAsFunds の団体か（資金管理団体の ID と見分ける） */
+export const isRelatedOrgId = (orgId: string) => orgId.startsWith("related-");
+
 export async function buildRelatedFundReports(
   ds: Dataset,
   ctx: Omit<FundsContext, "verify">,
   read?: CoverReader,
 ): Promise<RelatedFundsResult> {
-  const current = new Set(ds.memberships.filter((m) => m.to === null).map((m) => m.personId));
-  const targets = new Map(relatedFundTargets(ds).map((t) => [t.id, t]));
-  // 記録に使う議員：いま在職の人（--only があれば、その中の人）。結果には残さない
-  const personOf = (t: RelatedFundTarget) =>
-    t.personIds.find((p) => ctx.only?.has(p) && current.has(p)) ??
-    t.personIds.find((p) => current.has(p)) ??
-    t.personIds[0] ??
-    "";
-  const orgs: PoliticalOrganization[] = [...targets.values()].map((t) => ({
-    id: t.id,
-    personId: personOf(t),
-    kind: "fund-management",
-    name: t.name,
-    filedWith: t.filedWith,
-    sourceId: "",
-  }));
+  const { targets, orgs, reports } = relatedAsFunds(ds, ctx.only);
   const people = new Map(ds.people.map((p) => [p.id, p.name.value ?? ""]));
   const result = await buildFundReports(
     {
       ...ds,
       politicalOrganizations: orgs,
       // 資金管理団体の報告書も渡す（同じ PDF に当たったら、取り違えとして止まる）
-      fundReports: [
-        ...ds.fundReports,
-        ...ds.relatedFundReports.map((r) => {
-          const t = targets.get(r.orgId);
-          return asFundReport(r, t ? personOf(t) : "");
-        }),
-      ],
+      fundReports: [...ds.fundReports, ...reports],
     },
     {
       ...ctx,

@@ -4,7 +4,7 @@
  *
  *   pnpm data:funds-recheck [--data data/normalized] [--all | --only m1,m5] [--notes 注意.md] [--out 結果.json]
  *
- * --out：読み直しの頼み（届出先・公表の回・議員の ID・変わり方）を書き出す。夜間のワークフローが Issue にする
+ * --out：読み直しの頼み（届出先・公表の回・団体の種類・議員の ID・変わり方）を書き出す。夜間のワークフローが Issue にする
  * --notes：確かめてほしいことを、ファイルのうしろに足す（夜間の取り込みの Pull Request の本文になる）
  * --all：その日の分だけでなく、全部を確かめる
  */
@@ -23,6 +23,7 @@ import {
   recheckTurn,
   rereadRequests,
 } from "../build/funds-recheck.ts";
+import { isRelatedOrgId, relatedAsFunds } from "../build/related-funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { PREF_FUNDS_HOSTS, PREF_FUNDS_INTERVAL_MS } from "../sources/pref-funds.ts";
@@ -54,7 +55,13 @@ const fetcher = new PoliteFetcher({
 const only = args.only ? new Set(args.only.split(",")) : null;
 const turn = recheckTurn(today);
 const shownYear = fundsContext(ds, ds.manifest.generatedAt).year;
-const targets = recheckTargets(ds, shownYear, args.all || only ? null : turn).filter(
+// ほかの国会議員関係政治団体（決定事項50）も、資金管理団体と一緒に、届出先ごとにまとめて確かめる
+const related = relatedAsFunds(ds);
+const all = {
+  politicalOrganizations: [...ds.politicalOrganizations, ...related.orgs],
+  fundReports: [...ds.fundReports, ...related.reports],
+};
+const targets = recheckTargets(all, shownYear, args.all || only ? null : turn).filter(
   (t) => !only || only.has(t.org.personId),
 );
 const names = new Map(ds.people.map((p) => [p.id, p.name.value ?? p.id]));
@@ -77,10 +84,18 @@ const results = await recheckFundReports(targets, {
   sourceUrl: (id) => sourceUrl.get(id),
   timeUp: () => !args.all && Date.now() > deadline,
   officeOf: (org, year) => {
-    const key = `${org.filedWith.kind}-${year}`;
+    const isRelated = isRelatedOrgId(org.id);
+    const key = `${org.filedWith.kind}-${year}-${isRelated}`;
     const open = async () => {
       if (org.filedWith.kind === "prefecture")
-        return prefectureOffice({ fetcher, repoRoot, year, today, prefectures: ds.prefectures });
+        return prefectureOffice({
+          fetcher,
+          repoRoot,
+          year,
+          today,
+          prefectures: ds.prefectures,
+          related: isRelated,
+        });
       const publication = publicationOf(year);
       if (!publication) throw new Error(`${year}年分の定期公表の回が分からない`);
       return ministerOffice({ fetcher, repoRoot, publication, today });
@@ -95,7 +110,7 @@ const count = (kind: string) => results.filter((r) => r.kind === kind).length;
 console.log(
   `収支報告書の差し替えの確かめ（${args.all ? "全部" : only ? "選んだ団体" : `${RECHECK_DAYS}日のうち${turn + 1}日目`}）：同じ ${count("same")}・変わった ${count("changed")}・確かめられなかった ${count("failed")}`,
 );
-const notes = recheckNotes(results, ds, personName);
+const notes = recheckNotes(results, all, personName);
 // 運営者がブラウザで保存した PDF を読んだ報告書は、自動では確かめられないので、30日に1回、見直しを促す
 const manual = ds.fundReports.filter((r) => r.pdf?.manual && r.year >= (shownYear ?? 0));
 if (manual.length > 0 && (turn === 0 || args.all))
@@ -106,7 +121,7 @@ for (const n of notes) console.log(`  - ${n}`);
 if (args.out)
   await writeFile(
     resolve(args.out),
-    `${JSON.stringify({ changed: rereadRequests(results, ds, publicationOf) }, null, 2)}\n`,
+    `${JSON.stringify({ changed: rereadRequests(results, all, publicationOf) }, null, 2)}\n`,
   );
 if (args.notes && notes.length > 0)
   await appendFile(resolve(args.notes), notes.map((n) => `- ${n}\n`).join(""));
