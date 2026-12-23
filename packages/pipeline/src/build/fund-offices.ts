@@ -14,6 +14,7 @@ import {
   type PrefFundsBlocked,
   type PrefFundsRow,
   type PrefFundsSite,
+  type PrefFundsYear,
   parsePrefFundsPage,
 } from "../sources/pref-funds.ts";
 import { decodePage } from "../sources/soumu-election.ts";
@@ -121,6 +122,8 @@ export function prefectureOffice(args: {
   prefectures: readonly Pick<Prefecture, "code" | "name">[];
   /** この都道府県だけ読む */
   only?: ReadonlySet<string>;
+  /** ほかの国会議員関係政治団体（政党の支部・後援会など）を探す。資金管理団体のページに加えて、relatedPages も読む */
+  related?: boolean;
   /** 登録（テストで差し替える） */
   sites?: readonly PrefFundsSite[];
   blocked?: readonly PrefFundsBlocked[];
@@ -133,6 +136,10 @@ export function prefectureOffice(args: {
   const { year } = args;
   const sites = new Map((args.sites ?? PREF_FUNDS_SITES).map((s) => [s.prefCode, s]));
   const blocked = new Map((args.blocked ?? PREF_FUNDS_BLOCKED).map((b) => [b.prefCode, b]));
+  const pagesOf = (y: PrefFundsYear | undefined) => [
+    ...(y?.pages ?? []),
+    ...(args.related ? (y?.relatedPages ?? []) : []),
+  ];
   const prefName = new Map(args.prefectures.map((p) => [p.code, p.name]));
   const yearText = `令和${year - 2018}年分`;
   const publisherOf = (code: string) => `${prefName.get(code) ?? code}選挙管理委員会`;
@@ -144,7 +151,7 @@ export function prefectureOffice(args: {
     if (cached) return cached;
     const load = async () => {
       const rows: PrefRow[] = [];
-      for (const page of site.years[year]?.pages ?? []) {
+      for (const page of pagesOf(site.years[year])) {
         try {
           const got = await obtain(args.fetcher, args.repoRoot, page.url);
           const list = parsePrefFundsPage(decodePrefPage(got.body), page, year);
@@ -281,7 +288,7 @@ export function prefectureOffice(args: {
         };
       }
       const { row } = found;
-      const published = entry.pages.find((p) => p.url === row.pageUrl)?.published;
+      const published = pagesOf(entry).find((p) => p.url === row.pageUrl)?.published;
       // リンク先が PDF でないときは、どのページから探せるかを題名に書く
       const where =
         site.cite.to === "pdf"
