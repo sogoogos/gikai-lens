@@ -21,6 +21,7 @@ import {
   fundsOverviewOf,
   get,
   lastmodOf,
+  resolveSource,
 } from "../../../../lib/data.ts";
 import { formatNumber } from "../../../../lib/format.ts";
 import {
@@ -30,6 +31,7 @@ import {
   fundsYearLabel,
   overviewExpenditure,
   overviewIncome,
+  rosterAsOf,
 } from "../../../../lib/funds.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -48,8 +50,12 @@ if (!o) throw new Error(`${chamber.id}: 政治資金のまとめがない`);
 const yearLabel = fundsYearLabel(o.year);
 const s = o.totals.summary;
 const excluded = excludedRows(o.excluded);
+// 名簿の時点（「令和8年3月31日」）。議員のページの「データなし」の説明と同じく、いつの名簿かを書く
+const rosterDate = fundsCtx.orgListSourceId
+  ? rosterAsOf(resolveSource(fundsCtx.orgListSourceId).title)
+  : null;
 const c = new Citations().add(fundsCtx.orgListSourceId);
-const who = `${dissolutionOf(chamber) ? "解散したときの" : ""}${chamber.name}議員`;
+const who = `${dissolutionOf(chamber) ? "解散したときの" : "いまの"}${chamber.name}議員`;
 const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
 ---
 
@@ -74,6 +80,9 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
     <ul class="read">
       <li>
         議員が政治資金を扱う団体として1つ指定する「資金管理団体」だけの合計です。政党の支部や後援会など、ほかの政治団体の分は含まないので、議員の政治資金の全体ではありません。
+      </li>
+      <li>
+        {who}の団体の、{yearLabel}の合計です。その年にはまだ議員でなかった人の団体も入り、その年に議員だった人でも、{dissolutionOf(chamber) ? "解散したとき" : "いま"}の議員でなければ入りません。
       </li>
       <li>
         金額の大きい団体の内訳ほど、合計の割合に強く表れます。ふつうの1団体の姿を表すものではないので、その項目のある団体の数も並べています。
@@ -137,6 +146,13 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
         <dd class="num">{formatNumber(o.members)}人</dd>
       </div>
     </dl>
+    {
+      o.excluded.noOrg > 0 && (
+        <p class="small sub note">
+          総務省の名簿は{rosterDate ? `${rosterDate}時点` : "年に1回ほど新しくなる"}のもので、そのあとに議員になった人や、あとに資金管理団体を指定した人は載っていません。
+        </p>
+      )
+    }
     <h3 class="small">合計に入れた団体の届出先</h3>
     <ul class="filed small">
       {
@@ -177,7 +193,7 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
     margin-top: 12px;
   }
   .counts {
-    margin: 0 0 16px;
+    margin: 0;
     display: grid;
   }
   .counts div {
@@ -194,6 +210,9 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
   .counts .total {
     font-weight: 700;
     border-bottom: none;
+  }
+  h3 {
+    margin-top: 16px;
   }
   .filed {
     list-style: none;
