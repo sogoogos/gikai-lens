@@ -14,6 +14,11 @@
         "pattern": "^https?:\\/\\/\\S+$",
         "format": "uri"
       },
+      "pageUrl": {
+        "type": "string",
+        "pattern": "^https?:\\/\\/\\S+$",
+        "format": "uri"
+      },
       "title": {
         "type": "string",
         "minLength": 1
