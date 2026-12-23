@@ -383,6 +383,11 @@ describe("差し替えの確かめ", () => {
       checkedOn: "2026-12-23",
     }));
     const related = relatedAsFunds({ ...ds, relatedFundReports: reports });
+    // 何人もに関係する団体には、--only の議員がいれば、その人をあてる
+    const groupPerson = (only?: ReadonlySet<string>) =>
+      relatedAsFunds(ds, only).orgs.find((o) => o.id === "related-group-cccc")?.personId;
+    expect(groupPerson(new Set([a]))).toBe(a);
+    expect(groupPerson(new Set([b]))).toBe(b);
     const own = recheckTargets(ds, 2025, null);
     const all = recheckTargets(
       {

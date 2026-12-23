@@ -867,6 +867,34 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     ]);
   });
 
+  it("1人の議員に届出先の違う団体があっても、変わった団体の名前と届出先で知らせる", () => {
+    const two = {
+      politicalOrganizations: [
+        orgOf("m1", "13"),
+        { ...orgOf("m1", null), id: "related-org-m1-a", name: "架空党第一支部" },
+        { ...orgOf("m1", "01"), id: "related-org-m1-b", name: "架空後援会" },
+      ],
+    };
+    const changed = ["fund-org-m1", "related-org-m1-a"].map((orgId) => ({
+      orgId,
+      personId: "m1",
+      year: 2025,
+      kind: "changed" as const,
+      change: "replaced" as const,
+      detail: "x",
+    }));
+    expect(
+      rereadRequests(changed, two, () => "SS20261127").map((r) => [r.office, r.edition, r.related]),
+    ).toEqual([
+      ["prefecture", "2025", false],
+      ["minister", "SS20261127", true],
+    ]);
+    const [note] = recheckNotes(changed, two, () => "架空 一郎");
+    expect(note).toContain("m1の会（2025年分）");
+    expect(note).toContain("架空党第一支部（2025年分）");
+    expect(note).not.toContain("架空後援会");
+  });
+
   it("「見つからない」団体の報告書が載ったら知らせる。まだなければ知らせない", async () => {
     const was = report("m1", 2025, null, "not-found");
     expect(await check(was, found)).toMatchObject([
