@@ -45,6 +45,7 @@ import {
   resolveSource,
   speechStatsOf,
 } from "../../../../lib/data.ts";
+import { districtNameParts } from "../../../../lib/district-name.ts";
 import { electedPartiesOf, electedPartyNote } from "../../../../lib/elected-party.ts";
 import { formatDate, NO_DATA, PENDING, PROFILE_PENDING_NOTE } from "../../../../lib/format.ts";
 import type { GlossarySlug } from "../../../../lib/glossary.ts";
@@ -347,7 +348,7 @@ const breadcrumbs = [
       <dl class="stats">
         <div>
           <dt>選挙区</dt>
-          <dd>{district ? <a href={urls.district(district)}>{districtShort}</a> : NO_DATA}</dd>
+          <dd class="place">{district ? <a href={urls.district(district)}>{districtNameParts(districtShort).map((p, i) => <>{i > 0 && <wbr />}{p}</>)}</a> : NO_DATA}</dd>
         </div>
         {
           current && (
@@ -1043,8 +1044,10 @@ const breadcrumbs = [
   }
   .stats {
     display: grid;
-    /* 元議員は年齢を出さないので2つになる */
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    /* 選挙区の名前がいちばん長いので、その欄だけ少し広くする。元議員は年齢を出さないので2つになる */
+    grid-template-columns: minmax(0, 1.35fr);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     gap: 8px;
     width: 100%;
     margin: 4px 0 0;
@@ -1066,6 +1069,11 @@ const breadcrumbs = [
   }
   .stats dd a {
     color: var(--text);
+  }
+  /* 改行は、districtNameParts で分けた所だけ（どうしても入らないときは、どこでも） */
+  .stats .place {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .stats small {
     font-size: 11px;

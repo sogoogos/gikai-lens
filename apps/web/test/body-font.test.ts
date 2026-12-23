@@ -27,8 +27,9 @@ describe("本文の書体を、サイトに出てくる字だけに絞る（#111
       { length: 200 },
       (_, i) => new Set([..."あA", ...(i < 2 ? "議" : ""), ...(i < 1 ? "稀頂" : "")]),
     );
-    expect(splitChars(pages, [new Set([..."外あz"])], new Set([..."頂B"]))).toEqual({
-      common: ["あ", "議", "頂"],
+    expect(splitChars(pages, [new Set([..."外あz"])], new Set([..."頂記B"]))).toEqual({
+      // 記 は、ページにはなく、必ず入れる字（CSS に書いた記号など）にだけある
+      common: ["あ", "記", "議", "頂"],
       names: ["稀"],
       data: ["外"],
     });
