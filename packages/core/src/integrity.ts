@@ -54,6 +54,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ["people.slug", ds.people.map((x) => x.slug)],
     ["roles", ds.roles.map((x) => x.id)],
     ["politicalOrganizations", ds.politicalOrganizations.map((x) => x.id)],
+    ["relatedOrganizations", ds.relatedOrganizations.map((x) => x.id)],
     ["fundReports", ds.fundReports.map((x) => x.id)],
     ["fundReports.orgYear", ds.fundReports.map((x) => `${x.orgId}/${x.year}`)],
   ];
@@ -95,6 +96,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.roles,
       ds.speechStats,
       ds.politicalOrganizations,
+      ds.relatedOrganizations,
       ds.fundReports,
       ds.postal,
     ],
@@ -286,6 +288,14 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   }
   for (const [personId, n] of fundOrgsOf)
     if (n > 1) err(`人 ${personId} の資金管理団体が ${n} つある（1人に1つ）`);
+  // 議員に関係する政治団体：人がいること、届出先の都道府県があること、議員の立場は政策研究団体（第3号）だけに書くこと
+  for (const o of ds.relatedOrganizations) {
+    if (!personIds.has(o.personId)) err(`relatedOrganization ${o.id}: 人 ${o.personId} がない`);
+    if (o.filedWith.kind === "prefecture" && !prefCodes.has(o.filedWith.prefCode))
+      err(`relatedOrganization ${o.id}: 届出先の都道府県 ${o.filedWith.prefCode} がない`);
+    if (o.categories.includes("3") !== (o.role !== undefined))
+      err(`relatedOrganization ${o.id}: 区分3（政策研究団体）と議員の立場がそろっていない`);
+  }
   // 収支報告書の読み取り結果：団体があり、人が団体の人と同じ。数値は照合が合ったもの（ok）だけ、ほかは理由を書く
   const orgById = new Map(ds.politicalOrganizations.map((o) => [o.id, o]));
   for (const r of ds.fundReports) {

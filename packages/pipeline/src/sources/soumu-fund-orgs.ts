@@ -17,24 +17,29 @@ export const FUND_ORG_LIST = {
   publisher: "総務省",
 } as const;
 
-/** 名簿のページから、資金管理団体の一覧の PDF へのリンクを見つける（同じ名前のリンクが1つだけのとき） */
-export function findFundOrgListLink(html: string, baseUrl: string): { url: string; label: string } {
+/**
+ * 名簿のページから、一覧の PDF へのリンクを見つける（同じ名前のリンクが1つだけのとき）。
+ * 既定は資金管理団体の一覧。国会議員関係政治団体の一覧（soumu-related-orgs.ts）は、リンクの名前を渡す
+ */
+export function findFundOrgListLink(
+  html: string,
+  baseUrl: string,
+  linkLabel: RegExp = FUND_ORG_LIST.linkLabel,
+  what = "資金管理団体の一覧",
+): { url: string; label: string } {
   const hits: { url: string; label: string }[] = [];
   for (const m of html.matchAll(/<a\s[^>]*href="([^"]+\.pdf)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const label = (m[2] ?? "")
       .replace(/<[^>]+>/g, "")
       .replace(/\s+/g, "")
       .trim();
-    if (FUND_ORG_LIST.linkLabel.test(label))
-      hits.push({ url: new URL(m[1] ?? "", baseUrl).href, label });
+    if (linkLabel.test(label)) hits.push({ url: new URL(m[1] ?? "", baseUrl).href, label });
   }
   const urls = new Set(hits.map((h) => h.url));
   if (urls.size !== 1)
-    throw new Error(
-      `名簿のページに、資金管理団体の一覧へのリンクが ${urls.size} 個ある（1つのはず）`,
-    );
+    throw new Error(`名簿のページに、${what}へのリンクが ${urls.size} 個ある（1つのはず）`);
   const [hit] = hits;
-  if (!hit) throw new Error("資金管理団体の一覧へのリンクがない");
+  if (!hit) throw new Error(`${what}へのリンクがない`);
   return hit;
 }
 

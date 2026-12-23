@@ -45,6 +45,7 @@ import { buildElections, withoutNewElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
 import { type Kept, keptReport, planForKept } from "../build/keep-previous.ts";
 import { buildPartyListsOrKeepPrevious, pausedPartyLists } from "../build/party-memberships.ts";
+import { buildRelatedOrgsOrKeepPrevious } from "../build/related-orgs.ts";
 import {
   buildSangiinOrKeepPrevious,
   previousSangiin,
@@ -1059,6 +1060,17 @@ const fund = await buildFundOrgsOrKeepPrevious(
 if (fund.summary) console.log(`\n${fund.summary}`);
 reviewNotes.push(...fund.notes);
 if (fund.fallback) fallbacks.push(fund.fallback);
+// 10c-2. 議員に関係する国会議員関係政治団体（同じ名簿の別の PDF。決定事項49。画面にはまだ出さない）。
+//        失敗しても止めず、前回のデータのまま進む
+const related = await buildRelatedOrgsOrKeepPrevious(
+  fetcher,
+  repoRoot,
+  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  prevDs ? { orgs: prevDs.relatedOrganizations, sources: prevDs.sources } : null,
+);
+if (related.summary) console.log(`\n${related.summary}`);
+reviewNotes.push(...related.notes);
+if (related.fallback) fallbacks.push(related.fallback);
 // 10d. 資金管理団体の収支報告書の読み取り結果（pnpm data:funds で別に取り込む。決定事項31）。前回のものを引き継ぐ。
 //      団体がなくなったもの・別の人の団体になったものは除く
 const fundOrgById = new Map(fund.orgs.map((o) => [o.id, o]));
@@ -1117,6 +1129,7 @@ const stepSources = [
   ...sp.sources,
   ...hered.sources,
   ...fund.sources,
+  ...related.sources,
   ...fundReportSources,
   ...party.sources,
 ];
@@ -1143,6 +1156,7 @@ const assembled = assembleKokkaiDataset({
   members: {
     lastPersonNumber: Math.max(shu.lastPersonNumber, san.members.lastPersonNumber),
     politicalOrganizations: fund.orgs,
+    relatedOrganizations: related.orgs,
     fundReports,
     people: hered.people,
     memberships: allMemberships,

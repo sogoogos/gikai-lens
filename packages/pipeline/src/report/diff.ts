@@ -3,7 +3,7 @@
  * 何が変わったかを人が確かめられるように、件数と代表的な例を出す。
  */
 import { canonicalJson, uncertainRomajiWords } from "@gikai-lens/core";
-import type { Dataset } from "@gikai-lens/schema";
+import type { Dataset, PoliticalOrganization } from "@gikai-lens/schema";
 import { fundsPublishNotice } from "../funds/publish-notice.ts";
 import { PREFECTURES } from "../sources/koshoku/tables.ts";
 
@@ -24,6 +24,7 @@ export type DiffInput = Pick<
   | "roles"
   | "speechStats"
   | "politicalOrganizations"
+  | "relatedOrganizations"
   | "parties"
   | "partyMemberships"
   | "changes"
@@ -148,6 +149,7 @@ export function diffReport(
     roles: [],
     speechStats: [],
     politicalOrganizations: [],
+    relatedOrganizations: [],
     parties: [],
     partyMemberships: [],
     changes: [],
@@ -596,7 +598,7 @@ export function diffReport(
   // 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面にはまだ出さない）
   const po = keyedDiff(p.politicalOrganizations, next.politicalOrganizations, (x) => x.id);
   const prefName = (code: string) => PREFECTURES.find((x) => x.code === code)?.name ?? code;
-  const orgText = (o: (typeof next.politicalOrganizations)[number]) =>
+  const orgText = (o: Pick<PoliticalOrganization, "name" | "filedWith">) =>
     `${o.name}（${o.filedWith.kind === "minister" ? "総務大臣届出" : `${prefName(o.filedWith.prefCode)}選挙管理委員会届出`}）`;
   section(
     "議員の資金管理団体",
@@ -618,6 +620,30 @@ export function diffReport(
             ),
           ].slice(0, LIMIT),
           ...more(po.added.length + po.changed.length + po.removed.length),
+        ],
+  );
+
+  // 議員に関係する国会議員関係政治団体（決定事項49。画面にはまだ出さない）。初めて取り込むときは千件を超えるので、件数だけ
+  const related = keyedDiff(p.relatedOrganizations, next.relatedOrganizations, (x) => x.id);
+  const relatedText = (o: (typeof next.relatedOrganizations)[number]) =>
+    `${personName.get(o.personId) ?? o.personId}：${orgText(o)}・区分${o.categories.join("・")}`;
+  section(
+    "議員に関係する政治団体（画面には出していない）",
+    empty(related)
+      ? []
+      : [
+          count(related),
+          ...(p.relatedOrganizations.length === 0
+            ? []
+            : [
+                "",
+                ...[
+                  ...related.added.map((o) => `- 追加：${relatedText(o)}`),
+                  ...related.changed.map(([a, b]) => `- ${relatedText(a)} → ${relatedText(b)}`),
+                  ...related.removed.map((o) => `- 削除：${relatedText(o)}`),
+                ].slice(0, LIMIT),
+                ...more(related.added.length + related.changed.length + related.removed.length),
+              ]),
         ],
   );
 

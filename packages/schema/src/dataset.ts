@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
 import { Change } from "./changes.ts";
-import { FundReport, PoliticalOrganization } from "./finance.ts";
+import { FundReport, PoliticalOrganization, RelatedOrganization } from "./finance.ts";
 import { Lens } from "./lens.ts";
 import { Membership, PartyMembership } from "./membership.ts";
 import {
@@ -78,6 +78,8 @@ export type Dataset = {
   speechStats: SpeechStats[];
   /** 議員の政治団体（いまは資金管理団体だけ。ファイルがないときは空） */
   politicalOrganizations: PoliticalOrganization[];
+  /** 議員に関係する国会議員関係政治団体（画面にはまだ出さない。ファイルがないときは空。決定事項49） */
+  relatedOrganizations: RelatedOrganization[];
   /** 資金管理団体の収支報告書の読み取り結果（ファイルがないときは空。決定事項31） */
   fundReports: FundReport[];
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
@@ -100,6 +102,7 @@ export const FILE_SCHEMAS = {
   "lenses.json": z.array(Lens),
   "roles.json": z.array(Role),
   "political-organizations.json": z.array(PoliticalOrganization),
+  "related-organizations.json": z.array(RelatedOrganization),
   "fund-reports.json": z.array(FundReport),
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,

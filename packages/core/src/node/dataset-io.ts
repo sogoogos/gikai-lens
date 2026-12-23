@@ -26,6 +26,7 @@ import {
   PoliticalOrganization,
   PostalTable,
   Prefecture,
+  RelatedOrganization,
   Role,
   Source,
   SpeechStats,
@@ -107,6 +108,13 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     () => false,
   ))
     ? ((await r("political-organizations.json", z.array(PoliticalOrganization))) ?? [])
+    : [];
+  // 議員に関係する国会議員関係政治団体（なくてもよい：取り込む前のデータ。決定事項49）
+  const relatedOrganizations = (await readFile(join(dir, "related-organizations.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("related-organizations.json", z.array(RelatedOrganization))) ?? [])
     : [];
   // 資金管理団体の収支報告書の読み取り結果（なくてもよい：政治資金を取り込む前のデータ）
   const fundReports = (await readFile(join(dir, "fund-reports.json")).then(
@@ -241,6 +249,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     roles,
     speechStats,
     politicalOrganizations,
+    relatedOrganizations,
     fundReports,
     changes,
     postal,
@@ -262,9 +271,9 @@ export function postalTableJson(t: PostalTable): string {
   return `${headJson},\n  "areas": [\n${lines.join(",\n")}\n  ]\n}\n`;
 }
 
-/** 最近の変更は毎晩足していくので、1件を1行に書く（差分を行単位で読めるように、大きさも抑える） */
-function changesJson(changes: Change[]): string {
-  return `[\n${changes.map((c) => `  ${JSON.stringify(c)}`).join(",\n")}\n]\n`;
+/** 件数の多いものは、1件を1行に書く（差分を行単位で読めるように、大きさも抑える） */
+function linesJson(items: readonly unknown[]): string {
+  return `[\n${items.map((c) => `  ${JSON.stringify(c)}`).join(",\n")}\n]\n`;
 }
 
 /**
@@ -333,8 +342,11 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
-  // 最近の変更も、記録があるときだけ書く
-  if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), changesJson(ds.changes));
+  // 議員に関係する政治団体と最近の変更も、記録があるときだけ書く
+  if (ds.relatedOrganizations.length > 0)
+    await writeFile(join(dir, "related-organizations.json"), linesJson(ds.relatedOrganizations));
+  else await rm(join(dir, "related-organizations.json"), { force: true });
+  if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), linesJson(ds.changes));
   else await rm(join(dir, "changes.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)

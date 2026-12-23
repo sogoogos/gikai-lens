@@ -21,6 +21,7 @@ function collectSourceIds(value: unknown, out: Set<string>): void {
  *   （議員の公式サイトのプロフィールや、親族の名前が題名に入った歴代内閣のページなど）
  * - 政治資金の欄を準備中にしている議員の政治団体（資金管理団体。政治資金の数値と一緒に出す。決定事項31）と、
  *   その収支報告書の読み取り結果（衆議院議員全員がそろうまで準備中）
+ * - 議員に関係する政治団体の名簿（まだ画面に出していない。決定事項49）
  * hereditaryHidden：世襲を準備中にしている人の ID
  * fundsHidden：政治資金の欄を準備中にしている人の ID
  */
@@ -37,6 +38,8 @@ export function listedSources(
   const shownFundIds = new Set<string>();
   for (const x of [...ds.politicalOrganizations, ...ds.fundReports])
     collectSourceIds(x, fundsHidden.has(x.personId) ? hiddenIds : shownFundIds);
+  // 議員に関係する政治団体（決定事項49）は、まだどの画面にも出していない
+  collectSourceIds(ds.relatedOrganizations, hiddenIds);
   if (hiddenIds.size === 0) return ds.sources;
   // 表示しているほかの値（議員の名前・選挙の結果など）からも使われている出典は残す
   const usedElsewhere = new Set<string>();
@@ -44,6 +47,7 @@ export function listedSources(
     sources: _sources,
     pageLastmod: _lastmod,
     politicalOrganizations: _orgs,
+    relatedOrganizations: _related,
     fundReports: _reports,
     ...rest
   } = ds;
