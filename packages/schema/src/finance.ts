@@ -230,3 +230,11 @@ export const FundReport = z.strictObject({
   checkedOn: IsoDate,
 });
 export type FundReport = z.infer<typeof FundReport>;
+
+/**
+ * 資金管理団体のほかの国会議員関係政治団体（政党の支部・後援会・政策研究団体）の収支報告書の読み取り結果（決定事項50・51）。
+ * 1団体・1年分。中身は資金管理団体のもの（FundReport）と同じだが、複数の議員が関係する団体があるので、議員は持たない。
+ * orgId は、core の relatedFundTargets の id（1人の団体は related-organizations.json の id、政策研究団体は related-group-…）
+ */
+export const RelatedFundReport = FundReport.omit({ personId: true });
+export type RelatedFundReport = z.infer<typeof RelatedFundReport>;

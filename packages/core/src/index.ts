@@ -10,5 +10,6 @@ export * from "./integrity.ts";
 export * from "./lens.ts";
 export * from "./page-data.ts";
 export * from "./party-notes.ts";
+export * from "./related-funds.ts";
 export * from "./romaji.ts";
 export * from "./seat-layout.ts";

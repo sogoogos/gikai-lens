@@ -1,7 +1,12 @@
 import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
 import { Change } from "./changes.ts";
-import { FundReport, PoliticalOrganization, RelatedOrganization } from "./finance.ts";
+import {
+  FundReport,
+  PoliticalOrganization,
+  RelatedFundReport,
+  RelatedOrganization,
+} from "./finance.ts";
 import { Lens } from "./lens.ts";
 import { Membership, PartyMembership } from "./membership.ts";
 import {
@@ -82,6 +87,8 @@ export type Dataset = {
   relatedOrganizations: RelatedOrganization[];
   /** 資金管理団体の収支報告書の読み取り結果（ファイルがないときは空。決定事項31） */
   fundReports: FundReport[];
+  /** ほかの国会議員関係政治団体の収支報告書の読み取り結果（画面にはまだ出さない。ファイルがないときは空。決定事項50・51） */
+  relatedFundReports: RelatedFundReport[];
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -104,6 +111,7 @@ export const FILE_SCHEMAS = {
   "political-organizations.json": z.array(PoliticalOrganization),
   "related-organizations.json": z.array(RelatedOrganization),
   "fund-reports.json": z.array(FundReport),
+  "related-fund-reports.json": z.array(RelatedFundReport),
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

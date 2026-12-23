@@ -1,10 +1,12 @@
 /**
  * 資金管理団体の収支報告書を読み取り、data/normalized の fund-reports.json に書く（#78・決定事項31）。
+ * --related を付けると、ほかの国会議員関係政治団体の分を読み、related-fund-reports.json に書く（#197）。
  * 夜間の取り込みとは別に、定期公表のあとに動かす（GitHub Actions の「政治資金の取り込み」、または手元）。
  *
  *   pnpm data:funds [--office minister] [--publication SS20261127] [共通]
  *   pnpm data:funds --office prefecture [--year 2025] [--prefs 13,27] [共通]
  *   pnpm data:funds --office prefecture --manual-dir ~/Downloads/gikai-funds-2025 [--only m135,m200] [共通]
+ *   政党の支部・後援会など（資金管理団体を除く国会議員関係政治団体。決定事項50・51）は、どちらの届出先でも --related を付ける
  *   共通：[--model haiku|sonnet] [--limit 3] [--only m1,m5] [--redo | --retry-mismatch] [--dry-run] [--report 報告.md] [--publication-out 回.txt]
  *
  * --office：minister は総務大臣届出の団体（総務省の定期公表）、prefecture は都道府県の選挙管理委員会届出の団体（決定事項41）
@@ -26,15 +28,18 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
 import { loadDataset, updatePageLastmod, writeDataset } from "@gikai-lens/core/node";
+import type { Dataset } from "@gikai-lens/schema";
 import { ministerOffice, prefectureOffice } from "../build/fund-offices.ts";
 import {
   buildFundReports,
   type FundLog,
+  type FundsContext,
   type FundsOffice,
   type FundsResult,
   mergeFundReports,
 } from "../build/funds.ts";
 import { selectSavedPdfs } from "../build/funds-manual.ts";
+import { buildRelatedFundReports, mergeRelatedFundReports } from "../build/related-funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODELS, type FundsModelName, fundsCost, withModel } from "../funds/extract.ts";
@@ -67,6 +72,7 @@ const { values: args } = parseArgs({
     report: { type: "string" },
     model: { type: "string", default: "haiku" },
     "manual-dir": { type: "string" },
+    related: { type: "boolean", default: false },
   },
 });
 if (!Object.hasOwn(FUNDS_MODELS, args.model))
@@ -74,6 +80,8 @@ if (!Object.hasOwn(FUNDS_MODELS, args.model))
 const model = args.model as FundsModelName;
 if (args["manual-dir"] !== undefined && args.office !== "prefecture")
   throw new Error("--manual-dir は、--office prefecture のときだけ使えます");
+if (args["manual-dir"] !== undefined && args.related)
+  throw new Error("--manual-dir と --related は、一緒には使えません");
 if (args.office !== "minister" && args.office !== "prefecture")
   throw new Error(`--office は minister か prefecture です：${args.office}`);
 if (args.office === "minister" && (args.year !== undefined || args.prefs !== undefined))
@@ -118,6 +126,7 @@ if (picked && picked.ids.length === 0)
   throw new Error(`${manualDir} に、読める保存した PDF がありません`);
 const onlyIds = picked ? new Set(picked.ids) : requested;
 const today = jstDate();
+const orgKind = args.related ? "政党の支部・後援会など" : "資金管理団体";
 const fetcher = new PoliteFetcher({
   hostIntervalsMs: {
     "www.soumu.go.jp": SOUMU_FUNDS.minIntervalMs,
@@ -131,7 +140,7 @@ const prefNames = new Map(ds.prefectures.map((p) => [p.code, p.name]));
 const { office, edition } = await openOffice();
 console.log(`読む公表：${edition}（${office.title}）`);
 if (args["publication-out"]) await writeFile(resolve(args["publication-out"]), `${edition}\n`);
-const result = await buildFundReports(ds, {
+const context: Omit<FundsContext, "verify"> = {
   fetcher,
   office,
   today,
@@ -141,20 +150,34 @@ const result = await buildFundReports(ds, {
   redo: args.redo,
   retryMismatch: args["retry-mismatch"],
   ...(manualDir ? { retryNotCollected: true } : {}),
-});
+};
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
-const { fundReports, sources } = mergeFundReports(ds, result);
+let result: Pick<FundsResult, "office" | "sources" | "logs" | "usage" | "stopped"> & {
+  reports: readonly unknown[];
+};
+let read: Dataset;
+if (args.related) {
+  const r = await buildRelatedFundReports(ds, context);
+  result = r;
+  read = { ...ds, ...mergeRelatedFundReports(ds, r) };
+} else {
+  const r = await buildFundReports(ds, context);
+  result = r;
+  read = { ...ds, ...mergeFundReports(ds, r) };
+}
 
 const refDate = ds.manifest.generatedAt;
 // 衆議院議員全員がそろった年分は、公開した年分として記録する（マージすると議員ページに数値が出る。決定事項31）
-const next = recordFundsPublication({ ...ds, sources, fundReports }, refDate);
+const next = recordFundsPublication(read, refDate);
 // 報告の先頭に、マージで議員ページに何が起きるかを書く（確かめるだけの実行は、データを書き出さず Pull Request も作らないので、いまのデータの状態だけを書く）
 const report = reportMarkdown(
   result,
-  args["dry-run"]
-    ? publicationNotice(ds, ds, office.year, refDate, { dryRun: true })
-    : publicationNotice(ds, next, office.year, refDate),
+  args.related
+    ? "画面にはまだ出しません（議員ページの欄は、次の段階で作ります。決定事項50）。"
+    : args["dry-run"]
+      ? publicationNotice(ds, ds, office.year, refDate, { dryRun: true })
+      : publicationNotice(ds, next, office.year, refDate),
 );
 console.log(report);
 if (args.report) await writeFile(resolve(args.report), report);
@@ -175,7 +198,11 @@ if (problems.length > 0) {
   process.exit(1);
 }
 await writeDataset(dir, merged);
-console.log(`書き出しました：${args.data}/fund-reports.json（${fundReports.length}件）`);
+console.log(
+  args.related
+    ? `書き出しました：${args.data}/related-fund-reports.json（${next.relatedFundReports.length}件）`
+    : `書き出しました：${args.data}/fund-reports.json（${next.fundReports.length}件）`,
+);
 // 運営者が保存した PDF は、結果（照合が合った・合わない）を書き出したら消す。読み取りに失敗したもの（error）だけ、
 // 読み直せるように残す（合わないものを別のモデルで読み直すときは、保存し直して --retry-mismatch を付ける）
 if (manualDir) {
@@ -196,6 +223,7 @@ async function openOffice(): Promise<{ office: FundsOffice; edition: string }> {
       prefectures: ds.prefectures,
       ...(args.prefs ? { only: new Set(args.prefs.split(",")) } : {}),
       ...(manualDir ? { manualDir } : {}),
+      ...(args.related ? { related: true } : {}),
     });
     return { office, edition: `pref-${year}` };
   }
@@ -219,11 +247,11 @@ function yen(n: number): string {
 }
 
 /** Pull Request の説明（数値と照合の結果。OCR の文字は入れない） */
-function reportMarkdown(r: FundsResult, notice: string): string {
+function reportMarkdown(r: typeof result, notice: string): string {
   const by = (s: FundLog["status"]) => r.logs.filter((l) => l.status === s);
   const cost = fundsCost(model, r.usage);
   const lines = [
-    `## 資金管理団体の収支報告書（${r.office.title}）`,
+    `## ${orgKind}の収支報告書（${r.office.title}）`,
     "",
     `${r.office.what}の収支報告書を読みました（${FUNDS_MODELS[model].id}）。照合がすべて合ったものだけ数値を載せます。`,
     "",
@@ -255,7 +283,7 @@ function reportMarkdown(r: FundsResult, notice: string): string {
     lines.push(
       "### 照合が合ったもの",
       "",
-      "| 議員 | 資金管理団体 | 届出先 | 本年の収入 | 支出総額 | 翌年への繰越 | 訂正の欄 |",
+      `| 議員 | ${orgKind} | 届出先 | 本年の収入 | 支出総額 | 翌年への繰越 | 訂正の欄 |`,
       "|---|---|---|---|---|---|---|",
       ...by("ok").map(
         (l) =>

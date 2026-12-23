@@ -26,6 +26,7 @@ import {
   PoliticalOrganization,
   PostalTable,
   Prefecture,
+  RelatedFundReport,
   RelatedOrganization,
   Role,
   Source,
@@ -122,6 +123,13 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     () => false,
   ))
     ? ((await r("fund-reports.json", z.array(FundReport))) ?? [])
+    : [];
+  // ほかの国会議員関係政治団体の収支報告書の読み取り結果（なくてもよい。決定事項50・51）
+  const relatedFundReports = (await readFile(join(dir, "related-fund-reports.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("related-fund-reports.json", z.array(RelatedFundReport))) ?? [])
     : [];
   // 政党への所属（なくてもよい：政党の所属を取り込む前のデータ。決定事項33）
   const partyMemberships = (await readFile(join(dir, "party-memberships.json")).then(
@@ -251,6 +259,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     politicalOrganizations,
     relatedOrganizations,
     fundReports,
+    relatedFundReports,
     changes,
     postal,
     pageLastmod,
@@ -346,6 +355,9 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   if (ds.relatedOrganizations.length > 0)
     await writeFile(join(dir, "related-organizations.json"), linesJson(ds.relatedOrganizations));
   else await rm(join(dir, "related-organizations.json"), { force: true });
+  if (ds.relatedFundReports.length > 0)
+    await writeFile(join(dir, "related-fund-reports.json"), linesJson(ds.relatedFundReports));
+  else await rm(join(dir, "related-fund-reports.json"), { force: true });
   if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), linesJson(ds.changes));
   else await rm(join(dir, "changes.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });

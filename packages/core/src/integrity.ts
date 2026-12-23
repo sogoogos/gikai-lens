@@ -3,6 +3,7 @@ import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
 import { agreesWithElectedTerms, electedTermsOf, electedYearsOf } from "./elected-in.ts";
 import { unexpectedCandidateChars } from "./elections.ts";
 import { fundValuesProblems } from "./funds-view.ts";
+import { relatedFundTargets } from "./related-funds.ts";
 
 /** オブジェクトの中の sourceId をすべて集める */
 function collectSourceIds(value: unknown, out: Set<string>): void {
@@ -57,6 +58,8 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     ["relatedOrganizations", ds.relatedOrganizations.map((x) => x.id)],
     ["fundReports", ds.fundReports.map((x) => x.id)],
     ["fundReports.orgYear", ds.fundReports.map((x) => `${x.orgId}/${x.year}`)],
+    ["relatedFundReports", ds.relatedFundReports.map((x) => x.id)],
+    ["relatedFundReports.orgYear", ds.relatedFundReports.map((x) => `${x.orgId}/${x.year}`)],
   ];
   for (const [name, ids] of idSets) {
     for (const d of duplicates(ids)) err(`${name}: ID が重複 ${d}`);
@@ -98,6 +101,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.politicalOrganizations,
       ds.relatedOrganizations,
       ds.fundReports,
+      ds.relatedFundReports,
       ds.postal,
     ],
     used,
@@ -303,6 +307,11 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (!org) err(`fundReport ${r.id}: 団体 ${r.orgId} がない`);
     else if (org.personId !== r.personId)
       err(`fundReport ${r.id}: 人 ${r.personId} が団体の人 ${org.personId} と違う`);
+  }
+  const relatedIds = new Set(relatedFundTargets(ds).map((t) => t.id));
+  for (const r of ds.relatedFundReports)
+    if (!relatedIds.has(r.orgId)) err(`fundReport ${r.id}: 団体 ${r.orgId} がない`);
+  for (const r of [...ds.fundReports, ...ds.relatedFundReports]) {
     if (r.status === "ok" && (!r.values || !r.pdf))
       err(`fundReport ${r.id}: 照合が合ったのに数値か報告書の情報がない`);
     // 載せる数値の内訳が報告書の合計と合っていること（画面の内訳の図の合計が、報告書の合計と食い違わないように）

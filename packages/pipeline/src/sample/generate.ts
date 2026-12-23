@@ -1021,6 +1021,7 @@ export function generateSampleDataset(): Dataset {
     // 画面に出していないので、サンプルには入れない（決定事項49）
     relatedOrganizations: [],
     fundReports: funds.fundReports,
+    relatedFundReports: [],
     changes: sampleChanges({
       memberships,
       factions,
