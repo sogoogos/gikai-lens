@@ -17,6 +17,7 @@ import type {
   PartyMembership,
   Person,
   PoliticalOrganization,
+  RelatedFundReport,
   RelatedOrganization,
   Role,
   Source,
@@ -139,6 +140,7 @@ export function manifestDescription(args: {
     politicalOrganizations?: PoliticalOrganization[];
     relatedOrganizations?: RelatedOrganization[];
     fundReports?: FundReport[];
+    relatedFundReports?: RelatedFundReport[];
     parties?: Party[];
   };
 }): string {
@@ -161,6 +163,11 @@ export function manifestDescription(args: {
       : []),
     ...((m?.fundReports ?? []).length > 0
       ? ["資金管理団体の収支報告書から読み取った区分ごとの合計"]
+      : []),
+    ...((m?.relatedFundReports ?? []).length > 0
+      ? [
+          "ほかの国会議員関係政治団体の収支報告書から読み取った区分ごとの合計（サイトにはまだ出していない）",
+        ]
       : []),
     ...((m?.parties ?? []).length > 0
       ? ["政党と政党への所属（政党の公式サイトの所属国会議員の一覧）"]
@@ -198,6 +205,7 @@ export function assembleKokkaiDataset(args: {
     relatedOrganizations?: RelatedOrganization[];
     /** 資金管理団体の収支報告書の読み取り結果（別の手順で取り込み、夜間の取り込みは前回のものを引き継ぐ） */
     fundReports?: FundReport[];
+    relatedFundReports?: RelatedFundReport[];
     /** 政党と政党への所属（政党の公式サイトの所属国会議員の一覧。決定事項33） */
     parties?: Party[];
     partyMemberships?: PartyMembership[];
@@ -246,6 +254,7 @@ export function assembleKokkaiDataset(args: {
     politicalOrganizations: args.members?.politicalOrganizations ?? [],
     relatedOrganizations: args.members?.relatedOrganizations ?? [],
     fundReports: args.members?.fundReports ?? [],
+    relatedFundReports: args.members?.relatedFundReports ?? [],
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],
     postal: districts.postal,

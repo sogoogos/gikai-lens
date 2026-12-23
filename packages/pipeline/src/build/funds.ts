@@ -58,11 +58,20 @@ export type LocatedReport =
        * あれば pdfUrl から取得せず、これを読む
        */
       localPath?: string;
+      /** 運営者が確かめた報告書（sources/pref-funds.ts の picks） */
+      picked?: true;
       /** 探したときに分かったこと（Pull Request の説明に書く） */
       note?: string;
     }
   /** 公表の一覧にない・取り込めない（その理由を記録する） */
-  | { kind: "absent"; status: "not-found" | "not-collected"; source: Source; note: string }
+  | {
+      kind: "absent";
+      status: "not-found" | "not-collected";
+      source: Source;
+      note: string;
+      /** 人が探すときの手がかり（Pull Request の説明にだけ書く） */
+      hint?: string;
+    }
   /** 決められない（記録しない。一覧のページの登録などを直して、もう一度動かす） */
   | { kind: "unresolved"; detail: string };
 
@@ -93,10 +102,23 @@ export interface FundsContext {
   retryMismatch?: boolean;
   /** 同じ年分の結果が「取り込まない」（not-collected）のものも読み直す（運営者が保存した PDF を読むとき） */
   retryNotCollected?: boolean;
+  /** 同じ年分の結果が「見つからない」（not-found）のものも探し直す（一覧のページや picks を足したとき） */
+  retryNotFound?: boolean;
+  /** 読む前に、その団体の報告書かを確かめる（build/related-funds.ts） */
+  verify?: (args: {
+    org: PoliticalOrganization;
+    hit: FoundReport;
+    pdf: string;
+    dir: string;
+  }) => Promise<Verified | null>;
 }
+
+/** 読む前の確かめの結果。stop は読まない理由（記録もしない）、caution は読むが人が確かめる理由 */
+export type Verified = { stop: string } | { caution: string };
 
 /** 1団体の処理の記録（Pull Request の説明に使う。OCR の文字は入れない） */
 export interface FundLog {
+  orgId: string;
   personId: string;
   personName: string;
   orgName: string;
@@ -107,6 +129,8 @@ export interface FundLog {
   corrections?: string[];
   failedChecks?: { label: string; stated: number | null; computed: number | null }[];
   usage?: Usage;
+  /** 読んだが、その団体の報告書かを人が確かめる理由 */
+  caution?: string;
   /** Claude に送らずに確かめたとき、収入のページの帯をすべて送れるか */
   sendable?: boolean;
 }
@@ -137,7 +161,8 @@ function targets(ds: Dataset, ctx: FundsContext) {
         (r) =>
           r.year === year &&
           !(ctx.retryMismatch && r.status === "mismatch") &&
-          !(ctx.retryNotCollected && r.status === "not-collected"),
+          !(ctx.retryNotCollected && r.status === "not-collected") &&
+          !(ctx.retryNotFound && r.status === "not-found"),
       )
       .map((r) => r.orgId),
   );
@@ -217,7 +242,7 @@ function valuesOf(s: SummaryRead, sections: Record<IncomeSection, number>): Fund
   };
 }
 
-type FoundReport = Extract<LocatedReport, { kind: "found" }>;
+export type FoundReport = Extract<LocatedReport, { kind: "found" }>;
 
 /**
  * 解像度を変えながら、ページを見分ける（funds/grid.ts の SURVEY_DPIS）。next() は、まだ試していない解像度で見分けて、
@@ -338,19 +363,22 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
   /** この実行で読んだ PDF のハッシュ → 先に読んだ団体（取り下げた分も残す） */
   const seen = new Map<string, { orgId: string; personId: string }>();
   const sameAs = (personId: string) =>
-    `ほかの議員（${personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
+    `ほかの団体（${personId}）の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   let processed = 0;
   let stopped: string | undefined;
 
   for (const { org, done } of targets(ds, ctx)) {
     const personName = personById.get(org.personId)?.name.value ?? "";
-    const log = (l: Omit<FundLog, "personId" | "personName" | "orgName" | "filedWith">) =>
+    let caution: string | undefined;
+    const log = (l: Omit<FundLog, "orgId" | "personId" | "personName" | "orgName" | "filedWith">) =>
       logs.push({
+        orgId: org.id,
         personId: org.personId,
         personName,
         orgName: org.name,
         filedWith: org.filedWith,
+        ...(caution ? { caution } : {}),
         ...l,
       });
     if (done && !ctx.redo) {
@@ -390,7 +418,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         checkedOn,
       });
       if (!sources.some((x) => x.id === hit.source.id)) sources.push(hit.source);
-      log({ status: hit.status, detail: hit.note });
+      log({ status: hit.status, detail: `${hit.note}${hit.hint ? `。${hit.hint}` : ""}` });
       continue;
     }
 
@@ -429,7 +457,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           const at = sources.findIndex((s) => s.id === withdrawn.sourceId);
           if (at >= 0 && !used.has(withdrawn.sourceId)) sources.splice(at, 1);
           const entry = logs.find(
-            (l) => l.personId === first.personId && (l.status === "ok" || l.status === "mismatch"),
+            (l) => l.orgId === first.orgId && (l.status === "ok" || l.status === "mismatch"),
           );
           if (entry) {
             entry.status = "error";
@@ -440,6 +468,9 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       }
       const other = before?.personId ?? first?.personId;
       if (other !== undefined) throw new Error(sameAs(other));
+      const wrong = await ctx.verify?.({ org, hit, pdf, dir });
+      if (wrong && "stop" in wrong) throw new Error(wrong.stop);
+      if (wrong) caution = wrong.caution;
       const pages = await pageCount(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);

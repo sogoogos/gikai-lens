@@ -522,7 +522,7 @@ describe("報告書を読んで記録する", () => {
     expect(r.logs).toMatchObject([
       {
         status: "error",
-        detail: `ほかの議員（${otherOrg.personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
+        detail: `ほかの団体（${otherOrg.personId}）の報告書と同じ PDF です（取り違えていないかを確かめてください）`,
       },
     ]);
   });
@@ -539,7 +539,7 @@ describe("報告書を読んで記録する", () => {
     expect(r.logs.map((l) => l.status)).toEqual(["error", "error", "error"]);
     const [a, b] = same.map((o) => o.personId);
     const by = (personId: string | undefined) =>
-      `ほかの議員（${personId}）の団体の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
+      `ほかの団体（${personId}）の報告書と同じ PDF です（取り違えていないかを確かめてください）`;
     // 1つ目は2つ目と、2つ目と3つ目は1つ目と同じ
     expect(r.logs.map((l) => l.detail)).toEqual([by(b), by(a), by(a)]);
     expect(r.logs.every((l) => l.values === undefined)).toBe(true);

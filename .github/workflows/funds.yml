@@ -1,6 +1,6 @@
 name: 政治資金の取り込み
 
-# 資金管理団体の収支報告書を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31・41）。
+# 資金管理団体の収支報告書（related を選ぶと、ほかの国会議員関係政治団体の分）を読み取り、Pull Request を作る（#78・docs/plan.md の決定事項31・41）。
 # 定期公表（毎年11月ごろ）のあとに、運営者が手動で起動する。夜間のデータ更新とは別。
 # 総務大臣届出の団体（総務省の公表）と、都道府県の選挙管理委員会届出の団体（各都道府県の公表）を、別々に起動する。
 # 結果の Pull Request は同じブランチ（data/funds）に作るので、1つをマージしてから次を起動する
@@ -30,6 +30,10 @@ on:
           - minister
           - prefecture
         default: minister
+      related:
+        description: 資金管理団体ではなく、ほかの国会議員関係政治団体（政党の支部・後援会など）を読む
+        type: boolean
+        default: false
       publication:
         description: （minister のとき）定期公表の回（公表日。例 SS20261127。空なら総務省のページでいちばん新しい回）
         required: false
@@ -43,7 +47,7 @@ on:
         required: false
         default: ""
       limit:
-        description: 読む団体の数の上限（試すとき。空なら全部）
+        description: 読む団体の数の上限（試すとき。空なら全部。related のときは、空なら200）
         required: false
         default: ""
       only:
@@ -56,6 +60,10 @@ on:
         default: false
       retry_mismatch:
         description: 同じ年分の結果が「合わない」ものだけ読み直す
+        type: boolean
+        default: false
+      retry_not_found:
+        description: 同じ年分の結果が「見つからない」ものも探し直す（一覧のページや picks を足したとき）
         type: boolean
         default: false
       dry_run:
@@ -80,7 +88,8 @@ jobs:
   build:
     name: 読み取り・照合
     runs-on: ubuntu-latest
-    # 都道府県届出の団体は約200件あり、1件に20〜40秒かかる
+    # 1件に20〜40秒かかる。都道府県届出の資金管理団体は約200件。政党の支部・後援会などは約600件あるので、
+    # 上限（limit）を付けて何回かに分ける（結果は終わりにまとめて渡すので、時間切れになると、その回の分は残らない）
     timeout-minutes: 240
     environment: anthropic
     permissions:
@@ -121,6 +130,7 @@ jobs:
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           OFFICE: ${{ inputs.office }}
+          RELATED: ${{ inputs.related }}
           PUBLICATION: ${{ inputs.publication }}
           YEAR: ${{ inputs.year }}
           PREFS: ${{ inputs.prefs }}
@@ -128,6 +138,7 @@ jobs:
           ONLY: ${{ inputs.only }}
           REDO: ${{ inputs.redo }}
           RETRY_MISMATCH: ${{ inputs.retry_mismatch }}
+          RETRY_NOT_FOUND: ${{ inputs.retry_not_found }}
           DRY_RUN: ${{ inputs.dry_run }}
           MODEL: ${{ inputs.model }}
         run: |
@@ -143,6 +154,11 @@ jobs:
           [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::上限は数で書いてください"; exit 1; }
           [[ "$ONLY" =~ ^(m[0-9]+(,m[0-9]+)*)?$ ]] || { echo "::error::議員の ID をコンマでつないで書いてください"; exit 1; }
           args=(--office "$OFFICE" --report "$RUNNER_TEMP/out/report.md" --publication-out "$RUNNER_TEMP/out/publication.txt")
+          if [ "$RELATED" = "true" ]; then
+            args+=(--related)
+            # 上限がないと時間切れになり、費用だけかかって結果が残らないので、書かなければ200件にする
+            LIMIT="${LIMIT:-200}"
+          fi
           if [ -n "$PUBLICATION" ]; then args+=(--publication "$PUBLICATION"); fi
           if [ -n "$YEAR" ]; then args+=(--year "$YEAR"); fi
           if [ -n "$PREFS" ]; then args+=(--prefs "$PREFS"); fi
@@ -154,6 +170,7 @@ jobs:
           fi
           if [ "$REDO" = "true" ]; then args+=(--redo); fi
           if [ "$RETRY_MISMATCH" = "true" ]; then args+=(--retry-mismatch); fi
+          if [ "$RETRY_NOT_FOUND" = "true" ]; then args+=(--retry-not-found); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           if [ -n "$MODEL" ]; then args+=(--model "$MODEL"); fi
           mkdir -p "$RUNNER_TEMP/out"

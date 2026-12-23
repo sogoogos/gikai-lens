@@ -45,6 +45,7 @@ import { buildElections, withoutNewElections } from "../build/elections.ts";
 import { buildFundOrgsOrKeepPrevious } from "../build/fund-orgs.ts";
 import { type Kept, keptReport, planForKept } from "../build/keep-previous.ts";
 import { buildPartyListsOrKeepPrevious, pausedPartyLists } from "../build/party-memberships.ts";
+import { keepRelatedFundReports } from "../build/related-funds.ts";
 import { buildRelatedOrgsOrKeepPrevious } from "../build/related-orgs.ts";
 import {
   buildSangiinOrKeepPrevious,
@@ -1084,6 +1085,15 @@ if (droppedReports > 0)
   );
 const fundReportSourceIds = new Set(fundReports.map((r) => r.sourceId));
 const fundReportSources = (prevDs?.sources ?? []).filter((s) => fundReportSourceIds.has(s.id));
+//      ほかの国会議員関係政治団体の読み取り結果も、同じように引き継ぐ（決定事項50・51）
+const relatedReports = keepRelatedFundReports(prevDs, {
+  relatedOrganizations: related.orgs,
+  politicalOrganizations: fund.orgs,
+});
+if (relatedReports.dropped > 0)
+  reviewNotes.push(
+    `政党の支部・後援会などの収支報告書の読み取り結果 ${relatedReports.dropped}件を、団体が名簿からなくなったか資金管理団体になったので除いた`,
+  );
 
 // 10e. 政党への所属と党の代表者（政党の公式サイトの所属国会議員の一覧と代表者のページ。決定事項33）。
 //      失敗しても止めず、前回のデータのまま進む（決定事項40。返事を待つと決めた党があれば、どの党も取得しない）
@@ -1131,6 +1141,7 @@ const stepSources = [
   ...fund.sources,
   ...related.sources,
   ...fundReportSources,
+  ...relatedReports.sources,
   ...party.sources,
 ];
 const stepSourceIds = new Set(stepSources.map((s) => s.id));
@@ -1158,6 +1169,7 @@ const assembled = assembleKokkaiDataset({
     politicalOrganizations: fund.orgs,
     relatedOrganizations: related.orgs,
     fundReports,
+    relatedFundReports: relatedReports.reports,
     people: hered.people,
     memberships: allMemberships,
     factions: [...shu.factions, ...san.members.factions],

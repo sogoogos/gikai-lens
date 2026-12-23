@@ -1113,6 +1113,43 @@ export function parsePrefFundsPage(html: string, page: PrefFundsPage, year: numb
   return { pageName: page.name ?? headings.at(-1) ?? title, rows: [...rows.values()] };
 }
 
+/** 1字の違い・足し・抜けを1と数えた、2つの名前の違い */
+function distance(a: string, b: string): number {
+  const [x, y] = [[...a], [...b]];
+  let prev = y.map((_, j) => j + 1);
+  x.forEach((c, i) => {
+    const next: number[] = [];
+    y.forEach((d, j) => {
+      const diagonal = j === 0 ? i : (prev[j - 1] ?? 0);
+      const left = j === 0 ? i + 1 : (next[j - 1] ?? 0);
+      next.push(Math.min(diagonal + (c === d ? 0 : 1), left + 1, (prev[j] ?? 0) + 1));
+    });
+    prev = next;
+  });
+  return prev.at(-1) ?? x.length;
+}
+
+/**
+ * 一覧にある、よく似た名前（違いが2字まで。5字より短い名前は1字まで。か、片方がもう片方を含む）。
+ * 報告書が見つからないときの、人が探す手がかり。自動では使わない。番号だけが違う政党の支部は別の支部なので出さない
+ */
+export function similarOrgNames(
+  rows: readonly Pick<PrefFundsRow, "label">[],
+  orgName: string,
+): string[] {
+  const want = orgKey(orgName);
+  const number = (s: string) => s.replace(/[0-9〇一二三四五六七八九十]+/g, "#");
+  const allowed = [...want].length < 5 ? 1 : 2;
+  const names = new Set(rows.flatMap((r) => orgNamesInLabel(r.label).names));
+  return [...names]
+    .filter((n) => {
+      const key = orgKey(n);
+      if (key.length < 3 || number(key) === number(want)) return false;
+      return key.includes(want) || want.includes(key) || distance(key, want) <= allowed;
+    })
+    .slice(0, 3);
+}
+
 /**
  * 一覧の行から、その団体の報告書を探す。同じ PDF への行は1つとみる。
  * 字体まで同じ名前を先に探し（「龍の会」と「竜の会」は別の団体）、なければ字体の違いを除いて探す。

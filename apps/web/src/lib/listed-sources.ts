@@ -38,8 +38,8 @@ export function listedSources(
   const shownFundIds = new Set<string>();
   for (const x of [...ds.politicalOrganizations, ...ds.fundReports])
     collectSourceIds(x, fundsHidden.has(x.personId) ? hiddenIds : shownFundIds);
-  // 議員に関係する政治団体（決定事項49）は、まだどの画面にも出していない
-  collectSourceIds(ds.relatedOrganizations, hiddenIds);
+  // 議員に関係する政治団体と、その収支報告書（決定事項49・50）は、まだどの画面にも出していない
+  collectSourceIds([ds.relatedOrganizations, ds.relatedFundReports], hiddenIds);
   if (hiddenIds.size === 0) return ds.sources;
   // 表示しているほかの値（議員の名前・選挙の結果など）からも使われている出典は残す
   const usedElsewhere = new Set<string>();
@@ -49,6 +49,7 @@ export function listedSources(
     politicalOrganizations: _orgs,
     relatedOrganizations: _related,
     fundReports: _reports,
+    relatedFundReports: _relatedReports,
     ...rest
   } = ds;
   collectSourceIds(
