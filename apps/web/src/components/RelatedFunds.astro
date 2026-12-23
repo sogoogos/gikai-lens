@@ -11,6 +11,7 @@ import {
   filedWithLabel,
   formatYen,
   fundsYearLabel,
+  noRelatedOrgText,
   pdfPageHref,
   relatedNoDataText,
 } from "../lib/funds.ts";
@@ -50,7 +51,7 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
   {
     sections.length === 0 && (
       <p class="small sub">
-        総務省の政治団体名簿に、この議員に関係するほかの国会議員関係政治団体は載っていません。
+        {noRelatedOrgText(resolveSource(related.rosterSourceId).title)}
       </p>
     )
   }

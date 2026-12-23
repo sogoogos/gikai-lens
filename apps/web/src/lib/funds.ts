@@ -108,6 +108,12 @@ export function notFoundText(publisher: string, yearLabel: string): string {
   return `${publisher}の定期公表（${yearLabel}）の一覧に、この団体の収支報告書が見当たりません。一覧にないということで、提出されていないとは限りません`;
 }
 
+/** 名簿に、資金管理団体のほかの国会議員関係政治団体が載っていない議員の文 */
+export function noRelatedOrgText(rosterTitle: string): string {
+  const asOf = rosterAsOf(rosterTitle);
+  return `総務省の政治団体名簿${asOf ? `（${asOf}時点）` : ""}に、この議員に関係するほかの国会議員関係政治団体は載っていません。名簿の時点より前に議員でなくなった人、あとに議員になった人や、あとに届け出た団体は、この名簿には載りません。`;
+}
+
 /**
  * ほかの国会議員関係政治団体（決定事項50）で、数値を載せないときの文（かっこに入れて出す。最後の句点は付けない）。
  * 見つからないのは、名前の書き方の違いなど、こちらの探し方によることがあるので、出していないように読める書き方をしない

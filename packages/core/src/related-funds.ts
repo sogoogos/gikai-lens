@@ -83,6 +83,18 @@ export interface MemberRelatedFunds {
   rosterSourceId: string;
 }
 
+/** 公開した年分の記録（夜間の取り込みで、前回の manifest から引き継ぐもの） */
+export function publishedYearsOf(
+  prev: Pick<Manifest, "fundsPublishedYears" | "relatedFundsPublishedYears"> | undefined,
+): Pick<Manifest, "fundsPublishedYears" | "relatedFundsPublishedYears"> {
+  return {
+    ...(prev?.fundsPublishedYears ? { fundsPublishedYears: prev.fundsPublishedYears } : {}),
+    ...(prev?.relatedFundsPublishedYears
+      ? { relatedFundsPublishedYears: prev.relatedFundsPublishedYears }
+      : {}),
+  };
+}
+
 /**
  * 議員ごとに、出す団体と読み取り結果をまとめる。出さないとき（公開した年分として manifest に記録していない・
  * 資金管理団体の欄が準備中）は null。
@@ -96,10 +108,14 @@ export function relatedFundsByPerson(
   fundsYear: number | null,
 ): ((personId: string) => MemberRelatedFunds) | null {
   const rosterSourceId = ds.relatedOrganizations[0]?.sourceId;
-  if (fundsYear === null || !rosterSourceId) return null;
-  if (!ds.manifest.relatedFundsPublishedYears?.includes(fundsYear)) return null;
+  // 資金管理団体の欄が次の年分に進んでも、こちらの次の年分を公開するまでは、前の年分を出し続ける
+  const year = Math.max(
+    0,
+    ...(ds.manifest.relatedFundsPublishedYears ?? []).filter((y) => fundsYear && y <= fundsYear),
+  );
+  if (year === 0 || !rosterSourceId) return null;
   const reports = new Map(
-    ds.relatedFundReports.filter((r) => r.year === fundsYear).map((r) => [r.orgId, r]),
+    ds.relatedFundReports.filter((r) => r.year === year).map((r) => [r.orgId, r]),
   );
   const items = new Map<string, RelatedFundItem[]>();
   for (const org of relatedFundTargets(ds))
@@ -111,7 +127,7 @@ export function relatedFundsByPerson(
   return (personId) => {
     const mine = items.get(personId) ?? [];
     return {
-      year: fundsYear,
+      year,
       own: mine.filter((x) => !x.org.group),
       groups: mine.filter((x) => x.org.group),
       rosterSourceId,

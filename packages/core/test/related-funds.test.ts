@@ -3,7 +3,7 @@ import { generateSampleDataset } from "../../pipeline/src/sample/generate.ts";
 import { fundsContext, memberFunds } from "../src/funds-view.ts";
 import { checkIntegrity } from "../src/integrity.ts";
 import { pageDataEntries } from "../src/page-data.ts";
-import { relatedFundsByPerson } from "../src/related-funds.ts";
+import { publishedYearsOf, relatedFundsByPerson } from "../src/related-funds.ts";
 
 const ds = generateSampleDataset();
 const refDate = ds.manifest.generatedAt;
@@ -18,7 +18,32 @@ describe("議員ページの、ほかの国会議員関係政治団体（決定�
     expect(relatedFundsByPerson(ds, year)).not.toBeNull();
     expect(relatedFundsByPerson(unpublished, year)).toBeNull();
     expect(relatedFundsByPerson(ds, null)).toBeNull();
-    expect(relatedFundsByPerson(ds, (year ?? 0) + 1)).toBeNull();
+    expect(relatedFundsByPerson(ds, (year ?? 0) - 1)).toBeNull();
+  });
+
+  it("資金管理団体が次の年分に進んでも、公開した年分のうちいちばん新しい年の結果だけを出す", () => {
+    const y = year ?? 0;
+    const [first] = ds.relatedFundReports;
+    if (!first) throw new Error("サンプルに読み取り結果がない");
+    const next = { ...first, id: `${first.id}-next`, year: y + 1, note: "次の年分" };
+    const both = { ...ds, relatedFundReports: [...ds.relatedFundReports, next] };
+    const person = ds.relatedOrganizations.find((o) => o.id === first.orgId)?.personId ?? "";
+    const shown = (x: typeof both) => {
+      const r = relatedFundsByPerson(x, y + 1)?.(person);
+      return [r?.year, r?.own.find((i) => i.org.id === first.orgId)?.report?.year];
+    };
+    expect(shown(both)).toEqual([y, y]);
+    const published = { ...ds.manifest, relatedFundsPublishedYears: [y, y + 1] };
+    expect(shown({ ...both, manifest: published })).toEqual([y + 1, y + 1]);
+  });
+
+  it("公開した年分の記録は、2つとも次の取り込みに引き継ぐ。ないものは書かない", () => {
+    const years = { fundsPublishedYears: [2025], relatedFundsPublishedYears: [2025] };
+    expect(publishedYearsOf({ ...ds.manifest, ...years })).toEqual(years);
+    expect(publishedYearsOf({ fundsPublishedYears: [2025] })).toEqual({
+      fundsPublishedYears: [2025],
+    });
+    expect(publishedYearsOf(undefined)).toEqual({});
   });
 
   it("団体を、その議員の団体と政策研究団体に分ける。政策研究団体は、関係するどの議員にも同じ結果を出す", () => {
@@ -29,8 +54,13 @@ describe("議員ページの、ほかの国会議員関係政治団体（決定�
     expect(new Set(seen.map((x) => JSON.stringify(x))).size).toBe(1);
     expect(seen[0]?.org.personIds).toHaveLength(group.length);
     expect(seen[0]?.report?.year).toBe(year);
-    for (const o of ds.relatedOrganizations.filter((x) => !x.categories.includes("3")))
-      expect(of?.(o.personId).own.map((x) => x.org.id)).toContain(o.id);
+    for (const p of ds.people) {
+      const mine = ds.relatedOrganizations.filter((o) => o.personId === p.id);
+      const names = (isGroup: boolean) =>
+        mine.filter((o) => o.categories.includes("3") === isGroup).map((o) => o.name);
+      expect(of?.(p.id).own.map((x) => x.org.name)).toEqual(names(false));
+      expect(of?.(p.id).groups.map((x) => x.org.name)).toEqual(names(true));
+    }
   });
 
   it("団体がない議員は空、まだ読み取っていない団体は report が null", () => {

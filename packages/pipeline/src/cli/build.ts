@@ -25,7 +25,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity, recordFundsPublication } from "@gikai-lens/core";
+import { checkIntegrity, publishedYearsOf, recordFundsPublication } from "@gikai-lens/core";
 import {
   checkPageLastmod,
   DatasetError,
@@ -1146,9 +1146,10 @@ const stepSources = [
 ];
 const stepSourceIds = new Set(stepSources.map((s) => s.id));
 const prevLastmod = prevDs?.pageLastmod ?? {};
-const prevRelatedPublished = prevDs?.manifest.relatedFundsPublishedYears;
+// 政治資金を公開した年分の記録は、前回のものを引き継ぐ
+const prevPublished = publishedYearsOf(prevDs?.manifest);
 const assembled = assembleKokkaiDataset({
-  relatedFundsShown: (prevRelatedPublished ?? []).length > 0,
+  relatedFundsShown: (prevPublished.relatedFundsPublishedYears ?? []).length > 0,
   sources: keepUnchangedSources(
     // 元議員だけが使う出典（議員一覧の前の版、元議員のプロフィールなど）を足す
     [...stepSources, ...former.sourcesFor(hered.people).filter((s) => !stepSourceIds.has(s.id))],
@@ -1192,14 +1193,12 @@ const assembled = assembleKokkaiDataset({
 });
 const refDate = assembled.manifest.generatedAt;
 // 政治資金を公開した年分（決定事項31）：前回の記録を引き継ぎ、衆議院議員全員がそろった年分があれば足す
-const prevPublished = prevDs?.manifest.fundsPublishedYears;
 const draft = recordFundsPublication(
   {
     ...assembled,
     manifest: {
       ...assembled.manifest,
-      ...(prevPublished ? { fundsPublishedYears: prevPublished } : {}),
-      ...(prevRelatedPublished ? { relatedFundsPublishedYears: prevRelatedPublished } : {}),
+      ...prevPublished,
     },
   },
   refDate,

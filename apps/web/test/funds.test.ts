@@ -23,6 +23,7 @@ import {
   incomeRows,
   mismatchText,
   noOrgText,
+  noRelatedOrgText,
   notFoundText,
   overviewExpenditure,
   overviewIncome,
@@ -326,6 +327,8 @@ describe("ほかの国会議員関係政治団体の「データなし」の理�
     expect(text(null)).toContain("まだ読み取っていません");
     expect(text({ status: "not-found" })).toContain("提出されていないという意味ではありません");
     expect(text({ status: "mismatch" })).toContain("報告書に誤りがあるという意味ではありません");
+    expect(noRelatedOrgText("名簿（令和8年3月31日時点）")).toContain("（令和8年3月31日時点）に");
+    expect(noRelatedOrgText("名簿")).toContain("あとに届け出た団体は、この名簿には載りません");
     expect(text({ status: "not-collected", note: "断られている" })).toBe("断られている");
   });
 });
