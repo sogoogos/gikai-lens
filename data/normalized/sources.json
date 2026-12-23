@@ -19958,6 +19958,381 @@
     "licenseId": "prefecture"
   },
   {
+    "id": "src-party-inochi",
+    "url": "https://inochinoto.jp/member/",
+    "title": "いのちの党の所属国会議員の一覧",
+    "publisher": "いのちの党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/inochinoto.jp/2026-12-20/member/index.html",
+      "sha256": "59190fbb2c337ce2dd2ae60f42d54d04390ffef30d10645c9d04da1b9dea4150",
+      "contentSha256": "474c3b930582d4ee04ed0b62c836636e6b27b8a2fc2a8ca5c3b98f841243d03d"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-inochi-leader",
+    "url": "https://inochinoto.jp/member/",
+    "title": "いのちの党の所属構成員（代表者）",
+    "publisher": "いのちの党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/inochinoto.jp/2026-12-20/member/index.html",
+      "sha256": "59190fbb2c337ce2dd2ae60f42d54d04390ffef30d10645c9d04da1b9dea4150",
+      "contentSha256": "80f29a0e865ba6513c76c3ab6fa44509c66d8e247f454ac6379faa6ed8338a35"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-komei-shugiin",
+    "url": "https://www.komei.or.jp/member/result/kokai:1/n:80/",
+    "title": "公明党の所属国会議員の一覧（衆議院）（運営者が見て登録）",
+    "publisher": "公明党",
+    "retrievedAt": "2026-12-19",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-komei-sangiin",
+    "url": "https://www.komei.or.jp/member/result/kokai:2/n:80/",
+    "title": "公明党の所属国会議員の一覧（参議院）（運営者が見て登録）",
+    "publisher": "公明党",
+    "retrievedAt": "2026-12-19",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-komei-leader",
+    "url": "https://www.komei.or.jp/about/outline/",
+    "title": "公明党の党概要（代表者。運営者が見て登録）",
+    "publisher": "公明党",
+    "retrievedAt": "2026-12-19",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-kokumin-shugiin",
+    "url": "https://new-kokumin.jp/member-representatives",
+    "title": "国民民主党の所属国会議員の一覧（衆議院）",
+    "publisher": "国民民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/new-kokumin.jp/2026-12-20/member-representatives",
+      "sha256": "6e6f5093be44e95a32b7952087118908ba04ff0741a3a855ef2c11f5f362b31a",
+      "contentSha256": "95b829ed92566c178aab34d661d35f2e17a8980c07e85059195297820752b088"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-kokumin-sangiin",
+    "url": "https://new-kokumin.jp/member-councillors",
+    "title": "国民民主党の所属国会議員の一覧（参議院）",
+    "publisher": "国民民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/new-kokumin.jp/2026-12-20/member-councillors",
+      "sha256": "7a30c230d240f73baf8fadf5a69dfee8e604b3471725230d248da064c90a0cb5",
+      "contentSha256": "e140c045af6449693c4f75bb651012431c5ea7b841ad3cfedb194180a1a711fe"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-kokumin-leader",
+    "url": "https://new-kokumin.jp/about/board-member",
+    "title": "国民民主党の党役員（代表者）",
+    "publisher": "国民民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/new-kokumin.jp/2026-12-20/about/board-member",
+      "sha256": "4b733f3a1e8a7dcd165e337daeddfb76d48fdf4832dca2858b685f362c198a8c",
+      "contentSha256": "32d67a5474641c794ba7eb0c03d0e5fb91cc86110f18ae3d5ae21fd6537a2062"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-sansei",
+    "url": "https://sanseito.jp/member/",
+    "title": "参政党の所属国会議員の一覧",
+    "publisher": "参政党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/sanseito.jp/2026-12-20/2020/wp-content/themes/twentynineteen/member.json__q9df6745cff1e",
+      "sha256": "146d735182bbe156a22df5c7a18556f4907be1333c0b435c56340b277862ecd9",
+      "contentSha256": "a84e0ed04f1afdc174515c403ef4896425bee3189fcfbebf621898c63b3733dc"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-sansei-leader",
+    "url": "https://sanseito.jp/member/",
+    "title": "参政党の議員（代表者）",
+    "publisher": "参政党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/sanseito.jp/2026-12-20/nppoj/wp-content/themes/wp_310/member_for_newpage.json__q6271e3a4ebda",
+      "sha256": "1c41840a60a4ddd99bb61d6106f9f0be4a021ade682a83563883fa2b702b7d2e",
+      "contentSha256": "034ba53c355c5bc8e346eed384ff866206f1af0d607e6d8b42e0e5d890e9cb00"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-shamin",
+    "url": "https://sdp.or.jp/member/",
+    "title": "社会民主党の所属国会議員の一覧",
+    "publisher": "社会民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/sdp.or.jp/2026-12-20/member/index.html",
+      "sha256": "1f64bb61a0f99505c5334fe84f397165b36ffbdeeb40c2752bed35ddd65cb6b3",
+      "contentSha256": "bac6f5fea5330a8130d229aef1def077dddbc11e5222028a124d18e9746295b1"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-shamin-leader",
+    "url": "https://sdp.or.jp/member/",
+    "title": "社会民主党の国会議員情報など（代表者）",
+    "publisher": "社会民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/sdp.or.jp/2026-12-20/member/index.html",
+      "sha256": "1f64bb61a0f99505c5334fe84f397165b36ffbdeeb40c2752bed35ddd65cb6b3",
+      "contentSha256": "57065a5e19918a30d950bb8172f8d3a5f5c48ba700faa8a4d74a86dbc78cf0bd"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-jimin",
+    "url": "https://www.jimin.jp/",
+    "title": "自由民主党の所属国会議員の一覧（「議員検索」のページ。リンクはトップページ）",
+    "publisher": "自由民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/member.json",
+      "sha256": "b90875ebea9be48ebd173853a4438b6dd119ed7f4b2221b672d88c72efed32cf",
+      "contentSha256": "6b70f5e7d9be246661d4ae753c1e0bbe5ee174fed90c40b4b825d2ac6cf11325"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-jimin-leader",
+    "url": "https://www.jimin.jp/",
+    "title": "自由民主党の党役員（代表者。リンクはトップページ）",
+    "publisher": "自由民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/officer.json",
+      "sha256": "77062aa78f14869b02414d53f797b2a5aeadcb59491a893f3e89e6ffcd0b98a1",
+      "contentSha256": "eb344dcb34c5de8fe3a11c190eade5488a6151344a5ff024315668486e6bb5b7"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-mirai",
+    "url": "https://team-mir.ai/",
+    "title": "チームみらいの所属国会議員の一覧",
+    "publisher": "チームみらい",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/team-mir.ai/2026-12-20/index.html",
+      "sha256": "83cbbed15115f92cdc98cf8178555ff273bf36d56002656656b32e7cad79c15a",
+      "contentSha256": "ca5fa31525267775ba56848e0627ffa7717e6672541c0c96333c362f046c545a"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-mirai-leader",
+    "url": "https://team-mir.ai/",
+    "title": "チームみらいのトップページ（代表者）",
+    "publisher": "チームみらい",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/team-mir.ai/2026-12-20/index.html",
+      "sha256": "83cbbed15115f92cdc98cf8178555ff273bf36d56002656656b32e7cad79c15a",
+      "contentSha256": "fedddbac4b3f057485cb21f3cea6ea6f16ecdb758aebd30814ff7c450a2b4ccf"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-chudo",
+    "url": "https://craj.jp/members/",
+    "title": "中道改革連合の所属国会議員の一覧",
+    "publisher": "中道改革連合",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/craj.jp/2026-12-20/members/index.html",
+      "sha256": "6da8597e7063c6a42909690869d331a9878f3f9dcaf73fde810591db55b3c0aa",
+      "contentSha256": "7400579dd2c44f142b2a0ac684bf7ce68e141794aae0c4a96cf978628a8c13bd"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-chudo-leader",
+    "url": "https://craj.jp/member/4108",
+    "title": "中道改革連合の代表のプロフィール（代表者）",
+    "publisher": "中道改革連合",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/craj.jp/2026-12-20/member/4108",
+      "sha256": "79496f02497a2853e8e52f1d53b083186a6a65a95aad382a9d0c0cfdce79d3f3",
+      "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-ishin-shugiin",
+    "url": "https://o-ishin.jp/member/shugiin/",
+    "title": "日本維新の会の所属国会議員の一覧（衆議院）",
+    "publisher": "日本維新の会",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/o-ishin.jp/2026-12-20/member/shugiin/index.html",
+      "sha256": "abdfa1b4cc33de183d465b6004283c95acd8faaddfc802b0b6ce9ea8e1419fe4",
+      "contentSha256": "f75e74fcac77cf10feb4d47065a2062ab61dbdaeda6e7fa615e336b7a0f46f30"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-ishin-sangiin",
+    "url": "https://o-ishin.jp/member/sangiin/",
+    "title": "日本維新の会の所属国会議員の一覧（参議院）",
+    "publisher": "日本維新の会",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/o-ishin.jp/2026-12-20/member/sangiin/index.html",
+      "sha256": "29aeac0ef049b2aed01597ec16d604bb246e325ca76f0b71e169991c08c0f168",
+      "contentSha256": "20d56855b4ed350ecac27bae0e2a1edd4b024d36d6754b7e248f4378d4191c92"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-ishin-leader",
+    "url": "https://o-ishin.jp/member/directorate/",
+    "title": "日本維新の会の役員・議員（代表者）",
+    "publisher": "日本維新の会",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/o-ishin.jp/2026-12-20/member/directorate/index.html",
+      "sha256": "8f29e063a1b3de6e30737db4fa29c64d6ce64367490f68765dec55f0fe746c0b",
+      "contentSha256": "01b9bb3acf8c5c63f679dfd93b41c06387e047515f74bb7cc6ebb7c568705838"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-kyosan",
+    "url": "https://www.jcp.or.jp/giin/",
+    "title": "日本共産党の所属国会議員の一覧",
+    "publisher": "日本共産党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jcp.or.jp/2026-12-20/giin/index.html",
+      "sha256": "f34d173928618d37ace079d58c9906be3c4160f3dd2763cb5eb869c562d6f028",
+      "contentSha256": "c18a1b93e05aa73ff01675b513cc984face2455e551506b09cdfc7c638841779"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-kyosan-leader",
+    "url": "https://www.jcp.or.jp/yakuin/",
+    "title": "日本共産党の中央委員会の機構と人事（代表者）",
+    "publisher": "日本共産党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jcp.or.jp/2026-12-20/yakuin/index.html",
+      "sha256": "e0c00ad79188ca8687ec465259a34e6f4386fdb729afa81fe506221ee7fb9fb3",
+      "contentSha256": "d63b823905153688ae38c21c9fdeb49ced6ccad3d31555dfb66280f59631344e"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-hoshu",
+    "url": "https://hoshuto.jp/member/parliament/",
+    "title": "日本保守党の所属国会議員の一覧",
+    "publisher": "日本保守党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/hoshuto.jp/2026-12-20/member/parliament/index.html",
+      "sha256": "bf399d001d845b7f874586a530faeecd497935ee4c0850737d79b48422e8bbd4",
+      "contentSha256": "a8310f6424073dd9b6bdbc5e9e93411064b95063e0997322e35c126e5bd89a2c"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-hoshu-leader",
+    "url": "https://hoshuto.jp/member/",
+    "title": "日本保守党のメンバー（代表者）",
+    "publisher": "日本保守党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/hoshuto.jp/2026-12-20/member/index.html",
+      "sha256": "ed145d7127fdcc8d3db6371180a3e043e32bfe2c306b8ea2b046792e69912f06",
+      "contentSha256": "4aa6cc91f70d372b3004938824c8ca9b3f3a676c49b670c3aa8d9769e5516949"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-minshu-kaikaku",
+    "url": "https://note.com/drp_japan2026/n/na56baf0ab77f",
+    "title": "民主改革の会の所属国会議員の一覧",
+    "publisher": "民主改革の会",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/note.com/2026-12-20/drp_japan2026/n/na56baf0ab77f",
+      "sha256": "188b74926701c9d9e4f1d97b59cc45d74e8bc3da1415827952d9be87ae120588",
+      "contentSha256": "e677aa9a584002c11fb25d30fa030620a94c1fa314f50e48e309965b8f0ab241"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-minshu-kaikaku-leader",
+    "url": "https://note.com/drp_japan2026/n/na56baf0ab77f",
+    "title": "民主改革の会の議員紹介（代表者）",
+    "publisher": "民主改革の会",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/note.com/2026-12-20/drp_japan2026/n/na56baf0ab77f",
+      "sha256": "188b74926701c9d9e4f1d97b59cc45d74e8bc3da1415827952d9be87ae120588",
+      "contentSha256": "236af7f1ee5e3d808db7e02e0e5c71c08bc73bdd54b3f2276e43c9f96eabe5b5"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-rikken-shugiin",
+    "url": "https://cdp-japan.jp/members/house/representatives",
+    "title": "立憲民主党の所属国会議員の一覧（衆議院）",
+    "publisher": "立憲民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/cdp-japan.jp/2026-12-20/members/house/representatives",
+      "sha256": "8c85d0736bd5e226c2a6d61caea233805c07fb90362937f403865148b8932a44",
+      "contentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-rikken-sangiin",
+    "url": "https://cdp-japan.jp/members/house/councillors",
+    "title": "立憲民主党の所属国会議員の一覧（参議院）",
+    "publisher": "立憲民主党",
+    "retrievedAt": "2026-12-24",
+    "raw": {
+      "path": "data/raw/cdp-japan.jp/2026-12-24/members/house/councillors",
+      "sha256": "b0a7775d271fab8d201faaad21e98375c2a570420116fbdf3c6dee0f5354a8bf",
+      "contentSha256": "f2e9ce008f03f011e0c0216a25d1396039db0a8b092fe51019a4fa084df0f0d5"
+    },
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-party-rikken-leader",
+    "url": "https://cdp-japan.jp/about/officers",
+    "title": "立憲民主党の党役員（代表者）",
+    "publisher": "立憲民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/cdp-japan.jp/2026-12-20/about/officers",
+      "sha256": "ec215bebd4b83900d20ed3706b9e84cc5f802ea539a99976f31b1675050a99a0",
+      "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
+    },
+    "licenseId": "party-site"
+  },
+  {
     "id": "src-related-fund-report-2025-related-org-m1-82c97ee2dc",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/102430_0022.pdf",
     "title": "自由主義研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
@@ -20498,378 +20873,1422 @@
     "licenseId": "pdl-1.0"
   },
   {
-    "id": "src-party-inochi",
-    "url": "https://inochinoto.jp/member/",
-    "title": "いのちの党の所属国会議員の一覧",
-    "publisher": "いのちの党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/inochinoto.jp/2026-12-20/member/index.html",
-      "sha256": "59190fbb2c337ce2dd2ae60f42d54d04390ffef30d10645c9d04da1b9dea4150",
-      "contentSha256": "474c3b930582d4ee04ed0b62c836636e6b27b8a2fc2a8ca5c3b98f841243d03d"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m1-26e6ed7bb5",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/423899.pdf",
+    "title": "自由民主党岡山県第一選挙区支部 収支報告書（令和7年分）",
+    "publisher": "岡山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-inochi-leader",
-    "url": "https://inochinoto.jp/member/",
-    "title": "いのちの党の所属構成員（代表者）",
-    "publisher": "いのちの党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/inochinoto.jp/2026-12-20/member/index.html",
-      "sha256": "59190fbb2c337ce2dd2ae60f42d54d04390ffef30d10645c9d04da1b9dea4150",
-      "contentSha256": "80f29a0e865ba6513c76c3ab6fa44509c66d8e247f454ac6379faa6ed8338a35"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m1-7fe4f6f686",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/424177.pdf",
+    "title": "逢沢一郎後援会 収支報告書（令和7年分）",
+    "publisher": "岡山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-komei-shugiin",
-    "url": "https://www.komei.or.jp/member/result/kokai:1/n:80/",
-    "title": "公明党の所属国会議員の一覧（衆議院）（運営者が見て登録）",
-    "publisher": "公明党",
-    "retrievedAt": "2026-12-19",
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m2-17e84ccb86",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/712945.pdf",
+    "title": "青木ひとみ後援会 収支報告書（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-komei-sangiin",
-    "url": "https://www.komei.or.jp/member/result/kokai:2/n:80/",
-    "title": "公明党の所属国会議員の一覧（参議院）（運営者が見て登録）",
-    "publisher": "公明党",
-    "retrievedAt": "2026-12-19",
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m3-55712adce5",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0088.pdf",
+    "title": "日本維新の会衆議院大阪府第１４選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-komei-leader",
-    "url": "https://www.komei.or.jp/about/outline/",
-    "title": "公明党の党概要（代表者。運営者が見て登録）",
-    "publisher": "公明党",
-    "retrievedAt": "2026-12-19",
-    "licenseId": "party-site"
+    "id": "src-related-pref-fund-reports-2025-23",
+    "url": "https://www.pref.aichi.jp/",
+    "title": "愛知県のサイト（収支報告書は愛知県選挙管理委員会が公表）",
+    "publisher": "愛知県選挙管理委員会",
+    "retrievedAt": "2026-12-10",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-kokumin-shugiin",
-    "url": "https://new-kokumin.jp/member-representatives",
-    "title": "国民民主党の所属国会議員の一覧（衆議院）",
-    "publisher": "国民民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/new-kokumin.jp/2026-12-20/member-representatives",
-      "sha256": "6e6f5093be44e95a32b7952087118908ba04ff0741a3a855ef2c11f5f362b31a",
-      "contentSha256": "95b829ed92566c178aab34d661d35f2e17a8980c07e85059195297820752b088"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m6-34ecf0ff6a",
+    "url": "https://www.pref.tottori.lg.jp/",
+    "title": "自由民主党鳥取県第二選挙区支部 収支報告書（令和7年分。鳥取県のサイトの「政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 政党の支部（自由民主党）」のページに掲載）",
+    "publisher": "鳥取県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-kokumin-sangiin",
-    "url": "https://new-kokumin.jp/member-councillors",
-    "title": "国民民主党の所属国会議員の一覧（参議院）",
-    "publisher": "国民民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/new-kokumin.jp/2026-12-20/member-councillors",
-      "sha256": "7a30c230d240f73baf8fadf5a69dfee8e604b3471725230d248da064c90a0cb5",
-      "contentSha256": "e140c045af6449693c4f75bb651012431c5ea7b841ad3cfedb194180a1a711fe"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m6-b2c779f430",
+    "url": "https://www.pref.tottori.lg.jp/",
+    "title": "赤沢りょうせい後援会 収支報告書（令和7年分。鳥取県のサイトの「政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ その他の政治団体（あ～お）」のページに掲載）",
+    "publisher": "鳥取県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-kokumin-leader",
-    "url": "https://new-kokumin.jp/about/board-member",
-    "title": "国民民主党の党役員（代表者）",
-    "publisher": "国民民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/new-kokumin.jp/2026-12-20/about/board-member",
-      "sha256": "4b733f3a1e8a7dcd165e337daeddfb76d48fdf4832dca2858b685f362c198a8c",
-      "contentSha256": "32d67a5474641c794ba7eb0c03d0e5fb91cc86110f18ae3d5ae21fd6537a2062"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m7-67e1c7f88c",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000006.pdf",
+    "title": "公明党衆議院小選挙区兵庫第２総支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-sansei",
-    "url": "https://sanseito.jp/member/",
-    "title": "参政党の所属国会議員の一覧",
-    "publisher": "参政党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/sanseito.jp/2026-12-20/2020/wp-content/themes/twentynineteen/member.json__q9df6745cff1e",
-      "sha256": "146d735182bbe156a22df5c7a18556f4907be1333c0b435c56340b277862ecd9",
-      "contentSha256": "a84e0ed04f1afdc174515c403ef4896425bee3189fcfbebf621898c63b3733dc"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m7-d6f886f9b3",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010020.pdf",
+    "title": "赤羽かずよしを励ます会 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-sansei-leader",
-    "url": "https://sanseito.jp/member/",
-    "title": "参政党の議員（代表者）",
-    "publisher": "参政党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/sanseito.jp/2026-12-20/nppoj/wp-content/themes/wp_310/member_for_newpage.json__q6271e3a4ebda",
-      "sha256": "1c41840a60a4ddd99bb61d6106f9f0be4a021ade682a83563883fa2b702b7d2e",
-      "contentSha256": "034ba53c355c5bc8e346eed384ff866206f1af0d607e6d8b42e0e5d890e9cb00"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m8-e3dd4b5822",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/116_4835.pdf",
+    "title": "自由民主党神奈川県第十四選挙区支部 収支報告書（令和7年分）",
+    "publisher": "神奈川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-shamin",
-    "url": "https://sdp.or.jp/member/",
-    "title": "社会民主党の所属国会議員の一覧",
-    "publisher": "社会民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/sdp.or.jp/2026-12-20/member/index.html",
-      "sha256": "1f64bb61a0f99505c5334fe84f397165b36ffbdeeb40c2752bed35ddd65cb6b3",
-      "contentSha256": "bac6f5fea5330a8130d229aef1def077dddbc11e5222028a124d18e9746295b1"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m8-e379d0ef5d",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0101kuni_a/01_5738.pdf",
+    "title": "あかま二郎後援会 収支報告書（令和7年分）",
+    "publisher": "神奈川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-shamin-leader",
-    "url": "https://sdp.or.jp/member/",
-    "title": "社会民主党の国会議員情報など（代表者）",
-    "publisher": "社会民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/sdp.or.jp/2026-12-20/member/index.html",
-      "sha256": "1f64bb61a0f99505c5334fe84f397165b36ffbdeeb40c2752bed35ddd65cb6b3",
-      "contentSha256": "57065a5e19918a30d950bb8172f8d3a5f5c48ba700faa8a4d74a86dbc78cf0bd"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m10-c590c57d0e",
+    "url": "https://www.pref.nagasaki.jp/",
+    "title": "自由民主党長崎県第一選挙区支部 収支報告書（令和7年分。長崎県のサイトの「令和8年11月30日公表（令和7年分定期公表）（資金管理団体・国会議員関係政治団体）」のページに掲載）",
+    "publisher": "長崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-jimin",
-    "url": "https://www.jimin.jp/",
-    "title": "自由民主党の所属国会議員の一覧（「議員検索」のページ。リンクはトップページ）",
-    "publisher": "自由民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/member.json",
-      "sha256": "b90875ebea9be48ebd173853a4438b6dd119ed7f4b2221b672d88c72efed32cf",
-      "contentSha256": "6b70f5e7d9be246661d4ae753c1e0bbe5ee174fed90c40b4b825d2ac6cf11325"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m11-c45d3e474c",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-s012.pdf",
+    "title": "国民民主党茨城県第５区総支部 収支報告書（令和7年分）",
+    "publisher": "茨城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-jimin-leader",
-    "url": "https://www.jimin.jp/",
-    "title": "自由民主党の党役員（代表者。リンクはトップページ）",
-    "publisher": "自由民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/officer.json",
-      "sha256": "77062aa78f14869b02414d53f797b2a5aeadcb59491a893f3e89e6ffcd0b98a1",
-      "contentSha256": "eb344dcb34c5de8fe3a11c190eade5488a6151344a5ff024315668486e6bb5b7"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m11-38cf323640",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-017.pdf",
+    "title": "浅野さとし後援会 収支報告書（令和7年分）",
+    "publisher": "茨城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-mirai",
-    "url": "https://team-mir.ai/",
-    "title": "チームみらいの所属国会議員の一覧",
-    "publisher": "チームみらい",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/team-mir.ai/2026-12-20/index.html",
-      "sha256": "83cbbed15115f92cdc98cf8178555ff273bf36d56002656656b32e7cad79c15a",
-      "contentSha256": "ca5fa31525267775ba56848e0627ffa7717e6672541c0c96333c362f046c545a"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-pref-fund-reports-2025-01",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "北海道選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "北海道選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-mirai-leader",
-    "url": "https://team-mir.ai/",
-    "title": "チームみらいのトップページ（代表者）",
-    "publisher": "チームみらい",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/team-mir.ai/2026-12-20/index.html",
-      "sha256": "83cbbed15115f92cdc98cf8178555ff273bf36d56002656656b32e7cad79c15a",
-      "contentSha256": "fedddbac4b3f057485cb21f3cea6ea6f16ecdb758aebd30814ff7c450a2b4ccf"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m13-3efc419e79",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0009.pdf",
+    "title": "日本維新の会衆議院大阪府第３選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-chudo",
-    "url": "https://craj.jp/members/",
-    "title": "中道改革連合の所属国会議員の一覧",
-    "publisher": "中道改革連合",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/craj.jp/2026-12-20/members/index.html",
-      "sha256": "6da8597e7063c6a42909690869d331a9878f3f9dcaf73fde810591db55b3c0aa",
-      "contentSha256": "7400579dd2c44f142b2a0ac684bf7ce68e141794aae0c4a96cf978628a8c13bd"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m13-b3847199a1",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07aa0218_1.pdf",
+    "title": "東徹事務所 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-chudo-leader",
-    "url": "https://craj.jp/member/4108",
-    "title": "中道改革連合の代表のプロフィール（代表者）",
-    "publisher": "中道改革連合",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/craj.jp/2026-12-20/member/4108",
-      "sha256": "79496f02497a2853e8e52f1d53b083186a6a65a95aad382a9d0c0cfdce79d3f3",
-      "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m15-d84af0dd91",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/1-r81127seitou112.pdf",
+    "title": "自由民主党福岡県第八選挙区支部 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-ishin-shugiin",
-    "url": "https://o-ishin.jp/member/shugiin/",
-    "title": "日本維新の会の所属国会議員の一覧（衆議院）",
-    "publisher": "日本維新の会",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/o-ishin.jp/2026-12-20/member/shugiin/index.html",
-      "sha256": "abdfa1b4cc33de183d465b6004283c95acd8faaddfc802b0b6ce9ea8e1419fe4",
-      "contentSha256": "f75e74fcac77cf10feb4d47065a2062ab61dbdaeda6e7fa615e336b7a0f46f30"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m15-94d4b86ee1",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai001.pdf",
+    "title": "麻生太郎後援会（麻生太郎と２１世紀の会） 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-ishin-sangiin",
-    "url": "https://o-ishin.jp/member/sangiin/",
-    "title": "日本維新の会の所属国会議員の一覧（参議院）",
-    "publisher": "日本維新の会",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/o-ishin.jp/2026-12-20/member/sangiin/index.html",
-      "sha256": "29aeac0ef049b2aed01597ec16d604bb246e325ca76f0b71e169991c08c0f168",
-      "contentSha256": "20d56855b4ed350ecac27bae0e2a1edd4b024d36d6754b7e248f4378d4191c92"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m16-f274c4e5d2",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000190.pdf",
+    "title": "日本維新の会衆議院兵庫県第２選挙区支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-ishin-leader",
-    "url": "https://o-ishin.jp/member/directorate/",
-    "title": "日本維新の会の役員・議員（代表者）",
-    "publisher": "日本維新の会",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/o-ishin.jp/2026-12-20/member/directorate/index.html",
-      "sha256": "8f29e063a1b3de6e30737db4fa29c64d6ce64367490f68765dec55f0fe746c0b",
-      "contentSha256": "01b9bb3acf8c5c63f679dfd93b41c06387e047515f74bb7cc6ebb7c568705838"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m17-30160f0b4f",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-ishin_05",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "日本維新の会衆議院東京都第１２選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-kyosan",
-    "url": "https://www.jcp.or.jp/giin/",
-    "title": "日本共産党の所属国会議員の一覧",
-    "publisher": "日本共産党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jcp.or.jp/2026-12-20/giin/index.html",
-      "sha256": "f34d173928618d37ace079d58c9906be3c4160f3dd2763cb5eb869c562d6f028",
-      "contentSha256": "c18a1b93e05aa73ff01675b513cc984face2455e551506b09cdfc7c638841779"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m19-4ed1e47f9f",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai005.pdf",
+    "title": "うみがめ会 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-kyosan-leader",
-    "url": "https://www.jcp.or.jp/yakuin/",
-    "title": "日本共産党の中央委員会の機構と人事（代表者）",
-    "publisher": "日本共産党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jcp.or.jp/2026-12-20/yakuin/index.html",
-      "sha256": "e0c00ad79188ca8687ec465259a34e6f4386fdb729afa81fe506221ee7fb9fb3",
-      "contentSha256": "d63b823905153688ae38c21c9fdeb49ced6ccad3d31555dfb66280f59631344e"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m20-f3fee48cee",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-rikken_25",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "立憲民主党東京都第２４区総支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-hoshu",
-    "url": "https://hoshuto.jp/member/parliament/",
-    "title": "日本保守党の所属国会議員の一覧",
-    "publisher": "日本保守党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/hoshuto.jp/2026-12-20/member/parliament/index.html",
-      "sha256": "bf399d001d845b7f874586a530faeecd497935ee4c0850737d79b48422e8bbd4",
-      "contentSha256": "a8310f6424073dd9b6bdbc5e9e93411064b95063e0997322e35c126e5bd89a2c"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m21-11f3eb3d16",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_030",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第二十八選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-hoshu-leader",
-    "url": "https://hoshuto.jp/member/",
-    "title": "日本保守党のメンバー（代表者）",
-    "publisher": "日本保守党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/hoshuto.jp/2026-12-20/member/index.html",
-      "sha256": "ed145d7127fdcc8d3db6371180a3e043e32bfe2c306b8ea2b046792e69912f06",
-      "contentSha256": "4aa6cc91f70d372b3004938824c8ca9b3f3a676c49b670c3aa8d9769e5516949"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m22-a79fd71d37",
+    "url": "https://www.pref.tokushima.lg.jp/",
+    "title": "飯泉嘉門後援会 収支報告書（令和7年分。徳島県のサイトの「政治資金収支報告書（PDF）の公表【令和7年分＜R8.11.27公表＞】その他の政治団体（あ行）」のページに掲載）",
+    "publisher": "徳島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-minshu-kaikaku",
-    "url": "https://note.com/drp_japan2026/n/na56baf0ab77f",
-    "title": "民主改革の会の所属国会議員の一覧",
-    "publisher": "民主改革の会",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/note.com/2026-12-20/drp_japan2026/n/na56baf0ab77f",
-      "sha256": "188b74926701c9d9e4f1d97b59cc45d74e8bc3da1415827952d9be87ae120588",
-      "contentSha256": "e677aa9a584002c11fb25d30fa030620a94c1fa314f50e48e309965b8f0ab241"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m23-9b8fcbe2cf",
+    "url": "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r8seitou_jimin.html",
+    "title": "自由民主党栃木県第二選挙区支部 収支報告書（令和7年分。「政党の支部 自由民主党」のページに掲載）",
+    "publisher": "栃木県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-minshu-kaikaku-leader",
-    "url": "https://note.com/drp_japan2026/n/na56baf0ab77f",
-    "title": "民主改革の会の議員紹介（代表者）",
-    "publisher": "民主改革の会",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/note.com/2026-12-20/drp_japan2026/n/na56baf0ab77f",
-      "sha256": "188b74926701c9d9e4f1d97b59cc45d74e8bc3da1415827952d9be87ae120588",
-      "contentSha256": "236af7f1ee5e3d808db7e02e0e5c71c08bc73bdd54b3f2276e43c9f96eabe5b5"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m24-d9bb9f831a",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0086.pdf",
+    "title": "日本維新の会衆議院大阪府第１０選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-rikken-shugiin",
-    "url": "https://cdp-japan.jp/members/house/representatives",
-    "title": "立憲民主党の所属国会議員の一覧（衆議院）",
-    "publisher": "立憲民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/cdp-japan.jp/2026-12-20/members/house/representatives",
-      "sha256": "8c85d0736bd5e226c2a6d61caea233805c07fb90362937f403865148b8932a44",
-      "contentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m24-a76b094d1a",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0454.pdf",
+    "title": "池下卓後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-rikken-sangiin",
-    "url": "https://cdp-japan.jp/members/house/councillors",
-    "title": "立憲民主党の所属国会議員の一覧（参議院）",
-    "publisher": "立憲民主党",
-    "retrievedAt": "2026-12-24",
-    "raw": {
-      "path": "data/raw/cdp-japan.jp/2026-12-24/members/house/councillors",
-      "sha256": "b0a7775d271fab8d201faaad21e98375c2a570420116fbdf3c6dee0f5354a8bf",
-      "contentSha256": "f2e9ce008f03f011e0c0216a25d1396039db0a8b092fe51019a4fa084df0f0d5"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m25-7fbd7f9c7b",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000188.pdf",
+    "title": "日本維新の会衆議院兵庫県第１２選挙区支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   },
   {
-    "id": "src-party-rikken-leader",
-    "url": "https://cdp-japan.jp/about/officers",
-    "title": "立憲民主党の党役員（代表者）",
-    "publisher": "立憲民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/cdp-japan.jp/2026-12-20/about/officers",
-      "sha256": "ec215bebd4b83900d20ed3706b9e84cc5f802ea539a99976f31b1675050a99a0",
-      "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
-    },
-    "licenseId": "party-site"
+    "id": "src-related-fund-report-2025-related-org-m26-5b33fb199c",
+    "url": "https://www.pref.osaka.lg.jp/documents/141837/07pc0019.pdf",
+    "title": "公明党衆議院小選挙区大阪第６総支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m29-0bd2452b13",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-s076.pdf",
+    "title": "自由民主党茨城県第五選挙区支部 収支報告書（令和7年分）",
+    "publisher": "茨城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-27",
+    "url": "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7kokkai.html",
+    "title": "大阪府選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m32-deb095ed1b",
+    "url": "https://www.pref.wakayama.lg.jp/",
+    "title": "自由民主党和歌山県第二選挙区支部 収支報告書（令和7年分。和歌山県のサイトの「国会議員関係政治団体（令和7年分）政治団体の収支報告書の公表について」のページに掲載）",
+    "publisher": "和歌山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m32-df144a7074",
+    "url": "https://www.pref.wakayama.lg.jp/",
+    "title": "石田真敏後援会 収支報告書（令和7年分。和歌山県のサイトの「国会議員関係政治団体（令和7年分）政治団体の収支報告書の公表について」のページに掲載）",
+    "publisher": "和歌山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m32-c5cd95e990",
+    "url": "https://www.pref.wakayama.lg.jp/",
+    "title": "税理士による石田真敏後援会 収支報告書（令和7年分。和歌山県のサイトの「国会議員関係政治団体（令和7年分）政治団体の収支報告書の公表について」のページに掲載）",
+    "publisher": "和歌山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m33-ad3c70bc8f",
+    "url": "https://www.pref.tottori.lg.jp/",
+    "title": "自由民主党鳥取県第一選挙区支部 収支報告書（令和7年分。鳥取県のサイトの「政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ 政党の支部（自由民主党）」のページに掲載）",
+    "publisher": "鳥取県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m33-e6a21ca1cc",
+    "url": "https://www.pref.tottori.lg.jp/",
+    "title": "石破しげる後援会 収支報告書（令和7年分。鳥取県のサイトの「政治資金収支報告書（PDF）の公表（令和8年11月20日公表）（令和7年定期公表） ＞ その他の政治団体（あ～お）」のページに掲載）",
+    "publisher": "鳥取県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m35-3b06335d29",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_006",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第三選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m36-33ac7b369c",
+    "url": "https://www.pref.mie.lg.jp/common/content/001284591.pdf",
+    "title": "自由民主党三重県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "三重県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m36-7e9a371355",
+    "url": "https://www.pref.mie.lg.jp/common/content/001284685.pdf",
+    "title": "石原まさたか後援会 収支報告書（令和7年分）",
+    "publisher": "三重県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-26",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-shi.html",
+    "title": "京都府選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "京都府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m37-cf7ca15261",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-3034.pdf",
+    "title": "泉健太後援会 収支報告書（令和7年分）",
+    "publisher": "京都府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m38-9e622c55ea",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000184.pdf",
+    "title": "日本維新の会衆議院兵庫県第１選挙区支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m39-e58d33ba3c",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000191.pdf",
+    "title": "日本維新の会衆議院兵庫県第６選挙区支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m39-5612687978",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010130.pdf",
+    "title": "いちむら浩一郎を応援する会 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m40-796bb6318b",
+    "url": "https://www.pref.nagano.lg.jp/",
+    "title": "自由民主党長野県第三選挙区支部 収支報告書（令和7年分。長野県のサイトの「政治資金収支報告書（令和7年）国会議員関係政治団体」のページに掲載）",
+    "publisher": "長野県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-04",
+    "url": "https://www.pref.miyagi.jp/",
+    "title": "宮城県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "宮城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m46-d3c9b07975",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_024",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第二十二選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m46-c5968fb3e5",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-i_077",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "伊藤達也を囲む税理士の会 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m47-4aad88440f",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0081.pdf",
+    "title": "日本維新の会衆議院大阪府第１９選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m47-3b48839f88",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0491.pdf",
+    "title": "伊東信久後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m47-f5aca20470",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0497.pdf",
+    "title": "伊東信久政経外科学会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m48-c453cb54ad",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "自由民主党北海道衆議院比例区第三支部 収支報告書（令和7年分。北海道のサイトの「【R8.11.27公表_政治資金収支報告書のインターネット公表（釧路支所_政党の支部）】」のページに掲載）",
+    "publisher": "北海道選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-18",
+    "url": "https://www.pref.fukui.lg.jp/",
+    "title": "福井県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "福井県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m50-a071097c8d",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+    "title": "自由民主党静岡県第八選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（政党の支部）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m50-1e99da0f10",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086361.html",
+    "title": "いなばだいすけ後援会 収支報告書（令和7年分。「国会議員関係政治団体（その他の政治団体）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m52-92cf60f606",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/713294.pdf",
+    "title": "自由民主党群馬県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m52-163b8f7655",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/713276.pdf",
+    "title": "税理士による井野としろう後援会 収支報告書（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m53-dfb4a0a29b",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_027",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第二十五選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m53-8a6dbf47b3",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-i_098",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "井上信治を囲む税理士の会 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m54-1c806f094c",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/1-r81127seitou104.pdf",
+    "title": "自由民主党福岡県第一選挙区支部 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m55-98ce27d3e9",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0006.pdf",
+    "title": "日本維新の会衆議院大阪府第１選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m56-36eb7a8225",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+    "title": "自由民主党静岡県第二選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（政党の支部）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m57-7e581e2ca9",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "自由民主党愛媛県第二選挙区支部 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党」のページに掲載）",
+    "publisher": "愛媛県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m58-8c45807408",
+    "url": "https://www.pref.saitama.lg.jp/documents/289483/07_003800.pdf",
+    "title": "自由民主党埼玉県第五選挙区支部 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m60-9151aa895d",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_028",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第二十六選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m62-2b62f4ad5d",
+    "url": "https://www.pref.saga.lg.jp/",
+    "title": "自由民主党佐賀県第一選挙区支部 収支報告書（令和7年分。佐賀県のサイトの「自由民主党 令和7年分（政治資金報告書：政党支部）」のページに掲載）",
+    "publisher": "佐賀県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m62-b415e48f50",
+    "url": "https://www.pref.saga.lg.jp/",
+    "title": "岩田かずちか後援会 収支報告書（令和7年分。佐賀県のサイトの「あ行 令和7年分（政治資金報告書：その他の団体）」のページに掲載）",
+    "publisher": "佐賀県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m62-4347dee1be",
+    "url": "https://www.pref.saga.lg.jp/",
+    "title": "活力ＳＡＧＡ２１ 収支報告書（令和7年分。佐賀県のサイトの「か行 令和7年分（政治資金報告書：その他の団体）」のページに掲載）",
+    "publisher": "佐賀県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m63-67aad4e5de",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0083.pdf",
+    "title": "日本維新の会衆議院大阪府第１３選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m64-29612c2958",
+    "url": "https://www.pref.oita.jp/",
+    "title": "自由民主党大分県第三選挙区支部 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m64-a9d57a3007",
+    "url": "https://www.pref.oita.jp/",
+    "title": "岩屋たけし後援会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m64-6ea1881e1f",
+    "url": "https://www.pref.oita.jp/",
+    "title": "岩屋たけし後援会あおぞら会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m64-c3bcf4114c",
+    "url": "https://www.pref.oita.jp/",
+    "title": "毅と医療を考える会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-07",
+    "url": "https://www.pref.fukushima.lg.jp/sec/62010a/syushihoukokusyo-7teiki-kokkaigiin-shikin.html",
+    "title": "福島県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m66-781cfb6e57",
+    "url": "https://www.pref.toyama.jp/documents/52407/r7-5199.pdf",
+    "title": "自由民主党富山県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "富山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m67-888ac8048a",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20260930181106.pdf",
+    "title": "自由民主党滋賀県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "滋賀県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m69-f3615b3347",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/105_10657.pdf",
+    "title": "自由民主党神奈川県第九選挙区支部 収支報告書（令和7年分）",
+    "publisher": "神奈川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m70-048ad5c475",
+    "url": "https://www.pref.osaka.lg.jp/documents/141837/07pc0047.pdf",
+    "title": "公明党衆議院大阪第３選挙区総支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m72-c191f500ee",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "国民民主党北海道衆議院比例区第１総支部 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表 （事務局_政党の支部）」のページに掲載）",
+    "publisher": "北海道選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m73-e3a4b388af",
+    "url": "https://www.pref.niigata.lg.jp/",
+    "title": "自由民主党新潟県第一選挙区支部 収支報告書（令和7年分。新潟県のサイトの「政治資金収支報告書の公表（令和7年分定期公表）令和8年11月30日公表：政党の支部（自由民主党）」のページに掲載）",
+    "publisher": "新潟県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m74-7ff7856021",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0093.pdf",
+    "title": "日本維新の会衆議院大阪府第５選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m74-4eddb510fb",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ac0098.pdf",
+    "title": "梅村聡後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m75-06ebb89711",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0001.pdf",
+    "title": "日本維新の会衆議院大阪府第１５選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m76-09eabdda16",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0087.pdf",
+    "title": "日本維新の会衆議院大阪府第８選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-02",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "青森県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "青森県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m77-516cf2a434",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "江渡あきのり後援会 収支報告書（令和7年分。「国会議員関係政治団体（再掲）」のページに掲載）",
+    "publisher": "青森県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m78-41095adf4b",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1070.pdf",
+    "title": "自由民主党宮崎県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "宮崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m79-66b7305513",
+    "url": "https://www.pref.oita.jp/",
+    "title": "自由民主党大分県第一選挙区支部 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m79-bbcdb112b6",
+    "url": "https://www.pref.oita.jp/",
+    "title": "えとう博昭総合後援会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
+    "publisher": "大分県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m80-972b1de867",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/199290-2025.pdf",
+    "title": "自由民主党千葉県第五選挙区支部 収支報告書（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m81-96f94def53",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0011.pdf",
+    "title": "日本維新の会衆議院大阪府第１８選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m83-ccd79e178a",
+    "url": "https://www.pref.shiga.lg.jp/documents/33243/20261104135919.pdf",
+    "title": "自由民主党滋賀県第一選挙区支部 収支報告書（令和7年分）",
+    "publisher": "滋賀県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m84-3463f739b3",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/000146.pdf",
+    "title": "自由民主党兵庫県第六選挙区支部 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m84-c6fdb02bba",
+    "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010216_1.pdf",
+    "title": "大串まさき後援会 収支報告書（令和7年分）",
+    "publisher": "兵庫県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m85-6fa19c55f8",
+    "url": "https://www.pref.saitama.lg.jp/documents/289569/07_006570.pdf",
+    "title": "立憲民主党埼玉県第６区総支部 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m85-e6c79e8ea1",
+    "url": "https://www.pref.saitama.lg.jp/documents/289581/07_100090.pdf",
+    "title": "大島敦事務所 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m85-9b87400f9c",
+    "url": "https://www.pref.saitama.lg.jp/documents/289589/07_100420.pdf",
+    "title": "税理士による大島あつし後援会 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m85-499a05a7ab",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-si_093",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民権調査会 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m86-a330bc63f8",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/20261119-07tsuika01",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-tsuika20261119",
+    "title": "自由民主党東京都第十五選挙区支部 収支報告書（令和7年分。令和8年11月19日の追加公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m86-5cf7260513",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/20261119-07tsuika04",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-tsuika20261119",
+    "title": "大空こうき後援会 収支報告書（令和7年分。令和8年11月19日の追加公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m87-819ffaefe8",
+    "url": "https://www.pref.saitama.lg.jp/documents/289483/07_003840.pdf",
+    "title": "自由民主党埼玉県第九選挙区支部 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m87-e6fa3df9f3",
+    "url": "https://www.pref.saitama.lg.jp/documents/289581/07_100110.pdf",
+    "title": "大塚拓後援会 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m88-ebec1fe3d1",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_018",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第十六選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m88-ec3ccf44a1",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-o_036",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "大西洋平後援会 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m89-3e9fa7272f",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/071/1-46.pdf",
+    "title": "自由民主党香川県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m89-6eae7b5b13",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/080/3-66.pdf",
+    "title": "大野敬太郎後援会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m92-707d3c0bd0",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/198080-2025.pdf",
+    "title": "国民民主党千葉県第５区総支部 収支報告書（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-group-afee3da893",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_sonota.html",
+    "title": "青森県民社協会 収支報告書（令和7年分。「その他の政治団体」のページに掲載）",
+    "publisher": "青森県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-13",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "東京都選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-08",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/r7_kokkaisi.html",
+    "title": "茨城県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "茨城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-group-a5b3271d53",
+    "url": "https://www.pref.shimane.lg.jp/admin/commission/senkyo/shimane_senkyo/sikin/R7teiki/sonota_sa_r07.data/192_simaneminsya_r07.pdf",
+    "title": "島根民社協会 収支報告書（令和7年分）",
+    "publisher": "島根県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-12",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/ichiran/20261130/kokkan-o.html",
+    "title": "千葉県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-group-1d7bf3d2d4",
+    "url": "https://www.pref.nara.lg.jp/documents/26195/r7-399.pdf",
+    "title": "奈良県民社協会 収支報告書（令和7年分）",
+    "publisher": "奈良県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-group-5bdc38395a",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/508.pdf",
+    "title": "宮崎民社協会 収支報告書（令和7年分）",
+    "publisher": "宮崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-group-e03c25df28",
+    "url": "https://www.pref.miyazaki.lg.jp/documents/114059/114059_20261124212934-1.pdf",
+    "title": "宮崎民社協会延岡総支部 収支報告書（令和7年分）",
+    "publisher": "宮崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m93-f40a19e042",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-koumei_03",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "公明党衆議院小選挙区東京第２９総支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-b7b40d7f98",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/075/1-157.pdf",
+    "title": "立憲民主党香川県第１区総支部 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-28159fdcc3",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/075/1-158.pdf",
+    "title": "立憲民主党香川県第３区総支部 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-5e98bce6c9",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/082/3-246.pdf",
+    "title": "淳志会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m95-82d9c7f21d",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/082/3-247.pdf",
+    "title": "淳正会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m96-6f742ab9fa",
+    "url": "https://www.pref.osaka.lg.jp/documents/141843/07py0031.pdf",
+    "title": "日本維新の会衆議院大阪府第７選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m97-ed5bc29f59",
+    "url": "https://www.pref.kochi.lg.jp/",
+    "title": "自由民主党高知県第二選挙区支部 収支報告書（令和7年分。高知県のサイトの「【国会議員】政治資金収支報告書【令和８年11月27日公表（令和７年分 定期公表）】」のページに掲載）",
+    "publisher": "高知県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m97-f12afc15e4",
+    "url": "https://www.pref.kochi.lg.jp/",
+    "title": "尾﨑正直後援会 収支報告書（令和7年分。高知県のサイトの「【国会議員】政治資金収支報告書【令和８年11月27日公表（令和７年分 定期公表）】」のページに掲載）",
+    "publisher": "高知県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m99-4631c82e02",
+    "url": "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/documents/131193_20261104103918-1.pdf",
+    "title": "自由民主党鹿児島県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "鹿児島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m100-bc346f2436",
+    "url": "https://www.pref.ishikawa.lg.jp/",
+    "title": "国民民主党石川県第１区総支部 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 政党の支部(国民民主党)」のページに掲載）",
+    "publisher": "石川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m101-50cc587cef",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_023",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第二十一選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m102-becf8249c9",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-rikken_07",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "立憲民主党東京都第６区総支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m103-4e6433da83",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/1-r81127seitou111.pdf",
+    "title": "自由民主党福岡県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m104-6b55328957",
+    "url": "https://www.pref.miyagi.jp/",
+    "title": "自由民主党宮城県第五選挙区支部 収支報告書（令和7年分。宮城県のサイトの「令和7年分政治資金収支報告書【国会議員関係政治団体】」のページに掲載）",
+    "publisher": "宮城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m104-7d39da29d5",
+    "url": "https://www.pref.miyagi.jp/",
+    "title": "小野寺五典後援会 収支報告書（令和7年分。宮城県のサイトの「令和7年分政治資金収支報告書【国会議員関係政治団体】」のページに掲載）",
+    "publisher": "宮城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m105-e25de40659",
+    "url": "https://www.pref.saitama.lg.jp/documents/289483/07_003810.pdf",
+    "title": "自由民主党埼玉県第六選挙区支部 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m105-1121e59d71",
+    "url": "https://www.pref.saitama.lg.jp/documents/289581/07_100130.pdf",
+    "title": "尾花あきひと後援会 収支報告書（令和7年分）",
+    "publisher": "埼玉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m106-4cf4bc6c17",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/720162.pdf",
+    "title": "自由民主党群馬県第五選挙区支部 収支報告書（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m106-158ab5c86d",
+    "url": "https://www.pref.gunma.jp/uploaded/attachment/713273.pdf",
+    "title": "小渕優子後援会 収支報告書（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-10",
+    "url": "https://www.pref.gunma.jp/page/758542.html",
+    "title": "群馬県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "群馬県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m109-89aca3c2e4",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/502160-2025.pdf",
+    "title": "自由民主党千葉県第四選挙区支部 収支報告書（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m110-d0667210f5",
+    "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-s075.pdf",
+    "title": "自由民主党茨城県第四選挙区支部 収支報告書（令和7年分）",
+    "publisher": "茨城県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m112-2febffb444",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+    "title": "自由民主党静岡県第六選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（政党の支部）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m113-d6f01c9437",
+    "url": "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-1091.pdf",
+    "title": "自由民主党京都府第一選挙区支部 収支報告書（令和7年分）",
+    "publisher": "京都府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m114-18d4e2403a",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_011",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "自由民主党東京都第八選挙区支部 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m115-5768e45df2",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-004.pdf",
+    "title": "自由民主党山形県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "山形県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m115-cd01512322",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-010.pdf",
+    "title": "加藤鮎子後援会 収支報告書（令和7年分）",
+    "publisher": "山形県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m115-fbee8989e2",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-011.pdf",
+    "title": "加藤鮎子酒田飽海地区後援会 収支報告書（令和7年分）",
+    "publisher": "山形県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m115-047cdedb9e",
+    "url": "https://www.pref.yamagata.jp/documents/53911/07-04-012.pdf",
+    "title": "加藤鮎子新庄最上地区後援会 収支報告書（令和7年分）",
+    "publisher": "山形県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m116-51d2d0b438",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/423901.pdf",
+    "title": "自由民主党岡山県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "岡山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m116-ba30f7906d",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0632.pdf",
+    "title": "医勝会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m116-4d9188e5e0",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/424376.pdf",
+    "title": "加藤勝信岡山懇話会 収支報告書（令和7年分）",
+    "publisher": "岡山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m116-5a37f654be",
+    "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/424377.pdf",
+    "title": "加藤かつのぶ後援会 収支報告書（令和7年分）",
+    "publisher": "岡山県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m117-dadabddb14",
+    "url": "https://www.pref.hokkaido.lg.jp/",
+    "title": "自由民主党北海道第一選挙区支部 収支報告書（令和7年分。北海道のサイトの「R8.11.27公表_政治資金収支報告書のインターネット公表 （事務局_政党の支部）」のページに掲載）",
+    "publisher": "北海道選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m119-0be445c830",
+    "url": "https://www.pref.nagasaki.jp/",
+    "title": "自由民主党長崎県第二選挙区支部 収支報告書（令和7年分。長崎県のサイトの「令和8年11月30日公表（令和7年分定期公表）（資金管理団体・国会議員関係政治団体）」のページに掲載）",
+    "publisher": "長崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m120-ca4603431d",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/179180-2025.pdf",
+    "title": "自由民主党千葉県第一選挙区支部 収支報告書（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m120-e2c67d161b",
+    "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/384020-2025.pdf",
+    "title": "税理士による門山ひろあき後援会 収支報告書（令和7年分）",
+    "publisher": "千葉県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m121-fdba82572a",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/119_10654.pdf",
+    "title": "自由民主党神奈川県第二十選挙区支部 収支報告書（令和7年分）",
+    "publisher": "神奈川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m121-36cbf81cbb",
+    "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-yu_001",
+    "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+    "title": "結の会 収支報告書（令和7年分。令和8年11月18日の定期公表）",
+    "publisher": "東京都選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m122-ee3310457f",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771358.pdf",
+    "title": "立憲民主党福島県第１区総支部 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m122-fab9f672b3",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771373.pdf",
+    "title": "金子恵美後援会 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m123-1f097c433a",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320355.pdf",
+    "title": "自由民主党熊本県第四選挙区支部 収支報告書（令和7年分）",
+    "publisher": "熊本県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m123-36908aef96",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320902.pdf",
+    "title": "金子やすし天草後援会 収支報告書（令和7年分）",
+    "publisher": "熊本県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m123-55ef266722",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320670.pdf",
+    "title": "金子やすし天草後援会上天草市支部 収支報告書（令和7年分）",
+    "publisher": "熊本県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m123-a95e73e85c",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320671.pdf",
+    "title": "金子やすし後援会 収支報告書（令和7年分）",
+    "publisher": "熊本県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m123-259ec7caa1",
+    "url": "https://www.pref.kumamoto.jp/uploaded/attachment/320673.pdf",
+    "title": "金子恭之八代後援会 収支報告書（令和7年分）",
+    "publisher": "熊本県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m124-1fb00504ff",
+    "url": "https://www.pref.nagasaki.jp/",
+    "title": "自由民主党長崎県第三選挙区支部 収支報告書（令和7年分。長崎県のサイトの「令和8年11月30日公表（令和7年分定期公表）（資金管理団体・国会議員関係政治団体）」のページに掲載）",
+    "publisher": "長崎県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m125-f6fd9c6d5a",
+    "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0006nipponishinnokai/06_9948.pdf",
+    "title": "日本維新の会衆議院神奈川県第１０選挙区支部 収支報告書（令和7年分）",
+    "publisher": "神奈川県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m126-949768e780",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+    "title": "自由民主党静岡県第一選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（政党の支部）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-pref-fund-reports-2025-22",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086360.html",
+    "title": "静岡県選挙管理委員会の収支報告書の公表の一覧（令和7年分）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m131-0f78fecc2e",
+    "url": "https://www.pref.mie.lg.jp/common/content/001286260.pdf",
+    "title": "自由民主党三重県第二選挙区支部 収支報告書（令和7年分）",
+    "publisher": "三重県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m132-2162c8b758",
+    "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai010.pdf",
+    "title": "かわの正美後援会 収支報告書（令和7年分）",
+    "publisher": "福岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m136-3f204ff428",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771354.pdf",
+    "title": "自由民主党福島県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m136-c7e7b1228e",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771370.pdf",
+    "title": "一清会 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m136-87ecf20326",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771374.pdf",
+    "title": "かんけ一郎県南後援会 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m136-cb92af43ae",
+    "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/771375.pdf",
+    "title": "菅家一郎連合後援会 収支報告書（令和7年分）",
+    "publisher": "福島県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m137-ca0641e0f7",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "自由民主党青森県第二選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（再掲）」のページに掲載）",
+    "publisher": "青森県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m137-6a45208d92",
+    "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
+    "title": "神田潤一後援会 収支報告書（令和7年分。「国会議員関係政治団体（再掲）」のページに掲載）",
+    "publisher": "青森県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m138-21aabc2a63",
+    "url": "https://www.pref.shizuoka.jp/kensei/senkyo/seijishikinshushi/1086357/1086358/1086359.html",
+    "title": "自由民主党静岡県第七選挙区支部 収支報告書（令和7年分。「国会議員関係政治団体（政党の支部）」のページに掲載）",
+    "publisher": "静岡県選挙管理委員会",
+    "retrievedAt": "2026-12-23",
+    "licenseId": "prefecture"
   }
 ]
