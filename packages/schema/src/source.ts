@@ -22,6 +22,11 @@ export const LicenseId = z.enum([
 export const Source = z.strictObject({
   id: SourceId,
   url: HttpUrl,
+  /**
+   * 資料が載っているページ。url が PDF などのファイルで、公表した所が、公表ページも示すようすすめているときだけ書く
+   * （東京都。資料が差し替わって url が変わっても、ここから探せる）
+   */
+  pageUrl: HttpUrl.optional(),
   title: z.string().min(1),
   /** 発行者（衆議院、総務省 など） */
   publisher: z.string().min(1),

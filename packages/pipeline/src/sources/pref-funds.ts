@@ -33,6 +33,11 @@ export interface PrefFundsPage {
    * 探しにくいときに、上のページの名前から書く
    */
   name?: string;
+  /**
+   * 公表の回（「令和7年分定期公表、令和8年11月18日公表」）。書くと、出典の題名にこれを書き、このページへのリンクも付ける
+   * （公表年月日と公表ページを示すようすすめている都道府県。東京都の 2026-12-23 の回答）
+   */
+  published?: string;
 }
 
 export interface PrefFundsYear {
@@ -284,9 +289,11 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           {
             url: "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
+            published: "令和7年分定期公表、令和8年11月18日公表",
           },
           {
             url: "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-tsuika20261119",
+            published: "令和3年〜令和7年分追加公表、令和8年11月19日公表",
             only: /\/20261119-07tsuika\d+$/,
           },
         ],

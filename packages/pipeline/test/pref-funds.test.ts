@@ -326,6 +326,22 @@ describe("都道府県の届出先", () => {
     expect(JSON.stringify((top as { source: unknown }).source)).not.toContain(".pdf");
   });
 
+  it("公表の回を登録した都道府県は、題名に公表年月日を書き、公表のページへのリンクも付ける（東京都の回答）", async () => {
+    const published = "令和7年分定期公表、令和8年11月18日公表";
+    const r = await open([
+      site({ years: { 2025: { pages: [{ url: PAGE, published }] } } }),
+    ]).office.locate(org("架空会"), "");
+    if (r.kind !== "found") throw new Error("見つからない");
+    expect(r.source).toMatchObject({
+      url: "https://a.example/1.pdf",
+      pageUrl: PAGE,
+      title: `架空会 収支報告書（${published}。令和8年12月1日訂正）`,
+    });
+    expect(JSON.stringify(Source.parse(r.source))).toBe(JSON.stringify(r.source));
+    const usual = await open([site()]).office.locate(org("架空会"), "");
+    expect((usual as { source: object }).source).not.toHaveProperty("pageUrl");
+  });
+
   it("見つからない団体は、確かめたと登録したものだけ「報告書が見つからない」にし、ほかは記録しない", async () => {
     const unknown = await open([site()]).office.locate(org("ない会"), "");
     expect(unknown).toMatchObject({ kind: "unresolved" });

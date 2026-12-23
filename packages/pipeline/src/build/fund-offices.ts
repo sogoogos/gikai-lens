@@ -180,9 +180,12 @@ export function prefectureOffice(args: {
       const publisher = publisherOf(code);
       // 出典の項目の並びはスキーマと同じにする（publisher は retrievedAt の前。違うと、次にデータを書き出す PR に、
       // 中身は同じでも並びだけの差分が出る）
-      const sourceOf = (s: Pick<Source, "id" | "url" | "title" | "retrievedAt">): Source => ({
+      const sourceOf = (
+        s: Pick<Source, "id" | "url" | "pageUrl" | "title" | "retrievedAt">,
+      ): Source => ({
         id: s.id,
         url: s.url,
+        ...(s.pageUrl ? { pageUrl: s.pageUrl } : {}),
         title: s.title,
         publisher,
         retrievedAt: s.retrievedAt,
@@ -278,6 +281,7 @@ export function prefectureOffice(args: {
         };
       }
       const { row } = found;
+      const published = entry.pages.find((p) => p.url === row.pageUrl)?.published;
       // リンク先が PDF でないときは、どのページから探せるかを題名に書く
       const where =
         site.cite.to === "pdf"
@@ -296,7 +300,8 @@ export function prefectureOffice(args: {
               : site.cite.to === "page"
                 ? row.pageUrl
                 : site.cite.url,
-          title: `${org.name} 収支報告書（${yearText}${row.correction ? `。${row.correction}` : ""}${where}）`,
+          ...(published ? { pageUrl: row.pageUrl } : {}),
+          title: `${org.name} 収支報告書（${published ?? yearText}${row.correction ? `。${row.correction}` : ""}${where}）`,
           retrievedAt: args.today,
         }),
         ...(site.cite.to === "pdf" ? {} : { notLinked: true as const }),

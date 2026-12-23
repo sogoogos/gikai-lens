@@ -28,6 +28,7 @@ const houseSites = [
             <a href={source.url} rel="noopener">{source.title}</a>
             <span class="sub small">
               {source.publisher}・取得日 {formatDate(source.retrievedAt)}
+              {source.pageUrl && <>・<a href={source.pageUrl} rel="noopener">公表のページ</a></>}
             </span>
           </span>
         </li>
