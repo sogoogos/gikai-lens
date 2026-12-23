@@ -990,7 +990,7 @@
   {"id":"related-org-m378-0db01d313b","personId":"m378","name":"伊豆政策研究会","filedWith":{"kind":"prefecture","prefCode":"22"},"categories":["1","2"],"sourceId":"src-soumu-related-org-list"},
   {"id":"related-org-m379-017b593584","personId":"m379","name":"クローバーの会","filedWith":{"kind":"minister"},"categories":["1","2"],"sourceId":"src-soumu-related-org-list"},
   {"id":"related-org-m379-5914919269","personId":"m379","name":"自由民主党山梨県第二選挙区支部","filedWith":{"kind":"prefecture","prefCode":"19"},"categories":["1"],"sourceId":"src-soumu-related-org-list"},
-  {"id":"related-org-m379-589041c7ea","personId":"m379","name":"堀内のり子後援会（代表者吉さわ信一）","filedWith":{"kind":"prefecture","prefCode":"19"},"categories":["2"],"sourceId":"src-soumu-related-org-list"},
+  {"id":"related-org-m379-589041c7ea","personId":"m379","name":"堀内のり子後援会","filedWith":{"kind":"prefecture","prefCode":"19"},"categories":["2"],"sourceId":"src-soumu-related-org-list","note":"名簿では団体名に代表者の氏名の書き添えがある（除いた）"},
   {"id":"related-org-m380-63d73d033d","personId":"m380","name":"自由民主党京都府第五選挙区支部","filedWith":{"kind":"prefecture","prefCode":"26"},"categories":["1"],"sourceId":"src-soumu-related-org-list"},
   {"id":"related-org-m380-5e3349cebc","personId":"m380","name":"税理士による本田太郎後援会","filedWith":{"kind":"prefecture","prefCode":"26"},"categories":["2"],"sourceId":"src-soumu-related-org-list"},
   {"id":"related-org-m380-fd9db8e975","personId":"m380","name":"本田太郎後援会","filedWith":{"kind":"prefecture","prefCode":"26"},"categories":["1","2"],"sourceId":"src-soumu-related-org-list"},

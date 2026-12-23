@@ -1,0 +1,100 @@
+---
+/**
+ * 1年の収支の図：「前年からの繰越＋本年の収入」が「支出＋翌年への繰越」になる様子を、同じ長さの2本の帯で見せる。
+ * 色は2つだけ：その年に動いたお金（収入・支出）はアクセントの色、持ち越したお金（繰越）は灰色。
+ * 増えた・減ったは色分けしない（編集原則2）。金額は文でも書くので、帯そのものは読み上げの対象にしない
+ */
+import type { FundReportValues } from "@gikai-lens/schema";
+import { balanceBars, formatYen } from "../lib/funds.ts";
+
+interface Props {
+  summary: FundReportValues["summary"];
+}
+const { summary } = Astro.props;
+const bars = balanceBars(summary);
+---
+
+<div class="balance">
+  {
+    bars.map((b) => (
+      <div>
+        <p class="small">
+          {b.label} <strong class="num">{formatYen(summary.incomeTotal)}</strong>
+        </p>
+        {summary.incomeTotal > 0 && (
+          <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {b.parts.map((p) => p.width > 0 && <rect class={p.kind} x={p.x} y="0" width={p.width} height="12" />)}
+            {b.parts.every((p) => p.width > 1) && <line x1={b.parts[1].x} y1="0" x2={b.parts[1].x} y2="12" />}
+          </svg>
+        )}
+        <ul class="small sub">
+          {b.parts.map((p) => (
+            <li>
+              <span class:list={["mark", p.kind]} aria-hidden="true" />
+              {p.label} <span class="num">{formatYen(p.amount)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .balance {
+    display: grid;
+    gap: 14px;
+    margin: 12px 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 14px;
+    margin: 6px 0;
+    border-radius: 4px;
+  }
+  rect.moved {
+    fill: var(--accent);
+  }
+  /* 明るさでも見分けられるように、淡い色に縁を付ける */
+  rect.carried {
+    fill: #d3d9e1;
+    stroke: var(--neutral);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  line {
+    stroke: #fff;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+  li {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+  }
+  .num {
+    white-space: nowrap;
+  }
+  .mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .mark.moved {
+    background: var(--accent);
+  }
+  .mark.carried {
+    background: #d3d9e1;
+    border: 1px solid var(--neutral);
+  }
+</style>

@@ -1,4 +1,10 @@
-import { fundsContext, fundValuesProblems, memberFunds, pageDataEntries } from "@gikai-lens/core";
+import {
+  fundsContext,
+  fundsOverview,
+  fundValuesProblems,
+  memberFunds,
+  pageDataEntries,
+} from "@gikai-lens/core";
 import type { Chamber, FundReport } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
@@ -6,8 +12,10 @@ import {
   SAMPLE_DATE,
 } from "../../../packages/pipeline/src/sample/generate.ts";
 import {
+  balanceBars,
   correctionLabels,
   donutSlices,
+  excludedRows,
   expenditureGroups,
   formatYen,
   fundsPendingText,
@@ -16,8 +24,11 @@ import {
   mismatchText,
   noOrgText,
   notFoundText,
+  overviewExpenditure,
+  overviewIncome,
   pdfPageHref,
   rosterAsOf,
+  shareText,
 } from "../src/lib/funds.ts";
 
 const ds = generateSampleDataset();
@@ -244,5 +255,65 @@ describe("本年の収入が 0 円の団体（サンプルデータ）", () => {
     expect(main.every((x) => x.amount === 0)).toBe(true);
     expect(donutSlices(main, ["red"])).toEqual([]);
     expect(fundValuesProblems(zero.values)).toEqual([]);
+  });
+});
+
+describe("1年の収支の図", () => {
+  it("2本の帯は同じ長さで、どちらも収入総額になる（サンプルデータ）", () => {
+    for (const r of okReports) {
+      const s = r.values.summary;
+      for (const b of balanceBars(s)) {
+        expect(b.parts[0].amount + b.parts[1].amount).toBe(s.incomeTotal);
+        expect(b.parts[1].x).toBeCloseTo(b.parts[0].width);
+        if (s.incomeTotal > 0) expect(b.parts[0].width + b.parts[1].width).toBeCloseTo(100);
+      }
+    }
+  });
+
+  it("収入総額が0円なら、帯の長さは0（割り算で壊れない）", () => {
+    const zero = {
+      incomeTotal: 0,
+      carriedFromLastYear: 0,
+      incomeThisYear: 0,
+      expenditureTotal: 0,
+      carriedToNextYear: 0,
+    };
+    for (const b of balanceBars(zero)) expect(b.parts.map((p) => p.width)).toEqual([0, 0]);
+  });
+});
+
+describe("割合の書き方", () => {
+  it("0円でないのに0.0%になるものは「0.1%未満」、0円は0.0%", () => {
+    expect(shareText(1, 1_000_000)).toBe("0.1%未満");
+    expect(shareText(0, 1_000_000)).toBe("0.0%");
+    expect(shareText(500, 1_000)).toBe("50.0%");
+    expect(shareText(0, 0)).toBe("—");
+  });
+});
+
+describe("政治資金の全体のまとめの表（決定事項48。サンプルデータ）", () => {
+  const chamber = ds.chambers.find((c) => c.id === "kokkai-shugiin") as Chamber;
+  const o = fundsOverview(ds, fundsContext(ds, SAMPLE_DATE), chamber, SAMPLE_DATE);
+  if (!o) throw new Error("サンプルデータでまとめが出ない");
+  const main = (groups: ReturnType<typeof overviewIncome>) =>
+    groups.flatMap((g) => g.rows).filter((r) => !r.sub);
+
+  it("内訳の和が、本年の収入・支出の合計になる", () => {
+    const sum = (rows: { amount: number }[]) => rows.reduce((s, r) => s + r.amount, 0);
+    expect(sum(main(overviewIncome(o)))).toBe(o.totals.summary.incomeThisYear);
+    expect(sum(main(overviewExpenditure(o)))).toBe(o.totals.summary.expenditureTotal);
+  });
+
+  it("どの行も、金額があれば団体の数もあり、入れた団体の数を超えない", () => {
+    for (const r of [...overviewIncome(o), ...overviewExpenditure(o)].flatMap((g) => g.rows)) {
+      expect(r.count > 0).toBe(r.amount > 0);
+      expect(r.count).toBeLessThanOrEqual(o.included);
+    }
+  });
+
+  it("入れていない理由は、0人のものを出さない", () => {
+    const rows = excludedRows({ ...o.excluded, mismatch: 0 });
+    expect(rows.map((r) => r.key)).not.toContain("mismatch");
+    expect(rows.every((r) => r.count > 0)).toBe(true);
   });
 });

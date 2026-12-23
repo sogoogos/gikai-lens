@@ -1,0 +1,225 @@
+---
+/**
+ * 政治資金の全体のまとめ（決定事項48）：いまの議員の資金管理団体の収支を、項目ごとに合計する。
+ * 議員の名前・議員ごとの金額・順位・平均・党派ごとの合計は出さない
+ */
+import type { Chamber } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import Cite from "../../../../components/Cite.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import EntityPage from "../../../../components/EntityPage.astro";
+import FundBalance from "../../../../components/FundBalance.astro";
+import FundTotalsTable from "../../../../components/FundTotalsTable.astro";
+import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
+import {
+  assemblyById,
+  dissolutionOf,
+  ds,
+  fundsCtx,
+  fundsOverviewOf,
+  get,
+  lastmodOf,
+  resolveSource,
+} from "../../../../lib/data.ts";
+import { formatNumber } from "../../../../lib/format.ts";
+import {
+  excludedRows,
+  filedWithLabel,
+  formatYen,
+  fundsYearLabel,
+  overviewExpenditure,
+  overviewIncome,
+  rosterAsOf,
+} from "../../../../lib/funds.ts";
+import { urls } from "../../../../lib/urls.ts";
+
+export const getStaticPaths = (() =>
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug && fundsOverviewOf(c))
+    .map((chamber) => ({
+      params: { chamber: chamber.slug as string },
+      props: { chamber },
+    }))) satisfies GetStaticPaths;
+
+const { chamber } = Astro.props as { chamber: Chamber };
+const assembly = get(assemblyById, chamber.assemblyId);
+const o = fundsOverviewOf(chamber);
+if (!o) throw new Error(`${chamber.id}: 政治資金のまとめがない`);
+const yearLabel = fundsYearLabel(o.year);
+const s = o.totals.summary;
+const excluded = excludedRows(o.excluded);
+// 名簿の時点（「令和8年3月31日」）。議員のページの「データなし」の説明と同じく、いつの名簿かを書く
+const rosterDate = fundsCtx.orgListSourceId
+  ? rosterAsOf(resolveSource(fundsCtx.orgListSourceId).title)
+  : null;
+const c = new Citations().add(fundsCtx.orgListSourceId);
+const who = `${dissolutionOf(chamber) ? "解散したときの" : "いまの"}${chamber.name}議員`;
+const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
+---
+
+<EntityPage
+  share
+  title={`${chamber.name}議員の資金管理団体の収入と支出（${yearLabel}）｜議会レンズ`}
+  description={`${chamber.name}議員の資金管理団体${formatNumber(o.included)}団体の、${yearLabel}の収支報告書の金額を項目ごとに合計。収入の内訳、支出の内訳、前年からの繰越と翌年への繰越。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: assembly.name, href: `${assembly.urlBase}/` },
+    { name: chamber.name, href: urls.chamber(chamber) },
+    { name: "政治資金のまとめ", href: urls.funds(chamber) },
+  ]}
+  heading={`${chamber.name}議員の資金管理団体の収入と支出（${yearLabel}）`}
+  lead={`${who}${formatNumber(o.members)}人のうち、数値を載せている${formatNumber(o.included)}人の資金管理団体（1人1団体）の合計`}
+  updatedAt={lastmodOf(`funds:${chamber.id}`)}
+  searchable
+>
+  <DissolutionNotice chamber={chamber} />
+  <section class="card" aria-labelledby="read-h">
+    <h2 id="read-h" class="card-title">この数字の読み方</h2>
+    <ul class="read">
+      <li>
+        議員が政治資金を扱う団体として1つ指定する「資金管理団体」だけの合計です。政党の支部や後援会など、ほかの政治団体の分は含まないので、議員の政治資金の全体ではありません。
+      </li>
+      <li>
+        {who}の団体の、{yearLabel}の合計です。その年にはまだ議員でなかった人の団体も入り、その年に議員だった人でも、{dissolutionOf(chamber) ? "解散したとき" : "いま"}の議員でなければ入りません。
+      </li>
+      <li>
+        金額の大きい団体の内訳ほど、合計の割合に強く表れます。ふつうの1団体の姿を表すものではないので、その項目のある団体の数も並べています。
+      </li>
+      <li>
+        団体どうしの寄附などは、出した団体の支出と受け取った団体の収入の両方に入っていることがあります（重なりは除いていません）。
+      </li>
+      <li>金額は、評価を表すものではありません。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="balance-h">
+    <h2 id="balance-h" class="card-title">1年の収支（{formatNumber(o.included)}団体の合計）</h2>
+    <FundBalance summary={s} />
+  </section>
+
+  <section class="card" aria-labelledby="income-h">
+    <h2 id="income-h" class="card-title">収入の内訳（本年の収入 {formatYen(s.incomeThisYear)}）</h2>
+    <FundTotalsTable
+      labelledby="income-h"
+      groups={overviewIncome(o)}
+      total={s.incomeThisYear}
+      included={o.included}
+    />
+    <p class="small sub note">団体数は、その項目が0円でない団体の数です（計は、合計に入れたすべての団体）。前年からの繰越は含みません。「うち」の行は、すぐ上の「寄附」の内訳です。</p>
+  </section>
+
+  <section class="card" aria-labelledby="expenditure-h">
+    <h2 id="expenditure-h" class="card-title">支出の内訳（支出 {formatYen(s.expenditureTotal)}）</h2>
+    <FundTotalsTable
+      labelledby="expenditure-h"
+      groups={overviewExpenditure(o)}
+      total={s.expenditureTotal}
+      included={o.included}
+    />
+    <p class="small sub note">
+      団体数の数え方は、収入と同じです。「寄附・交付金」は、ほかの政治団体などに出したお金です。その先で何に使われたかは、ここには表れません。
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="count-h">
+    <h2 id="count-h" class="card-title">合計に入れた団体と、入れていない議員</h2>
+    <dl class="counts">
+      <div>
+        <dt>合計に入れた団体の議員</dt>
+        <dd class="num">{formatNumber(o.included)}人</dd>
+      </div>
+      {
+        excluded.map((r) => (
+          <div>
+            <dt>
+              {r.label}
+              {r.key === "noOrg" && fundsCtx.orgListSourceId && <Cite c={c} sourceId={fundsCtx.orgListSourceId} />}
+            </dt>
+            <dd class="num">{formatNumber(r.count)}人</dd>
+          </div>
+        ))
+      }
+      <div class="total">
+        <dt>{who}</dt>
+        <dd class="num">{formatNumber(o.members)}人</dd>
+      </div>
+    </dl>
+    {
+      o.excluded.noOrg > 0 && (
+        <p class="small sub note">
+          総務省の名簿は{rosterDate ? `${rosterDate}時点` : "年に1回ほど新しくなる"}のもので、そのあとに議員になった人や、あとに資金管理団体を指定した人は載っていません。
+        </p>
+      )
+    }
+    <h3 class="small">合計に入れた団体の届出先</h3>
+    <ul class="filed small">
+      {
+        o.filedWith.map((f) => (
+          <li>
+            {filedWithLabel(f, prefName)} <span class="num">{formatNumber(f.count)}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="small sub note">
+      1つひとつの団体の金額と、原本の収支報告書は、<a href={urls.members(chamber)}>議員の一覧</a
+      >から各議員のページで見られます。使った報告書はすべて<a href={`${urls.about("data-sources")}#current-sources`}
+        >データの出典</a
+      >に並べています。
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h" class="card-title">数値の作り方</h2>
+    <p class="small">
+      総務省と都道府県選挙管理委員会が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致した団体だけを、議会レンズが足し合わせました。1件ずつ原本と見比べてはいません。個人の寄附者の名前は扱いません。
+    </p>
+    <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho", "kokkai-giin-kankei-seiji-dantai"]} />
+  </section>
+
+  <SourceList c={c} />
+</EntityPage>
+
+<style>
+  .read {
+    margin: 0;
+    padding-left: 1.3em;
+    display: grid;
+    gap: 6px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .counts {
+    margin: 0;
+    display: grid;
+  }
+  .counts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .counts dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .counts .total {
+    font-weight: 700;
+    border-bottom: none;
+  }
+  h3 {
+    margin-top: 16px;
+  }
+  .filed {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+</style>

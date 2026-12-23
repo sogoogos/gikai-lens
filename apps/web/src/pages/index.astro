@@ -4,7 +4,15 @@ import DissolutionNotice from "../components/DissolutionNotice.astro";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
 import { allChangeDays } from "../lib/changes-view.ts";
-import { currentMembers, dissolutionOf, ds, fundsOf, hasMemberData, shugiin } from "../lib/data.ts";
+import {
+  currentMembers,
+  dissolutionOf,
+  ds,
+  fundsOf,
+  fundsOverviewOf,
+  hasMemberData,
+  shugiin,
+} from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
@@ -61,6 +69,15 @@ const entrances: Entrance[] = [
           href: urls.elections(shugiin),
           title: "選挙から",
           text: "選挙ごとの党派別の当選者数を、回を追って見比べられます。",
+        },
+      ]
+    : []),
+  ...(fundsOverviewOf(shugiin)
+    ? [
+        {
+          href: urls.funds(shugiin),
+          title: "政治資金から",
+          text: "衆議院議員の資金管理団体の収入と支出を、合計した内訳で見られます。",
         },
       ]
     : []),

@@ -12,7 +12,9 @@ import {
   currentPartyMemberships,
   endedAtDissolution,
   type FundsContext,
+  type FundsOverview,
   fundsContext,
+  fundsOverview,
   type MemberFunds,
   memberDate,
   memberFunds,
@@ -130,6 +132,10 @@ export function primaryMembership(personId: string): Membership {
 
 /** 政治資金の欄（決定事項31）：衆議院議員全員がそろうまでは全員「準備中」 */
 export const fundsCtx: FundsContext = fundsContext(ds, refDate);
+
+/** 政治資金の全体のまとめ（決定事項48）。出せない院・準備中は null */
+export const fundsOverviewOf = (chamber: Chamber): FundsOverview | null =>
+  fundsOverview(ds, fundsCtx, chamber, refDate);
 
 /** 議員ページの政治資金の欄に出すもの（議員ページを置く院で決める） */
 export function fundsOf(personId: string): MemberFunds {

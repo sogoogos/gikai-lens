@@ -16,11 +16,19 @@ export interface RelatedOrgs {
   problems: string[];
   /** 人が確かめる（ログに出す） */
   warnings: string[];
+  /** 選挙区が合わない議員に結び付けたもの（違う人に付けたおそれがあるので、夜間の Pull Request の本文に出す） */
+  mismatches: string[];
   /** 団体のある衆議院議員の数 */
   matchedMembers: number;
   /** 使わなかった参議院議員の数 */
   skippedSangiin: number;
 }
+
+/**
+ * 名簿の団体名に書き添えられた代表者の氏名（同じ名前の団体を見分けるための「（代表者 ○○）」）。
+ * 議員本人とは限らない人の氏名なので、データに入れない（編集原則7。決定事項49）
+ */
+const REPRESENTATIVE = /（代表者[^）]*）?/g;
 
 /** 議員・届出先・団体名（照合用にそろえたもの）から付ける ID */
 export function relatedOrgId(
@@ -46,6 +54,7 @@ export function buildRelatedOrgs(input: {
 }): RelatedOrgs {
   const problems: string[] = [];
   const warnings: string[] = [];
+  const mismatches: string[] = [];
   const personById = new Map(input.people.map((p) => [p.id, p]));
   const find = memberFinder(input);
   const orgs: RelatedOrganization[] = [];
@@ -71,7 +80,7 @@ export function buildRelatedOrgs(input: {
     }
     matched.add(ms.personId);
     if (!districtOk)
-      warnings.push(`${where}：${ms.personId} の選挙区（${district?.name ?? "なし"}）と合わない`);
+      mismatches.push(`${where}：${ms.personId} の選挙区（${district?.name ?? "なし"}）と合わない`);
     const personName = personById.get(ms.personId)?.name.value ?? "";
     for (const o of m.orgs) {
       let filedWith: RelatedOrganization["filedWith"] = { kind: "minister" };
@@ -85,16 +94,25 @@ export function buildRelatedOrgs(input: {
       }
       // 外字は、議員の氏名の字で補う。補えなければ「●」のまま入れて、note に書く（まだ画面に出さないので止めない）
       const filled = fillUnreadable(o.name, m.name, personName);
-      const name = filled ?? o.name.replaceAll(UNREADABLE, "●");
-      const note =
+      const listedName = filled ?? o.name.replaceAll(UNREADABLE, "●");
+      const name = listedName.replace(REPRESENTATIVE, "");
+      const unreadable =
         filled === null
           ? "名簿では団体名の一部（●）が外字"
           : filled !== o.name
             ? "名簿では団体名の一部が外字。議員の氏名（衆議院のサイトの表記）の字で補った"
             : null;
+      const note =
+        [
+          unreadable,
+          name !== listedName ? "名簿では団体名に代表者の氏名の書き添えがある（除いた）" : null,
+        ]
+          .filter((x) => x !== null)
+          .join("。") || null;
       if (note) warnings.push(`${where}：団体名「${name}」：${note}`);
       orgs.push({
-        id: relatedOrgId(ms.personId, filedWith, name),
+        // 書き添えを除くと同じ名前になる団体があっても見分けられるように、除く前の名前から付ける
+        id: relatedOrgId(ms.personId, filedWith, listedName),
         personId: ms.personId,
         name,
         filedWith,
@@ -113,5 +131,5 @@ export function buildRelatedOrgs(input: {
   }
   // 議員の番号の順。1人の中は名簿の順（並べ替えは順番を保つ）
   orgs.sort((a, b) => Number(a.personId.slice(1)) - Number(b.personId.slice(1)));
-  return { orgs, problems, warnings, matchedMembers: matched.size, skippedSangiin };
+  return { orgs, problems, warnings, mismatches, matchedMembers: matched.size, skippedSangiin };
 }

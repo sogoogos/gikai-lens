@@ -42,7 +42,7 @@ export const RelatedOrganization = z.strictObject({
   /** 第3号（政策研究団体）での議員の立場：主宰する人・主要な構成員 */
   role: z.enum(["organizer", "member"]).optional(),
   sourceId: SourceId,
-  /** 名簿の団体名に外字があるときなど */
+  /** 名簿の団体名に外字があるとき、代表者の氏名の書き添えを除いたときなど */
   note: z.string().min(1).optional(),
 });
 export type RelatedOrganization = z.infer<typeof RelatedOrganization>;

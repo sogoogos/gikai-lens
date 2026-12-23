@@ -1,15 +1,24 @@
+import { checkIntegrity } from "@gikai-lens/core";
 import type { District, Membership, Person, RelatedOrganization } from "@gikai-lens/schema";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildRelatedOrgsOrKeepPrevious,
   RELATED_ORG_SOURCE_ID,
 } from "../src/build/related-orgs.ts";
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import { buildRelatedOrgs, relatedOrgId } from "../src/normalize/related-orgs.ts";
+import { generateSampleDataset } from "../src/sample/generate.ts";
 import { findFundOrgListLink } from "../src/sources/soumu-fund-orgs.ts";
 import { parseRelatedOrgList, RELATED_ORG_LIST } from "../src/sources/soumu-related-orgs.ts";
 import { type PdfGlyph, type PdfPage, UNREADABLE } from "../src/util/pdf.ts";
 import { tempDir } from "./temp-dir.ts";
+
+// PDF の中身は、テストが決めたページに置きかえる
+const fake = vi.hoisted(() => ({ pages: [] as unknown[] }));
+vi.mock("../src/util/pdf.ts", async (original) => ({
+  ...(await original<typeof import("../src/util/pdf.ts")>()),
+  readPdf: () => fake.pages,
+}));
 
 // 名簿の PDF と同じ並び（表の1行が x の位置1つ、行の中の欄は y の方向）の架空のページ
 const SIZE = 10.2;
@@ -241,6 +250,53 @@ describe("名簿の団体を、衆議院議員に結び付ける", () => {
     expect(r.orgs.every((o) => o.note?.includes("外字"))).toBe(true);
   });
 
+  it("団体名に書き添えられた代表者の氏名は入れない。書き添えだけが違う2つの団体は、別の団体のまま", () => {
+    const r = build([
+      listed("架空一郎", [
+        row("架空後援会（代表者　見本次郎）"),
+        row("架空後援会（代表者：見本三郎）"),
+        row("架空会（架空一郎と歩む会）"),
+      ]),
+    ]);
+    expect(r.problems).toEqual([]);
+    expect(r.orgs.map((o) => o.name)).toEqual([
+      "架空後援会",
+      "架空後援会",
+      "架空会（架空一郎と歩む会）",
+    ]);
+    expect(new Set(r.orgs.map((o) => o.id)).size).toBe(3);
+    expect(JSON.stringify(r)).not.toContain("見本");
+  });
+
+  it("政策研究団体での立場（主宰・構成員）を残す", () => {
+    const r = build([
+      listed("架空一郎", [
+        { ...row("架空研究会"), categories: ["3" as const], role: "member" as const },
+      ] as never),
+    ]);
+    expect(r.orgs[0]).toMatchObject({ categories: ["3"], role: "member" });
+  });
+
+  it("1人に決まらない（同じ名前の議員が2人いて、選挙区でも決まらない）ときは、どちらにも付けない", () => {
+    const r = buildRelatedOrgs({
+      members: [listed("架空一郎", [row("架空会")])],
+      people: [person("m1", "架空 一郎"), person("m2", "架空 一郎")],
+      memberships: [membership("m1"), membership("m2")],
+      districts,
+      sourceId: "src-x",
+    });
+    expect(r.orgs).toEqual([]);
+    expect(r.warnings.join("\n")).toContain("2人当たる");
+  });
+
+  it("1人の議員に名簿の2人が当たったら止める。選挙区が合わない結び付けは知らせる", () => {
+    const twice = build([listed("架空一郎", [row("甲会")]), listed("架空　一郎", [row("乙会")])]);
+    expect(twice.problems.join("\n")).toContain("名簿の2人が当たった");
+    const other = build([{ ...listed("架空一郎", [row("架空会")]), district: "架空９" }]);
+    expect(other.orgs).toHaveLength(1);
+    expect(other.mismatches).toHaveLength(1);
+  });
+
   it("届出先と名前が同じ団体が1人に2つあれば止める。届出先が違えば別の団体", () => {
     expect(build([listed("架空一郎", [row("架空会"), row("架空会")])]).problems).toHaveLength(1);
   });
@@ -290,5 +346,70 @@ describe("名簿の取り込みに失敗したとき", () => {
     expect(out.sources).toEqual([source]);
     expect(out.fallback).toContain("国会議員関係政治団体の一覧");
     expect(out.notes).toEqual([out.fallback]);
+  });
+
+  /** 名簿のページと PDF（中身は fake.pages）が取れたとき */
+  const run = async (pages: PdfPage[], prevIds: string[], district = 1) => {
+    fake.pages = pages;
+    const html = `<meta charset="utf-8"><a href="/main_content/3.pdf">令和8年3月31日時点における現職国会議員に係る国会議員関係政治団体</a>`;
+    return buildRelatedOrgsOrKeepPrevious(
+      new PoliteFetcher({
+        minIntervalMs: 0,
+        retries: 0,
+        fetchImpl: (async (u: string | URL | Request) =>
+          new Response(String(u).endsWith(".pdf") ? "%PDF-1.4" : html)) as typeof fetch,
+      }),
+      await tempDir("related-orgs-"),
+      {
+        people: [person("m1", "架空 一郎")],
+        memberships: [membership("m1")],
+        districts: [{ ...districts[0], number: district }] as District[],
+      },
+      { orgs: prevIds.map(prevOrg), sources: [] },
+    );
+  };
+
+  it("読めたら新しいデータにする。選挙区が合わない結び付けは、Pull Request の本文に出す", async () => {
+    const ok = await run([notes("３", "５"), table], ["m1"]);
+    expect(ok.fallback).toBeNull();
+    expect(ok.orgs).toHaveLength(5);
+    expect(ok.sources.map((s) => s.id)).toEqual([RELATED_ORG_SOURCE_ID]);
+    expect(ok.notes).toEqual([]);
+    const other = await run([notes("３", "５"), table], ["m1"], 9);
+    expect(other.notes.join("\n")).toContain("選挙区");
+  });
+
+  it("団体の数が名簿に書かれた数と合わないとき・議員が半分より少なくなったときは、前回のまま", async () => {
+    const wrong = await run([notes("３", "６"), table], ["m1"]);
+    expect(wrong.orgs.map((o) => o.name)).toEqual(["前の会"]);
+    expect(wrong.fallback).toContain("と合わない");
+    const fewer = await run([notes("３", "５"), table], ["m1", "m2", "m3"]);
+    expect(fewer.orgs.map((o) => o.name)).toEqual(["前の会"]);
+    expect(fewer.fallback).toContain("3人から 1人に減った");
+  });
+});
+
+describe("整合性の検証", () => {
+  it("いない人・ない都道府県の団体と、立場のない政策研究団体を見つける", () => {
+    const base = generateSampleDataset();
+    const org = (id: string, over: Partial<RelatedOrganization>): RelatedOrganization => ({
+      id,
+      personId: base.people[0]?.id ?? "",
+      name: "架空会",
+      filedWith: { kind: "minister" },
+      categories: ["2"],
+      sourceId: base.sources[0]?.id ?? "",
+      ...over,
+    });
+    const check = (o: RelatedOrganization) =>
+      JSON.stringify(
+        checkIntegrity({ ...base, relatedOrganizations: [o] }, base.manifest.generatedAt),
+      ).includes(o.id);
+    expect(check(org("related-org-ok", {}))).toBe(false);
+    expect(check(org("related-org-a", { personId: "m99999" }))).toBe(true);
+    expect(check(org("related-org-b", { filedWith: { kind: "prefecture", prefCode: "99" } }))).toBe(
+      true,
+    );
+    expect(check(org("related-org-c", { categories: ["3"] }))).toBe(true);
   });
 });

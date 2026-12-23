@@ -5,6 +5,7 @@ import {
   currentMembers,
   dissolutionOf,
   ds,
+  fundsOverviewOf,
   hasMemberData,
   partyDataPending,
   seatTotal,
@@ -39,6 +40,7 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
             <p class="links">
               {hasMemberData(c) && <a href={urls.members(c)}>議員の一覧</a>}
               {electionsOf(c).length > 0 && <a href={urls.elections(c)}>選挙の結果</a>}
+              {fundsOverviewOf(c) && <a href={urls.funds(c)}>政治資金のまとめ</a>}
             </p>
           </li>
         ))
