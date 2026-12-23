@@ -770,7 +770,7 @@ describe("報告書が差し替わっていないかの確かめ", () => {
 
   it("同じ PDF なら何も知らせない。違えば、PDF の URL を出さずに知らせる", async () => {
     const same = await check(report("m1", 2025, sha256(BODY)), found);
-    expect(same).toEqual([{ personId: "m1", year: 2025, kind: "same" }]);
+    expect(same).toEqual([{ orgId: "fund-org-m1", personId: "m1", year: 2025, kind: "same" }]);
     expect(recheckNotes(same, orgs, () => "架空 一郎")).toEqual([]);
     expect(rereadRequests(same, orgs, () => null)).toEqual([]);
     const changed = await check(report("m1", 2025, "0".repeat(64)), {
@@ -810,7 +810,13 @@ describe("報告書が差し替わっていないかの確かめ", () => {
   });
 
   it("読み直しの頼みは、届出先と公表の回ごとにまとめる", () => {
-    const changed = (personId: string, year: number, change: RecheckChange = "replaced") => ({
+    const changed = (
+      personId: string,
+      year: number,
+      change: RecheckChange = "replaced",
+      orgId = `fund-org-${personId}`,
+    ) => ({
+      orgId,
       personId,
       year,
       kind: "changed" as const,
@@ -819,18 +825,45 @@ describe("報告書が差し替わっていないかの確かめ", () => {
     });
     expect(
       rereadRequests(
-        [changed("m1", 2025), changed("m2", 2025, "unresolved"), changed("m1", 2026, "listed")],
-        orgs,
+        [
+          changed("m1", 2025),
+          changed("m2", 2025, "unresolved"),
+          changed("m1", 2026, "listed"),
+          changed("m1", 2025, "moved", "related-org-m1-a"),
+        ],
+        {
+          politicalOrganizations: [
+            ...orgs.politicalOrganizations,
+            { ...orgOf("m1", "13"), id: "related-org-m1-a" },
+          ],
+        },
         (y) => `SS${y + 1}1127`,
       ),
     ).toEqual([
-      { office: "prefecture", edition: "2025", items: [{ personId: "m1", change: "replaced" }] },
+      {
+        office: "prefecture",
+        edition: "2025",
+        related: false,
+        items: [{ personId: "m1", change: "replaced" }],
+      },
       {
         office: "minister",
         edition: "SS20261127",
+        related: false,
         items: [{ personId: "m2", change: "unresolved" }],
       },
-      { office: "prefecture", edition: "2026", items: [{ personId: "m1", change: "listed" }] },
+      {
+        office: "prefecture",
+        edition: "2026",
+        related: false,
+        items: [{ personId: "m1", change: "listed" }],
+      },
+      {
+        office: "prefecture",
+        edition: "2025",
+        related: true,
+        items: [{ personId: "m1", change: "moved" }],
+      },
     ]);
   });
 

@@ -318,6 +318,22 @@ describe("都道府県の届出先", () => {
     expect(related.fetched).toEqual([PAGE, OTHER]);
   });
 
+  it("別の人の団体と確かめた報告書（rejects）は、その団体の報告書とみない。ほかの団体には影響しない", async () => {
+    const reject = (orgName: string) =>
+      open([
+        site({
+          years: {
+            2025: {
+              pages: [{ url: PAGE }],
+              rejects: [{ org: orgName, pdf: "https://a.example/1.pdf", reason: "別の人の団体" }],
+            },
+          },
+        }),
+      ]).office.locate(org("架空会"), "架空 一郎");
+    expect((await reject("架空会")).kind).toBe("unresolved");
+    expect((await reject("見本の会")).kind).toBe("found");
+  });
+
   it("報告書の PDF と出典を返す。一覧のページは1回だけ取得する", async () => {
     const { office, fetched } = open([site()]);
     const r = await office.locate(org("架空会"), "架空 一郎");

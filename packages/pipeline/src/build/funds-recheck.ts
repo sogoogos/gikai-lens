@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import type { Dataset, FundReport, PoliticalOrganization } from "@gikai-lens/schema";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { errorDetail, type FundsOffice, type LocatedReport } from "./funds.ts";
+import { isRelatedOrgId } from "./related-funds.ts";
 
 /** 全部の報告書を、この日数で1回りする */
 export const RECHECK_DAYS = 30;
@@ -20,7 +21,7 @@ export const RECHECK_DAYS = 30;
  */
 export type RecheckChange = "replaced" | "unresolved" | "listed" | "moved";
 
-export type RecheckResult = { personId: string; year: number } & (
+export type RecheckResult = { orgId: string; personId: string; year: number } & (
   | { kind: "same" }
   | { kind: "changed"; change: RecheckChange; detail: string }
   | { kind: "failed"; detail: string }
@@ -83,7 +84,7 @@ export async function recheckFundReports(
 ): Promise<RecheckResult[]> {
   const out: RecheckResult[] = [];
   for (const { org, report } of targets) {
-    const of = { personId: org.personId, year: report.year };
+    const of = { orgId: org.id, personId: org.personId, year: report.year };
     if (args.timeUp?.()) {
       out.push({ ...of, kind: "failed", detail: "時間が足りず、確かめていない" });
       continue;
@@ -143,6 +144,8 @@ export interface RereadRequest {
   office: "minister" | "prefecture";
   /** minister は定期公表の回（SS20261127）、prefecture は年分（2025） */
   edition: string;
+  /** 資金管理団体ではなく、ほかの国会議員関係政治団体（読み直すときに --related を付ける） */
+  related: boolean;
   items: { personId: string; change: RecheckChange }[];
 }
 
@@ -152,14 +155,15 @@ export function rereadRequests(
   /** その年分を読んだときの、総務省の定期公表の回 */
   publicationOf: (year: number) => string | null,
 ): RereadRequest[] {
-  const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.personId, o]));
+  const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.id, o]));
   const out = new Map<string, RereadRequest>();
   for (const r of results) {
-    const office = orgOf.get(r.personId)?.filedWith.kind;
+    const office = orgOf.get(r.orgId)?.filedWith.kind;
     if (r.kind !== "changed" || !office) continue;
     const edition = office === "minister" ? (publicationOf(r.year) ?? "") : String(r.year);
-    const key = `${office} ${edition}`;
-    const request = out.get(key) ?? { office, edition, items: [] };
+    const related = isRelatedOrgId(r.orgId);
+    const key = `${office} ${edition} ${related}`;
+    const request = out.get(key) ?? { office, edition, related, items: [] };
     request.items.push({ personId: r.personId, change: r.change });
     out.set(key, request);
   }
@@ -172,9 +176,9 @@ export function recheckNotes(
   ds: Pick<Dataset, "politicalOrganizations">,
   personName: (personId: string) => string,
 ): string[] {
-  const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.personId, o]));
+  const orgOf = new Map(ds.politicalOrganizations.map((o) => [o.id, o]));
   const who = (r: RecheckResult & { detail: string }) =>
-    `${personName(r.personId)}（${r.personId}）・${orgOf.get(r.personId)?.name}（${r.year}年分）：${r.detail}`;
+    `${personName(r.personId)}（${r.personId}）・${orgOf.get(r.orgId)?.name}（${r.year}年分）：${r.detail}`;
   const changed = results.flatMap((r) => (r.kind === "changed" ? [who(r)] : []));
   const failed = results.flatMap((r) => (r.kind === "failed" ? [who(r)] : []));
   return [
