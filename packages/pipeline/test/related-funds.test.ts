@@ -19,6 +19,7 @@ import {
 import { PoliteFetcher } from "../src/fetch/http.ts";
 import type { GridResult } from "../src/funds/grid.ts";
 import { generateSampleDataset } from "../src/sample/generate.ts";
+import { similarOrgNames } from "../src/sources/pref-funds.ts";
 
 vi.mock("../src/funds/ocr.ts", async (original) => ({
   ...(await original<typeof import("../src/funds/ocr.ts")>()),
@@ -108,21 +109,50 @@ describe("読む団体のまとめ方", () => {
   });
 });
 
+describe("名簿どうしで名前が違う団体", () => {
+  it("登録した議員の、その名前の団体だけを、資金管理団体と同じとみる", () => {
+    const own = (personId: string) => ({
+      id: `fund-org-${personId}`,
+      personId,
+      kind: "fund-management" as const,
+      name: "別の書き方の会",
+      filedWith: TOKYO,
+      sourceId: SOURCE_ID,
+    });
+    const ids = relatedFundTargets({
+      relatedOrganizations: [
+        row("m5", "周平懇和会", "aaaa"),
+        row("m5", "架空会", "bbbb"),
+        row("m6", "周平懇和会", "aaaa"),
+      ],
+      politicalOrganizations: [own("m5"), own("m6")],
+    }).map((t) => t.id);
+    expect(ids).toEqual(["related-org-m5-bbbb", "related-org-m6-aaaa"]);
+  });
+});
+
 describe("取り違えの確かめ", () => {
-  it("政党の支部と、議員の氏名の字が入った団体は、名前で決めてよい", () => {
-    expect(nameIdentifies("架空党東京都第一選挙区支部", "架空 太郎")).toBe(true);
-    expect(nameIdentifies("見本太郎後援会", "見本 太郎")).toBe(true);
-    expect(nameIdentifies("太郎と歩む会", "見本 太郎")).toBe(true);
-    expect(nameIdentifies("青空会", "見本 太郎")).toBe(false);
+  it("政党の支部と、氏名の全部が入った団体だけを、名前で決める", () => {
+    const by = (org: string, person = "見本 太郎") => nameIdentifies(org, person);
+    expect(by("架空党東京都第一選挙区支部")).toBe("full");
+    expect(by("見本太郎後援会")).toBe("full");
+    expect(by("見本会")).toBe("part");
+    expect(by("太郎と歩む会")).toBe("part");
+    expect(by("青空会")).toBe("none");
+    // 姓と名のつなぎ目の2字・姓や名の一部・1字の姓は数えない
+    expect(by("本太会")).toBe("none");
+    expect(by("見晴らし会")).toBe("none");
+    expect(by("林間会", "林 一郎")).toBe("none");
   });
 
-  it("表紙の氏名：4字以上は1字までの違いを許し、3字以下は許さない。姓と名が離れていてもよい", () => {
-    expect(coverNames("代表者の氏名見本太郎", "見本 太郎")).toBe(true);
-    expect(coverNames("代表者の氏名見木太郎", "見本 太郎")).toBe(true);
-    expect(coverNames("代表者の氏名見木大郎", "見本 太郎")).toBe(false);
-    expect(coverNames("氏名林一都", "林 一郎")).toBe(false);
-    expect(coverNames("姓見本ふりがな名太郎", "見本 太郎")).toBe(true);
-    expect(coverNames("", "見本 太郎")).toBe(false);
+  it("表紙の氏名：1字違い（4字以上）は near。姓と名が離れていてよいのは、どちらも2字以上のとき", () => {
+    expect(coverNames("代表者の氏名見本太郎", "見本 太郎")).toBe("exact");
+    expect(coverNames("姓見本ふりがな名太郎", "見本 太郎")).toBe("exact");
+    expect(coverNames("代表者の氏名見木太郎", "見本 太郎")).toBe("near");
+    expect(coverNames("代表者の氏名見木大郎", "見本 太郎")).toBe("none");
+    expect(coverNames("氏名林一都", "林 一郎")).toBe("none");
+    expect(coverNames("見本次郎代表者の誠", "見本 誠")).toBe("none");
+    expect(coverNames("", "見本 太郎")).toBe("none");
   });
 
   it("一般的な名前の都道府県の団体だけ、表紙を読む。見つかるまで読み方を変え、道具が落ちても続ける", async () => {
@@ -148,8 +178,17 @@ describe("取り違えの確かめ", () => {
       );
     };
     const none: CoverReader = async () => "別の人";
-    expect(await run({}, none)).toContain("表紙に議員の氏名を確かめられない");
+    expect(await run({}, none)).toEqual({
+      stop: expect.stringContaining("表紙に議員の氏名を確かめられない"),
+    });
     expect(looks).toBe(4);
+    // 1字違いと、姓か名だけの団体名は、読むが人が確かめる
+    expect(await run({}, async () => "見木太郎")).toEqual({
+      caution: expect.stringContaining("1字違って"),
+    });
+    expect(await run({ name: "見本会" }, none)).toEqual({
+      caution: expect.stringContaining("姓か名だけ"),
+    });
     const second: CoverReader = async (_p, _d, dpi) => {
       if (dpi === 200) throw new Error("落ちた");
       return "見本太郎";
@@ -179,7 +218,12 @@ describe("読み取り", () => {
   });
   const run = async (
     ds: Dataset,
-    opts: { body?: (url: string) => string; cover?: string; locate?: FundsOffice["locate"] } = {},
+    opts: {
+      body?: (url: string) => string;
+      cover?: string;
+      locate?: FundsOffice["locate"];
+      retryNotFound?: boolean;
+    } = {},
   ) => {
     const fetched: string[] = [];
     const result = await buildRelatedFundReports(
@@ -208,6 +252,7 @@ describe("読み取り", () => {
         },
         today: "2026-12-23",
         client: null,
+        retryNotFound: opts.retryNotFound ?? false,
       },
       async () => opts.cover ?? "",
     );
@@ -251,6 +296,13 @@ describe("読み取り", () => {
     expect((await run(ds, { cover: nameOf(a) })).reports).toHaveLength(1);
   });
 
+  it("人が確かめるものは、読んで記録し、理由を残す", async () => {
+    const person = nameOf(a).split(/[\s　]+/)[0] ?? "";
+    const r = await run(withOrgs([row(a, `${person}会`, "aaaa")]), { cover: "別の人" });
+    expect(r.reports).toHaveLength(1);
+    expect(r.logs[0]?.caution).toContain("姓か名だけ");
+  });
+
   it("同じ議員の2つの団体が同じ PDF なら、その2つだけを取り下げる", async () => {
     const ds = withOrgs([
       row(a, "架空党第一支部", "aaaa"),
@@ -271,7 +323,7 @@ describe("読み取り", () => {
           minIntervalMs: 0,
           fetchImpl: (async () =>
             new Response(
-              '<meta charset="utf-8"><h1>一覧</h1><a href="/1.pdf">ほかの会</a>',
+              '<meta charset="utf-8"><h1>一覧</h1><a href="/1.pdf">架空党代一支部</a>',
             )) as unknown as typeof fetch,
         }),
         repoRoot: dir,
@@ -294,12 +346,34 @@ describe("読み取り", () => {
         ["not-found", "src-related-pref-fund-reports-2025-13"],
         ["not-found", "src-related-pref-fund-reports-2025-13"],
       ]);
-      expect(r.reports[0]?.note).toContain("確かめた1ページ");
+      expect(r.reports[0]?.note).toContain("登録した1ページ");
+      expect(r.reports[0]?.note).not.toContain("架空党代一支部");
+      expect(r.logs[0]?.detail).toContain("似た名前：「架空党代一支部」");
       const merged = { ...ds, ...mergeRelatedFundReports(ds, r) };
       expect(merged.sources.filter((s) => s.id.startsWith("src-related-"))).toHaveLength(1);
+      // 記録があれば飛ばし、retryNotFound のときだけ探し直す
+      expect((await run(merged)).logs.map((l) => l.status)).toEqual(["skipped", "skipped"]);
+      const again = await run(merged, { retryNotFound: true });
+      expect(again.logs.map((l) => l.status)).toEqual(["mismatch", "mismatch"]);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("似た名前", () => {
+  it("2字までの違いと、含む名前を出す。番号だけ違う支部と、離れた名前は出さない", () => {
+    const of = (org: string, ...labels: string[]) =>
+      similarOrgNames(
+        labels.map((label) => ({ label })),
+        org,
+      );
+    expect(of("見本太郎後援会", "見本太朗後援会", "見本太郎後援会連合会", "青空会")).toEqual([
+      "見本太朗後援会",
+      "見本太郎後援会連合会",
+    ]);
+    expect(of("架空党第一支部", "架空党第二支部", "架空党第十支部")).toEqual([]);
+    expect(of("青空会", "青雲会", "赤道会")).toEqual(["青雲会"]);
   });
 });
 

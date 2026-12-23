@@ -15,6 +15,7 @@
  * 読んだ回（SS20261127・pref-2025）は --publication-out のファイルに書く。ワークフローが Pull Request の題に使う
  * --dry-run：Claude に送らず、ページの見分けと帯の確かめだけを行う（何も書かない）
  * --retry-mismatch：同じ年分の結果が「合わない」ものだけ読み直す（--redo は、結果があるものをすべて読み直す）
+ * --retry-not-found：同じ年分の結果が「見つからない」ものも探し直す（一覧のページや picks を足したとき。ほかの団体は読み直さない）
  * --model：読み取りのモデル。ふだんは haiku。手書きの訂正などで「合わない」ものを読み直すときに sonnet を選べる（費用は約20倍）
  * --manual-dir：自動の取得を受け付けない届出先（sources/pref-funds.ts の PREF_FUNDS_BLOCKED。愛知県・岩手県）の報告書を、
  *   運営者がブラウザで開いて保存したフォルダ。「議員の ID.pdf」を読み、結果（合った・合わない）を書き出したら、そのファイルを消す
@@ -73,6 +74,7 @@ const { values: args } = parseArgs({
     model: { type: "string", default: "haiku" },
     "manual-dir": { type: "string" },
     related: { type: "boolean", default: false },
+    "retry-not-found": { type: "boolean", default: false },
   },
 });
 if (!Object.hasOwn(FUNDS_MODELS, args.model))
@@ -150,6 +152,7 @@ const context: Omit<FundsContext, "verify"> = {
   redo: args.redo,
   retryMismatch: args["retry-mismatch"],
   ...(manualDir ? { retryNotCollected: true } : {}),
+  retryNotFound: args["retry-not-found"],
 };
 
 // 今回の結果で置き換え、使われなくなった報告書の出典を除く
@@ -265,7 +268,7 @@ function reportMarkdown(r: typeof result, notice: string): string {
       : []),
     `- 照合が合った：${by("ok").length}`,
     `- 合わない・読めない（数値は載せない。人が確かめる）：${by("mismatch").length}`,
-    `- 一覧に報告書がない：${by("not-found").length}`,
+    `- 名前の合う報告書を見つけられなかった（報告書を出していないという意味ではない。名前の書き方の違いや、登録していないページに載っていることがある）：${by("not-found").length}`,
     ...(by("not-collected").length > 0
       ? [`- サイトが自動の取得を断っているので取り込まない：${by("not-collected").length}`]
       : []),
@@ -292,6 +295,19 @@ function reportMarkdown(r: typeof result, notice: string): string {
       "",
     );
   }
+  const cautions = r.logs.filter((l) => l.caution);
+  if (cautions.length > 0)
+    lines.push(
+      "### その議員の団体の報告書かを、表紙で確かめてほしいもの",
+      "",
+      "読み取りはしました。別の人の団体の報告書なら、マージせずに知らせてください。",
+      "",
+      ...cautions.map(
+        (l) =>
+          `- **${l.personName}（${l.personId}）・${l.orgName}（${filedWithText(l)}）**：${l.status}。${l.caution}`,
+      ),
+      "",
+    );
   const others = r.logs.filter((l) => !["ok", "skipped"].includes(l.status));
   if (others.length > 0) {
     lines.push("### 確かめてほしいもの", "");

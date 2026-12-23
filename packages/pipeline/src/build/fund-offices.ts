@@ -16,6 +16,7 @@ import {
   type PrefFundsSite,
   type PrefFundsYear,
   parsePrefFundsPage,
+  similarOrgNames,
 } from "../sources/pref-funds.ts";
 import { decodePage } from "../sources/soumu-election.ts";
 import { normalizeName } from "../sources/soumu-fund-orgs.ts";
@@ -270,6 +271,7 @@ export function prefectureOffice(args: {
         const known = entry.notListed?.find((n) => n.org === org.name);
         // ほかの国会議員関係政治団体は数が多いので、1つずつ登録せずに「見つからない」と記録する（Pull Request に一覧を書く）
         const pages = pagesOf(entry);
+        const similar = args.related && !known ? similarOrgNames(rows, org.name) : [];
         if (!known && args.related && pages[0])
           return {
             kind: "absent",
@@ -280,7 +282,10 @@ export function prefectureOffice(args: {
               title: `${publisher}の収支報告書の公表の一覧（${yearText}）`,
               retrievedAt: args.today,
             }),
-            note: `${publisher}の${yearText}の公表の一覧（確かめた${pages.length}ページ）に、この団体の報告書が見つからない`,
+            note: `${publisher}の${yearText}の公表の一覧（登録した${pages.length}ページ）で、名前の合う報告書を見つけられなかった`,
+            ...(similar.length > 0
+              ? { hint: `似た名前：${similar.map((n) => `「${n}」`).join("、")}` }
+              : {}),
           };
         if (!known)
           return {

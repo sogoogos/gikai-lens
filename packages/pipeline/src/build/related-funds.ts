@@ -22,6 +22,7 @@ import {
   type FundsContext,
   type FundsOffice,
   type FundsResult,
+  type Verified,
 } from "./funds.ts";
 
 /** 出典の ID のはじめ（資金管理団体の報告書の出典と分ける） */
@@ -50,28 +51,41 @@ function relatedOffice(office: FundsOffice): FundsOffice {
   };
 }
 
+const nameParts = (personName: string) =>
+  personName
+    .split(/[\s　]+/)
+    .map(comparableName)
+    .filter((p) => p.length > 0);
+
 /**
- * 団体名だけで決めてよいか：政党の支部か、名前に議員の氏名の字（続いた2字）が入っている団体。
- * ほか（「○○会」のような一般的な名前）は、同じ届出先に同じ名前の別の団体があるかもしれない
+ * 団体名から、その議員の団体と分かるか。
+ *   full：政党の支部か、氏名の全部が入っている
+ *   part：姓か名（2字以上）だけが入っている（同じ姓の別の人の団体かもしれない）
+ *   none：入っていない（「○○会」のような一般的な名前。同じ届出先に、同じ名前の別の団体があるかもしれない）
  */
-export function nameIdentifies(orgName: string, personName: string): boolean {
-  if (/支部(?:連合会)?$/.test(orgName)) return true;
+export function nameIdentifies(orgName: string, personName: string): "full" | "part" | "none" {
+  if (/支部(?:連合会)?$/.test(orgName)) return "full";
   const org = comparableName(orgName.normalize("NFKC"));
-  const person = [...comparableName(personName)];
-  return person.some((c, i) => i + 1 < person.length && org.includes(`${c}${person[i + 1]}`));
+  if (org.includes(comparableName(personName))) return "full";
+  return nameParts(personName).some((p) => [...p].length >= 2 && org.includes(p)) ? "part" : "none";
 }
 
-/** 表紙の文字に、議員の氏名があるか。4字以上の氏名は、1字までの読み違いを許す */
-export function coverNames(text: string, personName: string): boolean {
-  const t = [...comparableName(text)];
-  const n = [...comparableName(personName)];
-  const allowed = n.length >= 4 ? 1 : 0;
-  for (let i = 0; i + n.length <= t.length; i++)
-    if (n.filter((c, j) => t[i + j] !== c).length <= allowed) return true;
-  // 氏名の欄は、姓と名が離れて読まれることがある
-  const parts = personName.split(/[\s　]+/).map(comparableName);
-  const whole = t.join("");
-  return parts.length === 2 && parts.every((p) => p.length > 0 && whole.includes(p));
+/**
+ * 表紙の文字に、議員の氏名があるか。
+ *   exact：氏名がそのままある。姓と名が離れて読まれたときは、どちらも2字以上で、両方あればよい
+ *   near：4字以上の氏名で、1字だけ違う（読み違いか、親子などの別の人。人が確かめる）
+ */
+export function coverNames(text: string, personName: string): "exact" | "near" | "none" {
+  const t = comparableName(text);
+  const name = comparableName(personName);
+  if (name && t.includes(name)) return "exact";
+  const parts = nameParts(personName);
+  if (parts.length === 2 && parts.every((p) => [...p].length >= 2 && t.includes(p))) return "exact";
+  const [chars, n] = [[...t], [...name]];
+  if (n.length < 4) return "none";
+  for (let i = 0; i + n.length <= chars.length; i++)
+    if (n.filter((c, j) => chars[i + j] !== c).length === 1) return "near";
+  return "none";
 }
 
 /** 表紙を読む解像度と分け方。氏名が見つかるまで順に試す */
@@ -90,7 +104,10 @@ const readCover: CoverReader = async (pdf, dir, dpi, psm) => {
   return (await ocr(png, psm)).lines.map((l) => l.text).join("");
 };
 
-/** 読む前の確かめ。だめならその理由（Claude には送らず、数値も記録しない） */
+/**
+ * 読む前の確かめ。stop なら読まない（Claude には送らず、記録もしない）。
+ * caution なら読むが、Pull Request に書いて人が確かめる
+ */
 export async function checkCover(
   args: {
     target: Pick<RelatedFundTarget, "group" | "name" | "filedWith">;
@@ -100,17 +117,25 @@ export async function checkCover(
     dir: string;
   },
   read: CoverReader = readCover,
-): Promise<string | null> {
+): Promise<Verified | null> {
   const { target, personName, hit } = args;
   // 総務省の一覧は議員の氏名でも照合している。政策研究団体は議員1人の団体ではない。運営者が確かめたものは確かめ直さない
   if (target.filedWith.kind === "minister" || target.group || hit.picked) return null;
-  if (nameIdentifies(target.name, personName)) return null;
+  const byName = nameIdentifies(target.name, personName);
+  if (byName === "full") return null;
+  let near = false;
   for (const [dpi, psm] of COVER_LOOKS) {
     // 1つの読み方で道具が落ちても、次の読み方で試す
-    const text = await read(args.pdf, args.dir, dpi, psm).catch(() => "");
-    if (coverNames(text, personName)) return null;
+    const seen = coverNames(await read(args.pdf, args.dir, dpi, psm).catch(() => ""), personName);
+    if (seen === "exact") return null;
+    near ||= seen === "near";
   }
-  return "報告書の表紙に議員の氏名を確かめられない（同じ名前の別の団体かもしれない。人が報告書を見て、合っていれば sources/pref-funds.ts の picks に足す）";
+  if (near) return { caution: "表紙の氏名が、議員の氏名と1字違って読めた" };
+  if (byName === "part")
+    return { caution: "団体名に姓か名だけが入っていて、表紙に議員の氏名を確かめられなかった" };
+  return {
+    stop: "報告書の表紙に議員の氏名を確かめられない（同じ名前の別の団体かもしれない。人が報告書を見て、合っていれば sources/pref-funds.ts の picks に足す）",
+  };
 }
 
 export interface RelatedFundsResult extends Omit<FundsResult, "reports"> {
