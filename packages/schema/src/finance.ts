@@ -29,7 +29,7 @@ export type PoliticalOrganization = z.infer<typeof PoliticalOrganization>;
  * 議員に関係する国会議員関係政治団体（政党の支部・後援会・政策研究団体など。資金管理団体も入る。決定事項49）。
  * 出典は総務省の政治団体名簿（現職国会議員に係る国会議員関係政治団体の一覧）。1行が、議員1人と団体1つの組。
  * 複数の議員が構成員になっている政策研究団体は、議員ごとに1行ずつある。
- * 画面にはまだ出さない（収支報告書を読んで、数値と一緒に出すまで）
+ * 画面には、収支報告書の数値と一緒に出す（manifest の relatedFundsPublishedYears に記録するまでは出さない。決定事項52）
  */
 export const RelatedOrganization = z.strictObject({
   /** 議員・届出先・団体名から付ける（名簿が新しくなっても、この3つが同じなら変わらない） */

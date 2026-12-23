@@ -44,6 +44,11 @@ export const Manifest = z.strictObject({
    * 増えた団体の議員だけを「まだ読み取っていない」とする
    */
   fundsPublishedYears: z.array(z.int().min(1989)).optional(),
+  /**
+   * ほかの国会議員関係政治団体（政党の支部・後援会など）の数値を議員ページに出した年分（決定事項50・52）。
+   * 読み取りが一通り終わってから、運営者が Pull Request で足す。夜間の取り込みは引き継ぐ
+   */
+  relatedFundsPublishedYears: z.array(z.int().min(1989)).optional(),
 });
 export type Manifest = z.infer<typeof Manifest>;
 
@@ -83,11 +88,11 @@ export type Dataset = {
   speechStats: SpeechStats[];
   /** 議員の政治団体（いまは資金管理団体だけ。ファイルがないときは空） */
   politicalOrganizations: PoliticalOrganization[];
-  /** 議員に関係する国会議員関係政治団体（画面にはまだ出さない。ファイルがないときは空。決定事項49） */
+  /** 議員に関係する国会議員関係政治団体（ファイルがないときは空。決定事項49） */
   relatedOrganizations: RelatedOrganization[];
   /** 資金管理団体の収支報告書の読み取り結果（ファイルがないときは空。決定事項31） */
   fundReports: FundReport[];
-  /** ほかの国会議員関係政治団体の収支報告書の読み取り結果（画面にはまだ出さない。ファイルがないときは空。決定事項50・51） */
+  /** ほかの国会議員関係政治団体の収支報告書の読み取り結果（ファイルがないときは空。決定事項50・51） */
   relatedFundReports: RelatedFundReport[];
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];

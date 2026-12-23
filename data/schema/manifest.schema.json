@@ -35,6 +35,14 @@
         "minimum": 1989,
         "maximum": 9007199254740991
       }
+    },
+    "relatedFundsPublishedYears": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1989,
+        "maximum": 9007199254740991
+      }
     }
   },
   "required": [

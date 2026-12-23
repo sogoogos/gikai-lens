@@ -133,6 +133,8 @@ export function sameContent(a: Source, b: Source): boolean {
  * 参議院の議員のデータは、日本時間の夜間に始まった取り込みで初めて入る（決定事項32）
  */
 export function manifestDescription(args: {
+  /** ほかの国会議員関係政治団体を議員ページに出しているか（決定事項52） */
+  relatedFundsShown?: boolean;
   elections?: Partial<Pick<Dataset, "candidateResults">>;
   members?: {
     memberships: Membership[];
@@ -145,6 +147,7 @@ export function manifestDescription(args: {
   };
 }): string {
   const m = args.members;
+  const notShown = args.relatedFundsShown ? "" : "（サイトにはまだ出していない）";
   const hasSangiin = (m?.memberships ?? []).some((x) => x.chamberId === CHAMBER_IDS.sangiin);
   const roles = "役職（議長・副議長、委員会の役職、内閣の役職）";
   // 政党の役職は、党の代表者だけを載せる（決定事項29・33）
@@ -159,15 +162,13 @@ export function manifestDescription(args: {
     ...((m?.speechStats ?? []).length > 0 ? ["国会での発言件数"] : []),
     ...((m?.politicalOrganizations ?? []).length > 0 ? ["議員の資金管理団体"] : []),
     ...((m?.relatedOrganizations ?? []).length > 0
-      ? ["議員に関係する国会議員関係政治団体（サイトにはまだ出していない）"]
+      ? [`議員に関係する国会議員関係政治団体${notShown}`]
       : []),
     ...((m?.fundReports ?? []).length > 0
       ? ["資金管理団体の収支報告書から読み取った区分ごとの合計"]
       : []),
     ...((m?.relatedFundReports ?? []).length > 0
-      ? [
-          "ほかの国会議員関係政治団体の収支報告書から読み取った区分ごとの合計（サイトにはまだ出していない）",
-        ]
+      ? [`ほかの国会議員関係政治団体の収支報告書から読み取った区分ごとの合計${notShown}`]
       : []),
     ...((m?.parties ?? []).length > 0
       ? ["政党と政党への所属（政党の公式サイトの所属国会議員の一覧）"]
@@ -185,6 +186,7 @@ export function manifestDescription(args: {
 }
 
 export function assembleKokkaiDataset(args: {
+  relatedFundsShown?: boolean;
   sources: Source[];
   chambers: Chamber[];
   districts: KokkaiDistricts;

@@ -1,0 +1,174 @@
+---
+/**
+ * 議員ページの「政治資金」の欄の中の、資金管理団体のほかの国会議員関係政治団体（政党の支部・後援会など。決定事項50）。
+ * 団体ごとに収入総額と支出総額を並べる。議員ごとの合計は出さない（団体どうしで動いたお金を二重に数えるため）
+ */
+import type { MemberRelatedFunds, RelatedFundItem } from "@gikai-lens/core";
+import type { Citations } from "../lib/citations.ts";
+import { ds, resolveSource } from "../lib/data.ts";
+import { NO_DATA } from "../lib/format.ts";
+import {
+  filedWithLabel,
+  formatYen,
+  fundsYearLabel,
+  pdfPageHref,
+  relatedNoDataText,
+} from "../lib/funds.ts";
+import Cite from "./Cite.astro";
+import MaybeLink from "./MaybeLink.astro";
+
+interface Props {
+  related: MemberRelatedFunds;
+  c: Citations;
+}
+const { related, c } = Astro.props;
+const yearLabel = fundsYearLabel(related.year);
+const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
+const view = ({ org, report }: RelatedFundItem) => {
+  const source = report ? resolveSource(report.sourceId) : null;
+  const pdf = report?.pdf ?? null;
+  return {
+    org,
+    report,
+    pdf,
+    summary: report?.status === "ok" ? (report.values?.summary ?? null) : null,
+    href: pdf && source ? pdfPageHref(source.url, pdf, pdf.read.summary) : undefined,
+    noData: relatedNoDataText(report, source?.publisher ?? "", yearLabel),
+  };
+};
+const sections = [
+  { id: "h-funds-related-own", title: "政党の支部・後援会など", items: related.own.map(view) },
+  { id: "h-funds-related-groups", title: "政策研究団体", items: related.groups.map(view) },
+].filter((s) => s.items.length > 0);
+const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?.notLinked);
+---
+
+<div class="related">
+  <h3 class="small">
+    ほかの国会議員関係政治団体（{yearLabel}）<Cite c={c} sourceId={related.rosterSourceId} />
+  </h3>
+  {
+    sections.length === 0 && (
+      <p class="small sub">
+        総務省の政治団体名簿に、この議員に関係するほかの国会議員関係政治団体は載っていません。
+      </p>
+    )
+  }
+  {
+    sections.map((s) => (
+      <section aria-labelledby={s.id}>
+        <h4 id={s.id} class="small">
+          {s.title}
+        </h4>
+        {s.id === "h-funds-related-groups" && (
+          <p class="small sub">
+            国会議員が主宰するか、国会議員が主な構成員になっている団体です。複数の議員が関係する団体の金額は、この議員だけのものではなく、関係するどの議員のページにも同じ金額が出ます。
+          </p>
+        )}
+        <ul class="orgs">
+          {s.items.map((x) => (
+            <li>
+              <p class="name">
+                <strong>{x.org.name}</strong>
+                <span class="sub small">
+                  （届出先：{filedWithLabel(x.org, prefName)}
+                  {x.org.personIds.length > 1 && `・衆議院議員${x.org.personIds.length}人が関係`}）
+                </span>
+              </p>
+              {x.summary ? (
+                <dl>
+                  <div>
+                    <dt>収入総額</dt>
+                    <dd class="num">{formatYen(x.summary.incomeTotal)}</dd>
+                  </div>
+                  <div>
+                    <dt>支出総額</dt>
+                    <dd class="num">{formatYen(x.summary.expenditureTotal)}</dd>
+                  </div>
+                </dl>
+              ) : (
+                <p>
+                  {NO_DATA}
+                  <span class="sub small">（{x.noData}）</span>
+                </p>
+              )}
+              {x.report && (
+                <p class="small sub">
+                  {x.pdf ? (
+                    <>
+                      原本（PDF）：
+                      <MaybeLink href={x.href}>収支の総括表（{x.pdf.read.summary}ページ）</MaybeLink>
+                    </>
+                  ) : (
+                    "出典"
+                  )}
+                  <Cite c={c} sourceId={x.report.sourceId} />
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  {
+    sections.length > 0 && (
+      <div class="notes small sub" data-pagefind-ignore>
+        <p>
+          収入総額は、前年からの繰越を含みます。団体どうしでお金が動くことがあり、足すと同じお金を二重に数えるので、合計は出していません。読み取り方と確かめ方は、資金管理団体と同じです。
+        </p>
+        {notLinked && (
+          <p>
+            PDF へのリンクがない団体は、届出先のサイトのリンクの決まりに合わせています。出典の題名に書いたページから開けます。
+          </p>
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .related {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  h4 {
+    margin: 16px 0 4px;
+  }
+  .orgs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .orgs li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .orgs p {
+    margin: 0;
+  }
+  .name {
+    overflow-wrap: anywhere;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 6px 0;
+  }
+  dt {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .notes {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+  }
+</style>

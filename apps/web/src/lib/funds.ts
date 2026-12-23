@@ -9,6 +9,7 @@ import type {
   FundReport,
   FundReportValues,
   PoliticalOrganization,
+  RelatedFundReport,
 } from "@gikai-lens/schema";
 import { formatPercent } from "./format.ts";
 
@@ -105,6 +106,22 @@ export function pdfPageHref(
 /** 公表の一覧に報告書がない団体の文（かっこに入れて出す。最後の句点は付けない）。publisher は公表したところ（出典の発行者） */
 export function notFoundText(publisher: string, yearLabel: string): string {
   return `${publisher}の定期公表（${yearLabel}）の一覧に、この団体の収支報告書が見当たりません。一覧にないということで、提出されていないとは限りません`;
+}
+
+/**
+ * ほかの国会議員関係政治団体（決定事項50）で、数値を載せないときの文（かっこに入れて出す。最後の句点は付けない）。
+ * 見つからないのは、名前の書き方の違いなど、こちらの探し方によることがあるので、出していないように読める書き方をしない
+ */
+export function relatedNoDataText(
+  report: Pick<RelatedFundReport, "status" | "pdf" | "note"> | null,
+  publisher: string,
+  yearLabel: string,
+): string {
+  if (report === null) return `${yearLabel}の収支報告書は、まだ読み取っていません`;
+  if (report.status === "not-found")
+    return `${publisher}の公表（${yearLabel}）で、この団体の名前の収支報告書を見つけられていません。名前の書き方の違いなどで見つけられないことがあり、提出されていないという意味ではありません`;
+  if (report.status === "not-collected") return report.note ?? "取り込んでいません";
+  return mismatchText(report);
 }
 
 /** 届出先 */

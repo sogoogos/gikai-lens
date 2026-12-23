@@ -42,6 +42,7 @@ import {
   partyListCheck,
   primaryMembership,
   refDate,
+  relatedFundsOf,
   resolveSource,
   speechStatsOf,
 } from "../../../../lib/data.ts";
@@ -161,6 +162,7 @@ const electedPartyPending = chamberElections.length === 0;
 
 // 政治資金（決定事項31）。準備中のあいだは、団体と読み取り結果の出典も出さない
 const funds = fundsOf(person.id);
+const relatedFunds = relatedFundsOf(person.id);
 
 const name = person.name.value ?? NO_DATA;
 const kana = person.nameKana.value ?? "";
@@ -194,6 +196,12 @@ const c = new Citations()
         : funds.kind === "unread"
           ? [funds.org.sourceId]
           : []),
+    ...(relatedFunds
+      ? [
+          relatedFunds.rosterSourceId,
+          ...[...relatedFunds.own, ...relatedFunds.groups].map((x) => x.report?.sourceId),
+        ]
+      : []),
   );
 
 /** 衆議院のサイトは総選挙の回次を、参議院のサイトは年を載せている（決定事項39） */
@@ -877,7 +885,7 @@ const breadcrumbs = [
       </section>
 
       <div class="wide">
-        <FundsCard funds={funds} ctx={fundsCtx} chamber={chamber} c={c} />
+        <FundsCard funds={funds} related={relatedFunds} ctx={fundsCtx} chamber={chamber} c={c} />
       </div>
 
       <section class="card wide" aria-labelledby="h-changes" data-pagefind-ignore>

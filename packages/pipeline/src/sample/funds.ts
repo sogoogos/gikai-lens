@@ -12,6 +12,8 @@ import type {
   Membership,
   Person,
   PoliticalOrganization,
+  RelatedFundReport,
+  RelatedOrganization,
 } from "@gikai-lens/schema";
 import type { Rng } from "./rng.ts";
 
@@ -222,4 +224,113 @@ export function sampleFunds(
     });
   });
   return { politicalOrganizations, fundReports };
+}
+
+/**
+ * 架空の、ほかの国会議員関係政治団体（政党の支部・後援会・政策研究団体）と読み取り結果（決定事項50）。
+ * 画面で出し分けるもの（数値・理由つきの「データなし」・まだ読み取っていない・団体のない議員・複数の議員の団体）がそろうように作る
+ */
+export function sampleRelatedFunds(
+  rng: Rng,
+  input: SampleFundsInput,
+): { relatedOrganizations: RelatedOrganization[]; relatedFundReports: RelatedFundReport[] } {
+  const personById = new Map(input.people.map((p) => [p.id, p]));
+  const districtById = new Map(input.districts.map((d) => [d.id, d]));
+  const relatedOrganizations: RelatedOrganization[] = [];
+  const relatedFundReports: RelatedFundReport[] = [];
+  const hash = (x: string) => createHash("sha256").update(x).digest("hex");
+  let n = 0;
+  const report = (orgId: string, filedWith: RelatedOrganization["filedWith"]) => {
+    const i = n++;
+    // まだ読み取っていない団体
+    if (i % 40 === 31) return;
+    const base = {
+      id: `related-fund-report-${SAMPLE_FUNDS_YEAR}-${orgId}`,
+      orgId,
+      year: SAMPLE_FUNDS_YEAR,
+    };
+    const checkedOn = input.checkedOn;
+    const values = sampleValues(rng);
+    const absent = i % 12 === 5 ? "not-found" : i % 30 === 9 ? "not-collected" : null;
+    if (absent) {
+      relatedFundReports.push({
+        ...base,
+        status: absent,
+        sourceId: input.sourceIds.publication,
+        note:
+          absent === "not-found"
+            ? "公表の一覧で、名前の合う報告書を見つけられなかった（サンプル）"
+            : "届出先の選挙管理委員会のサイトが自動の取得を受け付けていないため、取り込んでいません（サンプル）",
+        checkedOn,
+      });
+      return;
+    }
+    const pdf = {
+      sha256: hash(base.id),
+      pages: rng.int(8, 40),
+      ...(filedWith.kind === "prefecture" && i % 3 === 0 ? { notLinked: true as const } : {}),
+      read: { summary: 2, expenditure: 6, income: [3], incomeBands: [3] },
+    };
+    const common = { sourceId: input.sourceIds.reports, pdf };
+    relatedFundReports.push(
+      i % 15 === 7
+        ? {
+            ...base,
+            status: "mismatch",
+            ...common,
+            note: "本年の収入の内訳の合計が合わない（サンプル）",
+            checkedOn,
+          }
+        : { ...base, status: "ok", ...common, values, checkedOn },
+    );
+  };
+  const current = input.memberships.filter(
+    (m) => m.chamberId === "kokkai-shugiin" && m.to === null,
+  );
+  current.forEach((m, i) => {
+    // ほかの団体がない議員
+    if (i % 15 === 4) return;
+    const [sei = "架空", mei = ""] = (personById.get(m.personId)?.name.value ?? "").split(/\s+/);
+    const district = m.districtId.value ? districtById.get(m.districtId.value) : undefined;
+    const prefCode = district?.prefCodes[0];
+    const filedWith: RelatedOrganization["filedWith"] = prefCode
+      ? { kind: "prefecture", prefCode }
+      : { kind: "minister" };
+    const names = [
+      `架空党${district?.name ?? "比例区"}支部`,
+      `${sei}${mei}を囲む会`,
+      `${mei}と歩む会`,
+    ];
+    names.slice(0, (i % 3) + 1).forEach((name, k) => {
+      const id = `related-org-${m.personId}-${hash(name).slice(0, 10)}`;
+      relatedOrganizations.push({
+        id,
+        personId: m.personId,
+        name,
+        filedWith,
+        categories: k === 0 ? ["1"] : ["2"],
+        sourceId: input.sourceIds.orgList,
+      });
+      report(id, filedWith);
+    });
+  });
+  // 複数の議員が関係する政策研究団体
+  for (const [name, start, count] of [
+    ["架空政策研究会", 0, 12],
+    ["架空地域フォーラム", 8, 5],
+  ] as const) {
+    const key = hash(name).slice(0, 10);
+    for (const m of current.slice(start, start + count))
+      relatedOrganizations.push({
+        id: `related-org-${m.personId}-${key}`,
+        personId: m.personId,
+        name,
+        filedWith: { kind: "minister" },
+        categories: ["3"],
+        role: "member",
+        sourceId: input.sourceIds.orgList,
+      });
+    report(`related-group-${key}`, { kind: "minister" });
+  }
+  return { relatedOrganizations, relatedFundReports };
 }

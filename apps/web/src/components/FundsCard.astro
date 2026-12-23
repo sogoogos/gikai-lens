@@ -4,7 +4,7 @@
  * 何を出すか（数値・理由つきの「データなし」・準備中）は core の memberFunds で決めたものを受け取る。
  * ほかの議員との比較・分布・前年比は出さない（ほかの国会議員関係政治団体がそろってから）
  */
-import type { FundsContext, MemberFunds } from "@gikai-lens/core";
+import type { FundsContext, MemberFunds, MemberRelatedFunds } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
 import { ds, fundsOverviewOf, resolveSource } from "../lib/data.ts";
@@ -30,14 +30,17 @@ import Cite from "./Cite.astro";
 import FundBalance from "./FundBalance.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
 import MaybeLink from "./MaybeLink.astro";
+import RelatedFunds from "./RelatedFunds.astro";
 
 interface Props {
   funds: MemberFunds;
+  /** ほかの国会議員関係政治団体（決定事項50）。まだ出さないときは null */
+  related: MemberRelatedFunds | null;
   ctx: FundsContext;
   chamber: Chamber;
   c: Citations;
 }
-const { funds, ctx, chamber, c } = Astro.props;
+const { funds, related, ctx, chamber, c } = Astro.props;
 
 const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
 const year = funds.kind === "pending" ? null : funds.year;
@@ -251,7 +254,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     values && (
       <div class="notes small sub" data-pagefind-ignore>
         <p>
-          議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません。
+          議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません{related && "（下の「ほかの国会議員関係政治団体」に、団体ごとに出しています）"}。
         </p>
         <p>
           {source?.publisher}が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致したものだけを載せています。1件ずつ原本と見比べてはいないので、正確な数値は原本でご確認ください。個人の寄附者の名前は扱いません。金額は、評価や順位を表すものではありません。
@@ -282,6 +285,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
       </p>
     )
   }
+  {related && <RelatedFunds related={related} c={c} />}
   <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho"]} />
 </section>
 

@@ -1061,7 +1061,7 @@ const fund = await buildFundOrgsOrKeepPrevious(
 if (fund.summary) console.log(`\n${fund.summary}`);
 reviewNotes.push(...fund.notes);
 if (fund.fallback) fallbacks.push(fund.fallback);
-// 10c-2. 議員に関係する国会議員関係政治団体（同じ名簿の別の PDF。決定事項49。画面にはまだ出さない）。
+// 10c-2. 議員に関係する国会議員関係政治団体（同じ名簿の別の PDF。決定事項49）。
 //        失敗しても止めず、前回のデータのまま進む
 const related = await buildRelatedOrgsOrKeepPrevious(
   fetcher,
@@ -1146,7 +1146,9 @@ const stepSources = [
 ];
 const stepSourceIds = new Set(stepSources.map((s) => s.id));
 const prevLastmod = prevDs?.pageLastmod ?? {};
+const prevRelatedPublished = prevDs?.manifest.relatedFundsPublishedYears;
 const assembled = assembleKokkaiDataset({
+  relatedFundsShown: (prevRelatedPublished ?? []).length > 0,
   sources: keepUnchangedSources(
     // 元議員だけが使う出典（議員一覧の前の版、元議員のプロフィールなど）を足す
     [...stepSources, ...former.sourcesFor(hered.people).filter((s) => !stepSourceIds.has(s.id))],
@@ -1197,6 +1199,7 @@ const draft = recordFundsPublication(
     manifest: {
       ...assembled.manifest,
       ...(prevPublished ? { fundsPublishedYears: prevPublished } : {}),
+      ...(prevRelatedPublished ? { relatedFundsPublishedYears: prevRelatedPublished } : {}),
     },
   },
   refDate,
