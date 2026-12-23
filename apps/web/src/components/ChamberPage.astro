@@ -13,6 +13,7 @@ import {
   dissolutionOf,
   factionOf,
   factionSourceIds,
+  fundsOverviewOf,
   get,
   hasMemberData,
   lastmodOf,
@@ -318,6 +319,11 @@ const breadcrumbs = [
             {hasElections && (
               <a class="btn" href={urls.elections(chamber)}>
                 選挙の結果（党派別の当選者数の変遷）
+              </a>
+            )}
+            {fundsOverviewOf(chamber) && (
+              <a class="btn" href={urls.funds(chamber)}>
+                政治資金のまとめ（資金管理団体の合計）
               </a>
             )}
           </p>

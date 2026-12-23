@@ -3,13 +3,14 @@
  * 何を出すか（数値・理由つきの「データなし」・準備中）は core の funds-view.ts で決める。ここは文言と数値の並べ方だけ。
  */
 
-import type { FundsContext, FundsPendingWhy } from "@gikai-lens/core";
+import type { FundsContext, FundsOverview, FundsPendingWhy } from "@gikai-lens/core";
 import type {
   Chamber,
   FundReport,
   FundReportValues,
   PoliticalOrganization,
 } from "@gikai-lens/schema";
+import { formatPercent } from "./format.ts";
 
 /** 西暦の年分 → 「令和7年分」 */
 export function fundsYearLabel(year: number): string {
@@ -39,6 +40,13 @@ export function formatYen(n: number): string {
 /** 割合（その金額 ÷ 全体）。全体が 0 なら null */
 export function shareOf(amount: number, total: number): number | null {
   return total > 0 ? (amount / total) * 100 : null;
+}
+
+/** 割合の書き方。0円ではないのに「0.0%」になる小さい割合は「0.1%未満」と書く */
+export function shareText(amount: number, total: number): string {
+  const share = shareOf(amount, total);
+  const text = formatPercent(share);
+  return amount > 0 && text === "0.0%" ? "0.1%未満" : text;
 }
 
 /** 準備中の理由（議員ページの欄に、かっこに入れて出す文。最後の句点は付けない） */
@@ -197,6 +205,89 @@ export function expenditureGroups(v: FundReportValues): FundGroup[] {
       ],
     },
   ];
+}
+
+/** 収支の図の1本の帯。parts は左から2つ。width と x は 0〜100（帯の全長＝収入総額） */
+type BalancePart = {
+  label: string;
+  amount: number;
+  /** その年に動いたお金か、持ち越したお金か */
+  kind: "moved" | "carried";
+  x: number;
+  width: number;
+};
+export type BalanceBar = { label: string; parts: [BalancePart, BalancePart] };
+
+/**
+ * 収支の図：「前年からの繰越＋本年の収入」と「支出＋翌年への繰越」。どちらも収入総額と同じ
+ * （載せる数値は、この式が合ったものだけ。core の fundValuesProblems）
+ */
+export function balanceBars(s: FundReportValues["summary"]): [BalanceBar, BalanceBar] {
+  const width = (n: number) => (s.incomeTotal > 0 ? (n / s.incomeTotal) * 100 : 0);
+  const bar = (
+    label: string,
+    a: Omit<BalancePart, "x" | "width">,
+    b: Omit<BalancePart, "x" | "width">,
+  ): BalanceBar => ({
+    label,
+    parts: [
+      { ...a, x: 0, width: width(a.amount) },
+      { ...b, x: width(a.amount), width: width(b.amount) },
+    ],
+  });
+  return [
+    bar(
+      "収入総額（前年からの繰越と本年の収入）",
+      { label: "前年からの繰越", amount: s.carriedFromLastYear, kind: "carried" },
+      { label: "本年の収入", amount: s.incomeThisYear, kind: "moved" },
+    ),
+    bar(
+      "その行き先（支出と翌年への繰越）",
+      { label: "翌年への繰越", amount: s.carriedToNextYear, kind: "carried" },
+      { label: "支出", amount: s.expenditureTotal, kind: "moved" },
+    ),
+  ];
+}
+
+type CountedRow = FundRow & { count: number };
+export type OverviewGroup = { label?: string; amount?: number; count?: number; rows: CountedRow[] };
+
+/** 項目の並び（金額）に、同じ項目の団体の数を付ける。0円でない団体が1つでもあれば金額も0円でないので、並びは同じになる */
+function withCounts(rows: FundRow[], counts: FundRow[]): CountedRow[] {
+  const byKey = new Map(counts.map((r) => [r.key, r.amount]));
+  return rows.map((r) => ({ ...r, count: byKey.get(r.key) ?? 0 }));
+}
+
+/** 全体のまとめの収入の内訳 */
+export function overviewIncome(o: Pick<FundsOverview, "totals" | "nonZero">): OverviewGroup[] {
+  return [{ rows: withCounts(incomeRows(o.totals), incomeRows(o.nonZero)) }];
+}
+
+/** 全体のまとめの支出の内訳（経常経費と政治活動費） */
+export function overviewExpenditure(o: Pick<FundsOverview, "totals" | "nonZero">): OverviewGroup[] {
+  const counts = expenditureGroups(o.nonZero);
+  return expenditureGroups(o.totals).map((g, i) => ({
+    label: g.label,
+    amount: g.amount,
+    count: counts[i]?.amount ?? 0,
+    rows: withCounts(g.rows, counts[i]?.rows ?? []),
+  }));
+}
+
+/** 合計に入れていない議員の理由と人数（0人の理由は出さない） */
+export function excludedRows(
+  x: FundsOverview["excluded"],
+): { key: keyof FundsOverview["excluded"]; label: string; count: number }[] {
+  return [
+    { key: "noOrg" as const, label: "総務省の名簿に、資金管理団体が載っていない議員" },
+    {
+      key: "mismatch" as const,
+      label: "読み取った金額が正しいかを、まだ確かめられていない団体の議員",
+    },
+    { key: "notFound" as const, label: "公表の一覧に、報告書が見当たらない団体の議員" },
+    { key: "notCollected" as const, label: "報告書を、まだ手に入れていない団体の議員" },
+    { key: "unread" as const, label: "報告書を、まだ読み取っていない団体の議員" },
+  ].flatMap((r) => (x[r.key] > 0 ? [{ ...r, count: x[r.key] }] : []));
 }
 
 /** 訂正のあった欄の名前（取り込みの corrections の書き方 → 画面の言葉） */

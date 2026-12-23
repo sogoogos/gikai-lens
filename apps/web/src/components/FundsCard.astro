@@ -7,8 +7,8 @@
 import type { FundsContext, MemberFunds } from "@gikai-lens/core";
 import type { Chamber } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
-import { ds, resolveSource } from "../lib/data.ts";
-import { formatPercent, NO_DATA } from "../lib/format.ts";
+import { ds, fundsOverviewOf, resolveSource } from "../lib/data.ts";
+import { NO_DATA } from "../lib/format.ts";
 import {
   correctionLabels,
   donutSlices,
@@ -23,9 +23,11 @@ import {
   notFoundText,
   pdfPageHref,
   shareOf,
+  shareText,
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import FundBalance from "./FundBalance.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
 import MaybeLink from "./MaybeLink.astro";
 
@@ -124,11 +126,8 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
                 <dd class="num">{formatYen(values.summary.carriedToNextYear)}</dd>
               </div>
             </dl>
-            <p class="small sub">
-              収入総額 <span class="num">{formatYen(values.summary.incomeTotal)}</span>（前年からの繰越
-              <span class="num">{formatYen(values.summary.carriedFromLastYear)}</span>と本年の収入の合計）
-              <Cite c={c} sourceId={report.sourceId} />
-            </p>
+            <h3 class="small">1年の収支<Cite c={c} sourceId={report.sourceId} /></h3>
+            <FundBalance summary={values.summary} />
 
             <div class="breakdown">
               <div>
@@ -159,7 +158,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
                             {r.label}
                           </th>
                           <td class="r num">{formatYen(r.amount)}</td>
-                          <td class="r num">{r.sub ? "" : formatPercent(shareOf(r.amount, values.summary.incomeThisYear))}</td>
+                          <td class="r num">{r.sub ? "" : shareText(r.amount, values.summary.incomeThisYear)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -183,7 +182,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
                         <tr class="group-row">
                           <th scope="row">{g.label}</th>
                           <td class="r num">{formatYen(g.amount)}</td>
-                          <td class="r num">{formatPercent(shareOf(g.amount, values.expenditure.total))}</td>
+                          <td class="r num">{shareText(g.amount, values.expenditure.total)}</td>
                         </tr>
                         {g.rows.map((r) => {
                           const share = shareOf(r.amount, values.expenditure.total);
@@ -199,7 +198,7 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
                                 )}
                               </th>
                               <td class="r num">{formatYen(r.amount)}</td>
-                              <td class="r num">{r.sub ? "" : formatPercent(share)}</td>
+                              <td class="r num">{r.sub ? "" : shareText(r.amount, values.expenditure.total)}</td>
                             </tr>
                           );
                         })}
@@ -274,6 +273,13 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
           <p><a href={urls.about("data-sources")}>データの出典と取り込み方</a></p>
         </details>
       </div>
+    )
+  }
+  {
+    funds.kind !== "pending" && fundsOverviewOf(chamber) && (
+      <p class="small">
+        <a href={urls.funds(chamber)}>{chamber.name}議員の資金管理団体の合計を見る</a>
+      </p>
     )
   }
   <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho"]} />

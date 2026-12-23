@@ -1,0 +1,142 @@
+---
+/**
+ * 全体のまとめ（決定事項48）の内訳の表：項目ごとの合計・割合・その項目のある団体の数。
+ * 棒はどの項目も同じ色で、並びは報告書の様式の順（金額の多い順にしない）
+ */
+import type { FundsOverview } from "@gikai-lens/core";
+import { formatNumber } from "../lib/format.ts";
+import { type FundRow, formatYen, shareOf, shareText } from "../lib/funds.ts";
+
+interface Props {
+  labelledby: string;
+  groups: {
+    label?: string;
+    amount?: number;
+    count?: number;
+    rows: (FundRow & { count: number })[];
+  }[];
+  total: number;
+  included: FundsOverview["included"];
+}
+const { labelledby, groups, total, included } = Astro.props;
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby={labelledby}>
+  <table class="data totals" aria-labelledby={labelledby}>
+    <thead>
+      <tr>
+        <th scope="col">項目</th>
+        <th scope="col" class="r">合計</th>
+        <th scope="col" class="r">割合</th>
+        <th scope="col" class="r">団体数</th>
+      </tr>
+    </thead>
+    {
+      groups.map((g) => (
+        <tbody>
+          {g.label && (
+            <tr class="group-row">
+              <th scope="row">{g.label}</th>
+              <td class="r num">{formatYen(g.amount ?? 0)}</td>
+              <td class="r num">{shareText(g.amount ?? 0, total)}</td>
+              <td class="r num">{formatNumber(g.count ?? 0)}</td>
+            </tr>
+          )}
+          {g.rows.map((r) => {
+            const share = shareOf(r.amount, total);
+            return (
+              <tr class:list={[{ "sub-row": r.sub, "item-row": g.label && !r.sub }]}>
+                <th scope="row">
+                  {r.label}
+                  {!r.sub && (
+                    <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <rect class="track" width="100" height="6" />
+                      {(share ?? 0) > 0 && <rect class="fill" width={(share ?? 0).toFixed(2)} height="6" />}
+                    </svg>
+                  )}
+                </th>
+                <td class="r num">{formatYen(r.amount)}</td>
+                <td class="r num">{shareText(r.amount, total)}</td>
+                <td class="r num">{formatNumber(r.count)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))
+    }
+    <tfoot>
+      <tr>
+        <th scope="row">計</th>
+        <td class="r num">{formatYen(total)}</td>
+        <td class="r num">{shareText(total, total)}</td>
+        <td class="r num">{formatNumber(included)}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<style>
+  th[scope="row"] {
+    font-weight: 400;
+    color: var(--text);
+    font-size: 13px;
+    white-space: normal;
+    min-width: 11em;
+  }
+  .r {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .group-row th,
+  tfoot th,
+  tfoot td {
+    font-weight: 700;
+  }
+  tfoot th,
+  tfoot td {
+    border-bottom: none;
+  }
+  .item-row th {
+    padding-left: 16px;
+  }
+  .sub-row th,
+  .sub-row td {
+    color: var(--text-sub);
+    font-size: 12px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .sub-row th {
+    padding-left: 24px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 3px;
+  }
+  .track {
+    fill: var(--bg-subtle);
+  }
+  .fill {
+    fill: var(--accent);
+  }
+  /* 狭い画面でも、割合と団体数までスクロールせずに見えるように詰める */
+  @media (max-width: 599px) {
+    .totals :is(th, td) {
+      font-size: 12px;
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+    .totals th[scope="row"] {
+      min-width: 7em;
+    }
+    .totals .item-row th {
+      padding-left: 8px;
+    }
+    .totals .sub-row th {
+      padding-left: 14px;
+    }
+  }
+</style>
