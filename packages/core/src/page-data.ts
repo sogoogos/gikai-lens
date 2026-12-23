@@ -13,6 +13,7 @@ import {
   endedAtDissolution,
   memberDate,
 } from "./dataset-helpers.ts";
+import { fundsOverview } from "./funds-overview.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 
 /**
@@ -28,7 +29,11 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   const nameOf = (personId: string) => personById.get(personId)?.name.value ?? null;
 
   const chamberById = new Map(ds.chambers.map((c) => [c.id, c]));
+  const fundsCtx = fundsContext(ds, refDate);
   for (const chamber of ds.chambers) {
+    // 政治資金の全体のまとめ（決定事項48）。出さない院・準備中は、ページがない
+    const overview = fundsOverview(ds, fundsCtx, chamber, refDate);
+    if (overview) out.set(`funds:${chamber.id}`, { overview, ...dissolutionData(chamber) });
     // 解散中は、解散したときの議員を、解散の日の所属で出す（決定事項47②）
     const asOf = memberDate(chamber, refDate);
     const current = currentMemberships(ds, chamber.id, asOf);
@@ -133,7 +138,6 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     });
   }
 
-  const funds = fundsContext(ds, refDate);
   for (const person of ds.people) {
     // 在職が2つ以上ある人（院を移った人など）は、ファイルから読んだときと順番が違っても同じ中身にする
     const memberships = ds.memberships
@@ -168,7 +172,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         .map((c) => c.name),
       // 政治資金の欄に出すもの。準備中のあいだは入れない（議員のデータは変わっていないので、更新日を進めない。
       // 数値か理由つきの「データなし」を出した日に進む）。読み取った日は数値が変わらなくても進むので含めない
-      ...fundsPageData(chamberId ? memberFunds(funds, person.id, chamberId) : null),
+      ...fundsPageData(chamberId ? memberFunds(fundsCtx, person.id, chamberId) : null),
       ...changesData(changesOfPerson(ds.changes, person.id)),
       ...(servingAtDissolution ? dissolutionData(primaryChamber) : {}),
     });

@@ -27,6 +27,8 @@ export const urls = {
   faction: (f: Faction) => `${chamberBase(get(chamberById, f.chamberId))}factions/${f.slug}/`,
   elections: (c: Chamber) => `${chamberBase(c)}elections/`,
   election: (e: Election) => `${chamberBase(get(chamberById, e.chamberId))}elections/${e.slug}/`,
+  /** 政治資金の全体のまとめ（決定事項48） */
+  funds: (c: Chamber) => `${chamberBase(c)}funds/`,
   committees: (c: Chamber) => `${chamberBase(c)}committees/`,
   committee: (c: Committee) => `${chamberBase(get(chamberById, c.chamberId))}committees/${c.slug}/`,
   parties: () => "/parties/",
