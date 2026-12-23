@@ -39,7 +39,7 @@ const sources = listedSources(ds, hereditaryHidden, fundsHidden);
           {
             sources.map((s) => (
               <tr>
-                <td><a href={s.url} rel="noopener">{s.title}</a></td>
+                <td><a href={s.url} rel="noopener">{s.title}</a>{s.pageUrl && <>（<a href={s.pageUrl} rel="noopener">公表のページ</a>）</>}</td>
                 <td>{s.publisher}</td>
                 <td class="num">{formatDate(s.retrievedAt)}</td>
               </tr>

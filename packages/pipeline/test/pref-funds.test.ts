@@ -258,6 +258,10 @@ describe("都道府県の届出先", () => {
         retries: 0,
         fetchImpl: (async (u: string) => {
           fetched.push(u);
+          if (u === "https://a.example/other.html")
+            return new Response(
+              '<meta charset="utf-8"><h1>追加の一覧</h1><a href="/9.pdf">追加の会</a>',
+            );
           return u === PAGE
             ? new Response(
                 '<meta charset="utf-8"><h1>団体の一覧</h1><a href="/1.pdf">架空会（令和8年12月1日訂正）</a><a href="/2.pdf">見本の会</a><h2>解散分など</h2><a href="/3.pdf">遅れた会</a>',
@@ -327,15 +331,18 @@ describe("都道府県の届出先", () => {
   });
 
   it("公表の回を登録した都道府県は、題名に公表年月日を書き、公表のページへのリンクも付ける（東京都の回答）", async () => {
-    const published = "令和7年分定期公表、令和8年11月18日公表";
-    const r = await open([
-      site({ years: { 2025: { pages: [{ url: PAGE, published }] } } }),
-    ]).office.locate(org("架空会"), "");
+    const published = "令和8年11月18日の定期公表";
+    // 一覧のページが2つあり、公表の回が違う（東京都の形）。団体が載っているページの回を書く
+    const pages = [
+      { url: "https://a.example/other.html", published: "令和8年11月19日の追加公表" },
+      { url: PAGE, published },
+    ];
+    const r = await open([site({ years: { 2025: { pages } } })]).office.locate(org("架空会"), "");
     if (r.kind !== "found") throw new Error("見つからない");
     expect(r.source).toMatchObject({
       url: "https://a.example/1.pdf",
       pageUrl: PAGE,
-      title: `架空会 収支報告書（${published}。令和8年12月1日訂正）`,
+      title: `架空会 収支報告書（令和7年分。${published}。令和8年12月1日訂正）`,
     });
     expect(JSON.stringify(Source.parse(r.source))).toBe(JSON.stringify(r.source));
     const usual = await open([site()]).office.locate(org("架空会"), "");

@@ -301,7 +301,7 @@ export function prefectureOffice(args: {
                 ? row.pageUrl
                 : site.cite.url,
           ...(published ? { pageUrl: row.pageUrl } : {}),
-          title: `${org.name} 収支報告書（${published ?? yearText}${row.correction ? `。${row.correction}` : ""}${where}）`,
+          title: `${org.name} 収支報告書（${yearText}${published ? `。${published}` : ""}${row.correction ? `。${row.correction}` : ""}${where}）`,
           retrievedAt: args.today,
         }),
         ...(site.cite.to === "pdf" ? {} : { notLinked: true as const }),
