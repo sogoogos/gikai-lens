@@ -17,11 +17,11 @@ const isSample = manifest.mode === "sample";
 const analytics = !isSample && siteConfig.cfWebAnalyticsToken;
 
 /**
- * 本文のフォント（Noto Sans JP・Inter）は読み込みを待たない（font-display: optional）。
+ * 本文のフォント（Inter。Noto Sans JP は、ビルドのあとに scripts/body-font.ts が同じ設定で足す）は読み込みを待たない（font-display: optional）。
  * 初回は端末のフォントで表示し、2回目以降はキャッシュ済みのフォントで表示する。表示途中の文字のずれも起きない。
  * ロゴのフォントは小さいので swap のまま（初回からロゴの書体で出す）。
  */
-const OPTIONAL_FONTS = new Set(["Noto Sans JP Variable", "Inter Variable"]);
+const OPTIONAL_FONTS = new Set(["Inter Variable"]);
 const fontDisplayOptional = {
   postcssPlugin: "gikai-lens-font-display-optional",
   AtRule: {

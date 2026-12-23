@@ -59,8 +59,8 @@
   --radius-pill: 999px;
 
   --font-sans:
-    "Inter Variable", "Noto Sans JP Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", sans-serif;
+    "Inter Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    sans-serif;
   --font-logo: "Zen Maru Gothic", var(--font-sans);
 
   --header-h: 64px;
