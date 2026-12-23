@@ -16889,6 +16889,18 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-related-org-list",
+    "url": "https://www.soumu.go.jp/main_content/000847595.pdf",
+    "title": "政治団体名簿「令和8年3月31日時点における現職国会議員に係る国会議員関係政治団体」",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-23",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-23/main_content/000847595.pdf",
+      "sha256": "30e8983e19f3b31eaed8797602f715a17f4b6ca73694742037049b6bad145c08"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-fund-report-2025-m11",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101300_0027.pdf",
     "title": "協創政策研究会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",

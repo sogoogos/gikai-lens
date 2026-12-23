@@ -92,6 +92,27 @@ describe("「データの出典」のページに並べる出典（決定事項3
     expect(listed).toContain("src-sample-elections");
   });
 
+  it("議員に関係する政治団体の名簿は、まだ画面に出していないので並べない（決定事項49）", () => {
+    const related = { ...roster, id: "src-test-related-org-list" };
+    const withRelated = {
+      ...ds,
+      sources: [...ds.sources, related] as typeof ds.sources,
+      relatedOrganizations: [
+        {
+          id: `related-org-${first.id}-0`,
+          personId: first.id,
+          name: "架空の後援会",
+          filedWith: { kind: "minister" as const },
+          categories: ["2" as const],
+          sourceId: related.id,
+        },
+      ],
+    };
+    const listed = listedSources(withRelated, new Set(), new Set()).map((s) => s.id);
+    expect(listed).not.toContain(related.id);
+    expect(listed).toContain(roster.id);
+  });
+
   it("政治資金の欄を出している議員の政治団体の出典は並べる", () => {
     expect(listedSources(ds, new Set(), new Set()).map((s) => s.id)).toContain(roster.id);
     const others = new Set([...all].filter((id) => id !== first.id));

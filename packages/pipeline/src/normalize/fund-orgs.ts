@@ -47,9 +47,11 @@ export function districtMatches(rowDistrict: string, d: District): boolean {
   return d.name.replace(/(都|府|県)?第\d+区$/, "") === m[1];
 }
 
-export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
-  const problems: string[] = [];
-  const warnings: string[] = [];
+/**
+ * 名簿の議員（氏名と選挙区）に当たる、衆議院の在職を探す。いまの議員にいなければ、在職が終わった人から探す。
+ * 1人に決まらなければ ms は null（当たった人数を返す）。districtOk は、選挙区も名簿と合うか
+ */
+export function memberFinder(input: Pick<FundOrgsInput, "people" | "memberships" | "districts">) {
   const personById = new Map(input.people.map((p) => [p.id, p]));
   const districtById = new Map(input.districts.map((d) => [d.id, d]));
   const current = input.memberships.filter((m) => m.to === null);
@@ -58,6 +60,43 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
   const serving = new Set(current.map((m) => m.personId));
   const former = input.memberships.filter((m) => m.to !== null && !serving.has(m.personId));
   const nameOf = (m: Membership) => normalizeName(personById.get(m.personId)?.name.value ?? "");
+  const districtOf = (m: Membership) =>
+    m.districtId.value ? districtById.get(m.districtId.value) : undefined;
+  return (row: {
+    name: string;
+    district: string;
+  }): {
+    ms: Membership | null;
+    hits: number;
+    district: District | undefined;
+    districtOk: boolean;
+  } => {
+    const re = nameMatcher(row.name);
+    let hits = current.filter((m) => re.test(nameOf(m)));
+    if (hits.length === 0) hits = former.filter((m) => re.test(nameOf(m)));
+    // 同じ名前の議員が複数いれば、選挙区で選ぶ
+    if (hits.length > 1)
+      hits = hits.filter((m) => {
+        const d = districtOf(m);
+        return d ? districtMatches(row.district, d) : false;
+      });
+    const ms = hits.length === 1 ? (hits[0] ?? null) : null;
+    const district = ms ? districtOf(ms) : undefined;
+    return {
+      ms,
+      hits: hits.length,
+      district,
+      districtOk: district ? districtMatches(row.district, district) : false,
+    };
+  };
+}
+
+export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
+  const problems: string[] = [];
+  const warnings: string[] = [];
+  const personById = new Map(input.people.map((p) => [p.id, p]));
+  const find = memberFinder(input);
+  const current = input.memberships.filter((m) => m.to === null);
   const orgs: PoliticalOrganization[] = [];
   const matched = new Set<string>();
   let skippedSangiin = 0;
@@ -68,21 +107,10 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
       continue;
     }
     const where = `名簿 ${row.page}ページの「${row.name}」（${row.district}）`;
-    const re = nameMatcher(row.name);
-    let hits = current.filter((m) => re.test(nameOf(m)));
-    if (hits.length === 0) hits = former.filter((m) => re.test(nameOf(m)));
-    // 同じ名前の議員が複数いれば、選挙区で選ぶ
-    if (hits.length > 1)
-      hits = hits.filter((m) => {
-        const d = m.districtId.value ? districtById.get(m.districtId.value) : undefined;
-        return d ? districtMatches(row.district, d) : false;
-      });
-    const [ms] = hits;
-    if (!ms || hits.length > 1) {
+    const { ms, hits, district: d, districtOk } = find(row);
+    if (!ms) {
       // 名簿の時点（令和8年3月31日）のあとに議員でなくなった人など。人が確かめる
-      warnings.push(
-        `${where}：いまの衆議院議員に${hits.length === 0 ? "当たらない" : `${hits.length}人当たる`}`,
-      );
+      warnings.push(`${where}：いまの衆議院議員に${hits === 0 ? "当たらない" : `${hits}人当たる`}`);
       continue;
     }
     if (matched.has(ms.personId)) {
@@ -90,8 +118,7 @@ export function buildFundOrgs(input: FundOrgsInput): FundOrgs {
       continue;
     }
     matched.add(ms.personId);
-    const d = ms.districtId.value ? districtById.get(ms.districtId.value) : undefined;
-    if (!d || !districtMatches(row.district, d))
+    if (!districtOk)
       warnings.push(`${where}：${ms.personId} の選挙区（${d?.name ?? "なし"}）と合わない`);
 
     let filedWith: PoliticalOrganization["filedWith"];

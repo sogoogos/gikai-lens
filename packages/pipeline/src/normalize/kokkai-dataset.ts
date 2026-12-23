@@ -17,6 +17,7 @@ import type {
   PartyMembership,
   Person,
   PoliticalOrganization,
+  RelatedOrganization,
   Role,
   Source,
   SpeechStats,
@@ -136,6 +137,7 @@ export function manifestDescription(args: {
     memberships: Membership[];
     speechStats?: SpeechStats[];
     politicalOrganizations?: PoliticalOrganization[];
+    relatedOrganizations?: RelatedOrganization[];
     fundReports?: FundReport[];
     parties?: Party[];
   };
@@ -154,6 +156,9 @@ export function manifestDescription(args: {
     ...(m ? [`${hasSangiin ? "衆議院・参議院" : "衆議院"}の議員・会派・委員会・${roles}`] : []),
     ...((m?.speechStats ?? []).length > 0 ? ["国会での発言件数"] : []),
     ...((m?.politicalOrganizations ?? []).length > 0 ? ["議員の資金管理団体"] : []),
+    ...((m?.relatedOrganizations ?? []).length > 0
+      ? ["議員に関係する国会議員関係政治団体（サイトにはまだ出していない）"]
+      : []),
     ...((m?.fundReports ?? []).length > 0
       ? ["資金管理団体の収支報告書から読み取った区分ごとの合計"]
       : []),
@@ -189,6 +194,8 @@ export function assembleKokkaiDataset(args: {
     speechStats?: SpeechStats[];
     /** 議員の政治団体（資金管理団体。決定事項31） */
     politicalOrganizations?: PoliticalOrganization[];
+    /** 議員に関係する国会議員関係政治団体（決定事項49） */
+    relatedOrganizations?: RelatedOrganization[];
     /** 資金管理団体の収支報告書の読み取り結果（別の手順で取り込み、夜間の取り込みは前回のものを引き継ぐ） */
     fundReports?: FundReport[];
     /** 政党と政党への所属（政党の公式サイトの所属国会議員の一覧。決定事項33） */
@@ -237,6 +244,7 @@ export function assembleKokkaiDataset(args: {
     roles: args.members?.roles ?? [],
     speechStats: args.members?.speechStats ?? [],
     politicalOrganizations: args.members?.politicalOrganizations ?? [],
+    relatedOrganizations: args.members?.relatedOrganizations ?? [],
     fundReports: args.members?.fundReports ?? [],
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],

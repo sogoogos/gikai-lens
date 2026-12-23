@@ -26,6 +26,28 @@ export const PoliticalOrganization = z.strictObject({
 export type PoliticalOrganization = z.infer<typeof PoliticalOrganization>;
 
 /**
+ * 議員に関係する国会議員関係政治団体（政党の支部・後援会・政策研究団体など。資金管理団体も入る。決定事項49）。
+ * 出典は総務省の政治団体名簿（現職国会議員に係る国会議員関係政治団体の一覧）。1行が、議員1人と団体1つの組。
+ * 複数の議員が構成員になっている政策研究団体は、議員ごとに1行ずつある。
+ * 画面にはまだ出さない（収支報告書を読んで、数値と一緒に出すまで）
+ */
+export const RelatedOrganization = z.strictObject({
+  /** 議員・届出先・団体名から付ける（名簿が新しくなっても、この3つが同じなら変わらない） */
+  id: EntityId,
+  personId: PersonId,
+  name: z.string().min(1),
+  filedWith: FiledWith,
+  /** 区分：政治資金規正法 第19条の7第1項の第何号か（1と2の両方に当たる団体もある） */
+  categories: z.array(z.enum(["1", "2", "3"])).min(1),
+  /** 第3号（政策研究団体）での議員の立場：主宰する人・主要な構成員 */
+  role: z.enum(["organizer", "member"]).optional(),
+  sourceId: SourceId,
+  /** 名簿の団体名に外字があるときなど */
+  note: z.string().min(1).optional(),
+});
+export type RelatedOrganization = z.infer<typeof RelatedOrganization>;
+
+/**
  * 相手方。個人には名前のフィールド自体がない（strictObject なので name を付けると検証で落ちる）。
  * 個人寄附者名は抽出段階で破棄し、保存もしない。
  */

@@ -1018,6 +1018,8 @@ export function generateSampleDataset(): Dataset {
     speechStats: sampleSpeechStats(new Rng(SEED + 2), memberships, roles),
     // 政治資金（決定事項31）。サンプルは、衆議院のいまの議員全員について数値か理由つきの「データなし」を決めておく
     politicalOrganizations: funds.politicalOrganizations,
+    // 画面に出していないので、サンプルには入れない（決定事項49）
+    relatedOrganizations: [],
     fundReports: funds.fundReports,
     changes: sampleChanges({
       memberships,
