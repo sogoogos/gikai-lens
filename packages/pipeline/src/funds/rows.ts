@@ -134,6 +134,13 @@ export const DETAIL_HEADINGS = /氏名|住所|所在地|年月日|支出の目�
  * 「…による収入のうち特定パーティーの…」（その10。(3) に数えると二重になる）は当たらない
  */
 const BUSINESS_HEADING = /機関紙.{0,12}事業.{0,4}収入(?!の)/;
+/**
+ * 「(5)本部又は支部から供与された交付金に係る収入」の見出し（政党の支部の報告書）。(3) と同じく、何字かの読み違いを許す。
+ * 「…に係る収入」まで見るのは、収支の総括表（その2）の行の名前（「…供与された交付金」と金額）や、その他の収入の摘要と分けるため。
+ * 「支部に対して供与した交付金に係る支出」（支出の明細）は当たらない
+ */
+const GRANT_HEADING =
+  /支部.{0,6}供与.{0,8}交付金?.{0,4}(?:係|収入|収人)(?!.{0,6}支出)|供与.{0,8}交付金.{0,4}収入/;
 const SUMMARY_ROWS = /収入総額|前年から|本年の収入|支出総額|翌年への|繰越額/g;
 
 /**
@@ -166,7 +173,7 @@ export function gridPage(head: OcrPage, rows: readonly string[]): GridPage {
   if (marker !== null && ![3, 4, 5, 6, 8].includes(marker)) return { kind: "other" };
   const heading =
     [...top, ...rows].map(incomeHeading).find((s) => s !== null) ??
-    (BUSINESS_HEADING.test(all) ? 3 : null);
+    (BUSINESS_HEADING.test(all) ? 3 : GRANT_HEADING.test(all) ? 5 : null);
   if (heading === null && (marker === null || marker === 8)) return { kind: "other" };
   return { kind: "income", section: heading };
 }
