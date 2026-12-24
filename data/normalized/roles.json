@@ -2838,17 +2838,6 @@
     "note": "就任日ではなく、委員名簿（2026-12-01現在）で確かめた日"
   },
   {
-    "id": "role-shugiin-monbu-kagaku-m173",
-    "personId": "m173",
-    "kind": "committee",
-    "title": "理事",
-    "orgId": "shugiin-monbu-kagaku",
-    "from": "2026-12-01",
-    "to": null,
-    "sourceId": "src-shugiin-iin-monbu-kagaku",
-    "note": "就任日ではなく、委員名簿（2026-12-01現在）で確かめた日"
-  },
-  {
     "id": "role-shugiin-monbu-kagaku-m300",
     "personId": "m300",
     "kind": "committee",
@@ -2858,6 +2847,17 @@
     "to": null,
     "sourceId": "src-shugiin-iin-monbu-kagaku",
     "note": "就任日ではなく、委員名簿（2026-12-01現在）で確かめた日"
+  },
+  {
+    "id": "role-shugiin-monbu-kagaku-m352",
+    "personId": "m352",
+    "kind": "committee",
+    "title": "理事",
+    "orgId": "shugiin-monbu-kagaku",
+    "from": "2026-12-23",
+    "to": null,
+    "sourceId": "src-shugiin-iin-monbu-kagaku",
+    "note": "就任日ではなく、委員名簿（2026-12-23現在）で確かめた日"
   },
   {
     "id": "role-shugiin-monbu-kagaku-m355",
@@ -2970,6 +2970,17 @@
     "note": "就任日ではなく、委員名簿（2026-12-01現在）で確かめた日"
   },
   {
+    "id": "role-shugiin-monbu-kagaku-m173",
+    "personId": "m173",
+    "kind": "committee",
+    "title": "委員",
+    "orgId": "shugiin-monbu-kagaku",
+    "from": "2026-12-23",
+    "to": null,
+    "sourceId": "src-shugiin-iin-monbu-kagaku",
+    "note": "就任日ではなく、委員名簿（2026-12-23現在）で確かめた日"
+  },
+  {
     "id": "role-shugiin-monbu-kagaku-m201",
     "personId": "m201",
     "kind": "committee",
@@ -3038,17 +3049,6 @@
   {
     "id": "role-shugiin-monbu-kagaku-m318",
     "personId": "m318",
-    "kind": "committee",
-    "title": "委員",
-    "orgId": "shugiin-monbu-kagaku",
-    "from": "2026-12-01",
-    "to": null,
-    "sourceId": "src-shugiin-iin-monbu-kagaku",
-    "note": "就任日ではなく、委員名簿（2026-12-01現在）で確かめた日"
-  },
-  {
-    "id": "role-shugiin-monbu-kagaku-m352",
-    "personId": "m352",
     "kind": "committee",
     "title": "委員",
     "orgId": "shugiin-monbu-kagaku",
