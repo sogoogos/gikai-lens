@@ -355,6 +355,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.pref.saitama.lg.jp/e1701/seijishikin/shushi/r7/shuusi07-kokkai_no.html",
           },
         ],
+        picks: [
+          {
+            org: "きかわだひとし後援会",
+            pdf: "https://www.pref.saitama.lg.jp/documents/289583/07_100150.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+        ],
       },
     },
   },
@@ -401,6 +408,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             url: "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-tsuika20261119",
             published: "令和8年11月19日の追加公表",
             only: /\/20261119-07tsuika\d+$/,
+          },
+        ],
+        picks: [
+          {
+            org: "若博",
+            pdf: "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-wa_007",
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -683,6 +697,18 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/jiyuuminshutou.html" },
           {
             url: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/nipponishinnokai.html",
+          },
+        ],
+        picks: [
+          {
+            org: "税理士による衆議院議員関よしひろ後援会",
+            pdf: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/010734.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "芳香会",
+            pdf: "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011296.pdf",
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
