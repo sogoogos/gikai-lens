@@ -451,6 +451,15 @@ describe("都道府県の届出先", () => {
     });
   });
 
+  it("確かめた印（表紙の確かめを飛ばす）は、登録した団体だけに付く。同じ都道府県のほかの団体には当てない", async () => {
+    const picks = [{ org: "改名した会", pdf: "https://a.example/2.pdf", reason: "確かめた" }];
+    const { office } = open([site({ years: { 2025: { pages: [{ url: PAGE }], picks } } })]);
+    expect(await office.locate(org("改名した会"), "")).toMatchObject({ picked: true });
+    const other = await office.locate(org("架空会"), "");
+    expect(other).toMatchObject({ kind: "found", pdfUrl: "https://a.example/1.pdf" });
+    expect(other).not.toHaveProperty("picked");
+  });
+
   it("自動の取得を断っている都道府県には、つながずに理由を返す", async () => {
     const { office, fetched } = open([site()]);
     expect(await office.locate(org("架空会", "23"), "")).toMatchObject({

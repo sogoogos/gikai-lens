@@ -57,7 +57,7 @@ export interface PrefFundsYear {
 }
 
 /** 団体名からは議員が分からず、文字認識でも表紙の氏名を読めなかった団体。運営者が表紙を見て確かめた（picks の理由） */
-const COVER_CONFIRMED = "運営者が表紙で議員の氏名を確かめた（2026-12-24）";
+const coverConfirmed = (date: string) => `運営者が表紙で議員の氏名を確かめた（${date}）`;
 
 export interface PrefFundsSite {
   prefCode: string;
@@ -185,7 +185,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "鮎友会",
             pdf: "https://www.pref.yamagata.jp/documents/53911/07-04-022.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -497,7 +497,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "おだけかい後援会",
             pdf: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/documents/2025200003.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -597,7 +597,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "薬賢会",
             pdf: "https://www.pref.shiga.lg.jp/documents/33243/20260930181521.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -625,7 +625,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "康風会",
             pdf: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-3273.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -656,12 +656,12 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "譲友会",
             pdf: "https://www.pref.osaka.lg.jp/documents/141852/07ac0108.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
           {
             org: "政敬会",
             pdf: "https://www.pref.osaka.lg.jp/documents/141852/07se0276.pdf",
-            reason: COVER_CONFIRMED,
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
