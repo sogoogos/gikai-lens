@@ -17,6 +17,8 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** 「共有」のボタンを出す（Base.astro） */
   share?: boolean;
+  /** 共有用の画像（なければ共通の画像） */
+  ogImage?: string;
 }
 const { heading, lead, searchKeys = [], ...base } = Astro.props;
 // 検索の題名の索引：題名は見出し、説明は見出しの下の文

@@ -8,9 +8,9 @@ import SourceList from "../../../../components/SourceList.astro";
 import SubjectChanges from "../../../../components/SubjectChanges.astro";
 import { changesForCommittee } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
+import { committeeRoles } from "../../../../lib/committee-view.ts";
 import {
   assemblyById,
-  byKana,
   chamberById,
   currentAffiliation,
   dissolutionOf,
@@ -20,7 +20,6 @@ import {
   lastmodOf,
   personById,
   primaryMembership,
-  refDate,
   resolveSource,
 } from "../../../../lib/data.ts";
 import { NO_DATA } from "../../../../lib/format.ts";
@@ -37,15 +36,7 @@ export const getStaticPaths = (() =>
 const { committee } = Astro.props as { committee: Committee };
 const chamber = get(chamberById, committee.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
-const titleOrder = ["委員長", "会長", "理事", "幹事", "委員"];
-const roles = ds.roles
-  .filter((r) => r.kind === "committee" && r.orgId === committee.id)
-  .filter((r) => r.from <= refDate && (r.to === null || refDate <= r.to))
-  .sort(
-    (a, b) =>
-      (titleOrder.indexOf(a.title) + 1 || 99) - (titleOrder.indexOf(b.title) + 1 || 99) ||
-      byKana(get(personById, a.personId), get(personById, b.personId)),
-  );
+const roles = committeeRoles(committee);
 /** 委員の会派（いまの所属）と、その出典（議員一覧など。委員名簿とは別の資料） */
 const factionRow = (personId: string) => {
   const m = primaryMembership(personId);
@@ -89,6 +80,7 @@ const titleInput = {
   heading={committee.name}
   lead={`${chamber.name}・${dissolved ? "解散したときの委員" : "委員"} ${roles.length}人`}
   noindex={roles.length === 0}
+  ogImage={roles.length > 0 ? urls.ogCommittee(committee) : undefined}
   searchable={roles.length > 0}
   updatedAt={lastmodOf(`committee:${committee.id}`)}
 >
