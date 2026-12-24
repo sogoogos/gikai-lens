@@ -75,7 +75,7 @@ const nameParts = (name: string) =>
   name.split(/(?<=・|及び)|(?=に関する|特別委員会$|調査会$)/).filter((x) => x !== "");
 
 /**
- * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行までにする。
+ * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（最大の字は2行まで）にする。
  * 「に関する」だけの行になるときは、1つ小さい字にする
  */
 export function committeeNameLayout(
@@ -93,7 +93,9 @@ export function committeeNameLayout(
         lines[lines.length - 1] = last + part;
       else lines.push(part);
     }
-    const fits = lines.length <= 3 && lines.every((l) => l.length <= max);
+    // いちばん大きい字の3行は、画像の枠の高さに収まらない
+    const maxLines = size === NAME_SIZES[0] ? 2 : 3;
+    const fits = lines.length <= maxLines && lines.every((l) => l.length <= max);
     if (fits && !lines.includes("に関する")) return { size, lines };
   }
   // 分けられる所がない長い名前は、いちばん小さい字で折り返しに任せる

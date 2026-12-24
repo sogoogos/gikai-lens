@@ -73,6 +73,12 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
     }
   });
 
+  it("いちばん大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
+    const { size, lines } = layout("架空創生及びデジタル架空特別委員会");
+    expect(lines.length).toBe(3);
+    expect(size).toBe(46);
+  });
+
   it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
     const name = "架".repeat(40);
     expect(layout(name).lines).toEqual([name]);
