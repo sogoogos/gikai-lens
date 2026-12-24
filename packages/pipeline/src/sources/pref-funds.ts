@@ -59,6 +59,10 @@ export interface PrefFundsYear {
 /** 団体名からは議員が分からず、文字認識でも表紙の氏名を読めなかった団体。運営者が表紙を見て確かめた（picks の理由） */
 const coverConfirmed = (date: string) => `運営者が表紙で議員の氏名を確かめた（${date}）`;
 
+/** 表紙の氏名の姓が、議員の公表の氏名と違う団体。運営者が同じ人と確かめた（picks の理由） */
+const coverConfirmedOtherSurname = (date: string) =>
+  `表紙の氏名は姓が議員の公表の氏名と違うが、同じ人の団体と運営者が確かめた（${date}）`;
+
 export interface PrefFundsSite {
   prefCode: string;
   cite: PrefFundsCite;
@@ -137,6 +141,53 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.oshima.pref.hokkaido.lg.jp/ts/tss/senkan/274027.html" },
           { url: "https://www.tokachi.pref.hokkaido.lg.jp/ts/tss/senkyo/seitou8.html" },
         ],
+        picks: [
+          {
+            org: "中川紘一足寄後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/1/9/_/2004_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E8%B6%B3%E5%AF%84%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一音更後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/1/_/2005_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E9%9F%B3%E6%9B%B4%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一上士幌後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/3/_/2006_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E4%B8%8A%E5%A3%AB%E5%B9%8C%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一大樹後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/5/_/2008_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E5%A4%A7%E6%A8%B9%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一中央幕別後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/7/_/2009_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E4%B8%AD%E5%A4%AE%E5%B9%95%E5%88%A5%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一十勝連合後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/8/_/2010_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E5%8D%81%E5%8B%9D%E9%80%A3%E5%90%88%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一豊頃後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/2/9/_/2011_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E8%B1%8A%E9%A0%83%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一芽室後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/3/0/_/2012_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E8%8A%BD%E5%AE%A4%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "中川紘一陸別後援会",
+            pdf: "https://www.tokachi.pref.hokkaido.lg.jp/fs/1/3/2/4/4/6/3/1/_/2013_%E4%B8%AD%E5%B7%9D%E7%B4%98%E4%B8%80%E9%99%B8%E5%88%A5%E5%BE%8C%E6%8F%B4%E4%BC%9A.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+        ],
       },
     },
   },
@@ -207,6 +258,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           },
           {
             url: "https://www.pref.fukushima.lg.jp/sec/62010a/syushihoukokusyo-7teiki-kokkaigiin-sonota.html",
+          },
+        ],
+        picks: [
+          {
+            org: "匠友会",
+            pdf: "https://www.pref.fukushima.lg.jp/uploaded/attachment/772798.pdf",
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -361,6 +419,11 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             pdf: "https://www.pref.saitama.lg.jp/documents/289583/07_100150.pdf",
             reason: coverConfirmed("2026-12-24"),
           },
+          {
+            org: "税理士によるほさかやすし後援会",
+            pdf: "https://www.pref.saitama.lg.jp/documents/289589/07_100500.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
         ],
       },
     },
@@ -414,6 +477,21 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "若博",
             pdf: "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-wa_007",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "ながつま昭を応援する会",
+            pdf: "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-na_021",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "葛栄会",
+            pdf: "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-ka_035",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "くじらの会",
+            pdf: "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-ku_006",
             reason: coverConfirmed("2026-12-24"),
           },
         ],
@@ -477,6 +555,18 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         relatedPages: [
           { url: "https://www.pref.niigata.lg.jp/sec/senkyo/r7-syusihoukokusyo-teiki-jimin.html" },
           { url: "https://www.pref.niigata.lg.jp/sec/senkyo/r7-syusihoukokusyo-teiki-rikken.html" },
+        ],
+        picks: [
+          {
+            org: "新智水会",
+            pdf: "https://www.pref.niigata.lg.jp/uploaded/attachment/517172.pdf",
+            reason: coverConfirmedOtherSurname("2026-12-24"),
+          },
+          {
+            org: "智水会",
+            pdf: "https://www.pref.niigata.lg.jp/uploaded/attachment/517176.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
         ],
       },
     },
@@ -675,6 +765,21 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "政敬会",
             pdf: "https://www.pref.osaka.lg.jp/documents/141852/07se0276.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "医なお会",
+            pdf: "https://www.pref.osaka.lg.jp/documents/141852/07ab0546.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "薬渡会",
+            pdf: "https://www.pref.osaka.lg.jp/documents/141852/07ya0255.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "秀和会",
+            pdf: "https://www.pref.osaka.lg.jp/documents/141852/07sb0376.pdf",
             reason: coverConfirmed("2026-12-24"),
           },
         ],
@@ -1016,6 +1121,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [],
         relatedPages: [
           { url: "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/seijishikin-r7.html" },
+        ],
+        picks: [
+          {
+            org: "みたぞのさとし後援会",
+            pdf: "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/documents/131193_20261104084746-1.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
         ],
       },
     },
