@@ -22,7 +22,7 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 // サイトと同じ計算を使う（数字がページと一致するように）
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
-const { committeeFactions, committeeNameLines, committeeRoles } = await import(
+const { committeeFactions, committeeNameLayout, committeeRoles } = await import(
   "../src/lib/committee-view.ts"
 );
 const { ratio } = await import("@gikai-lens/core");
@@ -308,8 +308,7 @@ for (const committee of data.ds.committees) {
     .sort()
     .at(-1);
   const dissolvedOn = data.dissolutionOf(chamber)?.date;
-  const len = committee.name.length;
-  const nameSize = len <= 8 ? 56 : len <= 16 ? 46 : len <= 20 ? 38 : 32;
+  const title = committeeNameLayout(committee.name, 440);
   // 会派が多い委員会でも、枠の中に収まる高さにする
   const rowHeight = Math.min(44, Math.floor(370 / rows.length));
   jobs.push({
@@ -327,24 +326,29 @@ for (const committee of data.ds.committees) {
             {
               display: "flex",
               flexDirection: "column",
-              fontSize: nameSize,
+              fontSize: title.size,
               fontWeight: 700,
               lineHeight: 1.3,
             },
-            ...committeeNameLines(committee.name).map((line) => h("div", {}, line)),
+            ...title.lines.map((line) => h("div", {}, line)),
           ),
           h(
             "div",
             { display: "flex", alignItems: "baseline", gap: 10 },
-            h("div", { fontSize: 32, color: C.sub }, "委員"),
+            // 画像だけが広まっても分かるように、解散中は人数のすぐ前に大きめに書く
+            h(
+              "div",
+              { fontSize: dissolvedOn ? 28 : 32, color: C.sub },
+              dissolvedOn ? "解散したときの委員" : "委員",
+            ),
             h("div", { fontSize: 80, fontWeight: 700, lineHeight: 1.2 }, String(roles.length)),
             h("div", { fontSize: 32, color: C.sub }, "人"),
           ),
           h(
             "div",
-            { fontSize: 20, color: C.sub, lineHeight: 1.5 },
+            { fontSize: 22, color: C.sub, lineHeight: 1.5 },
             dissolvedOn
-              ? `${formatDate(dissolvedOn)}に解散したときの委員`
+              ? `${formatDate(dissolvedOn)}に解散`
               : retrievedAt && `${formatDate(retrievedAt)}に取得した委員名簿から`,
           ),
         ),

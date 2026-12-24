@@ -42,20 +42,39 @@ describe("委員会の会派ごとの人数", () => {
   });
 });
 
-describe("画像に書く委員会の名前の行", () => {
-  it("長い名前は「特別委員会」「調査会」の前で分ける", () => {
-    expect(view.committeeNameLines("架空の問題に関する特別委員会")).toEqual([
-      "架空の問題に関する",
+describe("画像に書く委員会の名前の行と字の大きさ", () => {
+  const W = 440;
+  const layout = (name: string) => view.committeeNameLayout(name, W);
+
+  it("「・」「及び」のあとと、「に関する」「特別委員会」「調査会」の前だけで分ける", () => {
+    expect(layout("架空活性化・こども架空・デジタル架空形成に関する特別委員会").lines).toEqual([
+      "架空活性化・こども架空・",
+      "デジタル架空形成に関する",
       "特別委員会",
     ]);
-    expect(view.committeeNameLines("架空の生活に関する調査会")).toEqual([
-      "架空の生活に関する",
-      "調査会",
-    ]);
+    expect(layout("架空改革に関する特別委員会").lines).toEqual(["架空改革に関する", "特別委員会"]);
   });
 
-  it("短い名前は分けない", () => {
-    expect(view.committeeNameLines("予算委員会")).toEqual(["予算委員会"]);
-    expect(view.committeeNameLines("架空対策特別委員会")).toEqual(["架空対策特別委員会"]);
+  it("短い名前は大きい字で1行にする。幅ちょうどの字数でも、最後の1字だけが落ちない", () => {
+    expect(layout("予算委員会")).toEqual({ size: 56, lines: ["予算委員会"] });
+    for (const name of ["架空の八字委員会", "架空の十文字の委員会", "架空の十一文字の委員会"]) {
+      const { size, lines } = layout(name);
+      expect(lines, name).toEqual([name]);
+      expect(name.length * size, name).toBeLessThanOrEqual(W);
+    }
+  });
+
+  it("どの行も幅に収まり、3行まで。つなぐと元の名前に戻る", () => {
+    for (const { name } of data.ds.committees) {
+      const { size, lines } = layout(name);
+      expect(lines.join(""), name).toBe(name);
+      expect(lines.length, name).toBeLessThanOrEqual(3);
+      for (const line of lines) expect(line.length * size, name).toBeLessThanOrEqual(W);
+    }
+  });
+
+  it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
+    const name = "架".repeat(40);
+    expect(layout(name).lines).toEqual([name]);
   });
 });

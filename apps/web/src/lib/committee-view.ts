@@ -67,11 +67,35 @@ export function committeeFactions(committee: Committee): CommitteeFaction[] {
   return rows;
 }
 
+/** 画像の委員会の名前の、字の大きさの候補（大きい順） */
+const NAME_SIZES = [56, 46, 40, 36, 32, 28];
+
+/** 言葉の途中で切れないように、名前を分けてよい所：「・」「及び」のあと、「に関する」「特別委員会」「調査会」の前 */
+const nameParts = (name: string) =>
+  name.split(/(?<=・|及び)|(?=に関する|特別委員会$|調査会$)/).filter((x) => x !== "");
+
 /**
- * 画像に大きく書くときの、委員会の名前の行。長い名前は「特別委員会」「調査会」の前で分ける
- * （字の数だけで折り返すと「特／別委員会」のように、言葉の途中で切れるため）
+ * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行までにする。
+ * 「に関する」だけの行になるときは、1つ小さい字にする
  */
-export function committeeNameLines(name: string): string[] {
-  const m = name.length > 10 ? /^(.+)(特別委員会|調査会)$/.exec(name) : null;
-  return m?.[1] && m[2] ? [m[1], m[2]] : [name];
+export function committeeNameLayout(
+  name: string,
+  width: number,
+): { size: number; lines: string[] } {
+  const parts = nameParts(name);
+  for (const size of NAME_SIZES) {
+    const max = Math.floor(width / size);
+    if (name.length <= max) return { size, lines: [name] };
+    const lines: string[] = [];
+    for (const part of parts) {
+      const last = lines.at(-1);
+      if (last !== undefined && last.length + part.length <= max)
+        lines[lines.length - 1] = last + part;
+      else lines.push(part);
+    }
+    const fits = lines.length <= 3 && lines.every((l) => l.length <= max);
+    if (fits && !lines.includes("に関する")) return { size, lines };
+  }
+  // 分けられる所がない長い名前は、いちばん小さい字で折り返しに任せる
+  return { size: NAME_SIZES.at(-1) ?? 28, lines: [name] };
 }
