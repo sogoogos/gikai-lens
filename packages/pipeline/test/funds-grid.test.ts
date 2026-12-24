@@ -414,15 +414,26 @@ describe("ページの見分け", () => {
       kind: "income",
       section: null,
     });
-    // その他の収入の表の中に「交付金」とあっても、見出しの項目のまま
-    expect(gridPage(head("(その6)"), ["(6)その他の収入", "交付金の返還"])).toEqual({
-      kind: "income",
-      section: 6,
-    });
-    // 収支の総括表（その2）の続きのページの行には当たらない
-    expect(gridPage(head("(その2)"), ["(5)本部又は支部から供与された交付金に係る収入"]).kind).toBe(
-      "other",
-    );
+    // その他の収入の表の中に同じ言い回しがあっても、見出しが先に立つ
+    const memo = "県支部連合会から供与された交付金の返還";
+    const other = (heading: string) => gridPage(head("(その6)"), [heading, memo]);
+    expect(other("(6)その他の収入")).toEqual({ kind: "income", section: 6 });
+    expect(
+      gridPage(head("(その6)"), [
+        "(6)その他の収入",
+        "(5)本部又は支部から供与された交付金に係る収入",
+      ]),
+    ).toEqual({ kind: "income", section: 6 });
+    // その見出しが読めなくても、摘要だけで (5) とはみない
+    expect(other("(6)そのの収")).toEqual({ kind: "income", section: null });
+    // 収支の総括表（その2）の続きのページの行の名前には、番号の印が読めなくても当たらない
+    for (const row of [
+      "5本部又は支部から供与された交付金12,000,000",
+      "支部に関する交付金に係る収入",
+    ])
+      expect(gridPage(head(), [row]).kind, row).toBe("other");
+    // 「金」が読めなくても当たる
+    expect(gridPage(head(), ["(5)本部又は支部から供与された交付全に係る収入"])).toEqual(five);
   });
 
   it("収入の項目は、見出しの文字で決める。番号の印は、ほかのページを除くのに使う", () => {
