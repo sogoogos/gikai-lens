@@ -50,11 +50,14 @@ export interface PrefFundsYear {
   relatedPages?: readonly PrefFundsPage[];
   /** この年分の一覧に報告書がないと確かめた団体（名簿の団体名と、載っているはずのページ）。「報告書が見つからない」と記録する */
   notListed?: readonly { org: string; page: string }[];
-  /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった）の、運営者が確かめた報告書 */
+  /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった・議員の団体か分からない）の、運営者が確かめた報告書 */
   picks?: readonly { org: string; pdf: string; reason: string }[];
   /** 名前は同じだが、別の人の団体と運営者が確かめた報告書（名簿の団体名と、一覧の PDF の URL）。その団体の報告書とみない */
   rejects?: readonly { org: string; pdf: string; reason: string }[];
 }
+
+/** 団体名からは議員が分からず、文字認識でも表紙の氏名を読めなかった団体。運営者が表紙を見て確かめた（picks の理由） */
+const COVER_CONFIRMED = "運営者が表紙で議員の氏名を確かめた（2026-12-24）";
 
 export interface PrefFundsSite {
   prefCode: string;
@@ -176,6 +179,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
         pages: [
           {
             url: "https://www.pref.yamagata.jp/910001/kensei/senkyo/dantai/seijidantai/shushihokoku/kohyo/r7_teiki/r7_teiki.html",
+          },
+        ],
+        picks: [
+          {
+            org: "鮎友会",
+            pdf: "https://www.pref.yamagata.jp/documents/53911/07-04-022.pdf",
+            reason: COVER_CONFIRMED,
           },
         ],
       },
@@ -483,6 +493,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/seitou_jimin.html" },
           { url: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/seitou_rikken.html" },
         ],
+        picks: [
+          {
+            org: "おだけかい後援会",
+            pdf: "https://www.pref.ishikawa.lg.jp/senkan/syuushihoukoku_r07/documents/2025200003.pdf",
+            reason: COVER_CONFIRMED,
+          },
+        ],
       },
     },
   },
@@ -576,6 +593,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
     years: {
       2025: {
         pages: [{ url: "https://www.pref.shiga.lg.jp/senkyo/33243.html" }],
+        picks: [
+          {
+            org: "薬賢会",
+            pdf: "https://www.pref.shiga.lg.jp/documents/33243/20260930181521.pdf",
+            reason: COVER_CONFIRMED,
+          },
+        ],
       },
     },
   },
@@ -596,6 +620,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-izumi.html" },
           { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8-kokkai-ki.html" },
           { url: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/r8kokkaigiin-zei.html" },
+        ],
+        picks: [
+          {
+            org: "康風会",
+            pdf: "https://www.pref.kyoto.jp/senkan/r8teikikouhyou/documents/7-k-3273.pdf",
+            reason: COVER_CONFIRMED,
+          },
         ],
       },
     },
@@ -619,6 +650,18 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           },
           {
             url: "https://www.pref.osaka.lg.jp/o190010/senkan/syuushikouhyou/r7teiki/r7komei.html",
+          },
+        ],
+        picks: [
+          {
+            org: "譲友会",
+            pdf: "https://www.pref.osaka.lg.jp/documents/141852/07ac0108.pdf",
+            reason: COVER_CONFIRMED,
+          },
+          {
+            org: "政敬会",
+            pdf: "https://www.pref.osaka.lg.jp/documents/141852/07se0276.pdf",
+            reason: COVER_CONFIRMED,
           },
         ],
       },
