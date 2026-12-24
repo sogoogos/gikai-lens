@@ -424,6 +424,11 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             pdf: "https://www.pref.saitama.lg.jp/documents/289589/07_100500.pdf",
             reason: coverConfirmed("2026-12-24"),
           },
+          {
+            org: "幸手市三幸会",
+            pdf: "https://www.pref.saitama.lg.jp/documents/289586/07_100260.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
         ],
       },
     },
@@ -539,6 +544,18 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "金澤ゆい後援会",
             page: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0206kanri_ka/index.html",
+          },
+        ],
+        picks: [
+          {
+            org: "川崎の未来を考える会",
+            pdf: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0106kuni_ka/07_9567.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "笠友会",
+            pdf: "https://www.pref.kanagawa.jp/osirase/9400/r81126/0140kuni_ri/01_8069.pdf",
+            reason: coverConfirmed("2026-12-24"),
           },
         ],
       },
@@ -956,6 +973,13 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316368/" },
           { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316374/" },
           { url: "https://www.pref.tokushima.lg.jp/kenseijoho/senkyo/7316382/" },
+        ],
+        picks: [
+          {
+            org: "俊交会",
+            pdf: "https://www.pref.tokushima.lg.jp/file/attachment/1080417.pdf",
+            reason: coverConfirmed("2026-12-24"),
+          },
         ],
       },
     },
