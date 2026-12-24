@@ -402,6 +402,29 @@ describe("ページの見分け", () => {
     }
   });
 
+  it("(5) 本部又は支部から供与された交付金の見出しは、何字かの読み違いを許す。支出の見出しは当たらない", () => {
+    const five = { kind: "income", section: 5 };
+    for (const text of [
+      "(5)本部又は支部から供与された交付金に係る収入",
+      "(5)本部又ほ支部から供与された交付金に係る収人",
+      "(5)本部又は文部から供与きれた交付金に係る収入",
+    ])
+      expect(gridPage(head("(その5)"), [text]), text).toEqual(five);
+    expect(gridPage(head("(その5)"), ["本部又は支部に対して供与した交付金に係る支出"])).toEqual({
+      kind: "income",
+      section: null,
+    });
+    // その他の収入の表の中に「交付金」とあっても、見出しの項目のまま
+    expect(gridPage(head("(その6)"), ["(6)その他の収入", "交付金の返還"])).toEqual({
+      kind: "income",
+      section: 6,
+    });
+    // 収支の総括表（その2）の続きのページの行には当たらない
+    expect(gridPage(head("(その2)"), ["(5)本部又は支部から供与された交付金に係る収入"]).kind).toBe(
+      "other",
+    );
+  });
+
   it("収入の項目は、見出しの文字で決める。番号の印は、ほかのページを除くのに使う", () => {
     const loan = { kind: "income", section: 4 };
     expect(gridPage(head("(その4)", "(4)借入金"), [])).toEqual(loan);
