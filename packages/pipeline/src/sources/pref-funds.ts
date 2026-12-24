@@ -59,9 +59,9 @@ export interface PrefFundsYear {
 /** 団体名からは議員が分からず、文字認識でも表紙の氏名を読めなかった団体。運営者が表紙を見て確かめた（picks の理由） */
 const coverConfirmed = (date: string) => `運営者が表紙で議員の氏名を確かめた（${date}）`;
 
-/** 表紙の氏名の姓が、議員の公表の氏名と違う団体。運営者が同じ人と確かめた（picks の理由） */
-const coverConfirmedOtherSurname = (date: string) =>
-  `表紙の氏名は姓が議員の公表の氏名と違うが、同じ人の団体と運営者が確かめた（${date}）`;
+/** 表紙の氏名が、議員の公表の氏名と同じではない団体。運営者が同じ人と確かめた（picks の理由） */
+const coverConfirmedOtherName = (date: string) =>
+  `表紙の氏名が議員の公表の氏名と同じではないが、同じ人の団体と運営者が確かめた（${date}）`;
 
 export interface PrefFundsSite {
   prefCode: string;
@@ -560,7 +560,7 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
           {
             org: "新智水会",
             pdf: "https://www.pref.niigata.lg.jp/uploaded/attachment/517172.pdf",
-            reason: coverConfirmedOtherSurname("2026-12-24"),
+            reason: coverConfirmedOtherName("2026-12-24"),
           },
           {
             org: "智水会",
