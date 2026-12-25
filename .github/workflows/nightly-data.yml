@@ -121,7 +121,7 @@ jobs:
         run: |
           # 中身がワークフローのコマンド（::error:: など）として読まれないように、出すあいだはコマンドを止める
           show() { local t; t="stop-$(openssl rand -hex 16)"; echo "::stop-commands::$t"; cat; echo "::$t::"; }
-          if ! out=$(timeout 20m node packages/pipeline/src/cli/funds-recheck.ts --notes "$RUNNER_TEMP/notes.md" --out "$RUNNER_TEMP/funds-recheck.json" 2>&1); then
+          if ! out=$(timeout 35m node packages/pipeline/src/cli/funds-recheck.ts --notes "$RUNNER_TEMP/notes.md" --out "$RUNNER_TEMP/funds-recheck.json" 2>&1); then
             printf '%s\n' "$out" | tail -n 5 | show
             rm -f "$RUNNER_TEMP/funds-recheck.json"
             msg=$(printf '%s\n' "$out" | grep -m 1 -E '^[A-Za-z]*Error: ' || printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 1)

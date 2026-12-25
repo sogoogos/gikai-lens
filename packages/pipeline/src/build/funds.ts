@@ -542,6 +542,11 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           ...(u ? { usage: u } : {}),
         });
       };
+      // 画面は総括表のページへ、1つめの PDF の URL でリンクする
+      if (grid.summary > (pdf[0]?.pages ?? 0))
+        throw new Error(
+          `総括表が2つめから後の PDF にある（${grid.summary}ページ）ので、ページへのリンクが合わない`,
+        );
       const stop = stopReason(grid);
       if (stop) {
         mismatch(stop);

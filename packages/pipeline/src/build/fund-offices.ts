@@ -256,6 +256,12 @@ export function prefectureOffice(args: {
       );
       const rows = (await rowsOf(site)).filter((r) => !rejected.has(r.pdfUrl));
       const pick = entry.picks?.find((p) => p.org === org.name);
+      // 資金管理団体の欄は、総括表のほかのページにもリンクするので、通し番号のページではリンクがずれる
+      if (pick?.rest && !args.related)
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の報告書がいくつかの PDF に分かれている（資金管理団体では、まだ読めない）`,
+        };
       const picked = pick && rows.find((r) => r.pdfUrl === pick.pdf);
       if (pick && (!picked || pick.rest?.some((url) => !rows.some((r) => r.pdfUrl === url))))
         return {

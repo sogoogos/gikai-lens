@@ -48,9 +48,10 @@ const fetcher = new PoliteFetcher({
     ...Object.fromEntries(PREF_FUNDS_HOSTS.map((h) => [h, PREF_FUNDS_INTERVAL_MS])),
   },
   allowedHosts: SOURCE_HOSTS,
-  // 応答のないサイトを長く待たない（確かめられなければ、30日後にまた確かめる）
+  // やり直しは1回だけ（確かめられなければ、30日後にまた確かめる）。大きい PDF は1分より長くかかることがあるので、
+  // 待つ時間は取り込み（cli/funds.ts）と同じにする（短いと、その報告書はいつまでも確かめられない）
   retries: 1,
-  timeoutMs: 30_000,
+  timeoutMs: 180_000,
 });
 const only = args.only ? new Set(args.only.split(",")) : null;
 const turn = recheckTurn(today);

@@ -208,6 +208,15 @@ describe("報告書を読んで記録する", () => {
     expect(r.reports[0]).toMatchObject({
       pdf: { sha256: sha256(new TextEncoder().encode("その1その2")), pages: 6 },
     });
+    // 総括表が2つめにあれば、ページへのリンクが合わないので記録しない
+    grid = { ...GRID, summary: 5, expenditure: 6 };
+    try {
+      const late = await buildFundReports(ds, context({ office: office(hit) }));
+      expect(late.logs).toMatchObject([{ status: "error" }]);
+      expect(late.reports).toEqual([]);
+    } finally {
+      grid = GRID;
+    }
   });
 
   it("「取り込まない」の結果がある団体は、retryNotCollected のときだけ読み直す", async () => {

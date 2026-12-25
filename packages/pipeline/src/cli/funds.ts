@@ -137,6 +137,8 @@ const fetcher = new PoliteFetcher({
   allowedHosts: SOURCE_HOSTS,
   // 報告書の PDF は大きく（20MB を超えるものもある）、GitHub Actions からは取得に1分より長くかかる県がある
   timeoutMs: 180_000,
+  // 応答のないサイトで待ち続けないように、やり直しは1回にする（読めなかった分は、次に動かしたときに読む）
+  retries: 1,
 });
 // 認証を先に確かめる（断られれば、どのサイトからも何も取得しないで止める）
 const client = args["dry-run"] ? null : withModel(await createFundsClient(), model);

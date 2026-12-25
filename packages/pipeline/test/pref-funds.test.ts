@@ -452,18 +452,26 @@ describe("都道府県の届出先", () => {
   });
 
   it("PDF が分かれている報告書は、順に読むように返し、表紙の確かめは飛ばさない。どれかが一覧になければ記録しない", async () => {
-    const split = (rest: string[]) =>
-      open([
-        site({
-          years: {
-            2025: {
-              pages: [{ url: PAGE }],
-              picks: [{ org: "改名した会", pdf: "https://a.example/2.pdf", rest, reason: "x" }],
+    const split = (rest: string, related = true) =>
+      open(
+        [
+          site({
+            years: {
+              2025: {
+                pages: [{ url: PAGE }],
+                picks: [
+                  { org: "改名した会", pdf: "https://a.example/2.pdf", rest: [rest], reason: "x" },
+                ],
+              },
             },
-          },
-        }),
-      ]).office.locate(org("改名した会"), "");
-    const hit = await split(["https://a.example/3.pdf"]);
+          }),
+        ],
+        undefined,
+        undefined,
+        undefined,
+        related,
+      ).office.locate(org("改名した会"), "");
+    const hit = await split("https://a.example/3.pdf");
     expect(hit).toMatchObject({
       kind: "found",
       pdfUrl: "https://a.example/2.pdf",
@@ -471,7 +479,9 @@ describe("都道府県の届出先", () => {
       source: { title: "改名した会 収支報告書（令和7年分。2つに分かれた PDF の1つめ）" },
     });
     expect(hit).not.toHaveProperty("picked");
-    expect(await split(["https://a.example/9.pdf"])).toMatchObject({ kind: "unresolved" });
+    expect(await split("https://a.example/9.pdf")).toMatchObject({ kind: "unresolved" });
+    // 資金管理団体の欄は、ほかのページにもリンクするので使えない
+    expect(await split("https://a.example/3.pdf", false)).toMatchObject({ kind: "unresolved" });
   });
 
   it("確かめた印（表紙の確かめを飛ばす）は、登録した団体だけに付く。同じ都道府県のほかの団体には当てない", async () => {
