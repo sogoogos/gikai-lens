@@ -8,7 +8,7 @@ import SourceList from "../../../../components/SourceList.astro";
 import SubjectChanges from "../../../../components/SubjectChanges.astro";
 import { changesForCommittee } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
-import { committeeRoles } from "../../../../lib/committee-view.ts";
+import { committeeRoles, sameNameCommittee } from "../../../../lib/committee-view.ts";
 import {
   assemblyById,
   chamberById,
@@ -42,7 +42,7 @@ const factionRow = (personId: string) => {
   const m = primaryMembership(personId);
   const affiliation = currentAffiliation(m);
   return {
-    name: factionOf(m)?.shortName ?? null,
+    faction: factionOf(m),
     sourceId: m.affiliations.find((a) => a.value && a.value === affiliation)?.sourceId ?? null,
   };
 };
@@ -53,13 +53,15 @@ const c = new Citations().add(
   ...roles.map((r) => r.sourceId),
   ...rows.flatMap((x) => (x.faction.sourceId ? [x.faction.sourceId] : [])),
 );
+// もう一方の院の、同じ名前の委員会
+const other = sameNameCommittee(committee);
 const titleInput = {
   chamber: chamber.name,
   committee: committee.name,
   members: rows.map(({ r, faction }) => ({
     title: r.title,
     name: get(personById, r.personId).name.value ?? NO_DATA,
-    faction: faction.name,
+    faction: faction.faction?.shortName ?? null,
   })),
   retrievedAt: roles.map((r) => resolveSource(r.sourceId).retrievedAt),
   dissolved,
@@ -102,7 +104,11 @@ const titleInput = {
                   <td>{r.title}<Cite c={c} sourceId={r.sourceId} /></td>
                   <th scope="row"><a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a></th>
                   <td>
-                    {faction.name ?? NO_DATA}
+                    {faction.faction ? (
+                      <a href={urls.faction(faction.faction)}>{faction.faction.shortName}</a>
+                    ) : (
+                      NO_DATA
+                    )}
                     {faction.sourceId && <Cite c={c} sourceId={faction.sourceId} />}
                   </td>
                 </tr>
@@ -113,6 +119,38 @@ const titleInput = {
       </table>
     </div>
   </section>
+  <nav class="card" aria-labelledby="committee-links">
+    <h2 class="card-title" id="committee-links">あわせて見る</h2>
+    <ul class="links">
+      {
+        other && (
+          <li>
+            <a href={urls.committee(other)}>
+              {get(chamberById, other.chamberId).name}の{other.name}
+            </a>
+          </li>
+        )
+      }
+      <li><a href={urls.chamber(chamber)}>{chamber.name}の議席図</a></li>
+      <li><a href={urls.committees(chamber)}>{chamber.name}の委員会の一覧</a></li>
+    </ul>
+  </nav>
   <SubjectChanges days={changesForCommittee(committee.id)} headless />
   <SourceList c={c} />
 </EntityPage>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+</style>

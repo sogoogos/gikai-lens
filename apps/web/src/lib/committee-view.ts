@@ -30,6 +30,23 @@ export function committeeRoles(committee: Committee): Role[] {
     );
 }
 
+/**
+ * もう一方の院の、名前がまったく同じ委員会。名前が少しでも違う委員会は、扱うことが同じとは限らないので結ばない。
+ * 委員名簿をまだ取り込んでいない委員会（noindex のページ）も結ばない
+ */
+export function sameNameCommittee(committee: Committee): Committee | null {
+  const assemblyId = get(chamberById, committee.chamberId).assemblyId;
+  return (
+    ds.committees.find(
+      (c) =>
+        c.name === committee.name &&
+        c.chamberId !== committee.chamberId &&
+        get(chamberById, c.chamberId).assemblyId === assemblyId &&
+        committeeRoles(c).length > 0,
+    ) ?? null
+  );
+}
+
 export type CommitteeFaction = { faction: Faction | null; count: number };
 
 /** 院の会派を、議席図と同じ順（院での議員の数の順）に並べる */

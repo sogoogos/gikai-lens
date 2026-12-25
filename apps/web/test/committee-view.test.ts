@@ -84,3 +84,27 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
     expect(layout(name).lines).toEqual([name]);
   });
 });
+
+describe("もう一方の院の同じ名前の委員会", () => {
+  it("名前がまったく同じで、委員のいる委員会だけを、両方の向きに結ぶ", () => {
+    for (const c of data.ds.committees.filter((x) => view.committeeRoles(x).length > 0)) {
+      const other = view.sameNameCommittee(c);
+      const expected = data.ds.committees.filter(
+        (x) =>
+          x.name === c.name && x.chamberId !== c.chamberId && view.committeeRoles(x).length > 0,
+      );
+      expect(other?.id ?? null, c.id).toBe(expected[0]?.id ?? null);
+      if (other) expect(view.sameNameCommittee(other)?.id, c.id).toBe(c.id);
+    }
+  });
+
+  it("もう一方の院に同じ名前の委員会ができれば結び、なければ結ばない", () => {
+    const c = data.ds.committees.find((x) => view.committeeRoles(x).length > 0);
+    const twin = data.ds.committees.find(
+      (x) => c && x.chamberId !== c.chamberId && view.committeeRoles(x).length > 0,
+    );
+    if (!c || !twin) throw new Error("両院の委員会がサンプルにない");
+    expect(view.sameNameCommittee({ ...c, name: twin.name })?.id).toBe(twin.id);
+    expect(view.sameNameCommittee({ ...c, name: "どこにもない委員会" })).toBeNull();
+  });
+});
