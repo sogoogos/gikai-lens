@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
@@ -24,6 +24,9 @@ const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
 const { committeeFactions, committeeNameLayout, committeeRoles, factionListLayout, textUnits } =
   await import("../src/lib/committee-view.ts");
+const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasImage } = await import(
+  "../src/lib/district-view.ts"
+);
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate } = await import("../src/lib/format.ts");
@@ -418,6 +421,55 @@ for (const committee of data.ds.committees) {
             }),
           ),
         ),
+      ),
+    ),
+  });
+}
+
+// 選挙区ごと（区の名前と区域。議員の氏名は載せない）
+for (const district of data.ds.districts) {
+  const chamber = data.get(data.chamberById, district.chamberId);
+  if (chamber.assemblyId !== "kokkai" || !chamber.slug || !districtHasImage(district)) continue;
+  const seats = district.seats.value;
+  // 院の名前は前に、「全国」は区の名前に書いてあるので、種類の（ ）の中は省く
+  const kind = DISTRICT_KIND_LABEL[district.kind].replace(/（.+）$/, "");
+  const contents = districtContents(district);
+  jobs.push({
+    file: urls.ogDistrict(district).slice(1),
+    element: frame(
+      h(
+        "div",
+        {
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          flex: 1,
+          gap: 12,
+        },
+        h(
+          "div",
+          { fontSize: 38, color: C.sub, lineHeight: 1.3 },
+          // 小選挙区の定数はどこも1なので書かない
+          `${chamber.name}・${kind}${district.kind === "single-member" || seats === null ? "" : `・定数${seats}`}`,
+        ),
+        h(
+          "div",
+          {
+            fontSize: Math.min(112, Math.floor(980 / textUnits(district.name))),
+            fontWeight: 700,
+            lineHeight: 1.25,
+          },
+          district.name,
+        ),
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", alignItems: "center" },
+          ...districtAreaLines(district, 27).map((line) =>
+            h("div", { fontSize: 36, lineHeight: 1.4 }, line),
+          ),
+        ),
+        contents && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, contents),
       ),
     ),
   });

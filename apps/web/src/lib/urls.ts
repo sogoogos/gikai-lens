@@ -53,4 +53,6 @@ export const urls = {
   /** 委員会の共有用の画像（委員がいる委員会だけに作る） */
   ogCommittee: (c: Committee) =>
     `/og/committees/${get(chamberById, c.chamberId).slug}-${c.slug}.png`,
+  /** 選挙区の共有用の画像（検索に載せるページだけに作る） */
+  ogDistrict: (d: District) => `/og/districts/${get(chamberById, d.chamberId).slug}-${d.slug}.png`,
 };

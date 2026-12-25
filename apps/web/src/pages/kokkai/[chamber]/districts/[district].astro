@@ -13,7 +13,6 @@ import {
   assemblyById,
   chamberById,
   currentDistricts,
-  currentMembers,
   dissolutionOf,
   districtById,
   ds,
@@ -24,6 +23,13 @@ import {
   personById,
   prefByCode,
 } from "../../../../lib/data.ts";
+import {
+  DISTRICT_KIND_LABEL,
+  districtHasImage,
+  districtIsThin,
+  districtMembers,
+  districtResultElections,
+} from "../../../../lib/district-view.ts";
 import { formatDate, NO_DATA } from "../../../../lib/format.ts";
 import type { GlossarySlug } from "../../../../lib/glossary.ts";
 import { withFormattedDates } from "../../../../lib/notes.ts";
@@ -39,7 +45,7 @@ export const getStaticPaths = (() =>
 const { district } = Astro.props as { district: District };
 const chamber = get(chamberById, district.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
-const members = currentMembers(chamber).filter((m) => m.districtId.value === district.id);
+const members = districtMembers(district);
 const parent = district.parentId ? get(districtById, district.parentId) : null;
 const children = ds.districts.filter((d) => d.parentId === district.id && !d.abolished);
 const prefs = district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code);
@@ -47,9 +53,7 @@ const munis = district.municipalities.value ?? [];
 // 候補者ごとの結果がある回（新しい順）。いちばん新しい回は表を開いて、ほかの回は開いて見る形で出す
 const resultsOf = (e: Election): CandidateResult[] =>
   ds.candidateResults.filter((r) => r.electionId === e.id && r.districtId === district.id);
-const resultElections = ds.elections
-  .filter((e) => resultsOf(e).length > 0)
-  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const resultElections = districtResultElections(district);
 const candidateElection = resultElections[0];
 const candidates = candidateElection ? resultsOf(candidateElection) : [];
 const pastElections = resultElections.slice(1);
@@ -100,14 +104,6 @@ const personLink = (r: CandidateResult) => {
 };
 const shortName = (e: Election) => e.name.replace(/衆議院議員総選挙$|参議院議員通常選挙$/, "");
 
-const kindLabel = {
-  "single-member": "小選挙区",
-  "pr-block": "比例代表ブロック",
-  "councillor-prefectural": "選挙区（参議院）",
-  "councillor-national-pr": "比例代表（全国）",
-  local: "選挙区",
-} as const;
-
 const isSingle = district.kind === "single-member";
 // 用語の解説（#121）。参議院の選挙区・地方議会の区の用語はまだない
 const DISTRICT_TERMS: Record<DistrictKind, GlossarySlug[]> = {
@@ -125,8 +121,7 @@ const title = district.abolished
     : `${district.name}の${chamber.name}議員｜議会レンズ`;
 // 解散中は、解散したときの議員（決定事項47②）
 const membersWord = dissolutionOf(chamber) ? "解散したときの議員" : "現職議員";
-// 現職も区割りもないページ（廃止された区など）は中身が乏しいので検索に載せない
-const thin = members.length === 0 && munis.length === 0;
+const thin = districtIsThin(district);
 ---
 
 <EntityPage
@@ -134,7 +129,7 @@ const thin = members.length === 0 && munis.length === 0;
   title={title}
   description={district.abolished
     ? `${chamber.name}の${district.name}（廃止された区）。${lastElection ? `${lastElection.name}まで` : ""}の歴代当選者と候補者ごとの得票数を出典付きで掲載。`
-    : `${chamber.name}の${district.name}（${kindLabel[district.kind]}）。${membersWord}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
+    : `${chamber.name}の${district.name}（${DISTRICT_KIND_LABEL[district.kind]}）。${membersWord}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -143,7 +138,8 @@ const thin = members.length === 0 && munis.length === 0;
     { name: district.name, href: urls.district(district) },
   ]}
   heading={district.name}
-  lead={`${chamber.name}・${kindLabel[district.kind]}${district.abolished ? "（廃止された区）" : ""}`}
+  lead={`${chamber.name}・${DISTRICT_KIND_LABEL[district.kind]}${district.abolished ? "（廃止された区）" : ""}`}
+  ogImage={districtHasImage(district) ? urls.ogDistrict(district) : undefined}
   noindex={thin || district.abolished === true}
   searchable={!thin}
   updatedAt={lastmodOf(`district:${district.id}`)}
