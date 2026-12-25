@@ -51,7 +51,17 @@ export interface PrefFundsYear {
   /** この年分の一覧に報告書がないと確かめた団体（名簿の団体名と、載っているはずのページ）。「報告書が見つからない」と記録する */
   notListed?: readonly { org: string; page: string }[];
   /** 団体名だけでは決められない団体（同じ名前の団体がある・名前が変わった・議員の団体か分からない）の、運営者が確かめた報告書 */
-  picks?: readonly { org: string; pdf: string; reason: string }[];
+  picks?: readonly {
+    org: string;
+    pdf: string;
+    /**
+     * 報告書がいくつかの PDF に分かれているときの、2つめから後（順番どおり）。続けて1つの報告書として読む。
+     * 出典のリンクは1つめで、ページの番号は通し番号になる。画面が総括表（1つめにある）のページにだけリンクする、
+     * ほかの国会議員関係政治団体（決定事項50）でだけ使う。表紙の氏名は、登録のない団体と同じく読み取りのときに確かめる
+     */
+    rest?: readonly string[];
+    reason: string;
+  }[];
   /** 名前は同じだが、別の人の団体と運営者が確かめた報告書（名簿の団体名と、一覧の PDF の URL）。その団体の報告書とみない */
   rejects?: readonly { org: string; pdf: string; reason: string }[];
 }
@@ -62,6 +72,9 @@ const coverConfirmed = (date: string) => `運営者が表紙で議員の氏名�
 /** 表紙の氏名が、議員の公表の氏名と同じではない団体。運営者が同じ人と確かめた（picks の理由） */
 const coverConfirmedOtherName = (date: string) =>
   `表紙の氏名が議員の公表の氏名と同じではないが、同じ人の団体と運営者が確かめた（${date}）`;
+
+/** 報告書が2つの PDF に分かれている団体（picks の理由）。pdf に1つめ、rest に2つめを書く */
+const SPLIT_IN_TWO = "一覧で、報告書が2つの PDF に分かれている（2026-12-25 に確かめた）";
 
 export interface PrefFundsSite {
   prefCode: string;
@@ -959,6 +972,26 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
       2025: {
         pages: [],
         relatedPages: [{ url: "https://www.pref.yamaguchi.lg.jp/site/senkyo/350348.html" }],
+        picks: [
+          {
+            org: "自由民主党山口県第一選挙区支部",
+            pdf: "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/253597.pdf",
+            rest: ["https://www.pref.yamaguchi.lg.jp/uploaded/attachment/253598.pdf"],
+            reason: SPLIT_IN_TWO,
+          },
+          {
+            org: "自由民主党山口県第二選挙区支部",
+            pdf: "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/255583.pdf",
+            rest: ["https://www.pref.yamaguchi.lg.jp/uploaded/attachment/253593.pdf"],
+            reason: SPLIT_IN_TWO,
+          },
+          {
+            org: "自由民主党山口県第三選挙区支部",
+            pdf: "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/254640.pdf",
+            rest: ["https://www.pref.yamaguchi.lg.jp/uploaded/attachment/257212.pdf"],
+            reason: SPLIT_IN_TWO,
+          },
+        ],
       },
     },
   },
@@ -1151,6 +1184,14 @@ export const PREF_FUNDS_SITES: readonly PrefFundsSite[] = [
             org: "みたぞのさとし後援会",
             pdf: "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/documents/131193_20261104084746-1.pdf",
             reason: coverConfirmed("2026-12-24"),
+          },
+          {
+            org: "自由民主党鹿児島県第四選挙区支部",
+            pdf: "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/documents/131193_20261030092000-1.pdf",
+            rest: [
+              "https://www.pref.kagoshima.jp/ka01/kensei/senkyo/shikin/documents/131193_20261030092037-1.pdf",
+            ],
+            reason: SPLIT_IN_TWO,
           },
         ],
       },

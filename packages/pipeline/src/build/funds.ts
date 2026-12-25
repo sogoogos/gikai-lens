@@ -40,7 +40,7 @@ import {
   prepareByGrid,
   SURVEY_DPIS,
 } from "../funds/grid.ts";
-import { pageCount, renderPage } from "../funds/ocr.ts";
+import { openReport, type ReportPdf, renderPage, totalPages } from "../funds/ocr.ts";
 import type { IncomeSection } from "../funds/pages.ts";
 import { type IncomeBandRead, type Reconciled, reconcile } from "../funds/reconcile.ts";
 import { CHAMBER_IDS } from "../normalize/kokkai-districts.ts";
@@ -50,6 +50,8 @@ export type LocatedReport =
   | {
       kind: "found";
       pdfUrl: string;
+      /** 報告書がいくつかの PDF に分かれているときの、2つめから後（順番どおり） */
+      restUrls?: readonly string[];
       source: Source;
       /** 出典の URL が PDF そのものでない（サイトのリンクの決まりに合わせた） */
       notLinked?: true;
@@ -108,7 +110,7 @@ export interface FundsContext {
   verify?: (args: {
     org: PoliticalOrganization;
     hit: FoundReport;
-    pdf: string;
+    pdf: ReportPdf;
     dir: string;
   }) => Promise<Verified | null>;
 }
@@ -145,7 +147,23 @@ export interface FundsResult {
   stopped?: string;
 }
 
-const sha256 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
+/** 報告書の PDF のハッシュ。いくつかに分かれているときは、順に続けたもののハッシュ（どれが差し替わっても変わる） */
+export function digestOf(bodies: readonly Uint8Array[]): string {
+  const h = createHash("sha256");
+  for (const b of bodies) h.update(b);
+  return h.digest("hex");
+}
+
+/** 報告書の PDF を取得する。いくつかに分かれているときは、順にすべて */
+export async function fetchReport(
+  fetcher: PoliteFetcher,
+  hit: Pick<FoundReport, "pdfUrl" | "restUrls">,
+): Promise<Uint8Array[]> {
+  const bodies: Uint8Array[] = [];
+  for (const url of [hit.pdfUrl, ...(hit.restUrls ?? [])])
+    bodies.push((await fetcher.get(url)).body);
+  return bodies;
+}
 
 /** 衆議院議員の資金管理団体のうち、今回読むもの */
 function targets(ds: Dataset, ctx: FundsContext) {
@@ -188,7 +206,7 @@ const READ_DPIS = [150, 220] as const;
  * その13 のない報告書は、その2 だけで読む（funds/extract.ts の readSinglePage。value が null なら、支出の内訳が分からない）。
  * onePage は、収入と支出の内訳がすべて その2 に載っていた（帯は送らない）
  */
-async function readReport(client: FundsClient, pdf: string, dir: string, grid: GridResult) {
+async function readReport(client: FundsClient, pdf: ReportPdf, dir: string, grid: GridResult) {
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const add = (u: Usage) => {
     usage.inputTokens += u.inputTokens;
@@ -249,7 +267,7 @@ export type FoundReport = Extract<LocatedReport, { kind: "found" }>;
  * これまでの結果と合わせる（combineGrids）。OCR の道具が落ちたら、次の解像度で試す。試し終えていれば false。
  * どの解像度でも見分けられなければ、はじめの失敗を投げる
  */
-function surveyor(pdf: string, pages: number, dir: string) {
+function surveyor(pdf: ReportPdf, pages: number, dir: string) {
   const looks: GridResult[] = [];
   /** OCR の道具などが落ちた解像度 */
   const failed: number[] = [];
@@ -329,9 +347,16 @@ export function pdfInfoOf(
 /**
  * 失敗の理由（Pull Request の本文に出る）。PDF に直接リンクしない届出先では、取得の失敗の文に入る PDF の URL を除く
  */
-export function errorDetail(e: unknown, hit: Pick<FoundReport, "notLinked" | "pdfUrl">): string {
+export function errorDetail(
+  e: unknown,
+  hit: Pick<FoundReport, "notLinked" | "pdfUrl" | "restUrls">,
+): string {
   const detail = e instanceof Error ? e.message : String(e);
-  return hit.notLinked ? detail.replaceAll(hit.pdfUrl, "（報告書の PDF）") : detail;
+  if (!hit.notLinked) return detail;
+  return [hit.pdfUrl, ...(hit.restUrls ?? [])].reduce(
+    (d, url) => d.replaceAll(url, "（報告書の PDF）"),
+    detail,
+  );
 }
 
 /** 読み取った結果を、前の結果と合わせる。使われなくなった報告書・一覧の出典は除く */
@@ -426,12 +451,13 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
     const sourceId = source.id;
     const dir = await mkdtemp(join(tmpdir(), "gikai-funds-"));
     try {
-      const body = hit.localPath
-        ? new Uint8Array(await readFile(hit.localPath))
-        : (await ctx.fetcher.get(hit.pdfUrl)).body;
-      const pdf = join(dir, "report.pdf");
-      await writeFile(pdf, body);
-      const digest = sha256(body);
+      const bodies = hit.localPath
+        ? [new Uint8Array(await readFile(hit.localPath))]
+        : await fetchReport(ctx.fetcher, hit);
+      const files = bodies.map((_, i) => join(dir, `report-${i + 1}.pdf`));
+      for (const [i, body] of bodies.entries()) await writeFile(files[i] as string, body);
+      const pdf = await openReport(files);
+      const digest = digestOf(bodies);
       // 前の年分と同じ PDF なら、一覧のページの登録が前の年分のまま（見出しに年分のないページでは、ここで気づく）
       const same = ds.fundReports.find(
         (r) => r.orgId === org.id && r.year !== office.year && r.pdf?.sha256 === digest,
@@ -471,7 +497,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       const wrong = await ctx.verify?.({ org, hit, pdf, dir });
       if (wrong && "stop" in wrong) throw new Error(wrong.stop);
       if (wrong) caution = wrong.caution;
-      const pages = await pageCount(pdf);
+      const pages = totalPages(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir);
       await survey.next();

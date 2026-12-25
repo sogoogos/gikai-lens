@@ -14,7 +14,7 @@ import type {
   RelatedFundReport,
   Source,
 } from "@gikai-lens/schema";
-import { ocr, type Psm, renderPage } from "../funds/ocr.ts";
+import { ocr, type Psm, type ReportPdf, renderPage } from "../funds/ocr.ts";
 import { comparableName } from "../util/japanese-name.ts";
 import {
   buildFundReports,
@@ -96,7 +96,7 @@ const COVER_LOOKS: readonly [dpi: number, psm: Psm][] = [
   [250, "3"],
 ];
 
-export type CoverReader = (pdf: string, dir: string, dpi: number, psm: Psm) => Promise<string>;
+export type CoverReader = (pdf: ReportPdf, dir: string, dpi: number, psm: Psm) => Promise<string>;
 
 /** 表紙（1ページ目）を手元の OCR で読む。文字は、氏名があるかを見るためだけに使い、保存も出力もしない */
 const readCover: CoverReader = async (pdf, dir, dpi, psm) => {
@@ -113,7 +113,7 @@ export async function checkCover(
     target: Pick<RelatedFundTarget, "group" | "name" | "filedWith">;
     personName: string;
     hit: Pick<FoundReport, "picked">;
-    pdf: string;
+    pdf: ReportPdf;
     dir: string;
   },
   read: CoverReader = readCover,

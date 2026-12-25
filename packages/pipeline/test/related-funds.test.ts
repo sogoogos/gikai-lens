@@ -26,7 +26,7 @@ import { similarOrgNames } from "../src/sources/pref-funds.ts";
 
 vi.mock("../src/funds/ocr.ts", async (original) => ({
   ...(await original<typeof import("../src/funds/ocr.ts")>()),
-  pageCount: async () => 3,
+  openReport: async (files: readonly string[]) => files.map((file) => ({ file, pages: 3 })),
 }));
 // 総括表が2つある報告書：Claude に送らずに「合わない」で終わる
 vi.mock("../src/funds/grid.ts", async (original) => ({
@@ -171,7 +171,7 @@ describe("取り違えの確かめ", () => {
           target: { group: false, name: "青空会", filedWith: TOKYO, ...over },
           personName: "見本 太郎",
           hit: picked ? { picked } : {},
-          pdf: "",
+          pdf: [],
           dir: "",
         },
         async (...args) => {

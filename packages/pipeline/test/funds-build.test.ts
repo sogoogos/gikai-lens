@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
@@ -27,10 +27,15 @@ import { publicationInUrl } from "../src/sources/soumu-funds.ts";
 
 // PDF を画像にして読む道具（poppler・tesseract）の代わり。3ページの報告書
 const renders: string[] = [];
+/** 開いた PDF の中身（順番どおり） */
+const opened: string[][] = [];
 vi.mock("../src/funds/ocr.ts", async (original) => ({
   ...(await original<typeof import("../src/funds/ocr.ts")>()),
-  pageCount: async () => 3,
-  renderPage: async (_pdf: string, page: number, dpi: number, out: string) => {
+  openReport: async (files: readonly string[]) => {
+    opened.push(await Promise.all(files.map((f) => readFile(f, "utf8"))));
+    return files.map((file) => ({ file, pages: 3 }));
+  },
+  renderPage: async (_pdf: unknown, page: number, dpi: number, out: string) => {
     renders.push(`${page}@${dpi}`);
     await writeFile(`${out}.png`, `page ${page}`);
     return `${out}.png`;
@@ -54,7 +59,7 @@ let byDpi: Record<number, GridResult | Error> = {};
 const surveyed: number[] = [];
 vi.mock("../src/funds/grid.ts", async (original) => ({
   ...(await original<typeof import("../src/funds/grid.ts")>()),
-  prepareByGrid: async (_pdf: string, _pages: number, _dir: string, dpi: number) => {
+  prepareByGrid: async (_pdf: unknown, _pages: number, _dir: string, dpi: number) => {
     surveyed.push(dpi);
     const g = byDpi[dpi] ?? grid;
     if (g instanceof Error) throw g;
@@ -185,6 +190,24 @@ describe("報告書を読んで記録する", () => {
     } finally {
       await rm(saved, { recursive: true, force: true });
     }
+  });
+
+  it("PDF が分かれている報告書は、順に続けて読み、続けたもののハッシュを残す", async () => {
+    const hit = {
+      kind: "found" as const,
+      pdfUrl: PDF_URL,
+      restUrls: ["https://a.example/2.pdf"],
+      source,
+    };
+    let n = 0;
+    const inOrder = fetcher(() => new Response(`その${++n}`));
+    opened.length = 0;
+    const r = await buildFundReports(ds, context({ office: office(hit), fetcher: inOrder }));
+    expect(r.logs.map((l) => l.status)).toEqual(["ok"]);
+    expect(opened).toEqual([["その1", "その2"]]);
+    expect(r.reports[0]).toMatchObject({
+      pdf: { sha256: sha256(new TextEncoder().encode("その1その2")), pages: 6 },
+    });
   });
 
   it("「取り込まない」の結果がある団体は、retryNotCollected のときだけ読み直す", async () => {
@@ -783,6 +806,17 @@ describe("報告書が差し替わっていないかの確かめ", () => {
       "m1の会（2025年分）：PDF が、2026-12-10 に読んだものと違う（一覧に「令和8年12月1日訂正」とある）",
     );
     expect(note).not.toContain(PDF_URL);
+  });
+
+  it("分かれている PDF は、どれが差し替わっても知らせる", async () => {
+    const split = { ...found, restUrls: ["https://a.example/2.pdf"] };
+    const was = report("m1", 2025, sha256(new TextEncoder().encode("その1その2")));
+    const run = (second: string) => {
+      let n = 0;
+      return check(was, split, () => new Response(++n === 1 ? "その1" : second));
+    };
+    expect(await run("その2")).toMatchObject([{ kind: "same" }]);
+    expect(await run("その2の訂正")).toMatchObject([{ kind: "changed", change: "replaced" }]);
   });
 
   it("PDF が同じでも、出典の URL が変わっていれば知らせる。PDF も違えば、差し替わったと知らせる", async () => {

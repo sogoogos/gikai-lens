@@ -24,7 +24,7 @@ import {
   verticalRules,
   withoutRules,
 } from "./image.ts";
-import { ocr, ocrPlain, renderGray } from "./ocr.ts";
+import { ocr, ocrPlain, type ReportPdf, renderGray } from "./ocr.ts";
 import type { IncomeSection } from "./pages.ts";
 import {
   DETAIL_HEADINGS,
@@ -69,7 +69,7 @@ interface Sheet {
   rules: Rule[];
 }
 
-async function openSheet(pdf: string, page: number, dpi: number, dir: string): Promise<Sheet> {
+async function openSheet(pdf: ReportPdf, page: number, dpi: number, dir: string): Promise<Sheet> {
   const file = await renderGray(pdf, page, dpi, join(dir, `sheet-${page}-${dpi}`));
   const raw = parsePgm(await readFile(file));
   await rm(file, { force: true });
@@ -197,7 +197,7 @@ export function combineGrids(looks: readonly GridResult[]): GridResult {
 }
 
 export async function prepareByGrid(
-  pdf: string,
+  pdf: ReportPdf,
   pages: number,
   dir: string,
   dpi: number = SURVEY_DPIS[0],
