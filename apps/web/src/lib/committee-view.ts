@@ -68,14 +68,16 @@ export function committeeFactions(committee: Committee): CommitteeFaction[] {
 }
 
 /** 画像の委員会の名前の、字の大きさの候補（大きい順） */
-const NAME_SIZES = [56, 46, 40, 36, 32, 28];
+const NAME_SIZES = [56, 50, 44, 40, 36, 32];
+/** これより大きい字の3行は、画像の枠の高さに収まらない */
+const THREE_LINES_UP_TO = 44;
 
 /** 言葉の途中で切れないように、名前を分けてよい所：「・」「及び」のあと、「に関する」「特別委員会」「調査会」の前 */
 const nameParts = (name: string) =>
   name.split(/(?<=・|及び)|(?=に関する|特別委員会$|調査会$)/).filter((x) => x !== "");
 
 /**
- * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（最大の字は2行まで）にする。
+ * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（44px より大きい字は2行まで）にする。
  * 「に関する」だけの行になるときは、1つ小さい字にする
  */
 export function committeeNameLayout(
@@ -93,11 +95,39 @@ export function committeeNameLayout(
         lines[lines.length - 1] = last + part;
       else lines.push(part);
     }
-    // いちばん大きい字の3行は、画像の枠の高さに収まらない
-    const maxLines = size === NAME_SIZES[0] ? 2 : 3;
+    const maxLines = size > THREE_LINES_UP_TO ? 2 : 3;
     const fits = lines.length <= maxLines && lines.every((l) => l.length <= max);
     if (fits && !lines.includes("に関する")) return { size, lines };
   }
   // 分けられる所がない長い名前は、いちばん小さい字で折り返しに任せる
-  return { size: NAME_SIZES.at(-1) ?? 28, lines: [name] };
+  return { size: NAME_SIZES.at(-1) ?? 32, lines: [name] };
+}
+
+/** 画像の会派の一覧の、色の四角・すき間を除いた幅（px）と、行に使える高さ */
+const LIST = { width: 452, height: 312, chip: 50, maxSize: 32, maxRow: 48 };
+
+/** 字の幅の目安（全角を1とする）。数字と半角の字は 0.62 で見積もる */
+export const textUnits = (text: string) =>
+  [...text].reduce((a, c) => a + ((c.codePointAt(0) ?? 0) < 0x100 ? 0.62 : 1), 0);
+
+/**
+ * 画像の会派の一覧の、列の数・字の大きさ・行の高さ。どの行も折り返さない大きさにする。
+ * ふだんは2列。略称が長くて字が小さくなるときは、1列と比べて字の大きいほうにする
+ */
+export function factionListLayout(rows: { label: string; count: number }[]): {
+  columns: 1 | 2;
+  size: number;
+  rowHeight: number;
+} {
+  const units = Math.max(...rows.map((r) => textUnits(`${r.label}${r.count}人`)));
+  const layout = (columns: 1 | 2) => {
+    const rowHeight = Math.min(
+      LIST.maxRow,
+      Math.floor(LIST.height / Math.ceil(rows.length / columns)),
+    );
+    const fit = Math.floor((LIST.width / columns - LIST.chip) / units);
+    return { columns, size: Math.min(LIST.maxSize, fit, rowHeight - 6), rowHeight };
+  };
+  const [two, one] = [layout(2), layout(1)];
+  return one.size > two.size ? one : two;
 }

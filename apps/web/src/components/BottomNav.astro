@@ -1,19 +1,22 @@
 ---
-import { shugiin } from "../lib/data.ts";
+import { navChamber } from "../lib/nav-chamber.ts";
 import { urls } from "../lib/urls.ts";
 
 const path = Astro.url.pathname;
+const chamber = navChamber(path);
 const items = [
   { href: urls.search(), label: "探す", icon: "search", active: path.startsWith("/search/") },
   {
-    href: urls.chamber(shugiin),
+    href: urls.chamber(chamber),
     label: "議場",
+    ariaLabel: `議場（${chamber.name}）`,
     icon: "chamber",
-    active: path === urls.chamber(shugiin) || path.includes("/lens/"),
+    active: path === urls.chamber(chamber) || path.includes("/lens/"),
   },
   {
-    href: urls.members(shugiin),
+    href: urls.members(chamber),
     label: "議員",
+    ariaLabel: `議員（${chamber.name}）`,
     icon: "person",
     active: path.startsWith("/kokkai/") && path.includes("/members/"),
   },
@@ -24,7 +27,7 @@ const items = [
 <nav class="bottom-nav" aria-label="メイン（下部）">
   {
     items.map((i) => (
-      <a href={i.href} aria-current={i.active ? "page" : undefined}>
+      <a href={i.href} aria-label={i.ariaLabel} aria-current={i.active ? "page" : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {i.icon === "search" && (
             <>

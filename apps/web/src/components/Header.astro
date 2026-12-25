@@ -1,18 +1,21 @@
 ---
-import { shugiin } from "../lib/data.ts";
+import { navChamber } from "../lib/nav-chamber.ts";
 import { urls } from "../lib/urls.ts";
 import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname;
+const chamber = navChamber(path);
 const nav = [
   {
-    href: urls.chamber(shugiin),
+    href: urls.chamber(chamber),
     label: "議場",
-    match: (p: string) => p === urls.chamber(shugiin) || p.includes("/lens/"),
+    ariaLabel: `議場（${chamber.name}）`,
+    match: (p: string) => p === urls.chamber(chamber) || p.includes("/lens/"),
   },
   {
-    href: urls.members(shugiin),
+    href: urls.members(chamber),
     label: "議員を探す",
+    ariaLabel: `議員を探す（${chamber.name}）`,
     match: (p: string) => p.startsWith("/kokkai/") && p.includes("/members/"),
   },
   {
@@ -30,7 +33,7 @@ const nav = [
     <nav aria-label="メイン" class="nav">
       {
         nav.map((n) => (
-          <a href={n.href} aria-current={n.match(path) ? "page" : undefined}>
+          <a href={n.href} aria-label={n.ariaLabel} aria-current={n.match(path) ? "page" : undefined}>
             {n.label}
           </a>
         ))
