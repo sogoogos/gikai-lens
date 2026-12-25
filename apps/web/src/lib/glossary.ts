@@ -65,7 +65,8 @@ export function shownGlossary<T extends { id: string; data: { draft: boolean } }
 
 /**
  * 関連するページ（院ごとのページは、データのある院の分を出す）。
- * chamber：院の議席図、lens-first-term：院のレンズ「当選1回」
+ * chamber：院の議席図、lens-first-term：院のレンズ「当選1回」、elections-shugiin：衆議院だけの仕組みの語に使う選挙の結果、
+ * funds：政治資金のまとめ（出している院だけ）
  */
 export const GLOSSARY_PAGES = [
   "chamber",
@@ -74,6 +75,8 @@ export const GLOSSARY_PAGES = [
   "committees",
   "districts",
   "elections",
+  "elections-shugiin",
+  "funds",
   "map",
   "data-sources",
 ] as const;

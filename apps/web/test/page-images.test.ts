@@ -44,6 +44,7 @@ describe("一覧などのページの共有用の画像", () => {
   it("月ごとの変更とデータの種類ごとのページは、親のページの画像を使う。ほかのページは決めない", () => {
     expect(images.pageImageFor("/changes/2026-12/")?.path).toBe("/changes/");
     expect(images.pageImageFor("/data/members/")?.path).toBe("/data/");
+    expect(images.pageImageFor("/glossary/kaiha/")?.name).toBe("会派");
     expect(images.pageImageFor("/about/")).toBeNull();
     expect(images.pageImageFor("/")).toBeNull();
   });

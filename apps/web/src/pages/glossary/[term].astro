@@ -9,7 +9,7 @@ import type { Source } from "@gikai-lens/schema";
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DraftNotice from "../../components/DraftNotice.astro";
 import Base from "../../layouts/Base.astro";
-import { chambers, ds, isSample, refDate, sourceById } from "../../lib/data.ts";
+import { chambers, ds, fundsOverviewOf, isSample, refDate, sourceById } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
 import { type GlossaryPage, type GlossarySource, glossaryTerm } from "../../lib/glossary.ts";
 import { glossaryEntries } from "../../lib/glossary-entries.ts";
@@ -90,6 +90,14 @@ function pageLinks(page: GlossaryPage): { href: string; label: string }[] {
       return chambers.map((c) => ({ href: urls.districts(c), label: `${c.name}の選挙区` }));
     case "elections":
       return chambers.map((c) => ({ href: urls.elections(c), label: `${c.name}の選挙の結果` }));
+    case "elections-shugiin":
+      return chambers
+        .filter((c) => c.id === "kokkai-shugiin")
+        .map((c) => ({ href: urls.elections(c), label: `${c.name}の選挙の結果` }));
+    case "funds":
+      return chambers
+        .filter((c) => fundsOverviewOf(c))
+        .map((c) => ({ href: urls.funds(c), label: `${c.name}議員の政治資金のまとめ` }));
     case "map":
       return [{ href: urls.map(), label: "地図から選挙区を見る" }];
     case "data-sources":

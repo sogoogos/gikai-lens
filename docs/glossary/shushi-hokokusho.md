@@ -18,7 +18,7 @@ sources:
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
 related: [shikin-kanri-dantai, kokkai-giin-kankei-seiji-dantai, seito-kofukin]
-pages: [data-sources]
+pages: [funds, data-sources]
 ---
 
 政治団体の会計責任者は、毎年12月31日現在で、その年の収入・支出などを書いた報告書を、原則として翌年の3月末までに、届出先の都道府県の選挙管理委員会または総務大臣に出します（政治資金規正法 第12条第1項）。国会議員関係政治団体（国会議員の資金管理団体など）の期限は、原則として翌年の5月末までです（第19条の10）。

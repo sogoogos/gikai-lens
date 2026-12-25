@@ -14,6 +14,7 @@ import {
 } from "./data.ts";
 import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
+import { GLOSSARY } from "./glossary.ts";
 import { urls } from "./urls.ts";
 
 /** 委員会の一覧の見出しと並び */
@@ -165,6 +166,22 @@ export const pageImages: PageImage[] = [
     line: "CSV・JSON",
     note: "サイトに載せているデータを配っています",
   },
+  {
+    path: urls.glossary(),
+    file: "/og/pages/glossary.png",
+    kicker: "議会レンズ",
+    name: "用語解説",
+    line: "議員と政治資金のページに出てくる言葉",
+    note: "根拠の法令などとあわせて短く説明します",
+  },
+  ...GLOSSARY.map((g) => ({
+    path: urls.glossary(g.slug),
+    file: `/og/glossary/${g.slug}.png`,
+    kicker: "用語解説",
+    name: g.term,
+    line: "言葉の意味を短く説明します",
+    note: "根拠の法令など、出典つきで掲載",
+  })),
 ];
 
 const byPath = new Map(pageImages.map((p) => [p.path, p]));
