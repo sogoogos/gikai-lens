@@ -5,7 +5,7 @@
  *
  * 太字は、閉じる印（**）の前に句読点を置かない。GitHub は「。**」のすぐ後に字が続くと太字にせず、印がそのまま出る
  */
-import { fundsContext } from "@gikai-lens/core";
+import { fundsContext, relatedFundsByPerson } from "@gikai-lens/core";
 import type { Dataset } from "@gikai-lens/schema";
 
 type FundsData = Pick<
@@ -46,4 +46,24 @@ export function publicationNotice(
   if (shown !== null)
     return `議員ページには${shown}年分を出しています。${year}年分は、衆議院議員全員がそろうまで出しません（決定事項31）。`;
   return "画面は、衆議院議員全員がそろうまで準備中のままです（決定事項31）。";
+}
+
+/**
+ * 政党の支部・後援会など（ほかの国会議員関係政治団体）の報告の先頭に書く文。
+ * こちらは運営者が公開を決めて manifest の relatedFundsPublishedYears に書く（決定事項52）ので、取り込みで公開した年分は増えない
+ */
+export function relatedPublicationNotice(
+  ds: FundsData & Pick<Dataset, "relatedOrganizations" | "relatedFundReports">,
+  year: number,
+  refDate: string,
+  opts: { dryRun?: boolean } = {},
+): string {
+  const context = relatedFundsByPerson(ds, fundsContext(ds, refDate).year);
+  const shown = context?.("").year ?? null;
+  if (shown === null) return "政党の支部・後援会などの収支は、まだ議員ページに出していません。";
+  if (shown === year)
+    return opts.dryRun
+      ? `政党の支部・後援会などの${year}年分は、議員ページに出している年分です。`
+      : `政党の支部・後援会などの${year}年分は、議員ページに出している年分です。**マージすると、今回読んだ団体の分が議員ページで変わります**。`;
+  return `議員ページには、政党の支部・後援会などの${shown}年分を出しています。${year}年分は、マージしても議員ページには出ません。`;
 }

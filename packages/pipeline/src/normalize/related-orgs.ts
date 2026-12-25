@@ -92,7 +92,7 @@ export function buildRelatedOrgs(input: {
           continue;
         }
       }
-      // 外字は、議員の氏名の字で補う。補えなければ「●」のまま入れて、note に書く（まだ画面に出さないので止めない）
+      // 外字は、議員の氏名の字で補う。補えなければ「●」のまま入れて、note に書く（止めずに注意に出し、人がマージの前に見る）
       const filled = fillUnreadable(o.name, m.name, personName);
       const listedName = filled ?? o.name.replaceAll(UNREADABLE, "●");
       const name = listedName.replace(REPRESENTATIVE, "");
