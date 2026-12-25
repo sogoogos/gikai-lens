@@ -105,7 +105,7 @@ describe("画像の会派の一覧の列の数と字の大きさ", () => {
         const xs = rows(Array.from({ length: n }, () => "架".repeat(length)));
         const l = view.factionListLayout(xs);
         const units = view.textUnits(`${xs[0]?.label}10人`);
-        expect(units * l.size + 46, `${length}字${n}会派`).toBeLessThanOrEqual(452 / l.columns);
+        expect(units * l.size + 50, `${length}字${n}会派`).toBeLessThanOrEqual(452 / l.columns);
         expect(Math.ceil(n / l.columns) * l.rowHeight).toBeLessThanOrEqual(312);
         expect(l.size).toBeLessThan(l.rowHeight);
       }

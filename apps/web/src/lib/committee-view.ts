@@ -104,7 +104,7 @@ export function committeeNameLayout(
 }
 
 /** 画像の会派の一覧の、色の四角・すき間を除いた幅（px）と、行に使える高さ */
-const LIST = { width: 452, height: 312, chip: 46, maxSize: 32, maxRow: 48 };
+const LIST = { width: 452, height: 312, chip: 50, maxSize: 32, maxRow: 48 };
 
 /** 字の幅の目安（全角を1とする）。数字と半角の字は 0.62 で見積もる */
 export const textUnits = (text: string) =>
