@@ -112,7 +112,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   <p class="visually-hidden" aria-live="polite" data-status></p>
   <p class="small sub note">
-    {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。
+    {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。上の党派の一覧は、左からの並びと同じ順です。
   </p>
 </div>
 
@@ -190,12 +190,15 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
       // いちばん新しい回から押したときは、はじめの回に戻って始める
       if (Number(range.value) === last) show(0);
       play.textContent = "止める";
+      status.textContent = "再生しています";
       timer = setInterval(() => {
         const to = Number(range.value) + 1;
         show(to);
         if (to >= last) stop();
       }, PLAY_MS);
     });
+    // ページを離れるときに止める（「戻る」で戻ったときに、押していないのに動き続けないように）
+    window.addEventListener("pagehide", stop);
     show(last);
     controls.hidden = false;
   }
