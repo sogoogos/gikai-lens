@@ -247,6 +247,9 @@ describe("名簿の団体を、衆議院議員に結び付ける", () => {
     ]);
     expect(r.problems).toEqual([]);
     expect(r.orgs.map((o) => o.name)).toEqual(["架花子後援会", "●志会"]);
+    // 補えなかったものだけを、Pull Request の本文に出す
+    expect(r.unfilled).toHaveLength(1);
+    expect(r.unfilled[0]).toContain("●志会");
     expect(r.orgs.every((o) => o.note?.includes("外字"))).toBe(true);
   });
 

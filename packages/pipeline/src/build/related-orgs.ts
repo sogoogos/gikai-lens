@@ -24,7 +24,7 @@ export type RelatedOrgsOutcome = {
 };
 
 /**
- * 取り込む。まだ画面に出していないので、失敗しても止めず、前回のデータ（いまのデータにいる人の分だけ）のまま進む。
+ * 取り込む。失敗しても夜間の取り込み全体は止めず、前回のデータ（いまのデータにいる人の分だけ）のまま進む。
  * 前回より議員の数が半分より少なくなったときも、名簿か結び付けがおかしいとみて、前回のままにする
  */
 export async function buildRelatedOrgsOrKeepPrevious(
@@ -74,9 +74,9 @@ export async function buildRelatedOrgsOrKeepPrevious(
     return {
       orgs: built.orgs,
       sources: built.orgs.length > 0 ? [source] : [],
-      // 選挙区が合わない結び付けだけを本文に出す。結び付かない議員・外字は毎晩同じものが出るので、ログにだけ書く
+      // 選挙区が合わない結び付けと、補えない外字を本文に出す。結び付かない議員・補えた外字は毎晩同じものが出るので、ログにだけ書く
       // （増えた・減った団体は、差分の報告に出る）
-      notes: built.mismatches.map((w) => `議員に関係する政治団体：${w}`),
+      notes: [...built.mismatches, ...built.unfilled].map((w) => `議員に関係する政治団体：${w}`),
       fallback: null,
       summary: [
         `議員に関係する政治団体（政治団体名簿「${link.label}」）：衆議院議員 ${built.matchedMembers}人・${built.orgs.length}団体（総務大臣届出 ${minister}・都道府県届出 ${built.orgs.length - minister}）、参議院議員 ${built.skippedSangiin}人の分はまだ使わない`,

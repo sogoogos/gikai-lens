@@ -595,7 +595,7 @@ export function diffReport(
         ],
   );
 
-  // 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面にはまだ出さない）
+  // 議員の資金管理団体（総務省の政治団体名簿。決定事項31）
   const po = keyedDiff(p.politicalOrganizations, next.politicalOrganizations, (x) => x.id);
   const prefName = (code: string) => PREFECTURES.find((x) => x.code === code)?.name ?? code;
   const orgText = (o: Pick<PoliticalOrganization, "name" | "filedWith">) =>
