@@ -102,3 +102,32 @@ export function committeeNameLayout(
   // 分けられる所がない長い名前は、いちばん小さい字で折り返しに任せる
   return { size: NAME_SIZES.at(-1) ?? 32, lines: [name] };
 }
+
+/** 画像の会派の一覧の、色の四角・すき間を除いた幅（px）と、行に使える高さ */
+const LIST = { width: 452, height: 312, chip: 46, maxSize: 32, maxRow: 48 };
+
+/** 字の幅の目安（全角を1とする）。数字と半角の字は 0.62 で見積もる */
+export const textUnits = (text: string) =>
+  [...text].reduce((a, c) => a + ((c.codePointAt(0) ?? 0) < 0x100 ? 0.62 : 1), 0);
+
+/**
+ * 画像の会派の一覧の、列の数・字の大きさ・行の高さ。どの行も折り返さない大きさにする。
+ * ふだんは2列。略称が長くて字が小さくなるときは、1列と比べて字の大きいほうにする
+ */
+export function factionListLayout(rows: { label: string; count: number }[]): {
+  columns: 1 | 2;
+  size: number;
+  rowHeight: number;
+} {
+  const units = Math.max(...rows.map((r) => textUnits(`${r.label}${r.count}人`)));
+  const layout = (columns: 1 | 2) => {
+    const rowHeight = Math.min(
+      LIST.maxRow,
+      Math.floor(LIST.height / Math.ceil(rows.length / columns)),
+    );
+    const fit = Math.floor((LIST.width / columns - LIST.chip) / units);
+    return { columns, size: Math.min(LIST.maxSize, fit, rowHeight - 6), rowHeight };
+  };
+  const [two, one] = [layout(2), layout(1)];
+  return one.size > two.size ? one : two;
+}

@@ -22,9 +22,8 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 // サイトと同じ計算を使う（数字がページと一致するように）
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
-const { committeeFactions, committeeNameLayout, committeeRoles } = await import(
-  "../src/lib/committee-view.ts"
-);
+const { committeeFactions, committeeNameLayout, committeeRoles, factionListLayout, textUnits } =
+  await import("../src/lib/committee-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate } = await import("../src/lib/format.ts");
@@ -220,7 +219,18 @@ function pendingImage(kicker: string, heading: string, text: string): El {
       { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 18 },
       h("div", { fontSize: 40, color: C.sub }, kicker),
       h("div", { fontSize: 64, fontWeight: 700 }, heading),
-      h("div", { fontSize: 34, color: C.sub, lineHeight: 1.5 }, text),
+      h(
+        "div",
+        {
+          display: "flex",
+          flexDirection: "column",
+          fontSize: 34,
+          color: C.sub,
+          lineHeight: 1.5,
+        },
+        // 言葉の途中で折り返さないように、文ごとに行を分ける
+        ...text.split(/(?<=。)/).map((line) => h("div", {}, line)),
+      ),
     ),
   );
 }
@@ -289,7 +299,7 @@ for (const chamber of data.chambers) {
               isAll
                 ? `定数${view.seatTotal}${dissolved ? "" : `・現員${view.memberCount}人`}`
                 : view.official
-                  ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
+                  ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`
                   : view.positiveOnly
                     ? "出典で確かめられた人数"
                     : view.tally.pending > 0
@@ -297,6 +307,9 @@ for (const chamber of data.chambers) {
                         `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
                       : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
             ),
+            view.official &&
+              !isAll &&
+              h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, "（会派別の公表数）"),
           ),
           seatChartImage(view, 506),
         ),
@@ -319,8 +332,9 @@ for (const committee of data.ds.committees) {
     .at(-1);
   const dissolvedOn = data.dissolutionOf(chamber)?.date;
   const title = committeeNameLayout(committee.name, 500);
-  // 会派が多い委員会でも、2列の一覧が枠の中に収まる高さにする
-  const rowHeight = Math.min(48, Math.floor(312 / Math.ceil(rows.length / 2)));
+  const list = factionListLayout(
+    rows.map((r) => ({ label: r.faction?.shortName ?? "データなし", count: r.count })),
+  );
   jobs.push({
     file: urls.ogCommittee(committee).slice(1),
     element: frame(
@@ -385,10 +399,11 @@ for (const committee of data.ds.committees) {
                 {
                   display: "flex",
                   alignItems: "center",
-                  width: 226,
-                  height: rowHeight,
+                  width: 452 / list.columns,
+                  height: list.rowHeight,
                   gap: 10,
-                  fontSize: 32,
+                  fontSize: list.size,
+                  whiteSpace: "nowrap",
                 },
                 h("div", {
                   width: 26,
@@ -418,8 +433,23 @@ for (const person of data.ds.people) {
   const district = data.districtOf(m);
   const times = m.timesElected.value;
   const name = person.name.value ?? "データなし";
-  // 長い氏名でも1行に収まる字の大きさ（枠の中の幅 988px）
-  const nameSize = Math.min(112, Math.floor(980 / name.length) - 4);
+  // 解散中の、解散したときの議員は「前{院}議員」（議員ページと同じ。決定事項47②）
+  const label = memberLabel(
+    chamber.name,
+    data.isCurrent(m),
+    data.isCurrent(m) && data.dissolutionOf(chamber) !== null,
+  );
+  const pills = [
+    label,
+    faction?.shortName,
+    district?.name,
+    times === null ? null : `当選${times}回`,
+  ].filter((x) => x !== null && x !== undefined);
+  // 札の幅の見積もり（字は36px、左右の余白と枠線で52px、会派の色の四角で38px、札の間は14px）
+  const pillsWidth =
+    pills.reduce((w, x) => w + textUnits(x) * 36 + 52 + 14, 0) + (faction ? 38 : 0);
+  // 長い氏名でも1行に収まる字の大きさ（枠の中の幅 988px）。札が2行になるときは、高さが足りるように小さくする
+  const nameSize = Math.min(pillsWidth > 980 ? 88 : 112, Math.floor(980 / name.length) - 4);
   jobs.push({
     file: `og/members/${person.id}.png`,
     element: frame(
@@ -431,14 +461,7 @@ for (const person of data.ds.people) {
         h(
           "div",
           { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 20 },
-          // 解散中の、解散したときの議員は「前{院}議員」（議員ページと同じ。決定事項47②）
-          pill(
-            memberLabel(
-              chamber.name,
-              data.isCurrent(m),
-              data.isCurrent(m) && data.dissolutionOf(chamber) !== null,
-            ),
-          ),
+          pill(label),
           faction && pill(faction.shortName, PALETTE[faction.colorToken]),
           district && pill(district.name),
           times !== null && pill(`当選${times}回`),
