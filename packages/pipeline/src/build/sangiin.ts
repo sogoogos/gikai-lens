@@ -74,6 +74,15 @@ export const SANGIIN_FACTION_SLUGS: Record<string, string> = {
 };
 
 /**
+ * 会派別所属議員数一覧からなくなったことを、運営者が確かめた会派の名前。ここに足すまで参議院は前回のデータのままになる
+ * （改称を、解散と取り違えないため）。同じ名前の会派がまた一覧に載れば、いまの会派に戻る
+ */
+export const SANGIIN_ENDED_FACTIONS: ReadonlySet<string> = new Set([
+  // 2026-12-25 の取り込みで、一覧になく、所属していた5人が全員「各派に属しない議員」になっていた
+  "いのちの党",
+]);
+
+/**
  * 委員会・調査会・審査会の名前 → 読みがな（URL 用の名前のもと。外務省ヘボン式に直す。長音は書かない）。
  * 新しい委員会ができたら、ここに足すまで参議院は前回のデータのままになる。長い名前の特別委員会・調査会は、主な語だけにする
  */
@@ -292,6 +301,7 @@ export async function buildSangiinFromSite(
     elections: ctx.elections,
     prev,
     factionSlugs: SANGIIN_FACTION_SLUGS,
+    endedFactions: SANGIIN_ENDED_FACTIONS,
   });
 
   // 委員会・調査会・審査会（情報監視審査会は、参議院のサイトに委員名簿がないので取り込まない）
@@ -310,7 +320,7 @@ export async function buildSangiinFromSite(
     ]),
   ];
   const rosters = new Map<string, Fetched<CouncillorRoster>>();
-  for (const c of indexes.flatMap((x) => x.parsed))
+  for (const c of indexes.flatMap((x) => x.parsed).filter((x) => x.endedWithSession === undefined))
     rosters.set(c.url, await page(c.url, (h) => parseCouncillorRoster(h, c.url)));
   const committees = buildSangiinCommittees({
     indexes,

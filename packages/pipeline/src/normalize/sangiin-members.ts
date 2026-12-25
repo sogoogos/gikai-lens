@@ -5,7 +5,7 @@
  * - 人の ID は前回のデータと「ふりがな＋生年月」で突き合わせて引き継ぐ。新しい人には次の連番を付ける
  * - 参議院のサイトに載っていない項目（政党・性別・世襲・経歴）は「データなし」
  * - 前回いた議員が一覧から外れたら、在職を終わらせて departed で返す（former-members.ts。決定事項35）
- * - 会派がなくなった、などの変化は、自動では扱わずに止める（人が確かめる）
+ * - 会派がなくなったら止める。運営者が確かめて登録した会派（endedFactions）だけは、一覧に載らなくなった日の前日までの会派として残す
  */
 import { createHash } from "node:crypto";
 import { personSlug } from "@gikai-lens/core";
@@ -32,7 +32,13 @@ import {
   SANGIIN_SITE,
 } from "../sources/sangiin.ts";
 import { dayBefore } from "../util/date.ts";
-import { closeDeparted, firstConfirmed, listConfirmedOn, membershipId } from "./former-members.ts";
+import {
+  closeDeparted,
+  firstConfirmed,
+  frozenSourceId,
+  listConfirmedOn,
+  membershipId,
+} from "./former-members.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 import { exBureaucratOf, type Fetched, matchPerson } from "./shugiin-members.ts";
 
@@ -60,6 +66,8 @@ export interface SangiinMembersInput {
   };
   /** 会派名 → URL 用の名前 */
   factionSlugs: Record<string, string>;
+  /** 会派別所属議員数一覧からなくなったことを、運営者が確かめた会派の名前 */
+  endedFactions?: ReadonlySet<string>;
 }
 
 export interface SangiinMembers {
@@ -205,7 +213,9 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   // ---- 会派（正式名は会派別所属議員数一覧、略称は参議院会派名一覧） ----
   const shortOf = new Map(fn.parsed.map((f) => [f.name, f.shortName]));
   const prevFactions = new Map(
-    input.prev.factions.filter((f) => f.chamberId === chamberId).map((f) => [f.id, f]),
+    input.prev.factions
+      .filter((f) => f.chamberId === chamberId && f.validTo === null)
+      .map((f) => [f.id, f]),
   );
   const used = new Set<ColorToken>();
   const factions: Faction[] = [];
@@ -255,11 +265,57 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       used.add(free);
     }
   }
-  for (const p of prevFactions.values())
-    if (!factions.some((f) => f.id === p.id))
+  const prevList = (input.prev.sources ?? []).find((s) => s.id === SANGIIN_SOURCE_IDS.list);
+  // この一覧で確かめた日（新しい議員・会派の変化の日付に使う）
+  const seen = listConfirmedOn({
+    asOf,
+    retrievedOn: list.retrievedOn,
+    lastVersionOn: prevList?.retrievedAt,
+  });
+  const notes: string[] = [];
+  // なくなった会派の記録（前からのもの）。前の所属がその会派を指しているので残す
+  const closedFactions = input.prev.factions.filter(
+    (f) =>
+      f.chamberId === chamberId && f.validTo !== null && !factions.some((now) => now.id === f.id),
+  );
+  /** 前回の出典（なくなった会派の記録が使う） */
+  const sourceBefore = new Map((input.prev.sources ?? []).map((s) => [s.id, s]));
+  const keepSource = (s: Source | undefined) => {
+    if (s && !sources.some((x) => x.id === s.id)) sources.push(s);
+  };
+  for (const f of closedFactions) {
+    keepSource(sourceBefore.get(f.sourceId ?? ""));
+    keepSource(sourceBefore.get(f.womenCount?.sourceId ?? ""));
+  }
+  for (const p of prevFactions.values()) {
+    if (factions.some((f) => f.id === p.id)) continue;
+    if (!input.endedFactions?.has(p.name)) {
       problems.push(
-        `前回あった会派「${p.name}」が会派別所属議員数一覧にない（解散・改称など。人が確かめる）`,
+        `前回あった会派「${p.name}」が会派別所属議員数一覧にない（解散・改称など。人が確かめて SANGIIN_ENDED_FACTIONS に追加する）`,
       );
+      continue;
+    }
+    // 一覧は中身が入れ替わるので、出典は載っていたときの版にする
+    const freeze = (id: string) => {
+      const s = sourceBefore.get(id);
+      if (!s) return id;
+      const frozen = { ...s, id: frozenSourceId(s) };
+      keepSource(frozen);
+      return frozen.id;
+    };
+    const validTo = dayBefore(seen.date);
+    closedFactions.push({
+      ...p,
+      ...(p.sourceId ? { sourceId: freeze(p.sourceId) } : {}),
+      ...(p.womenCount
+        ? { womenCount: { ...p.womenCount, sourceId: freeze(p.womenCount.sourceId) } }
+        : {}),
+      validTo,
+    });
+    notes.push(
+      `参議院の会派「${p.name}」（${p.id}）は、会派別所属議員数一覧になく、運営者が確かめて登録してあるので、${validTo} までの会派として残した`,
+    );
+  }
   const factionByShort = new Map(factions.map((f) => [f.shortName, f]));
 
   // ---- 人数 ----
@@ -287,13 +343,10 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   const personIdByProfileUrl = new Map<string, string>();
   const count = new Map<string, number>();
 
-  const prevList = (input.prev.sources ?? []).find((s) => s.id === SANGIIN_SOURCE_IDS.list);
-  // この一覧で確かめた日（新しい議員・会派の変化の日付に使う）
-  const seen = listConfirmedOn({
-    asOf,
-    retrievedOn: list.retrievedOn,
-    lastVersionOn: prevList?.retrievedAt,
-  });
+  /** 登録してあり、いまの一覧にもない会派 */
+  const ended = new Set(
+    [...(input.endedFactions ?? [])].filter((n) => !factions.some((f) => f.name === n)),
+  );
   for (const m of listed) {
     const prof = input.profiles.get(m.profileUrl);
     if (!prof) {
@@ -333,7 +386,9 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       if (
         faction &&
         faction.name !== f.factionName &&
-        !(faction.slug === "independent" && f.factionName === faction.shortName)
+        !(faction.slug === "independent" && f.factionName === faction.shortName) &&
+        // 会派がなくなったあと、紹介ページの更新が一覧より遅れることがある。所属は一覧のほうを使う
+        !(faction.slug === "independent" && ended.has(f.factionName))
       )
         problems.push(
           `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
@@ -528,7 +583,6 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   });
   problems.push(...left.problems);
   // 一覧から外れた議員が、役員等一覧や委員名簿にまだ残っていることがある（ページごとに更新の時期が違う）
-  const notes: string[] = [];
   const profilePrefix = SANGIIN_SOURCE_IDS.profile("");
   const formerProfileUrls = new Set(
     (input.prev.sources ?? [])
@@ -572,7 +626,7 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     people,
     memberships,
     departed: left.departed,
-    factions,
+    factions: [...factions, ...closedFactions],
     roles,
     sources,
     lastPersonNumber,

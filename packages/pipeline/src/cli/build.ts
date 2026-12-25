@@ -860,9 +860,10 @@ if (prevDs) for (const chamberId of plan.holdElections) holdNewElections(chamber
 for (const p of san.members.problems) problems.push(`参議院：${p}`);
 for (const p of san.committees.problems) problems.push(`参議院の委員会：${p}`);
 {
+  const sanFactions = san.members.factions.filter((f) => f.validTo === null);
   const kinds = (k: string) => san.committees.committees.filter((c) => c.kind === k).length;
   console.log(
-    `  議員 ${san.members.people.length}人・会派 ${san.members.factions.length}（${san.members.factions.map((f) => f.shortName).join("、")}）、委員会 ${san.committees.committees.length}（常任 ${kinds("standing")}・特別 ${kinds("special")}・調査会 ${kinds("research")}・審査会 ${kinds("council")}）、委員会の役職 ${san.committees.roles.length}、院の役職 ${san.members.roles.map((r) => r.title).join("・") || "なし"}、新たに取得 ${san.fetched}件（紹介ページのうち ${san.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
+    `  議員 ${san.members.people.length}人・会派 ${sanFactions.length}（${sanFactions.map((f) => f.shortName).join("、")}）、委員会 ${san.committees.committees.length}（常任 ${kinds("standing")}・特別 ${kinds("special")}・調査会 ${kinds("research")}・審査会 ${kinds("council")}）、委員会の役職 ${san.committees.roles.length}、院の役職 ${san.members.roles.map((r) => r.title).join("・") || "なし"}、新たに取得 ${san.fetched}件（紹介ページのうち ${san.reusedProfiles}件は一覧が前回と同じなので取得せず、前回のデータを使用）`,
   );
 }
 reviewNotes.push(...san.members.notes, ...san.committees.notes);
