@@ -1,0 +1,86 @@
+/** 委員会の委員と会派ごとの人数（ページと共有用の画像で使う）。サンプルデータ（架空）で確かめる */
+import { fileURLToPath } from "node:url";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+
+let data: typeof import("../src/lib/data.ts");
+let view: typeof import("../src/lib/committee-view.ts");
+let chamberView: typeof import("../src/lib/chamber-view.ts");
+
+beforeAll(async () => {
+  vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
+  data = await import("../src/lib/data.ts");
+  view = await import("../src/lib/committee-view.ts");
+  chamberView = await import("../src/lib/chamber-view.ts");
+});
+
+describe("委員会の会派ごとの人数", () => {
+  it("どの委員会でも、会派ごとの人数の合計が委員の数と同じ", () => {
+    const withMembers = data.ds.committees.filter((c) => view.committeeRoles(c).length > 0);
+    expect(withMembers.length).toBeGreaterThan(0);
+    for (const c of withMembers) {
+      const sum = view.committeeFactions(c).reduce((a, r) => a + r.count, 0);
+      expect(sum, c.id).toBe(view.committeeRoles(c).length);
+    }
+  });
+
+  it("並びは、委員会の中の人数の順ではなく、議席図の会派の順", () => {
+    for (const chamber of data.chambers.filter(data.hasMemberData)) {
+      const all = chamberView.lensesFor(chamber).find((l) => l.predicate === "all");
+      if (!all) throw new Error("「すべて」レンズがない");
+      const order = chamberView.buildChamberView(chamber, all).factions.map((f) => f.faction.id);
+      for (const c of data.ds.committees.filter((x) => x.chamberId === chamber.id)) {
+        const ids = view.committeeFactions(c).flatMap((r) => (r.faction ? [r.faction.id] : []));
+        expect(ids, c.id).toEqual(order.filter((id) => ids.includes(id)));
+      }
+    }
+  });
+
+  it("委員のいない会派と、人数が0の行は出さない", () => {
+    for (const c of data.ds.committees) {
+      expect(view.committeeFactions(c).every((r) => r.count > 0)).toBe(true);
+    }
+  });
+});
+
+describe("画像に書く委員会の名前の行と字の大きさ", () => {
+  const W = 440;
+  const layout = (name: string) => view.committeeNameLayout(name, W);
+
+  it("「・」「及び」のあとと、「に関する」「特別委員会」「調査会」の前だけで分ける", () => {
+    expect(layout("架空活性化・こども架空・デジタル架空形成に関する特別委員会").lines).toEqual([
+      "架空活性化・こども架空・",
+      "デジタル架空形成に関する",
+      "特別委員会",
+    ]);
+    expect(layout("架空改革に関する特別委員会").lines).toEqual(["架空改革に関する", "特別委員会"]);
+  });
+
+  it("短い名前は大きい字で1行にする。幅ちょうどの字数でも、最後の1字だけが落ちない", () => {
+    expect(layout("予算委員会")).toEqual({ size: 56, lines: ["予算委員会"] });
+    for (const name of ["架空の八字委員会", "架空の十文字の委員会", "架空の十一文字の委員会"]) {
+      const { size, lines } = layout(name);
+      expect(lines, name).toEqual([name]);
+      expect(name.length * size, name).toBeLessThanOrEqual(W);
+    }
+  });
+
+  it("どの行も幅に収まり、3行まで。つなぐと元の名前に戻る", () => {
+    for (const { name } of data.ds.committees) {
+      const { size, lines } = layout(name);
+      expect(lines.join(""), name).toBe(name);
+      expect(lines.length, name).toBeLessThanOrEqual(3);
+      for (const line of lines) expect(line.length * size, name).toBeLessThanOrEqual(W);
+    }
+  });
+
+  it("いちばん大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
+    const { size, lines } = layout("架空創生及びデジタル架空特別委員会");
+    expect(lines.length).toBe(3);
+    expect(size).toBe(46);
+  });
+
+  it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
+    const name = "架".repeat(40);
+    expect(layout(name).lines).toEqual([name]);
+  });
+});

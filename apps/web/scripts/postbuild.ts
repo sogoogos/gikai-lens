@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
@@ -22,6 +22,9 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 // サイトと同じ計算を使う（数字がページと一致するように）
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
+const { committeeFactions, committeeNameLayout, committeeRoles } = await import(
+  "../src/lib/committee-view.ts"
+);
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate } = await import("../src/lib/format.ts");
@@ -290,6 +293,92 @@ for (const chamber of data.chambers) {
       ),
     });
   }
+}
+
+// 委員会ごと（委員の数と、会派ごとの内訳。並びは議席図と同じ。賛否などは載せない）
+for (const committee of data.ds.committees) {
+  const chamber = data.get(data.chamberById, committee.chamberId);
+  const roles = committeeRoles(committee);
+  // 委員名簿をまだ取り込んでいない委員会は、ページと同じく人数を出さない（共通の画像を使う）
+  if (chamber.assemblyId !== "kokkai" || !chamber.slug || roles.length === 0) continue;
+  const rows = committeeFactions(committee);
+  const most = Math.max(...rows.map((r) => r.count));
+  const retrievedAt = roles
+    .map((r) => data.resolveSource(r.sourceId).retrievedAt)
+    .sort()
+    .at(-1);
+  const dissolvedOn = data.dissolutionOf(chamber)?.date;
+  const title = committeeNameLayout(committee.name, 440);
+  // 会派が多い委員会でも、枠の中に収まる高さにする
+  const rowHeight = Math.min(44, Math.floor(370 / rows.length));
+  jobs.push({
+    file: urls.ogCommittee(committee).slice(1),
+    element: frame(
+      h(
+        "div",
+        { display: "flex", flex: 1, alignItems: "center", gap: 48 },
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", gap: 12, width: 440 },
+          h("div", { fontSize: 32, color: C.sub }, chamber.name),
+          h(
+            "div",
+            {
+              display: "flex",
+              flexDirection: "column",
+              fontSize: title.size,
+              fontWeight: 700,
+              lineHeight: 1.3,
+            },
+            ...title.lines.map((line) => h("div", {}, line)),
+          ),
+          h(
+            "div",
+            { display: "flex", alignItems: "baseline", gap: 10 },
+            // 画像だけが広まっても分かるように、解散中は人数のすぐ前に大きめに書く
+            h(
+              "div",
+              { fontSize: dissolvedOn ? 28 : 32, color: C.sub },
+              dissolvedOn ? "解散したときの委員" : "委員",
+            ),
+            h("div", { fontSize: 80, fontWeight: 700, lineHeight: 1.2 }, String(roles.length)),
+            h("div", { fontSize: 32, color: C.sub }, "人"),
+          ),
+          h(
+            "div",
+            { fontSize: 22, color: C.sub, lineHeight: 1.5 },
+            dissolvedOn
+              ? `${formatDate(dissolvedOn)}に解散`
+              : retrievedAt && `${formatDate(retrievedAt)}に取得した委員名簿から`,
+          ),
+        ),
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", flex: 1 },
+          ...rows.map(({ faction, count }) => {
+            const color = PALETTE[faction?.colorToken ?? "neutral"];
+            return h(
+              "div",
+              { display: "flex", alignItems: "center", height: rowHeight, gap: 14 },
+              h(
+                "div",
+                { display: "flex", justifyContent: "flex-end", width: 120, fontSize: 24 },
+                faction?.shortName ?? "データなし",
+              ),
+              h("div", {
+                width: Math.max(8, Math.round((count / most) * 270)),
+                height: Math.min(24, rowHeight - 12),
+                borderRadius: 5,
+                background: color.fill,
+                border: `2px solid ${color.line}`,
+              }),
+              h("div", { fontSize: 24, fontWeight: 700 }, `${count}人`),
+            );
+          }),
+        ),
+      ),
+    ),
+  });
 }
 
 // 議員ごと（事実だけを載せる）
