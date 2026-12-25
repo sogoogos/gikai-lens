@@ -251,7 +251,7 @@ for (const chamber of data.chambers) {
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);
-    // 左の欄は狭く、人数の説明が2行になるレンズもあるので、1行に収まる短い文にする（院の名前は上に書いてある）
+    // 左の欄は狭く、人数の説明が2行になるレンズもあるので、下に横いっぱいの1行で書く（院の名前は上に書いてある）
     const dissolvedOn = data.dissolutionOf(chamber)?.date;
     const dissolved = dissolvedOn ? `${formatDate(dissolvedOn)}に解散したときの議員` : null;
     jobs.push({
@@ -265,16 +265,20 @@ for (const chamber of data.chambers) {
             { display: "flex", flexDirection: "column", gap: 8, width: 450 },
             h(
               "div",
-              { fontSize: 38, color: C.sub },
+              { fontSize: 38, color: C.sub, lineHeight: 1.2 },
               isAll ? chamber.name : `${chamber.name}のレンズ`,
             ),
-            h("div", { fontSize: 56, fontWeight: 700 }, isAll ? "議席と会派" : `「${lens.label}」`),
+            h(
+              "div",
+              { fontSize: 56, fontWeight: 700, lineHeight: 1.25 },
+              isAll ? "議席と会派" : `「${lens.label}」`,
+            ),
             h(
               "div",
               { display: "flex", alignItems: "baseline", gap: 8 },
               h(
                 "div",
-                { fontSize: 104, fontWeight: 700, lineHeight: 1.15 },
+                { fontSize: 104, fontWeight: 700, lineHeight: 1.05 },
                 String(isAll ? view.memberCount : view.tally.matched),
               ),
               h("div", { fontSize: 38, color: C.sub }, "人"),
@@ -283,7 +287,7 @@ for (const chamber of data.chambers) {
               "div",
               { fontSize: 32, color: C.sub, lineHeight: 1.35 },
               isAll
-                ? `定数${view.seatTotal}・${dissolved ? "解散したときの議員" : "現員"}${view.memberCount}人`
+                ? `定数${view.seatTotal}${dissolved ? "" : `・現員${view.memberCount}人`}`
                 : view.official
                   ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
                   : view.positiveOnly
@@ -293,10 +297,10 @@ for (const chamber of data.chambers) {
                         `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
                       : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
             ),
-            dissolved && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, dissolved),
           ),
           seatChartImage(view, 506),
         ),
+        dissolved && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.3 }, dissolved),
       ),
     });
   }
