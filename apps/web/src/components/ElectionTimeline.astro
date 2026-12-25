@@ -1,0 +1,338 @@
+---
+/**
+ * 選挙の回ごとの当選者の議席図を、つまみで切り替える（時間スライダー。#29）。
+ * スクリプトが動かないときは、いちばん新しい回の図と人数だけを出す（ほかの回は、下の棒・表・各回のページで読める）。
+ * 再生は、押したときだけ始める。増減の評価は書かない
+ */
+import type { Citations } from "../lib/citations.ts";
+import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
+import type { ElectionView } from "../lib/elections.ts";
+import { shortName } from "../lib/elections.ts";
+import { formatDate, formatNumber } from "../lib/format.ts";
+import { VIEW } from "../lib/seat-view.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+import PartyName from "./PartyName.astro";
+
+interface Props {
+  /** 古い順 */
+  views: ElectionView[];
+  /** 回ごとの、当選人数の表の出典 */
+  seatSourceIds: (string | null)[];
+  c: Citations;
+  /** 総務省の速報結果によることの注記（#106）。速報結果の回がなければ null */
+  preliminary: string | null;
+}
+const { views, seatSourceIds, c, preliminary } = Astro.props;
+const last = views.length - 1;
+const rounds = views.map((v, i) => {
+  const parties = v.rows.flatMap((r) => {
+    const n = r.elected?.total ?? 0;
+    return n > 0 ? [{ party: r.party, n, color: r.colorToken }] : [];
+  });
+  return {
+    election: v.election,
+    name: shortName(v.election),
+    year: v.election.date.slice(0, 4),
+    date: formatDate(v.election.date),
+    total: v.total.total,
+    parties,
+    blocks: parties.map((p): SeatBlock => [p.n, p.color]),
+    sourceId: seatSourceIds[i] ?? null,
+  };
+});
+const shown = rounds[last];
+if (!shown) throw new Error("選挙がない");
+// いちばん席の多い回の数だけ円を置き、足りない回では隠す
+const most = Math.max(...rounds.map((r) => r.total));
+const seats = electionSeats(shown.blocks);
+const circles = Array.from({ length: most }, (_, i) => seats[i] ?? null);
+const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.blocks }));
+---
+
+<div class="timeline" data-timeline={JSON.stringify(data)}>
+  <div class="controls" data-controls hidden>
+    <div class="slider">
+      <input
+        type="range"
+        min="0"
+        max={last}
+        step="1"
+        value={last}
+        aria-label="選挙の回"
+        aria-valuetext={data[last]?.label}
+        autocomplete="off"
+      />
+      <ol class="ticks small sub num" aria-hidden="true">
+        {rounds.map((r) => <li>{r.year}</li>)}
+      </ol>
+    </div>
+    <div class="buttons">
+      <button type="button" class="btn" data-step="-1">前の回</button>
+      <button type="button" class="btn" data-play>再生</button>
+      <button type="button" class="btn" data-step="1">次の回</button>
+    </div>
+  </div>
+
+  <svg viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} aria-hidden="true" focusable="false">
+    {
+      circles.map((s) =>
+        s ? (
+          <circle cx={s.x} cy={s.y} r={s.r} class={`fill-${s.color}`} />
+        ) : (
+          <circle cx="0" cy="0" r="0" />
+        ),
+      )
+    }
+  </svg>
+
+  {
+    rounds.map((r, i) => (
+      <div data-round={i} hidden={i !== last} data-pagefind-ignore={i !== last || undefined}>
+        <h3 class="round">
+          <a href={urls.election(r.election)}>{r.election.name}</a>
+          {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
+        </h3>
+        <p class="small sub num">
+          {r.date}執行・当選者{formatNumber(r.total)}人
+        </p>
+        <ul class="parties small">
+          {r.parties.map((p) => (
+            <li>
+              <span class={`swatch bg-${p.color}`} aria-hidden="true" />
+              <span>
+                <PartyName name={p.party} />
+              </span>
+              <span class="num">{formatNumber(p.n)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <p class="visually-hidden" aria-live="polite" data-status></p>
+  <p class="small sub note">
+    {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。上の党派の一覧は、左からの並びと同じ順です。
+  </p>
+</div>
+
+<script>
+  import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
+
+  /** 再生のときに、1つの回を出しておく時間 */
+  const PLAY_MS = 1600;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-timeline]")) {
+    const rounds = JSON.parse(root.dataset.timeline ?? "[]") as {
+      label: string;
+      blocks: SeatBlock[];
+    }[];
+    const controls = root.querySelector<HTMLElement>("[data-controls]");
+    const range = root.querySelector<HTMLInputElement>("input[type=range]");
+    const play = root.querySelector<HTMLButtonElement>("[data-play]");
+    const status = root.querySelector<HTMLElement>("[data-status]");
+    if (!controls || !range || !play || !status || rounds.length < 2) continue;
+    const circles = [...root.querySelectorAll<SVGCircleElement>("svg circle")];
+    const details = [...root.querySelectorAll<HTMLElement>("[data-round]")];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const last = rounds.length - 1;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const show = (i: number) => {
+      const round = rounds[i];
+      if (!round) return;
+      const seats = electionSeats(round.blocks);
+      for (const [k, circle] of circles.entries()) {
+        const s = seats[k];
+        circle.setAttribute("r", s?.r ?? "0");
+        if (!s) continue;
+        circle.setAttribute("cx", s.x);
+        circle.setAttribute("cy", s.y);
+        circle.setAttribute("class", `fill-${s.color}`);
+      }
+      for (const d of details) d.hidden = Number(d.dataset.round) !== i;
+      range.value = String(i);
+      range.setAttribute("aria-valuetext", round.label);
+      // 端のボタンは、押していた人のフォーカスが外れないように、disabled にせずに印だけ付ける
+      for (const b of steps) {
+        const to = i + Number(b.dataset.step);
+        b.setAttribute("aria-disabled", String(to < 0 || to > last));
+      }
+    };
+    const announce = () => {
+      status.textContent = `${rounds[Number(range.value)]?.label ?? ""}を表示しています`;
+    };
+    const stop = () => {
+      if (timer === undefined) return;
+      clearInterval(timer);
+      timer = undefined;
+      play.textContent = "再生";
+      announce();
+    };
+
+    range.addEventListener("input", () => {
+      stop();
+      show(Number(range.value));
+    });
+    for (const b of steps)
+      b.addEventListener("click", () => {
+        stop();
+        const to = Number(range.value) + Number(b.dataset.step);
+        if (to < 0 || to > last) return;
+        show(to);
+        announce();
+      });
+    play.addEventListener("click", () => {
+      if (timer !== undefined) {
+        stop();
+        return;
+      }
+      // いちばん新しい回から押したときは、はじめの回に戻って始める
+      if (Number(range.value) === last) show(0);
+      play.textContent = "止める";
+      status.textContent = "再生しています";
+      timer = setInterval(() => {
+        const to = Number(range.value) + 1;
+        show(to);
+        if (to >= last) stop();
+      }, PLAY_MS);
+    });
+    // ページを離れるときに止める（「戻る」で戻ったときに、押していないのに動き続けないように）
+    window.addEventListener("pagehide", stop);
+    show(last);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: 12px;
+  }
+  .controls {
+    display: grid;
+    gap: 8px;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  input[type="range"] {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+  }
+  /* 線は進み具合ではなく回の並びなので、左右を同じ色にする */
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 0 0 1px var(--text-sub);
+  }
+  input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 0 0 1px var(--text-sub);
+  }
+  /* 目盛りの字の中央を、つまみの止まる位置（両端はつまみの幅の半分だけ内側）に合わせる */
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ticks li {
+    width: 24px;
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .ticks li:first-child {
+    justify-content: flex-start;
+  }
+  .ticks li:last-child {
+    justify-content: flex-end;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .buttons .btn {
+    min-width: 88px;
+  }
+  .btn[aria-disabled="true"] {
+    color: var(--text-sub);
+    border-color: var(--border);
+    cursor: default;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+  }
+  circle {
+    stroke: var(--line, rgb(30 41 59 / 0.18));
+    stroke-width: 2;
+    transition: fill 0.25s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    circle {
+      transition: none;
+    }
+  }
+  .round {
+    margin: 0;
+    font-size: 16px;
+  }
+  .round a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  .parties {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 6px 20px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .parties li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .parties .num {
+    margin-left: auto;
+    font-weight: 700;
+  }
+  .note {
+    margin: 0;
+  }
+</style>

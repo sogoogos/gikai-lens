@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./seat-layout": "./src/seat-layout.ts",
     "./node": "./src/node/dataset-io.ts"
   },
   "dependencies": {

@@ -23,10 +23,10 @@ import {
   refDate,
   seatTotal,
 } from "./data.ts";
+import { VIEW } from "./seat-view.ts";
 import { urls } from "./urls.ts";
 
-/** SVG の座標系 */
-export const VIEW = { width: 1000, height: 520, cx: 500, cy: 500, radius: 480 } as const;
+export { VIEW };
 
 export type SeatView = {
   index: number;
