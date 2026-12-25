@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
-import { type District, type Election, type Faction, Membership } from "@gikai-lens/schema";
+import { kanaToRomajiSlug } from "@gikai-lens/core";
+import {
+  type District,
+  type Election,
+  type Faction,
+  Membership,
+  type Role,
+} from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildSangiinFromSite,
@@ -729,7 +736,7 @@ describe("参議院の委員会を組み立てる", () => {
   });
 
   it("国会の閉会でなくなったと注のある委員会は、載せずに知らせる", () => {
-    const b = buildSangiinCommittees({
+    const ended = {
       indexes: [
         fetched("i", [
           { name: "内閣委員会", kind: "standing" as const, url },
@@ -741,14 +748,19 @@ describe("参議院の委員会を組み立てる", () => {
         ["p1", "m466"],
         ["p9", "m467"],
       ]),
-      prevRoles: [],
-      readings: { 内閣委員会: "ないかく" },
-    });
+      readings: { 内閣委員会: "ないかく", 架空特別委員会: "かくう" },
+    };
+    const prevRoles = [{ orgId: `sangiin-${kanaToRomajiSlug("かくう")}` }] as Role[];
+    const b = buildSangiinCommittees({ ...ended, prevRoles });
     expect(b.problems).toEqual([]);
     expect(b.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
     expect(b.notes).toEqual([
       expect.stringMatching(/「架空特別委員会」.*第222回国会閉会と同時に消滅/),
     ]);
+    // 注は毎晩あるので、知らせるのは委員を載せていた次の晩だけ
+    const next = buildSangiinCommittees({ ...ended, prevRoles: b.roles });
+    expect(next.notes).toEqual([]);
+    expect(next.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
   });
 
   it("読みがなの決まっていない委員会は止める", () => {
