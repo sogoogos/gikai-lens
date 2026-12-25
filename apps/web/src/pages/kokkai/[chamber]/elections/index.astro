@@ -6,6 +6,7 @@ import Cite from "../../../../components/Cite.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import ElectionStatusTable from "../../../../components/ElectionStatusTable.astro";
+import ElectionTimeline from "../../../../components/ElectionTimeline.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
@@ -62,6 +63,9 @@ const preliminary = preliminaryNoteByRound(
   }),
 );
 
+// 総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。通常選挙は半数だけなので、議席図にしない（#29）
+const timeline = views.length > 1 && elections.every((e) => e.kind === "general");
+
 /** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
 const cell = (party: string, i: number) => {
   const row = views[i]?.rows.find((r) => r.party === party);
@@ -86,6 +90,13 @@ const cell = (party: string, i: number) => {
   searchable
 >
   <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.elections} pendingFor={() => false} />
+  {timeline && (
+    <section class="card" aria-labelledby="timeline-h">
+      <h2 id="timeline-h" class="card-title">当選者の議席の移り変わり</h2>
+      <ElectionTimeline views={views} seatSourceIds={seatSourceIds} c={c} preliminary={preliminary} />
+    </section>
+  )}
+
   <section class="card" aria-labelledby="chart-h">
     <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
     <ElectionBars views={views} max={max} />
