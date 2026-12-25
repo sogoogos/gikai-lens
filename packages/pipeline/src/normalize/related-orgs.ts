@@ -18,6 +18,8 @@ export interface RelatedOrgs {
   warnings: string[];
   /** 選挙区が合わない議員に結び付けたもの（違う人に付けたおそれがあるので、夜間の Pull Request の本文に出す） */
   mismatches: string[];
+  /** 補えなかった外字（●）のある団体名（Pull Request の本文に出す） */
+  unfilled: string[];
   /** 団体のある衆議院議員の数 */
   matchedMembers: number;
   /** 使わなかった参議院議員の数 */
@@ -58,6 +60,7 @@ export function buildRelatedOrgs(input: {
   const personById = new Map(input.people.map((p) => [p.id, p]));
   const find = memberFinder(input);
   const orgs: RelatedOrganization[] = [];
+  const unfilled: string[] = [];
   const matched = new Set<string>();
   let skippedSangiin = 0;
 
@@ -92,7 +95,7 @@ export function buildRelatedOrgs(input: {
           continue;
         }
       }
-      // 外字は、議員の氏名の字で補う。補えなければ「●」のまま入れて、note に書く（止めずに注意に出し、人がマージの前に見る）
+      // 外字は、議員の氏名の字で補う。補えなければ「●」のまま入れて、note に書く（止めずに Pull Request の本文に出し、人がマージの前に見る。議員ページには「●」のまま出る）
       const filled = fillUnreadable(o.name, m.name, personName);
       const listedName = filled ?? o.name.replaceAll(UNREADABLE, "●");
       const name = listedName.replace(REPRESENTATIVE, "");
@@ -109,6 +112,10 @@ export function buildRelatedOrgs(input: {
         ]
           .filter((x) => x !== null)
           .join("。") || null;
+      if (filled === null)
+        unfilled.push(
+          `${where}：団体名「${name}」の外字（●）を補えない。このままマージすると、議員ページにも「●」で出る`,
+        );
       if (note) warnings.push(`${where}：団体名「${name}」：${note}`);
       orgs.push({
         // 書き添えを除くと同じ名前になる団体があっても見分けられるように、除く前の名前から付ける
@@ -131,5 +138,13 @@ export function buildRelatedOrgs(input: {
   }
   // 議員の番号の順。1人の中は名簿の順（並べ替えは順番を保つ）
   orgs.sort((a, b) => Number(a.personId.slice(1)) - Number(b.personId.slice(1)));
-  return { orgs, problems, warnings, mismatches, matchedMembers: matched.size, skippedSangiin };
+  return {
+    orgs,
+    problems,
+    warnings,
+    mismatches,
+    unfilled,
+    matchedMembers: matched.size,
+    skippedSangiin,
+  };
 }
