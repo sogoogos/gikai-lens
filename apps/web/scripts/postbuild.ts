@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区・都道府県・政治資金のまとめ・政党・会派ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区・都道府県・政治資金のまとめ・政党・会派・一覧などのページごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
@@ -28,6 +28,7 @@ const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasIma
   "../src/lib/district-view.ts"
 );
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
+const { pageImages } = await import("../src/lib/page-images.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
@@ -567,6 +568,20 @@ for (const chamber of data.chambers) {
     });
 }
 
+// 一覧・選挙の結果・そのほかの決まったページ
+for (const p of pageImages)
+  jobs.push({
+    file: p.file.slice(1),
+    element: titleImage({
+      kicker: p.kicker,
+      name: p.name,
+      nameSize: fitSize(96, [p.name]),
+      lines: [p.line],
+      lineSize: fitSize(40, [p.line]),
+      note: p.note,
+    }),
+  });
+
 // 議員ごと（事実だけを載せる）
 for (const person of data.ds.people) {
   const m = data.primaryMembership(person.id);
@@ -718,6 +733,7 @@ async function* htmlFiles(dir: string, indexOnly: boolean): AsyncGenerator<strin
   }
 }
 
+const imageFiles = new Set(jobs.map((j) => j.file));
 let cspPages = 0;
 let cspMoved = 0;
 for await (const file of htmlFiles(dist, false)) {
@@ -728,6 +744,10 @@ for await (const file of htmlFiles(dist, false)) {
   } catch (e) {
     throw new Error(`${file.slice(dist.length + 1)}：${(e as Error).message}`);
   }
+  // 共有用の画像の指定が、作った画像を指しているか（ないと、共有したときに画像が出ない）
+  const image = /<meta property="og:image" content="([^"]+)"/.exec(moved)?.[1];
+  if (image && !imageFiles.has(new URL(image).pathname.slice(1)))
+    throw new Error(`${file.slice(dist.length + 1)}：共有用の画像がない（${image}）`);
   const missing = scriptOriginsNotInCsp(moved);
   if (missing.length > 0) {
     throw new Error(

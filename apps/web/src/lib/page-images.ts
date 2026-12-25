@@ -1,0 +1,160 @@
+/**
+ * 一覧・選挙の結果・そのほかの決まったページの、共有用の画像に書く文。
+ * ページの側（components/Seo.astro）は URL から画像を決め、画像は scripts/postbuild.ts が作る。
+ * ここにないページは、共通の画像（/og/default.png）を使う
+ */
+import type { Chamber } from "@gikai-lens/schema";
+import {
+  chambers,
+  currentDistricts,
+  dissolutionOf,
+  ds,
+  hasMemberData,
+  partyDataPending,
+} from "./data.ts";
+import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
+import { formatDate, formatNumber } from "./format.ts";
+import { urls } from "./urls.ts";
+
+export interface PageImage {
+  /** ページの URL */
+  path: string;
+  file: string;
+  kicker: string;
+  name: string;
+  line: string;
+  note: string;
+}
+
+function chamberPages(chamber: Chamber): PageImage[] {
+  const of = (kind: string) => `/og/pages/${chamber.slug}-${kind}.png`;
+  const dissolved = dissolutionOf(chamber) ? "解散したときの" : "";
+  const elections = electionsOf(chamber);
+  const [first, last] = [elections[0], elections.at(-1)];
+  const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
+  return [
+    // 準備中の院の一覧は検索に載せないので、共通の画像のままにする
+    ...(hasMemberData(chamber)
+      ? [
+          {
+            path: urls.members(chamber),
+            file: of("members"),
+            kicker: "議員から探す",
+            name: `${dissolved}${chamber.name}議員の一覧`,
+            line: "会派・選挙区・当選回数",
+            note: "五十音順・出典つきで掲載",
+          },
+          {
+            path: urls.factions(chamber),
+            file: of("factions"),
+            kicker: chamber.name,
+            name: "会派の一覧",
+            line: "会派ごとの議員の数",
+            note: "会派ごとの議員の一覧へ進めます",
+          },
+        ]
+      : []),
+    ...(committees.length > 0
+      ? [
+          {
+            path: urls.committees(chamber),
+            file: of("committees"),
+            kicker: chamber.name,
+            name: "委員会の一覧",
+            line: `${committees.length}の委員会`,
+            note: "委員会ごとの委員の一覧へ進めます",
+          },
+        ]
+      : []),
+    {
+      path: urls.districts(chamber),
+      file: of("districts"),
+      kicker: chamber.name,
+      name: "選挙区の一覧",
+      line: `${currentDistricts.filter((d) => d.chamberId === chamber.id).length}の区域`,
+      note: "選挙区ごとのページへ進めます",
+    },
+    ...(first && last
+      ? [
+          {
+            path: urls.elections(chamber),
+            file: of("elections"),
+            kicker: chamber.name,
+            name: "選挙の結果",
+            line: `${shortName(first)}から${shortName(last)}まで・${elections.length}回分`,
+            note: "党派別の当選者数を出典つきで掲載",
+          },
+        ]
+      : []),
+    ...elections.map((e) => {
+      const view = electionView(chamber, e);
+      const kinds = kindsOf(chamber)
+        .map((k) => `${k.label}${formatNumber(view.byKind.get(k.kind) ?? 0)}`)
+        .join("・");
+      return {
+        path: urls.election(e),
+        file: `/og/elections/${chamber.slug}-${e.slug}.png`,
+        kicker: `選挙の結果・${formatDate(e.date)}執行`,
+        name: e.name,
+        line: `当選者 ${formatNumber(view.total.total)}人（${kinds}）`,
+        note: "党派別の当選者数と得票数を出典つきで掲載",
+      };
+    }),
+  ];
+}
+
+export const pageImages: PageImage[] = [
+  ...chambers.filter((c) => c.assemblyId === "kokkai" && c.slug).flatMap(chamberPages),
+  {
+    path: urls.map(),
+    file: "/og/pages/map.png",
+    kicker: "国会",
+    name: "地図から探す",
+    line: "都道府県ごとの国会議員と選挙区",
+    note: "議員の情報を出典つきで掲載",
+  },
+  {
+    path: urls.area(),
+    file: "/og/pages/area.png",
+    kicker: "郵便番号から",
+    name: "地元の代表を調べる",
+    line: "小選挙区・比例代表ブロック・参議院の選挙区",
+    note: "郵便番号は、どこにも送信・記録しません",
+  },
+  ...(partyDataPending
+    ? []
+    : [
+        {
+          path: urls.parties(),
+          file: "/og/pages/parties.png",
+          kicker: "国会",
+          name: "政党の一覧",
+          line: "政党ごとの国会議員",
+          note: "五十音順・出典つきで掲載",
+        },
+      ]),
+  {
+    path: urls.changes(),
+    file: "/og/pages/changes.png",
+    kicker: "議会レンズ",
+    name: "最近の変更と訂正",
+    line: "議員・会派・政党・委員会",
+    note: "公式の資料の変更を、日ごとに出典つきで掲載",
+  },
+  {
+    path: urls.data(),
+    file: "/og/pages/data.png",
+    kicker: "議会レンズ",
+    name: "データの配布",
+    line: "CSV・JSON",
+    note: "サイトに載せているデータを配っています",
+  },
+];
+
+const byPath = new Map(pageImages.map((p) => [p.path, p]));
+
+/** その URL のページの画像。最近の変更の月ごとのページと、データの種類ごとのページは、親のページと同じ画像を使う */
+export function pageImageFor(path: string): PageImage | null {
+  const parent = [urls.changes(), urls.data()].find((p) => path.startsWith(p));
+  return byPath.get(path) ?? (parent ? (byPath.get(parent) ?? null) : null);
+}

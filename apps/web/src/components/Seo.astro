@@ -2,6 +2,7 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample } from "../lib/data.ts";
 import { jsonLdText } from "../lib/json-ld.ts";
+import { pageImageFor } from "../lib/page-images.ts";
 import { urls } from "../lib/urls.ts";
 
 export type Crumb = { name: string; href: string };
@@ -34,7 +35,7 @@ const {
   path,
   noindex = false,
   notFound = false,
-  ogImage = "/og/default.png",
+  ogImage,
   ogType = "website",
   breadcrumbs = [],
   jsonLd = [],
@@ -45,7 +46,10 @@ const {
 const canonical = new URL(canonicalPath ?? path, siteConfig.siteUrl).href;
 // 共有するときの URL は、canonical を別のページに向けたときも、このページ自身にする
 const ogUrl = new URL(path, siteConfig.siteUrl).href;
-const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).href;
+const ogImageUrl = new URL(
+  ogImage ?? pageImageFor(path)?.file ?? "/og/default.png",
+  siteConfig.siteUrl,
+).href;
 // サンプルデータのビルドは検索に載せない
 const robots = isSample || noindex ? "noindex, nofollow" : "index, follow";
 
