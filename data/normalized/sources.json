@@ -18061,14 +18061,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-pref-fund-report-2025-m63",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0588.pdf",
-    "title": "岩谷良平後援会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-pref-fund-report-2025-m66",
     "url": "https://www.pref.toyama.jp/documents/52407/r7-5197.pdf",
     "title": "英俊会 収支報告書（令和7年分）",
@@ -18088,14 +18080,6 @@
     "id": "src-pref-fund-report-2025-m74",
     "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0401.pdf",
     "title": "医療政策研究会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-pref-fund-report-2025-m76",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0285.pdf",
-    "title": "清賢の会 収支報告書（令和7年分）",
     "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-17",
     "licenseId": "prefecture"
@@ -18284,14 +18268,6 @@
     "url": "https://www.pref.ibaraki.jp/somu/shichoson/senkyo/seijishikin_syushi_kohyo/r7_11release/documents/r7-394_2.pdf",
     "title": "国光会 収支報告書（令和7年分）",
     "publisher": "茨城県選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-pref-fund-report-2025-m159",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07kc0107.pdf",
-    "title": "黒田まさき後援会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-17",
     "licenseId": "prefecture"
   },
@@ -25694,6 +25670,30 @@
     "title": "自由民主党福岡県第十選挙区支部 収支報告書（令和7年分）",
     "publisher": "福岡県選挙管理委員会",
     "retrievedAt": "2026-12-24",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m63",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ab0588.pdf",
+    "title": "岩谷良平後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-25",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m76",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0285.pdf",
+    "title": "清賢の会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-25",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m159",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07kc0107.pdf",
+    "title": "黒田まさき後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-25",
     "licenseId": "prefecture"
   }
 ]
