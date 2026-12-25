@@ -35,6 +35,19 @@ describe("政党・会派の人数", () => {
     }
   });
 
+  it("一覧の取得日は、数えた議員が載っている一覧の日のどれか", () => {
+    for (const party of data.ds.parties) {
+      const dates = data.ds.partyMemberships
+        .filter((m) => m.partyId === party.id)
+        .map((m) => data.resolveSource(m.sourceId).retrievedAt);
+      const all = [
+        ...dates,
+        ...party.memberListSourceIds.map((id) => data.resolveSource(id).retrievedAt),
+      ];
+      expect(all, party.name).toContain(view.partyListDate(party));
+    }
+  });
+
   it("なくなった会派には画像を作らない", () => {
     const faction = data.ds.factions[0];
     if (!faction) throw new Error("会派がない");

@@ -12,6 +12,7 @@ import {
   get,
   partiesOf,
   personById,
+  resolveSource,
 } from "./data.ts";
 
 const sorted = (members: Membership[]) =>
@@ -55,6 +56,22 @@ export function partyCountLine(party: Party): string {
   const total = groups.reduce((s, x) => s + x.members.length, 0);
   const each = groups.map((x) => `${x.chamber.name}${x.members.length}`).join("・");
   return `国会議員 ${total}人${each ? `（${each}）` : ""}`;
+}
+
+/**
+ * 政党の画像に書く、一覧の取得日。院ごとに一覧が分かれていて取得日が違うときは、数えた議員が載っている一覧の、古いほうの日
+ * （新しいほうの日を書くと、古い一覧から数えた人数がその日のものに見える）。議員がいなければ、一覧の古いほうの日
+ */
+export function partyListDate(party: Party): string | null {
+  const counted = partyMembers(party).flatMap((x) =>
+    x.members.flatMap((m) =>
+      partiesOf(m.personId, null)
+        .filter((p) => p.party.id === party.id)
+        .map((p) => p.membership.sourceId),
+    ),
+  );
+  const ids = counted.length > 0 ? counted : party.memberListSourceIds;
+  return [...new Set(ids)].map((id) => resolveSource(id).retrievedAt).sort()[0] ?? null;
 }
 
 /** 共有用の画像を作る会派か（なくなった会派のページは検索に載せないので、共通の画像を使う） */
