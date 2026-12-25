@@ -2,7 +2,7 @@
 term: 委員会
 reading: いいんかい
 summary: 衆議院・参議院それぞれに置かれ、法律案などの議案を、本会議にかける前に審査する会議です。常任委員会と特別委員会があります。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 国会法 第40条

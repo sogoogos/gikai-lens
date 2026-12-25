@@ -2,7 +2,7 @@
 term: 収支報告書
 reading: しゅうしほうこくしょ
 summary: 政治団体が、1年間の収入・支出などを書いて、毎年、都道府県の選挙管理委員会または総務大臣に出す報告書です。
-draft: true
+draft: false
 updatedAt: "2026-12-25"
 sources:
   - title: 政治資金規正法 第12条（報告書の提出）

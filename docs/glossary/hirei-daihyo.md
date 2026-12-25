@@ -2,7 +2,7 @@
 term: 比例代表
 reading: ひれいだいひょう
 summary: 政党などの得票数に応じて議席を分け、その政党などが届け出た名簿の候補者から当選人を決める選び方です。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 公職選挙法 第12条（選挙の単位）

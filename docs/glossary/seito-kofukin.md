@@ -2,7 +2,7 @@
 term: 政党交付金
 reading: せいとうこうふきん
 summary: 政党助成法に基づいて、国が要件を満たす政党に交付するお金です。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 政党助成法 第1条（目的）

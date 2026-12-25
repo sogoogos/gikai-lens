@@ -2,7 +2,7 @@
 term: 会派
 reading: かいは
 summary: 衆議院・参議院それぞれの中で、一緒に活動する議員のまとまりです。政党とは別のもので、名前や顔ぶれが政党と同じとは限りません。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 国会法 第46条
