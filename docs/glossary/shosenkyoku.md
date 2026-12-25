@@ -2,7 +2,7 @@
 term: 小選挙区
 reading: しょうせんきょく
 summary: 衆議院の選挙で、1つの選挙区から1人の議員を選ぶ選挙区です。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 公職選挙法 第13条（衆議院議員の選挙区）

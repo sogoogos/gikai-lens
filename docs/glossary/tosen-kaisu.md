@@ -2,7 +2,7 @@
 term: 当選回数
 reading: とうせんかいすう
 summary: 議員が、その院の議員の選挙で当選した回数です。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 dataSourceIds:
   - src-shugiin-giin-list-1

@@ -2,7 +2,7 @@
 term: 定数
 reading: ていすう
 summary: 法律で決められた、議員の人数です。衆議院・参議院の議員の定数は、公職選挙法で決まっています。
-draft: true
+draft: false
 updatedAt: "2026-12-14"
 sources:
   - title: 日本国憲法 第43条

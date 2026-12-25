@@ -2,7 +2,7 @@
 term: 資金管理団体
 reading: しきんかんりだんたい
 summary: 議員などの公職の候補者が、自分が代表者である政治団体のうちから、自分のために政治資金を受ける団体として1つ指定した政治団体です。
-draft: true
+draft: false
 updatedAt: "2026-12-25"
 sources:
   - title: 政治資金規正法 第3条（定義等）

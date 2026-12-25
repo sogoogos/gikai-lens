@@ -2,7 +2,7 @@
 term: 国会議員関係政治団体
 reading: こっかいぎいんかんけいせいじだんたい
 summary: 国会議員やその候補者が代表者である政治団体などで、ほかの政治団体よりも細かい収支の決まりがあるものです。
-draft: true
+draft: false
 updatedAt: "2026-12-25"
 sources:
   - title: 政治資金規正法 第5条
