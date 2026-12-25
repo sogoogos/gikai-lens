@@ -7,6 +7,7 @@ import type {
   Lens,
   Party,
   Person,
+  Prefecture,
 } from "@gikai-lens/schema";
 import { chamberBase, chamberById, get, primaryMembership } from "./data.ts";
 import { glossaryUrl } from "./glossary.ts";
@@ -54,5 +55,6 @@ export const urls = {
   ogCommittee: (c: Committee) =>
     `/og/committees/${get(chamberById, c.chamberId).slug}-${c.slug}.png`,
   /** 選挙区の共有用の画像（検索に載せるページだけに作る） */
+  ogPrefecture: (p: Prefecture) => `/og/prefectures/${p.code}.png`,
   ogDistrict: (d: District) => `/og/districts/${get(chamberById, d.chamberId).slug}-${d.slug}.png`,
 };

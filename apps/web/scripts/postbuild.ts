@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区ごと・都道府県ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
@@ -27,6 +27,7 @@ const { committeeFactions, committeeNameLayout, committeeRoles, factionListLayou
 const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasImage } = await import(
   "../src/lib/district-view.ts"
 );
+const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate } = await import("../src/lib/format.ts");
@@ -470,6 +471,37 @@ for (const district of data.ds.districts) {
           ),
         ),
         contents && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, contents),
+      ),
+    ),
+  });
+}
+
+// 都道府県ごと（選挙区とブロック。議員の氏名は載せない）
+for (const prefecture of data.ds.prefectures) {
+  const lines = prefectureImageLines(prefecture);
+  // 長い名前の合区・ブロックがあっても1行に収まる字の大きさ（枠の中の幅 988px）
+  const size = Math.min(40, Math.floor(980 / Math.max(1, ...lines.map(textUnits))));
+  jobs.push({
+    file: urls.ogPrefecture(prefecture).slice(1),
+    element: frame(
+      h(
+        "div",
+        {
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          flex: 1,
+          gap: 12,
+        },
+        h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, "都道府県から探す"),
+        h("div", { fontSize: 112, fontWeight: 700, lineHeight: 1.25 }, prefecture.name),
+        h(
+          "div",
+          { display: "flex", flexDirection: "column", alignItems: "center" },
+          ...lines.map((line) => h("div", { fontSize: size, lineHeight: 1.4 }, line)),
+        ),
+        h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, prefectureContents()),
       ),
     ),
   });
