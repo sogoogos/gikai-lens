@@ -68,12 +68,34 @@ export function parseTesseractTsv(tsv: string): OcrPage {
   return { width, height, lines: out.sort((a, b) => a.top - b.top || a.left - b.left) };
 }
 
-/** PDF のページ数（pdfinfo） */
-export async function pageCount(pdf: string): Promise<number> {
-  const { stdout } = await run("pdfinfo", [pdf]);
+/** 1つの PDF のページ数（pdfinfo） */
+export async function pageCount(file: string): Promise<number> {
+  const { stdout } = await run("pdfinfo", [file]);
   const n = /^Pages:\s+(\d+)/m.exec(stdout)?.[1];
   if (!n) throw new Error("PDF のページ数が分かりません");
   return Number(n);
+}
+
+/**
+ * 読む報告書。いくつかの PDF に分かれていることがあり、ページは通し番号で数える。
+ * PDF はつながずに、それぞれをそのまま開く（編集を制限した PDF があり、その制限は外さない）
+ */
+export type ReportPdf = readonly { file: string; pages: number }[];
+
+export async function openReport(files: readonly string[]): Promise<ReportPdf> {
+  return Promise.all(files.map(async (file) => ({ file, pages: await pageCount(file) })));
+}
+
+export const totalPages = (pdf: ReportPdf) => pdf.reduce((n, p) => n + p.pages, 0);
+
+/** 通し番号のページが、どの PDF の何ページ目か */
+export function pageIn(pdf: ReportPdf, page: number): { file: string; page: number } {
+  let left = page;
+  for (const p of pdf) {
+    if (left >= 1 && left <= p.pages) return { file: p.file, page: left };
+    left -= p.pages;
+  }
+  throw new Error(`報告書に ${page} ページはありません（${totalPages(pdf)}ページ）`);
 }
 
 /** 切り出す範囲（その解像度でのピクセル） */
@@ -86,13 +108,23 @@ export interface Crop {
 
 /** 1ページを PNG にする（crop があればその範囲だけ）。書き出したファイルの名前を返す */
 export async function renderPage(
-  pdf: string,
+  pdf: ReportPdf,
   page: number,
   dpi: number,
   outPrefix: string,
   crop?: Crop,
 ): Promise<string> {
-  const args = ["-f", String(page), "-l", String(page), "-r", String(dpi), "-png", "-singlefile"];
+  const at = pageIn(pdf, page);
+  const args = [
+    "-f",
+    String(at.page),
+    "-l",
+    String(at.page),
+    "-r",
+    String(dpi),
+    "-png",
+    "-singlefile",
+  ];
   if (crop)
     args.push(
       "-x",
@@ -104,19 +136,29 @@ export async function renderPage(
       "-H",
       String(Math.round(crop.h)),
     );
-  await run("pdftoppm", [...args, pdf, outPrefix]);
+  await run("pdftoppm", [...args, at.file, outPrefix]);
   return `${outPrefix}.png`;
 }
 
 /** 1ページを、濃淡の画像（PGM）にする。書き出したファイルの名前を返す */
 export async function renderGray(
-  pdf: string,
+  pdf: ReportPdf,
   page: number,
   dpi: number,
   outPrefix: string,
 ): Promise<string> {
-  const args = ["-f", String(page), "-l", String(page), "-r", String(dpi), "-gray", "-singlefile"];
-  await run("pdftoppm", [...args, pdf, outPrefix]);
+  const at = pageIn(pdf, page);
+  const args = [
+    "-f",
+    String(at.page),
+    "-l",
+    String(at.page),
+    "-r",
+    String(dpi),
+    "-gray",
+    "-singlefile",
+  ];
+  await run("pdftoppm", [...args, at.file, outPrefix]);
   return `${outPrefix}.pgm`;
 }
 

@@ -256,8 +256,14 @@ export function prefectureOffice(args: {
       );
       const rows = (await rowsOf(site)).filter((r) => !rejected.has(r.pdfUrl));
       const pick = entry.picks?.find((p) => p.org === org.name);
+      // 資金管理団体の欄は、総括表のほかのページにもリンクするので、通し番号のページではリンクがずれる
+      if (pick?.rest && !args.related)
+        return {
+          kind: "unresolved",
+          detail: `${publisher}の報告書がいくつかの PDF に分かれている（資金管理団体では、まだ読めない）`,
+        };
       const picked = pick && rows.find((r) => r.pdfUrl === pick.pdf);
-      if (pick && !picked)
+      if (pick && (!picked || pick.rest?.some((url) => !rows.some((r) => r.pdfUrl === url))))
         return {
           kind: "unresolved",
           detail: `${publisher}の一覧に、登録した報告書（picks）がない（一覧が変わっていないかを確かめる）`,
@@ -310,6 +316,7 @@ export function prefectureOffice(args: {
         };
       }
       const { row } = found;
+      const rest = pick?.rest;
       const published = pagesOf(entry).find((p) => p.url === row.pageUrl)?.published;
       // リンク先が PDF でないときは、どのページから探せるかを題名に書く
       const where =
@@ -321,6 +328,7 @@ export function prefectureOffice(args: {
       return {
         kind: "found",
         pdfUrl: row.pdfUrl,
+        ...(rest ? { restUrls: rest } : {}),
         source: sourceOf({
           id: `src-pref-fund-report-${year}-${org.personId}`,
           url:
@@ -330,11 +338,12 @@ export function prefectureOffice(args: {
                 ? row.pageUrl
                 : site.cite.url,
           ...(published ? { pageUrl: row.pageUrl } : {}),
-          title: `${org.name} 収支報告書（${yearText}${published ? `。${published}` : ""}${row.correction ? `。${row.correction}` : ""}${where}）`,
+          title: `${org.name} 収支報告書（${yearText}${published ? `。${published}` : ""}${row.correction ? `。${row.correction}` : ""}${rest ? `。${rest.length + 1}つに分かれた PDF の1つめ` : ""}${where}）`,
           retrievedAt: args.today,
         }),
         ...(site.cite.to === "pdf" ? {} : { notLinked: true as const }),
-        ...(picked ? { picked: true as const } : {}),
+        // PDF が分かれているだけの登録（rest）では、表紙の氏名は確かめていない
+        ...(picked && !rest ? { picked: true as const } : {}),
         note: row.correction ? `一覧に「${row.correction}」とある。` : "",
       };
     },

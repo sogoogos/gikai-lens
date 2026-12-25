@@ -14,7 +14,7 @@ import {
   readSummary,
   type SummaryRead,
 } from "../src/funds/extract.ts";
-import { ocrPlain, parseTesseractTsv, tesseractTsv } from "../src/funds/ocr.ts";
+import { ocrPlain, pageIn, parseTesseractTsv, tesseractTsv, totalPages } from "../src/funds/ocr.ts";
 import { incomeHeading, pageMarker } from "../src/funds/pages.ts";
 import { publicationIngested } from "../src/funds/publications.ts";
 import { type IncomeBandRead, reconcile, sectionTotal } from "../src/funds/reconcile.ts";
@@ -579,5 +579,23 @@ describe("Claude の API の client（ID 連携）", () => {
       (async () => new Response("no", { status: 403 })) as unknown as typeof fetch,
     );
     await expect(fail()).rejects.toThrow(/HTTP 403/);
+  });
+});
+
+describe("いくつかの PDF に分かれている報告書", () => {
+  const report = [
+    { file: "1.pdf", pages: 3 },
+    { file: "2.pdf", pages: 2 },
+  ];
+  it("通し番号のページが、どの PDF の何ページ目かを出す", () => {
+    expect(totalPages(report)).toBe(5);
+    expect([1, 3, 4, 5].map((n) => pageIn(report, n))).toEqual([
+      { file: "1.pdf", page: 1 },
+      { file: "1.pdf", page: 3 },
+      { file: "2.pdf", page: 1 },
+      { file: "2.pdf", page: 2 },
+    ]);
+    expect(() => pageIn(report, 6)).toThrow("6 ページはありません");
+    expect(() => pageIn(report, 0)).toThrow();
   });
 });

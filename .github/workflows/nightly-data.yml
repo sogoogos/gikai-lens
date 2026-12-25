@@ -29,9 +29,11 @@ jobs:
     # これまでの取り込み（約9分）と、発言件数の上限（25分。数えている途中の議員は最後まで数えるので、最大で9分ほど延びる）を
     # 足すと、50〜59分かかる見積もりになる。60分で打ち切られると、その晩は何も書き出されず、参議院のサイトを取得しただけに
     # なるので、余裕を持たせる。
-    # 参議院のデータが main に入ったあとも、90分のままにする（60分に戻さない）。選挙のあとなど、多くの議員が入れ替わる晩は、
+    # 参議院のデータが main に入ったあとも、60分には戻さない。選挙のあとなど、多くの議員が入れ替わる晩は、
     # 一覧の内容が変わった議員の紹介ページの取得と、任期が変わった議員の発言件数の数え直しが、同じように増える
-    timeout-minutes: 90
+    # そこに、収支報告書が差し替わっていないかの確かめ（最大35分で打ち切る）を足しても収まる時間にする。取り込みのあとの
+    # 手順なので、ここで上限にかかると、その晩の取り込みも残らない
+    timeout-minutes: 105
     permissions:
       contents: read
     outputs:
@@ -115,13 +117,13 @@ jobs:
       # 読み取り済みの収支報告書が、届出先のサイトで差し替わっていないか（団体の訂正）を確かめる。毎晩35件ほどずつ、30日で
       # 1回りする。PDF はハッシュを比べるためだけに取得し、残さない。Claude の API は使わない（費用はかからない）。
       # 変わっていれば、次のジョブが Issue で知らせる（Pull Request の本文は毎晩作り直すので、そこだけだと見落とすと消える）。
-      # 応答のないサイトがあっても、ジョブの上限の時間にかからないように、15分を過ぎたら新しく確かめ始めず、20分で打ち切る
+      # 応答のないサイトがあっても、ジョブの上限の時間にかからないように、15分を過ぎたら新しく確かめ始めず、35分で打ち切る
       # （打ち切っても取り込みは続ける）
       - name: 収支報告書が差し替わっていないかを確かめる
         run: |
           # 中身がワークフローのコマンド（::error:: など）として読まれないように、出すあいだはコマンドを止める
           show() { local t; t="stop-$(openssl rand -hex 16)"; echo "::stop-commands::$t"; cat; echo "::$t::"; }
-          if ! out=$(timeout 20m node packages/pipeline/src/cli/funds-recheck.ts --notes "$RUNNER_TEMP/notes.md" --out "$RUNNER_TEMP/funds-recheck.json" 2>&1); then
+          if ! out=$(timeout 35m node packages/pipeline/src/cli/funds-recheck.ts --notes "$RUNNER_TEMP/notes.md" --out "$RUNNER_TEMP/funds-recheck.json" 2>&1); then
             printf '%s\n' "$out" | tail -n 5 | show
             rm -f "$RUNNER_TEMP/funds-recheck.json"
             msg=$(printf '%s\n' "$out" | grep -m 1 -E '^[A-Za-z]*Error: ' || printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 1)

@@ -5,10 +5,15 @@
  *
  * PDF は、ハッシュを計算するためだけに取得し、保存しない。中身は読まず、Claude にも送らない。
  */
-import { createHash } from "node:crypto";
 import type { Dataset, FundReport, PoliticalOrganization } from "@gikai-lens/schema";
 import type { PoliteFetcher } from "../fetch/http.ts";
-import { errorDetail, type FundsOffice, type LocatedReport } from "./funds.ts";
+import {
+  digestOf,
+  errorDetail,
+  type FundsOffice,
+  fetchReport,
+  type LocatedReport,
+} from "./funds.ts";
 import { isRelatedOrgId } from "./related-funds.ts";
 
 /** 全部の報告書を、この日数で1回りする */
@@ -110,8 +115,7 @@ export async function recheckFundReports(
         });
         continue;
       }
-      const { body } = await args.fetcher.get(hit.pdfUrl);
-      const digest = createHash("sha256").update(body).digest("hex");
+      const digest = digestOf(await fetchReport(args.fetcher, hit));
       const moved = hit.source.url !== args.sourceUrl(report.sourceId);
       out.push(
         digest === report.pdf?.sha256

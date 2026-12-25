@@ -20,7 +20,7 @@ import {
   verticalRules,
   withoutRules,
 } from "../src/funds/image.ts";
-import type { OcrOptions, OcrPage } from "../src/funds/ocr.ts";
+import type { OcrOptions, OcrPage, ReportPdf } from "../src/funds/ocr.ts";
 import { gridPage, hasName, readRow, sectionOf, singleRows, totalBand } from "../src/funds/rows.ts";
 
 // 架空のページ：横長の紙（200dpi の A4 の半分の大きさ）に、罫線の表を描く
@@ -505,8 +505,8 @@ vi.mock("../src/funds/ocr.ts", async (original) => {
   return {
     ...(await original<typeof import("../src/funds/ocr.ts")>()),
     // pdf の代わりに、ページごとの PGM を置いたフォルダの名前を渡す。細かい解像度は、同じ絵を大きくする
-    renderGray: async (pdf: string, page: number, dpi: number, out: string) => {
-      const g = parsePgm(await readFile(join(pdf, `${page}.pgm`)));
+    renderGray: async (pdf: ReportPdf, page: number, dpi: number, out: string) => {
+      const g = parsePgm(await readFile(join(pdf[0]?.file ?? "", `${page}.pgm`)));
       const k = dpi / 200;
       const w = Math.round(g.w * k);
       const h = Math.round(g.h * k);
@@ -548,7 +548,7 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
     const dir = await mkdtemp(join(tmpdir(), "gikai-grid-test-"));
     try {
       for (const [i, g] of pages.entries()) await writeFile(join(dir, `${i + 1}.pgm`), toPgm(g));
-      return await prepareByGrid(dir, pages.length, dir);
+      return await prepareByGrid([{ file: dir, pages: pages.length }], pages.length, dir);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
@@ -648,7 +648,7 @@ describe("画像から、送る帯まで", { timeout: 60_000 }, () => {
       for (const [i, p] of [summary, summary, expenditure].entries())
         await writeFile(join(dir, `${i + 1}.pgm`), toPgm(p));
       // 4ページ目の画像がない
-      await expect(prepareByGrid(dir, 4, dir)).rejects.toThrow();
+      await expect(prepareByGrid([{ file: dir, pages: 4 }], 4, dir)).rejects.toThrow();
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
