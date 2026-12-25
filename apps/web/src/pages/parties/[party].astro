@@ -13,18 +13,9 @@ import {
   PARTY_CHANGES_SINCE,
 } from "../../lib/changes-view.ts";
 import { Citations } from "../../lib/citations.ts";
-import {
-  byKana,
-  currentMembers,
-  dissolutionOf,
-  ds,
-  get,
-  lastmodOf,
-  partiesOf,
-  partyLeaderPerson,
-  personById,
-} from "../../lib/data.ts";
+import { dissolutionOf, ds, lastmodOf, partyLeaderPerson } from "../../lib/data.ts";
 import { NO_DATA } from "../../lib/format.ts";
+import { partyGroupName, partyMembers } from "../../lib/group-view.ts";
 import { urls } from "../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -34,22 +25,11 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { party } = Astro.props as { party: Party };
-const byChamber = ds.chambers
-  .map((chamber) => ({
-    chamber,
-    // 政党の一覧に載っている、いまの議員（決定事項33）
-    members: currentMembers(chamber)
-      .filter((m) => partiesOf(m.personId, null).some((x) => x.party.id === party.id))
-      .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId))),
-  }))
-  .filter((x) => x.members.length > 0);
+const byChamber = partyMembers(party);
 const total = byChamber.reduce((s, x) => s + x.members.length, 0);
-// 解散中の院は、解散したときの議員（決定事項47②）。いまの国会議員とは分けて書く
-const groupName = (chamber: (typeof byChamber)[number]["chamber"]) =>
-  `${dissolutionOf(chamber) ? "解散したときの" : ""}${chamber.name}議員`;
 const anyDissolved = byChamber.some((x) => dissolutionOf(x.chamber) !== null);
 const lead = anyDissolved
-  ? byChamber.map((x) => `${groupName(x.chamber)} ${x.members.length}人`).join("・")
+  ? byChamber.map((x) => `${partyGroupName(x.chamber)} ${x.members.length}人`).join("・")
   : `国会議員 ${total}人`;
 const leader = party.leader.value;
 const leaderPerson = partyLeaderPerson(party);
@@ -71,6 +51,7 @@ const c = new Citations().add(
   ]}
   heading={party.name}
   lead={lead}
+  ogImage={urls.ogParty(party)}
   updatedAt={lastmodOf(`party:${party.id}`)}
   searchable
   searchKeys={[party.shortName]}
@@ -116,10 +97,10 @@ const c = new Citations().add(
     byChamber.map(({ chamber, members }) => (
       <section class="card">
         <h2 class="card-title">
-          {dissolutionOf(chamber) ? groupName(chamber) : chamber.name}（{members.length}人）
+          {dissolutionOf(chamber) ? partyGroupName(chamber) : chamber.name}（{members.length}人）
         </h2>
         <DissolutionNotice chamber={chamber} />
-        <MemberTable members={members} caption={`${party.name}の${groupName(chamber)}`} captionHidden />
+        <MemberTable members={members} caption={`${party.name}の${partyGroupName(chamber)}`} captionHidden />
       </section>
     ))
   }
