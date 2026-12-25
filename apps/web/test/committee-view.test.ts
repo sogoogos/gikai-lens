@@ -43,7 +43,7 @@ describe("委員会の会派ごとの人数", () => {
 });
 
 describe("画像に書く委員会の名前の行と字の大きさ", () => {
-  const W = 440;
+  const W = 500;
   const layout = (name: string) => view.committeeNameLayout(name, W);
 
   it("「・」「及び」のあとと、「に関する」「特別委員会」「調査会」の前だけで分ける", () => {
@@ -73,14 +73,50 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
     }
   });
 
-  it("いちばん大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
-    const { size, lines } = layout("架空創生及びデジタル架空特別委員会");
+  it("44px より大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
+    const { size, lines } = layout("架空創生及びデジタル架空形成特別委員会");
     expect(lines.length).toBe(3);
-    expect(size).toBe(46);
+    expect(size).toBe(44);
   });
 
   it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
     const name = "架".repeat(40);
     expect(layout(name).lines).toEqual([name]);
+  });
+});
+
+describe("画像の会派の一覧の列の数と字の大きさ", () => {
+  const rows = (labels: string[], count = 10) => labels.map((label) => ({ label, count }));
+
+  it("略称が3字までなら2列で、いちばん大きい字にする", () => {
+    expect(view.factionListLayout(rows(["架空", "見本党"]))).toMatchObject({
+      columns: 2,
+      size: 32,
+    });
+  });
+
+  it("略称が長いときは、1列か小さい字にして、折り返さない", () => {
+    expect(view.factionListLayout(rows(["架空", "B党・無ク", "C党"]))).toMatchObject({
+      columns: 1,
+      size: 32,
+    });
+    for (let length = 1; length <= 8; length++)
+      for (let n = 1; n <= 14; n++) {
+        const xs = rows(Array.from({ length: n }, () => "架".repeat(length)));
+        const l = view.factionListLayout(xs);
+        const units = view.textUnits(`${xs[0]?.label}10人`);
+        expect(units * l.size + 50, `${length}字${n}会派`).toBeLessThanOrEqual(452 / l.columns);
+        expect(Math.ceil(n / l.columns) * l.rowHeight).toBeLessThanOrEqual(312);
+        expect(l.size).toBeLessThan(l.rowHeight);
+      }
+  });
+
+  it("いまのデータの委員会は、どれも30px以上の字になる", () => {
+    for (const c of data.ds.committees) {
+      const xs = view
+        .committeeFactions(c)
+        .map((r) => ({ label: r.faction?.shortName ?? "データなし", count: r.count }));
+      if (xs.length > 0) expect(view.factionListLayout(xs).size, c.id).toBeGreaterThanOrEqual(30);
+    }
   });
 });
