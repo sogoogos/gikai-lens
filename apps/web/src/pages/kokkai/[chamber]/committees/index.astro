@@ -6,6 +6,7 @@ import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import { assemblyById, ds, get, hasMemberData, memberDataPending } from "../../../../lib/data.ts";
+import { COMMITTEE_KINDS } from "../../../../lib/page-images.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -24,13 +25,6 @@ const pending = committees.length === 0;
 const pendingNote = hasMemberData(chamber)
   ? `${chamber.name}の委員会のデータは準備中です（まだ載せていません）`
   : memberDataPending(chamber);
-const kinds = [
-  { kind: "standing", label: "常任委員会" },
-  { kind: "special", label: "特別委員会" },
-  { kind: "research", label: "調査会" },
-  { kind: "council", label: "審査会など" },
-  { kind: "other", label: "その他" },
-] as const;
 ---
 
 <EntityPage
@@ -54,7 +48,7 @@ const kinds = [
     <p>委員会と所属議員のデータを載せるまで、委員会の一覧は出していません。</p>
   </section>
   ) : (
-    kinds.map(({ kind, label }) => {
+    COMMITTEE_KINDS.map(({ kind, label }) => {
       const list = committees.filter((c) => c.kind === kind);
       return (
         list.length > 0 && (

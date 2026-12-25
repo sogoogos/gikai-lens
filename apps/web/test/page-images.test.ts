@@ -32,6 +32,15 @@ describe("一覧などのページの共有用の画像", () => {
     }
   });
 
+  it("委員会の一覧の種類ごとの数を足すと、院の委員会などの数になる", () => {
+    for (const chamber of data.chambers) {
+      const total = data.ds.committees.filter((c) => c.chamberId === chamber.id).length;
+      const p = images.pageImages.find((x) => x.path === `${data.chamberBase(chamber)}committees/`);
+      const counted = [...(p?.line ?? "").matchAll(/\d+/g)].reduce((a, m) => a + Number(m[0]), 0);
+      expect(counted, chamber.name).toBe(total);
+    }
+  });
+
   it("月ごとの変更とデータの種類ごとのページは、親のページの画像を使う。ほかのページは決めない", () => {
     expect(images.pageImageFor("/changes/2026-12/")?.path).toBe("/changes/");
     expect(images.pageImageFor("/data/members/")?.path).toBe("/data/");

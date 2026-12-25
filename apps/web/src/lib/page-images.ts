@@ -16,6 +16,15 @@ import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { urls } from "./urls.ts";
 
+/** 委員会の一覧の見出しと並び */
+export const COMMITTEE_KINDS = [
+  { kind: "standing", label: "常任委員会" },
+  { kind: "special", label: "特別委員会" },
+  { kind: "research", label: "調査会" },
+  { kind: "council", label: "審査会など" },
+  { kind: "other", label: "その他" },
+] as const;
+
 export interface PageImage {
   /** ページの URL */
   path: string;
@@ -61,7 +70,14 @@ function chamberPages(chamber: Chamber): PageImage[] {
             file: of("committees"),
             kicker: chamber.name,
             name: "委員会の一覧",
-            line: `${committees.length}の委員会`,
+            // 調査会・審査会は委員会ではないので、まとめて「○の委員会」と書かない
+            line: COMMITTEE_KINDS.map(({ kind, label }) => ({
+              label,
+              count: committees.filter((c) => c.kind === kind).length,
+            }))
+              .filter((x) => x.count > 0)
+              .map((x) => `${x.label}${x.count}`)
+              .join("・"),
             note: "委員会ごとの委員の一覧へ進めます",
           },
         ]
