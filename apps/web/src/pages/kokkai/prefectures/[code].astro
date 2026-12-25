@@ -5,9 +5,7 @@ import type { GetStaticPaths } from "astro";
 import DissolutionNotice from "../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../components/EntityPage.astro";
 import {
-  currentDistricts,
   currentMembers,
-  dissolutionOf,
   ds,
   factionOf,
   get,
@@ -15,6 +13,7 @@ import {
   lastmodOf,
   personById,
 } from "../../../lib/data.ts";
+import { prefectureMembersText, prefectureSections } from "../../../lib/prefecture-view.ts";
 import { urls } from "../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -26,8 +25,6 @@ export const getStaticPaths = (() =>
 const { prefecture } = Astro.props as { prefecture: Prefecture };
 const NO_DATA = "データなし";
 
-const inPref = (d: District) => d.prefCodes.includes(prefecture.code);
-const byNumber = (a: District, b: District) => (a.number ?? 0) - (b.number ?? 0);
 const kokkai = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 
 // 選挙区ごとの現職議員
@@ -44,31 +41,14 @@ const membersOf = (d: District) =>
     faction: factionOf(m),
   }));
 
-const sections = kokkai.map((chamber) => {
-  const ds_ = currentDistricts.filter((d) => d.chamberId === chamber.id && inPref(d));
-  return {
-    chamber,
-    // 解散中は、解散したときの議員（決定事項47②）
-    membersWord: dissolutionOf(chamber) ? "解散したときの議員" : "現職の議員",
-    local: ds_
-      .filter((d) => d.kind === "single-member" || d.kind === "councillor-prefectural")
-      .sort(byNumber),
-    blocks: ds_.filter((d) => d.kind === "pr-block"),
-  };
-});
+const sections = prefectureSections(prefecture);
 const smd = sections.find((s) => s.chamber.slug === "shugiin")?.local.length ?? 0;
-// 解散中の院があれば、「現職」と書かずに、どの院が解散したときの議員かを書く（決定事項47②）
-const dissolvedNames = kokkai.filter((c) => dissolutionOf(c)).map((c) => c.name);
-const membersText = (current: string) =>
-  dissolvedNames.length > 0
-    ? `国会議員（${dissolvedNames.join("・")}は解散したときの議員）`
-    : current;
 ---
 
 <EntityPage
   share
   title={`${prefecture.name}の国会議員と選挙区｜議会レンズ`}
-  description={`${prefecture.name}の衆議院の小選挙区（${smd}区）・比例代表ブロックと参議院の選挙区、それぞれの${membersText("現職の国会議員")}の一覧です。`}
+  description={`${prefecture.name}の衆議院の小選挙区（${smd}区）・比例代表ブロックと参議院の選挙区、それぞれの${prefectureMembersText("現職の国会議員")}の一覧です。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "国会", href: "/kokkai/" },
@@ -76,7 +56,8 @@ const membersText = (current: string) =>
     { name: prefecture.name, href: urls.prefecture(prefecture) },
   ]}
   heading={`${prefecture.name}の国会議員`}
-  lead={`${prefecture.name}の選挙区と、その${membersText("現職の議員")}です。住所によって選挙区が分かれる市区町村もあるので、自分の選挙区は郵便番号から確かめてください。`}
+  lead={`${prefecture.name}の選挙区と、その${prefectureMembersText("現職の議員")}です。住所によって選挙区が分かれる市区町村もあるので、自分の選挙区は郵便番号から確かめてください。`}
+  ogImage={urls.ogPrefecture(prefecture)}
   updatedAt={lastmodOf(`prefecture:${prefecture.code}`)}
 >
   {
