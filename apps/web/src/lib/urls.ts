@@ -55,9 +55,9 @@ export const urls = {
   ogCommittee: (c: Committee) =>
     `/og/committees/${get(chamberById, c.chamberId).slug}-${c.slug}.png`,
   /** 選挙区の共有用の画像（検索に載せるページだけに作る） */
+  ogDistrict: (d: District) => `/og/districts/${get(chamberById, d.chamberId).slug}-${d.slug}.png`,
   ogFunds: (c: Chamber) => `/og/funds/${c.slug}.png`,
   ogParty: (p: Party) => `/og/parties/${p.slug}.png`,
   ogFaction: (f: Faction) => `/og/factions/${get(chamberById, f.chamberId).slug}-${f.slug}.png`,
   ogPrefecture: (p: Prefecture) => `/og/prefectures/${p.code}.png`,
-  ogDistrict: (d: District) => `/og/districts/${get(chamberById, d.chamberId).slug}-${d.slug}.png`,
 };
