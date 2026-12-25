@@ -1,6 +1,6 @@
 import type { FundReport, Manifest, Membership, PoliticalOrganization } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { publicationNotice } from "../src/funds/publish-notice.ts";
+import { publicationNotice, relatedPublicationNotice } from "../src/funds/publish-notice.ts";
 import { unrenderedBold } from "./markdown-bold.ts";
 
 const REF = "2026-12-01";
@@ -98,6 +98,48 @@ describe("政治資金の取り込みの報告の先頭の文（決定事項31�
     const d = data([2024], [report("m1", 2024), report("m2", 2024), report("m1", 2025)]);
     expect(publicationNotice(d, d, 2025, REF)).toBe(
       "議員ページには2024年分を出しています。2025年分は、衆議院議員全員がそろうまで出しません（決定事項31）。",
+    );
+  });
+});
+
+describe("政党の支部・後援会などの報告の先頭の文", () => {
+  const related = (years?: number[]) => {
+    const d = data([2025], [report("m1", 2025), report("m2", 2025)]);
+    return {
+      ...d,
+      manifest: { ...d.manifest, ...(years ? { relatedFundsPublishedYears: years } : {}) },
+      relatedOrganizations: [
+        {
+          id: "related-org-1",
+          personId: "m1",
+          name: "架空後援会",
+          filedWith: { kind: "minister" as const },
+          categories: ["1" as const],
+          sourceId: "src-roster",
+        },
+      ],
+      relatedFundReports: [],
+    };
+  };
+
+  it("公開した年分を読んだら、マージで議員ページが変わると書く", () => {
+    const text = relatedPublicationNotice(related([2025]), 2025, REF);
+    expect(text).toContain("**マージすると、今回読んだ団体の分が議員ページで変わります**");
+    expect(unrenderedBold(text)).toEqual([]);
+    expect(relatedPublicationNotice(related([2025]), 2025, REF, { dryRun: true })).not.toContain(
+      "マージ",
+    );
+  });
+
+  it("公開した年分がなければ、まだ出していないと書く", () => {
+    expect(relatedPublicationNotice(related(), 2025, REF)).toContain(
+      "まだ議員ページに出していません",
+    );
+  });
+
+  it("公開した年分と違う年分なら、マージしても出ないと書く", () => {
+    expect(relatedPublicationNotice(related([2025]), 2026, REF)).toBe(
+      "議員ページには、政党の支部・後援会などの2025年分を出しています。2026年分は、マージしても議員ページには出ません。",
     );
   });
 });

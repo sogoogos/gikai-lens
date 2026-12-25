@@ -49,7 +49,7 @@
 
 ## 議員に関係する政治団体の名簿
 
-決定事項49。総務省の政治団体名簿の「現職国会議員に係る国会議員関係政治団体」の PDF を、夜間の取り込みで読み（`packages/pipeline/src/sources/soumu-related-orgs.ts`）、衆議院議員の分を `data/normalized/related-organizations.json` に入れる。画面にはまだ出さない。
+決定事項49。総務省の政治団体名簿の「現職国会議員に係る国会議員関係政治団体」の PDF を、夜間の取り込みで読み（`packages/pipeline/src/sources/soumu-related-orgs.ts`）、衆議院議員の分を `data/normalized/related-organizations.json` に入れる。
 
 - 名簿には、議員1人に何行もあり、氏名はその議員の行のまん中に1つだけ書かれている。表の行の位置から、氏名がまん中に来る行数を数えて、どの行がどの議員のものかを決める。まん中がずれる・行が余る・団体の数が名簿に書かれた数と合わないときは取り込まず、前回のデータのまま進んで知らせる。
 - 名簿の団体名に「（代表者 ○○）」という書き添えがあるときは、議員本人とは限らない人の氏名なので、除いて入れる（編集原則7）。
@@ -64,7 +64,7 @@
 読み取り（決定事項51。`packages/pipeline/src/build/related-funds.ts`）：
 
 - `pnpm data:funds --related [--office minister | --office prefecture] [--limit 200]`。ワークフローでは `related` を選ぶ。件数が多いので、`limit` で分けて動かし、Pull Request をマージしてから次を動かす（結果のある団体は飛ばす）。
-- 結果は `related-fund-reports.json`（団体ごと）。画面にはまだ出さない。夜間の取り込みは前回のものを引き継ぎ、名簿から消えた団体の分を除く。
+- 結果は `related-fund-reports.json`（団体ごと）。`manifest.json` の `relatedFundsPublishedYears` にある年分を、議員ページに出す。夜間の取り込みは前回のものを引き継ぎ、名簿から消えた団体の分を除く。
 - ワークフローでは、`limit` を書かなければ200件で止まる（1件に20〜40秒かかり、時間切れになると結果が残らないため）。記録しない失敗は、動かすたびにまた取得するので、都道府県届出は `prefs` で県を分けるとよい。
 - 「表紙に議員の氏名を確かめられない」と出た団体は、報告書を開いて、その議員の団体かを確かめ、合っていれば `picks` に足す（次に動かしたときに読む）。
 - 「名前の合う報告書を見つけられなかった」団体は、Pull Request に書かれた似た名前と、県のサイトのほかのページを確かめる。見つかれば `picks` か `relatedPages` に足し、`--retry-not-found`（ワークフローでは `retry_not_found`）を付けて動かす。付けなければ、記録があるので飛ばされる。

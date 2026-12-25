@@ -45,7 +45,7 @@ import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
 import { FUNDS_MODELS, type FundsModelName, fundsCost, withModel } from "../funds/extract.ts";
 import { latestFundsPublication } from "../funds/publications.ts";
-import { publicationNotice } from "../funds/publish-notice.ts";
+import { publicationNotice, relatedPublicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import {
   latestPrefFundsYear,
@@ -177,7 +177,7 @@ const next = recordFundsPublication(read, refDate);
 const report = reportMarkdown(
   result,
   args.related
-    ? "画面にはまだ出しません（議員ページの欄は、次の段階で作ります。決定事項50）。"
+    ? relatedPublicationNotice(next, office.year, refDate, { dryRun: args["dry-run"] })
     : args["dry-run"]
       ? publicationNotice(ds, ds, office.year, refDate, { dryRun: true })
       : publicationNotice(ds, next, office.year, refDate),
