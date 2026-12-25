@@ -33,9 +33,8 @@ const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
 const { fundsYearLabel } = await import("../src/lib/funds.ts");
-const { factionHasImage, factionMembers, factionMembersWord, partyCountLine } = await import(
-  "../src/lib/group-view.ts"
-);
+const { factionHasImage, factionMembers, factionMembersWord, partyCountLine, partyListDate } =
+  await import("../src/lib/group-view.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
@@ -464,9 +463,11 @@ function titleImage(args: {
   );
 }
 
-/** 1行に収まる字の大きさ（枠の中の幅 988px） */
-const fitSize = (max: number, texts: readonly string[]) =>
-  Math.min(max, Math.floor(980 / Math.max(1, ...texts.map(textUnits))));
+/** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
+const fitSize = (max: number, texts: readonly string[]) => {
+  const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
+  return Math.min(max, Math.floor(980 / Math.max(1, ...texts.map(units))));
+};
 
 // 選挙区ごと（区の名前と区域。議員の氏名は載せない）
 for (const district of data.ds.districts) {
@@ -538,10 +539,7 @@ for (const chamber of data.chambers) {
     `${factionMembersWord(f)} ${factionMembers(f).length}人`;
   const lineSize = fitSize(40, [...partyLines, ...factions.map(factionLine)]);
   for (const [i, party] of data.ds.parties.entries()) {
-    const retrievedAt = party.memberListSourceIds
-      .map((id) => data.resolveSource(id).retrievedAt)
-      .sort()
-      .at(-1);
+    const listDate = partyListDate(party);
     jobs.push({
       file: urls.ogParty(party).slice(1),
       element: titleImage({
@@ -550,7 +548,7 @@ for (const chamber of data.chambers) {
         nameSize,
         lines: [partyLines[i] ?? ""],
         lineSize,
-        note: retrievedAt ? `党の公式サイトの一覧から（${formatDate(retrievedAt)}取得）` : null,
+        note: listDate ? `党の公式サイトの一覧から（${formatDate(listDate)}取得）` : null,
       }),
     });
   }
