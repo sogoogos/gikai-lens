@@ -87,6 +87,11 @@ const titleInput = {
   updatedAt={lastmodOf(`committee:${committee.id}`)}
 >
   {roles.length > 0 && <DissolutionNotice chamber={chamber} roles />}
+  <nav class="related small" aria-label="関連">
+    <a href={urls.chamber(chamber)}>{chamber.name}の議席図</a>
+    <a href={urls.committees(chamber)}>{chamber.name}の委員会の一覧</a>
+    {other && <a href={urls.committee(other)}>{get(chamberById, other.chamberId).name}の{other.name}</a>}
+  </nav>
   <section class="card">
     {roles.length === 0 && <p>いまの委員は、委員名簿をまだ取り込んでいないため、載せていません。</p>}
     <div class="table-wrap" hidden={roles.length === 0}>
@@ -119,38 +124,19 @@ const titleInput = {
       </table>
     </div>
   </section>
-  <nav class="card" aria-labelledby="committee-links">
-    <h2 class="card-title" id="committee-links">あわせて見る</h2>
-    <ul class="links">
-      {
-        other && (
-          <li>
-            <a href={urls.committee(other)}>
-              {get(chamberById, other.chamberId).name}の{other.name}
-            </a>
-          </li>
-        )
-      }
-      <li><a href={urls.chamber(chamber)}>{chamber.name}の議席図</a></li>
-      <li><a href={urls.committees(chamber)}>{chamber.name}の委員会の一覧</a></li>
-    </ul>
-  </nav>
   <SubjectChanges days={changesForCommittee(committee.id)} headless />
   <SourceList c={c} />
 </EntityPage>
 
 <style>
-  .links {
+  .related {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: 4px 20px;
   }
-  .links a {
-    display: inline-flex;
+  .related a {
     min-height: 44px;
+    display: inline-flex;
     align-items: center;
   }
 </style>
