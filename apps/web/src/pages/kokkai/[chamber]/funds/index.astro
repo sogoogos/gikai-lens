@@ -71,6 +71,7 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
   ]}
   heading={`${chamber.name}議員の資金管理団体の収入と支出（${yearLabel}）`}
   lead={`${who}${formatNumber(o.members)}人のうち、数値を載せている${formatNumber(o.included)}人の資金管理団体（1人1団体）の合計`}
+  ogImage={urls.ogFunds(chamber)}
   updatedAt={lastmodOf(`funds:${chamber.id}`)}
   searchable
 >

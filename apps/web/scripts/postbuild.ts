@@ -1,6 +1,6 @@
 /**
  * astro build のあとに実行する：
- *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区ごと・都道府県ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
+ *   1. OGP 画像（既定・議員ごと・レンズごと・委員会ごと・選挙区・都道府県・政治資金のまとめ・政党・会派ごと。議員のデータがない院は「準備中」の1枚）を dist/og/ に生成
  *   2. 出力された HTML の CSP の meta を head の先頭へ移す（#56。Astro は head の最後に出す）
  *   3. 出力された HTML から sitemap.xml を生成（lastmod はページのデータ更新日だけ）
  *   4. 出力された HTML から、検索の題名だけの索引 search-titles.json を生成（#109）
@@ -30,7 +30,11 @@ const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasIma
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
-const { formatDate } = await import("../src/lib/format.ts");
+const { formatDate, formatNumber } = await import("../src/lib/format.ts");
+const { fundsYearLabel } = await import("../src/lib/funds.ts");
+const { factionHasImage, factionMembers, factionMembersWord, partyCountLine } = await import(
+  "../src/lib/group-view.ts"
+);
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
@@ -427,6 +431,42 @@ for (const committee of data.ds.committees) {
   });
 }
 
+/** 名前を大きく書く画像（選挙区・都道府県・政治資金・政党・会派で同じ形） */
+function titleImage(args: {
+  kicker: string;
+  name: string;
+  nameSize: number;
+  lines: readonly string[];
+  lineSize: number;
+  note: string | null;
+}): El {
+  return frame(
+    h(
+      "div",
+      {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        flex: 1,
+        gap: 12,
+      },
+      h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, args.kicker),
+      h("div", { fontSize: args.nameSize, fontWeight: 700, lineHeight: 1.25 }, args.name),
+      h(
+        "div",
+        { display: "flex", flexDirection: "column", alignItems: "center" },
+        ...args.lines.map((line) => h("div", { fontSize: args.lineSize, lineHeight: 1.4 }, line)),
+      ),
+      args.note && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, args.note),
+    ),
+  );
+}
+
+/** 1行に収まる字の大きさ（枠の中の幅 988px） */
+const fitSize = (max: number, texts: readonly string[]) =>
+  Math.min(max, Math.floor(980 / Math.max(1, ...texts.map(textUnits))));
+
 // 選挙区ごと（区の名前と区域。議員の氏名は載せない）
 for (const district of data.ds.districts) {
   const chamber = data.get(data.chamberById, district.chamberId);
@@ -434,77 +474,97 @@ for (const district of data.ds.districts) {
   const seats = district.seats.value;
   // 院の名前は前に、「全国」は区の名前に書いてあるので、種類の（ ）の中は省く
   const kind = DISTRICT_KIND_LABEL[district.kind].replace(/（.+）$/, "");
-  const contents = districtContents(district);
   jobs.push({
     file: urls.ogDistrict(district).slice(1),
-    element: frame(
-      h(
-        "div",
-        {
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          flex: 1,
-          gap: 12,
-        },
-        h(
-          "div",
-          { fontSize: 38, color: C.sub, lineHeight: 1.3 },
-          // 小選挙区の定数はどこも1なので書かない
-          `${chamber.name}・${kind}${district.kind === "single-member" || seats === null ? "" : `・定数${seats}`}`,
-        ),
-        h(
-          "div",
-          {
-            fontSize: Math.min(112, Math.floor(980 / textUnits(district.name))),
-            fontWeight: 700,
-            lineHeight: 1.25,
-          },
-          district.name,
-        ),
-        h(
-          "div",
-          { display: "flex", flexDirection: "column", alignItems: "center" },
-          ...districtAreaLines(district, 27).map((line) =>
-            h("div", { fontSize: 36, lineHeight: 1.4 }, line),
-          ),
-        ),
-        contents && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, contents),
-      ),
-    ),
+    element: titleImage({
+      // 小選挙区の定数はどこも1なので書かない
+      kicker: `${chamber.name}・${kind}${district.kind === "single-member" || seats === null ? "" : `・定数${seats}`}`,
+      name: district.name,
+      nameSize: fitSize(112, [district.name]),
+      lines: districtAreaLines(district, 27),
+      lineSize: 36,
+      note: districtContents(district),
+    }),
   });
 }
 
 // 都道府県ごと（選挙区とブロック。議員の氏名は載せない）
 for (const prefecture of data.ds.prefectures) {
   const lines = prefectureImageLines(prefecture);
-  // 長い名前の合区・ブロックがあっても1行に収まる字の大きさ（枠の中の幅 988px）
-  const size = Math.min(40, Math.floor(980 / Math.max(1, ...lines.map(textUnits))));
   jobs.push({
     file: urls.ogPrefecture(prefecture).slice(1),
-    element: frame(
-      h(
-        "div",
-        {
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          flex: 1,
-          gap: 12,
-        },
-        h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, "都道府県から探す"),
-        h("div", { fontSize: 112, fontWeight: 700, lineHeight: 1.25 }, prefecture.name),
-        h(
-          "div",
-          { display: "flex", flexDirection: "column", alignItems: "center" },
-          ...lines.map((line) => h("div", { fontSize: size, lineHeight: 1.4 }, line)),
-        ),
-        h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, prefectureContents()),
-      ),
-    ),
+    element: titleImage({
+      kicker: "都道府県から探す",
+      name: prefecture.name,
+      nameSize: 112,
+      lines,
+      lineSize: fitSize(40, lines),
+      note: prefectureContents(),
+    }),
   });
+}
+
+// 政治資金のまとめ（金額は載せない。画像だけが広まると、何の合計かが伝わらないため）
+for (const chamber of data.chambers) {
+  const overview = data.fundsOverviewOf(chamber);
+  if (chamber.assemblyId !== "kokkai" || !chamber.slug || !overview) continue;
+  const line = `${fundsYearLabel(overview.year)}・${formatNumber(overview.included)}団体の収支報告書`;
+  jobs.push({
+    file: urls.ogFunds(chamber).slice(1),
+    element: titleImage({
+      kicker: `${data.dissolutionOf(chamber) ? "解散したときの" : ""}${chamber.name}議員の資金管理団体`,
+      name: "収入と支出",
+      nameSize: 96,
+      lines: [line],
+      lineSize: fitSize(40, [line]),
+      note: "金額は、ページに出典つきで掲載",
+    }),
+  });
+}
+
+// 政党・会派ごと。名前の長さで見え方に差がつかないように、どれも同じ字の大きさにし、色も付けない
+{
+  const factions = data.ds.factions.filter((f) => {
+    const chamber = data.get(data.chamberById, f.chamberId);
+    return chamber.assemblyId === "kokkai" && chamber.slug && factionHasImage(f);
+  });
+  const nameSize = fitSize(
+    112,
+    [...data.ds.parties, ...factions].map((x) => x.name),
+  );
+  const partyLines = data.ds.parties.map((p) => partyCountLine(p));
+  const factionLine = (f: (typeof factions)[number]) =>
+    `${factionMembersWord(f)} ${factionMembers(f).length}人`;
+  const lineSize = fitSize(40, [...partyLines, ...factions.map(factionLine)]);
+  for (const [i, party] of data.ds.parties.entries()) {
+    const retrievedAt = party.memberListSourceIds
+      .map((id) => data.resolveSource(id).retrievedAt)
+      .sort()
+      .at(-1);
+    jobs.push({
+      file: urls.ogParty(party).slice(1),
+      element: titleImage({
+        kicker: "政党",
+        name: party.name,
+        nameSize,
+        lines: [partyLines[i] ?? ""],
+        lineSize,
+        note: retrievedAt ? `党の公式サイトの一覧から（${formatDate(retrievedAt)}取得）` : null,
+      }),
+    });
+  }
+  for (const faction of factions)
+    jobs.push({
+      file: urls.ogFaction(faction).slice(1),
+      element: titleImage({
+        kicker: `${data.get(data.chamberById, faction.chamberId).name}の会派`,
+        name: faction.name,
+        nameSize,
+        lines: [factionLine(faction)],
+        lineSize,
+        note: "所属議員の一覧を出典つきで掲載",
+      }),
+    });
 }
 
 // 議員ごと（事実だけを載せる）

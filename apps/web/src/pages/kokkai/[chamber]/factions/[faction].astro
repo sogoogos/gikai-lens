@@ -10,18 +10,15 @@ import { changesForFaction } from "../../../../lib/changes-view.ts";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
-  byKana,
   chamberById,
-  currentMembers,
   dissolutionOf,
   ds,
-  factionOf,
   get,
   lastmodOf,
   partyById,
-  personById,
 } from "../../../../lib/data.ts";
 import { formatDate } from "../../../../lib/format.ts";
+import { factionHasImage, factionMembers, factionMembersWord } from "../../../../lib/group-view.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -34,13 +31,10 @@ export const getStaticPaths = (() =>
 const { faction } = Astro.props as { faction: Faction };
 const chamber = get(chamberById, faction.chamberId);
 const assembly = get(assemblyById, chamber.assemblyId);
-const members = currentMembers(chamber)
-  .filter((m) => factionOf(m)?.id === faction.id)
-  .sort((a, b) => byKana(get(personById, a.personId), get(personById, b.personId)));
+const members = factionMembers(faction);
 const parties = faction.partyIds.map((id) => get(partyById, id));
 const c = new Citations().addFrom(members.map((m) => m.affiliations));
-// 解散中は、解散したときの所属議員（決定事項47②）
-const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員" : "所属議員";
+const membersWord = factionMembersWord(faction);
 // なくなった会派（衆議院は、総選挙のあとの会派別の議員数の表にない会派。参議院は、会派別所属議員数一覧からなくなった会派）。前の議員のページからリンクしているので、ページは残す
 const closed = faction.validTo;
 // 参議院の終わりの日は、会派がなくなった日ではない（一覧に載っていないことを確かめた日の前日）ので、画面に日付を出さない
@@ -65,6 +59,7 @@ if (closed) c.add(...[faction.sourceId].filter((id) => id !== undefined));
   ]}
   heading={faction.name}
   lead={closed ? `${chamber.name}にあった会派` : `${chamber.name}の会派・${membersWord} ${members.length}人`}
+  ogImage={factionHasImage(faction) ? urls.ogFaction(faction) : undefined}
   updatedAt={lastmodOf(`faction:${faction.id}`)}
   searchable={closed === null}
   searchKeys={[faction.shortName]}
