@@ -18,7 +18,7 @@ sources:
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
 related: [shosenkyoku, hirei-daihyo, tosen-kaisu]
-pages: [elections]
+pages: [elections-shugiin]
 ---
 
 衆議院の総選挙で、小選挙区と比例代表の両方に立候補した人（一般に「重複立候補」と呼びます。公職選挙法 第86条の2第4項）が、小選挙区では落選し、比例代表で当選することを、一般に「比例復活」と呼びます。法令にある言葉ではありません。

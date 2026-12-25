@@ -42,7 +42,7 @@ sources:
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
 related: [shikin-kanri-dantai, shushi-hokokusho]
-pages: [data-sources]
+pages: [funds, data-sources]
 ---
 
 政治資金規正法で、収支について、ほかの政治団体よりも細かい決まりがある政治団体です。政党と政治資金団体は除きます。次の団体が当たります（政治資金規正法 第19条の7）。

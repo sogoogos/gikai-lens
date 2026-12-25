@@ -18,7 +18,7 @@ sources:
     publisher: デジタル庁（e-Gov 法令検索）
     retrievedAt: "2026-12-14"
 related: [kokkai-giin-kankei-seiji-dantai, shushi-hokokusho, seito-kofukin]
-pages: [data-sources]
+pages: [funds, data-sources]
 ---
 
 公職の候補者が、自分が代表者である政治団体のうちから、自分のために政治資金の拠出を受ける政治団体として1つ指定した団体です（政治資金規正法 第19条第1項・第2項）。ここでいう公職の候補者には、候補者になろうとする人や、いま公職にある人（議員など）も含みます（第3条第4項）。

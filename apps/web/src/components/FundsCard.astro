@@ -286,7 +286,13 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     )
   }
   {related && <RelatedFunds related={related} c={c} />}
-  <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho"]} />
+  <GlossaryLinks
+    slugs={[
+      "shikin-kanri-dantai",
+      ...(related ? (["kokkai-giin-kankei-seiji-dantai"] as const) : []),
+      "shushi-hokokusho",
+    ]}
+  />
 </section>
 
 <style>
