@@ -43,7 +43,7 @@ describe("委員会の会派ごとの人数", () => {
 });
 
 describe("画像に書く委員会の名前の行と字の大きさ", () => {
-  const W = 440;
+  const W = 500;
   const layout = (name: string) => view.committeeNameLayout(name, W);
 
   it("「・」「及び」のあとと、「に関する」「特別委員会」「調査会」の前だけで分ける", () => {
@@ -73,10 +73,10 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
     }
   });
 
-  it("いちばん大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
-    const { size, lines } = layout("架空創生及びデジタル架空特別委員会");
+  it("44px より大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
+    const { size, lines } = layout("架空創生及びデジタル架空形成特別委員会");
     expect(lines.length).toBe(3);
-    expect(size).toBe(46);
+    expect(size).toBe(44);
   });
 
   it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
