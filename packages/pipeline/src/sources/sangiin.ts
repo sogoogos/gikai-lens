@@ -432,7 +432,12 @@ export interface ListedCouncillorCommittee {
   kind: CouncillorCommitteeKind;
   /** 委員名簿のページ */
   url: string;
+  /** 「注 第〇回国会閉会と同時に消滅」と書かれているときの、その国会の回次。いまはない委員会 */
+  endedWithSession?: number;
 }
+
+/** 委員会の名前の後ろの、国会の閉会でなくなったことの注 */
+const ENDED_WITH_SESSION = /^(.+?)\s*注\s*第(\d+)回国会閉会と同時に消滅$/;
 
 const ROSTER = /\/japanese\/joho1\/kousei\/konkokkai\/current\/list\/l\d+\.htm$/;
 
@@ -449,13 +454,20 @@ export function parseCommitteeIndex(html: string, pageUrl: string): ListedCounci
       heading === "常任委員会" ? "standing" : heading === "特別委員会" ? "special" : null;
     if (!kind) continue;
     for (const box of part.split(/<summary\b[^>]*>/i).slice(1)) {
-      const name = squeeze(cellText(box.split(/<\/summary>/i)[0] ?? ""));
+      const text = squeeze(cellText(box.split(/<\/summary>/i)[0] ?? ""));
+      const ended = ENDED_WITH_SESSION.exec(text);
+      const name = ended?.[1] ?? text;
       const rosters = links(box).filter(
         (l) => l.label === "委員名簿" && ROSTER.test(new URL(l.href, pageUrl).pathname),
       );
       if (rosters.length !== 1)
         throw new Error(`委員会のページ：「${name}」の委員名簿のリンクが ${rosters.length} 個`);
-      out.push({ name, kind, url: onSite(rosters[0]?.href ?? "", pageUrl) });
+      out.push({
+        name,
+        kind,
+        url: onSite(rosters[0]?.href ?? "", pageUrl),
+        ...(ended ? { endedWithSession: Number(ended[2]) } : {}),
+      });
     }
   }
   if (out.filter((c) => c.kind === "standing").length === 0)

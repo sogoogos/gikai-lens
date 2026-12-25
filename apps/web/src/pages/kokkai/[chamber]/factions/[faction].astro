@@ -41,7 +41,7 @@ const parties = faction.partyIds.map((id) => get(partyById, id));
 const c = new Citations().addFrom(members.map((m) => m.affiliations));
 // 解散中は、解散したときの所属議員（決定事項47②）
 const membersWord = dissolutionOf(chamber) ? "解散したときの所属議員" : "所属議員";
-// なくなった会派（総選挙のあとの会派別の議員数の表にない会派）。前の議員のページからリンクしているので、ページは残す
+// なくなった会派（衆議院は、総選挙のあとの会派別の議員数の表にない会派。参議院は、会派別所属議員数一覧からなくなった会派）。前の議員のページからリンクしているので、ページは残す
 const closed = faction.validTo;
 if (closed) c.add(...[faction.sourceId].filter((id) => id !== undefined));
 ---
@@ -81,7 +81,9 @@ if (closed) c.add(...[faction.sourceId].filter((id) => id !== undefined));
   <section class="card">
     {closed ? (
       <p>
-        この会派は、いまはありません。衆議院が解散した日（{formatDate(closed)}）までの記録で、総選挙のあとの会派の一覧には載っていません。<a href={urls.factions(chamber)}>いまの会派</a>
+        {chamber.id === "kokkai-sangiin"
+          ? `この会派は、いまはありません。${formatDate(closed)}は、会派がなくなった日ではなく、参議院の会派の一覧に載っていないことを確かめた日の前日です。`
+          : `この会派は、いまはありません。衆議院が解散した日（${formatDate(closed)}）までの記録で、総選挙のあとの会派の一覧には載っていません。`}<a href={urls.factions(chamber)}>いまの会派</a>
       </p>
     ) : (
       <MemberTable members={members} caption={`会派「${faction.name}」の${membersWord}`} captionHidden />

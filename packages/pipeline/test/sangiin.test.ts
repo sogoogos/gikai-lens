@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type District, type Election, Membership } from "@gikai-lens/schema";
+import { type District, type Election, type Faction, Membership } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildSangiinFromSite,
@@ -255,6 +255,17 @@ describe("参議院のサイトのページを読む", () => {
       ["議院運営委員会", "standing"],
       ["架空問題に関する特別委員会", "special"],
     ]);
+    // 国会の閉会でなくなった委員会には、名前の後ろに注が付く
+    const noted = iin.replace(
+      "<div>架空問題に関する特別委員会</div>",
+      "<div>架空問題に関する特別委員会<br>注　第222回国会閉会と同時に消滅</div>",
+    );
+    const parsed = parseCommitteeIndex(noted, base);
+    expect(parsed.map((c) => [c.name, c.endedWithSession])).toEqual([
+      ["内閣委員会", undefined],
+      ["議院運営委員会", undefined],
+      ["架空問題に関する特別委員会", 222],
+    ]);
     const cho = `<details><summary>架空に関する調査会</summary><a href="/japanese/joho1/kousei/konkokkai/current/list/l0804.htm">委員名簿</a></details><h2>調査会について</h2>`;
     expect(parseResearchIndex(cho, base)).toEqual([
       {
@@ -509,6 +520,92 @@ describe("参議院の議員を組み立てる", () => {
     expect(stale?.[1]?.note).toContain("参議院の議員一覧（2026-12-09取得）");
   });
 
+  it("会派がなくなったら、登録がなければ止める。登録があれば、前の日までの会派として残す", () => {
+    const first = buildSangiinMembers(input());
+    const gone = {
+      ...(first.factions[0] as Faction),
+      id: "sangiin-mae",
+      slug: "mae",
+      name: "前党",
+    };
+    /** 会派に属さない3人目（m468）が、前の晩は「前党」にいた */
+    const run = (over: { ended?: string[]; profileFaction?: string }) => {
+      const base = input({
+        profiles: {
+          "9000003": (profiles["9000003"] ?? "").replace(
+            /(所属会派<\/dt><dd>)[^<]*/,
+            `$1${over.profileFaction ?? "前党"}`,
+          ),
+        },
+      });
+      base.list.parsed = { ...base.list.parsed, asOf: "2026-12-20" };
+      base.factionCounts.parsed = { ...base.factionCounts.parsed, asOf: "2026-12-20" };
+      return buildSangiinMembers({
+        ...base,
+        endedFactions: new Set(over.ended ?? []),
+        prev: {
+          lastPersonNumber: first.lastPersonNumber,
+          people: first.people,
+          memberships: first.memberships.map((m) =>
+            m.personId === "m468"
+              ? {
+                  ...m,
+                  affiliations: m.affiliations.map((a) => ({
+                    ...a,
+                    value: a.value ? { ...a.value, factionId: "sangiin-mae" } : null,
+                  })),
+                }
+              : m,
+          ),
+          factions: [...first.factions, gone],
+          roles: first.roles,
+          sources: first.sources,
+        },
+      });
+    };
+    expect(run({}).problems).toEqual([
+      expect.stringContaining("前回あった会派「前党」が会派別所属議員数一覧にない"),
+      expect.stringContaining("会派が一覧（各派に属しない議員）とプロフィール（前党）で違う"),
+    ]);
+
+    // 紹介ページの会派の欄が前のままでも、所属は一覧のほうを使う
+    const b = run({ ended: ["前党"] });
+    expect(b.problems).toEqual([]);
+    const closed = b.factions.find((f) => f.id === "sangiin-mae");
+    expect(closed?.validTo).toBe("2026-12-19");
+    expect(b.sources.map((s) => s.id)).toEqual(
+      expect.arrayContaining([closed?.sourceId, closed?.womenCount?.sourceId]),
+    );
+    expect(closed?.sourceId).not.toBe(gone.sourceId);
+    const ms = b.memberships.find((m) => m.personId === "m468");
+    expect(ms?.affiliations.map((a) => [a.value?.factionId, a.value?.to])).toEqual([
+      ["sangiin-mae", "2026-12-19"],
+      ["sangiin-independent", null],
+    ]);
+    expect(b.notes).toEqual([expect.stringContaining("2026-12-19 までの会派として残した")]);
+    // 登録した会派のほかの食い違いは、これまでどおり止める
+    expect(run({ ended: ["前党"], profileFaction: "別の党" }).problems).toEqual([
+      expect.stringContaining("プロフィール（別の党）で違う"),
+    ]);
+
+    // 次の晩も、なくなった会派の記録と出典を引き継ぐ（登録を外しても止まらない）
+    const next = buildSangiinMembers({
+      ...input(),
+      prev: {
+        lastPersonNumber: b.lastPersonNumber,
+        people: b.people,
+        memberships: b.memberships,
+        factions: b.factions,
+        roles: b.roles,
+        sources: b.sources,
+      },
+    });
+    expect(next.problems).toEqual([]);
+    expect(next.notes).toEqual([]);
+    expect(next.factions.find((f) => f.id === "sangiin-mae")).toEqual(closed);
+    expect(next.sources.some((s) => s.id === closed?.sourceId)).toBe(true);
+  });
+
   it("一覧の「〇日現在」が古いまま名前が消えたら、今回の取得日で終わらせる", () => {
     const first = buildSangiinMembers(input());
     const ended = (retrievedAt: string) => {
@@ -629,6 +726,29 @@ describe("参議院の委員会を組み立てる", () => {
     expect(b.problems).toEqual([]);
     expect(b.roles.map((r) => r.personId)).toEqual(["m466"]);
     expect(b.notes).toEqual([expect.stringContaining("「名簿 だけ」が残っている")]);
+  });
+
+  it("国会の閉会でなくなったと注のある委員会は、載せずに知らせる", () => {
+    const b = buildSangiinCommittees({
+      indexes: [
+        fetched("i", [
+          { name: "内閣委員会", kind: "standing" as const, url },
+          { name: "架空特別委員会", kind: "special" as const, url: "x", endedWithSession: 222 },
+        ]),
+      ],
+      rosters: new Map([[url, roster]]),
+      personIdByProfileUrl: new Map([
+        ["p1", "m466"],
+        ["p9", "m467"],
+      ]),
+      prevRoles: [],
+      readings: { 内閣委員会: "ないかく" },
+    });
+    expect(b.problems).toEqual([]);
+    expect(b.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
+    expect(b.notes).toEqual([
+      expect.stringMatching(/「架空特別委員会」.*第222回国会閉会と同時に消滅/),
+    ]);
   });
 
   it("読みがなの決まっていない委員会は止める", () => {

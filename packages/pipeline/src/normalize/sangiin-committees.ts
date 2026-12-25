@@ -71,6 +71,12 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
   const slugs = new Set<string>();
   input.indexes.forEach((index, i) => {
     for (const c of index.parsed) {
+      if (c.endedWithSession !== undefined) {
+        notes.push(
+          `「${c.name}」は、参議院の委員会のページに「第${c.endedWithSession}回国会閉会と同時に消滅」と書かれているので載せない（第${c.endedWithSession}回国会が閉会しているかを確かめる）`,
+        );
+        continue;
+      }
       const roster = input.rosters.get(c.url);
       if (!roster) {
         problems.push(`委員名簿がない：${c.name ?? c.url}`);
