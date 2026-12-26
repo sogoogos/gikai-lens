@@ -273,6 +273,21 @@ describe("参議院のサイトのページを読む", () => {
       ["議院運営委員会", undefined],
       ["架空問題に関する特別委員会", 222],
     ]);
+    // 特別委員会は、名簿のリンクがなくても止めない。常任委員会なら止める
+    const link = /<li><a href="[^"]*l0999\.htm">委員名簿<\/a><\/li>/;
+    expect(parseCommitteeIndex(noted.replace(link, ""), base)[2]).toEqual({
+      name: "架空問題に関する特別委員会",
+      kind: "special",
+      url: null,
+      endedWithSession: 222,
+    });
+    expect(parseCommitteeIndex(iin.replace(link, ""), base)[2]?.url).toBeNull();
+    expect(() =>
+      parseCommitteeIndex(
+        iin.replace(/<li><a href="[^"]*l0063\.htm">委員名簿<\/a><\/li>/, ""),
+        base,
+      ),
+    ).toThrow("「内閣委員会」の委員名簿のリンクが 0 個");
     const cho = `<details><summary>架空に関する調査会</summary><a href="/japanese/joho1/kousei/konkokkai/current/list/l0804.htm">委員名簿</a></details><h2>調査会について</h2>`;
     expect(parseResearchIndex(cho, base)).toEqual([
       {
@@ -761,6 +776,27 @@ describe("参議院の委員会を組み立てる", () => {
     const next = buildSangiinCommittees({ ...ended, prevRoles: b.roles });
     expect(next.notes).toEqual([]);
     expect(next.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
+  });
+
+  it("注がなく、委員名簿のリンクもない特別委員会は、載せずに毎晩知らせる", () => {
+    const b = buildSangiinCommittees({
+      indexes: [
+        fetched("i", [
+          { name: "内閣委員会", kind: "standing" as const, url },
+          { name: "架空特別委員会", kind: "special" as const, url: null },
+        ]),
+      ],
+      rosters: new Map([[url, roster]]),
+      personIdByProfileUrl: new Map([
+        ["p1", "m466"],
+        ["p9", "m467"],
+      ]),
+      prevRoles: [],
+      readings: { 内閣委員会: "ないかく", 架空特別委員会: "かくう" },
+    });
+    expect(b.problems).toEqual([]);
+    expect(b.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
+    expect(b.notes).toEqual([expect.stringContaining("「架空特別委員会」は")]);
   });
 
   it("読みがなの決まっていない委員会は止める", () => {

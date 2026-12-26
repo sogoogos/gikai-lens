@@ -80,6 +80,13 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
           );
         continue;
       }
+      if (c.url === null) {
+        // 注がないので、なくなったのか、名簿がまだないのかは分からない。毎晩知らせる
+        notes.push(
+          `「${c.name}」は、参議院の委員会のページに委員名簿のリンクがないので載せない（なくなった委員会か、名簿がまだないだけかを確かめる）`,
+        );
+        continue;
+      }
       const roster = input.rosters.get(c.url);
       if (!roster) {
         problems.push(`委員名簿がない：${c.name ?? c.url}`);
