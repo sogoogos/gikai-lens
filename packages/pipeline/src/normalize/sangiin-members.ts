@@ -183,6 +183,26 @@ export function seatOf(
   return null;
 }
 
+/**
+ * 参議院会派名一覧にまだ載っていない会派の略称を、議員一覧から決める。会派名一覧にない会派と略称が
+ * ちょうど1つずつあり、人数が合うときだけ（2つ以上あれば、どれがどれか決められないので null）
+ */
+export function shortNameFromList(
+  counts: { name: string; members: number }[],
+  shortOf: ReadonlyMap<string, string>,
+  listed: Pick<ListedCouncillor, "factionShort">[],
+): { name: string; shortName: string } | null {
+  const known = new Set(shortOf.values());
+  const names = counts.filter((c) => !shortOf.has(c.name));
+  const shorts = [...new Set(listed.map((m) => m.factionShort))].filter((s) => !known.has(s));
+  const [row] = names;
+  const [shortName] = shorts;
+  if (names.length !== 1 || shorts.length !== 1 || !row || !shortName) return null;
+  return listed.filter((m) => m.factionShort === shortName).length === row.members
+    ? { name: row.name, shortName }
+    : null;
+}
+
 export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers {
   const problems: string[] = [];
   const chamberId = CHAMBER_IDS.sangiin;
@@ -212,6 +232,9 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
 
   // ---- 会派（正式名は会派別所属議員数一覧、略称は参議院会派名一覧） ----
   const shortOf = new Map(fn.parsed.map((f) => [f.name, f.shortName]));
+  // 参議院会派名一覧の更新が、ほかの一覧より遅れることがある（決定事項56）。会派名一覧にない会派と、
+  // 会派名一覧にない略称が1つずつで、人数も合うときだけ、略称を議員一覧から補う
+  const lateShort = shortNameFromList(fc.parsed.factions, shortOf, list.parsed.members);
   const prevFactions = new Map(
     input.prev.factions
       .filter((f) => f.chamberId === chamberId && f.validTo === null)
@@ -222,7 +245,8 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   for (const row of [...fc.parsed.factions].sort((a, b) => b.members - a.members)) {
     const independent = row.name === NON_FACTION;
     const slug = independent ? "independent" : input.factionSlugs[row.name];
-    const shortName = shortOf.get(row.name);
+    const late = lateShort?.name === row.name;
+    const shortName = late ? lateShort.shortName : shortOf.get(row.name);
     if (!slug) {
       problems.push(
         `会派「${row.name}」の URL 用の名前が決まっていない（SANGIIN_FACTION_SLUGS に追加する）`,
@@ -245,8 +269,9 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       shortName,
       partyIds: [],
       colorToken: color,
-      // 正式名と略称は参議院会派名一覧（人数・女性議員数は会派別所属議員数一覧）
-      sourceId: SANGIIN_SOURCE_IDS.factionNames,
+      // 正式名と略称は参議院会派名一覧（人数・女性議員数は会派別所属議員数一覧）。
+      // 会派名一覧にまだ載っていなければ、正式名が載っている会派別所属議員数一覧
+      sourceId: late ? SANGIIN_SOURCE_IDS.factionCounts : SANGIIN_SOURCE_IDS.factionNames,
       womenCount: {
         value: row.women,
         sourceId: SANGIIN_SOURCE_IDS.factionCounts,
@@ -273,6 +298,10 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     lastVersionOn: prevList?.retrievedAt,
   });
   const notes: string[] = [];
+  if (lateShort && factions.some((f) => f.name === lateShort.name))
+    notes.push(
+      `参議院の会派「${lateShort.name}」は、参議院会派名一覧にまだ載っていないので、略称「${lateShort.shortName}」を議員一覧から補った（人数は会派別所属議員数一覧と合っている）`,
+    );
   // なくなった会派の記録（前からのもの）。前の所属がその会派を指しているので残す
   const closedFactions = input.prev.factions.filter(
     (f) =>
@@ -347,6 +376,25 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
   const ended = new Set(
     [...(input.endedFactions ?? [])].filter((n) => !factions.some((f) => f.name === n)),
   );
+  /**
+   * その議員の前の会派の名前か（決定事項56）。前の会派は、いまもあるか、なくなったと登録してあるものだけ。
+   * 前の会派がなくなっていれば、次の会派に入るまでの「各派に属しない議員」も認める
+   */
+  const isPastFaction = (personId: string, name: string): boolean => {
+    const past = (
+      input.prev.memberships.find(
+        (x) => x.personId === personId && x.chamberId === chamberId && x.to === null,
+      )?.affiliations ?? []
+    ).flatMap((a) => input.prev.factions.find((f) => f.id === a.value?.factionId)?.name ?? []);
+    if (
+      past.some((n) => ended.has(n)) &&
+      (name === NON_FACTION || name === shortOf.get(NON_FACTION))
+    )
+      return true;
+    return past.includes(name) && (ended.has(name) || factions.some((f) => f.name === name));
+  };
+  /** 紹介ページの会派の欄が前の会派のままの議員（所属は議員一覧のほうを使う） */
+  const lateProfiles: string[] = [];
   for (const m of listed) {
     const prof = input.profiles.get(m.profileUrl);
     if (!prof) {
@@ -389,10 +437,13 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
         !(faction.slug === "independent" && f.factionName === faction.shortName) &&
         // 会派がなくなったあと、紹介ページの更新が一覧より遅れることがある。所属は一覧のほうを使う
         !(faction.slug === "independent" && ended.has(f.factionName))
-      )
-        problems.push(
-          `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
-        );
+      ) {
+        if (isPastFaction(id, f.factionName)) lateProfiles.push(`${where}「${f.factionName}」`);
+        else
+          problems.push(
+            `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
+          );
+      }
       if (!sameCouncillorDistrict(m, f.electedFrom))
         problems.push(
           `選出が一覧の選挙区と合わない：${where}（一覧「${m.district}」、プロフィール「${f.electedFrom}」）`,
@@ -554,6 +605,11 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
       affiliations,
     });
   }
+
+  if (lateProfiles.length > 0)
+    notes.push(
+      `参議院の議員の紹介ページの会派の欄が、前の会派のままなので、所属は議員一覧のほうを使った：${lateProfiles.join("、")}`,
+    );
 
   // 会派ごと・任期ごと・比例と選挙区ごとの人数が、会派別所属議員数一覧と合うか
   for (const row of fc.parsed.factions) {
