@@ -9,12 +9,15 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { unregisteredHereditary } from "@gikai-lens/core";
 import {
   CuratedHereditary,
   type CuratedSource,
   type Person,
   type Source,
 } from "@gikai-lens/schema";
+
+export { unregisteredHereditary };
 
 /**
  * 続柄の親等。登録できる続柄は、この表にあるものだけ（表にない続柄は止める。親等を確かめて表に足してから登録する）。
@@ -120,13 +123,6 @@ const withoutParens = (o: string): string => {
 };
 const isOffice = (o: string) =>
   OFFICE.test(o) && !NOT_OFFICE.test(o) && !SEVERAL_OFFICES.test(withoutParens(o));
-
-/** 世襲の登録を反映する前の値（登録のない議員は、このまま「データなし」） */
-export const unregisteredHereditary = (sourceId: string): Person["hereditary"] => ({
-  value: null,
-  sourceId,
-  note: "出典で確かめたものだけを載せる（まだ登録していない）",
-});
 
 export interface CuratedFile {
   file: string;

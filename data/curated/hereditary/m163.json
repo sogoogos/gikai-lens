@@ -54,7 +54,8 @@
         "国務大臣（経済企画庁長官）",
         "建設大臣",
         "国務大臣（近畿圏整備長官）",
-        "国務大臣（首都圏整備委員会委員長）"
+        "国務大臣（首都圏整備委員会委員長）",
+        "国務大臣"
       ],
       "relationshipSources": [
         {
@@ -90,6 +91,13 @@
         {
           "url": "https://www.kantei.go.jp/jp/rekidainaikaku/059.html",
           "title": "第59代 池田 勇人｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/060.html",
+          "title": "第60代 池田 勇人｜歴代内閣",
           "publisher": "首相官邸",
           "retrievedAt": "2026-12-28",
           "licenseId": "pdl-1.0"
