@@ -71,6 +71,7 @@ export const SANGIIN_FACTION_SLUGS: Record<string, string> = {
   沖縄の風: "okinawa",
   "チームみらい・無所属の会": "mirai",
   社会民主党: "shamin",
+  自由党: "jiyu",
 };
 
 /**
