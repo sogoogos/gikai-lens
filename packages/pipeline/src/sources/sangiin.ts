@@ -430,8 +430,8 @@ export interface ListedCouncillorCommittee {
   /** 一覧での名前。審査会は委員名簿の見出しから決める（null） */
   name: string | null;
   kind: CouncillorCommitteeKind;
-  /** 委員名簿のページ */
-  url: string;
+  /** 委員名簿のページ。特別委員会に名簿のリンクがないときは null（なくなった委員会は、リンクが先に外れることがある） */
+  url: string | null;
   /** 「注 第〇回国会閉会と同時に消滅」と書かれているときの、その国会の回次。いまはない委員会 */
   endedWithSession?: number;
 }
@@ -460,12 +460,13 @@ export function parseCommitteeIndex(html: string, pageUrl: string): ListedCounci
       const rosters = links(box).filter(
         (l) => l.label === "委員名簿" && ROSTER.test(new URL(l.href, pageUrl).pathname),
       );
-      if (rosters.length !== 1)
+      const missing = kind === "special" && rosters.length === 0;
+      if (rosters.length !== 1 && !missing)
         throw new Error(`委員会のページ：「${name}」の委員名簿のリンクが ${rosters.length} 個`);
       out.push({
         name,
         kind,
-        url: onSite(rosters[0]?.href ?? "", pageUrl),
+        url: missing ? null : onSite(rosters[0]?.href ?? "", pageUrl),
         ...(ended ? { endedWithSession: Number(ended[2]) } : {}),
       });
     }
