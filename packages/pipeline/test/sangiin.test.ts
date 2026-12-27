@@ -779,13 +779,12 @@ describe("参議院の委員会を組み立てる", () => {
   });
 
   it("注がなく、委員名簿のリンクもない特別委員会は、載せずに毎晩知らせる", () => {
-    const b = buildSangiinCommittees({
-      indexes: [
-        fetched("i", [
-          { name: "内閣委員会", kind: "standing" as const, url },
-          { name: "架空特別委員会", kind: "special" as const, url: null },
-        ]),
-      ],
+    const listed = [
+      { name: "内閣委員会", kind: "standing" as const, url },
+      { name: "架空特別委員会", kind: "special" as const, url: null },
+    ];
+    const input = {
+      indexes: [fetched("i", listed)],
       rosters: new Map([[url, roster]]),
       personIdByProfileUrl: new Map([
         ["p1", "m466"],
@@ -793,10 +792,16 @@ describe("参議院の委員会を組み立てる", () => {
       ]),
       prevRoles: [],
       readings: { 内閣委員会: "ないかく", 架空特別委員会: "かくう" },
-    });
+    };
+    const b = buildSangiinCommittees(input);
     expect(b.problems).toEqual([]);
     expect(b.committees.map((c) => c.name)).toEqual(["内閣委員会"]);
     expect(b.notes).toEqual([expect.stringContaining("「架空特別委員会」は")]);
+    // 2つ以上なら、ページの書き方が変わったとみて止める
+    const two = [...listed, { name: "見本特別委員会", kind: "special" as const, url: null }];
+    expect(buildSangiinCommittees({ ...input, indexes: [fetched("i", two)] }).problems).toEqual([
+      expect.stringContaining("特別委員会が 2 つある"),
+    ]);
   });
 
   it("読みがなの決まっていない委員会は止める", () => {
