@@ -3480,7 +3480,7 @@
       "locator": "発言者の読み「えんどう たかし」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m82",
@@ -3501,7 +3501,7 @@
       "locator": "発言者の読み「えんどう ひろあき」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m83",
@@ -3529,7 +3529,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104006X00520260421/4"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m84",
@@ -3581,27 +3581,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X01720260624/1"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m85",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 233,
-        "asMember": 233,
+        "total": 238,
+        "asMember": 238,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 22
+        "meetings": 23
       },
       "sourceId": "src-ndl-speech-m85",
       "locator": "発言者の読み「おおしま あつし」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-11-13",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00620261113/4"
+      },
       {
         "date": "2026-10-28",
         "house": "衆議院",
@@ -3625,15 +3631,9 @@
         "house": "衆議院",
         "meeting": "内閣委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122104889X02120260619/17"
-      },
-      {
-        "date": "2026-06-10",
-        "house": "衆議院",
-        "meeting": "内閣委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104889X01820260610/4"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m86",
@@ -3685,7 +3685,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122215383X00220261023/13"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m87",
@@ -3713,7 +3713,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/4"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m88",
@@ -3765,7 +3765,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122115389X00220260715/136"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m89",
@@ -3799,7 +3799,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122103815X00720260515/15"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m90",
@@ -3851,7 +3851,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104376X00920260513/38"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m91",
@@ -3903,27 +3903,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104006X00720260428/80"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m92",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 103,
-        "asMember": 103,
+        "total": 111,
+        "asMember": 111,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 12
+        "meetings": 13
       },
       "sourceId": "src-ndl-speech-m92",
       "locator": "発言者の読み「おかの じゅんこ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-03",
+        "house": "衆議院",
+        "meeting": "東日本大震災復興及び原子力問題調査特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205387X00420261203/78"
+      },
       {
         "date": "2026-11-19",
         "house": "衆議院",
@@ -3947,15 +3953,9 @@
         "house": "衆議院",
         "meeting": "厚生労働委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122104260X01620260619/62"
-      },
-      {
-        "date": "2026-05-29",
-        "house": "衆議院",
-        "meeting": "厚生労働委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104260X01320260529/44"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m93",
@@ -4007,7 +4007,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105254X02220260603/9"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m94",
@@ -4047,7 +4047,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X00620260422/4"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m95",
@@ -4099,7 +4099,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105261X00220260227/82"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m96",
@@ -4151,7 +4151,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104319X00520260415/54"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m97",
@@ -4203,7 +4203,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X00420260415/103"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m98",
@@ -4231,7 +4231,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X01720260603/35"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m99",
@@ -4259,27 +4259,39 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104339X00520260416/7"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m100",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-15"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 253,
-        "asMember": 253,
+        "total": 286,
+        "asMember": 286,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 22
+        "meetings": 25
       },
       "sourceId": "src-ndl-speech-m100",
       "locator": "発言者の読み「おだけ かい」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-04",
+        "house": "衆議院",
+        "meeting": "法務委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205206X00620261204/95"
+      },
+      {
+        "date": "2026-12-03",
+        "house": "衆議院",
+        "meeting": "東日本大震災復興及び原子力問題調査特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205387X00420261203/94"
+      },
       {
         "date": "2026-11-24",
         "house": "衆議院",
@@ -4287,31 +4299,19 @@
         "url": "https://kokkai.ndl.go.jp/txt/122205387X00320261124/66"
       },
       {
+        "date": "2026-11-06",
+        "house": "衆議院",
+        "meeting": "法務委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205206X00520261106/116"
+      },
+      {
         "date": "2026-10-30",
         "house": "衆議院",
         "meeting": "法務委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205206X00420261030/169"
-      },
-      {
-        "date": "2026-10-28",
-        "house": "衆議院",
-        "meeting": "法務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122205206X00320261028/82"
-      },
-      {
-        "date": "2026-06-24",
-        "house": "衆議院",
-        "meeting": "法務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105206X02220260624/116"
-      },
-      {
-        "date": "2026-06-12",
-        "house": "衆議院",
-        "meeting": "法務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105206X02020260612/151"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m101",
@@ -4363,22 +4363,22 @@
         "url": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/12"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m102",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-15"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 161,
-        "asMember": 161,
+        "total": 188,
+        "asMember": 188,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 22
+        "meetings": 24
       },
       "sourceId": "src-ndl-speech-m102",
       "locator": "発言者の読み「おちあい たかゆき」、2026-02-08以降"
@@ -4397,25 +4397,25 @@
         "url": "https://kokkai.ndl.go.jp/txt/122204575X00420261113/13"
       },
       {
+        "date": "2026-11-13",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00620261113/32"
+      },
+      {
+        "date": "2026-11-06",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00520261106/76"
+      },
+      {
         "date": "2026-10-30",
         "house": "衆議院",
         "meeting": "経済産業委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122204080X00420261030/4"
-      },
-      {
-        "date": "2026-10-26",
-        "house": "衆議院",
-        "meeting": "政治改革に関する特別委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204575X00220261026/18"
-      },
-      {
-        "date": "2026-10-23",
-        "house": "衆議院",
-        "meeting": "経済産業委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204080X00220261023/46"
       }
     ],
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m103",
@@ -4467,7 +4467,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122204183X00120261022/16"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m104",
@@ -4495,7 +4495,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105254X02720260625/5"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m105",
@@ -4541,7 +4541,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X00420260417/18"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m106",
@@ -4562,7 +4562,7 @@
       "locator": "発言者の読み「おぶち ゆうこ」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m107",
@@ -4583,7 +4583,7 @@
       "locator": "発言者の読み「おみ あさこ」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m108",
@@ -4635,27 +4635,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104183X00920260611/36"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m109",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 10,
-        "asMember": 10,
+        "total": 16,
+        "asMember": 16,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 2
+        "meetings": 3
       },
       "sourceId": "src-ndl-speech-m109",
       "locator": "発言者の読み「かしま ゆうすけ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-10-28",
+        "house": "衆議院",
+        "meeting": "財務金融委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204376X00520261028/4"
+      },
       {
         "date": "2026-07-14",
         "house": "衆議院",
@@ -4669,7 +4675,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104575X01120260701/5"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m110",
@@ -4690,22 +4696,22 @@
       "locator": "発言者の読み「かじやま ひろし」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m111",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 90,
-        "asMember": 90,
+        "total": 97,
+        "asMember": 97,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 15
+        "meetings": 16
       },
       "sourceId": "src-ndl-speech-m111",
       "locator": "発言者の読み「かしわくら ゆうじ」、2026-02-08以降"
@@ -4724,6 +4730,12 @@
         "url": "https://kokkai.ndl.go.jp/txt/122205206X00520261106/100"
       },
       {
+        "date": "2026-10-28",
+        "house": "衆議院",
+        "meeting": "財務金融委員会農林水産委員会連合審査会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205393X00120261028/87"
+      },
+      {
         "date": "2026-10-23",
         "house": "衆議院",
         "meeting": "法務委員会",
@@ -4734,15 +4746,9 @@
         "house": "衆議院",
         "meeting": "環境委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122104006X01320260612/112"
-      },
-      {
-        "date": "2026-06-11",
-        "house": "衆議院",
-        "meeting": "農林水産委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105007X01420260611/36"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m112",
@@ -4770,7 +4776,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105261X00820260309/152"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m113",
@@ -4822,7 +4828,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X02420260626/47"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m114",
@@ -4850,27 +4856,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105007X01220260602/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m115",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 7,
+        "total": 8,
         "asMember": 0,
-        "asGovernment": 7,
+        "asGovernment": 8,
         "presiding": 0,
-        "meetings": 6
+        "meetings": 7
       },
       "sourceId": "src-ndl-speech-m115",
       "locator": "発言者の読み「かとう あゆこ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-01",
+        "house": "参議院",
+        "meeting": "国土交通委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122214319X00320261201/116"
+      },
       {
         "date": "2026-11-16",
         "house": "参議院",
@@ -4894,15 +4906,9 @@
         "house": "衆議院",
         "meeting": "国土交通委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122204319X00220261023/15"
-      },
-      {
-        "date": "2026-10-22",
-        "house": "参議院",
-        "meeting": "国土交通委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122214319X00120261022/11"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m116",
@@ -4942,7 +4948,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104183X01020260618/29"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m117",
@@ -4970,7 +4976,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X00920260515/48"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m118",
@@ -4998,7 +5004,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105007X00920260513/18"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m119",
@@ -5050,7 +5056,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122114319X00720260512/89"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m120",
@@ -5071,27 +5077,33 @@
       "locator": "発言者の読み「かどやま ひろあき」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m121",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 22,
-        "asMember": 22,
+        "total": 26,
+        "asMember": 26,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 3
+        "meetings": 4
       },
       "sourceId": "src-ndl-speech-m121",
       "locator": "発言者の読み「かなざわ ゆい」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-11-13",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00620261113/88"
+      },
       {
         "date": "2026-06-24",
         "house": "衆議院",
@@ -5111,27 +5123,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X01320260529/94"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m122",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 81,
-        "asMember": 81,
+        "total": 89,
+        "asMember": 89,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 12
+        "meetings": 13
       },
       "sourceId": "src-ndl-speech-m122",
       "locator": "発言者の読み「かねこ えみ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-03",
+        "house": "衆議院",
+        "meeting": "東日本大震災復興及び原子力問題調査特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205387X00420261203/34"
+      },
       {
         "date": "2026-11-24",
         "house": "衆議院",
@@ -5155,15 +5173,9 @@
         "house": "衆議院",
         "meeting": "東日本大震災復興及び原子力問題調査特別委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205387X00120261005/2"
-      },
-      {
-        "date": "2026-06-12",
-        "house": "衆議院",
-        "meeting": "環境委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104006X01320260612/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m123",
@@ -5215,7 +5227,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122114319X01320260714/75"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m124",
@@ -5267,7 +5279,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122114370X01020260528/16"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m125",
@@ -5319,7 +5331,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104575X01020260630/14"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m126",
@@ -5353,27 +5365,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105367X00120260220/1"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m127",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 176,
-        "asMember": 176,
+        "total": 219,
+        "asMember": 219,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 17
+        "meetings": 20
       },
       "sourceId": "src-ndl-speech-m127",
       "locator": "発言者の読み「かみや ひろし」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-09",
+        "house": "衆議院",
+        "meeting": "沖縄及び北方問題に関する特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209/38"
+      },
       {
         "date": "2026-11-25",
         "house": "衆議院",
@@ -5381,46 +5399,40 @@
         "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125/15"
       },
       {
+        "date": "2026-11-20",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00720261120/60"
+      },
+      {
+        "date": "2026-11-19",
+        "house": "衆議院",
+        "meeting": "総務委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204601X00420261119/54"
+      },
+      {
         "date": "2026-10-29",
         "house": "衆議院",
         "meeting": "総務委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122204601X00320261029/20"
-      },
-      {
-        "date": "2026-10-23",
-        "house": "衆議院",
-        "meeting": "国土交通委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204319X00220261023/18"
-      },
-      {
-        "date": "2026-10-05",
-        "house": "衆議院",
-        "meeting": "沖縄及び北方問題に関する特別委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122203895X00120261005/2"
-      },
-      {
-        "date": "2026-06-11",
-        "house": "衆議院",
-        "meeting": "総務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104601X01320260611/26"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m128",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 247,
-        "asMember": 247,
+        "total": 249,
+        "asMember": 249,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 34
+        "meetings": 35
       },
       "sourceId": "src-ndl-speech-m128",
       "locator": "発言者の読み「かわ ゆういちろう」、2026-02-08以降"
@@ -5431,6 +5443,12 @@
         "house": "衆議院",
         "meeting": "北朝鮮による拉致問題等に関する特別委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205253X00320261125/71"
+      },
+      {
+        "date": "2026-11-10",
+        "house": "衆議院",
+        "meeting": "本会議",
+        "url": "https://kokkai.ndl.go.jp/txt/122205254X00820261110/16"
       },
       {
         "date": "2026-10-30",
@@ -5449,35 +5467,35 @@
         "house": "衆議院",
         "meeting": "内閣委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122204889X00320261028/45"
-      },
-      {
-        "date": "2026-10-23",
-        "house": "衆議院",
-        "meeting": "内閣委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204889X00220261023/26"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m129",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 98,
-        "asMember": 98,
+        "total": 121,
+        "asMember": 121,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 10
+        "meetings": 11
       },
       "sourceId": "src-ndl-speech-m129",
       "locator": "発言者の読み「かわい あきなり」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-04",
+        "house": "衆議院",
+        "meeting": "文部科学委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204/93"
+      },
       {
         "date": "2026-10-30",
         "house": "衆議院",
@@ -5501,35 +5519,41 @@
         "house": "衆議院",
         "meeting": "決算行政監視委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122104127X00220260603/31"
-      },
-      {
-        "date": "2026-05-22",
-        "house": "衆議院",
-        "meeting": "文部科学委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105124X01020260522/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m130",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 184,
-        "asMember": 184,
+        "total": 197,
+        "asMember": 197,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 23
+        "meetings": 25
       },
       "sourceId": "src-ndl-speech-m130",
       "locator": "発言者の読み「かわい みちお」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-04",
+        "house": "衆議院",
+        "meeting": "文部科学委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204/158"
+      },
+      {
+        "date": "2026-12-03",
+        "house": "衆議院",
+        "meeting": "東日本大震災復興及び原子力問題調査特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205387X00420261203/147"
+      },
       {
         "date": "2026-11-24",
         "house": "衆議院",
@@ -5547,21 +5571,9 @@
         "house": "衆議院",
         "meeting": "文部科学委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205124X00320261030/42"
-      },
-      {
-        "date": "2026-10-28",
-        "house": "衆議院",
-        "meeting": "文部科学委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122205124X00220261028/179"
-      },
-      {
-        "date": "2026-07-15",
-        "house": "衆議院",
-        "meeting": "経済産業委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104080X01620260715/169"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m131",
@@ -5613,7 +5625,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X01720260603/121"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m132",
@@ -5653,27 +5665,39 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X01820260610/94"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m133",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 129,
-        "asMember": 129,
+        "total": 151,
+        "asMember": 151,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 12
+        "meetings": 14
       },
       "sourceId": "src-ndl-speech-m133",
       "locator": "発言者の読み「かわの よしひろ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-11-20",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00720261120/40"
+      },
+      {
+        "date": "2026-11-06",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00520261106/25"
+      },
       {
         "date": "2026-10-30",
         "house": "衆議院",
@@ -5691,41 +5715,35 @@
         "house": "衆議院",
         "meeting": "経済産業委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122104080X01620260715/18"
-      },
-      {
-        "date": "2026-06-19",
-        "house": "衆議院",
-        "meeting": "経済産業委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104080X01520260619/38"
-      },
-      {
-        "date": "2026-06-17",
-        "house": "衆議院",
-        "meeting": "経済産業委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104080X01420260617/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m134",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 20,
-        "asMember": 20,
+        "total": 27,
+        "asMember": 27,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 3
+        "meetings": 4
       },
       "sourceId": "src-ndl-speech-m134",
       "locator": "発言者の読み「かわまつ しんいちろう」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-09",
+        "house": "衆議院",
+        "meeting": "沖縄及び北方問題に関する特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209/4"
+      },
       {
         "date": "2026-10-23",
         "house": "衆議院",
@@ -5745,27 +5763,45 @@
         "url": "https://kokkai.ndl.go.jp/txt/122103968X01120260515/38"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m135",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 78,
-        "asMember": 78,
+        "total": 93,
+        "asMember": 93,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 12
+        "meetings": 15
       },
       "sourceId": "src-ndl-speech-m135",
       "locator": "発言者の読み「かわむら たかし」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-10-30",
+        "house": "衆議院",
+        "meeting": "財務金融委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204376X00620261030/124"
+      },
+      {
+        "date": "2026-10-28",
+        "house": "衆議院",
+        "meeting": "財務金融委員会農林水産委員会連合審査会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205393X00120261028/172"
+      },
+      {
+        "date": "2026-10-28",
+        "house": "衆議院",
+        "meeting": "財務金融委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204376X00520261028/138"
+      },
       {
         "date": "2026-10-27",
         "house": "衆議院",
@@ -5777,27 +5813,9 @@
         "house": "衆議院",
         "meeting": "財務金融委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122204376X00320261023/274"
-      },
-      {
-        "date": "2026-10-21",
-        "house": "衆議院",
-        "meeting": "財務金融委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204376X00220261021/158"
-      },
-      {
-        "date": "2026-06-19",
-        "house": "衆議院",
-        "meeting": "財務金融委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104376X01220260619/145"
-      },
-      {
-        "date": "2026-06-10",
-        "house": "衆議院",
-        "meeting": "財務金融委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122104376X01120260610/162"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m136",
@@ -5849,27 +5867,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104319X01020260522/5"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m137",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 38,
-        "asMember": 38,
+        "total": 39,
+        "asMember": 39,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 11
+        "meetings": 12
       },
       "sourceId": "src-ndl-speech-m137",
       "locator": "発言者の読み「かんだ じゅんいち」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-01",
+        "house": "衆議院",
+        "meeting": "本会議",
+        "url": "https://kokkai.ndl.go.jp/txt/122205254X01120261201/25"
+      },
       {
         "date": "2026-11-06",
         "house": "衆議院",
@@ -5893,15 +5917,9 @@
         "house": "衆議院",
         "meeting": "本会議",
         "url": "https://kokkai.ndl.go.jp/txt/122205254X00220261007/14"
-      },
-      {
-        "date": "2026-10-05",
-        "house": "衆議院",
-        "meeting": "本会議",
-        "url": "https://kokkai.ndl.go.jp/txt/122205254X00120261005/8"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m138",
@@ -5953,7 +5971,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122214889X00120261022/10"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m139",
@@ -6005,27 +6023,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122115386X00520260722/8"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m140",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 75,
-        "asMember": 75,
+        "total": 89,
+        "asMember": 89,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 6
+        "meetings": 7
       },
       "sourceId": "src-ndl-speech-m140",
       "locator": "発言者の読み「きくた まきこ」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-04",
+        "house": "衆議院",
+        "meeting": "文部科学委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204/15"
+      },
       {
         "date": "2026-11-25",
         "house": "衆議院",
@@ -6049,15 +6073,9 @@
         "house": "衆議院",
         "meeting": "文部科学委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122105124X00920260520/22"
-      },
-      {
-        "date": "2026-04-24",
-        "house": "衆議院",
-        "meeting": "文部科学委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105124X00820260424/26"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m141",
@@ -6085,7 +6103,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105261X00420260303/28"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m142",
@@ -6106,27 +6124,33 @@
       "locator": "発言者の読み「きしだ ふみお」、2026-02-08以降"
     },
     "recent": [],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m143",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 28,
-        "asMember": 28,
+        "total": 33,
+        "asMember": 33,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 4
+        "meetings": 5
       },
       "sourceId": "src-ndl-speech-m143",
       "locator": "発言者の読み「きた よしのり」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-11-20",
+        "house": "衆議院",
+        "meeting": "経済産業委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204080X00720261120/118"
+      },
       {
         "date": "2026-11-06",
         "house": "衆議院",
@@ -6152,7 +6176,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122105124X00520260311/58"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m144",
@@ -6198,27 +6222,39 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104183X00620260521/20"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m145",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 232,
-        "asMember": 232,
+        "total": 249,
+        "asMember": 249,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 27
+        "meetings": 29
       },
       "sourceId": "src-ndl-speech-m145",
       "locator": "発言者の読み「きのした としゆき」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-15",
+        "house": "衆議院",
+        "meeting": "農林水産委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215/114"
+      },
+      {
+        "date": "2026-12-02",
+        "house": "衆議院",
+        "meeting": "外務委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/98"
+      },
       {
         "date": "2026-11-04",
         "house": "衆議院",
@@ -6236,21 +6272,9 @@
         "house": "衆議院",
         "meeting": "農林水産委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205007X00220261027/156"
-      },
-      {
-        "date": "2026-07-15",
-        "house": "衆議院",
-        "meeting": "外務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122103968X01420260715/80"
-      },
-      {
-        "date": "2026-06-16",
-        "house": "衆議院",
-        "meeting": "農林水産委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122105007X01520260616/109"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m146",
@@ -6290,22 +6314,22 @@
         "url": "https://kokkai.ndl.go.jp/txt/122205253X00120261005/5"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m147",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 626,
+        "total": 627,
         "asMember": 0,
-        "asGovernment": 626,
+        "asGovernment": 627,
         "presiding": 0,
-        "meetings": 57
+        "meetings": 58
       },
       "sourceId": "src-ndl-speech-m147",
       "locator": "発言者の読み「きはら みのる」、2026-02-08以降"
@@ -6324,6 +6348,12 @@
         "url": "https://kokkai.ndl.go.jp/txt/122205253X00220261120/2"
       },
       {
+        "date": "2026-11-13",
+        "house": "参議院",
+        "meeting": "本会議",
+        "url": "https://kokkai.ndl.go.jp/txt/122215254X00620261113/11"
+      },
+      {
         "date": "2026-11-06",
         "house": "参議院",
         "meeting": "北朝鮮による拉致問題等に関する特別委員会",
@@ -6334,15 +6364,9 @@
         "house": "参議院",
         "meeting": "内閣委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122214889X00320261105/52"
-      },
-      {
-        "date": "2026-10-30",
-        "house": "衆議院",
-        "meeting": "内閣委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204889X00420261030/104"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m148",
@@ -6376,27 +6400,39 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104339X00520260416/47"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m149",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-07"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 103,
-        "asMember": 103,
+        "total": 119,
+        "asMember": 119,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 9
+        "meetings": 11
       },
       "sourceId": "src-ndl-speech-m149",
       "locator": "発言者の読み「きんじょう やすくに」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-12-09",
+        "house": "衆議院",
+        "meeting": "沖縄及び北方問題に関する特別委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209/18"
+      },
+      {
+        "date": "2026-12-02",
+        "house": "衆議院",
+        "meeting": "外務委員会",
+        "url": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/14"
+      },
       {
         "date": "2026-10-28",
         "house": "衆議院",
@@ -6414,21 +6450,9 @@
         "house": "衆議院",
         "meeting": "外務委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122103968X01220260522/19"
-      },
-      {
-        "date": "2026-05-15",
-        "house": "衆議院",
-        "meeting": "外務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122103968X01120260515/57"
-      },
-      {
-        "date": "2026-04-22",
-        "house": "衆議院",
-        "meeting": "外務委員会",
-        "url": "https://kokkai.ndl.go.jp/txt/122103968X00920260422/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m150",
@@ -6480,7 +6504,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122204319X00120261021/18"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m151",
@@ -6532,7 +6556,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104080X01420260617/1"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m152",
@@ -6584,7 +6608,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104339X00620260423/87"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m153",
@@ -6636,27 +6660,33 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104575X00520260618/174"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m154",
     "chamberId": "kokkai-shugiin",
     "period": {
       "from": "2026-02-08",
-      "to": "2026-12-16"
+      "to": "2026-12-27"
     },
     "counts": {
       "value": {
-        "total": 246,
-        "asMember": 246,
+        "total": 248,
+        "asMember": 248,
         "asGovernment": 0,
         "presiding": 0,
-        "meetings": 31
+        "meetings": 32
       },
       "sourceId": "src-ndl-speech-m154",
       "locator": "発言者の読み「くにしげ とおる」、2026-02-08以降"
     },
     "recent": [
+      {
+        "date": "2026-11-26",
+        "house": "衆議院",
+        "meeting": "憲法審査会",
+        "url": "https://kokkai.ndl.go.jp/txt/122204183X00620261126/4"
+      },
       {
         "date": "2026-11-19",
         "house": "衆議院",
@@ -6680,15 +6710,9 @@
         "house": "衆議院",
         "meeting": "法務委員会",
         "url": "https://kokkai.ndl.go.jp/txt/122205206X00420261030/74"
-      },
-      {
-        "date": "2026-10-29",
-        "house": "衆議院",
-        "meeting": "憲法審査会",
-        "url": "https://kokkai.ndl.go.jp/txt/122204183X00220261029/7"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m155",
@@ -6740,7 +6764,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122115383X00420260522/16"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m156",
@@ -6768,7 +6792,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122204024X00120261005/44"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m157",
@@ -6820,7 +6844,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104260X01520260612/25"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m158",
@@ -6848,7 +6872,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122205124X00220261028/4"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m159",
@@ -6900,7 +6924,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104889X02420260626/120"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m160",
@@ -6940,7 +6964,7 @@
         "url": "https://kokkai.ndl.go.jp/txt/122104319X00220260310/16"
       }
     ],
-    "checkedOn": "2026-12-16"
+    "checkedOn": "2026-12-27"
   },
   {
     "personId": "m161",
