@@ -1,0 +1,60 @@
+{
+  "personId": "m226",
+  "name": "世耕 弘成",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "世耕 弘一",
+      "offices": [
+        "国務大臣（経済企画庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121115254X03020230607/6",
+          "title": "第211回国会 参議院 本会議 第30号（2023-06-07）世耕弘成の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/057.html",
+          "title": "第57代 岸 信介｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "伯父",
+      "degree": 3,
+      "name": "世耕 政隆",
+      "offices": [
+        "自治大臣",
+        "国務大臣（国家公安委員会委員長）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121115254X03020230607/6",
+          "title": "第211回国会 参議院 本会議 第30号（2023-06-07）世耕弘成の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/070.html",
+          "title": "第70代 鈴木 善幸｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

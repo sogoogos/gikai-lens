@@ -1,0 +1,41 @@
+{
+  "personId": "m115",
+  "name": "加藤 鮎子",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "加藤 紘一",
+      "offices": [
+        "国務大臣（防衛庁長官）",
+        "内閣官房長官"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.jimin.jp/daigakuin/demaekouza/2020/10/200735.html",
+          "title": "「ネットDeマイ（出前）講座」（加藤鮎子議員の講演の記録）",
+          "publisher": "自由民主党 中央政治大学院",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "party-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/072.html",
+          "title": "第72代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/078.html",
+          "title": "第78代 宮澤 喜一｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

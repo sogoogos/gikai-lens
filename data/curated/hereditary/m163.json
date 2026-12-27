@@ -1,0 +1,101 @@
+{
+  "personId": "m163",
+  "name": "河野 太郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "河野 洋平",
+      "offices": [
+        "国務大臣（科学技術庁長官）",
+        "内閣官房長官",
+        "外務大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119613950X01120180417/71",
+          "title": "第196回国会 参議院 外交防衛委員会 第11号（2018-04-17）河野太郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/072.html",
+          "title": "第72代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/078.html",
+          "title": "第78代 宮澤 喜一｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/081.html",
+          "title": "第81代 村山 富市｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "河野 一郎",
+      "offices": [
+        "農林大臣",
+        "国務大臣（行政管理庁長官）",
+        "国務大臣（経済企画庁長官）",
+        "建設大臣",
+        "国務大臣（近畿圏整備長官）",
+        "国務大臣（首都圏整備委員会委員長）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119803895X00320190424/111",
+          "title": "第198回国会 衆議院 沖縄及び北方問題に関する特別委員会 第3号（2019-04-24）河野太郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/052.html",
+          "title": "第52代 鳩山 一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/054.html",
+          "title": "第54代 鳩山 一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/056.html",
+          "title": "第56代 岸 信介｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/059.html",
+          "title": "第59代 池田 勇人｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

@@ -1,0 +1,33 @@
+{
+  "personId": "m330",
+  "name": "橋本 岳",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "橋本 龍太郎",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/116604889X02220070525/4",
+          "title": "第166回国会 衆議院 内閣委員会 第22号（2007-05-25）橋本岳の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/082.html",
+          "title": "第82代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

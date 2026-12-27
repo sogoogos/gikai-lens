@@ -1,0 +1,50 @@
+{
+  "personId": "m318",
+  "name": "丹羽 秀樹",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "丹羽 兵助",
+      "offices": [
+        "国務大臣（国土庁長官）",
+        "国務大臣（総理府総務長官）",
+        "国務大臣（沖縄開発庁長官）",
+        "労働大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://2wa.jp/profile/",
+          "title": "プロフィール",
+          "publisher": "丹羽ひでき 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/065.html",
+          "title": "第65代 田中 角榮｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/071.html",
+          "title": "第71代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/074.html",
+          "title": "第74代 竹下 登｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

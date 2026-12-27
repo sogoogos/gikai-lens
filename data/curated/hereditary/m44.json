@@ -1,0 +1,41 @@
+{
+  "personId": "m44",
+  "name": "伊藤 信太郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "伊藤 宗一郎",
+      "offices": [
+        "国務大臣（防衛庁長官）",
+        "国務大臣（科学技術庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119805254X00320190131/21",
+          "title": "第198回国会 衆議院 本会議 第3号（2019-01-31）伊藤信太郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/070.html",
+          "title": "第70代 鈴木 善幸｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/074.html",
+          "title": "第74代 竹下 登｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

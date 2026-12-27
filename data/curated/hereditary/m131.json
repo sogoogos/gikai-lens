@@ -1,0 +1,42 @@
+{
+  "personId": "m131",
+  "name": "川崎 ひでと",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "川崎 二郎",
+      "offices": [
+        "運輸大臣",
+        "国務大臣（北海道開発庁長官）",
+        "厚生労働大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://note.com/kawasaki_hideto/n/ne82aacfa68a5",
+          "title": "【毎週ひでトーク】秘書としてどう稼ぐか",
+          "publisher": "川崎ひでと（note）",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html",
+          "title": "第84代 小渕 恵三｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/089.html",
+          "title": "第89代 小泉 純一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

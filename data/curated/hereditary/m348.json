@@ -1,0 +1,42 @@
+{
+  "personId": "m348",
+  "name": "平沼 正二郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "平沼 赳夫",
+      "offices": [
+        "運輸大臣",
+        "通商産業大臣",
+        "経済産業大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121705271X00220250228/180",
+          "title": "第217回国会 衆議院 予算委員会第七分科会 第2号（2025-02-28）平沼正二郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/081.html",
+          "title": "第81代 村山 富市｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/086.html",
+          "title": "第86代 森 喜朗｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
