@@ -95,14 +95,21 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       .filter((e) => e.chamberId === chamber.id)
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     const resultsOf = (id: string) => ds.electionResults.filter((r) => r.electionId === id);
+    /** 投票率のもとの数（あるときだけ入れる） */
+    const turnoutData = (ids: string[]) => {
+      const turnout = ds.electionTurnout.filter((t) => ids.includes(t.electionId));
+      return turnout.length > 0 ? { turnout } : {};
+    };
     out.set(`elections:${chamber.id}`, {
       elections,
       results: elections.map((e) => resultsOf(e.id)),
+      ...turnoutData(elections.map((e) => e.id)),
     });
     elections.forEach((e, i) => {
       out.set(`election:${e.id}`, {
         election: e,
         results: resultsOf(e.id),
+        ...turnoutData([e.id]),
         // 前後の回へのリンク
         prev: elections[i - 1]?.name ?? null,
         next: elections[i + 1]?.name ?? null,

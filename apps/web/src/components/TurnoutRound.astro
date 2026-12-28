@@ -1,0 +1,134 @@
+---
+/** 1回分の投票率（決定事項58）：全国の数と、都道府県ごとの有権者数・投票者数・投票率 */
+import type { ElectionTurnout } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { ds, get, resolveSource } from "../lib/data.ts";
+import { formatNumber } from "../lib/format.ts";
+import { preliminaryNote } from "../lib/preliminary.ts";
+import { formatTurnout, turnoutKindLabel } from "../lib/turnout.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  electionName: string;
+  turnout: ElectionTurnout;
+  c: Citations;
+}
+const { electionName, turnout, c } = Astro.props;
+const label = turnoutKindLabel(turnout);
+const prefName = new Map(ds.prefectures.map((p) => [p.code, p.name]));
+const { national } = turnout;
+const preliminary = preliminaryNote("有権者数と投票者数", [resolveSource(turnout.sourceId)]);
+---
+
+<section class="card" id="turnout" aria-labelledby="turnout-h">
+  <h2 id="turnout-h" class="card-title">投票率（{label}）<Cite c={c} sourceId={turnout.sourceId} /></h2>
+  <dl class="facts">
+    <div>
+      <dt class="sub small">全国の投票率</dt>
+      <dd class="num">{formatTurnout(national)}</dd>
+    </div>
+    <div>
+      <dt class="sub small">投票者数</dt>
+      <dd class="num">{formatNumber(national.voters)}人</dd>
+    </div>
+    <div>
+      <dt class="sub small">当日の有権者数</dt>
+      <dd class="num">{formatNumber(national.electors)}人</dd>
+    </div>
+  </dl>
+  <p class="small sub note">
+    {preliminary}投票率は、投票者数÷当日の有権者数を計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
+  </p>
+  <details>
+    <summary>都道府県ごとの投票率を見る</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="都道府県ごとの投票率">
+      <table class="data turnout">
+        <caption class="visually-hidden">{electionName}の都道府県ごとの投票率（{label}）</caption>
+        <thead>
+          <tr>
+            <th scope="col">都道府県</th>
+            <th scope="col">投票率</th>
+            <th scope="col">投票者数</th>
+            <th scope="col">有権者数</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            turnout.prefectures.map((p) => (
+              <tr>
+                <th scope="row">{get(prefName, p.prefCode)}</th>
+                <td>{formatTurnout(p.counts)}</td>
+                <td>{formatNumber(p.counts.voters)}</td>
+                <td>{formatNumber(p.counts.electors)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+  .facts div {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .facts dd {
+      font-size: 16px;
+    }
+  }
+  .note {
+    margin-top: 12px;
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--link);
+  }
+  .turnout thead th,
+  .turnout td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .turnout thead th:first-child {
+    text-align: left;
+  }
+  .turnout tbody th {
+    color: var(--text);
+    font-size: 13px;
+  }
+  .turnout th,
+  .turnout td {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  /* 狭い画面でも、4列が横に動かさずに見えるように詰める */
+  @media (max-width: 480px) {
+    .turnout th,
+    .turnout td {
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+    .turnout td {
+      font-size: 13px;
+    }
+  }
+</style>

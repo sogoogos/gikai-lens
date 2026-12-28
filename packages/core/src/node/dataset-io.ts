@@ -14,6 +14,7 @@ import {
   District,
   Election,
   ElectionPartyResult,
+  ElectionTurnout,
   Faction,
   FundReport,
   Lens,
@@ -162,6 +163,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   const committees: Committee[] = [];
   const memberships: Membership[] = [];
   const electionResults: ElectionPartyResult[] = [];
+  const electionTurnout: ElectionTurnout[] = [];
   const candidateResults: CandidateResult[] = [];
   const speechStats: SpeechStats[] = [];
   for (const chamber of chambers ?? []) {
@@ -197,6 +199,15 @@ export async function loadDataset(dir: string): Promise<Dataset> {
       if (e && e.chamberId !== chamber.id)
         problems.push(`${cd}/election-results.json: ${x.electionId} は別の院の選挙`);
       electionResults.push(x);
+    }
+    // 投票率のもとの数のファイルもなくてもよい（取り込む前のデータ）
+    if (await exists(`${cd}/election-turnout.json`)) {
+      for (const x of (await r(`${cd}/election-turnout.json`, z.array(ElectionTurnout))) ?? []) {
+        const e = elections?.find((y) => y.id === x.electionId);
+        if (e && e.chamberId !== chamber.id)
+          problems.push(`${cd}/election-turnout.json: ${x.electionId} は別の院の選挙`);
+        electionTurnout.push(x);
+      }
     }
     // 候補者ごとの結果のファイルもなくてもよい（取り込んでいない院・古いデータ）
     if (await exists(`${cd}/candidate-results.json`)) {
@@ -247,6 +258,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     partyMemberships,
     elections,
     electionResults,
+    electionTurnout,
     candidateResults,
     lenses,
     factions,
@@ -351,6 +363,17 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
     );
   }
   for (const [file, value] of files) await writeFile(join(dir, file), json(value));
+  // 投票率のもとの数は、記録があるときだけ、1回を1行に書く
+  for (const chamber of ds.chambers) {
+    const assembly = ds.assemblies.find((a) => a.id === chamber.assemblyId);
+    if (!assembly) continue;
+    const file = join(dir, chamberDir(assembly, chamber), "election-turnout.json");
+    const rows = ds.electionTurnout.filter(
+      (x) => ds.elections.find((e) => e.id === x.electionId)?.chamberId === chamber.id,
+    );
+    if (rows.length > 0) await writeFile(file, linesJson(rows));
+    else await rm(file, { force: true });
+  }
   // 議員に関係する政治団体と最近の変更も、記録があるときだけ書く
   if (ds.relatedOrganizations.length > 0)
     await writeFile(join(dir, "related-organizations.json"), linesJson(ds.relatedOrganizations));

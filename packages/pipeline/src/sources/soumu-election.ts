@@ -271,3 +271,96 @@ export function parseVotesTable(sheets: Sheet[]): Map<string, number> {
   }
   return out;
 }
+
+/** 都道府県別の有権者数・投票者数の表のリンクの名前（小選挙区・選挙区） */
+const TURNOUT_LINK: Record<ChamberKey, RegExp> = {
+  shugiin: /^都道府県別有権者数、投票者数(、投票率)?（小選挙区）$/,
+  sangiin: /^都道府県別有権者数、投票者数、投票率（選挙区）$/,
+};
+
+/** 回のページから、都道府県別の有権者数・投票者数の表を選ぶ。なければ null */
+export function pickTurnoutTable(links: PageLink[], chamber: ChamberKey): PageLink | null {
+  const hits = links.filter((l) => TURNOUT_LINK[chamber].test(l.text) && /\.xlsx?$/i.test(l.url));
+  if (new Set(hits.map((h) => h.url)).size > 1)
+    throw new Error(`有権者数の表が複数あります: ${hits.map((h) => h.url).join(" ")}`);
+  return hits[0] ?? null;
+}
+
+export interface TurnoutCounts {
+  electors: number;
+  voters: number;
+}
+export interface TurnoutTable {
+  national: TurnoutCounts;
+  /** 都道府県の名前 → 数（表の順） */
+  prefectures: Map<string, TurnoutCounts>;
+}
+
+/**
+ * 「都道府県別有権者数、投票者数」：1列目に都道府県、続けて有権者数・投票者数・棄権者数（それぞれ男・女・計）。
+ * 在外投票だけを抜き出したシート（「うち在外」）は読まない。
+ * 合同選挙区の「（再掲）」より下の行は、都道府県の行と重なるので読まない。
+ * 男女の合計、有権者数 − 投票者数 ＝ 棄権者数、都道府県の合計が、表の数と合わなければ止める
+ */
+export function parseTurnoutTable(sheets: Sheet[]): TurnoutTable {
+  const text = (c: Cell | undefined) => (typeof c === "string" ? c.replace(/[\s　]/g, "") : "");
+  const all = sheets.filter(
+    (s) => !/在外/.test(s.name) && !s.rows.some((r) => r.some((c) => /うち在外/.test(text(c)))),
+  );
+  const [sheet, ...others] = all;
+  if (!sheet || others.length > 0)
+    throw new Error(`有権者数の表：読むシートが ${all.length}枚（1枚のはず）`);
+  const { rows } = sheet;
+  const sexAt = rows.findIndex(
+    (r) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => text(r[i])).join("") === "男女計男女計男女計",
+  );
+  if (sexAt < 0) throw new Error("有権者数の表：「男・女・計」の行が見つかりません");
+  // 見出しは結合したセルなので、3列のどこに入っていてもよい
+  const heading = (from: number) =>
+    rows
+      .slice(0, sexAt)
+      .flatMap((r) => [r[from], r[from + 1], r[from + 2]])
+      .map(text)
+      .join("");
+  for (const [col, name] of [
+    [1, "有権者数"],
+    [4, "投票者数"],
+    [7, "棄権者数"],
+  ] as const)
+    if (!heading(col).includes(name))
+      throw new Error(`有権者数の表：${name}の列の見出しが見つかりません`);
+
+  const prefectures = new Map<string, TurnoutCounts>();
+  let national: TurnoutCounts | null = null;
+  for (const r of rows.slice(sexAt + 1)) {
+    const name = text(r[0]);
+    if (/再掲/.test(name)) break;
+    if (name === "") continue;
+    const [em, ef, electors, vm, vf, voters, am, af, abstained] = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(
+      (i) => {
+        const n = numberCell(r[i] ?? null);
+        if (n === null || !Number.isInteger(n))
+          throw new Error(`有権者数の表：${name}に数でないセルがあります`);
+        return n;
+      },
+    ) as [number, number, number, number, number, number, number, number, number];
+    if (em + ef !== electors || vm + vf !== voters || am + af !== abstained)
+      throw new Error(`有権者数の表：${name}の男女の合計が計と合わない`);
+    if (electors - voters !== abstained)
+      throw new Error(`有権者数の表：${name}の棄権者数が、有権者数と投票者数の差と合わない`);
+    if (name === "計") {
+      if (national) throw new Error("有権者数の表：「計」の行が複数あります");
+      national = { electors, voters };
+    } else {
+      if (prefectures.has(name)) throw new Error(`有権者数の表：${name}が重複しています`);
+      prefectures.set(name, { electors, voters });
+    }
+  }
+  if (!national) throw new Error("有権者数の表：「計」の行が見つかりません");
+  for (const key of ["electors", "voters"] as const) {
+    const sum = [...prefectures.values()].reduce((n, c) => n + c[key], 0);
+    if (sum !== national[key])
+      throw new Error(`有権者数の表：都道府県の合計 ${sum} が「計」${national[key]} と合わない`);
+  }
+  return { national, prefectures };
+}

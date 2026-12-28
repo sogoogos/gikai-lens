@@ -2,7 +2,7 @@
  * サンプルデータ（架空）の選挙と、党派別の結果。
  * 党派は「A党」などの架空の名前、日付・人数・得票数もすべて架空。
  */
-import type { Election, ElectionPartyResult } from "@gikai-lens/schema";
+import type { Election, ElectionPartyResult, ElectionTurnout } from "@gikai-lens/schema";
 import type { Rng } from "./rng.ts";
 
 type SeatPlan = Record<string, [district: number, pr: number]>;
@@ -304,4 +304,37 @@ export function sampleElectionResults(rng: Rng, sourceId: string): ElectionParty
     });
   }
   return out;
+}
+
+/**
+ * 有権者数・投票者数（架空）。県ごとの数は適当に決める。
+ * 表のない回の見え方を確かめられるように、衆議院のいちばん古い回は入れない
+ */
+export function sampleElectionTurnout(
+  rng: Rng,
+  prefCodes: readonly string[],
+  sourceId: string,
+): ElectionTurnout[] {
+  return (Object.keys(CHAMBERS) as ChamberKey[]).flatMap((key) => {
+    const c = CHAMBERS[key];
+    return c.plans.flatMap((_, i) => {
+      if (key === "shugiin" && i === 0) return [];
+      const base = 0.5 + rng.next() * 0.15;
+      const prefectures = prefCodes.map((prefCode) => {
+        const electors = 800_000 + Math.floor(rng.next() * 6_000_000);
+        const voters = Math.floor(electors * (base + (rng.next() - 0.5) * 0.12));
+        return { prefCode, counts: { electors, voters } };
+      });
+      const sum = (k: "electors" | "voters") => prefectures.reduce((n, p) => n + p.counts[k], 0);
+      return [
+        {
+          electionId: c.id(i + 1),
+          kind: c.kinds.district,
+          national: { electors: sum("electors"), voters: sum("voters") },
+          prefectures,
+          sourceId,
+        },
+      ];
+    });
+  });
 }

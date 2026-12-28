@@ -10,6 +10,7 @@ import ElectionTimeline from "../../../../components/ElectionTimeline.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
+import TurnoutHistory from "../../../../components/TurnoutHistory.astro";
 import { Citations } from "../../../../lib/citations.ts";
 import { assemblyById, ds, get, lastmodOf, resolveSource } from "../../../../lib/data.ts";
 import {
@@ -23,6 +24,7 @@ import {
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
 import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -52,7 +54,12 @@ const span = `${shortName(first)}（${year(first.date)}）から${shortName(last
 const seatSourceIds = elections.map(
   (e) => resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
 );
-const c = new Citations().add(...seatSourceIds, ...elections.map((e) => e.sourceId));
+const turnouts = elections.flatMap((e) => turnoutOf(e) ?? []);
+const c = new Citations().add(
+  ...seatSourceIds,
+  ...turnouts.map((t) => t.sourceId),
+  ...elections.map((e) => e.sourceId),
+);
 
 // 速報結果による回の注記（#106）。一部の回だけなら、その回の名前を書く
 const preliminary = preliminaryNoteByRound(
@@ -77,7 +84,7 @@ const cell = (party: string, i: number) => {
 <EntityPage
   share
   title={`${chamber.name}の選挙の結果：党派別の当選者数の変遷（${span}）｜議会レンズ`}
-  description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数と、当選者の新人・前職・元職の人数。各回の男女・新前元別の人数と得票数へ。`}
+  description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数と、当選者の新人・前職・元職の人数${turnouts.length > 0 ? "、全国と都道府県ごとの投票率" : ""}。各回の男女・新前元別の人数と得票数へ。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -192,6 +199,12 @@ const cell = (party: string, i: number) => {
     kindsText={kindsOf(chamber).map((k) => k.label).join("・")}
     c={c}
   />
+
+  {
+    turnouts.length > 0 && (
+      <TurnoutHistory chamberName={chamber.name} kindName={kindName} elections={elections} c={c} />
+    )
+  }
 
   <ElectionNotes
     chamber={chamber}

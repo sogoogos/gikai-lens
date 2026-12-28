@@ -15,6 +15,7 @@ import {
   District,
   Election,
   ElectionPartyResult,
+  ElectionTurnout,
   Faction,
   Party,
   Role,
@@ -75,6 +76,8 @@ export type Dataset = {
   elections: Election[];
   /** 選挙の党派別の結果（院ごとのファイル） */
   electionResults: ElectionPartyResult[];
+  /** 投票率のもとになる有権者数・投票者数（院ごとのファイル。ないときは空） */
+  electionTurnout: ElectionTurnout[];
   /** 候補者ごとの選挙の結果（院ごとのファイル。ないときは空） */
   candidateResults: CandidateResult[];
   lenses: Lens[];
@@ -126,6 +129,7 @@ export const FILE_SCHEMAS = {
   "{chamber}/committees.json": z.array(Committee),
   "{chamber}/memberships.json": z.array(Membership),
   "{chamber}/election-results.json": z.array(ElectionPartyResult),
+  "{chamber}/election-turnout.json": z.array(ElectionTurnout),
   "{chamber}/candidate-results.json": z.array(CandidateResult),
   "{chamber}/speech-stats.json": z.array(SpeechStats),
   "people/{id}.json": Person,
