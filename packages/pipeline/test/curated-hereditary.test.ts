@@ -63,6 +63,14 @@ const record = (over: Record<string, unknown> = {}, rel: Record<string, unknown>
 });
 
 describe("世襲の登録（data/curated/hereditary/）", () => {
+  it("出典に姓名がそろっていない親族にだけ、公式の記録で決めた印を付ける（決定事項57）", () => {
+    const relative = (rel: Record<string, unknown>) =>
+      applyCuratedHereditary(PEOPLE, [{ file: "m1.json", json: record({}, rel) }]).people[0]
+        ?.hereditary.value?.relatives[0];
+    expect(relative({ nameFromRecord: true })?.nameFromRecord).toBe(true);
+    expect(relative({})).not.toHaveProperty("nameFromRecord");
+  });
+
   it("登録した議員だけを「該当」にし、親族ごとに関係と公職の出典を付ける", () => {
     const r = applyCuratedHereditary(PEOPLE, [{ file: "m1.json", json: record() }]);
     expect(r.problems).toEqual([]);

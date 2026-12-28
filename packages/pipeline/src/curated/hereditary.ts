@@ -213,6 +213,7 @@ export function applyCuratedHereditary(
         degree: rel.degree,
         name: rel.name,
         offices: rel.offices,
+        ...(rel.nameFromRecord ? { nameFromRecord: true as const } : {}),
         sourceIds: [...new Set(ids)],
       };
     });

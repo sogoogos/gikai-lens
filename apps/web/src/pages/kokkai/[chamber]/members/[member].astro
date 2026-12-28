@@ -183,7 +183,7 @@ const c = new Citations()
   .addFrom(person.career)
   .addFrom(person.exBureaucrat)
   .add(...roles.map((r) => r.sourceId))
-  .addFrom(hereditaryPending ? undefined : person.hereditary)
+  .addFrom(hereditaryPending || person.hereditary.value === null ? undefined : person.hereditary)
   .addFrom(person.gender)
   .addFrom(speech?.counts)
   .add(election?.sourceId, ...candidateRows.map((r) => r.sourceId), district?.seats.sourceId)
@@ -926,13 +926,13 @@ const breadcrumbs = [
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
         <p class="small sub" data-pagefind-ignore>
-          本人の3親等以内の血族・姻族のうち、国会議員・首長・閣僚の経験者だけを掲載します。私人である親族の情報は扱いません。
+          本人の3親等以内の血族・姻族のうち、本人の初当選より前に国会議員・首長・閣僚に就いていた人だけを掲載します。私人である親族の情報は扱いません。
         </p>
         {
           hereditaryPending ? (
             <p>準備中<span class="sub small">（議員ごとに出典を調べている途中のため、調べ終えるまで全員「準備中」としています）</span></p>
           ) : person.hereditary.value === null ? (
-            <p>{NO_DATA}<span class="sub small">{noteOf(person.hereditary)}</span><Cite c={c} sourceId={person.hereditary.sourceId} /></p>
+            <p>{NO_DATA}<span class="sub small">（出典で確かめられていません。該当する親族がいないという意味ではありません）</span></p>
           ) : person.hereditary.value.relatives.length === 0 ? (
             <p>
               該当する親族は確認されていません
@@ -947,6 +947,11 @@ const breadcrumbs = [
                   {(r.sourceIds ?? [person.hereditary.sourceId]).map((id) => (
                     <Cite c={c} sourceId={id} />
                   ))}
+                  {r.nameFromRecord && (
+                    <span class="sub small name-note">
+                      出典に姓名がそろっていないため、続柄・役職・時期と、本人の姓・選挙区から、公式の記録で確かめました。
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -990,6 +995,9 @@ const breadcrumbs = [
 </Base>
 
 <style>
+  .name-note {
+    display: block;
+  }
   /* 「第49回」の途中で折り返さない */
   .elected-in {
     display: inline-block;

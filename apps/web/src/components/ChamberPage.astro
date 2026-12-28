@@ -72,7 +72,9 @@ const lensNote =
     ? `基準日は${formatDate(refDate)}（データの作成日）です。`
     : lens.predicate === "first-term" && view.matched.some((m) => m.timesElected.note)
       ? "ほかの院で当選したことのある議員も含みます（下の表の当選回数の欄に書いています）。"
-      : null;
+      : lens.predicate === "hereditary"
+        ? "載っていなくても、該当する親族がいないという意味ではありません。本人の側が公表している場合だけ確かめられるため、公表している議員ほど載りやすくなります。"
+        : null;
 // 議員一覧・会派別の議員数の資料の時点（#107）。会派ごとの注記（「2026-09-28現在」）がそろっているときだけ出す
 const asOfs = new Set(view.factions.map(({ faction }) => asOfDate(faction.womenCount?.note)));
 const listAsOf = asOfs.size === 1 ? ([...asOfs][0] ?? null) : null;
@@ -115,11 +117,11 @@ const title = pending
       : view.official
         ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
           `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）${titleNote}｜議会レンズ`
-        : `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人の一覧と議席図${titleNote}｜議会レンズ`;
+        : `${chamber.name}のレンズ「${lens.label}」：${view.positiveOnly ? "出典で確かめられた" : "該当"}${view.tally.matched}人の一覧と議席図${titleNote}｜議会レンズ`;
 const summary = view.official
   ? `${view.tally.matched}人（${view.tally.known}人のうち${pct}。${chamber.name}が公表する会派別の人数による）`
   : view.positiveOnly
-    ? `${view.tally.matched}人（出典で確かめられた人数。ほかの${view.tally.unknown}人はデータなし${view.tally.pending > 0 ? `で、うち${view.tally.pending}人は準備中` : ""}）`
+    ? `出典で確かめられた${view.tally.matched}人（ほかの${view.tally.unknown}人はデータなし${view.tally.pending > 0 ? `で、うち${view.tally.pending}人は準備中` : ""}）`
     : view.tally.pending > 0
       ? `${view.tally.matched}人（判定できた${view.tally.known}人中。準備中の議員が${view.tally.pending}人いるため、割合は出していません）`
       : `${view.tally.matched}人（判定できた${view.tally.known}人のうち${pct}）`;
@@ -130,7 +132,7 @@ const description = pending
     ? `${lens.definition} ${chamber.name}のこのレンズは準備中です。${lensPending}`
     : isAll
       ? `${chamber.name}の全${view.seatTotal}議席を半円の議席図で表示。会派別の人数と、${lensExamples}などの条件で議員を見るレンズ。${dissolvedNote}`
-      : `${lens.definition} ${chamber.name}で該当するのは${summary}。${dissolvedNote}`;
+      : `${lens.definition} ${view.positiveOnly ? `${chamber.name}では、` : `${chamber.name}で該当するのは`}${summary}。${lens.predicate === "hereditary" ? "載っていなくても、該当する親族がいないという意味ではありません。" : ""}${dissolvedNote}`;
 
 // 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、議席図の席の議員、表の行、院の公表数
 const seatSourceId = seatTotalSourceId(chamber);
@@ -247,7 +249,7 @@ const breadcrumbs = [
               。レンズを選ぶと、条件に当てはまる議員の席が強調されます。
             </>
           ) : (
-            `該当 ${summary}`
+            view.positiveOnly ? summary : `該当 ${summary}`
           )
         }
       </p>
@@ -308,7 +310,7 @@ const breadcrumbs = [
 
     <section class="card" id="members" aria-labelledby="members-h">
       <h2 id="members-h" class="card-title">
-        {isAll ? `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する議員（${view.tally.matched}人）`}
+        {isAll ? `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する${view.positiveOnly ? "と、出典で確かめられた" : ""}議員（${view.tally.matched}人）`}
       </h2>
       {
         isAll ? (

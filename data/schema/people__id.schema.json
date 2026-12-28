@@ -267,6 +267,10 @@
                           "minLength": 1
                         }
                       },
+                      "nameFromRecord": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "sourceIds": {
                         "minItems": 1,
                         "type": "array",

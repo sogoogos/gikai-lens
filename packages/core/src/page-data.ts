@@ -170,6 +170,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       person: hereditaryPending
         ? { ...person, hereditary: unregisteredHereditary(person.gender.sourceId) }
         : person,
+      // 「準備中」を外した日に、登録のない議員のページも「データなし」に変わるので、更新日を進める
+      ...(hereditaryPending ? {} : { hereditaryShown: true }),
       memberships,
       // 政党の欄に出すもの（決定事項33）。政党を取り込む前は入れない（ページの更新日を進めない）
       ...partyPageData(ds, person.id, memberships),

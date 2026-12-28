@@ -18,7 +18,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
 ---
 
 <div>
-  <h2 class="card-title">{isAll ? "会派別の人数" : `会派別の該当数（${view.lens.label}）`}</h2>
+  <h2 class="card-title">{isAll ? "会派別の人数" : view.positiveOnly ? `会派別の、出典で確かめられた人数（${view.lens.label}）` : `会派別の該当数（${view.lens.label}）`}</h2>
   <ul class="rows">
     {
       view.factions.map(({ faction, count, tally }) => (
@@ -68,7 +68,9 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
     ) : (
       !isAll && (
         <p class="small sub note">
-          全体：該当 {view.tally.matched}人 ／ 非該当 {view.tally.notMatched}人 ／ データなし {view.tally.unknown}人{pendingPart(view.tally.pending)}。{view.tally.pending > 0 ? `${RATIO_HIDDEN_NOTE}。` : "割合は「データなし」を除いた人数を分母にしています。"}
+          {view.positiveOnly
+            ? `全体：出典で確かめられた人 ${view.tally.matched}人 ／ データなし ${view.tally.unknown}人${pendingPart(view.tally.pending)}。確かめられた人だけの数なので、会派どうしの多い少ないは比べられません。割合も出していません。`
+            : `全体：該当 ${view.tally.matched}人 ／ 非該当 ${view.tally.notMatched}人 ／ データなし ${view.tally.unknown}人${pendingPart(view.tally.pending)}。${view.tally.pending > 0 ? `${RATIO_HIDDEN_NOTE}。` : "割合は「データなし」を除いた人数を分母にしています。"}`}
           {/* 準備中（#162）：総選挙のあと、議員個人のページができるまで判定できない人 */}
           {view.tally.pending > 0 && `「準備中」は、議員個人のページがまだなく、${view.lens.label}かを判定できない議員です（ページができしだい載せます）。`}
           {/* 元官僚の「非該当」は、勤務していないと確かめたのではなく、経歴に書かれていないこと（決定事項23。#103） */}
