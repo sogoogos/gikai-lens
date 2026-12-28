@@ -1,0 +1,33 @@
+{
+  "personId": "m122",
+  "name": "金子 恵美",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "金子 徳之介",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kaneko-emi.com/profile/",
+          "title": "プロフィール",
+          "publisher": "かねこ恵美 オフィシャルサイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/113204816X00819950413/50",
+          "title": "第132回国会 衆議院 逓信委員会 第8号（1995-04-13）金子徳之介の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

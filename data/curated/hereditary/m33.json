@@ -1,0 +1,57 @@
+{
+  "personId": "m33",
+  "name": "石破 茂",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "石破 二朗",
+      "offices": [
+        "鳥取県知事",
+        "参議院議員",
+        "自治大臣",
+        "国務大臣（国家公安委員会委員長）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121715261X00220250305/181",
+          "title": "第217回国会 参議院 予算委員会 第2号（2025-03-05）石破茂の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/118714773X00220141112/97",
+          "title": "第187回国会 参議院 地方創生に関する特別委員会 第2号（2014-11-12）石破茂の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/107104209X02819730620/6",
+          "title": "第71回国会 衆議院 公害対策並びに環境保全特別委員会 第28号（1973-06-20）石破二朗の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/109115254X01319800514/33",
+          "title": "第91回国会 参議院 本会議 第13号（1980-05-14）石破二朗の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/070.html",
+          "title": "第70代 鈴木 善幸｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

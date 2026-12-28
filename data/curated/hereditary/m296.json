@@ -1,0 +1,33 @@
+{
+  "personId": "m296",
+  "name": "中野 英幸",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "中野 清",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.jimin.jp/election/results/sen_shu49/candidate/202137.html",
+          "title": "2021年 衆院選特設サイト（中野ひでゆき候補者のページ）",
+          "publisher": "自由民主党",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "party-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/117105273X00220090220/73",
+          "title": "第171回国会 衆議院 予算委員会第八分科会 第2号（2009-02-20）中野清の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
