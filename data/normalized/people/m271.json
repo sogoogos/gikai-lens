@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m271",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義祖父",
+          "degree": 2,
+          "name": "池田 勇人",
+          "offices": [
+            "内閣総理大臣"
+          ],
+          "sourceIds": [
+            "src-curated-3aa6c77ed62f",
+            "src-curated-7a504b8daba0"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-3aa6c77ed62f",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

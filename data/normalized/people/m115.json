@@ -20,9 +20,27 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m115",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "加藤 紘一",
+          "offices": [
+            "国務大臣（防衛庁長官）",
+            "内閣官房長官"
+          ],
+          "sourceIds": [
+            "src-curated-3ad8a143d903",
+            "src-curated-6902e3e014d3",
+            "src-curated-0ca9707ca8c3"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-3ad8a143d903",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

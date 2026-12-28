@@ -20,9 +20,26 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m663",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "本田 良一",
+          "offices": [
+            "参議院議員"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-f24806e8b7f1",
+            "src-curated-1f5554e0da6a"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-f24806e8b7f1",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

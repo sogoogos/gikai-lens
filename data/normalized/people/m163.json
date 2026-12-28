@@ -21,9 +21,51 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m163",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "河野 洋平",
+          "offices": [
+            "国務大臣（科学技術庁長官）",
+            "内閣官房長官",
+            "外務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-76938d7a3853",
+            "src-curated-6902e3e014d3",
+            "src-curated-0ca9707ca8c3",
+            "src-curated-fc4f7dd509a6"
+          ]
+        },
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "河野 一郎",
+          "offices": [
+            "農林大臣",
+            "国務大臣（行政管理庁長官）",
+            "国務大臣（経済企画庁長官）",
+            "建設大臣",
+            "国務大臣（近畿圏整備長官）",
+            "国務大臣（首都圏整備委員会委員長）",
+            "国務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-f6ccd51e8763",
+            "src-curated-7eefe21a8d5d",
+            "src-curated-c607f387cba9",
+            "src-curated-6bd703699840",
+            "src-curated-2cf8421bf9ce",
+            "src-curated-913fd083c1d3"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-76938d7a3853",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

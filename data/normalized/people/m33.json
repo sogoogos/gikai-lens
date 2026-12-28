@@ -20,9 +20,32 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m33",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "石破 二朗",
+          "offices": [
+            "鳥取県知事",
+            "参議院議員",
+            "自治大臣",
+            "国務大臣（国家公安委員会委員長）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-de24d24b0c8a",
+            "src-curated-a4fbe206d376",
+            "src-curated-fb8580992eb9",
+            "src-curated-9786c3a026c4",
+            "src-curated-81c0c38371fa"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-de24d24b0c8a",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

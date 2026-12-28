@@ -20,9 +20,29 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m348",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "平沼 赳夫",
+          "offices": [
+            "運輸大臣",
+            "通商産業大臣",
+            "経済産業大臣"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-46b4f4748707",
+            "src-curated-fc4f7dd509a6",
+            "src-curated-84928fe96a03"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-46b4f4748707",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

@@ -11,7 +11,7 @@
     "womenCount": {
       "value": 20,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -26,9 +26,9 @@
     "colorToken": "c2",
     "sourceId": "src-sangiin-kaiha-mei",
     "womenCount": {
-      "value": 20,
+      "value": 18,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -45,7 +45,7 @@
     "womenCount": {
       "value": 8,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -62,7 +62,7 @@
     "womenCount": {
       "value": 2,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -79,7 +79,7 @@
     "womenCount": {
       "value": 7,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -96,7 +96,24 @@
     "womenCount": {
       "value": 7,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "sangiin-independent",
+    "chamberId": "kokkai-sangiin",
+    "slug": "independent",
+    "name": "各派に属しない議員",
+    "shortName": "無所属",
+    "partyIds": [],
+    "colorToken": "neutral",
+    "sourceId": "src-sangiin-kaiha-mei",
+    "womenCount": {
+      "value": 4,
+      "sourceId": "src-sangiin-kaiha-giinsu",
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -113,41 +130,24 @@
     "womenCount": {
       "value": 3,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
   },
   {
-    "id": "sangiin-independent",
+    "id": "sangiin-jiyu",
     "chamberId": "kokkai-sangiin",
-    "slug": "independent",
-    "name": "各派に属しない議員",
-    "shortName": "無所属",
-    "partyIds": [],
-    "colorToken": "neutral",
-    "sourceId": "src-sangiin-kaiha-mei",
-    "womenCount": {
-      "value": 2,
-      "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
-    },
-    "validFrom": null,
-    "validTo": null
-  },
-  {
-    "id": "sangiin-inochi",
-    "chamberId": "kokkai-sangiin",
-    "slug": "inochi",
-    "name": "いのちの党",
-    "shortName": "い党",
+    "slug": "jiyu",
+    "name": "自由党",
+    "shortName": "自由",
     "partyIds": [],
     "colorToken": "c8",
     "sourceId": "src-sangiin-kaiha-mei",
     "womenCount": {
       "value": 2,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -164,7 +164,7 @@
     "womenCount": {
       "value": 0,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -181,7 +181,7 @@
     "womenCount": {
       "value": 1,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -198,7 +198,7 @@
     "womenCount": {
       "value": 1,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -215,9 +215,26 @@
     "womenCount": {
       "value": 1,
       "sourceId": "src-sangiin-kaiha-giinsu",
-      "note": "2026-12-22現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
+  },
+  {
+    "id": "sangiin-inochi",
+    "chamberId": "kokkai-sangiin",
+    "slug": "inochi",
+    "name": "いのちの党",
+    "shortName": "い党",
+    "partyIds": [],
+    "colorToken": "c8",
+    "sourceId": "src-sangiin-kaiha-mei-20261211",
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sangiin-kaiha-giinsu-20261224",
+      "note": "2026-12-22現在"
+    },
+    "validFrom": null,
+    "validTo": "2026-12-27"
   }
 ]

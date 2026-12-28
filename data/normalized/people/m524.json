@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m524",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "尾辻 秀久",
+          "offices": [
+            "参議院議員",
+            "厚生労働大臣"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-48541012dd39",
+            "src-curated-d912b70166af",
+            "src-curated-51b0169b92d4"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-48541012dd39",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

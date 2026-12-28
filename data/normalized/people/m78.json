@@ -20,9 +20,29 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m78",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "江藤 隆美",
+          "offices": [
+            "建設大臣",
+            "運輸大臣",
+            "国務大臣（総務庁長官）"
+          ],
+          "sourceIds": [
+            "src-curated-022865c0e7b4",
+            "src-curated-6902e3e014d3",
+            "src-curated-6e33e78397ac",
+            "src-curated-fc4f7dd509a6"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-022865c0e7b4",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

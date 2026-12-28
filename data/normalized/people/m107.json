@@ -20,9 +20,29 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m107",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "尾身 幸次",
+          "offices": [
+            "国務大臣（経済企画庁長官）",
+            "国務大臣（沖縄及び北方対策担当、科学技術政策担当）",
+            "財務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-db9fff4feba4",
+            "src-curated-fc3ed91f54d8",
+            "src-curated-2de6364e4bdf",
+            "src-curated-d0b913b7368c"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-db9fff4feba4",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

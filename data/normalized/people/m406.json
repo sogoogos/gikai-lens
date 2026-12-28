@@ -20,9 +20,29 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m406",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "宮下 創平",
+          "offices": [
+            "国務大臣（防衛庁長官）",
+            "国務大臣（環境庁長官）",
+            "厚生大臣"
+          ],
+          "sourceIds": [
+            "src-curated-43989b9ad2c6",
+            "src-curated-0ca9707ca8c3",
+            "src-curated-fc4f7dd509a6",
+            "src-curated-5b303e748c06"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-43989b9ad2c6",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

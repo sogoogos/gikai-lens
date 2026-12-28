@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m236",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "原田 與作",
+          "offices": [
+            "札幌市長"
+          ],
+          "sourceIds": [
+            "src-curated-e7e2f7bf308c",
+            "src-curated-594f61c2d3b3"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-e7e2f7bf308c",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

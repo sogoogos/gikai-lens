@@ -20,9 +20,32 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m410",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "武藤 嘉文",
+          "offices": [
+            "農林水産大臣",
+            "通商産業大臣",
+            "外務大臣",
+            "国務大臣（総務庁長官）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-eab089644e1f",
+            "src-curated-ff92a1f1088d",
+            "src-curated-5c894f5a1baa",
+            "src-curated-0ca9707ca8c3",
+            "src-curated-fc3ed91f54d8"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-eab089644e1f",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

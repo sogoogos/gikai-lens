@@ -20,9 +20,30 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m413",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "村岡 兼造",
+          "offices": [
+            "郵政大臣",
+            "運輸大臣",
+            "内閣官房長官"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-b517a5a97e1e",
+            "src-curated-3b491fcb9957",
+            "src-curated-5c894f5a1baa",
+            "src-curated-fc3ed91f54d8"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-b517a5a97e1e",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

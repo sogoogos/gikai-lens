@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m286",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "中曽根 弘文",
+          "offices": [
+            "文部大臣",
+            "国務大臣（科学技術庁長官）",
+            "外務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-fa47da3fd346",
+            "src-curated-5b303e748c06",
+            "src-curated-f04874b5ea2c"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-fa47da3fd346",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

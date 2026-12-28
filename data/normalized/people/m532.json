@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m532",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "片山 虎之助",
+          "offices": [
+            "郵政大臣",
+            "自治大臣",
+            "国務大臣（総務庁長官）",
+            "総務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-7367e51640ee",
+            "src-curated-84928fe96a03"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-7367e51640ee",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {
