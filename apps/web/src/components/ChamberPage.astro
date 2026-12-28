@@ -18,6 +18,7 @@ import {
   hasMemberData,
   lastmodOf,
   memberDataPending,
+  personById,
   refDate,
   seatTotalSourceId,
 } from "../lib/data.ts";
@@ -344,6 +345,15 @@ const breadcrumbs = [
               captionHidden
               c={c}
             />
+            {lens.predicate === "hereditary" && (
+              <p class="small sub table-note">
+                載せているのは、出典で確かめられた親族と公職だけです。ほかに該当する親族や公職がないという意味ではありません。
+                {view.matched.some((m) =>
+                  get(personById, m.personId).hereditary.value?.relatives.some((r) => r.nameFromRecord),
+                ) &&
+                  "※：出典に親族の姓名がそろっていないため、出典にある続柄などの手がかりと公式の記録を合わせて、1人に決まることを確かめました。"}
+              </p>
+            )}
             {view.unknown.length > 0 && (
               <details class="unknown">
                 <summary>データなし（{view.unknown.length}人{view.tally.pending > 0 && `。うち準備中 ${view.tally.pending}人`}）</summary>
@@ -426,6 +436,9 @@ const breadcrumbs = [
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+  .table-note {
+    margin-top: 12px;
   }
   .unknown {
     margin-top: 20px;

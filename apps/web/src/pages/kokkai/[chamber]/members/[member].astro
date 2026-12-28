@@ -949,12 +949,13 @@ const breadcrumbs = [
                   ))}
                   {r.nameFromRecord && (
                     <span class="sub small name-note">
-                      出典に姓名がそろっていないため、続柄・役職・時期と、本人の姓・選挙区から、公式の記録で確かめました。
+                      出典に親族の姓名がそろっていないため、出典にある続柄などの手がかりと公式の記録を合わせて、1人に決まることを確かめました。
                     </span>
                   )}
                 </li>
               ))}
             </ul>
+            <p class="small sub">載せているのは、出典で確かめられた親族と公職だけです。ほかに該当する親族や公職がないという意味ではありません。</p>
             {person.hereditary.note && <p class="small sub">{person.hereditary.note}</p>}
             </>
           )

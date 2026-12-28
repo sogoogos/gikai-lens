@@ -2,6 +2,7 @@
 /**
  * 会派別の該当数バー。薄い帯が会派の人数、濃い帯が該当数（すべての会派で同じ尺度）。
  * 増減や良し悪しを表す色は使わない。
+ * 「該当」だけを載せるレンズ（世襲）では、会派どうしを比べられないので、色の見分けだけを出す（決定事項57）。
  */
 import type { ChamberView } from "../lib/chamber-view.ts";
 import { pendingPart, RATIO_HIDDEN_NOTE } from "../lib/format.ts";
@@ -18,7 +19,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
 ---
 
 <div>
-  <h2 class="card-title">{isAll ? "会派別の人数" : view.positiveOnly ? `会派別の、出典で確かめられた人数（${view.lens.label}）` : `会派別の該当数（${view.lens.label}）`}</h2>
+  <h2 class="card-title">{isAll ? "会派別の人数" : view.positiveOnly ? "会派の色" : `会派別の該当数（${view.lens.label}）`}</h2>
   <ul class="rows">
     {
       view.factions.map(({ faction, count, tally }) => (
@@ -28,7 +29,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
             <a href={urls.faction(faction)} class="name">
               {faction.shortName}
             </a>
-            <span class="value num">
+            {!view.positiveOnly && <span class="value num">
               {isAll ? (
                 <>
                   {count}
@@ -42,9 +43,9 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
                   </span>
                 </>
               )}
-            </span>
+            </span>}
           </div>
-          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+          {!view.positiveOnly && <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
             <rect x="0" y="0" width={w(count)} height="8" rx="2" class="track" />
             <rect
               x="0"
@@ -54,7 +55,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
               rx="2"
               class={`bar fill-${faction.colorToken}`}
             />
-          </svg>
+          </svg>}
         </li>
       ))
     }
@@ -69,7 +70,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
       !isAll && (
         <p class="small sub note">
           {view.positiveOnly
-            ? `全体：出典で確かめられた人 ${view.tally.matched}人 ／ データなし ${view.tally.unknown}人${pendingPart(view.tally.pending)}。確かめられた人だけの数なので、会派どうしの多い少ないは比べられません。割合も出していません。`
+            ? `全体：出典で確かめられた人 ${view.tally.matched}人 ／ データなし ${view.tally.unknown}人${pendingPart(view.tally.pending)}。確かめられた人だけの数で、会派どうしを比べられないため、会派別の人数と割合は出していません。`
             : `全体：該当 ${view.tally.matched}人 ／ 非該当 ${view.tally.notMatched}人 ／ データなし ${view.tally.unknown}人${pendingPart(view.tally.pending)}。${view.tally.pending > 0 ? `${RATIO_HIDDEN_NOTE}。` : "割合は「データなし」を除いた人数を分母にしています。"}`}
           {/* 準備中（#162）：総選挙のあと、議員個人のページができるまで判定できない人 */}
           {view.tally.pending > 0 && `「準備中」は、議員個人のページがまだなく、${view.lens.label}かを判定できない議員です（ページができしだい載せます）。`}
