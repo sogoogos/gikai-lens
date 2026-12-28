@@ -8,11 +8,12 @@ import type { Election } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
 import { ds, resolveSource } from "../lib/data.ts";
 import { shortName } from "../lib/elections.ts";
-import { NO_DATA } from "../lib/format.ts";
+import { formatDate, NO_DATA } from "../lib/format.ts";
 import { preliminaryNoteByRound } from "../lib/preliminary.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "../lib/turnout.ts";
 import { turnoutLine } from "../lib/turnout-line.ts";
 import { urls } from "../lib/urls.ts";
+import { VOTING_AGE_SOURCES, votingAgeChange } from "../lib/voting-age.ts";
 import Cite from "./Cite.astro";
 
 interface Props {
@@ -50,6 +51,7 @@ const preliminary = preliminaryNoteByRound(
     source: resolveSource(r.turnout.sourceId),
   })),
 );
+const ageChange = votingAgeChange(known.map((r) => r.election));
 const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election));
 ---
 
@@ -107,6 +109,23 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
       missing.length > 0 && `${missing.join("・")}は${NO_DATA}です。`
     }
   </p>
+
+  {
+    ageChange && (
+      <p class="small sub note">
+        {shortName(ageChange)}から、選挙権の年齢が20歳以上から18歳以上になりました。（出典：
+        {VOTING_AGE_SOURCES.map((s, i) => (
+          <>
+            {i > 0 && "、"}
+            <a href={s.url}>
+              {s.publisher}「{s.title}」
+            </a>
+          </>
+        ))}
+        。取得日 {formatDate(VOTING_AGE_SOURCES[0].retrievedAt)}）
+      </p>
+    )
+  }
 
   <details>
   <summary>都道府県ごとの投票率を見る</summary>

@@ -725,7 +725,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       ],
       ["electors", "有権者数", "投票日当日の有権者数", (r) => r.counts.electors],
       ["voters", "投票者数", "投票した人の数", (r) => r.counts.voters],
-      ["turnout", "投票率", "投票者数÷有権者数（%。小数第2位まで。末尾の0は付きません）", (r) => turnoutRate(r.counts)],
+      [
+        "turnout",
+        "投票率",
+        "投票者数÷有権者数（%。小数第2位まで。末尾の0は付きません）",
+        (r) => turnoutRate(r.counts),
+      ],
       [
         "url",
         "ページ",
