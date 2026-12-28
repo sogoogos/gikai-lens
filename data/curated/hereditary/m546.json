@@ -1,0 +1,33 @@
+{
+  "personId": "m546",
+  "name": "木村 義雄",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "木村 武千代",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/118915254X01520150424/8",
+          "title": "第189回国会 参議院 本会議 第15号（2015-04-24）木村義雄の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/110004339X00119830908/1",
+          "title": "第100回国会 衆議院 災害対策特別委員会 第1号（1983-09-08）木村武千代の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

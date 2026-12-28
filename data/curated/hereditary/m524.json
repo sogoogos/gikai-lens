@@ -1,0 +1,41 @@
+{
+  "personId": "m524",
+  "name": "尾辻 朋実",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "尾辻 秀久",
+      "offices": [
+        "参議院議員",
+        "厚生労働大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/122114324X00120260304/93",
+          "title": "第221回国会 参議院 国民生活・経済に関する調査会 第1号（2026-03-04）尾辻朋実の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121415254X00420241009/1",
+          "title": "第214回国会 参議院 本会議 第4号（2024-10-09）尾辻秀久の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html",
+          "title": "第88代 小泉 純一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

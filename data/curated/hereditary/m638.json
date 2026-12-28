@@ -1,0 +1,60 @@
+{
+  "personId": "m638",
+  "name": "羽田 次郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "羽田 孜",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121315007X00520240404/27",
+          "title": "第213回国会 参議院 農林水産委員会 第5号（2024-04-04）羽田次郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/080.html",
+          "title": "第80代 羽田 孜｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "兄",
+      "degree": 2,
+      "name": "羽田 雄一郎",
+      "offices": [
+        "国土交通大臣",
+        "国務大臣（海洋政策担当）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121914319X00420251204/30",
+          "title": "第219回国会 参議院 国土交通委員会 第4号（2025-12-04）羽田次郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html",
+          "title": "第95代 野田 佳彦｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
