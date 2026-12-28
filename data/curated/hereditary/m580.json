@@ -1,0 +1,49 @@
+{
+  "personId": "m580",
+  "name": "自見 はなこ",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "自見 庄三郎",
+      "offices": [
+        "郵政大臣",
+        "国務大臣（郵政改革担当、金融担当）",
+        "国務大臣（郵政民営化担当）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121215261X00720231208/89",
+          "title": "第212回国会 参議院 予算委員会 第7号（2023-12-08）自見はなこの発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html",
+          "title": "第94代 菅 直人｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html",
+          "title": "第95代 野田 佳彦｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

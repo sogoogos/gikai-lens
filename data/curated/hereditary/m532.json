@@ -1,0 +1,36 @@
+{
+  "personId": "m532",
+  "name": "片山 大介",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "片山 虎之助",
+      "offices": [
+        "郵政大臣",
+        "自治大臣",
+        "国務大臣（総務庁長官）",
+        "総務大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121014601X00220221101/112",
+          "title": "第210回国会 参議院 総務委員会 第2号（2022-11-01）片山大介の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/086.html",
+          "title": "第86代 森 喜朗｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

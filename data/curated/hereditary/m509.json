@@ -1,0 +1,41 @@
+{
+  "personId": "m509",
+  "name": "臼井 正一",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "臼井 日出男",
+      "offices": [
+        "国務大臣（防衛庁長官）",
+        "法務大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121115359X00620230519/9",
+          "title": "第211回国会 参議院 政府開発援助等及び沖縄・北方問題に関する特別委員会 第6号（2023-05-19）臼井正一の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/082.html",
+          "title": "第82代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html",
+          "title": "第84代 小渕 恵三｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

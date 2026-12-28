@@ -1,0 +1,33 @@
+{
+  "personId": "m593",
+  "name": "関口 昌一",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "関口 恵造",
+      "offices": [
+        "参議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://sekiguchi-masakazu.com/?page_id=39",
+          "title": "プロフィール",
+          "publisher": "関口昌一 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/111815262X00119900524/92",
+          "title": "第118回国会 参議院 予算委員会公聴会 第1号（1990-05-24）関口恵造の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

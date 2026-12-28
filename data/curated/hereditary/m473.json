@@ -1,0 +1,67 @@
+{
+  "personId": "m473",
+  "name": "阿達 雅志",
+  "relatives": [
+    {
+      "relation": "義父",
+      "degree": 1,
+      "name": "佐藤 信二",
+      "offices": [
+        "運輸大臣",
+        "通商産業大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.adachi-masashi.com/",
+          "title": "トップページ（プロフィール）",
+          "publisher": "阿達雅志 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/074.html",
+          "title": "第74代 竹下 登｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "義祖父",
+      "degree": 2,
+      "name": "佐藤 栄作",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.adachi-masashi.com/",
+          "title": "トップページ（プロフィール）",
+          "publisher": "阿達雅志 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/061.html",
+          "title": "第61代 佐藤 榮作｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
