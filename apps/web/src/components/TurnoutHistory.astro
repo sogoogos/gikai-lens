@@ -1,0 +1,243 @@
+---
+/**
+ * 回ごとの投票率（決定事項58）：全国の折れ線と、都道府県ごとの表。
+ * 並びは都道府県コードの順だけで、順位・増減・色の濃淡は付けない
+ */
+import { turnoutRate } from "@gikai-lens/core";
+import type { Election } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { ds, resolveSource } from "../lib/data.ts";
+import { shortName } from "../lib/elections.ts";
+import { NO_DATA } from "../lib/format.ts";
+import { preliminaryNoteByRound } from "../lib/preliminary.ts";
+import { formatTurnout, turnoutKindLabel, turnoutOf } from "../lib/turnout.ts";
+import { turnoutLine } from "../lib/turnout-line.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  chamberName: string;
+  kindName: string;
+  /** 古い順 */
+  elections: Election[];
+  c: Citations;
+}
+const { chamberName, kindName, elections, c } = Astro.props;
+const rounds = elections.map((election) => ({ election, turnout: turnoutOf(election) }));
+const known = rounds.flatMap((r) => (r.turnout ? [{ ...r, turnout: r.turnout }] : []));
+const label = known[0] ? turnoutKindLabel(known[0].turnout) : "";
+const year = (d: string) => `${d.slice(0, 4)}年`;
+
+const W = 360;
+const H = 190;
+const box = { left: 52, right: W - 26, top: 14, bottom: H - 40 };
+const { points, path } = turnoutLine(
+  rounds.map((r) => (r.turnout ? turnoutRate(r.turnout.national) : null)),
+  box,
+);
+const gridY = (v: number) => box.bottom - ((box.bottom - box.top) * v) / 100;
+const x = (i: number) =>
+  rounds.length > 1
+    ? box.left + ((box.right - box.left) * i) / (rounds.length - 1)
+    : (box.left + box.right) / 2;
+
+const byPref = known.map(
+  (r) => new Map(r.turnout.prefectures.map((p) => [p.prefCode, p.counts] as const)),
+);
+const preliminary = preliminaryNoteByRound(
+  "有権者数と投票者数",
+  known.map((r) => ({
+    round: shortName(r.election),
+    source: resolveSource(r.turnout.sourceId),
+  })),
+);
+const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election));
+---
+
+<section class="card" id="turnout" aria-labelledby="turnout-h">
+  <h2 id="turnout-h" class="card-title">投票率</h2>
+  <p class="small sub">
+    {kindName}の{label}の投票率（投票者数÷当日の有権者数）です。総務省の有権者数と投票者数から計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
+  </p>
+  <h3 class="sub-h" id="turnout-chart-h">全国の投票率</h3>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    class="line"
+    role="img"
+    aria-label={`全国の投票率（${label}）：${known.map((r) => `${shortName(r.election)} ${formatTurnout(r.turnout.national)}`).join("、")}`}
+  >
+    {
+      [0, 50, 100].map((v) => (
+        <>
+          <line x1={box.left - 14} x2={W - 6} y1={gridY(v)} y2={gridY(v)} class="grid" />
+          <text x={box.left - 20} y={gridY(v) + 4} text-anchor="end">
+            {v}%
+          </text>
+        </>
+      ))
+    }
+    <path d={path} class="path" />
+    {
+      points.map(
+        (p, i) =>
+          p && (
+            <>
+              <circle cx={p.x} cy={p.y} r="4" class="dot" />
+              <text x={p.x} y={p.y - 10} text-anchor="middle" class="value">
+                {turnoutRate((rounds[i]?.turnout as NonNullable<(typeof rounds)[number]["turnout"]>).national).toFixed(2)}
+              </text>
+            </>
+          ),
+      )
+    }
+    {
+      rounds.map((r, i) => (
+        <>
+          <text x={x(i)} y={H - 22} text-anchor="middle">
+            {shortName(r.election)}
+          </text>
+          <text x={x(i)} y={H - 8} text-anchor="middle">
+            {r.election.date.slice(0, 4)}
+          </text>
+        </>
+      ))
+    }
+  </svg>
+  <p class="small sub note">
+    {preliminary}縦は0〜100%、横は回の順（等間隔）です。{
+      missing.length > 0 && `${missing.join("・")}は${NO_DATA}です。`
+    }
+  </p>
+
+  <details>
+  <summary>都道府県ごとの投票率を見る</summary>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="都道府県ごとの投票率（%）">
+    <table class="data turnout">
+      <caption class="visually-hidden">
+        {chamberName}の{kindName}の都道府県ごとの投票率（行：都道府県、列：回）
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">都道府県</th>
+          {
+            known.map((r) => (
+              <th scope="col">
+                <a href={`${urls.election(r.election)}#turnout`}>{shortName(r.election)}</a>
+                <span class="year sub">
+                  {year(r.election.date)}
+                  <Cite c={c} sourceId={r.turnout.sourceId} />
+                </span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="all">
+          <th scope="row">全国</th>
+          {known.map((r) => <td>{turnoutRate(r.turnout.national).toFixed(2)}</td>)}
+        </tr>
+        {
+          ds.prefectures.map((p) => (
+            <tr>
+              <th scope="row">{p.name}</th>
+              {byPref.map((m) => {
+                const counts = m.get(p.code);
+                return <td>{counts ? turnoutRate(counts).toFixed(2) : NO_DATA}</td>;
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="small sub note">数の単位は%です。都道府県は、北から順の決まった並び（都道府県コードの順）です。回ごとの有権者数と投票者数は、各回のページにあります。</p>
+  </details>
+</section>
+
+<style>
+  .sub-h {
+    font-size: 14px;
+    margin: 16px 0 8px;
+  }
+  .line {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+  }
+  .line text {
+    font-size: 11px;
+    fill: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+  .line .value {
+    fill: var(--text);
+    font-weight: 700;
+  }
+  .grid {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .dot {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  .turnout thead th,
+  .turnout td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .turnout thead th:first-child {
+    text-align: left;
+  }
+  .turnout tbody th {
+    color: var(--text);
+    font-size: 13px;
+  }
+  .turnout th,
+  .turnout td {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .turnout .all th,
+  .turnout .all td {
+    font-weight: 700;
+  }
+  .year {
+    display: block;
+    font-weight: 400;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--link);
+  }
+  /* 狭い画面でも、7回分が横に動かさずに見えるように詰める */
+  @media (max-width: 600px) {
+    .turnout th,
+    .turnout td {
+      padding-left: 2px;
+      padding-right: 2px;
+      font-size: 11px;
+    }
+    .turnout td {
+      font-size: 12px;
+    }
+    .turnout .year {
+      white-space: normal;
+    }
+  }
+</style>

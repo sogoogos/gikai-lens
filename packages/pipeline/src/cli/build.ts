@@ -711,6 +711,15 @@ for (const e of el.elections) {
   );
 }
 for (const s of el.skipped) console.log(`  取り込まない：${s}`);
+// 投票率のもとの数（決定事項58）。前回のデータにあった回が読めなければ、黙って消さずに止める
+console.log(`  投票率のもとの数：${el.turnout.length}回分`);
+for (const m of el.turnoutMissing) {
+  reviewNotes.push(`投票率のもとの数を読めなかった（党派別の結果は載せている）：${m}`);
+  console.log(`  ！ 投票率のもとの数を読めない：${m}`);
+}
+for (const t of prevDs?.electionTurnout ?? [])
+  if (!el.turnout.some((x) => x.electionId === t.electionId))
+    problems.push(`${t.electionId}：前回のデータにある投票率のもとの数を読めない`);
 
 // 7a. 衆議院の解散（衆議院の国会会期一覧。決定事項47）。総選挙は、前回のデータに載せた回と比べる
 //     （新しい総選挙の結果は、総選挙のあとに議員を切り替える晩に載せるので、それまでは解散中のまま）
@@ -1166,6 +1175,7 @@ const assembled = assembleKokkaiDataset({
   elections: {
     elections: el.elections,
     electionResults: el.electionResults,
+    electionTurnout: el.turnout,
     candidateResults,
   },
   members: {

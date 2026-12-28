@@ -7,6 +7,7 @@ import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import SourceList from "../../../../components/SourceList.astro";
+import TurnoutRound from "../../../../components/TurnoutRound.astro";
 import { Citations } from "../../../../lib/citations.ts";
 import {
   assemblyById,
@@ -25,6 +26,7 @@ import {
 } from "../../../../lib/elections.ts";
 import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
 import { preliminaryNote } from "../../../../lib/preliminary.ts";
+import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -44,6 +46,7 @@ const all = electionsOf(chamber);
 const i = all.findIndex((e) => e.id === election.id);
 const prev = all[i - 1];
 const next = all[i + 1];
+const turnout = turnoutOf(election);
 
 // 出典：当選人数の表、区分ごとの得票数の表、選挙の一覧
 const seatSourceIds = [...new Set(results.map((r) => r.elected.sourceId))];
@@ -51,6 +54,7 @@ const voteSourceId = (kind: DistrictKind) => results.find((r) => r.kind === kind
 const c = new Citations()
   .add(...seatSourceIds)
   .add(...kinds.map((k) => voteSourceId(k.kind)))
+  .add(turnout?.sourceId)
   .add(election.sourceId);
 
 /** 速報結果によるときの注記（#106） */
@@ -93,7 +97,7 @@ const fmtVotes = (n: number) =>
 <EntityPage
   share
   title={`${election.name}（${date}）の党派別の当選者数・得票数｜議会レンズ`}
-  description={`${election.name}（${date}執行）の結果。当選者${view.total.total}人（${byKindText}）の党派別の内訳、男女・新前元別の人数、党派別の得票数。`}
+  description={`${election.name}（${date}執行）の結果。当選者${view.total.total}人（${byKindText}）の党派別の内訳、男女・新前元別の人数、党派別の得票数${turnout ? "、都道府県ごとの投票率" : ""}。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -306,6 +310,8 @@ const fmtVotes = (n: number) =>
       )
     }
   </section>
+
+  {turnout && <TurnoutRound electionName={election.name} turnout={turnout} c={c} />}
 
   <ElectionNotes
     chamber={chamber}

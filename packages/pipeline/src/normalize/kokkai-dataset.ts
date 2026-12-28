@@ -135,7 +135,7 @@ export function sameContent(a: Source, b: Source): boolean {
 export function manifestDescription(args: {
   /** ほかの国会議員関係政治団体を議員ページに出しているか（決定事項52） */
   relatedFundsShown?: boolean;
-  elections?: Partial<Pick<Dataset, "candidateResults">>;
+  elections?: Partial<Pick<Dataset, "candidateResults" | "electionTurnout">>;
   members?: {
     memberships: Membership[];
     speechStats?: SpeechStats[];
@@ -155,6 +155,7 @@ export function manifestDescription(args: {
   const items = [
     "国会の院・都道府県・選挙区・郵便番号",
     "選挙の党派別の結果",
+    ...((args.elections?.electionTurnout ?? []).length > 0 ? ["選挙の投票率のもとの数"] : []),
     ...((args.elections?.candidateResults ?? []).length > 0
       ? ["衆議院議員総選挙の候補者ごとの結果"]
       : []),
@@ -191,7 +192,7 @@ export function assembleKokkaiDataset(args: {
   chambers: Chamber[];
   districts: KokkaiDistricts;
   elections?: Pick<Dataset, "elections" | "electionResults"> &
-    Partial<Pick<Dataset, "candidateResults">>;
+    Partial<Pick<Dataset, "candidateResults" | "electionTurnout">>;
   members?: {
     /** 発番済みの人の ID の最大の番号 */
     lastPersonNumber: number;
@@ -239,6 +240,7 @@ export function assembleKokkaiDataset(args: {
     partyMemberships: args.members?.partyMemberships ?? [],
     elections: args.elections?.elections ?? [],
     electionResults: args.elections?.electionResults ?? [],
+    electionTurnout: args.elections?.electionTurnout ?? [],
     candidateResults: args.elections?.candidateResults ?? [],
     lenses: args.members
       ? kokkaiLenses(
