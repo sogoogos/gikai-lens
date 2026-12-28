@@ -157,9 +157,12 @@ const label = isAll
         <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat fill-c1" /></svg>該当（会派の色）
         </li>
-        <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>非該当
-        </li>
+        {/* 「該当」だけを載せるレンズ（世襲）には、非該当の席がない。凡例にあると、色のない席が「世襲ではない」と読める */}
+        {!view.positiveOnly && (
+          <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>非該当
+          </li>
+        )}
         <li data-needs-js={showStates || undefined} hidden={showStates || undefined}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>データなし{pendingShown && "・準備中"}
         </li>

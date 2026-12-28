@@ -23,6 +23,12 @@ describe("世襲の登録とページの更新日", () => {
   it("準備中のあいだは、登録してもどのページの更新日も進めない", () => {
     expect(changed(true)).toEqual([]);
   });
+  it("準備中を外すと、登録のない議員のページも「データなし」に変わるので、更新日を進める", () => {
+    const before = pageDataEntries(dataset({ pending: true, registered: false }), refDate);
+    const after = pageDataEntries(dataset({ pending: false, registered: false }), refDate);
+    for (const [k, v] of after)
+      if (k.startsWith("member:")) expect(canonicalJson(v)).not.toBe(canonicalJson(before.get(k)));
+  });
   it("準備中でなければ、登録した議員のページの更新日を進める", () => {
     expect(changed(false).some(([k]) => k.startsWith("member:"))).toBe(true);
   });

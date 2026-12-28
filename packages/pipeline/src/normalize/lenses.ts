@@ -5,14 +5,10 @@
 import type { Lens, LensPredicate } from "@gikai-lens/schema";
 
 /**
- * 実データで「準備中」にするレンズと、その理由（決定事項28）。
- * 世襲は議員ごとに出典を調べている途中で、登録した人数が世襲の議員の数に見えるため、
- * 調べ方を決めて、いまの議員全員を調べ終えるまで出さない。調べ終えたらここから外す
+ * 実データで「準備中」にするレンズと、その理由（画面にそのまま出す）。いまはない。
+ * 世襲は、両院の全員に同じ手順の調べを済ませたので外した（決定事項28・57）
  */
-export const PENDING_LENSES: Partial<Record<LensPredicate, string>> = {
-  hereditary:
-    "議員ごとに出典を調べている途中です。調べ終えるまで、該当する議員と人数は出していません。",
-};
+export const PENDING_LENSES: Partial<Record<LensPredicate, string>> = {};
 
 export function kokkaiLenses(
   chamberIds: string[],
@@ -35,7 +31,7 @@ export function kokkaiLenses(
       predicate: "hereditary",
       label: "世襲",
       definition:
-        "本人の3親等以内の血族・姻族に、国会議員・首長（知事・市区町村長）・閣僚の経験者がいる議員。出典で確認できたものに限ります。",
+        "本人が初めて国会議員に当選するより前に、国会議員・首長（知事・市区町村長）・閣僚に就いていた親族（3親等以内の血族・姻族）がいる議員。出典で確認できたものに限ります。",
       order: 1,
     },
     {

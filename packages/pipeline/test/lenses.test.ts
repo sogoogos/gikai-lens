@@ -19,9 +19,8 @@ describe("議場レンズの準備中（決定事項28）", () => {
     expect(generateSampleDataset().lenses.some((l) => l.pending)).toBe(false);
   });
 
-  it("実データでは、世襲を調べ終えるまで準備中にする。「すべて」は準備中にしない", () => {
-    expect(Object.keys(PENDING_LENSES)).toEqual(["hereditary"]);
-    expect(PENDING_LENSES.all).toBeUndefined();
+  it("実データで準備中のレンズは、いまはない（世襲は決定事項57で外した）", () => {
+    expect(Object.keys(PENDING_LENSES)).toEqual([]);
   });
 
   it("「すべて」のレンズを準備中にすると、参照整合性のエラーにする", () => {

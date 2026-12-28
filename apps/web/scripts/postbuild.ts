@@ -318,6 +318,13 @@ for (const chamber of data.chambers) {
             view.official &&
               !isAll &&
               h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, "（会派別の公表数）"),
+            // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
+            view.positiveOnly &&
+              h(
+                "div",
+                { fontSize: 32, color: C.sub, lineHeight: 1.35 },
+                `（ほかの${view.tally.unknown}人はデータなし）`,
+              ),
           ),
           seatChartImage(view, 506),
         ),

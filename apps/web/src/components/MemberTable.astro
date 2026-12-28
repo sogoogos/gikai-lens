@@ -33,7 +33,10 @@ function extraCell(m: Membership): string {
     case "hereditary":
       return (
         p.hereditary.value?.relatives
-          .map((r) => `${r.relation}：${r.name}（${r.offices.join("・")}）`)
+          .map(
+            (r) =>
+              `${r.relation}：${r.name}${r.nameFromRecord ? "※" : ""}（${r.offices.join("・")}）`,
+          )
           .join("、") || NO_DATA
       );
     case "ex-bureaucrat":

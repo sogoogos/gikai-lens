@@ -93,6 +93,10 @@
               "additionalProperties": false
             }
           },
+          "nameFromRecord": {
+            "type": "boolean",
+            "const": true
+          },
           "officeSources": {
             "minItems": 1,
             "type": "array",

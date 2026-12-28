@@ -28,6 +28,11 @@ export const CuratedRelative = z.strictObject({
   offices: z.array(z.string().min(1)).min(1),
   /** 親族関係が書かれた出典（本人が公表している記述など） */
   relationshipSources: z.array(CuratedSource).min(1),
+  /**
+   * 親族関係の出典に親族の姓名がそろっていないとき true。続柄・役職・時期と、本人の姓・選挙区から、
+   * 公式の記録で1人に決めたことを画面に書く（決定事項57）
+   */
+  nameFromRecord: z.literal(true).optional(),
   /** 親族の公職が書かれた出典（公式の記録） */
   officeSources: z.array(CuratedSource).min(1),
 });
