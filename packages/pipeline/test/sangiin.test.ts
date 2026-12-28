@@ -675,16 +675,42 @@ describe("参議院の議員を組み立てる", () => {
       name,
     });
     /** 1人目（m466）は、前の晩まで「前党」にいて、いまは「架空党・無所属の会」 */
-    const run = (profileFaction: string, ended: string[] = ["前党"]) =>
-      buildSangiinMembers({
-        ...input({
-          profiles: {
-            "9000001": (profiles["9000001"] ?? "").replace(
-              /(所属会派<\/dt><dd>)[^<]*/,
-              `$1${profileFaction}`,
-            ),
+    const run = (profileFaction: string, ended: string[] = ["前党"], from = "sangiin-mae") => {
+      const base = input({
+        profiles: {
+          "9000001": (profiles["9000001"] ?? "").replace(
+            /(所属会派<\/dt><dd>)[^<]*/,
+            `$1${profileFaction}`,
+          ),
+        },
+      });
+      // いまもある会派「今党」（いまの議員は0人）
+      const counts = base.factionCounts.parsed;
+      const zero = { pr: 0, district: 0, total: 0 };
+      return buildSangiinMembers({
+        ...base,
+        factionNames: {
+          ...base.factionNames,
+          parsed: [...base.factionNames.parsed, { name: "今党", shortName: "今" }],
+        },
+        factionCounts: {
+          ...base.factionCounts,
+          parsed: {
+            ...counts,
+            factions: [
+              ...counts.factions,
+              {
+                name: "今党",
+                members: 0,
+                women: 0,
+                byTerm: Object.fromEntries(
+                  Object.keys(counts.factions[0]?.byTerm ?? {}).map((t) => [t, zero]),
+                ),
+              },
+            ],
           },
-        }),
+        },
+        factionSlugs: { ...base.factionSlugs, 今党: "ima" },
         endedFactions: new Set(ended),
         prev: {
           lastPersonNumber: first.lastPersonNumber,
@@ -693,19 +719,35 @@ describe("参議院の議員を組み立てる", () => {
             m.personId === "m466"
               ? {
                   ...m,
-                  affiliations: m.affiliations.map((a) => ({
-                    ...a,
-                    value: a.value ? { ...a.value, factionId: "sangiin-mae" } : null,
+                  affiliations: m.affiliations.map((x) => ({
+                    ...x,
+                    value: x.value ? { ...x.value, factionId: from } : null,
                   })),
                 }
               : m,
           ),
-          factions: [...first.factions, past("sangiin-mae", "前党")],
+          factions: [
+            ...first.factions,
+            past("sangiin-ima", "今党"),
+            ...(from === "sangiin-mae" ? [past("sangiin-mae", "前党")] : []),
+          ],
           sources: first.sources,
         },
       });
+    };
     for (const name of ["前党", "各派に属しない議員"]) {
       const b = run(name);
+      expect(b.problems).toEqual([]);
+      expect(b.memberships[0]?.affiliations.at(-1)?.value?.factionId).toBe("sangiin-kaku");
+      expect(b.notes).toContainEqual(expect.stringContaining(`（m466）「${name}」`));
+    }
+    // いまもある会派から移った議員、会派に属していなかった議員（紹介ページには略称で書かれることもある）
+    for (const [from, name] of [
+      ["sangiin-ima", "今党"],
+      ["sangiin-independent", "各派に属しない議員"],
+      ["sangiin-independent", "無所属"],
+    ] as const) {
+      const b = run(name, [], from);
       expect(b.problems).toEqual([]);
       expect(b.memberships[0]?.affiliations.at(-1)?.value?.factionId).toBe("sangiin-kaku");
       expect(b.notes).toContainEqual(expect.stringContaining(`（m466）「${name}」`));

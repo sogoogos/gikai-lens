@@ -377,20 +377,18 @@ export function buildSangiinMembers(input: SangiinMembersInput): SangiinMembers 
     [...(input.endedFactions ?? [])].filter((n) => !factions.some((f) => f.name === n)),
   );
   /**
-   * その議員の前の会派の名前か（決定事項56）。前の会派は、いまもあるか、なくなったと登録してあるものだけ。
-   * 前の会派がなくなっていれば、次の会派に入るまでの「各派に属しない議員」も認める
+   * その議員の前の会派の名前か（決定事項56）。いまの在職のあいだに所属した会派で、いまもあるか、
+   * なくなったと登録してあるものだけ。前の会派がなくなっていれば、次の会派に入るまでの
+   * 「各派に属しない議員」も認める。「各派に属しない議員」は、紹介ページに略称（無所属）で書かれることもある
    */
-  const isPastFaction = (personId: string, name: string): boolean => {
+  const isPastFaction = (personId: string, written: string): boolean => {
+    const name = written === shortOf.get(NON_FACTION) ? NON_FACTION : written;
     const past = (
       input.prev.memberships.find(
         (x) => x.personId === personId && x.chamberId === chamberId && x.to === null,
       )?.affiliations ?? []
     ).flatMap((a) => input.prev.factions.find((f) => f.id === a.value?.factionId)?.name ?? []);
-    if (
-      past.some((n) => ended.has(n)) &&
-      (name === NON_FACTION || name === shortOf.get(NON_FACTION))
-    )
-      return true;
+    if (name === NON_FACTION && past.some((n) => ended.has(n))) return true;
     return past.includes(name) && (ended.has(name) || factions.some((f) => f.name === name));
   };
   /** 紹介ページの会派の欄が前の会派のままの議員（所属は議員一覧のほうを使う） */
