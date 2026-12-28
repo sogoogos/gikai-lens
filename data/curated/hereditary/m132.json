@@ -1,0 +1,33 @@
+{
+  "personId": "m132",
+  "name": "河野 正美",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "河野 正",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/118504260X01020131127/171",
+          "title": "第185回国会 衆議院 厚生労働委員会 第10号（2013-11-27）河野正美の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/110704410X00919861120/34",
+          "title": "第107回国会 衆議院 社会労働委員会 第9号（1986-11-20）河野正の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

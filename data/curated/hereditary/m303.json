@@ -70,6 +70,32 @@
           "licenseId": "pdl-1.0"
         }
       ]
+    },
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "中山 福藏",
+      "offices": [
+        "参議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://iloveosaka.jp/episode/",
+          "title": "エピソード",
+          "publisher": "中山泰秀 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/105815206X01619680511/26",
+          "title": "第58回国会 参議院 法務委員会 第16号（1968-05-11）中山福藏の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
     }
   ],
   "checkedAt": "2026-12-28"

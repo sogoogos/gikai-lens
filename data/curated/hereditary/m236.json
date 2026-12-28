@@ -1,0 +1,33 @@
+{
+  "personId": "m236",
+  "name": "高橋 祐介",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "原田 與作",
+      "offices": [
+        "札幌市長"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.2ku-takahashi.net/profile/",
+          "title": "プロフィール",
+          "publisher": "髙橋ゆうすけ 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/105104607X01219660531/6",
+          "title": "第51回国会 衆議院 体育振興に関する特別委員会 第12号（1966-05-31）原田與作の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

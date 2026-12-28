@@ -1,0 +1,33 @@
+{
+  "personId": "m405",
+  "name": "宮路 拓馬",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "宮路 和明",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119605273X00120180223/79",
+          "title": "第196回国会 衆議院 予算委員会第八分科会 第1号（2018-02-23）宮路拓馬の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/118704292X00120141021/1",
+          "title": "第187回国会 衆議院 国家基本政策委員会 第1号（2014-10-21）宮路和明の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
