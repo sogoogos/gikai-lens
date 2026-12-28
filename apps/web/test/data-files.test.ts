@@ -430,7 +430,14 @@ describe("CSV と JSON", () => {
 describe("利用条件", () => {
   it("配ってよいと確かめていない出典は、止める", () => {
     expect(licenseTerms("pdl-1.0").name).toContain("公共データ利用規約");
-    for (const id of ["member-site", "party-site", "prefecture", "other"] as const)
+    for (const id of [
+      "member-site",
+      "party-site",
+      "prefecture",
+      "municipality",
+      "interview",
+      "other",
+    ] as const)
       expect(() => licenseTerms(id)).toThrow("確かめていない利用条件");
   });
 

@@ -1,0 +1,33 @@
+{
+  "personId": "m141",
+  "name": "岸 信千世",
+  "relatives": [
+    {
+      "relation": "伯父",
+      "degree": 3,
+      "name": "安倍 晋三",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://bunshun.jp/articles/-/56436?page=2",
+          "title": "岸信千世氏への取材記事（2ページ目）",
+          "publisher": "文春オンライン",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "interview"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/090.html",
+          "title": "第90代 安倍 晋三｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
