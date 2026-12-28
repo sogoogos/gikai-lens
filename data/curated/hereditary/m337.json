@@ -1,0 +1,33 @@
+{
+  "personId": "m337",
+  "name": "浜田 靖一",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "浜田 幸一",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://bunshun.jp/articles/-/80397",
+          "title": "浜田靖一氏への取材記事",
+          "publisher": "文春オンライン",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "interview"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/112005261X00519910204/260",
+          "title": "第120回国会 衆議院 予算委員会 第5号（1991-02-04）浜田幸一の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
