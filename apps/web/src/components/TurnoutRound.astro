@@ -120,4 +120,15 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
     padding-top: 6px;
     padding-bottom: 6px;
   }
+  /* 狭い画面でも、4列が横に動かさずに見えるように詰める */
+  @media (max-width: 480px) {
+    .turnout th,
+    .turnout td {
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+    .turnout td {
+      font-size: 13px;
+    }
+  }
 </style>
