@@ -1,0 +1,33 @@
+{
+  "personId": "m424",
+  "name": "保岡 宏武",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "保岡 興治",
+      "offices": [
+        "法務大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.yasuoka.info/profile",
+          "title": "プロフィール",
+          "publisher": "やすおか宏武 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/086.html",
+          "title": "第86代 森 喜朗｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

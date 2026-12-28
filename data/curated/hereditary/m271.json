@@ -1,0 +1,33 @@
+{
+  "personId": "m271",
+  "name": "寺田 稔",
+  "relatives": [
+    {
+      "relation": "義祖父",
+      "degree": 2,
+      "name": "池田 勇人",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/116204319X01820050518/40",
+          "title": "第162回国会 衆議院 国土交通委員会 第18号（2005-05-18）寺田稔の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/058.html",
+          "title": "第58代 池田 勇人｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

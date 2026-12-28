@@ -1,7 +1,10 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Person } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
 import {
   applyCuratedHereditary,
+  readCuratedHereditary,
   SPECIAL_WARDS,
   SPECIAL_WARDS_WITH_TOKYO,
 } from "../src/curated/hereditary.ts";
@@ -215,5 +218,17 @@ describe("世襲の登録：公職と続柄の確かめ（#46）", () => {
     expect(problems({ relation: "甥", degree: 2 })).toEqual([
       expect.stringContaining("続柄「甥」は3親等"),
     ]);
+  });
+
+  it("登録してあるファイル（data/curated/hereditary/）は、いまのデータに問題なく反映できる", async () => {
+    const data = join(import.meta.dirname, "../../../data");
+    const dir = join(data, "normalized/people");
+    const people = readdirSync(dir)
+      .filter((f) => /^m\d+\.json$/.test(f))
+      .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Person);
+    const files = await readCuratedHereditary(join(data, "curated/hereditary"));
+    const r = applyCuratedHereditary(people, files);
+    expect(r.problems).toEqual([]);
+    expect(r.applied).toBe(files.length);
   });
 });

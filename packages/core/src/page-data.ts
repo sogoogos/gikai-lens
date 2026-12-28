@@ -1,4 +1,4 @@
-import type { Dataset } from "@gikai-lens/schema";
+import type { Dataset, Person } from "@gikai-lens/schema";
 import {
   changesOfCommittee,
   changesOfFaction,
@@ -17,6 +17,13 @@ import { fundsOverview } from "./funds-overview.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 import { type MemberRelatedFunds, relatedFundsByPerson } from "./related-funds.ts";
 
+/** 世襲の登録を反映する前の値（登録のない議員は、このまま「データなし」） */
+export const unregisteredHereditary = (sourceId: string): Person["hereditary"] => ({
+  value: null,
+  sourceId,
+  note: "出典で確かめたものだけを載せる（まだ登録していない）",
+});
+
 /**
  * ページごとに「そのページが表示するデータ」を取り出す。
  * パイプラインがこれをハッシュし、変わったときだけ page-lastmod.json の更新日を進める
@@ -32,6 +39,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   const chamberById = new Map(ds.chambers.map((c) => [c.id, c]));
   const fundsCtx = fundsContext(ds, refDate);
   const relatedOf = relatedFundsByPerson(ds, fundsCtx.year);
+  // 世襲が「準備中」のあいだは、登録しても画面は変わらないので、登録を反映する前の値にする
+  // （登録した晩に、見た目の変わらないページの更新日を進めない）
+  const hereditaryPending = ds.lenses.some((l) => l.predicate === "hereditary" && l.pending);
   for (const chamber of ds.chambers) {
     // 政治資金の全体のまとめ（決定事項48）。出さない院・準備中は、ページがない
     const overview = fundsOverview(ds, fundsCtx, chamber, refDate);
@@ -53,7 +63,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           nameKana: p?.nameKana,
           birthDate: p?.birthDate,
           gender: p?.gender,
-          hereditary: p?.hereditary.value?.hasRelative ?? null,
+          hereditary: hereditaryPending ? null : (p?.hereditary.value?.hasRelative ?? null),
           exBureaucrat: p?.exBureaucrat.value?.isExBureaucrat ?? null,
         };
       }),
@@ -157,7 +167,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     );
     const roles = ds.roles.filter((r) => r.personId === person.id);
     out.set(`member:${person.id}`, {
-      person,
+      person: hereditaryPending
+        ? { ...person, hereditary: unregisteredHereditary(person.gender.sourceId) }
+        : person,
       memberships,
       // 政党の欄に出すもの（決定事項33）。政党を取り込む前は入れない（ページの更新日を進めない）
       ...partyPageData(ds, person.id, memberships),

@@ -1,0 +1,33 @@
+{
+  "personId": "m213",
+  "name": "鈴木 俊一",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "鈴木 善幸",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119605254X02020180419/5",
+          "title": "第196回国会 衆議院 本会議 第20号（2018-04-19）鈴木俊一の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/070.html",
+          "title": "第70代 鈴木 善幸｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

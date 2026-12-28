@@ -1,0 +1,49 @@
+{
+  "personId": "m78",
+  "name": "江藤 拓",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "江藤 隆美",
+      "offices": [
+        "建設大臣",
+        "運輸大臣",
+        "国務大臣（総務庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119204011X00320161017/6",
+          "title": "第192回国会 衆議院 環太平洋パートナーシップ協定等に関する特別委員会 第3号（2016-10-17）江藤拓の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/072.html",
+          "title": "第72代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/076.html",
+          "title": "第76代 海部 俊樹｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/081.html",
+          "title": "第81代 村山 富市｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

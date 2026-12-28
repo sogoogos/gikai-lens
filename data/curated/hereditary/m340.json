@@ -1,0 +1,41 @@
+{
+  "personId": "m340",
+  "name": "林 芳正",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "林 義郎",
+      "offices": [
+        "厚生大臣",
+        "大蔵大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121105261X00520230202/237",
+          "title": "第211回国会 衆議院 予算委員会 第5号（2023-02-02）林芳正の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/071.html",
+          "title": "第71代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/078.html",
+          "title": "第78代 宮澤 喜一｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
