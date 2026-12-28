@@ -26,7 +26,6 @@ const { chamberName, kindName, elections, c } = Astro.props;
 const rounds = elections.map((election) => ({ election, turnout: turnoutOf(election) }));
 const known = rounds.flatMap((r) => (r.turnout ? [{ ...r, turnout: r.turnout }] : []));
 const label = known[0] ? turnoutKindLabel(known[0].turnout) : "";
-const year = (d: string) => `${d.slice(0, 4)}年`;
 
 const W = 360;
 const H = 190;
@@ -124,7 +123,7 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
               <th scope="col">
                 <a href={`${urls.election(r.election)}#turnout`}>{shortName(r.election)}</a>
                 <span class="year sub">
-                  {year(r.election.date)}
+                  {r.election.date.slice(0, 4)}
                   <Cite c={c} sourceId={r.turnout.sourceId} />
                 </span>
               </th>
@@ -151,7 +150,7 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
       </tbody>
     </table>
   </div>
-  <p class="small sub note">数の単位は%です。都道府県は、北から順の決まった並び（都道府県コードの順）です。回ごとの有権者数と投票者数は、各回のページにあります。</p>
+  <p class="small sub note">数の単位は%、見出しの4けたの数は選挙の年です。都道府県は、北から順の決まった並び（都道府県コードの順）です。回ごとの有権者数と投票者数は、各回のページにあります。</p>
   </details>
 </section>
 
@@ -233,11 +232,12 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
       padding-right: 2px;
       font-size: 11px;
     }
-    .turnout td {
-      font-size: 12px;
+    .turnout thead th {
+      font-size: 10px;
     }
-    .turnout .year {
-      white-space: normal;
+    /* 年の下の行に、出典の番号を置く */
+    .turnout .year :global(sup) {
+      display: block;
     }
   }
 </style>
