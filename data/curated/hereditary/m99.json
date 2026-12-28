@@ -1,0 +1,51 @@
+{
+  "personId": "m99",
+  "name": "小里 泰弘",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "小里 貞利",
+      "offices": [
+        "労働大臣",
+        "国務大臣（北海道開発庁長官）",
+        "国務大臣（沖縄開発庁長官）",
+        "国務大臣",
+        "国務大臣（総務庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.ozato-yasuhiro.jp/profile/",
+          "title": "プロフィール",
+          "publisher": "小里泰弘 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/077.html",
+          "title": "第77代 海部 俊樹｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/081.html",
+          "title": "第81代 村山 富市｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

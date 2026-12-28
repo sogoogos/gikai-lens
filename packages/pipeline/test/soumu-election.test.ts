@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildPartyResults } from "../src/normalize/elections.ts";
+import { buildPartyResults, electionTurnout } from "../src/normalize/elections.ts";
+import { PREFECTURES } from "../src/sources/koshoku/tables.ts";
 import {
   countCell,
   electionDate,
@@ -7,9 +8,11 @@ import {
   pageLinks,
   parseElectionIndex,
   parseSeatsTable,
+  parseTurnoutTable,
   parseVotesTable,
   partyName,
   pickPartyTables,
+  pickTurnoutTable,
 } from "../src/sources/soumu-election.ts";
 import type { Cell, Sheet } from "../src/util/xlsx.ts";
 
@@ -206,5 +209,106 @@ describe("党派別の結果", () => {
       ),
     );
     expect(problems).toEqual([expect.stringContaining("得票数の合計")]);
+  });
+});
+
+describe("都道府県別の有権者数・投票者数", () => {
+  const HEAD: Cell[][] = [
+    [null, "２．投票結果"],
+    [null, "選 挙 当 日 の 有 権 者 数", null, null, "投 票 者 数", null, null, "棄 権 者 数"],
+    ["区 分"],
+    [null, "男", "女", "計", "男", "女", "計", "男", "女", "計"],
+    [],
+  ];
+  /** 有権者 男・女、投票者 男・女 から1行を作る */
+  const line = (name: string, em: number, ef: number, vm: number, vf: number): Cell[] => [
+    name,
+    em,
+    ef,
+    em + ef,
+    vm,
+    vf,
+    vm + vf,
+    em - vm,
+    ef - vf,
+    em + ef - vm - vf,
+  ];
+  const body = [line("架 空 県", 50, 60, 20, 30), line("見本県", 10, 20, 5, 6)];
+  const total = line("計", 60, 80, 25, 36);
+
+  it("計と都道府県の数を読む。在外のシートと「再掲」より下は読まない", () => {
+    const t = parseTurnoutTable([
+      sheet([...HEAD, ...body, total, [], ["（再掲）"], line("架空県・見本県", 60, 80, 25, 36)]),
+      sheet([["都道府県別有権者数、投票者数（うち在外）"], ...HEAD, line("計", 1, 1, 1, 1)]),
+      { name: "投票結果（在外）", rows: [] },
+    ]);
+    expect(t.national).toEqual({ electors: 140, voters: 61 });
+    expect([...t.prefectures]).toEqual([
+      ["架空県", { electors: 110, voters: 50 }],
+      ["見本県", { electors: 30, voters: 11 }],
+    ]);
+  });
+
+  it("数が合わない表・読めない表は止める", () => {
+    const read =
+      (...rows: Cell[][]) =>
+      () =>
+        parseTurnoutTable([sheet([...HEAD, ...rows])]);
+    expect(read(...body, line("計", 60, 80, 25, 35))).toThrow("都道府県の合計");
+    expect(read(...body)).toThrow("「計」の行が見つかりません");
+    const wrongSex = [...line("架空県", 50, 60, 20, 30)];
+    wrongSex[1] = 51;
+    expect(read(wrongSex)).toThrow("男女の合計");
+    const wrongAbstained = [...line("架空県", 50, 60, 20, 30)];
+    wrongAbstained[7] = 31;
+    wrongAbstained[9] = 61;
+    expect(read(wrongAbstained)).toThrow("棄権者数");
+    expect(read(["架空県", "-"])).toThrow("数でない");
+    expect(read(...body, body[0] ?? [], total)).toThrow("重複");
+    expect(() => parseTurnoutTable([sheet([["別の表"]])])).toThrow("男・女・計");
+    expect(() => parseTurnoutTable([])).toThrow("0枚");
+    const swapped = HEAD.map((r) =>
+      r.map((c) => (typeof c === "string" ? c.replace("投 票 者", "棄 権 者") : c)),
+    );
+    expect(() => parseTurnoutTable([sheet([...swapped, ...body, total])])).toThrow("投票者数の列");
+  });
+
+  it("表は名前で選ぶ（比例代表・比較・在外・PDF は選ばない）", () => {
+    const pick = (html: string, chamber: "shugiin" | "sangiin") =>
+      pickTurnoutTable(pageLinks(html, "https://www.example.go.jp/x/"), chamber)?.url;
+    expect(
+      pick(
+        `<a href="a.xls">都道府県別有権者数、投票者数（小選挙区）（別ウィンドウ）</a>
+         <a href="b.xls">都道府県別投票率（小選挙区）</a>
+         <a href="c.xls">都道府県別有権者数、投票者数（比例代表）</a>`,
+        "shugiin",
+      ),
+    ).toBe("https://www.example.go.jp/x/a.xls");
+    expect(
+      pick(
+        `<a href="a.xls">都道府県別有権者数、投票者数、投票率（選挙区）（比較）</a>
+         <a href="b.xls">都道府県別有権者数、投票者数、投票率（選挙区）</a>`,
+        "sangiin",
+      ),
+    ).toBe("https://www.example.go.jp/x/b.xls");
+    expect(
+      pick(`<a href="a.pdf">都道府県別有権者数、投票者数、投票率（小選挙区）</a>`, "shugiin"),
+    ).toBeUndefined();
+  });
+
+  it("47都道府県がそろっていなければ止める", () => {
+    const one = { electors: 10, voters: 5 };
+    const table = (names: string[]) => ({
+      national: { electors: 10 * names.length, voters: 5 * names.length },
+      prefectures: new Map(names.map((n) => [n, one] as const)),
+    });
+    const names = PREFECTURES.map((p) => p.name);
+    const t = electionTurnout("shugiin", "e", table(names), "s");
+    expect(t.kind).toBe("single-member");
+    expect(t.prefectures).toHaveLength(47);
+    expect(() => electionTurnout("shugiin", "e", table(names.slice(1)), "s")).toThrow("北海道");
+    expect(() => electionTurnout("sangiin", "e", table([...names, "架空県"]), "s")).toThrow(
+      "都道府県でない行",
+    );
   });
 });

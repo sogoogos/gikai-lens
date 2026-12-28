@@ -1,0 +1,58 @@
+{
+  "personId": "m410",
+  "name": "武藤 容治",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "武藤 嘉文",
+      "offices": [
+        "農林水産大臣",
+        "通商産業大臣",
+        "外務大臣",
+        "国務大臣（総務庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121714080X01120250527/167",
+          "title": "第217回国会 参議院 経済産業委員会 第11号（2025-05-27）武藤容治の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/069.html",
+          "title": "第69代 大平 正芳｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/077.html",
+          "title": "第77代 海部 俊樹｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/078.html",
+          "title": "第78代 宮澤 喜一｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

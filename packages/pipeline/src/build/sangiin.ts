@@ -71,6 +71,7 @@ export const SANGIIN_FACTION_SLUGS: Record<string, string> = {
   沖縄の風: "okinawa",
   "チームみらい・無所属の会": "mirai",
   社会民主党: "shamin",
+  自由党: "jiyu",
 };
 
 /**
@@ -320,8 +321,9 @@ export async function buildSangiinFromSite(
     ]),
   ];
   const rosters = new Map<string, Fetched<CouncillorRoster>>();
-  for (const c of indexes.flatMap((x) => x.parsed).filter((x) => x.endedWithSession === undefined))
-    rosters.set(c.url, await page(c.url, (h) => parseCouncillorRoster(h, c.url)));
+  for (const { url, endedWithSession } of indexes.flatMap((x) => x.parsed))
+    if (url !== null && endedWithSession === undefined)
+      rosters.set(url, await page(url, (h) => parseCouncillorRoster(h, url)));
   const committees = buildSangiinCommittees({
     indexes,
     rosters,

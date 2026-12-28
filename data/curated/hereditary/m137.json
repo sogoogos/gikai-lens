@@ -1,0 +1,33 @@
+{
+  "personId": "m137",
+  "name": "神田 潤一",
+  "relatives": [
+    {
+      "relation": "曽祖父",
+      "degree": 3,
+      "name": "神田 重雄",
+      "offices": [
+        "八戸市長"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.jimin.jp/election/results/sen_shu49/candidate/202134.html",
+          "title": "神田 潤一｜公認候補者｜2021年 衆院選特設サイト",
+          "publisher": "自由民主党",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "party-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/hishoka/1/1700.html",
+          "title": "歴代の市長",
+          "publisher": "八戸市",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "municipality"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

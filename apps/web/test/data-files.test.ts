@@ -62,6 +62,7 @@ describe("データ配布の表（#125、決定事項34）", () => {
       "districts",
       "district-areas",
       "election-results",
+      "election-turnout",
       "candidates",
     ]);
   });
@@ -113,7 +114,7 @@ describe("データ配布の表（#125、決定事項34）", () => {
   });
 
   it("選挙は、院ごとに新しい順", () => {
-    for (const slug of ["election-results", "candidates"]) {
+    for (const slug of ["election-results", "election-turnout", "candidates"]) {
       const names = new Map(ds.elections.map((e) => [e.name, e.chamberId]));
       const dates = column(slug, "date").filter(
         (_, i) => names.get(String(column(slug, "election")[i])) === "kokkai-shugiin",
@@ -121,6 +122,19 @@ describe("データ配布の表（#125、決定事項34）", () => {
       expect(new Set(dates).size, slug).toBeGreaterThan(1);
       expect(dates).toEqual([...dates].sort().reverse());
     }
+  });
+
+  it("投票率は、回ごとに全国の行のあとに都道府県が続く。取り込む前なら、配らない", () => {
+    const areas = column("election-turnout", "area");
+    const names = ds.prefectures.map((p) => p.name);
+    expect(areas).toEqual(ds.electionTurnout.flatMap(() => ["全国", ...names]));
+    const first = file("election-turnout").rows[0];
+    const [voters, electors, turnout] = ["voters", "electors", "turnout"].map(
+      (k) => first?.cells[file("election-turnout").columns.findIndex((c) => c.key === k)],
+    );
+    expect(turnout).toBeCloseTo((Number(voters) / Number(electors)) * 100, 2);
+    const without = buildDataFiles({ ...ds, electionTurnout: [] }, refDate, links);
+    expect(without.map((f) => f.slug)).not.toContain("election-turnout");
   });
 
   it("比例復活の印は、小選挙区と比例代表の両方の行に付く", () => {
@@ -430,7 +444,14 @@ describe("CSV と JSON", () => {
 describe("利用条件", () => {
   it("配ってよいと確かめていない出典は、止める", () => {
     expect(licenseTerms("pdl-1.0").name).toContain("公共データ利用規約");
-    for (const id of ["member-site", "party-site", "prefecture", "other"] as const)
+    for (const id of [
+      "member-site",
+      "party-site",
+      "prefecture",
+      "municipality",
+      "interview",
+      "other",
+    ] as const)
       expect(() => licenseTerms(id)).toThrow("確かめていない利用条件");
   });
 

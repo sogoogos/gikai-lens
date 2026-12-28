@@ -1,0 +1,33 @@
+{
+  "personId": "m88",
+  "name": "大西 洋平",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "大西 英男",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://youhei.me/profile/",
+          "title": "プロフィール",
+          "publisher": "大西洋平 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121404194X00120241004/1",
+          "title": "第214回国会 衆議院 原子力問題調査特別委員会 第1号（2024-10-04）大西英男の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

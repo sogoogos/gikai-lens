@@ -2,8 +2,14 @@
  * 総務省の速報結果（党派別の表）を、選挙（Election）と党派別の結果（ElectionPartyResult）にする。
  * 党派の名前は資料のまま（2行に分かれた名前はつなぐ、注の印は除く）。政党（Party）とはひも付けない。
  */
-import type { DistrictKind, Election, ElectionPartyResult } from "@gikai-lens/schema";
-import type { ChamberKey, PartySeats, SeatTier } from "../sources/soumu-election.ts";
+import type {
+  DistrictKind,
+  Election,
+  ElectionPartyResult,
+  ElectionTurnout,
+} from "@gikai-lens/schema";
+import { PREFECTURES } from "../sources/koshoku/tables.ts";
+import type { ChamberKey, PartySeats, SeatTier, TurnoutTable } from "../sources/soumu-election.ts";
 import { CHAMBER_IDS } from "./kokkai-districts.ts";
 
 export const electionId = (chamber: ChamberKey, n: number) => `election-${chamber}-${n}`;
@@ -130,4 +136,28 @@ export function buildPartyResults(input: PartyResultsInput): {
 
 function pickCounts(s: PartySeats): Counts {
   return { new: s.new, incumbent: s.incumbent, former: s.former, total: s.total };
+}
+
+/** 都道府県別の有権者数・投票者数の表を、投票率のもとの数にする。47都道府県がそろっていなければ止める */
+export function electionTurnout(
+  chamber: ChamberKey,
+  electionId: string,
+  table: TurnoutTable,
+  sourceId: string,
+): ElectionTurnout {
+  const names = new Set(PREFECTURES.map((p) => p.name));
+  const unknown = [...table.prefectures.keys()].filter((n) => !names.has(n));
+  if (unknown.length > 0)
+    throw new Error(`有権者数の表：都道府県でない行があります: ${unknown.join("、")}`);
+  return {
+    electionId,
+    kind: chamber === "shugiin" ? "single-member" : "councillor-prefectural",
+    national: table.national,
+    prefectures: PREFECTURES.map((p) => {
+      const counts = table.prefectures.get(p.name);
+      if (!counts) throw new Error(`有権者数の表：${p.name}の行がありません`);
+      return { prefCode: p.code, counts };
+    }),
+    sourceId,
+  };
 }

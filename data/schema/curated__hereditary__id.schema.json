@@ -77,6 +77,8 @@
                     "member-site",
                     "party-site",
                     "prefecture",
+                    "municipality",
+                    "interview",
                     "other"
                   ]
                 }
@@ -90,6 +92,10 @@
               ],
               "additionalProperties": false
             }
+          },
+          "nameFromRecord": {
+            "type": "boolean",
+            "const": true
           },
           "officeSources": {
             "minItems": 1,
@@ -130,6 +136,8 @@
                     "member-site",
                     "party-site",
                     "prefecture",
+                    "municipality",
+                    "interview",
                     "other"
                   ]
                 }

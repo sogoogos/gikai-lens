@@ -1,0 +1,33 @@
+{
+  "personId": "m367",
+  "name": "船田 元",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "船田 中",
+      "offices": [
+        "国務大臣（防衛庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/116905254X00220080121/5",
+          "title": "第169回国会 衆議院 本会議 第2号（2008-01-21）船田元の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/054.html",
+          "title": "第54代 鳩山 一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

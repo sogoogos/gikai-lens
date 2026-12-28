@@ -1,0 +1,50 @@
+{
+  "personId": "m413",
+  "name": "村岡 敏英",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "村岡 兼造",
+      "offices": [
+        "郵政大臣",
+        "運輸大臣",
+        "内閣官房長官"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121605007X00220241218/200",
+          "title": "第216回国会 衆議院 農林水産委員会 第2号（2024-12-18）村岡敏英の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/075.html",
+          "title": "第75代 宇野 宗佑｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/077.html",
+          "title": "第77代 海部 俊樹｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

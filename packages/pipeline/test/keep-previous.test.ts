@@ -642,6 +642,15 @@ describe("選挙の結果", () => {
     );
   });
 
+  it("投票率の表がない・読めない回は、党派別の結果を載せたまま、理由を返す", async () => {
+    const el = await build(() => false, null);
+    expect(el.turnout).toEqual([]);
+    expect(el.turnoutMissing).toEqual([
+      expect.stringMatching(/^第4回参議院議員通常選挙：.*見つからない/),
+      expect.stringMatching(/^第3回参議院議員通常選挙：/),
+    ]);
+  });
+
   it("前回のデータにない回も、読めれば取り込む", async () => {
     const el = await build(() => false, new Set(["election-sangiin-3"]));
     expect(el.elections.map((e) => e.id)).toEqual(["election-sangiin-4", "election-sangiin-3"]);

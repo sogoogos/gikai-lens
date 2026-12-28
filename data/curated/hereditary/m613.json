@@ -1,0 +1,42 @@
+{
+  "personId": "m613",
+  "name": "寺田 静",
+  "relatives": [
+    {
+      "relation": "義父",
+      "degree": 1,
+      "name": "寺田 典城",
+      "offices": [
+        "秋田県知事",
+        "参議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://teratashizuka.com/",
+          "title": "トップページ（プロフィール）",
+          "publisher": "寺田静 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/116504601X00720061128/217",
+          "title": "第165回国会 衆議院 総務委員会 第7号（2006-11-28）寺田典城の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119014691X01020160518/5",
+          "title": "第190回国会 参議院 地方・消費者問題に関する特別委員会 第10号（2016-05-18）寺田典城の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

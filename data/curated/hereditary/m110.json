@@ -1,0 +1,58 @@
+{
+  "personId": "m110",
+  "name": "梶山 弘志",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "梶山 静六",
+      "offices": [
+        "自治大臣",
+        "国務大臣（国家公安委員会委員長）",
+        "通商産業大臣",
+        "法務大臣",
+        "内閣官房長官"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kajiyama-office.com/",
+          "title": "自己紹介",
+          "publisher": "梶山ひろし 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/074.html",
+          "title": "第74代 竹下 登｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/075.html",
+          "title": "第75代 宇野 宗佑｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/077.html",
+          "title": "第77代 海部 俊樹｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/082.html",
+          "title": "第82代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

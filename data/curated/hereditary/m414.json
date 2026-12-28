@@ -1,0 +1,59 @@
+{
+  "personId": "m414",
+  "name": "村上 誠一郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "村上 信二郎",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://sei-murakami.jp/history/profile.html",
+          "title": "プロフィール",
+          "publisher": "村上誠一郎 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/106404629X00219701209/161",
+          "title": "第64回国会 衆議院 大蔵委員会 第2号（1970-12-09）村上信二郎の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "伯父",
+      "degree": 3,
+      "name": "村上 孝太郎",
+      "offices": [
+        "参議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://sei-murakami.jp/history/profile.html",
+          "title": "プロフィール",
+          "publisher": "村上誠一郎 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/106715254X00119711016/3",
+          "title": "第67回国会 参議院 本会議 第1号（1971-10-16）河野謙三の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

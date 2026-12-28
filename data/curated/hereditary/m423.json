@@ -1,0 +1,49 @@
+{
+  "personId": "m423",
+  "name": "盛山 正仁",
+  "relatives": [
+    {
+      "relation": "義父",
+      "degree": 1,
+      "name": "田村 元",
+      "offices": [
+        "労働大臣",
+        "運輸大臣",
+        "通商産業大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/121305124X00720240529/108",
+          "title": "第213回国会 衆議院 文部科学委員会 第7号（2024-05-29）盛山正仁の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/064.html",
+          "title": "第64代 田中 角榮｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/067.html",
+          "title": "第67代 福田 赳夫｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/073.html",
+          "title": "第73代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

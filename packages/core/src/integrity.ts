@@ -90,6 +90,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.partyMemberships,
       ds.elections,
       ds.electionResults,
+      ds.electionTurnout,
       ds.candidateResults,
       ds.districts,
       ds.factions,
@@ -390,6 +391,28 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     const key = `${r.electionId}|${r.party}|${r.kind}`;
     if (seenResult.has(key)) err(`${where}: 重複`);
     seenResult.add(key);
+  }
+
+  // --- 投票率のもとの数 ---
+  const seenTurnout = new Set<string>();
+  const prefOrder = ds.prefectures.map((p) => p.code).join();
+  for (const t of ds.electionTurnout) {
+    const e = electionById.get(t.electionId);
+    const where = `election-turnout ${t.electionId}`;
+    if (!e) err(`${where}: 選挙がない`);
+    else if (KINDS[e.chamberId] && !KINDS[e.chamberId]?.includes(t.kind))
+      err(`${where}: この院の選挙区の種類ではない`);
+    if (seenTurnout.has(t.electionId)) err(`${where}: 重複`);
+    seenTurnout.add(t.electionId);
+    if (t.prefectures.map((p) => p.prefCode).join() !== prefOrder)
+      err(`${where}: 都道府県がそろっていないか、順が違う`);
+    for (const key of ["electors", "voters"] as const) {
+      const sum = t.prefectures.reduce((n, p) => n + p.counts[key], 0);
+      if (sum !== t.national[key])
+        err(
+          `${where}: 都道府県の${key === "electors" ? "有権者数" : "投票者数"}の合計が全国と合わない`,
+        );
+    }
   }
 
   // --- 候補者ごとの結果 ---

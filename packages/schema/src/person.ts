@@ -38,6 +38,8 @@ export const PublicRelative = z.strictObject({
   name: z.string().min(1),
   /** 経験した公職（衆議院議員、〇〇県知事、〇〇大臣 など） */
   offices: z.array(z.string().min(1)).min(1),
+  /** 親族関係の出典に姓名がそろっていないので、公式の記録で1人に決めたとき true（決定事項57） */
+  nameFromRecord: z.literal(true).optional(),
   /** この親族についての出典（親族関係の出典、公職の出典の順）。人が調べて登録したもの（data/curated/）に付く */
   sourceIds: z.array(SourceId).min(1).optional(),
 });

@@ -44,6 +44,7 @@ import {
   sampleElectionId,
   sampleElectionResults,
   sampleElections,
+  sampleElectionTurnout,
 } from "./elections.ts";
 import { SAMPLE_FUNDS_YEAR, sampleFunds, sampleRelatedFunds } from "./funds.ts";
 import {
@@ -70,6 +71,7 @@ const SRC = {
   partyLists: "src-sample-party-lists",
   elections: "src-sample-elections",
   electionResults: "src-sample-election-results",
+  turnout: "src-sample-election-turnout",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -90,6 +92,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   partyLists: "政党の所属国会議員の一覧",
   elections: "選挙",
   electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
+  turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
   districts: "選挙区・区割り",
@@ -1005,6 +1008,11 @@ export function generateSampleDataset(): Dataset {
     elections,
     // 選挙結果は別の乱数列で作る（議員のデータに影響させない）
     electionResults: sampleElectionResults(new Rng(SEED + 1), SRC.electionResults),
+    electionTurnout: sampleElectionTurnout(
+      new Rng(SEED + 20),
+      prefectures.map((p) => p.code),
+      SRC.turnout,
+    ),
     // 過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけ（決定事項25）
     candidateResults: recordedCandidateResults(
       candidates.candidateResults,

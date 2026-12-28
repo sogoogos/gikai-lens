@@ -69,6 +69,14 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
   const committees: Committee[] = [];
   const roles: Role[] = [];
   const slugs = new Set<string>();
+  // 注のない特別委員会のリンクがまとめて消えたら、ページの書き方が変わったとみて止める
+  const unlisted = input.indexes
+    .flatMap((x) => x.parsed)
+    .filter((c) => c.url === null && c.endedWithSession === undefined);
+  if (unlisted.length > 1)
+    problems.push(
+      `委員名簿のリンクがなく、なくなったという注もない特別委員会が ${unlisted.length} つある（ページの書き方が変わったか、名簿がまだないかを確かめる）`,
+    );
   input.indexes.forEach((index, i) => {
     for (const c of index.parsed) {
       if (c.endedWithSession !== undefined) {
@@ -78,6 +86,13 @@ export function buildSangiinCommittees(input: SangiinCommitteesInput): SangiinCo
           notes.push(
             `「${c.name}」は、参議院の委員会のページに「第${c.endedWithSession}回国会閉会と同時に消滅」と書かれているので載せない（第${c.endedWithSession}回国会が閉会しているかを確かめる）`,
           );
+        continue;
+      }
+      if (c.url === null) {
+        // 注がないので、なくなったのか、名簿がまだないのかは分からない。毎晩知らせる
+        notes.push(
+          `「${c.name}」は、参議院の委員会のページに委員名簿のリンクがないので載せない（なくなった委員会か、名簿がまだないだけかを確かめる。マージすると、この委員会と委員の役職が消え、「最近の変更」に載る）`,
+        );
         continue;
       }
       const roster = input.rosters.get(c.url);

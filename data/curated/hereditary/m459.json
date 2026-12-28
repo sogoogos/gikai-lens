@@ -1,0 +1,59 @@
+{
+  "personId": "m459",
+  "name": "和田 義明",
+  "relatives": [
+    {
+      "relation": "義父",
+      "degree": 1,
+      "name": "町村 信孝",
+      "offices": [
+        "文部大臣",
+        "国務大臣（科学技術庁長官）",
+        "文部科学大臣",
+        "外務大臣",
+        "内閣官房長官",
+        "国務大臣（拉致問題担当）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://yoshiakiwada.com/profile.html",
+          "title": "プロフィール",
+          "publisher": "和田よしあき オフィシャルサイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html",
+          "title": "第83代 橋本 龍太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/086.html",
+          "title": "第86代 森 喜朗｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html",
+          "title": "第88代 小泉 純一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/091.html",
+          "title": "第91代 福田 康夫｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

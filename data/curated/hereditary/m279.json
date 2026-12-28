@@ -1,0 +1,87 @@
+{
+  "personId": "m279",
+  "name": "中川こういち",
+  "relatives": [
+    {
+      "relation": "祖父",
+      "degree": 2,
+      "name": "中川 一郎",
+      "offices": [
+        "農林大臣",
+        "農林水産大臣",
+        "国務大臣（科学技術庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/122205007X00220261027/16",
+          "title": "第222回国会 衆議院 農林水産委員会 第2号（2026-10-27）中川こういちの発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/067.html",
+          "title": "第67代 福田 赳夫｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/070.html",
+          "title": "第70代 鈴木 善幸｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    },
+    {
+      "relation": "伯父",
+      "degree": 3,
+      "name": "中川 昭一",
+      "offices": [
+        "農林水産大臣",
+        "経済産業大臣",
+        "財務大臣",
+        "国務大臣（金融担当）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/122205007X00220261027/16",
+          "title": "第222回国会 衆議院 農林水産委員会 第2号（2026-10-27）中川こういちの発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html",
+          "title": "第84代 小渕 恵三｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html",
+          "title": "第87代 小泉 純一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html",
+          "title": "第92代 麻生 太郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

@@ -203,6 +203,27 @@ export const ElectionPartyResult = z.strictObject({
 });
 export type ElectionPartyResult = z.infer<typeof ElectionPartyResult>;
 
+/** 当日の有権者数と投票者数（在外投票を含む計） */
+const VoterCounts = z
+  .strictObject({ electors: z.int().positive(), voters: Count })
+  .refine((c) => c.voters <= c.electors, { message: "投票者数が有権者数より多い" });
+export type VoterCounts = z.infer<typeof VoterCounts>;
+
+/**
+ * 投票率のもとになる数（{院}/election-turnout.json。1回につき1件。決定事項58）。
+ * 小選挙区（衆議院）・選挙区（参議院）の、全国と都道府県ごとの当日有権者数・投票者数。
+ * 投票率は記録せず、表示するときに計算する（packages/core の turnoutRate）
+ */
+export const ElectionTurnout = z.strictObject({
+  electionId: EntityId,
+  kind: z.enum(["single-member", "councillor-prefectural"]),
+  national: VoterCounts,
+  /** 都道府県コードの順 */
+  prefectures: z.array(z.strictObject({ prefCode: PrefCode, counts: VoterCounts })).min(1),
+  ...SourceRef.shape,
+});
+export type ElectionTurnout = z.infer<typeof ElectionTurnout>;
+
 /**
  * 候補者ごとの選挙の結果（{院}/candidate-results.json。docs/plan.md の決定事項16）。
  * 記録するのは、届出の名前・党派・得票数・当落・新前元と、重複立候補の有無だけ。

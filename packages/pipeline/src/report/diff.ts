@@ -16,6 +16,7 @@ export type DiffInput = Pick<
   | "postal"
   | "elections"
   | "electionResults"
+  | "electionTurnout"
   | "candidateResults"
   | "people"
   | "memberships"
@@ -141,6 +142,7 @@ export function diffReport(
     postal: [],
     elections: [],
     electionResults: [],
+    electionTurnout: [],
     candidateResults: [],
     people: [],
     memberships: [],
@@ -293,6 +295,7 @@ export function diffReport(
     next.electionResults,
     (r) => `${r.electionId}|${r.party}|${r.kind}`,
   );
+  const et = keyedDiff(p.electionTurnout, next.electionTurnout, (t) => t.electionId);
   const cr = keyedDiff(
     p.candidateResults,
     next.candidateResults,
@@ -302,7 +305,7 @@ export function diffReport(
   const crPlace = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
   section(
     "選挙",
-    empty(el) && empty(er) && empty(cr)
+    empty(el) && empty(er) && empty(et) && empty(cr)
       ? []
       : [
           ...el.added.map((e) => `- 追加：${e.name}（${e.date}）`),
@@ -320,6 +323,17 @@ export function diffReport(
                     ),
                   ),
                 ].join("、")}）`,
+              ]),
+          ...(empty(et)
+            ? []
+            : [
+                `- 有権者数・投票者数（投票率のもとの数）：${count(et)}（${[
+                  ...et.added,
+                  ...et.removed,
+                  ...et.changed.map(([, b]) => b),
+                ]
+                  .map((t) => elName.get(t.electionId) ?? t.electionId)
+                  .join("、")}）`,
               ]),
           ...(empty(cr)
             ? []

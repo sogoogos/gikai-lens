@@ -2,7 +2,7 @@
  * データ配布ページ（/data/。#125、決定事項34）で配る表。サイトの表示と同じデータから、ビルド時に作る。
  *
  * 配るのは、サイトに出しているデータだけ。次のものは配らない：
- * - 準備中の項目（世襲）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
+ * - 世襲（親族の氏名を含むので、出典と注意書きのあるページでだけ見せる）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
  * - 政治資金（サイトに載せるまでは準備中。載せたあとに、配る形を決めて足す。決定事項41）
  * - 政党への所属と政党の役職（利用条件を問い合わせている政党がある。決定事項40。返事を見て、配るかを決める）
  * - 小選挙区で落選した候補者の行のうち、比例復活でも、いまの国会議員でもない人のもの（多くはいまは私人。人数と理由だけを書く）
@@ -14,6 +14,7 @@ import {
   electedInText,
   fundsContext,
   memberDate,
+  turnoutRate,
   within,
 } from "@gikai-lens/core";
 import type {
@@ -186,7 +187,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ),
         withoutParties("政党への所属"),
         withoutFunds,
-        "性別・世襲は、サイトでも準備中か「データなし」のため、入れていません。",
+        "世襲と性別は、入れていません。世襲は、出典で確かめられた議員だけを、議員のページと議場レンズで見られます。性別は、サイトでも「データなし」です。",
       ],
     },
     members,
@@ -689,6 +690,57 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     (r) => [r.elected.sourceId, r.votes.sourceId, must(elections, r.electionId).sourceId],
   );
 
+  const turnoutRows = [...ds.electionTurnout]
+    .sort((a, b) => electionSort(a.electionId, b.electionId))
+    .flatMap((t) => [
+      { ...t, area: "全国", prefCode: null as string | null, counts: t.national },
+      ...t.prefectures.map((p) => ({
+        ...t,
+        area: must(prefs, p.prefCode).name,
+        prefCode: p.prefCode as string | null,
+        counts: p.counts,
+      })),
+    ]);
+  const turnoutFile = table(
+    {
+      slug: "election-turnout",
+      name: "国政選挙の投票率",
+      description:
+        "衆議院議員総選挙（小選挙区）と参議院議員通常選挙（選挙区）の、全国と都道府県ごとの当日の有権者数・投票者数・投票率。",
+      notes: [
+        ...preliminary("有権者数と投票者数", turnoutRows),
+        "投票率は、総務省の有権者数と投票者数から議会レンズが計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は入れていません。",
+      ],
+    },
+    turnoutRows,
+    [
+      ...electionColumns<(typeof turnoutRows)[number]>(),
+      ["kind", "種類", "小選挙区（衆議院）か選挙区（参議院）", (r) => KIND[r.kind]],
+      ["area", "地域", "「全国」か都道府県の名前", (r) => r.area],
+      [
+        "prefCode",
+        "都道府県コード",
+        "2けたの文字（0 で始まるものがあります）。全国の行は空",
+        (r) => r.prefCode,
+      ],
+      ["electors", "有権者数", "投票日当日の有権者数", (r) => r.counts.electors],
+      ["voters", "投票者数", "投票した人の数", (r) => r.counts.voters],
+      [
+        "turnout",
+        "投票率",
+        "投票者数÷有権者数（%。小数第2位まで。末尾の0は付きません）",
+        (r) => turnoutRate(r.counts),
+      ],
+      [
+        "url",
+        "ページ",
+        "議会レンズの選挙のページ",
+        (r) => links.election(must(elections, r.electionId)),
+      ],
+    ],
+    (r) => [r.sourceId, must(elections, r.electionId).sourceId],
+  );
+
   const isServing = (personId: string) => memberOrder.has(personId);
   const shared = ds.candidateResults.filter((r) => isSharedCandidate(r, isServing));
   const left = [
@@ -778,6 +830,8 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     districtFile,
     areaFile,
     electionFile,
+    // 投票率は、取り込んでからだけ配る
+    ...(turnoutRows.length > 0 ? [turnoutFile] : []),
     candidateFile,
   ].filter((f) => f.rows.length > 0);
 }

@@ -1,0 +1,34 @@
+{
+  "personId": "m401",
+  "name": "御法川 信英",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "御法川 英文",
+      "offices": [
+        "衆議院議員"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/116205274X00120050225/114",
+          "title": "第162回国会 衆議院 予算委員会第六分科会 第1号（2005-02-25）御法川信英の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "nameFromRecord": true,
+      "officeSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/115404127X01420020731/8",
+          "title": "第154回国会 衆議院 決算行政監視委員会 第14号（2002-07-31）御法川英文の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

@@ -1,0 +1,49 @@
+{
+  "personId": "m261",
+  "name": "田村 憲久",
+  "relatives": [
+    {
+      "relation": "おじ",
+      "degree": 3,
+      "name": "田村 元",
+      "offices": [
+        "労働大臣",
+        "運輸大臣",
+        "通商産業大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/115905124X00220040225/10",
+          "title": "第159回国会 衆議院 文部科学委員会 第2号（2004-02-25）田村憲久の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/064.html",
+          "title": "第64代 田中 角榮｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/067.html",
+          "title": "第67代 福田 赳夫｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        },
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/073.html",
+          "title": "第73代 中曽根 康弘｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

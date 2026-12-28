@@ -4,11 +4,22 @@
  * （議員との突き合わせは、議員を取り込んだあとに normalize/candidates.ts で行う）。
  * 資料の外字や、文字になっていない名前は、運営者が字形を見て登録した書き起こし（data/curated/pdf-text/）を使う。
  */
-import type { CuratedPdfText, Election, ElectionPartyResult, Source } from "@gikai-lens/schema";
+import type {
+  CuratedPdfText,
+  Election,
+  ElectionPartyResult,
+  ElectionTurnout,
+  Source,
+} from "@gikai-lens/schema";
 import { pdfTextFixes, unusedPdfTextFixes } from "../curated/pdf-text.ts";
 import { obtain } from "../fetch/cached.ts";
 import type { PoliteFetcher } from "../fetch/http.ts";
-import { buildPartyResults, election, electionName } from "../normalize/elections.ts";
+import {
+  buildPartyResults,
+  election,
+  electionName,
+  electionTurnout,
+} from "../normalize/elections.ts";
 import {
   type PrPartySeats,
   type PrWinnerRow,
@@ -27,8 +38,10 @@ import {
   pageLinks,
   parseElectionIndex,
   parseSeatsTable,
+  parseTurnoutTable,
   parseVotesTable,
   pickPartyTables,
+  pickTurnoutTable,
   type SeatTier,
   SOUMU,
 } from "../sources/soumu-election.ts";
@@ -48,6 +61,10 @@ export interface ElectionsBuild {
   sources: Source[];
   elections: Election[];
   electionResults: ElectionPartyResult[];
+  /** 投票率のもとの数（読めた回だけ。1回につき1件） */
+  turnout: ElectionTurnout[];
+  /** 投票率のもとの数を読めなかった回と理由（党派別の結果は載せて進む） */
+  turnoutMissing: string[];
   /** 衆議院議員総選挙の候補者ごとの表（古い回から） */
   shugiinCandidates: ShugiinElectionCandidates[];
   /** 取り込まなかった回と理由 */
@@ -76,6 +93,8 @@ const emptyBuild = (): ElectionsBuild => ({
   sources: [],
   elections: [],
   electionResults: [],
+  turnout: [],
+  turnoutMissing: [],
   shugiinCandidates: [],
   skipped: [],
   deferred: [],
@@ -152,6 +171,7 @@ export function withoutNewElections(
       ...el,
       elections: el.elections.filter((e) => !ids.has(e.id)),
       electionResults: el.electionResults.filter((r) => !ids.has(r.electionId)),
+      turnout: el.turnout.filter((t) => !ids.has(t.electionId)),
       shugiinCandidates: el.shugiinCandidates.filter((c) => !ids.has(c.electionId)),
       sources: el.sources.filter((s) => !bases.some((b) => s.id === b || s.id.startsWith(`${b}-`))),
     },
@@ -230,6 +250,20 @@ async function readElection(
   });
   out.electionResults.push(...results);
   out.problems.push(...problems.map((m) => `${name}：${m}`));
+
+  // 投票率のもとの数（都道府県別の有権者数・投票者数）。読めなくても、党派別の結果は載せて進む。
+  // 前回のデータにあった回が読めなくなったときは、cli/build.ts が止める（決定事項58）
+  try {
+    const link = pickTurnoutTable(pageLinks(html, p.url), chamber);
+    if (!link) throw new Error("都道府県別の有権者数・投票者数の表が見つからない");
+    const o = await obtain(fetcher, repoRoot, link.url);
+    const table = parseTurnoutTable(readSpreadsheet(o.body, readXlsx));
+    const id = `${base}-turnout`;
+    out.turnout.push(electionTurnout(chamber, election(chamber, p.number, "", "").id, table, id));
+    source(id, link.url, `${name} 速報結果：${link.text}`, o);
+  } catch (e) {
+    out.turnoutMissing.push(`${name}：${e instanceof Error ? e.message : String(e)}`);
+  }
 
   // 衆議院議員総選挙：候補者ごとの資料（比例復活の区別と、小選挙区ごとの候補者の結果）
   if (chamber === "shugiin") {

@@ -1,0 +1,33 @@
+{
+  "personId": "m161",
+  "name": "小泉 進次郎",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "小泉 純一郎",
+      "offices": [
+        "内閣総理大臣"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://www.shinjiro.info/",
+          "title": "プロフィール・エピソード",
+          "publisher": "小泉進次郎 公式サイト",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "member-site"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html",
+          "title": "第87代 小泉 純一郎｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

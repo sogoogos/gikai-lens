@@ -1,0 +1,33 @@
+{
+  "personId": "m269",
+  "name": "土屋 品子",
+  "relatives": [
+    {
+      "relation": "父",
+      "degree": 1,
+      "name": "土屋 義彦",
+      "offices": [
+        "国務大臣（環境庁長官）"
+      ],
+      "relationshipSources": [
+        {
+          "url": "https://kokkai.ndl.go.jp/txt/119003968X00820160330/7",
+          "title": "第190回国会 衆議院 外務委員会 第8号（2016-03-30）土屋品子の発言",
+          "publisher": "国立国会図書館",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ],
+      "officeSources": [
+        {
+          "url": "https://www.kantei.go.jp/jp/rekidainaikaku/069.html",
+          "title": "第69代 大平 正芳｜歴代内閣",
+          "publisher": "首相官邸",
+          "retrievedAt": "2026-12-28",
+          "licenseId": "pdl-1.0"
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
