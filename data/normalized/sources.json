@@ -19598,14 +19598,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-pref-fund-reports-2025-03",
-    "url": "https://www.pref.iwate.jp/",
-    "title": "岩手県のサイト（収支報告書は岩手県選挙管理委員会が公表）",
-    "publisher": "岩手県選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-pref-fund-report-2025-m207",
     "url": "https://www.pref.oita.jp/",
     "title": "白坂あき後援会 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
@@ -26972,5 +26964,29 @@
       "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m200",
+    "url": "https://www.pref.iwate.jp/",
+    "title": "階誠会 収支報告書（令和7年分。岩手県のサイトの「令和8年11月24日公表（令和7年分定期公表）」から開く「収支報告書PDFデータ【資金管理団体】」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
+    "publisher": "岩手県選挙管理委員会",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m365",
+    "url": "https://www.pref.iwate.jp/",
+    "title": "日本のかたち研究会 収支報告書（令和7年分。岩手県のサイトの「令和8年11月24日公表（令和7年分定期公表）」から開く「収支報告書PDFデータ【資金管理団体】」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
+    "publisher": "岩手県選挙管理委員会",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m450",
+    "url": "https://www.pref.iwate.jp/",
+    "title": "一緑会 収支報告書（令和7年分。岩手県のサイトの「令和8年11月24日公表（令和7年分定期公表）」から開く「収支報告書PDFデータ【資金管理団体】」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
+    "publisher": "岩手県選挙管理委員会",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "prefecture"
   }
 ]

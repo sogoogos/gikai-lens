@@ -6680,10 +6680,78 @@
     "orgId": "fund-org-m200",
     "personId": "m200",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-03",
-    "note": "岩手県選挙管理委員会は、収支報告書を外部のサービスに載せていて、そのサービスが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m200",
+    "pdf": {
+      "sha256": "4e364df5eaa54a609d3c9935e905ec834f0e12fa4c585071438ae8f358d5b66d",
+      "pages": 57,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 42,
+        "income": [
+          3,
+          4,
+          5
+        ],
+        "incomeBands": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 18590928,
+        "carriedFromLastYear": 2216181,
+        "incomeThisYear": 16374747,
+        "expenditureTotal": 16450914,
+        "carriedToNextYear": 2140014
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 10927224,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 10927224,
+          "partyAnonymous": 0,
+          "total": 10927224
+        },
+        "business": 2146000,
+        "loans": 3300000,
+        "grants": 0,
+        "other": 1523
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 3355760,
+          "utilities": 0,
+          "supplies": 776579,
+          "office": 382145,
+          "subtotal": 4514484
+        },
+        "political": {
+          "organization": 1077391,
+          "election": 0,
+          "business": {
+            "total": 1930416,
+            "publication": 0,
+            "advertising": 39820,
+            "fundraisingParty": 0,
+            "other": 1890596
+          },
+          "research": 0,
+          "donationsGrants": 8928623,
+          "other": 0,
+          "subtotal": 11936430
+        },
+        "total": 16450914
+      }
+    },
+    "checkedOn": "2026-12-29"
   },
   {
     "id": "fund-report-2025-fund-org-m201",
@@ -16985,10 +17053,74 @@
     "orgId": "fund-org-m365",
     "personId": "m365",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-03",
-    "note": "岩手県選挙管理委員会は、収支報告書を外部のサービスに載せていて、そのサービスが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m365",
+    "pdf": {
+      "sha256": "175083edfe6fd5be9c3dd5578e949e73c9a18de6dac6233c5b2c1e12633c0ee9",
+      "pages": 9,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3
+        ],
+        "incomeBands": [
+          3
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 6377041,
+        "carriedFromLastYear": 5590588,
+        "incomeThisYear": 786453,
+        "expenditureTotal": 11600,
+        "carriedToNextYear": 6365441
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 780000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 780000,
+          "partyAnonymous": 0,
+          "total": 780000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 6453
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 11600,
+          "subtotal": 11600
+        },
+        "political": {
+          "organization": 0,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 0
+        },
+        "total": 11600
+      }
+    },
+    "checkedOn": "2026-12-29"
   },
   {
     "id": "fund-report-2025-fund-org-m367",
@@ -22394,10 +22526,76 @@
     "orgId": "fund-org-m450",
     "personId": "m450",
     "year": 2025,
-    "status": "not-collected",
-    "sourceId": "src-pref-fund-reports-2025-03",
-    "note": "岩手県選挙管理委員会は、収支報告書を外部のサービスに載せていて、そのサービスが自動の取得を受け付けていないため、取り込んでいません",
-    "checkedOn": "2026-12-17"
+    "status": "ok",
+    "sourceId": "src-pref-fund-report-2025-m450",
+    "pdf": {
+      "sha256": "87f83214b37da43ec2a0cf7ca06ed193f32c9d851960941359bb668cc1aa81c5",
+      "pages": 14,
+      "notLinked": true,
+      "manual": true,
+      "read": {
+        "summary": 2,
+        "expenditure": 5,
+        "income": [
+          3,
+          4
+        ],
+        "incomeBands": [
+          3,
+          4
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 1899292,
+        "carriedFromLastYear": 986771,
+        "incomeThisYear": 912521,
+        "expenditureTotal": 1474527,
+        "carriedToNextYear": 424765
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 0,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 0,
+          "partyAnonymous": 0,
+          "total": 0
+        },
+        "business": 911500,
+        "loans": 0,
+        "grants": 0,
+        "other": 1021
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 0,
+          "utilities": 11405,
+          "supplies": 15168,
+          "office": 273725,
+          "subtotal": 300298
+        },
+        "political": {
+          "organization": 1172579,
+          "election": 0,
+          "business": {
+            "total": 0,
+            "publication": 0,
+            "advertising": 0,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 1650,
+          "subtotal": 1174229
+        },
+        "total": 1474527
+      }
+    },
+    "checkedOn": "2026-12-29"
   },
   {
     "id": "fund-report-2025-fund-org-m451",
