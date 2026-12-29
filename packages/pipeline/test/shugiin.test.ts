@@ -539,6 +539,60 @@ describe("衆議院の議員と会派を組み立てる", () => {
     ]);
   });
 
+  it("議員プロフィールの会派の欄が前の会派のままなら、議員一覧のほうを使って知らせる（決定事項56）", () => {
+    // 新しい会派「丙党」に移った晩。プロフィールの会派の欄は written のまま
+    const night = (written: string) => {
+      const first = buildShugiinMembers(input());
+      const next = input({
+        prev: {
+          lastPersonNumber: first.lastPersonNumber,
+          people: first.people,
+          memberships: first.memberships,
+          factions: first.factions,
+        },
+        factionSlugs: { "甲党・無所属の会": "ko", 乙党: "otsu", 丙党: "hei" },
+      });
+      const list = next.lists[0];
+      const m = list?.parsed.members[0];
+      const p1 = next.profiles.get(P1);
+      if (!list || !m || !p1) throw new Error("fixture");
+      list.parsed = {
+        asOf: "2026-10-15",
+        members: [{ ...m, factionShort: "丙" }, ...list.parsed.members.slice(1)],
+      };
+      next.factionCounts.parsed = {
+        ...next.factionCounts.parsed,
+        asOf: "2026-10-15",
+        factions: [
+          { name: "甲党・無所属の会", shortName: "甲", members: 0, women: 0 },
+          { name: "乙党", shortName: "乙", members: 1, women: 1 },
+          { name: "丙党", shortName: "丙", members: 1, women: 0 },
+        ],
+      };
+      p1.parsed = { ...p1.parsed, factionName: written };
+      return buildShugiinMembers(next);
+    };
+
+    const late = night("甲党・無所属の会");
+    expect(late.problems).toEqual([]);
+    expect(late.notes).toEqual([
+      "衆議院の議員プロフィールの会派の欄が、前の会派のままなので、所属は議員一覧のほうを使った：架空 一郎（m1）「甲党・無所属の会」",
+    ]);
+    expect(late.memberships[0]?.affiliations.map((a) => a.value?.factionId)).toEqual([
+      "shugiin-ko",
+      "shugiin-hei",
+    ]);
+
+    const updated = night("丙党");
+    expect(updated.problems).toEqual([]);
+    expect(updated.notes).toEqual([]);
+
+    // その議員が所属したことのない会派が書かれていれば、これまでどおり止める
+    expect(night("乙党").problems).toEqual([
+      "会派が一覧（丙党）とプロフィール（乙党）で違う：架空 一郎（m1）",
+    ]);
+  });
+
   it("新しい人の ID は、発番済みの最大の番号の次から付ける（データから消えた人の ID を使い回さない）", () => {
     const first = buildShugiinMembers(input());
     expect(first.lastPersonNumber).toBe(2);
@@ -1395,6 +1449,21 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     expect(r.problems).toEqual([]);
     expect(r.roles).toEqual([gicho]);
     expect(r.sources.filter((s) => s.id === "src-shugiin-profile-m1")).toHaveLength(1);
+  });
+
+  it("切り替える晩は、プロフィールの会派の欄が解散したときの会派のままでも認めない（決定事項56）", () => {
+    const { next } = switchNight();
+    const list = next.lists[0];
+    const row = list?.parsed.members.find((m) => m.nameKana === "かくう いちろう");
+    if (!list || !row) throw new Error("fixture");
+    const electedTerms = [50, 51, 52].map((term) => ({ term, via: "general" as const }));
+    list.parsed.members = list.parsed.members.map((m) =>
+      m === row ? { ...row, factionShort: "乙", profileUrl: P1 } : m,
+    );
+    next.profiles = new Map([[P1, fetched(P1, profileOf({ timesElected: 3, electedTerms }))]]);
+    expect(buildShugiinMembers(next).problems).toContain(
+      "会派が一覧（乙党）とプロフィール（甲党・無所属の会）で違う：架空 一郎（m1）",
+    );
   });
 
   /** 切り替えたあとの晩の入力（前の晩＝切り替えた晩） */
