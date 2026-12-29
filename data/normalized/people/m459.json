@@ -20,9 +20,33 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m459",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "町村 信孝",
+          "offices": [
+            "文部大臣",
+            "国務大臣（科学技術庁長官）",
+            "文部科学大臣",
+            "外務大臣",
+            "内閣官房長官",
+            "国務大臣（拉致問題担当）"
+          ],
+          "sourceIds": [
+            "src-curated-2540e7b241e4",
+            "src-curated-fc3ed91f54d8",
+            "src-curated-84928fe96a03",
+            "src-curated-51b0169b92d4",
+            "src-curated-e61a63709dd2"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-2540e7b241e4",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

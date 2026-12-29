@@ -20,9 +20,37 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m424",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "保岡 興治",
+          "offices": [
+            "法務大臣"
+          ],
+          "sourceIds": [
+            "src-curated-462788f6fd33",
+            "src-curated-84928fe96a03"
+          ]
+        },
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "保岡 武久",
+          "offices": [
+            "衆議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-462788f6fd33",
+            "src-curated-c59ec8d55ff0"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-462788f6fd33",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

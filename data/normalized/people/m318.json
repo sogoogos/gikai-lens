@@ -20,9 +20,30 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m318",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "丹羽 兵助",
+          "offices": [
+            "国務大臣（国土庁長官）",
+            "国務大臣（総理府総務長官）",
+            "国務大臣（沖縄開発庁長官）",
+            "労働大臣"
+          ],
+          "sourceIds": [
+            "src-curated-d267aed08157",
+            "src-curated-0bb15a24411a",
+            "src-curated-c13b8fedf48d",
+            "src-curated-bcc62a2e177d"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-d267aed08157",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

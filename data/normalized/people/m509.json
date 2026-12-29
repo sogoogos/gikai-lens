@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m509",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "臼井 日出男",
+          "offices": [
+            "国務大臣（防衛庁長官）",
+            "法務大臣"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-81b633caf1be",
+            "src-curated-792abf09579f",
+            "src-curated-5b303e748c06"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-81b633caf1be",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

@@ -21,9 +21,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m593",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "関口 恵造",
+          "offices": [
+            "参議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-75d8bd43c0b1",
+            "src-curated-153a61ab1fed"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-75d8bd43c0b1",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

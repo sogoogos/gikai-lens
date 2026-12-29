@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m613",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "寺田 典城",
+          "offices": [
+            "秋田県知事",
+            "参議院議員"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-ee97ea525015",
+            "src-curated-8c8ac3f0dee5",
+            "src-curated-a6b5648cdbd6"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-ee97ea525015",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

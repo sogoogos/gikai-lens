@@ -20,9 +20,31 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m164",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "高村 正彦",
+          "offices": [
+            "国務大臣（経済企画庁長官）",
+            "外務大臣",
+            "法務大臣",
+            "防衛大臣"
+          ],
+          "sourceIds": [
+            "src-curated-3d45a25b13a0",
+            "src-curated-fc4f7dd509a6",
+            "src-curated-5b303e748c06",
+            "src-curated-84928fe96a03",
+            "src-curated-d0b913b7368c"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-3d45a25b13a0",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

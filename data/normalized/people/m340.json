@@ -20,9 +20,27 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m340",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "林 義郎",
+          "offices": [
+            "厚生大臣",
+            "大蔵大臣"
+          ],
+          "sourceIds": [
+            "src-curated-119e64c45177",
+            "src-curated-c13b8fedf48d",
+            "src-curated-0ca9707ca8c3"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-119e64c45177",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

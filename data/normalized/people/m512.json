@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m512",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "江島 淳",
+          "offices": [
+            "参議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-4c2ef2f3e426",
+            "src-curated-fd48740b7791"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-4c2ef2f3e426",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

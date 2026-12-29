@@ -20,9 +20,27 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m379",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "堀内 光雄",
+          "offices": [
+            "労働大臣",
+            "通商産業大臣"
+          ],
+          "sourceIds": [
+            "src-curated-02c6ee282c9a",
+            "src-curated-3b491fcb9957",
+            "src-curated-fc3ed91f54d8"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-02c6ee282c9a",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

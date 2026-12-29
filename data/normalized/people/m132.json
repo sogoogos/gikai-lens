@@ -20,9 +20,26 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m132",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "河野 正",
+          "offices": [
+            "衆議院議員"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-56f2a645f3bb",
+            "src-curated-e4c6f4f00172"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-56f2a645f3bb",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

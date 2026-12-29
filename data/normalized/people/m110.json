@@ -20,9 +20,32 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m110",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "梶山 静六",
+          "offices": [
+            "自治大臣",
+            "国務大臣（国家公安委員会委員長）",
+            "通商産業大臣",
+            "法務大臣",
+            "内閣官房長官"
+          ],
+          "sourceIds": [
+            "src-curated-940b0d1578dc",
+            "src-curated-bcc62a2e177d",
+            "src-curated-3b491fcb9957",
+            "src-curated-5c894f5a1baa",
+            "src-curated-792abf09579f"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-940b0d1578dc",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

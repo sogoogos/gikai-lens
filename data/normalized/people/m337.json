@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m337",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "浜田 幸一",
+          "offices": [
+            "衆議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-7c7b092dbcf8",
+            "src-curated-86e68b6434ee"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-7c7b092dbcf8",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

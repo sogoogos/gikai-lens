@@ -20,9 +20,28 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m131",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "川崎 二郎",
+          "offices": [
+            "運輸大臣",
+            "国務大臣（北海道開発庁長官）",
+            "厚生労働大臣"
+          ],
+          "sourceIds": [
+            "src-curated-da0087823f4e",
+            "src-curated-5b303e748c06",
+            "src-curated-678f09a07e6a"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-da0087823f4e",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

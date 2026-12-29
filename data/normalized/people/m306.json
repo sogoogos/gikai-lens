@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m306",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "西岡 武夫",
+          "offices": [
+            "文部大臣"
+          ],
+          "sourceIds": [
+            "src-curated-11d1fa14d6eb",
+            "src-curated-bcc62a2e177d"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-11d1fa14d6eb",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

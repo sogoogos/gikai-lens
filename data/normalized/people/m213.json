@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m213",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "鈴木 善幸",
+          "offices": [
+            "内閣総理大臣"
+          ],
+          "sourceIds": [
+            "src-curated-671438055ca2",
+            "src-curated-81c0c38371fa"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-671438055ca2",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {
