@@ -443,7 +443,9 @@ const thin = districtIsThin(district);
       grid-column: 2;
     }
     .hist.stack .rev::before {
+      /* 見出しの行と二度読まれないように、読み上げ用の文字を空にする（2行目を読めないブラウザは1行目を使う） */
       content: attr(data-label);
+      content: attr(data-label) / "";
       display: block;
       font-size: 11px;
       color: var(--text-sub);

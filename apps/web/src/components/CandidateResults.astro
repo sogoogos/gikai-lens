@@ -281,7 +281,9 @@ const Wrapper = embedded ? "div" : "section";
     .stack .status::before,
     .stack .smd.none::before,
     .stack .dual::before {
+      /* 見出しの行と二度読まれないように、読み上げ用の文字を空にする（2行目を読めないブラウザは1行目を使う） */
       content: attr(data-label);
+      content: attr(data-label) / "";
     }
   }
 </style>
