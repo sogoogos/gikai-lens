@@ -363,6 +363,18 @@ export function correctionLabels(paths: readonly string[]): string[] {
   return [...labels.filter((l) => l !== "ほかの欄"), ...labels.filter((l) => l === "ほかの欄")];
 }
 
+/**
+ * 政党の支部・後援会などの欄で、訂正のあった欄の名前。この欄に出すのは収入総額と支出総額だけなので、
+ * ほかの欄の訂正は書かない（支出の合計は、支出総額と同じ額なので、支出総額としてまとめる）
+ */
+export function relatedCorrectionLabels(paths: readonly string[]): string[] {
+  const shown = [
+    ["収入総額", ["summary.incomeTotal"]],
+    ["支出総額", ["summary.expenditureTotal", "expenditureTotal"]],
+  ] as const;
+  return shown.filter(([, keys]) => keys.some((k) => paths.includes(k))).map(([label]) => label);
+}
+
 /** 円グラフ（ドーナツ）の扇形。割合が 0 の項目は描かない。色は項目の並び順に c1〜 */
 /** color は色トークン（c1 など） */
 export type DonutSlice = { key: string; color: string; path: string };

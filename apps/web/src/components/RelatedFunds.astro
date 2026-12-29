@@ -13,6 +13,7 @@ import {
   fundsYearLabel,
   noRelatedOrgText,
   pdfPageHref,
+  relatedCorrectionLabels,
   relatedNoDataText,
 } from "../lib/funds.ts";
 import Cite from "./Cite.astro";
@@ -35,6 +36,7 @@ const view = ({ org, report }: RelatedFundItem) => {
     pdf,
     summary: report?.status === "ok" ? (report.values?.summary ?? null) : null,
     href: pdf && source ? pdfPageHref(source.url, pdf, pdf.read.summary) : undefined,
+    corrections: relatedCorrectionLabels(report?.corrections ?? []),
     noData: relatedNoDataText(report, source?.publisher ?? "", yearLabel),
   };
 };
@@ -95,6 +97,11 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
                 <p>
                   {NO_DATA}
                   <span class="sub small">（{x.noData}）</span>
+                </p>
+              )}
+              {x.summary && x.corrections.length > 0 && (
+                <p class="small sub">
+                  原本で、印刷された金額が線で消されて訂正されていた欄：{x.corrections.join("・")}（訂正後の金額を載せています）
                 </p>
               )}
               {x.report && (
