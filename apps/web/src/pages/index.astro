@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import DissolutionNotice from "../components/DissolutionNotice.astro";
+import TopQuestions from "../components/TopQuestions.astro";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
 import { allChangeDays } from "../lib/changes-view.ts";
@@ -172,6 +173,8 @@ const entrances: Entrance[] = [
         }
       </ul>
     </section>
+
+    <TopQuestions />
 
     <section class="card" aria-labelledby="h-lens">
       <h2 id="h-lens" class="card-title">議場レンズ</h2>
