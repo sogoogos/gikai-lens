@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m137",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "曽祖父",
+          "degree": 3,
+          "name": "神田 重雄",
+          "offices": [
+            "八戸市長"
+          ],
+          "sourceIds": [
+            "src-curated-8b207696af0d",
+            "src-curated-bc31d6a6b9e3"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-8b207696af0d",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

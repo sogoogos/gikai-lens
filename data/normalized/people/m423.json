@@ -20,9 +20,29 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m423",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "田村 元",
+          "offices": [
+            "労働大臣",
+            "運輸大臣",
+            "通商産業大臣"
+          ],
+          "sourceIds": [
+            "src-curated-a5fbb6034ad2",
+            "src-curated-24714ea7d812",
+            "src-curated-7c53c5db851c",
+            "src-curated-da9b3f34e1e2"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-a5fbb6034ad2",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

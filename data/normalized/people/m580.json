@@ -20,9 +20,30 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m580",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "自見 庄三郎",
+          "offices": [
+            "郵政大臣",
+            "国務大臣（郵政改革担当、金融担当）",
+            "国務大臣（郵政民営化担当）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-c95434b30ae7",
+            "src-curated-fc3ed91f54d8",
+            "src-curated-001cadbbc41c",
+            "src-curated-eb408a810fbe"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-c95434b30ae7",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

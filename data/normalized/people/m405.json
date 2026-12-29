@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m405",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "宮路 和明",
+          "offices": [
+            "衆議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-8854e2de1c2a",
+            "src-curated-643b038f21a4"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-8854e2de1c2a",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

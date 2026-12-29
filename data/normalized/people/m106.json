@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m106",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "小渕 恵三",
+          "offices": [
+            "内閣総理大臣"
+          ],
+          "sourceIds": [
+            "src-curated-2c9bd0491156",
+            "src-curated-5b303e748c06"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-2c9bd0491156",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

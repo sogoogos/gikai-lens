@@ -20,9 +20,39 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m638",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "羽田 孜",
+          "offices": [
+            "内閣総理大臣"
+          ],
+          "sourceIds": [
+            "src-curated-1c2041b18fbe",
+            "src-curated-1aef33201ecc"
+          ]
+        },
+        {
+          "relation": "兄",
+          "degree": 2,
+          "name": "羽田 雄一郎",
+          "offices": [
+            "国土交通大臣",
+            "国務大臣（海洋政策担当）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-e636cef63f56",
+            "src-curated-eb408a810fbe"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-1c2041b18fbe",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

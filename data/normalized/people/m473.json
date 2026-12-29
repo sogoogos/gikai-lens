@@ -20,9 +20,39 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m473",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "義父",
+          "degree": 1,
+          "name": "佐藤 信二",
+          "offices": [
+            "運輸大臣",
+            "通商産業大臣"
+          ],
+          "sourceIds": [
+            "src-curated-8fa81f41a95c",
+            "src-curated-bcc62a2e177d",
+            "src-curated-fc3ed91f54d8"
+          ]
+        },
+        {
+          "relation": "義祖父",
+          "degree": 2,
+          "name": "佐藤 栄作",
+          "offices": [
+            "内閣総理大臣"
+          ],
+          "sourceIds": [
+            "src-curated-8fa81f41a95c",
+            "src-curated-56f98802d5cc"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-8fa81f41a95c",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

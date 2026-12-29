@@ -20,9 +20,37 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m414",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "村上 信二郎",
+          "offices": [
+            "衆議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-bbfb945568c4",
+            "src-curated-3d20952569aa"
+          ]
+        },
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "村上 孝太郎",
+          "offices": [
+            "参議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-bbfb945568c4",
+            "src-curated-57db90140792"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-bbfb945568c4",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

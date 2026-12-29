@@ -20,9 +20,54 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m303",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "中山 正暉",
+          "offices": [
+            "郵政大臣",
+            "国務大臣（総務庁長官）",
+            "建設大臣",
+            "国務大臣（国土庁長官）"
+          ],
+          "sourceIds": [
+            "src-curated-98ac652dd5d4",
+            "src-curated-bcc62a2e177d",
+            "src-curated-fc4f7dd509a6",
+            "src-curated-5b303e748c06"
+          ]
+        },
+        {
+          "relation": "祖母",
+          "degree": 2,
+          "name": "中山 マサ",
+          "offices": [
+            "厚生大臣"
+          ],
+          "sourceIds": [
+            "src-curated-98ac652dd5d4",
+            "src-curated-7a504b8daba0"
+          ]
+        },
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "中山 福藏",
+          "offices": [
+            "参議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-98ac652dd5d4",
+            "src-curated-0ab0b1ea86f9"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-98ac652dd5d4",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

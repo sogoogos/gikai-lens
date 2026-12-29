@@ -20,9 +20,31 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m99",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "小里 貞利",
+          "offices": [
+            "労働大臣",
+            "国務大臣（北海道開発庁長官）",
+            "国務大臣（沖縄開発庁長官）",
+            "国務大臣",
+            "国務大臣（総務庁長官）"
+          ],
+          "sourceIds": [
+            "src-curated-9346b76dc82c",
+            "src-curated-5c894f5a1baa",
+            "src-curated-fc4f7dd509a6",
+            "src-curated-fc3ed91f54d8"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-9346b76dc82c",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

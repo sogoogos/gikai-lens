@@ -20,9 +20,25 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m88",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "大西 英男",
+          "offices": [
+            "衆議院議員"
+          ],
+          "sourceIds": [
+            "src-curated-0aebfb186ef2",
+            "src-curated-88ad48f098b1"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-0aebfb186ef2",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

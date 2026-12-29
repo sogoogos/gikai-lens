@@ -20,9 +20,44 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m35",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "兄",
+          "degree": 2,
+          "name": "石原 伸晃",
+          "offices": [
+            "国務大臣（行政改革担当、規制改革担当）",
+            "国土交通大臣"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-e696787bcb2e",
+            "src-curated-2de6364e4bdf"
+          ]
+        },
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "石原 慎太郎",
+          "offices": [
+            "国務大臣（環境庁長官）",
+            "運輸大臣",
+            "東京都知事"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-1d16be42d206",
+            "src-curated-7c53c5db851c",
+            "src-curated-bcc62a2e177d",
+            "src-curated-c5b333954195"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-e696787bcb2e",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

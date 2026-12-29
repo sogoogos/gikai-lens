@@ -20,9 +20,32 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m334",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "鳩山 邦夫",
+          "offices": [
+            "文部大臣",
+            "労働大臣",
+            "法務大臣",
+            "総務大臣",
+            "国務大臣（地方分権改革担当）"
+          ],
+          "sourceIds": [
+            "src-curated-8a58362e54d2",
+            "src-curated-0ca9707ca8c3",
+            "src-curated-1aef33201ecc",
+            "src-curated-d0b913b7368c",
+            "src-curated-f04874b5ea2c"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-8a58362e54d2",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

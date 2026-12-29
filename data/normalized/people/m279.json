@@ -20,9 +20,47 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m279",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "祖父",
+          "degree": 2,
+          "name": "中川 一郎",
+          "offices": [
+            "農林大臣",
+            "農林水産大臣",
+            "国務大臣（科学技術庁長官）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-f05cc967627b",
+            "src-curated-7c53c5db851c",
+            "src-curated-81c0c38371fa"
+          ]
+        },
+        {
+          "relation": "伯父",
+          "degree": 3,
+          "name": "中川 昭一",
+          "offices": [
+            "農林水産大臣",
+            "経済産業大臣",
+            "財務大臣",
+            "国務大臣（金融担当）"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-f05cc967627b",
+            "src-curated-5b303e748c06",
+            "src-curated-2de6364e4bdf",
+            "src-curated-f04874b5ea2c"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-f05cc967627b",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {

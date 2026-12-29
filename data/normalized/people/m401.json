@@ -20,9 +20,26 @@
   },
   "career": [],
   "hereditary": {
-    "value": null,
-    "sourceId": "src-shugiin-profile-m401",
-    "note": "出典で確かめたものだけを載せる（まだ登録していない）"
+    "value": {
+      "hasRelative": true,
+      "relatives": [
+        {
+          "relation": "父",
+          "degree": 1,
+          "name": "御法川 英文",
+          "offices": [
+            "衆議院議員"
+          ],
+          "nameFromRecord": true,
+          "sourceIds": [
+            "src-curated-094fa8b5faf8",
+            "src-curated-4e0e31b8704b"
+          ]
+        }
+      ]
+    },
+    "sourceId": "src-curated-094fa8b5faf8",
+    "note": "運営者が出典で確かめて登録（2026-12-28）"
   },
   "exBureaucrat": {
     "value": {
