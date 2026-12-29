@@ -89,6 +89,8 @@ const history = resultElections.map((e) => {
 });
 // 歴代当選者の表の印（＊・＊＊）の説明が要るか
 const historyMarked = history.some(({ e }) => beforeMap(e));
+/** ＊の説明を出すか（廃止された区では「いまの区割りにはありません」だけを出す） */
+const historyStarred = !district.abolished && historyMarked;
 const historyTranscribed = history.some(({ winners, revived }) =>
   [...winners, ...revived].some((r) => r.transcribed),
 );
@@ -247,7 +249,8 @@ const thin = districtIsThin(district);
             </tbody>
           </table>
         </div>
-<PhoneFold label={!district.abolished && history.some(({ e }) => beforeMap(e)) ? "＊は、いまの区割りより前の回です" : "この表について"}>
+<PhoneFold label={historyStarred ? "＊は、いまの区割りより前の回です" : "この表について"} about="歴代当選者">
+        {historyStarred && <Fragment slot="cites">＊の出典{mapSources.map((id) => <Cite c={c} sourceId={id} />)}</Fragment>}
         {(district.abolished || historyMarked || historyTranscribed) && (
           <ul class="small sub notes">
             {district.abolished ? (
@@ -281,7 +284,7 @@ const thin = districtIsThin(district);
             <CandidateResults district={district} election={e} results={resultsOf(e)} c={c} embedded partial={partialOf(e)} />
           </details>
         ))}
-        {!district.abolished && pastElections.some((e) => beforeMap(e)) && <PhoneFold label={`＊は、いまの${isSingle ? "区割り" : "定数"}より前の回です`}><p class="small sub">＊は、いまの区割り{mapFromText}{mapSources.map((id) => <Cite c={c} sourceId={id} />)}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p></PhoneFold>}
+        {!district.abolished && pastElections.some((e) => beforeMap(e)) && <PhoneFold label={`＊は、いまの${isSingle ? "区割り" : "定数"}より前の回です`}><p class="small sub">＊は、いまの区割り{mapFromText}{mapSources.map((id) => <Cite c={c} sourceId={id} />)}より前の{isSingle ? "区割り" : "定数"}で行われた回です。</p><Fragment slot="cites">＊の出典{mapSources.map((id) => <Cite c={c} sourceId={id} />)}</Fragment></PhoneFold>}
       </section>
     )
   }

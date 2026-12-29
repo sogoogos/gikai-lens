@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { preliminaryNote, preliminaryNoteByRound } from "../src/lib/preliminary.ts";
+import {
+  preliminaryLabel,
+  preliminaryNote,
+  preliminaryNoteByRound,
+} from "../src/lib/preliminary.ts";
 
 describe("選挙の結果が速報結果によることの注記（#106）", () => {
   const prelim = { title: "第51回衆議院議員総選挙 速報結果：党派別得票数", publisher: "総務省" };
@@ -33,5 +37,17 @@ describe("選挙の結果が速報結果によることの注記（#106）", () 
     ).toBe("第51回の得票数は、総務省の速報結果によります。確定した結果と違うことがあります。");
     expect(preliminaryNoteByRound("得票数", [row("第49回", final)])).toBeNull();
     expect(preliminaryNoteByRound("得票数", [])).toBeNull();
+  });
+
+  it("畳んだ注の押す所には、一部の回だけなら、全部が速報のように書かない", () => {
+    const row = (round: string, source: typeof prelim) => ({ round, source });
+    const all = preliminaryNoteByRound("当選者数", [row("第51回", prelim)]) as string;
+    const some = preliminaryNoteByRound("当選者数", [
+      row("第49回", final),
+      row("第51回", prelim),
+    ]) as string;
+    expect(preliminaryLabel("当選者数", all)).toBe("当選者数は速報結果");
+    expect(preliminaryLabel("当選者数", all, "人数")).toBe("人数は速報結果");
+    expect(preliminaryLabel("当選者数", some, "人数")).toBe("一部の回は速報結果");
   });
 });

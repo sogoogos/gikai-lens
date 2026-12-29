@@ -398,6 +398,10 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     gap: 6px;
     margin-top: 12px;
   }
+  /* 畳む部品の中の段落のあいだ（grid の gap は、その中には効かない） */
+  .notes :global(.phone-fold p + p) {
+    margin-top: 6px;
+  }
   .notes dt {
     font-weight: 700;
     color: var(--text);

@@ -3,18 +3,30 @@
  * スマホ（幅600px 未満）でだけ、注を畳む（決定事項65）。広い画面と印刷では、全文をそのまま出す。
  * 押す所の文字（label）は、注の要点を短く書いた1行にする（閉じたままでも、数字を取り違えないように）。
  * 中の FoldedNotes は、スマホでは押す所を出さずに一緒に開く（押す所をカードごとに1つにするため）。
+ * 中に出典の番号があるときは、slot="cites" にも同じ番号を渡す（閉じたままでも出典にたどれるように。編集原則3）。
  * ::details-content を使えないブラウザでは、広い画面でも畳んだ形になる（押せば読める）
  */
 interface Props {
   label: string;
+  /** 同じ文字の押す所が1ページに並ぶときの、読み上げ用の区別（「第49回…の結果」） */
+  about?: string;
 }
-const { label } = Astro.props;
+const { label, about } = Astro.props;
+// 条件つきで渡された slot は、中身が空でも has が true になるので、中身で見分ける
+const cites = Astro.slots.has("cites") ? (await Astro.slots.render("cites")).trim() : "";
 ---
 
 <details class="phone-fold">
-  <summary class="small">{label}</summary>
+  <summary class="small" data-pagefind-ignore>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
   <slot />
 </details>
+{
+  cites !== "" && (
+    <p class="fold-cites small sub" data-pagefind-ignore>
+      <Fragment set:html={cites} />
+    </p>
+  )
+}
 
 <style is:global>
   .phone-fold > summary {
@@ -23,9 +35,17 @@ const { label } = Astro.props;
     cursor: pointer;
     color: var(--link);
   }
+  .fold-cites {
+    margin: 0 0 8px;
+  }
+  /* 開いているあいだは、中の同じ番号が見えるので出さない */
+  .phone-fold[open] + .fold-cites {
+    display: none;
+  }
   @supports selector(::details-content) {
     @media print, (min-width: 600px) {
-      .phone-fold > summary {
+      .phone-fold > summary,
+      .fold-cites {
         display: none;
       }
       .phone-fold::details-content {
