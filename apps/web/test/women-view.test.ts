@@ -18,6 +18,7 @@ describe.each(ds.chambers.map((c) => [c.name, c] as const))("女性のレンズ�
     expect(view.tally.matched).toBe(sum);
     expect(view.tally.known).toBe(view.memberCount);
     expect(view.positiveOnly).toBe(false);
+    expect(view.official?.registered).toBe(true);
   });
 
   it("人数がそろわない会派は、確かめた議員がいても、席の強調にも一覧にも出さない", () => {

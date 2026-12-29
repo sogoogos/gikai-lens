@@ -26,6 +26,7 @@ import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatPercent } from "../lib/format.ts";
 import { memberRowSourceIds } from "../lib/member-table.ts";
 import { asOfDate } from "../lib/notes.ts";
+import { populationViews } from "../lib/population-view.ts";
 import { THRESHOLDS_PARAM } from "../lib/seat-thresholds.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
@@ -301,6 +302,12 @@ const breadcrumbs = [
             {asOfText}
           </p>
         )}
+        {(lens.predicate === "female" || lens.predicate === "age-70-plus") &&
+          populationViews.some((v) => v.chamber.id === chamber.id) && (
+            <p class="small sub faction-source">
+              <a href={urls.population()}>国会議員の年代と女性の割合を、人口と並べて見る</a>
+            </p>
+          )}
         {officerNote && (
           <p class="small sub faction-source">
             {officerNote.text}

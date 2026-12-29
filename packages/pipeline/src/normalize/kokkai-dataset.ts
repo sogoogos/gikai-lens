@@ -17,6 +17,7 @@ import type {
   PartyMembership,
   Person,
   PoliticalOrganization,
+  Population,
   RelatedFundReport,
   RelatedOrganization,
   Role,
@@ -213,6 +214,8 @@ export function assembleKokkaiDataset(args: {
     parties?: Party[];
     partyMemberships?: PartyMembership[];
   };
+  /** 人口（決定事項61） */
+  population?: Population;
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -259,6 +262,7 @@ export function assembleKokkaiDataset(args: {
     relatedOrganizations: args.members?.relatedOrganizations ?? [],
     fundReports: args.members?.fundReports ?? [],
     relatedFundReports: args.members?.relatedFundReports ?? [],
+    ...(args.population ? { population: args.population } : {}),
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],
     postal: districts.postal,

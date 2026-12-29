@@ -25,6 +25,7 @@ import {
   PartyMembership,
   Person,
   PoliticalOrganization,
+  Population,
   PostalTable,
   Prefecture,
   RelatedFundReport,
@@ -139,6 +140,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   ))
     ? ((await r("party-memberships.json", z.array(PartyMembership))) ?? [])
     : [];
+
+  // 人口（なくてもよい：取り込む前のデータ。決定事項61）
+  const population = (await readFile(join(dir, "population.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("population.json", Population)) ?? undefined)
+    : undefined;
 
   // 最近の変更（なくてもよい：変更を記録する前のデータ。決定事項36）
   const changes = (await readFile(join(dir, "changes.json")).then(
@@ -272,6 +281,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     relatedOrganizations,
     fundReports,
     relatedFundReports,
+    ...(population ? { population } : {}),
     changes,
     postal,
     pageLastmod,
@@ -383,6 +393,12 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   else await rm(join(dir, "related-fund-reports.json"), { force: true });
   if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), linesJson(ds.changes));
   else await rm(join(dir, "changes.json"), { force: true });
+  if (ds.population)
+    await writeFile(
+      join(dir, "population.json"),
+      `{\n  "asOf": ${JSON.stringify(ds.population.asOf)},\n  "sourceId": ${JSON.stringify(ds.population.sourceId)},\n${ds.population.note ? `  "note": ${JSON.stringify(ds.population.note)},\n` : ""}  "ages": [\n${ds.population.ages.map((a) => `    ${JSON.stringify(a)}`).join(",\n")}\n  ]\n}\n`,
+    );
+  else await rm(join(dir, "population.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

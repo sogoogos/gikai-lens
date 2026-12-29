@@ -129,6 +129,26 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     }
   }
 
+  // 国会議員と人口（決定事項61）：議員の生年と、会派別の女性議員数、人口の表
+  if (ds.population)
+    out.set("population", {
+      population: ds.population,
+      chambers: ds.chambers.map((chamber) => ({
+        chamberId: chamber.id,
+        births: currentMemberships(ds, chamber.id, memberDate(chamber, refDate)).map((m) => {
+          const p = personById.get(m.personId);
+          return {
+            personId: m.personId,
+            birthDate: p?.birthDate.value ?? null,
+            // 準備中（#162）の人がいるあいだは割合を出さないので、印が外れたら更新日を進める
+            ...(p?.birthDate.pending ? { pending: true } : {}),
+          };
+        }),
+        women: currentFactions(ds, chamber.id).map((f) => f.womenCount ?? null),
+        ...dissolutionData(chamber),
+      })),
+    });
+
   // 解散中の院（政党・都道府県のページと地図は、院をまたいで出すので、まとめて入れる）
   const dissolved = ds.chambers.flatMap((c) =>
     c.dissolution ? [{ chamberId: c.id, ...c.dissolution }] : [],

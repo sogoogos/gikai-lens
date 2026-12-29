@@ -11,6 +11,7 @@ import {
   seatTotal,
 } from "../../lib/data.ts";
 import { electionsOf } from "../../lib/elections.ts";
+import { populationViews } from "../../lib/population-view.ts";
 import { urls } from "../../lib/urls.ts";
 
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
@@ -46,6 +47,17 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
         ))
       }
     </ul>
+    {
+      populationViews.length > 0 && (
+        <section class="card party" aria-labelledby="h-population">
+          <h2 id="h-population">国会議員と人口</h2>
+          <p class="sub">議員の年代と女性の割合を、日本の人口と並べたページ</p>
+          <p class="links">
+            <a href={urls.population()}>年代と女性の割合を見る</a>
+          </p>
+        </section>
+      )
+    }
     {
       !partyDataPending && (
         <section class="card party" aria-labelledby="h-parties">

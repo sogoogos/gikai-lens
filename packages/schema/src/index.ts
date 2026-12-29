@@ -7,6 +7,7 @@ export * from "./lens.ts";
 export * from "./membership.ts";
 export * from "./organization.ts";
 export * from "./person.ts";
+export * from "./population.ts";
 export * from "./postal.ts";
 export * from "./primitives.ts";
 export * from "./source.ts";

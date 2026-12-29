@@ -28,6 +28,7 @@ export type DiffInput = Pick<
   | "relatedOrganizations"
   | "parties"
   | "partyMemberships"
+  | "population"
   | "changes"
 >;
 
@@ -303,6 +304,16 @@ export function diffReport(
   );
   const elName = new Map(next.elections.map((e) => [e.id, e.name]));
   const crPlace = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
+  // 人口（決定事項61）。運営者が新しい年の表を置いたときだけ変わる
+  const population = next.population;
+  section(
+    "人口",
+    population && JSON.stringify(population) !== JSON.stringify(p.population)
+      ? [
+          `- ${population.asOf} 現在の人口${p.population ? `に変わった（前回：${p.population.asOf} 現在）` : "が入った"}（「国会議員と人口」のページに出る）`,
+        ]
+      : [],
+  );
   section(
     "選挙",
     empty(el) && empty(er) && empty(et) && empty(cr)
