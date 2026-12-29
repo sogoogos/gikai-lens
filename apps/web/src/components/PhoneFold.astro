@@ -10,13 +10,15 @@ interface Props {
   label: string;
   /** 同じ文字の押す所が1ページに並ぶときの、読み上げ用の区別（「第49回…の結果」） */
   about?: string;
+  /** 注ではなく、表や一覧を畳むとき（押す所を、枠のある行にする） */
+  block?: boolean;
 }
-const { label, about } = Astro.props;
+const { label, about, block = false } = Astro.props;
 // 条件つきで渡された slot は、中身が空でも has が true になるので、中身で見分ける
 const cites = Astro.slots.has("cites") ? (await Astro.slots.render("cites")).trim() : "";
 ---
 
-<details class="phone-fold">
+<details class:list={["phone-fold", { block }]}>
   <summary class="small" data-pagefind-ignore>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
   <slot />
 </details>
@@ -34,6 +36,16 @@ const cites = Astro.slots.has("cites") ? (await Astro.slots.render("cites")).tri
     min-height: 44px;
     cursor: pointer;
     color: var(--link);
+  }
+  .phone-fold.block > summary {
+    padding: 10px 14px;
+    margin: 8px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+  .phone-fold.block[open] > summary {
+    margin-bottom: 14px;
   }
   .fold-cites {
     margin: 0 0 8px;
