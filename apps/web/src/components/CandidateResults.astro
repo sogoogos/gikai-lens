@@ -82,11 +82,12 @@ const Wrapper = embedded ? "div" : "section";
       </h2>
     )
   }
-  <PhoneFold label={leadLabel}>
+  <PhoneFold label={leadLabel} about={single ? "候補者" : "当選人"}>
 <p class="small sub lead">
     {formatDate(election.date)}執行。{single ? (partial ? `当選人・比例代表で当選した落選者と、${nowMembers}を、得票の多い順に並べています。` : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}{preliminary}
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
+  <Fragment slot="cites">出典{sourceIds.map((id) => <Cite c={c} sourceId={id} />)}</Fragment>
 </PhoneFold>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>
     <table role="table" class:list={["data cand stack", { single }]}>
@@ -159,7 +160,7 @@ const Wrapper = embedded ? "div" : "section";
       </tbody>
     </table>
   </div>
-  <PhoneFold label={marks.length > 0 ? `${marks.join("・")}の意味と、この表について` : "この表について"}>
+  <PhoneFold label={marks.length > 0 ? `${marks.join("・")}の意味と、この表について` : "この表について"} about={`${election.name}の結果`}>
 {
     (hasBracketParty || hasDecimals || hasTranscribed) && (
       <ul class="small sub notes">

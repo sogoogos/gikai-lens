@@ -19,6 +19,18 @@ const { label, about } = Astro.props;
   </ul>
 </details>
 
+<style is:global>
+  /* 印刷では、押せないので全文を出す（決定事項65） */
+  @supports selector(::details-content) {
+    @media print {
+      .folded-notes::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+</style>
+
 <style>
   summary {
     padding: 11px 0;

@@ -25,6 +25,14 @@ export function preliminaryNote(
 }
 
 /**
+ * スマホで畳んだ注の、押す所の文字。note が一部の回だけの注記なら、全部が速報のように書かない
+ * （what は、note を作ったときと同じもの。short は、押す所に書く短い名前）
+ */
+export function preliminaryLabel(what: string, note: string, short = what): string {
+  return note.startsWith(`${what}は`) ? `${short}は速報結果` : "一部の回は速報結果";
+}
+
+/**
  * 回ごとの資料をまとめて出す所の注記。速報によるものが一部の回だけなら、その回の名前を書く
  * （rows は、その場所に出している回の名前と出典）
  */

@@ -61,7 +61,7 @@ import {
   withFormattedDates,
 } from "../../../../lib/notes.ts";
 import { memberDescription, memberTitle } from "../../../../lib/page-titles.ts";
-import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import { preliminaryLabel, preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -334,6 +334,19 @@ const JUMPS = [
   ["h-relatives", "親族の公職経験"],
   ["sources", "出典"],
 ] as const;
+const selectionTopics = [
+  selectionNotes.some((n) => n.startsWith("政党（")) ? "政党" : "",
+  electedParties.length > 0 ? "党派" : "",
+].filter((x) => x !== "");
+/** その注の、押す所の文字（中にある注だけを書く） */
+const selectionLabel = [
+  votesNote(candidateRows) ? "得票数は速報結果" : "",
+  selectionTopics.length > 0 ? `${selectionTopics.join("と")}について` : "",
+]
+  .filter((x) => x !== "")
+  .join("・");
+/** 過去の選挙の結果の、速報結果によることの注記 */
+const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
 ---
 
 <Base
@@ -599,7 +612,7 @@ const JUMPS = [
           // スマホでは、上の項目の値に添えた注を、ここに1つにまとめる（決定事項65）
           selectionNotes.length > 0 && (
             <div class="phone-only" data-pagefind-ignore>
-              <PhoneFold label={votesNote(candidateRows) ? "得票数は速報結果・政党と党派について" : "政党と党派について"}>
+              <PhoneFold label={selectionLabel}>
                 <ul class="small sub fold-list">
                   {selectionNotes.map((n) => (
                     <li>{n}</li>
@@ -721,9 +734,9 @@ const JUMPS = [
             ) : (
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
-            <PhoneFold label={votesNote(pastResults.flatMap((x) => x.rows)) ? "確かめられた回だけ・得票数は速報結果" : "確かめられた回だけ"}>
+            <PhoneFold label={pastVotesNote ? `確かめられた回だけ・${preliminaryLabel("得票数", pastVotesNote)}` : "確かめられた回だけ"}>
 <p class="small sub">
-              載っていない回に立候補しなかったとは限りません。{votesNote(pastResults.flatMap((x) => x.rows))}
+              載っていない回に立候補しなかったとは限りません。{pastVotesNote}
             </p>
             <FoldedNotes label="この結果について">
               <li>
@@ -980,8 +993,8 @@ const JUMPS = [
         {changes.length > CHANGES_SHOWN && (
           <p class="small sub">ほかに{changes.length - CHANGES_SHOWN}件あります（古いものは「最近の変更」の月ごとのページで読めます）。</p>
         )}
+        {hasPartyChanges(person.id) && <p class="small sub">{PARTY_CHANGES_NOTE}</p>}
         <PhoneFold label={`${formatDate(CHANGES_SINCE)}からの記録です`}>
-{hasPartyChanges(person.id) && <p class="small sub">{PARTY_CHANGES_NOTE}</p>}
         <p class="small sub">
           {formatDate(CHANGES_SINCE)}からの記録です{PARTY_CHANGES_SINCE !== CHANGES_SINCE && `（政党の分は${formatDate(PARTY_CHANGES_SINCE)}から）`}。日付は取り込みで確かめた日で、変わった日ではありません。<a
             href={urls.changes()}>サイト全体の最近の変更</a
