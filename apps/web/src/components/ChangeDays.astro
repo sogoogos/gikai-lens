@@ -43,7 +43,7 @@ const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
           </p>
           {d.count > FOLD_OVER ? (
             <PhoneFold label={`この日の変更${formatNumber(d.count)}件を見る`}>
-              <ChangeGroups groups={d.groups} />
+              <div class="block"><ChangeGroups groups={d.groups} /></div>
             </PhoneFold>
           ) : (
             <ChangeGroups groups={d.groups} />

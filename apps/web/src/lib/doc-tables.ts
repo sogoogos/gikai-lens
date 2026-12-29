@@ -5,7 +5,10 @@
 export function stackDocTables(html: string): string {
   return html.replace(/<table>([\s\S]*?)<\/table>/g, (whole, inner: string) => {
     const labels = [...inner.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) =>
-      (m[1] ?? "").replace(/<[^>]+>/g, "").trim(),
+      (m[1] ?? "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/"/g, "&quot;")
+        .trim(),
     );
     if (labels.length < 3) return whole;
     const body = inner
