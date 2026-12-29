@@ -5,6 +5,10 @@ import { siteConfig } from "../../../../gikai-lens.config.ts";
 import type { ChangesDay } from "../lib/changes-view.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import ChangeGroups from "./ChangeGroups.astro";
+import PhoneFold from "./PhoneFold.astro";
+
+/** 変更がこの件数より多い日は、スマホでは畳む（次の日や訂正までが遠くならないように） */
+const FOLD_OVER = 20;
 
 interface Props {
   days: ChangesDay[];
@@ -37,7 +41,13 @@ const pullUrl = (n: number) => `${siteConfig.repository.url}/pull/${n}`;
             <span class="pill">公式の資料の変更</span>
             <span class="small sub">この日の取り込みで確かめたもの（{formatNumber(d.count)}件）</span>
           </p>
-          <ChangeGroups groups={d.groups} />
+          {d.count > FOLD_OVER ? (
+            <PhoneFold label={`この日の変更${formatNumber(d.count)}件を見る`}>
+              <ChangeGroups groups={d.groups} />
+            </PhoneFold>
+          ) : (
+            <ChangeGroups groups={d.groups} />
+          )}
         </div>
       )}
       {d.corrections.map(({ id, data, Content }) => (

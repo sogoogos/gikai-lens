@@ -11,8 +11,10 @@ import {
   primaryMembership,
   relatedFundsShown,
 } from "../../lib/data.ts";
+import { stackDocTables } from "../../lib/doc-tables.ts";
 import { formatDate } from "../../lib/format.ts";
 import { listedSources } from "../../lib/listed-sources.ts";
+import { groupSources } from "../../lib/source-groups.ts";
 
 const { title, description, draft } = doc.frontmatter as {
   title: string;
@@ -30,32 +32,63 @@ const fundsHidden = new Set(
   ds.people.filter((p) => fundsOf(p.id).kind === "pending").map((p) => p.id),
 );
 const sources = listedSources(ds, hereditaryHidden, fundsHidden, relatedFundsShown);
+const groups = groupSources(sources);
+const body = stackDocTables(await doc.compiledContent());
 ---
 
 <DocPage title={title} description={description} path="/about/data-sources/" draft={draft}>
-  <doc.Content />
+  <nav class="card toc" slot="before" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="card-title">このページの内容</h2>
+    <ul class="small">
+      {
+        doc
+          .getHeadings()
+          .filter((h) => h.depth === 2)
+          .map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))
+      }
+      <li><a href="#current-sources">いま表示しているデータの出典（{sources.length}件）</a></li>
+    </ul>
+  </nav>
+  <Fragment set:html={body} />
   <section class="card" slot="after" aria-labelledby="current-sources">
     <h2 id="current-sources" class="card-title">
       いま表示しているデータの出典（{sources.length}件）{isSample && "：サンプル"}
     </h2>
-    <div class="table-wrap">
-      <table class="data">
-        <thead>
-          <tr><th scope="col">資料名</th><th scope="col">発行者</th><th scope="col">取得日</th></tr>
-        </thead>
-        <tbody>
-          {
-            sources.map((s) => (
-              <tr>
-                <td><a href={s.url} rel="noopener">{s.title}</a>{s.pageUrl && <>（<a href={s.pageUrl} rel="noopener">公表のページ</a>）</>}</td>
-                <td>{s.publisher}</td>
-                <td class="num">{formatDate(s.retrievedAt)}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+    <p class="small sub">発行者ごとに分けています。押すと、資料の名前と取得日が出ます。</p>
+    {
+      groups.map((g) => (
+        <details class="group">
+          <summary>
+            {g.name}（{g.sources.length}件）
+          </summary>
+          <ul class="small">
+            {g.sources.map((s) => (
+              <li>
+                <a href={s.url} rel="noopener">
+                  {s.title}
+                </a>
+                {s.pageUrl && (
+                  <>
+                    （
+                    <a href={s.pageUrl} rel="noopener">
+                      公表のページ
+                    </a>
+                    ）
+                  </>
+                )}
+                <span class="sub">
+                  {s.publisher}・取得日 {formatDate(s.retrievedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
     {
       sources.some((s) => s.licenseId === "sangiin") && (
         <p class="small sub">
@@ -74,3 +107,36 @@ const sources = listedSources(ds, hereditaryHidden, fundsHidden, relatedFundsSho
     }
   </section>
 </DocPage>
+
+<style>
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .group {
+    border-top: 1px solid var(--border);
+  }
+  .group summary {
+    padding: 11px 0;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--link);
+  }
+  .group ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+  .group li .sub {
+    display: block;
+  }
+</style>

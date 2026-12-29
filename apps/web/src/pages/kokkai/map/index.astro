@@ -4,6 +4,7 @@ import type { ColorToken, Prefecture } from "@gikai-lens/schema";
 import CiteList from "../../../components/CiteList.astro";
 import DissolutionNotice from "../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../components/EntityPage.astro";
+import PhoneFold from "../../../components/PhoneFold.astro";
 import PrefTileMap from "../../../components/PrefTileMap.astro";
 import SourceList from "../../../components/SourceList.astro";
 import { Citations } from "../../../lib/citations.ts";
@@ -187,10 +188,13 @@ const groups = geographic
               </li>
             )}
           </ul>
+          <PhoneFold label="色は会派です（政党ではありません）">
           <p class="small sub note">
             四角は区の番号の順に左上から並べています。色は議席図と同じ会派の色で、政党ではありません（政党の所属は{partyDataPending ? "準備中です" : "議員のページに書いています"}）。数字は小選挙区の議席の数です。都道府県ごとの会派別の数は、下の一覧にも文字で書いています。会派と議員の出典
             <CiteList c={c} sourceIds={citedIds} />
           </p>
+          <Fragment slot="cites">会派と議員の出典 <CiteList c={c} sourceIds={citedIds} /></Fragment>
+          </PhoneFold>
         </>
       )
     }

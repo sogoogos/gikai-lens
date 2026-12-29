@@ -1,5 +1,6 @@
 ---
 import EntityPage from "../../components/EntityPage.astro";
+import PhoneFold from "../../components/PhoneFold.astro";
 import {
   ds,
   PARTY_PENDING_NOTE,
@@ -9,6 +10,8 @@ import {
 } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
 import { urls } from "../../lib/urls.ts";
+
+const listCount = ds.parties.reduce((n, p) => n + p.memberListSourceIds.length, 0);
 ---
 
 <EntityPage
@@ -47,6 +50,7 @@ import { urls } from "../../lib/urls.ts";
     <p class="small">
       議員の政党の所属は、各政党の公式サイトの所属国会議員の一覧で確かめています。どの一覧にも載っていない議員は、議員のページにそう書いています。
     </p>
+    <PhoneFold label={`${listCount}件の一覧と取得日を見る`}>
     <ul class="sources small">
       {
         ds.parties.flatMap((p) =>
@@ -61,6 +65,7 @@ import { urls } from "../../lib/urls.ts";
           )
       }
     </ul>
+    </PhoneFold>
   </section>
   )}
 </EntityPage>
