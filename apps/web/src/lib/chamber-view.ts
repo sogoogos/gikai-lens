@@ -78,6 +78,8 @@ export type ChamberView = {
     note: string | null;
     shown: Faction[];
     countOnly: Faction[];
+    /** その院で、議員ごとの登録が1人でもあるか（どの会派もそろっていないときの、理由の書き方に使う） */
+    registered: boolean;
   } | null;
   /**
    * 「非該当」を1人も判定していないレンズ（世襲のように、出典で確かめた「該当」だけを載せるもの。決定事項22）。
@@ -198,6 +200,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
         note: ordered[0]?.womenCount?.note ?? null,
         shown: ordered.filter((f) => complete.has(f.id)),
         countOnly: ordered.filter((f) => !complete.has(f.id)),
+        registered: members.some((m) => get(personById, m.personId).gender.value === "female"),
       }
     : null;
   if (official) {
@@ -258,3 +261,9 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
       official === null && lens.predicate !== "all" && tally.notMatched === 0 && tally.unknown > 0,
   };
 }
+
+/** 院の集計で示すレンズで、どの会派の席も強調していないわけ（決定事項60） */
+export const noSeatReason = (official: NonNullable<ChamberView["official"]>): string =>
+  official.registered
+    ? "議員ごとに確かめられた人数が、公表された人数とそろった会派がないため、席は強調していません"
+    : "議員ごとの資料がないため、席は強調していません";

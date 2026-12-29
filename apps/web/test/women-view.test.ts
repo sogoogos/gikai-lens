@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 
 vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
-const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
+const { buildChamberView, lensesFor, noSeatReason } = await import("../src/lib/chamber-view.ts");
 const { ds, factionOf } = await import("../src/lib/data.ts");
 
 describe.each(ds.chambers.map((c) => [c.name, c] as const))("女性のレンズ（%s）", (_, chamber) => {
@@ -41,4 +41,10 @@ describe.each(ds.chambers.map((c) => [c.name, c] as const))("女性のレンズ�
 
 it("性別に「男性」と書いた議員はいない", () => {
   expect(ds.people.filter((p) => p.gender.value === "male")).toEqual([]);
+});
+
+it("どの会派もそろっていないときのわけは、登録が1人でもあるかで書き分ける", () => {
+  const base = { sourceIds: [], note: null, shown: [], countOnly: [] };
+  expect(noSeatReason({ ...base, registered: false })).toContain("議員ごとの資料がない");
+  expect(noSeatReason({ ...base, registered: true })).toContain("そろった会派がない");
 });

@@ -5,6 +5,7 @@
  * 「該当」だけを載せるレンズ（世襲）では、会派どうしを比べられないので、色の見分けだけを出す（決定事項57）。
  */
 import type { ChamberView } from "../lib/chamber-view.ts";
+import { noSeatReason } from "../lib/chamber-view.ts";
 import { pendingPart, RATIO_HIDDEN_NOTE } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
 import OfficialCountSource from "./OfficialCountSource.astro";
@@ -63,7 +64,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
   {
     view.official ? (
       <p class="small sub note">
-        全体：{view.lens.label} {view.tally.matched}人 ／ {view.tally.known}人。{view.chamber.name}が公表している会派別の人数によります。{view.official.shown.length === 0 && "議員ごとの資料はありません。"}{view.official.shown.length > 0 && view.official.countOnly.length > 0 && `${view.official.countOnly.map((f) => `「${f.shortName}」`).join("")}は、席を強調していません（議員ごとの確認が、公表された人数とそろっていないため）。`}
+        全体：{view.lens.label} {view.tally.matched}人 ／ {view.tally.known}人。{view.chamber.name}が公表している会派別の人数によります。{view.official.shown.length === 0 && (view.official.registered ? `${noSeatReason(view.official)}。` : "議員ごとの資料はありません。")}{view.official.shown.length > 0 && view.official.countOnly.length > 0 && `${view.official.countOnly.map((f) => `「${f.shortName}」`).join("")}は、席を強調していません（議員ごとの確認が、公表された人数とそろっていないため）。`}
         <OfficialCountSource official={view.official} />
       </p>
     ) : (

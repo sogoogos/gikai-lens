@@ -272,6 +272,12 @@ for (const chamber of data.chambers) {
     // 左の欄は狭く、人数の説明が2行になるレンズもあるので、下に横いっぱいの1行で書く（院の名前は上に書いてある）
     const dissolvedOn = data.dissolutionOf(chamber)?.date;
     const dissolved = dissolvedOn ? `${formatDate(dissolvedOn)}に解散したときの議員` : null;
+    // 席を強調しない会派の席は、欠員と同じ枠だけの丸になるので、そのことを書く。解散中は、左の欄が下へはみ出すので、
+    // 解散の断りと同じ行に書く
+    const seatNote =
+      view.official && view.official.shown.length > 0 && view.official.countOnly.length > 0
+        ? "枠だけの席は、人数だけの会派か欠員"
+        : null;
     jobs.push({
       file: urls.ogLens(chamber, lens).slice(1),
       element: frame(
@@ -318,11 +324,7 @@ for (const chamber of data.chambers) {
             view.official &&
               !isAll &&
               h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, "（会派別の公表数）"),
-            // 席を強調しない会派の席は、欠員と同じ枠だけの丸になるので、そのことを書く
-            view.official &&
-              view.official.shown.length > 0 &&
-              view.official.countOnly.length > 0 &&
-              h("div", { fontSize: 26, color: C.sub }, "枠だけの席は、人数のみの会派か欠員"),
+            seatNote && !dissolved && h("div", { fontSize: 26, color: C.sub }, seatNote),
             // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
             view.positiveOnly &&
               h(
@@ -333,7 +335,12 @@ for (const chamber of data.chambers) {
           ),
           seatChartImage(view, 506),
         ),
-        dissolved && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.3 }, dissolved),
+        dissolved &&
+          h(
+            "div",
+            { fontSize: seatNote ? 26 : 32, color: C.sub, lineHeight: 1.3 },
+            seatNote ? `${dissolved}。${seatNote}` : dissolved,
+          ),
       ),
     });
   }
