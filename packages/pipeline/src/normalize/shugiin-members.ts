@@ -345,7 +345,7 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     const slug = row.name === INDEPENDENT ? "independent" : input.factionSlugs[row.name];
     if (!slug) {
       problems.push(
-        `会派「${row.name}」の URL 用の名前が決まっていない（FACTION_SLUGS に追加する）`,
+        `会派「${row.name}」の URL 用の名前が決まっていない（SHUGIIN_FACTION_SLUGS に追加する）`,
       );
       continue;
     }
@@ -430,6 +430,21 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
     factionByShort.set(f.name, f);
     if (f.name === INDEPENDENT) factionByShort.set(INDEPENDENT_SHORT, f);
   }
+
+  /**
+   * その議員の前の会派の名前か（決定事項56。参議院と同じ扱い）。いまの在職のあいだに所属した会派で、
+   * いまもあるものだけ。総選挙のあとに切り替える晩は認めない
+   */
+  const isPastFaction = (personId: string, written: string): boolean =>
+    !switchedTo &&
+    factions.some((f) => f.name === written) &&
+    (
+      input.prev.memberships.find(
+        (x) => x.personId === personId && x.chamberId === chamberId && x.to === null,
+      )?.affiliations ?? []
+    ).some((a) => input.prev.factions.find((f) => f.id === a.value?.factionId)?.name === written);
+  /** 議員プロフィールの会派の欄が前の会派のままの議員（所属は議員一覧のほうを使う） */
+  const lateProfiles: string[] = [];
 
   // ---- 一覧の人数 ----
   const listed = lists.flatMap((l, i) => l.parsed.members.map((m) => ({ m, page: i + 1 })));
@@ -834,10 +849,13 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
         problems.push(
           `当選した回の数（${f.electedTerms.length}）が当選回数（${m.timesElected}）と違う：${where}`,
         );
-      if (faction && faction.name !== f.factionName)
-        problems.push(
-          `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
-        );
+      if (faction && faction.name !== f.factionName) {
+        if (isPastFaction(id, f.factionName)) lateProfiles.push(`${where}「${f.factionName}」`);
+        else
+          problems.push(
+            `会派が一覧（${faction.name}）とプロフィール（${f.factionName}）で違う：${where}`,
+          );
+      }
       if (!sameDistrict(m, f.electedFrom))
         problems.push(
           `選出が一覧の選挙区と合わない：${where}（一覧 ${JSON.stringify(m.district)}、プロフィール「${f.electedFrom}」）`,
@@ -995,6 +1013,11 @@ export function buildShugiinMembers(input: ShugiinMembersInput): ShugiinMembers 
       affiliations,
     });
   }
+
+  if (lateProfiles.length > 0)
+    notes.push(
+      `衆議院の議員プロフィールの会派の欄が、前の会派のままなので、所属は議員一覧のほうを使った：${lateProfiles.join("、")}`,
+    );
 
   // 会派ごとの人数が表と合うか
   for (const row of fc.parsed.factions) {
