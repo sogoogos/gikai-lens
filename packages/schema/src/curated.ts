@@ -51,7 +51,7 @@ export type CuratedHereditary = z.infer<typeof CuratedHereditary>;
 
 /**
  * 「女性」と確かめた根拠の種類（docs/plan.md の決定事項60）：政党の女性議員の一覧／政党のほかの公表／
- * 本人の公表（公式サイト・本人の SNS）／国会での本人の発言／院の公表（議員プロフィールなど）
+ * 本人の公表（公式サイト・本人の SNS の自己紹介）／国会での本人の発言／院の公表（議員プロフィールなど）
  */
 export const WomenBasis = z.enum(["party-list", "party-page", "self", "speech", "house"]);
 export type WomenBasis = z.infer<typeof WomenBasis>;

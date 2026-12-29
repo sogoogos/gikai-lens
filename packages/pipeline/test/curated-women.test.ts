@@ -1,7 +1,10 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkWomen, clearRegisteredGender } from "@gikai-lens/core";
 import type { Dataset, Faction, Person } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
+import { applyCuratedHereditary, readCuratedHereditary } from "../src/curated/hereditary.ts";
 import { applyCuratedWomen, readCuratedWomen, womenNotes } from "../src/curated/women.ts";
 import { generateSampleDataset } from "../src/sample/generate.ts";
 
@@ -82,13 +85,28 @@ describe("女性の登録（data/curated/women/。決定事項60）", () => {
     expect(r.people.map(clearRegisteredGender)).toEqual(PEOPLE);
   });
 
-  it("登録したファイルは、形式と、同じ人が2つのファイルにないことを満たす", async () => {
-    const files = await readCuratedWomen(join(import.meta.dirname, "../../../data/curated/women"));
-    // 氏名と人の ID は、取り込みのときに確かめる（ここでは、いない人の知らせを除く）
-    const found = applyCuratedWomen([], files).problems.filter(
-      (p) => !p.includes("データにいない"),
+  it("世襲の登録と同じ URL を出典にしても、出典の ID が重ならない", () => {
+    const url = "https://example.com/profile";
+    const women = applyCuratedWomen(PEOPLE, [{ file: "a.json", json: file({}, { url }) }]);
+    const hereditaryId = `src-curated-${createHash("sha256").update(url).digest("hex").slice(0, 12)}`;
+    expect(women.sources[0]?.url).toBe(url);
+    expect(women.sources[0]?.id).not.toBe(hereditaryId);
+  });
+
+  it("登録してあるファイル（data/curated/women/）は、世襲の登録と一緒に、いまのデータに問題なく反映できる", async () => {
+    const data = join(import.meta.dirname, "../../../data");
+    const dir = join(data, "normalized/people");
+    const people = readdirSync(dir)
+      .filter((f) => /^m\d+\.json$/.test(f))
+      .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Person);
+    const hered = applyCuratedHereditary(
+      people,
+      await readCuratedHereditary(join(data, "curated/hereditary")),
     );
-    expect(found).toEqual([]);
+    const r = applyCuratedWomen(hered.people, await readCuratedWomen(join(data, "curated/women")));
+    expect(r.problems).toEqual([]);
+    const ids = [...hered.sources, ...r.sources].map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 

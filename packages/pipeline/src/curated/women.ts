@@ -62,7 +62,8 @@ export function applyCuratedWomen(
       problems.push(
         `${file}：根拠「${r.basis}」の出典の区分は ${basis.licenses.join("・")} だが、${r.source.licenseId} と書かれている`,
       );
-    const id = `src-curated-${createHash("sha256").update(r.source.url).digest("hex").slice(0, 12)}`;
+    // 世襲の登録（src-curated-…）と同じ URL を使うことがあるので、ID を分ける（分けないと、出典の ID が重なって止まる）
+    const id = `src-curated-women-${createHash("sha256").update(r.source.url).digest("hex").slice(0, 12)}`;
     if (sources.has(id)) problems.push(`${file}：同じ URL の登録が、ほかのファイルにもある`);
     sources.set(id, { id, ...r.source });
     for (const m of r.members) {
@@ -116,7 +117,8 @@ export function womenNotes(now: WomenSnapshot, prev: WomenSnapshot | null): stri
     (prev ? checksOf(prev) : []).filter((c) => c.complete).map((c) => c.factionId),
   );
   return checksOf(now).flatMap((c) => {
-    if (c.confirmed === 0 && !wasComplete.has(c.factionId)) return [];
+    // 0人どうしの会派は、もともと強調する席がないので知らせない
+    if (c.confirmed === 0 && (c.official === 0 || !wasComplete.has(c.factionId))) return [];
     const head = `女性のレンズ：${c.chamber.name}の「${nameOf.get(c.factionId)}」は、確かめて登録した人数（${c.confirmed}人）`;
     const official = c.official === null ? "なし" : `${c.official}人`;
     if (c.official !== null && c.confirmed > c.official)

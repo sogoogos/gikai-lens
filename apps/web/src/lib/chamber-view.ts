@@ -190,6 +190,8 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
           .map((c) => c.factionId)
       : [],
   );
+  // そろったのが0人の会派だけなら、強調する席も一覧に出す議員もないので、どの会派もそろっていないときと同じに扱う
+  if (!matched.some((m) => complete.has(factionOf(m)?.id ?? ""))) complete.clear();
   const official = isOfficial
     ? {
         sourceIds: [...new Set(ordered.map((f) => f.womenCount?.sourceId ?? ""))],

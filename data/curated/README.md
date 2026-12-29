@@ -68,7 +68,7 @@ docs/plan.md の決定事項60によります。議員ごとの性別がそろ�
 
 - **根拠**：本人・所属政党・院の公表だけを使います。根拠の種類（`basis`）と、使える出典の区分（`licenseId`）は次のとおりです。合わなければ取り込みが止まります。
   - `party-list`：政党の女性議員の一覧（`party-site`）
-  - `party-page`：政党の公式サイト・公式 note などの、そのほかのページ（`party-site`）
+  - `party-page`：政党の公式サイト・公式 note の、そのほかのページ（`party-site`）
   - `self`：本人・事務所の公式サイトと、本人の SNS の自己紹介（`member-site`）
   - `speech`：国会での本人の発言（国会会議録。`pdl-1.0`）
   - `house`：院の公表。議員プロフィールなど（`shugiin`・`sangiin`）

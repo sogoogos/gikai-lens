@@ -318,6 +318,22 @@ for (const chamber of data.chambers) {
             view.official &&
               !isAll &&
               h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, "（会派別の公表数）"),
+            // 席を強調しない会派の席は、欠員と同じ枠だけの丸になるので、そのことを書く
+            view.official &&
+              view.official.shown.length > 0 &&
+              view.official.countOnly.length > 0 &&
+              h(
+                "div",
+                {
+                  display: "flex",
+                  flexDirection: "column",
+                  fontSize: 26,
+                  color: C.sub,
+                  lineHeight: 1.35,
+                },
+                h("div", {}, "枠だけの席は、人数だけを"),
+                h("div", {}, "示している会派か、欠員です"),
+              ),
             // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
             view.positiveOnly &&
               h(

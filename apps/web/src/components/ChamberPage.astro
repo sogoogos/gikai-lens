@@ -116,7 +116,7 @@ const title = pending
     : lensPending
       ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
       : view.official
-        ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
+        ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、一部の会派の議員しか一覧に出ないことがあるので、「一覧と議席図」と書かない
           `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）${titleNote}｜議会レンズ`
         : `${chamber.name}のレンズ「${lens.label}」：${view.positiveOnly ? "出典で確かめられた" : "該当"}${view.tally.matched}人の一覧と議席図${titleNote}｜議会レンズ`;
 const summary = view.official
