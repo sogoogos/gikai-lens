@@ -22,6 +22,8 @@ interface Props {
   /** 存在しない URL に返す 404 のページ（canonical と og:url を出さない） */
   notFound?: boolean;
   ogImage?: string;
+  /** 共有用の画像の説明（読み上げ用）。ogImage を渡すときに書く */
+  ogImageAlt?: string;
   ogType?: "website" | "article" | "profile";
   jsonLd?: Record<string, unknown>[];
   /** このページのデータ更新日（page-lastmod.json） */

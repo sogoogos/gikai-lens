@@ -24,6 +24,7 @@ export const PALETTE: Record<ColorToken, { fill: string; line: string }> = {
   c10: { fill: "#d3af96", line: "#8f7766" },
   c11: { fill: "#576baa", line: "#576baa" },
   c12: { fill: "#79658f", line: "#79658f" },
+  c13: { fill: "#68414a", line: "#68414a" },
   neutral: { fill: "#9296a6", line: "#787b88" },
 };
 

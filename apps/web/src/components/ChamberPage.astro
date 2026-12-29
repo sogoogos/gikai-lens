@@ -190,6 +190,7 @@ const breadcrumbs = [
   description={description}
   breadcrumbs={breadcrumbs}
   ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
+  ogImageAlt={pending ? `${chamber.name}（準備中）` : `${chamber.name}の議席図（${lens.label}）`}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
   noindex={pending || lensPending !== null}
 >

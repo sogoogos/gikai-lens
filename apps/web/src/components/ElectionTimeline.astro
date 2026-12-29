@@ -63,8 +63,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
         aria-valuetext={data[last]?.label}
         autocomplete="off"
       />
-      <ol class="ticks small sub num" aria-hidden="true">
-        {rounds.map((r) => <li>{r.year}</li>)}
+      <ol class:list={["ticks small sub num", { many: rounds.length > 7 }]} aria-hidden="true">
+        {rounds.map((r, i) => <li class={(last - i) % 2 === 1 ? "alt" : undefined}>{r.year}</li>)}
       </ol>
     </div>
     <div class="buttons">
@@ -274,6 +274,17 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   .ticks li:last-child {
     justify-content: flex-end;
+  }
+  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下） */
+  @media (max-width: 359px) {
+    .ticks .alt {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 480px) {
+    .ticks.many .alt {
+      visibility: hidden;
+    }
   }
   .buttons {
     display: flex;
