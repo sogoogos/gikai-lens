@@ -23,6 +23,7 @@
     "data:json-schema": "node packages/pipeline/src/cli/export-json-schema.ts",
     "data:fetch:japanpost": "node packages/pipeline/src/cli/fetch-japanpost.ts",
     "data:fetch:shugiin": "node packages/pipeline/src/cli/fetch-shugiin.ts",
+    "data:fetch:population": "node packages/pipeline/src/cli/fetch-population.ts",
     "data:fetch:estat-towns": "node packages/pipeline/src/cli/fetch-estat-towns.ts",
     "data:funds": "node packages/pipeline/src/cli/funds.ts",
     "data:funds-recheck": "node packages/pipeline/src/cli/funds-recheck.ts",

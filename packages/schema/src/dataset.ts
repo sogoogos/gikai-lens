@@ -21,6 +21,7 @@ import {
   Role,
 } from "./organization.ts";
 import { Person } from "./person.ts";
+import { Population } from "./population.ts";
 import { PostalTable, Prefecture } from "./postal.ts";
 import { IsoDate, Sha256 } from "./primitives.ts";
 import { Source } from "./source.ts";
@@ -97,6 +98,8 @@ export type Dataset = {
   fundReports: FundReport[];
   /** ほかの国会議員関係政治団体の収支報告書の読み取り結果（ファイルがないときは空。決定事項50・51） */
   relatedFundReports: RelatedFundReport[];
+  /** 人口（国会議員の年代・女性の割合と並べる。ファイルがないときは入れない。決定事項61） */
+  population?: Population | undefined;
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -120,6 +123,7 @@ export const FILE_SCHEMAS = {
   "related-organizations.json": z.array(RelatedOrganization),
   "fund-reports.json": z.array(FundReport),
   "related-fund-reports.json": z.array(RelatedFundReport),
+  "population.json": Population,
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

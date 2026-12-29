@@ -103,6 +103,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.relatedOrganizations,
       ds.fundReports,
       ds.relatedFundReports,
+      ds.population,
       ds.postal,
     ],
     used,

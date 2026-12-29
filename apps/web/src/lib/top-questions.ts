@@ -37,7 +37,12 @@ const LENS_TEXT: Record<LensSlug, string> = {
 };
 
 /** 行き先のある答えが1つもない問いは出さない */
-export function topQuestions(chambers: readonly ChamberAnswers[], areaHref: string): Question[] {
+export function topQuestions(
+  chambers: readonly ChamberAnswers[],
+  areaHref: string,
+  /** 国会議員と人口のページ（決定事項61）。人口のデータがまだなければ null */
+  populationHref: string | null = null,
+): Question[] {
   const each = (pick: (c: ChamberAnswers) => Omit<Answer, "chamber"> | null) =>
     chambers.flatMap((c) => {
       const a = pick(c);
@@ -53,6 +58,10 @@ export function topQuestions(chambers: readonly ChamberAnswers[], areaHref: stri
           : { text: `${l.count}人`, href: l.href };
       }),
     })),
+    {
+      text: "議員の年代と女性の割合を、人口と並べると？",
+      answers: [{ chamber: "", text: "並べて見る", href: populationHref }],
+    },
     { text: "前回の選挙の投票率は、何%だった？", answers: each((c) => c.turnout) },
     {
       text: "党派ごとの当選者数は、どう変わってきた？",

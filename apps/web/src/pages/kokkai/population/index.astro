@@ -1,0 +1,87 @@
+---
+/**
+ * 国会議員と人口（#124。決定事項61）：議員の年代と女性の割合を、立候補できる年齢の日本人の人口と並べる。
+ * 差・比・順位は計算せず、評価に聞こえる言葉と色を使わない。会派別には分けない。
+ * 人口をまだ取り込んでいないあいだは「準備中」とし、検索に載せず、どこからもリンクしない
+ */
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
+import EntityPage from "../../../components/EntityPage.astro";
+import PopulationSection from "../../../components/PopulationSection.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { Citations } from "../../../lib/citations.ts";
+import { ds, lastmodOf, refDate, seatTotalSourceId } from "../../../lib/data.ts";
+import { formatDate } from "../../../lib/format.ts";
+import { populationViews } from "../../../lib/population-view.ts";
+import { urls } from "../../../lib/urls.ts";
+
+const { population } = ds;
+const c = new Citations().add(population?.sourceId);
+for (const v of populationViews) c.add(seatTotalSourceId(v.chamber), ...(v.women?.sourceIds ?? []));
+const ready = population !== undefined && populationViews.length > 0;
+const ages = populationViews.map((v) => `${v.chamber.name}は${v.minAge}歳以上`).join("、");
+---
+
+<EntityPage
+  share={ready}
+  title="国会議員と人口：年代と女性の割合｜議会レンズ"
+  description="衆議院・参議院の議員の年代と女性の割合を、立候補できる年齢の日本人の人口（総務省統計局の人口推計）と並べて表示。人数・割合・基準日と出典つき。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "国会議員と人口", href: urls.population() },
+  ]}
+  heading="国会議員と人口：年代と女性の割合"
+  lead={ready ? "国会議員の年代と女性の割合を、日本の人口と並べました。" : "準備中です。"}
+  noindex={!ready}
+  updatedAt={lastmodOf("population")}
+  searchable={ready}
+>
+  {
+    ready && population && (
+      <>
+        <section class="card" aria-labelledby="read-h">
+          <h2 id="read-h" class="card-title">この数字の読み方</h2>
+          <ul class="read">
+            <li>
+              人口は、{formatDate(population.asOf)}現在の日本人の人口です。その院に立候補できる年齢（{ages}）の人だけを数えています。
+            </li>
+            <li>議員の年齢は、{formatDate(refDate)}時点です。生年月日の出典は、それぞれの議員のページにあります。</li>
+            <li>割合は、小数第1位までに四捨五入しています。足しても100%にならないことがあります。</li>
+            <li>割合の違いは、評価を表すものではありません。</li>
+          </ul>
+        </section>
+        <div class="chambers">
+          {populationViews.map((v) => (
+            <PopulationSection view={v} c={c} populationSourceId={population.sourceId} />
+          ))}
+        </div>
+        {populationViews.map((v) => (
+          <DissolutionNotice chamber={v.chamber} />
+        ))}
+        <p class="small sub">
+          人口の割合は、「人口推計」（総務省統計局）を加工して作成しました。
+        </p>
+        <SourceList c={c} />
+      </>
+    )
+  }
+</EntityPage>
+
+<style>
+  .read {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .chambers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (min-width: 900px) {
+    .chambers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

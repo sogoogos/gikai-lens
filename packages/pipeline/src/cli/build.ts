@@ -159,6 +159,7 @@ import {
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
 import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
+import { POPULATION_FILE, PopulationFile, populationFrom } from "../sources/stat-population.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
 
@@ -1155,6 +1156,10 @@ if (party.fallback) fallbacks.push(party.fallback);
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+// 国会議員と並べる人口（data/reference/。運営者が年に1回ほど取得して置いたもの。決定事項61）
+const population = populationFrom(
+  PopulationFile.parse(JSON.parse(await readFile(join(repoRoot, POPULATION_FILE), "utf8"))),
+);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1168,6 +1173,7 @@ const stepSources = [
   ...sp.sources,
   ...hered.sources,
   ...women.sources,
+  population.source,
   ...fund.sources,
   ...related.sources,
   ...fundReportSources,
@@ -1220,6 +1226,7 @@ const assembled = assembleKokkaiDataset({
     parties: party.parties,
     partyMemberships: party.partyMemberships,
   },
+  population: population.population,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;

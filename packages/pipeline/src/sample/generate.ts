@@ -26,6 +26,8 @@ import {
   type Party,
   type PartyMembership,
   type Person,
+  POPULATION_TOP_AGE,
+  type Population,
   type PostalArea,
   type Prefecture,
   type Role,
@@ -72,6 +74,7 @@ const SRC = {
   elections: "src-sample-elections",
   electionResults: "src-sample-election-results",
   turnout: "src-sample-election-turnout",
+  population: "src-sample-population",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -92,6 +95,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   partyLists: "政党の所属国会議員の一覧",
   elections: "選挙",
   electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
+  population: "人口（年齢・男女別）",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -1054,6 +1058,7 @@ export function generateSampleDataset(): Dataset {
     relatedOrganizations: relatedFunds.relatedOrganizations,
     fundReports: funds.fundReports,
     relatedFundReports: relatedFunds.relatedFundReports,
+    population: samplePopulation(),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1074,6 +1079,18 @@ export function generateSampleDataset(): Dataset {
   };
   // 政治資金は衆議院のいまの議員全員がそろっているので、公開した年分として記録した状態にする（実データの取り込みと同じ）
   return recordFundsPublication(dataset, SAMPLE_DATE);
+}
+
+/** 架空の人口。50歳をいちばん多くし、上の年齢ほど減らす（決定事項61。実在の統計ではない） */
+function samplePopulation(): Population {
+  return {
+    asOf: "2025-10-01",
+    sourceId: SRC.population,
+    ages: Array.from({ length: POPULATION_TOP_AGE + 1 }, (_, age) => {
+      const total = age <= 50 ? 10_000 + age * 100 : 15_000 - (age - 50) * 280;
+      return { age, total, women: Math.round(total * (age < 60 ? 0.49 : 0.55)) };
+    }),
+  };
 }
 
 /** 在職が終わった架空の人：衆議院の比例代表の議員だった人と、衆議院から参議院へ移った人 */
