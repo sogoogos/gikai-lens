@@ -9,6 +9,7 @@ import type {
   Chamber,
   Committee,
   Dataset,
+  Electors,
   Faction,
   FundReport,
   Membership,
@@ -216,6 +217,8 @@ export function assembleKokkaiDataset(args: {
   };
   /** 人口（決定事項61） */
   population?: Population;
+  /** 選挙区ごとの有権者の数（決定事項62） */
+  electors?: Electors | undefined;
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -263,6 +266,7 @@ export function assembleKokkaiDataset(args: {
     fundReports: args.members?.fundReports ?? [],
     relatedFundReports: args.members?.relatedFundReports ?? [],
     ...(args.population ? { population: args.population } : {}),
+    ...(args.electors ? { electors: args.electors } : {}),
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],
     postal: districts.postal,

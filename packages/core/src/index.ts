@@ -3,6 +3,7 @@ export * from "./changes.ts";
 export * from "./dataset-helpers.ts";
 export * from "./elected-in.ts";
 export * from "./elections.ts";
+export * from "./electors.ts";
 export * from "./finance.ts";
 export * from "./funds-overview.ts";
 export * from "./funds-view.ts";

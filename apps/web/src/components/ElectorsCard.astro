@@ -1,0 +1,132 @@
+---
+/**
+ * 選挙区のページの「有権者の数」の欄（決定事項62）。
+ * 全国の中の位置は点の図だけで見せ、順位・「一票の較差」・評価の言葉・多い少ないの色分けは出さない
+ */
+import type { ElectorsView } from "@gikai-lens/core";
+import type { District } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { get } from "../lib/data.ts";
+import { electorStrip, STRIP } from "../lib/elector-strip.ts";
+import { formatDate } from "../lib/format.ts";
+import Cite from "./Cite.astro";
+import ElectorsNote from "./ElectorsNote.astro";
+
+interface Props {
+  district: District;
+  view: ElectorsView;
+  c: Citations;
+}
+const { district, view, c } = Astro.props;
+const index = view.districts.findIndex((x) => x.district.id === district.id);
+const row = get(new Map(view.districts.map((x) => [x.district.id, x])), district.id);
+const isSingle = district.kind === "single-member";
+const n = (x: number) => Math.round(x).toLocaleString("ja-JP");
+const strip = electorStrip(
+  view.districts.map((x) => x.perSeat),
+  index,
+);
+const per = view.districts.map((x) => x.perSeat);
+const what = isSingle
+  ? `全国の${view.districts.length}の小選挙区の有権者の数`
+  : `全国の${view.districts.length}の選挙区の、議員1人あたりの有権者の数`;
+const alt = `${what}の図。いちばん少ない区は${n(Math.min(...per))}人、いちばん多い区は${n(Math.max(...per))}人、平均は${n(view.average)}人。この選挙区は${n(row.perSeat)}人。`;
+---
+
+<section class="card" aria-labelledby="electors-h">
+  <h2 id="electors-h" class="card-title">有権者の数</h2>
+  {
+    isSingle ? (
+      <p class="big">
+        <strong class="num">{n(row.electors)}</strong>人<Cite c={c} sourceId={view.sourceId} />
+      </p>
+    ) : (
+      <dl class="kv">
+        <dt>有権者の数</dt>
+        <dd class="num">{n(row.electors)}人<Cite c={c} sourceId={view.sourceId} /></dd>
+        <dt>議員の数（定数）</dt>
+        <dd class="num">{row.seats}人</dd>
+        <dt>議員1人あたり</dt>
+        <dd class="num">{n(row.perSeat)}人</dd>
+      </dl>
+    )
+  }
+  <figure>
+    <figcaption class="small sub">{what}（1つの点が1つの区）</figcaption>
+    <svg viewBox={`0 0 ${STRIP.width} ${strip.height}`} role="img" aria-label={alt}>
+      <line class="axis" x1="0" x2={STRIP.width} y1={strip.axisY} y2={strip.axisY} />
+      {strip.ticks.map((t) => <line class="axis" x1={t.x} x2={t.x} y1={strip.axisY} y2={strip.axisY + 4} />)}
+      {strip.ticks.map((t) => <text x={t.labelX} y={strip.axisY + 16}>{t.label}</text>)}
+      <line class="own-line" x1={strip.own.x} x2={strip.own.x} y1="18" y2={strip.own.y} />
+      <path class="dots" d={strip.dots.map((d) => `M${d.x} ${d.y}h0`).join("")} stroke-width={STRIP.dot} />
+      <circle class="own" cx={strip.own.x} cy={strip.own.y} r="4" />
+      <text class="own-label" x={strip.labelX} y="14">この選挙区</text>
+    </svg>
+  </figure>
+  <p class="small sub avg">全国の平均は{n(view.average)}人です（{formatDate(view.asOf)}現在）。</p>
+  <ElectorsNote view={view}>
+    <li>{isSingle ? "小選挙区で選ばれる議員は、どの区も1人です。" : "定数は、3年ごとに半数ずつ選ばれる議員を合わせた数です。"}</li>
+  </ElectorsNote>
+</section>
+
+<style>
+  .big {
+    margin: 0;
+  }
+  .big strong {
+    font-size: 24px;
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: 10em 1fr;
+    gap: 6px 12px;
+    margin: 0;
+  }
+  .kv dt {
+    color: var(--text-sub);
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .avg {
+    margin: 0;
+  }
+  figure {
+    margin: 12px 0;
+    max-width: 480px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .axis {
+    stroke: var(--vacant-line);
+  }
+  text {
+    font-size: 10px;
+    fill: var(--text-sub);
+    text-anchor: middle;
+  }
+  .dots {
+    stroke: var(--vacant-line);
+    stroke-linecap: round;
+  }
+  .own {
+    fill: var(--link);
+  }
+  .own-line {
+    stroke: var(--link);
+    stroke-width: 1.5;
+  }
+  .own-label {
+    fill: var(--text);
+    font-weight: 700;
+  }
+  /* 図は幅に合わせて縮むので、スマホでは字を大きめにする */
+  @media (max-width: 480px) {
+    text {
+      font-size: 13px;
+    }
+  }
+</style>

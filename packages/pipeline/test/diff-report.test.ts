@@ -176,6 +176,17 @@ describe("差分", () => {
     expect(diffReport(at("2025-10-01"), at("2025-10-01"))).not.toContain("## 人口");
   });
 
+  it("選挙区ごとの有権者の数が入った・変わった・載せなくなったことを書く", () => {
+    const at = (asOf: string) =>
+      data({
+        electors: { asOf, sourceId: "src-a", districts: [{ districtId: "d1", electors: 300_000 }] },
+      });
+    expect(diffReport(data({}), at("2025-09-01"))).toContain("2025-09-01 現在・1区が入った");
+    expect(diffReport(at("2025-09-01"), at("2026-09-01"))).toContain("前回：2025-09-01 現在・1区");
+    expect(diffReport(at("2025-09-01"), data({}))).toContain("載せなくなった");
+    expect(diffReport(at("2025-09-01"), at("2025-09-01"))).not.toContain("有権者の数");
+  });
+
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");

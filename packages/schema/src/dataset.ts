@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
 import { Change } from "./changes.ts";
+import { Electors } from "./electors.ts";
 import {
   FundReport,
   PoliticalOrganization,
@@ -100,6 +101,8 @@ export type Dataset = {
   relatedFundReports: RelatedFundReport[];
   /** 人口（国会議員の年代・女性の割合と並べる。ファイルがないときは入れない。決定事項61） */
   population?: Population | undefined;
+  /** 選挙区ごとの有権者の数（ファイルがないときは入れない。決定事項62） */
+  electors?: Electors | undefined;
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -124,6 +127,7 @@ export const FILE_SCHEMAS = {
   "fund-reports.json": z.array(FundReport),
   "related-fund-reports.json": z.array(RelatedFundReport),
   "population.json": Population,
+  "electors.json": Electors,
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

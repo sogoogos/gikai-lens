@@ -159,6 +159,7 @@ import {
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
 import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
+import { ELECTORS_FILE, ElectorsFile, electorsFrom } from "../sources/soumu-electors.ts";
 import { POPULATION_FILE, PopulationFile, populationFrom } from "../sources/stat-population.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
@@ -1153,6 +1154,12 @@ const party = plan.pauseParties
 for (const line of party.summary) console.log(`  ${line}`);
 reviewNotes.push(...party.notes);
 if (party.fallback) fallbacks.push(party.fallback);
+// 選挙区ごとの有権者の数（data/reference/。運営者が年に1回ほど取得して置いたもの。決定事項62）
+const electors = electorsFrom(
+  ElectorsFile.parse(JSON.parse(await readFile(join(repoRoot, ELECTORS_FILE), "utf8"))),
+  out.districts,
+);
+reviewNotes.push(...electors.notes);
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
@@ -1174,6 +1181,7 @@ const stepSources = [
   ...hered.sources,
   ...women.sources,
   population.source,
+  ...electors.sources,
   ...fund.sources,
   ...related.sources,
   ...fundReportSources,
@@ -1227,6 +1235,7 @@ const assembled = assembleKokkaiDataset({
     partyMemberships: party.partyMemberships,
   },
   population: population.population,
+  electors: electors.electors,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;
