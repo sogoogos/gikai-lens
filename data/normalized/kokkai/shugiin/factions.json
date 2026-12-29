@@ -11,24 +11,7 @@
     "womenCount": {
       "value": 39,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
-    },
-    "validFrom": null,
-    "validTo": null
-  },
-  {
-    "id": "shugiin-chudo",
-    "chamberId": "kokkai-shugiin",
-    "slug": "chudo",
-    "name": "中道",
-    "shortName": "中道",
-    "partyIds": [],
-    "colorToken": "c2",
-    "sourceId": "src-shugiin-kaiha",
-    "womenCount": {
-      "value": 8,
-      "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -45,7 +28,24 @@
     "womenCount": {
       "value": 1,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-chudo",
+    "chamberId": "kokkai-shugiin",
+    "slug": "chudo",
+    "name": "中道",
+    "shortName": "中道",
+    "partyIds": [],
+    "colorToken": "c2",
+    "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 4,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -62,7 +62,7 @@
     "womenCount": {
       "value": 8,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -79,7 +79,7 @@
     "womenCount": {
       "value": 8,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -96,7 +96,24 @@
     "womenCount": {
       "value": 2,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
+    },
+    "validFrom": null,
+    "validTo": null
+  },
+  {
+    "id": "shugiin-rikken",
+    "chamberId": "kokkai-shugiin",
+    "slug": "rikken",
+    "name": "立憲民主党・無所属",
+    "shortName": "立憲",
+    "partyIds": [],
+    "colorToken": "c9",
+    "sourceId": "src-shugiin-kaiha",
+    "womenCount": {
+      "value": 4,
+      "sourceId": "src-shugiin-kaiha",
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -113,7 +130,7 @@
     "womenCount": {
       "value": 0,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -130,7 +147,7 @@
     "womenCount": {
       "value": 2,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
@@ -147,7 +164,7 @@
     "womenCount": {
       "value": 0,
       "sourceId": "src-shugiin-kaiha",
-      "note": "2026-09-28現在"
+      "note": "2026-12-28現在"
     },
     "validFrom": null,
     "validTo": null
