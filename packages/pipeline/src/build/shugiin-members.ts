@@ -57,6 +57,7 @@ import {
 export const SHUGIIN_FACTION_SLUGS: Record<string, string> = {
   "自由民主党・無所属の会": "jimin",
   中道: "chudo",
+  "立憲民主党・無所属": "rikken",
   日本維新の会: "ishin",
   "国民民主党・無所属クラブ": "kokumin",
   参政党: "sansei",
