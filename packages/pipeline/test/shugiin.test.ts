@@ -1451,6 +1451,21 @@ describe("総選挙のあとの切り替え（決定事項47④⑤）", () => {
     expect(r.sources.filter((s) => s.id === "src-shugiin-profile-m1")).toHaveLength(1);
   });
 
+  it("切り替える晩は、プロフィールの会派の欄が解散したときの会派のままでも認めない（決定事項56）", () => {
+    const { next } = switchNight();
+    const list = next.lists[0];
+    const row = list?.parsed.members.find((m) => m.nameKana === "かくう いちろう");
+    if (!list || !row) throw new Error("fixture");
+    const electedTerms = [50, 51, 52].map((term) => ({ term, via: "general" as const }));
+    list.parsed.members = list.parsed.members.map((m) =>
+      m === row ? { ...row, factionShort: "乙", profileUrl: P1 } : m,
+    );
+    next.profiles = new Map([[P1, fetched(P1, profileOf({ timesElected: 3, electedTerms }))]]);
+    expect(buildShugiinMembers(next).problems).toContain(
+      "会派が一覧（乙党）とプロフィール（甲党・無所属の会）で違う：架空 一郎（m1）",
+    );
+  });
+
   /** 切り替えたあとの晩の入力（前の晩＝切り替えた晩） */
   const nightAfter = () => {
     const switched = buildShugiinMembers(switchNight().next);
