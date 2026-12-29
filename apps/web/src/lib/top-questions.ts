@@ -8,7 +8,8 @@ export interface Answer {
   /** 院の名前。院によらない問いは空 */
   chamber: string;
   text: string;
-  href: string;
+  /** 行き先。数を出せない院の答え（「準備中」など）は null */
+  href: string | null;
 }
 export interface Question {
   text: string;
@@ -18,8 +19,8 @@ export interface Question {
 /** 院ごとの、行き先のページと同じ数 */
 export interface ChamberAnswers {
   name: string;
-  /** レンズの slug → 該当する人数。議員のデータがない・準備中の議員がいるなど、数を出せなければ入れない */
-  lens: Partial<Record<LensSlug, { count: number; href: string }>>;
+  /** レンズの slug → 該当する人数。数を短く出せない院は、そのわけ（「準備中」「解散中」「データなし」） */
+  lens: Record<LensSlug, { count: number; href: string } | string>;
   /** いちばん新しい選挙の投票率（「56.26%」）。まだなければ null */
   turnout: { text: string; href: string } | null;
   /** 党派別の当選者数のある選挙の回数 */
@@ -35,7 +36,7 @@ const LENS_TEXT: Record<LensSlug, string> = {
   "age-70-plus": "70歳以上の議員は、何人いる？",
 };
 
-/** 答えが1つもない問いは出さない */
+/** 行き先のある答えが1つもない問いは出さない */
 export function topQuestions(chambers: readonly ChamberAnswers[], areaHref: string): Question[] {
   const each = (pick: (c: ChamberAnswers) => Omit<Answer, "chamber"> | null) =>
     chambers.flatMap((c) => {
@@ -47,7 +48,9 @@ export function topQuestions(chambers: readonly ChamberAnswers[], areaHref: stri
       text: LENS_TEXT[slug],
       answers: each((c) => {
         const l = c.lens[slug];
-        return l ? { text: `${l.count}人`, href: l.href } : null;
+        return typeof l === "string"
+          ? { text: l, href: null }
+          : { text: `${l.count}人`, href: l.href };
       }),
     })),
     { text: "前回の選挙の投票率は、何%だった？", answers: each((c) => c.turnout) },
@@ -61,5 +64,5 @@ export function topQuestions(chambers: readonly ChamberAnswers[], areaHref: stri
       text: "わたしの地域の代表は、だれ？",
       answers: [{ chamber: "", text: "郵便番号から調べる", href: areaHref }],
     },
-  ].filter((q) => q.answers.length > 0);
+  ].filter((q) => q.answers.some((a) => a.href !== null));
 }

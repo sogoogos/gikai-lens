@@ -1,7 +1,7 @@
 ---
 /** トップページの「問いから見る」（#128。決定事項59） */
 import { buildChamberView, shownLensesFor } from "../lib/chamber-view.ts";
-import { ds, hasMemberData, refDate } from "../lib/data.ts";
+import { dissolutionOf, ds, hasMemberData, refDate } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatDate } from "../lib/format.ts";
 import { type LensSlug, QUESTION_LENSES, topQuestions } from "../lib/top-questions.ts";
@@ -15,19 +15,27 @@ const questions = topQuestions(
       const elections = electionsOf(chamber);
       const latest = elections.at(-1);
       const turnout = latest ? turnoutOf(latest) : null;
-      const lens: Partial<Record<LensSlug, { count: number; href: string }>> = {};
-      for (const slug of QUESTION_LENSES) {
+      const answer = (slug: LensSlug): { count: number; href: string } | string => {
         const l = hasMemberData(chamber)
           ? shownLensesFor(chamber).find((x) => x.slug === slug)
           : undefined;
-        if (!l) continue;
+        if (!l) return "準備中";
+        // 解散中の人数は解散したときの議員のもの。断り書きなしに短く出すと、いまの人数に読める
+        if (dissolutionOf(chamber)) return "解散中";
         const { tally } = buildChamberView(chamber, l);
         // 総選挙のあと、値が準備中（#162）の議員がいるあいだは、数を短く出さない
-        if (tally.pending === 0) lens[slug] = { count: tally.matched, href: urls.lens(chamber, l) };
-      }
+        if (tally.pending > 0) return "準備中";
+        // 判定できた議員がいないときの「0人」は、該当者がいないと読める
+        if (tally.known === 0) return "データなし";
+        return { count: tally.matched, href: urls.lens(chamber, l) };
+      };
       return {
         name: chamber.name,
-        lens,
+        lens: {
+          "first-term": answer("first-term"),
+          women: answer("women"),
+          "age-70-plus": answer("age-70-plus"),
+        },
         turnout:
           latest && turnout
             ? { text: formatTurnout(turnout.national), href: `${urls.election(latest)}#turnout` }
@@ -47,19 +55,28 @@ const questions = topQuestions(
         <li>
           <span class="q">{q.text}</span>
           <span class="answers">
-            {q.answers.map((a) => (
-              <a href={a.href}>
-                {a.chamber && <span class="small">{a.chamber}</span>}
-                <span class={a.chamber ? "num value" : undefined}>{a.text}</span>
-              </a>
-            ))}
+            {q.answers.map((a) => {
+              const body = (
+                <>
+                  {a.chamber && <span class="small">{a.chamber}</span>}{" "}
+                  <span class={a.chamber && a.href ? "num value" : undefined}>{a.text}</span>
+                </>
+              );
+              return a.href ? (
+                <a href={a.href} aria-label={`${a.chamber} ${a.text}（${q.text}）`.trim()}>
+                  {body}
+                </a>
+              ) : (
+                <span class="none sub">{body}</span>
+              );
+            })}
           </span>
         </li>
       ))
     }
   </ul>
   <p class="small sub note">
-    {formatDate(refDate)}時点のデータの数です。人数には、データのない議員を含めていません。数え方と出典は、それぞれの行き先のページにあります。
+    {formatDate(refDate)}に作成したデータの数です。人数には、データのない議員を含めていません。数え方と出典は、それぞれの行き先のページにあります。
   </p>
 </section>
 
@@ -88,7 +105,8 @@ const questions = topQuestions(
     flex-wrap: wrap;
     gap: 0 18px;
   }
-  .answers a {
+  .answers a,
+  .none {
     display: inline-flex;
     align-items: center;
     gap: 6px;

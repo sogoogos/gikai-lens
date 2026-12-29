@@ -23,15 +23,30 @@ describe("トップの「問いから見る」", () => {
     expect(qs[3]?.answers[1]?.text).toBe("50.00%");
     expect(qs[5]?.answers).toEqual([{ chamber: "", text: "郵便番号から調べる", href: "/area/" }]);
   });
-  it("数を出せない院は答えに入れず、答えのない問いは出さない", () => {
+  it("どの院も数を出せない問いは出さない", () => {
+    const none = { "first-term": "準備中", women: "準備中", "age-70-plus": "準備中" };
+    const qs = topQuestions([chamber("甲院", { lens: none })], "/area/");
+    expect(qs.map((q) => q.answers[0]?.text)).toEqual(["50.00%", "7回分", "郵便番号から調べる"]);
+  });
+  it("数を出せない院は、わけをリンクなしで並べる。投票率・選挙の回がない院は答えに入れない", () => {
     const qs = topQuestions(
       [
         chamber("甲院", { turnout: null, elections: { count: 1, href: "/x" } }),
-        chamber("乙院", { lens: {}, turnout: null, elections: { count: 0, href: "/x" } }),
+        chamber("乙院", {
+          lens: { "first-term": "準備中", women: "解散中", "age-70-plus": "データなし" },
+          turnout: null,
+          elections: { count: 0, href: "/x" },
+        }),
       ],
       "/area/",
     );
-    expect(qs.map((q) => q.answers.length)).toEqual([1, 1, 1, 1]);
+    expect(qs.map((q) => q.answers.map((a) => a.text))).toEqual([
+      ["3人", "準備中"],
+      ["2人", "解散中"],
+      ["1人", "データなし"],
+      ["郵便番号から調べる"],
+    ]);
+    expect(qs[0]?.answers[1]?.href).toBeNull();
     expect(qs.some((q) => q.text.includes("投票率") || q.text.includes("党派"))).toBe(false);
   });
 });
