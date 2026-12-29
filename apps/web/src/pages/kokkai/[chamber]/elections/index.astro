@@ -134,16 +134,16 @@ const cell = (party: string, i: number) => {
   <section class="card" id="table" aria-labelledby="table-h">
     <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
-      <table class="data matrix">
+      <table role="table" class="data matrix cols">
         <caption class="visually-hidden">
           {chamber.name}の{kindName}の党派別の当選者数（行：党派、列：回）
         </caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
             {
               elections.map((e, i) => (
-                <th scope="col" class="num">
+                <th role="columnheader" scope="col" class="num">
                   <a href={urls.election(e)}>{shortName(e)}</a>
                   {seatSourceIds[i] && <Cite c={c} sourceId={seatSourceIds[i] as string} />}
                   <span class="year sub">{year(e.date)}</span>
@@ -152,17 +152,17 @@ const cell = (party: string, i: number) => {
             }
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             parties.map((p) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${colors.get(p) ?? "neutral"}`} aria-hidden="true" /> <PartyName name={p} />
                 </th>
                 {elections.map((_, i) => {
                   const n = cell(p, i);
                   return (
-                    <td class="num">
+                    <td role="cell" class="num">
                       {n === undefined ? (
                         <>
                           <span class="sub" aria-hidden="true">
@@ -182,10 +182,10 @@ const cell = (party: string, i: number) => {
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
-            {views.map((v) => <td class="num">{formatNumber(v.total.total)}</td>)}
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
+            {views.map((v) => <td role="cell" class="num">{formatNumber(v.total.total)}</td>)}
           </tr>
         </tfoot>
       </table>
