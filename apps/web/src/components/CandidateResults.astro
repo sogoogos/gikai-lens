@@ -71,44 +71,44 @@ const Wrapper = embedded ? "div" : "section";
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>
-    <table class="data cand">
+    <table role="table" class:list={["data cand stack", { single }]}>
       <caption class="visually-hidden">
         {single ? `${district.name}の候補者ごとの得票数` : `${district.name}の比例代表の当選人`}
       </caption>
-      <thead>
-        <tr>
-          <th scope="col">届出の名前</th>
-          <th scope="col">党派</th>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">届出の名前</th>
+          <th role="columnheader" scope="col">党派</th>
           {
             single ? (
               <>
-                <th scope="col">新前元</th>
-                <th scope="col" class="r">得票数</th>
-                <th scope="col">当落</th>
-                <th scope="col">比例代表との重複立候補</th>
+                <th role="columnheader" scope="col">新前元</th>
+                <th role="columnheader" scope="col" class="r">得票数</th>
+                <th role="columnheader" scope="col">当落</th>
+                <th role="columnheader" scope="col">比例代表との重複立候補</th>
               </>
             ) : (
-              <th scope="col">小選挙区との重複立候補</th>
+              <th role="columnheader" scope="col">小選挙区との重複立候補</th>
             )
           }
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {
           rows.map((r) => {
             const href = memberLink(r);
             const lost = single ? null : r.dualCandidacy ? lostIn(r) : null;
             return (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   {href ? <a href={href}>{r.name}</a> : r.name}
                   {r.transcribed && <span class="mark" title="資料の外字などを、字形を見て書き起こした名前">＊</span>}
                 </th>
-                <td class="party">{r.party}</td>
+                <td role="cell" class="party">{r.party}</td>
                 {single ? (
                   <>
-                    <td>{r.status ? STATUS[r.status] : "—"}</td>
-                    <td class="r votes">
+                    <td role="cell" class="status" data-label="新前元：">{r.status ? STATUS[r.status] : "—"}</td>
+                    <td role="cell" class="r votes">
                       <span class="v">{r.votes === null ? "—" : fmtVotes(r.votes)}</span>
                       {/* 幅は SVG の図形で指定する（style 属性は、サイトの CSP で止められるため） */}
                       <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
@@ -116,11 +116,11 @@ const Wrapper = embedded ? "div" : "section";
                         <rect x="0" y="0" width={(((r.votes ?? 0) / max) * 100).toFixed(1)} height="6" class="fill" />
                       </svg>
                     </td>
-                    <td>{r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}</td>
-                    <td>{r.dualCandidacy ? "あり" : "なし"}</td>
+                    <td role="cell" class="result">{r.elected ? "当選" : "落選"}{r.prWinner && <span class="pr">（比例代表で<wbr />当選）</span>}</td>
+                    <td role="cell" class="dual" data-label="比例代表との重複立候補：">{r.dualCandidacy ? "あり" : "なし"}</td>
                   </>
                 ) : (
-                  <td>
+                  <td role="cell" class={r.dualCandidacy ? "smd" : "smd none"} data-label="小選挙区との重複立候補：">
                     {r.dualCandidacy ? (
                       lost ? (
                         <>
@@ -201,5 +201,61 @@ const Wrapper = embedded ? "div" : "section";
     margin-left: 2px;
     color: var(--text-sub);
     font-weight: normal;
+  }
+  /* スマホ：名前・得票数・当落を1行目に。党派は名前の下、新前元と重複立候補はその下に小さく */
+  @media (max-width: 599px) {
+    .stack tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px 8px;
+    }
+    .stack.single tbody tr {
+      grid-template-columns: minmax(0, 1fr) 5.4em 4.9em;
+    }
+    .stack.cand th[scope="row"] {
+      font-size: 15px;
+      white-space: normal;
+    }
+    .stack .party {
+      grid-row: 2;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .stack .votes {
+      grid-area: 1 / 2 / 3 / 3;
+      min-width: 0;
+    }
+    .stack .result {
+      grid-area: 1 / 3 / 3 / 4;
+      font-weight: 700;
+    }
+    .stack .pr {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .stack .status {
+      grid-column: 1;
+    }
+    .stack .status,
+    .stack .dual {
+      grid-row: 3;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .stack .dual {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+    .stack .smd {
+      font-size: 13px;
+    }
+    .stack .status::before,
+    .stack .smd.none::before,
+    .stack .dual::before {
+      content: attr(data-label);
+    }
   }
 </style>
