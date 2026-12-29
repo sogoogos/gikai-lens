@@ -13,6 +13,7 @@ import { VIEW } from "../lib/seat-view.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import PartyName from "./PartyName.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   /** 古い順 */
@@ -63,8 +64,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
         aria-valuetext={data[last]?.label}
         autocomplete="off"
       />
-      <ol class="ticks small sub num" aria-hidden="true">
-        {rounds.map((r) => <li>{r.year}</li>)}
+      <ol class:list={["ticks small sub num", { many: rounds.length > 7 }]} aria-hidden="true">
+        {rounds.map((r, i) => <li class={(last - i) % 2 === 1 ? "alt" : undefined}>{r.year}</li>)}
       </ol>
     </div>
     <div class="buttons">
@@ -111,9 +112,11 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     ))
   }
   <p class="visually-hidden" aria-live="polite" data-status></p>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? "人数は速報結果・席は実際の座席と違います" : "席の並びは、実際の座席とは違います"}>
+<p class="small sub note">
     {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。上の党派の一覧は、左からの並びと同じ順です。
   </p>
+</PhoneFold>
 </div>
 
 <script>
@@ -274,6 +277,17 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   .ticks li:last-child {
     justify-content: flex-end;
+  }
+  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下） */
+  @media (max-width: 359px) {
+    .ticks .alt {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 480px) {
+    .ticks.many .alt {
+      visibility: hidden;
+    }
   }
   .buttons {
     display: flex;

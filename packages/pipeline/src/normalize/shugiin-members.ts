@@ -156,6 +156,7 @@ const PALETTE: ColorToken[] = [
   "c10",
   "c11",
   "c12",
+  "c13",
 ];
 /** 会派別の議員数の表で、会派に属さない議員の行 */
 const INDEPENDENT = "無所属";

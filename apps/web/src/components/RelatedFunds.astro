@@ -17,6 +17,7 @@ import {
 } from "../lib/funds.ts";
 import Cite from "./Cite.astro";
 import MaybeLink from "./MaybeLink.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   related: MemberRelatedFunds;
@@ -62,9 +63,11 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
           {s.title}
         </h4>
         {s.id === "h-funds-related-groups" && (
-          <p class="small sub">
+          <PhoneFold label="ほかの議員も関係する団体の金額です">
+<p class="small sub">
             国会議員が主宰するか、国会議員が主な構成員になっている団体です。複数の議員が関係する団体の金額は、この議員だけのものではなく、関係するどの議員のページにも同じ金額が出ます。
           </p>
+</PhoneFold>
         )}
         <ul class="orgs">
           {s.items.map((x) => (
@@ -115,9 +118,11 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
   {
     sections.length > 0 && (
       <div class="notes small sub" data-pagefind-ignore>
-        <p>
+        <PhoneFold label="合計は出していません（重なりがあるため）">
+<p>
           収入総額は、前年からの繰越を含みます。団体どうしでお金が動くことがあり、足すと同じお金を二重に数えるので、合計は出していません。読み取り方と確かめ方は、資金管理団体と同じです。
         </p>
+</PhoneFold>
         {notLinked && (
           <p>
             PDF へのリンクがない団体は、届出先のサイトのリンクの決まりに合わせています。出典の題名に書いたページから開けます。

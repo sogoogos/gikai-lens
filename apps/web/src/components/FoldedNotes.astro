@@ -12,7 +12,7 @@ interface Props {
 const { label, about } = Astro.props;
 ---
 
-<details class="small sub">
+<details class="small sub folded-notes">
   <summary>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
   <ul>
     <slot />

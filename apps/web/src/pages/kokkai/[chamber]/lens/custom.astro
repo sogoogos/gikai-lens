@@ -225,6 +225,7 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
   noindex
   canonicalPath={urls.chamber(chamber)}
   ogImage={urls.ogLens(chamber, allLens)}
+  ogImageAlt={`${chamber.name}の議席図（議席と会派）`}
 >
   <div class="container page" data-custom-lens data-allowed={JSON.stringify(allowed)}>
     <ChamberTabs chamber={chamber} hrefFor={tabHref} />

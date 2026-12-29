@@ -9,6 +9,7 @@ import ElectionStatusTable from "../../../../components/ElectionStatusTable.astr
 import ElectionTimeline from "../../../../components/ElectionTimeline.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutHistory from "../../../../components/TurnoutHistory.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -121,11 +122,13 @@ const cell = (party: string, i: number) => {
         そのほかの党派・無所属・諸派
       </li>
     </ul>
-    <p class="small sub note">
+    <PhoneFold label="棒は、すべての回で同じ尺度です">
+<p class="small sub note">
       棒の長さは、すべての回で同じ尺度（1人あたり同じ長さ）です。党派は、その回の当選者の多い順に左から並べています。<a
         href="#table">同じ内容を表で見る</a
       >
     </p>
+</PhoneFold>
   </section>
 
   <section class="card" id="table" aria-labelledby="table-h">
@@ -187,9 +190,11 @@ const cell = (party: string, i: number) => {
         </tfoot>
       </table>
     </div>
-    <p class="small sub note">
+    <PhoneFold label={preliminary ? "当選者数は速報結果・「—」などの見方" : "「—」と「データなし」の見方"}>
+<p class="small sub note">
       {preliminary}「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
     </p>
+</PhoneFold>
   </section>
 
   <ElectionStatusTable
