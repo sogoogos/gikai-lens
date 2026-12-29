@@ -1,0 +1,33 @@
+---
+/**
+ * 長い説明を、押すと開く形にする（スマホで場所を取るため。JavaScript なしで開ける）。中身は <li> を並べる。
+ * 読み違いを防ぐ断り書き（全体ではない・速報結果・＊の意味など）は、ここに入れずに見えたまま残す
+ */
+interface Props {
+  /** 押す所の文字 */
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<details class="small sub">
+  <summary>{label}</summary>
+  <ul>
+    <slot />
+  </ul>
+</details>
+
+<style>
+  summary {
+    padding: 11px 0;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--link);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 4px;
+  }
+</style>

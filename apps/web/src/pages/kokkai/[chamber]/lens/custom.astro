@@ -1,4 +1,10 @@
 ---
+import { ageRange } from "@gikai-lens/core";
+import type { Chamber, Membership } from "@gikai-lens/schema";
+import type { GetStaticPaths } from "astro";
+import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import CiteList from "../../../../components/CiteList.astro";
+import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 /**
  * 条件を掛け合わせて絞り込む議場レンズ（カスタムレンズ。#119）。
  * 議席図の席に、絞り込みに使う値（会派・年齢の幅・当選回数・選出方法・地域・委員会・元官僚）を書き出し、
@@ -6,12 +12,7 @@
  * 条件は URL に入れる。条件つきの URL は検索エンジンに載せず、canonical は議席図のページにする。
  * 性別・政党・世襲・経歴は、議員ごとのデータがそろっていないので条件に入れない（#26・#25・#19・#27）
  */
-import { ageRange } from "@gikai-lens/core";
-import type { Chamber, Membership } from "@gikai-lens/schema";
-import type { GetStaticPaths } from "astro";
-import ChamberTabs from "../../../../components/ChamberTabs.astro";
-import CiteList from "../../../../components/CiteList.astro";
-import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import LensNav from "../../../../components/LensNav.astro";
 import SeatChart from "../../../../components/SeatChart.astro";
@@ -260,9 +261,14 @@ const tabHref = (x: Chamber) => (hasMemberData(x) ? urls.customLens(x) : urls.ch
         <p class="small sub" data-needs-js hidden>
           画像には、選んだ条件・人数・議席図・会派別の該当数と、基準日・出典・このページの URL が入ります。画像はこの端末の中で作り、どこにも送りません。
         </p>
-        <p class="small sub" data-needs-js hidden>
-          割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。年代は{formatDate(refDate)}（データの作成日）の年齢です。生年が年だけで年代をまたぐ議員は、またぐ年代をすべて選んだときは該当、どれも選んでいないときは非該当、一部だけを選んだときはデータなしにします。生年が分からない議員もデータなしです。性別・政党・経歴などは、議員ごとのデータがそろっていないので、条件にしていません。
-        </p>
+        <div data-needs-js hidden>
+          <p class="small sub">割合は、判定できた議員の中での割合です（データなしの議員は分母から除きます）。</p>
+          <FoldedNotes label="数え方について">
+            <li>年代は{formatDate(refDate)}（データの作成日）の年齢です。</li>
+            <li>生年が年だけで年代をまたぐ議員は、またぐ年代をすべて選んだときは該当、どれも選んでいないときは非該当、一部だけを選んだときはデータなしにします。生年が分からない議員もデータなしです。</li>
+            <li>性別・政党・経歴などは、議員ごとのデータがそろっていないので、条件にしていません。</li>
+          </FoldedNotes>
+        </div>
       </section>
 
       <section class="card" aria-labelledby="form-h" data-needs-js hidden>

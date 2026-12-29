@@ -4,6 +4,7 @@ import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gika
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import SourceList from "../../../../components/SourceList.astro";
@@ -667,8 +668,14 @@ const breadcrumbs = [
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
             <p class="small sub">
-              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。{votesNote(pastResults.flatMap((x) => x.rows))}
+              載っていない回に立候補しなかったとは限りません。{votesNote(pastResults.flatMap((x) => x.rows))}
             </p>
+            <FoldedNotes label="この結果について">
+              <li>
+                取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。
+              </li>
+              <li>{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。</li>
+            </FoldedNotes>
           </section>
         )
       }

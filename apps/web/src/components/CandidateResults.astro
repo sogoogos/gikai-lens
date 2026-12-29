@@ -20,6 +20,7 @@ import { formatDate } from "../lib/format.ts";
 import { preliminaryNote } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import FoldedNotes from "./FoldedNotes.astro";
 
 interface Props {
   district: District;
@@ -141,15 +142,15 @@ const Wrapper = embedded ? "div" : "section";
       </tbody>
     </table>
   </div>
-  <ul class="small sub notes">
+  {hasTranscribed && <p class="small sub notes">＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。異体字は通用の字体にしたものがあります。</p>}
+  <FoldedNotes label="この表について">
     <li>届出の名前は、立候補の届出のとおりです（ひらがなの通称を含みます）。年齢・職業は載せていません。</li>
     {single && partial && <li>過去の回は、当選人・比例代表で当選した落選者と、{nowMembers}として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
     {single && <li>新前元は、総務省の資料の区分（新人・前職・元職）です。</li>}
     {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
     {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}
     {!single && <li>比例代表の名簿の順位は載せていません。</li>}
-    {hasTranscribed && <li>＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。異体字は通用の字体にしたものがあります。</li>}
-  </ul>
+  </FoldedNotes>
 </Wrapper>
 
 <style>
@@ -195,7 +196,6 @@ const Wrapper = embedded ? "div" : "section";
   }
   .notes {
     margin: 12px 0 0;
-    padding-left: 1.2em;
   }
   .mark {
     margin-left: 2px;
