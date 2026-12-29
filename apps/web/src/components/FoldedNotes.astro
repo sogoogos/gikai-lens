@@ -1,17 +1,19 @@
 ---
 /**
  * 長い説明を、押すと開く形にする（スマホで場所を取るため。JavaScript なしで開ける）。中身は <li> を並べる。
- * 読み違いを防ぐ断り書き（全体ではない・速報結果・＊の意味など）は、ここに入れずに見えたまま残す
+ * 読み違いを防ぐ断り書き（全体ではない・評価ではない・速報結果・＊の意味など）は、ここに入れずに見えたまま残す
  */
 interface Props {
   /** 押す所の文字 */
   label: string;
+  /** 同じ文字の押す所が1ページに並ぶときの、読み上げ用の区別（「第49回…の結果」） */
+  about?: string;
 }
-const { label } = Astro.props;
+const { label, about } = Astro.props;
 ---
 
 <details class="small sub">
-  <summary>{label}</summary>
+  <summary>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
   <ul>
     <slot />
   </ul>
