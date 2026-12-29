@@ -254,6 +254,34 @@ table.data th {
   white-space: nowrap;
 }
 
+/* スマホで、1行を縦に積んで見せる表（MemberTable・CandidateResults・歴代当選者）。
+   display を変えると表の意味を失うブラウザがあるので、これを付ける表には role を書く */
+@media (max-width: 599px) {
+  table.stack,
+  table.stack tbody {
+    display: block;
+  }
+  table.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.stack th,
+  table.stack td {
+    padding: 0;
+    border: 0;
+  }
+  table.stack tbody tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  table.stack tr[hidden] {
+    display: none;
+  }
+}
+
 /* ボタン */
 .btn {
   display: inline-flex;

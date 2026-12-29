@@ -53,18 +53,18 @@ function extraCell(m: Membership): string {
 
 <!-- 他のページの一覧なので、サイト内検索の対象から外す -->
 <div class="table-wrap" data-pagefind-ignore>
-  <table class="data">
+  <table role="table" class="data stack">
     <caption class={captionHidden ? "visually-hidden" : "caption"}>{caption}</caption>
-    <thead>
-      <tr>
-        <th scope="col">氏名</th>
-        <th scope="col">会派</th>
-        <th scope="col">選挙区</th>
-        <th scope="col">当選回数</th>
-        {header && <th scope="col">{header}</th>}
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">氏名</th>
+        <th role="columnheader" scope="col">会派</th>
+        <th role="columnheader" scope="col">選挙区</th>
+        <th role="columnheader" scope="col">当選回数</th>
+        {header && <th role="columnheader" scope="col">{header}</th>}
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {
         members.map((m) => {
           const p = get(personById, m.personId);
@@ -72,8 +72,8 @@ function extraCell(m: Membership): string {
           const d = districtOf(m);
           const sources = c ? memberRowSources(m, extra) : { base: [], lens: [] };
           return (
-            <tr data-q={filterHaystack(p.name.value, p.nameKana.value, f?.shortName, f?.name.split("・")[0], d?.name)}>
-              <th scope="row" class="name">
+            <tr role="row" data-q={filterHaystack(p.name.value, p.nameKana.value, f?.shortName, f?.name.split("・")[0], d?.name)}>
+              <th role="rowheader" scope="row" class="name">
                 <a href={urls.member(p)}>{p.name.value ?? NO_DATA}</a>
                 <span class="kana sub">
                   <span class="kana-text">{p.nameKana.value ?? ""}</span>
@@ -83,7 +83,7 @@ function extraCell(m: Membership): string {
                     ))}
                 </span>
               </th>
-              <td>
+              <td role="cell" class="fac">
                 {f ? (
                   <span class="faction">
                     <span class={`swatch bg-${f.colorToken}`} aria-hidden="true" />
@@ -93,8 +93,8 @@ function extraCell(m: Membership): string {
                   NO_DATA
                 )}
               </td>
-              <td>{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
-              <td class="num">
+              <td role="cell">{d ? <a href={urls.district(d)}>{d.name}</a> : NO_DATA}</td>
+              <td role="cell" class="num times">
                 {m.timesElected.value === null ? NO_DATA : `${m.timesElected.value}回`}
                 {/* 当選1回のレンズでは、ほかの院での当選の注記も出す（その院での回数だけでは、初当選と読めるため。#107） */}
                 {extra === "first-term" && m.timesElected.note && (
@@ -102,7 +102,7 @@ function extraCell(m: Membership): string {
                 )}
               </td>
               {header && (
-                <td>
+                <td role="cell" class="lens" data-label={`${header}：`}>
                   {extraCell(m)}
                   {c &&
                     sources.lens.map((id) => (
@@ -155,5 +155,38 @@ function extraCell(m: Membership): string {
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+  }
+  /* スマホ：1人を2行に（氏名・ふりがな／会派・選挙区・当選回数）。レンズの列は、その下に */
+  @media (max-width: 599px) {
+    .stack tbody tr:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+    }
+    .stack .name {
+      display: flex;
+      flex: 0 0 100%;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 10px;
+      font-size: 15px;
+    }
+    .stack .name > a {
+      padding-block: 6px;
+    }
+    .stack td {
+      font-size: 13px;
+    }
+    .stack .times::before {
+      content: "当選";
+    }
+    .stack .lens {
+      flex: 0 0 100%;
+    }
+    .stack .lens::before {
+      content: attr(data-label);
+      color: var(--text-sub);
+    }
   }
 </style>

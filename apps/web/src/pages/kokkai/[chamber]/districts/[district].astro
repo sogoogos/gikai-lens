@@ -188,24 +188,24 @@ const thin = districtIsThin(district);
       <section class="card" aria-labelledby="history">
         <h2 id="history" class="card-title">歴代当選者</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-label={`${district.name}の歴代当選者`}>
-          <table class="data hist">
+          <table role="table" class="data hist stack">
             <caption class="visually-hidden">{district.name}の歴代当選者（総選挙ごと）</caption>
-            <thead>
-              <tr>
-                <th scope="col">選挙</th>
-                <th scope="col">当選人（党派）</th>
-                <th scope="col">比例代表で当選した落選者（党派）</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">選挙</th>
+                <th role="columnheader" scope="col">当選人（党派）</th>
+                <th role="columnheader" scope="col">比例代表で当選した落選者（党派）</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {history.map(({ e, winners, revived }) => (
-                <tr>
-                  <th scope="row">
+                <tr role="row">
+                  <th role="rowheader" scope="row">
                     {shortName(e)}
                     {beforeMap(e) && !district.abolished && <span class="mark" title="いまの区割りより前の区割りで行われた回">＊</span>}
                     <span class="sub small d">{formatDate(e.date)}</span>
                   </th>
-                  <td>
+                  <td role="cell">
                     {winners.map((r) => {
                       const href = personLink(r);
                       return (
@@ -219,7 +219,7 @@ const thin = districtIsThin(district);
                       );
                     })}
                   </td>
-                  <td>
+                  <td role="cell" class={revived.length > 0 ? "rev" : "rev none"} data-label="比例代表で当選した落選者">
                     {revived.length > 0
                       ? revived.map((r) => {
                           const href = personLink(r);
@@ -411,5 +411,32 @@ const thin = districtIsThin(district);
     display: flex;
     align-items: center;
     color: var(--link);
+  }
+  /* スマホ：左に選挙、右に当選人。比例代表で当選した落選者は、当選人の下に（いない回は出さない） */
+  @media (max-width: 599px) {
+    .hist.stack tbody tr {
+      display: grid;
+      grid-template-columns: 7.5em minmax(0, 1fr);
+      gap: 8px 12px;
+    }
+    .hist.stack th[scope="row"] {
+      grid-row: 1 / 3;
+    }
+    .hist.stack .who,
+    .hist.stack .party {
+      display: inline;
+    }
+    .hist.stack .rev {
+      grid-column: 2;
+    }
+    .hist.stack .rev::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+    .hist.stack .none {
+      display: none;
+    }
   }
 </style>

@@ -375,28 +375,26 @@ const breadcrumbs = [
         </div>
       </dl>
 
+      {
+        tags.length > 0 && (
       <div class="self-reported">
         <p class="sr-head small">
           <span>本人の申告による特徴</span>
           {latestReport && <span class="sub">申告日 {formatDate(latestReport)}</span>}
         </p>
-        {
-          tags.length > 0 ? (
-            <ul class="tags">
-              {tags.map((t) => (
-                <li class="pill self-tag">#{t.text}</li>
-              ))}
-            </ul>
-          ) : (
-            <p class="small sub">申告はありません</p>
-          )
-        }
+        <ul class="tags">
+          {tags.map((t) => (
+            <li class="pill self-tag">#{t.text}</li>
+          ))}
+        </ul>
         <p class="small sub help" data-pagefind-ignore>
           議員事務所から申告された内容をそのまま掲載しています（運営者は付けていません）。<a
             href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a
           >
         </p>
       </div>
+        )
+      }
 
       <div class="actions" data-pagefind-ignore>
         {
@@ -408,6 +406,14 @@ const breadcrumbs = [
         }
         <a class="btn" href={urls.members(chamber)}>ほかの議員を見る</a>
       </div>
+      {
+        // 申告がない人は、下に1行だけ出す
+        tags.length === 0 && (
+          <p class="small sub no-report">
+            本人の申告による特徴：申告はありません（<a href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a>）
+          </p>
+        )
+      }
     </aside>
 
     <div class="main">
@@ -1096,6 +1102,10 @@ const breadcrumbs = [
   .stats small {
     font-size: 11px;
     margin-left: 1px;
+  }
+  .no-report {
+    margin: 16px 0 0;
+    text-align: left;
   }
   .self-reported {
     width: 100%;
