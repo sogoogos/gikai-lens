@@ -63,7 +63,7 @@ const w = (n: number) => ((n / max) * 100).toFixed(2);
   {
     view.official ? (
       <p class="small sub note">
-        全体：{view.lens.label} {view.tally.matched}人 ／ {view.tally.known}人。{view.chamber.name}が公表している会派別の人数によります（議員ごとの資料はありません）。
+        全体：{view.lens.label} {view.tally.matched}人 ／ {view.tally.known}人。{view.chamber.name}が公表している会派別の人数によります。{view.official.shown.length === 0 && "議員ごとの資料はありません。"}{view.official.shown.length > 0 && view.official.countOnly.length > 0 && `${view.official.countOnly.map((f) => `「${f.shortName}」`).join("")}は、席を強調していません（議員ごとの確認が、公表された人数とそろっていないため）。`}
         <OfficialCountSource official={view.official} />
       </p>
     ) : (

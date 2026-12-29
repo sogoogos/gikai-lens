@@ -187,7 +187,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ),
         withoutParties("政党への所属"),
         withoutFunds,
-        "世襲と性別は、入れていません。世襲は、出典で確かめられた議員だけを、議員のページと議場レンズで見られます。性別は、サイトでも「データなし」です。",
+        "世襲と性別は、入れていません。世襲は、出典で確かめられた議員だけを、議員のページと議場レンズで見られます。性別は、「女性」と確かめられた議員だけを、議員のページと議場レンズで見られます。",
       ],
     },
     members,

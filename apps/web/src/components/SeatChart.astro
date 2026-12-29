@@ -53,7 +53,8 @@ const tipOf = (s: ChamberView["seats"][number]) => {
         : district.name
       : "データなし",
     "data-times": times === null ? "当選回数 データなし" : `当選${times}回`,
-    ...(isAll
+    // 院の集計で示すレンズ（女性）は、確かめられた「該当」だけを書く（登録のないことから「非該当」と決めない。決定事項60）
+    ...(isAll || (view.official && s.result !== true)
       ? {}
       : {
           "data-result": `${view.lens.label}：${s.result === null ? (s.pending ? PENDING : NO_DATA) : s.result ? "該当" : "非該当"}`,
@@ -63,10 +64,15 @@ const tipOf = (s: ChamberView["seats"][number]) => {
 
 // 解散中は、解散したときの議員（決定事項47②）。人数を「現員」と書かない
 const dissolved = dissolutionOf(view.chamber) !== null;
+const officialSeats = !view.official
+  ? ""
+  : view.official.shown.length === 0
+    ? "議員ごとの資料がないため、席は強調していません。"
+    : `議員ごとに確かめられた${view.matched.length}人の席を強調しています。`;
 const label = isAll
   ? `${view.chamber.name}の議席図。定数${view.seatTotal}、${dissolved ? "解散したときの議員" : "現員"}${view.memberCount}人。`
   : view.official
-    ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」は、${view.chamber.name}が公表する会派別の人数で${view.tally.matched}人（${view.tally.known}人のうち${formatPercent(pct)}）。議員ごとの資料がないため、席は強調していません。`
+    ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」は、${view.chamber.name}が公表する会派別の人数で${view.tally.matched}人（${view.tally.known}人のうち${formatPercent(pct)}）。${officialSeats}`
     : view.positiveOnly
       ? `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は、出典で確かめられた${view.tally.matched}人（ほかの${view.tally.unknown}人はデータなし${view.tally.pending > 0 ? `で、うち${view.tally.pending}人は準備中` : ""}）。`
       : view.tally.pending > 0
@@ -144,11 +150,26 @@ const label = isAll
 
 <ul class="legend small" aria-label="凡例">
   {
-    view.official && (
-      <li>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>議員ごとの資料がないため、席は強調していません
-      </li>
-    )
+    view.official &&
+      (view.official.shown.length === 0 ? (
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>議員ごとの資料がないため、席は強調していません
+        </li>
+      ) : (
+        <>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat fill-c1" /></svg>該当（会派の色）
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat dim" /></svg>強調していない席
+          </li>
+          {view.official.countOnly.length > 0 && (
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" class="seat unknown" /></svg>人数だけを示している会派
+            </li>
+          )}
+        </>
+      ))
   }
   {
     (showStates || (!isAll && !view.official)) && (

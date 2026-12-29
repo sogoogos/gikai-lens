@@ -10,7 +10,11 @@
     ],
     "colorToken": "c1",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 24,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-b",
@@ -23,7 +27,11 @@
     ],
     "colorToken": "c2",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 15,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-c",
@@ -36,7 +44,11 @@
     ],
     "colorToken": "c3",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 3,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-d",
@@ -49,7 +61,11 @@
     ],
     "colorToken": "c4",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 1,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-e",
@@ -62,7 +78,11 @@
     ],
     "colorToken": "c5",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 5,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-f",
@@ -75,7 +95,11 @@
     ],
     "colorToken": "c6",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "sangiin-independent",
@@ -86,6 +110,10 @@
     "partyIds": [],
     "colorToken": "neutral",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sample-members"
+    }
   }
 ]

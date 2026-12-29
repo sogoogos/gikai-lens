@@ -10,7 +10,11 @@
     ],
     "colorToken": "c1",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 26,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-b",
@@ -23,7 +27,11 @@
     ],
     "colorToken": "c2",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 27,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-c",
@@ -36,7 +44,11 @@
     ],
     "colorToken": "c3",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 5,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-d",
@@ -49,7 +61,11 @@
     ],
     "colorToken": "c4",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 6,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-e",
@@ -62,7 +78,11 @@
     ],
     "colorToken": "c5",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 7,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-f",
@@ -75,7 +95,11 @@
     ],
     "colorToken": "c6",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 5,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-g",
@@ -88,7 +112,11 @@
     ],
     "colorToken": "c7",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sample-members"
+    }
   },
   {
     "id": "shugiin-independent",
@@ -99,6 +127,10 @@
     "partyIds": [],
     "colorToken": "neutral",
     "validFrom": "2025-01-01",
-    "validTo": null
+    "validTo": null,
+    "womenCount": {
+      "value": 2,
+      "sourceId": "src-sample-members"
+    }
   }
 ]
