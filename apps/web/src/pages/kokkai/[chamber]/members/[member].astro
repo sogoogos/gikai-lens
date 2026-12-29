@@ -328,6 +328,7 @@ const breadcrumbs = [
     ...(person.nameKana.value ? { sort: person.nameKana.value } : {}),
   }}
   ogImage={`/og/members/${person.id}.png`}
+  ogImageAlt={`${name}${kana ? `（${kana}）` : ""}・${label}`}
   updatedAt={lastmodOf(`member:${person.id}`)}
 >
   <div class="container layout">

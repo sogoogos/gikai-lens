@@ -22,10 +22,16 @@ interface Props {
 }
 const { heading, lead, searchKeys = [], ...base } = Astro.props;
 // 検索の題名の索引：題名は見出し、説明は見出しの下の文
+// ページごとの共有用の画像の説明（見出しと、その下の短い1行。文のときは見出しだけ）
+const imageAlt = base.ogImage
+  ? [heading, lead && lead.length <= 30 && !lead.includes("。") ? lead : ""]
+      .filter((x) => x !== "")
+      .join("、")
+  : undefined;
 const searchEntry = { title: heading, sub: lead ?? "", keys: [heading, ...searchKeys] };
 ---
 
-<Base {...base} searchEntry={searchEntry}>
+<Base {...base} ogImageAlt={imageAlt} searchEntry={searchEntry}>
   <div class="container page">
     <!-- 見出しの上に置くもの（衆議院・参議院の切り替えなど） -->
     <slot name="top" />

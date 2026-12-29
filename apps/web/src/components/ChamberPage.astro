@@ -182,6 +182,12 @@ const breadcrumbs = [
   { name: chamber.name, href: urls.chamber(chamber) },
   ...(isAll ? [] : [{ name: `レンズ：${lens.label}`, href: urls.lens(chamber, lens) }]),
 ];
+// 共有用の画像の説明。準備中のとき（院ごと・レンズごと）は、画像に議席図がない
+const imageAlt = pending
+  ? `${chamber.name}（準備中）`
+  : lensPending !== null
+    ? `${chamber.name}のレンズ「${lens.label}」（準備中）`
+    : `${chamber.name}の議席図（${isAll ? "議席と会派" : lens.label}）`;
 ---
 
 <Base
@@ -190,6 +196,7 @@ const breadcrumbs = [
   description={description}
   breadcrumbs={breadcrumbs}
   ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
+  ogImageAlt={imageAlt}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
   noindex={pending || lensPending !== null}
 >

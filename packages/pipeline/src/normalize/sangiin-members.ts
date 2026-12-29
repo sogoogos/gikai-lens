@@ -110,6 +110,7 @@ const PALETTE: ColorToken[] = [
   "c10",
   "c11",
   "c12",
+  "c13",
 ];
 const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 

@@ -49,6 +49,8 @@
   --c11-line: #576baa;
   --c12: #79658f;
   --c12-line: #79658f;
+  --c13: #68414a;
+  --c13-line: #68414a;
   --neutral: #9296a6;
   --neutral-line: #787b88;
   /* 欠員の席の縁 */
@@ -336,6 +338,10 @@ table.data th {
   fill: var(--c12);
   --line: var(--c12-line);
 }
+.fill-c13 {
+  fill: var(--c13);
+  --line: var(--c13-line);
+}
 .fill-neutral {
   fill: var(--neutral);
   --line: var(--neutral-line);
@@ -387,6 +393,10 @@ table.data th {
 .bg-c12 {
   background: var(--c12);
   border-color: var(--c12-line);
+}
+.bg-c13 {
+  background: var(--c13);
+  border-color: var(--c13-line);
 }
 .bg-neutral {
   background: var(--neutral);
