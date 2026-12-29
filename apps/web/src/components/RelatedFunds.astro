@@ -69,7 +69,8 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
           </p>
 </PhoneFold>
         )}
-        <ul class="orgs">
+        <PhoneFold block label={`${s.items.length}団体の収入と支出を見る`}>
+<ul class="orgs">
           {s.items.map((x) => (
             <li>
               <p class="name">
@@ -112,6 +113,7 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
             </li>
           ))}
         </ul>
+</PhoneFold>
       </section>
     ))
   }

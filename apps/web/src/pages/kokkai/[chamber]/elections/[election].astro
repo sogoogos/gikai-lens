@@ -155,24 +155,24 @@ const fmtVotes = (n: number) =>
       当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
     </h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="seats-h">
-      <table class="data nums">
+      <table role="table" class="data nums stack seats">
         <caption class="visually-hidden">{election.name}の党派別の当選人数</caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
-            {kinds.map((k) => <th scope="col">{k.label}</th>)}
-            <th scope="col">計</th>
-            <th scope="col">うち女性</th>
-            <th scope="col">新</th>
-            <th scope="col">前</th>
-            <th scope="col">元</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
+            {kinds.map((k) => <th role="columnheader" scope="col">{k.label}</th>)}
+            <th role="columnheader" scope="col">計</th>
+            <th role="columnheader" scope="col">うち女性</th>
+            <th role="columnheader" scope="col">新</th>
+            <th role="columnheader" scope="col">前</th>
+            <th role="columnheader" scope="col">元</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             view.rows.map((r) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {r.elected ? (
@@ -180,7 +180,7 @@ const fmtVotes = (n: number) =>
                     {kinds.map((k) => {
                       const n = seatCell(r, k.kind);
                       return (
-                        <td>
+                        <td role="cell" data-label={k.label}>
                           {n === undefined ? (
                             <>
                               <span class="sub" aria-hidden="true">
@@ -196,14 +196,14 @@ const fmtVotes = (n: number) =>
                         </td>
                       );
                     })}
-                    <td class="strong">{formatNumber(r.elected.total)}</td>
-                    <td>{formatNumber(r.elected.female)}</td>
-                    <td>{formatNumber(r.elected.new)}</td>
-                    <td>{formatNumber(r.elected.incumbent)}</td>
-                    <td>{formatNumber(r.elected.former)}</td>
+                    <td role="cell" class="strong total">{formatNumber(r.elected.total)}</td>
+                    <td role="cell" data-label="うち女性">{formatNumber(r.elected.female)}</td>
+                    <td role="cell" data-label="新">{formatNumber(r.elected.new)}</td>
+                    <td role="cell" data-label="前">{formatNumber(r.elected.incumbent)}</td>
+                    <td role="cell" data-label="元">{formatNumber(r.elected.former)}</td>
                   </>
                 ) : (
-                  <td colspan={kinds.length + 5} class="sub small nodata">
+                  <td role="cell" colspan={kinds.length + 5} class="sub small nodata">
                     {NO_DATA}（当選人数の表にこの名前がない）
                   </td>
                 )}
@@ -211,15 +211,15 @@ const fmtVotes = (n: number) =>
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
-            {kinds.map((k) => <td>{formatNumber(view.byKind.get(k.kind) ?? 0)}</td>)}
-            <td>{formatNumber(view.total.total)}</td>
-            <td>{formatNumber(view.total.female)}</td>
-            <td>{formatNumber(view.total.new)}</td>
-            <td>{formatNumber(view.total.incumbent)}</td>
-            <td>{formatNumber(view.total.former)}</td>
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
+            {kinds.map((k) => <td role="cell" data-label={k.label}>{formatNumber(view.byKind.get(k.kind) ?? 0)}</td>)}
+            <td role="cell" class="total">{formatNumber(view.total.total)}</td>
+            <td role="cell" data-label="うち女性">{formatNumber(view.total.female)}</td>
+            <td role="cell" data-label="新">{formatNumber(view.total.new)}</td>
+            <td role="cell" data-label="前">{formatNumber(view.total.incumbent)}</td>
+            <td role="cell" data-label="元">{formatNumber(view.total.former)}</td>
           </tr>
         </tfoot>
       </table>
@@ -243,16 +243,16 @@ const fmtVotes = (n: number) =>
   <section class="card" id="votes" aria-labelledby="votes-h">
     <h2 id="votes-h" class="card-title">得票数</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="votes-h">
-      <table class="data nums">
+      <table role="table" class="data nums cols">
         <caption class="visually-hidden">{election.name}の党派別の得票数</caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
             {
               kinds.map((k) => {
                 const id = voteSourceId(k.kind);
                 return (
-                  <th scope="col">
+                  <th role="columnheader" scope="col">
                     {k.label}
                     {id && <Cite c={c} sourceId={id} />}
                   </th>
@@ -261,17 +261,17 @@ const fmtVotes = (n: number) =>
             }
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             view.rows.map((r) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {kinds.map((k) => {
                   const v = voteCell(r, k.kind);
                   return (
-                    <td>
+                    <td role="cell">
                       {v === undefined ? (
                         <>
                           <span class="sub" aria-hidden="true">
@@ -291,13 +291,13 @@ const fmtVotes = (n: number) =>
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
             {
               kinds.map((k) => {
                 const v = view.votesByKind.get(k.kind);
-                return <td>{v === undefined ? NO_DATA : fmtVotes(v)}</td>;
+                return <td role="cell">{v === undefined ? NO_DATA : fmtVotes(v)}</td>;
               })
             }
           </tr>
@@ -442,6 +442,48 @@ const fmtVotes = (n: number) =>
     .pager .all,
     .pager .next {
       text-align: left;
+    }
+  }
+  /* スマホ：1行目に党派と計、2行目に区分・女性・新前元 */
+  @media (max-width: 599px) {
+    .seats.stack tfoot {
+      display: block;
+    }
+    .seats.stack tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+    }
+    .seats.stack tfoot tr {
+      padding: 8px 0;
+    }
+    .seats.stack th[scope="row"] {
+      order: -2;
+      /* 計の数の幅（4けたと「人」）を残し、党派の名前はその左に収める */
+      flex: 0 0 calc(100% - 5.5em);
+      font-size: 14px;
+    }
+    .seats.stack .total {
+      order: -1;
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .seats.stack .total::after {
+      content: "人";
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .seats.stack td:not(.total) {
+      font-size: 13px;
+    }
+    .seats.stack td[data-label]::before {
+      margin-right: 2px;
+      font-weight: 400;
+      color: var(--text-sub);
+      content: attr(data-label);
+      content: attr(data-label) / "";
     }
   }
 </style>

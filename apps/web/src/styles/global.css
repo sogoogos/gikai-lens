@@ -282,6 +282,72 @@ table.data th {
   }
 }
 
+/* スマホで、行の見出し（党派）を1行に、数をその下に列で並べる表（回ごとの当選者数・得票数）。
+   列の見出しは、表の中を動かしている間、上に付いて動く。role を書くのは stack と同じ */
+@media (max-width: 599px) {
+  .table-wrap:has(> table.cols) {
+    overflow-x: visible;
+  }
+  table.cols,
+  table.cols thead,
+  table.cols tbody,
+  table.cols tfoot {
+    display: block;
+  }
+  table.cols tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 4px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  table.cols th,
+  table.cols td {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  table.cols th[scope="row"] {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  table.cols thead {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+    background: var(--bg);
+  }
+  table.cols thead tr {
+    align-items: end;
+  }
+  table.cols thead th {
+    font-size: 11px;
+  }
+  @media (max-width: 374px) {
+    table.cols thead th {
+      font-size: 10px;
+      letter-spacing: -0.02em;
+    }
+  }
+  /* 行の見出しの列の名前（「党派」）は、数の列の上に来ないので、見た目だけ消す */
+  table.cols thead th:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.cols thead .cite {
+    display: block;
+    margin: 0;
+    line-height: 1;
+  }
+}
+
 /* ボタン */
 .btn {
   display: inline-flex;
