@@ -342,6 +342,12 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     gap: 24px;
     margin: 20px 0 12px;
   }
+  /* 畳んだ押す所が2つ並ぶだけなので、あいだを詰める */
+  @media (max-width: 599px) {
+    .breakdown {
+      gap: 0;
+    }
+  }
   @media (min-width: 1200px) {
     .breakdown {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

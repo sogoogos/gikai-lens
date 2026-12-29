@@ -328,9 +328,16 @@ table.data th {
     font-size: 11px;
   }
   @media (max-width: 374px) {
+    table.cols tr {
+      column-gap: 2px;
+    }
     table.cols thead th {
       font-size: 10px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.04em;
+    }
+    /* 「2026年」の「年」を省いて、1行に収める */
+    table.cols thead .unit {
+      display: none;
     }
   }
   /* 行の見出しの列の名前（「党派」）は、数の列の上に来ないので、見た目だけ消す */
