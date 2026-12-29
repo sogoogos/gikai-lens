@@ -1,0 +1,104 @@
+---
+/** トップページの「問いから見る」（#128。決定事項59） */
+import { buildChamberView, shownLensesFor } from "../lib/chamber-view.ts";
+import { ds, hasMemberData, refDate } from "../lib/data.ts";
+import { electionsOf } from "../lib/elections.ts";
+import { formatDate } from "../lib/format.ts";
+import { type LensSlug, QUESTION_LENSES, topQuestions } from "../lib/top-questions.ts";
+import { formatTurnout, turnoutOf } from "../lib/turnout.ts";
+import { urls } from "../lib/urls.ts";
+
+const questions = topQuestions(
+  ds.chambers
+    .filter((c) => c.assemblyId === "kokkai")
+    .map((chamber) => {
+      const elections = electionsOf(chamber);
+      const latest = elections.at(-1);
+      const turnout = latest ? turnoutOf(latest) : null;
+      const lens: Partial<Record<LensSlug, { count: number; href: string }>> = {};
+      for (const slug of QUESTION_LENSES) {
+        const l = hasMemberData(chamber)
+          ? shownLensesFor(chamber).find((x) => x.slug === slug)
+          : undefined;
+        if (!l) continue;
+        const { tally } = buildChamberView(chamber, l);
+        // 総選挙のあと、値が準備中（#162）の議員がいるあいだは、数を短く出さない
+        if (tally.pending === 0) lens[slug] = { count: tally.matched, href: urls.lens(chamber, l) };
+      }
+      return {
+        name: chamber.name,
+        lens,
+        turnout:
+          latest && turnout
+            ? { text: formatTurnout(turnout.national), href: `${urls.election(latest)}#turnout` }
+            : null,
+        elections: { count: elections.length, href: urls.elections(chamber) },
+      };
+    }),
+  urls.area(),
+);
+---
+
+<section class="card" aria-labelledby="h-questions">
+  <h2 id="h-questions" class="card-title">問いから見る</h2>
+  <ul class="questions">
+    {
+      questions.map((q) => (
+        <li>
+          <span class="q">{q.text}</span>
+          <span class="answers">
+            {q.answers.map((a) => (
+              <a href={a.href}>
+                {a.chamber && <span class="small">{a.chamber}</span>}
+                <span class={a.chamber ? "num value" : undefined}>{a.text}</span>
+              </a>
+            ))}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="small sub note">
+    {formatDate(refDate)}時点のデータの数です。人数には、データのない議員を含めていません。数え方と出典は、それぞれの行き先のページにあります。
+  </p>
+</section>
+
+<style>
+  .questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .questions li {
+    display: grid;
+    align-content: space-between;
+    gap: 6px;
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .q {
+    font-weight: 700;
+  }
+  .answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .answers a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .value {
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+</style>
