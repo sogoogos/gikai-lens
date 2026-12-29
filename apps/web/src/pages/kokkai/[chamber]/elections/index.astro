@@ -145,7 +145,7 @@ const cell = (party: string, i: number) => {
                 <th role="columnheader" scope="col" class="num">
                   <a href={urls.election(e)}>{shortName(e)}</a>
                   {seatSourceIds[i] && <Cite c={c} sourceId={seatSourceIds[i] as string} />}
-                  <span class="year sub">{year(e.date)}</span>
+                  <span class="year sub">{year(e.date).replace("年", "")}<span class="unit">年</span></span>
                 </th>
               ))
             }

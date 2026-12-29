@@ -55,7 +55,13 @@ const houseSites = [
 <script>
   // 出典番号や※の飛び先が畳んだ中にあれば開く（自動で開かないブラウザのため）
   const reveal = () => {
-    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    let id = location.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // 壊れた URL（%zz など）は、そのままの文字で探す
+    }
+    const target = id ? document.getElementById(id) : null;
     let closed = false;
     for (let d = target?.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
       if (!d.open) closed = d.open = true;

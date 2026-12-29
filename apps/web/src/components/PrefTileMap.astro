@@ -26,15 +26,26 @@ const { tiles, cols, rows, geographic } = prefTiles(prefectures);
 const U = 100;
 const GAP = 6;
 const SQ_GAP = 2;
+/**
+ * 日本の形の地図は、スマホ用も書き出す（幅600px 未満で差し替え）。全国が一度に入るよう横に動かさず、
+ * 文字を読める大きさにするため、タイルを縦に長くして名前を大きく書く。片方は display: none なので、二重には読まれない
+ */
+const layouts = [
+  { cls: "wide", H: U, nameY: 38, squareY: 52, squareH: 38, pad: 16 },
+  ...(geographic ? [{ cls: "phone", H: 140, nameY: 48, squareY: 66, squareH: 64, pad: 8 }] : []),
+];
+type Layout = (typeof layouts)[number];
+/** スマホ用の名前の大きさ（3文字の県名は、タイルに入るように小さくする） */
+const nameClass = (label: string) => (label.length > 2 ? "t-name long" : "t-name");
 /** タイルの中の四角の配置（名前の下の枠に、左上から区の番号の順に並べる） */
-const squaresIn = (t: (typeof tiles)[number]) => {
+const squaresIn = (t: (typeof tiles)[number], l: Layout) => {
   const items = squaresOf?.(t.prefecture) ?? [];
-  const width = t.width * U - GAP - 16;
-  const height = 38;
+  const width = t.width * U - GAP - l.pad;
+  const height = l.squareH;
   const { size, cols: perRow } = squareLayout(items.length, width, height, SQ_GAP);
   const used = perRow * (size + SQ_GAP) - SQ_GAP;
-  const x0 = t.col * U + GAP / 2 + 8 + (width - used) / 2;
-  const y0 = t.row * U + 52;
+  const x0 = t.col * U + GAP / 2 + l.pad / 2 + (width - used) / 2;
+  const y0 = t.row * l.H + l.squareY;
   return items.map((s, i) => ({
     ...s,
     x: x0 + (i % perRow) * (size + SQ_GAP),
@@ -44,10 +55,11 @@ const squaresIn = (t: (typeof tiles)[number]) => {
 };
 ---
 
-<div class="map-scroll" data-pref-map-scroll>
+<div class="map-box">
+{layouts.map((l) => (
   <svg
-    class={`pref-map${geographic ? " geo" : ""}`}
-    viewBox={`0 0 ${cols * U} ${rows * U}`}
+    class={`pref-map ${l.cls}${geographic ? " geo" : ""}`}
+    viewBox={`0 0 ${cols * U} ${rows * l.H}`}
     role="group"
     aria-label={geographic ? "都道府県の地図（おおよその位置にタイルで並べたもの）" : "都道府県の一覧（タイル）"}
   >
@@ -56,23 +68,23 @@ const squaresIn = (t: (typeof tiles)[number]) => {
         <a href={urls.prefecture(t.prefecture)} aria-label={labelOf(t.prefecture)}>
           <rect
             x={t.col * U + GAP / 2}
-            y={t.row * U + GAP / 2}
+            y={t.row * l.H + GAP / 2}
             width={t.width * U - GAP}
-            height={U - GAP}
+            height={l.H - GAP}
             rx="12"
             class="tile"
           />
           <text
             x={t.col * U + (t.width * U) / 2}
-            y={t.row * U + (squaresOf ? 38 : 44)}
-            class="t-name"
+            y={t.row * l.H + (squaresOf ? l.nameY : l.nameY + 6)}
+            class={nameClass(t.label)}
             text-anchor="middle"
           >
             {t.label}
           </text>
           {squaresOf ? (
             // 縁の太さの分だけ内側に描き、となりの四角とのすき間を残す
-            squaresIn(t).map((s) => (
+            squaresIn(t, l).map((s) => (
               <rect
                 x={(s.x + 0.6).toFixed(1)}
                 y={(s.y + 0.6).toFixed(1)}
@@ -87,7 +99,7 @@ const squaresIn = (t: (typeof tiles)[number]) => {
               </rect>
             ))
           ) : (
-            <text x={t.col * U + (t.width * U) / 2} y={t.row * U + 74} class="t-note" text-anchor="middle">
+            <text x={t.col * U + (t.width * U) / 2} y={t.row * l.H + l.nameY + 36} class="t-note" text-anchor="middle">
               {noteOf(t.prefecture)}
             </text>
           )}
@@ -95,43 +107,43 @@ const squaresIn = (t: (typeof tiles)[number]) => {
       ))
     }
   </svg>
+))}
 </div>
-{geographic && <p class="scroll-hint small sub">地図は左右にスクロールできます。</p>}
-
-<script>
-  // 狭い画面では地図が横にはみ出すので、最初は東側（北海道・東北・関東・中部）が見えるように右端から表示する
-  for (const el of document.querySelectorAll<HTMLElement>("[data-pref-map-scroll]")) {
-    if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth;
-  }
-</script>
-
 <style>
-  /* 狭い画面では地図を横にスクロールさせ、文字を読める大きさに保つ */
-  .map-scroll {
-    overflow-x: auto;
-    position: relative; /* 中の position: absolute の要素を、この枠で切る（#80） */
-  }
-  .scroll-hint {
-    display: none;
-    margin: 6px 0 0;
-  }
-  @media (max-width: 680px) {
-    .scroll-hint {
-      display: block;
-    }
-  }
   .pref-map {
     display: block;
     width: 100%;
     height: auto;
   }
   .pref-map.geo {
-    min-width: 620px;
     max-width: 960px;
     margin: 0 auto;
   }
   .pref-map:not(.geo) {
     max-width: 720px;
+  }
+  .pref-map.phone {
+    display: none;
+  }
+  @media (max-width: 599px) {
+    .pref-map.wide.geo {
+      display: none;
+    }
+    .pref-map.phone {
+      display: block;
+      /* カードの余白まで使って、タイルを少しでも大きくする */
+      width: calc(100% + 24px);
+      margin: 0 -12px;
+    }
+    .phone .t-name {
+      font-size: 40px;
+    }
+    .phone .t-name.long {
+      font-size: 31px;
+    }
+    .phone .sq {
+      stroke-width: 0.8;
+    }
   }
   .tile {
     fill: #fff;
