@@ -137,7 +137,12 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         chamberId: chamber.id,
         births: currentMemberships(ds, chamber.id, memberDate(chamber, refDate)).map((m) => {
           const p = personById.get(m.personId);
-          return { personId: m.personId, birthDate: p?.birthDate.value ?? null };
+          return {
+            personId: m.personId,
+            birthDate: p?.birthDate.value ?? null,
+            // 準備中（#162）の人がいるあいだは割合を出さないので、印が外れたら更新日を進める
+            ...(p?.birthDate.pending ? { pending: true } : {}),
+          };
         }),
         women: currentFactions(ds, chamber.id).map((f) => f.womenCount ?? null),
         ...dissolutionData(chamber),

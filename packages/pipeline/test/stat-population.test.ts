@@ -24,9 +24,9 @@ const row = (label: string, total: number, women: number): Cell[] => [
   total - women,
   women,
 ];
-const table = () => {
+const table = (base = 1_000_000) => {
   const ages = Array.from({ length: 101 }, (_, i) =>
-    row(i === 100 ? "100歳以上" : `${i}歳`, 100 + i, 50),
+    row(i === 100 ? "100歳以上" : `${i}歳`, base + i, base / 2),
   );
   const total = ages.reduce((n, r) => n + Number(r[7]), 0);
   return [
@@ -44,7 +44,7 @@ const table = () => {
       "日本人人口",
     ],
     [null, null, null, null, "男女計", "男", "女", "男女計", "男", "女"],
-    row("総数", total, 50 * 101),
+    row("総数", total, (base / 2) * 101),
     ...ages,
     [null, "注) 架空の注"],
   ] as Cell[][];
@@ -55,8 +55,8 @@ describe("人口推計の第1表（決定事項61）", () => {
   it("日本人人口の男女計と女の列を、0歳から100歳以上まで読む", () => {
     const ages = parse(table());
     expect(ages).toHaveLength(101);
-    expect(ages[0]).toEqual({ age: 0, total: 100, women: 50 });
-    expect(ages[100]).toEqual({ age: 100, total: 200, women: 50 });
+    expect(ages[0]).toEqual({ age: 0, total: 1_000_000, women: 500_000 });
+    expect(ages[100]).toEqual({ age: 100, total: 1_000_100, women: 500_000 });
   });
 
   it("時点・行の並び・合計・見出しが違えば止める", () => {
@@ -69,6 +69,8 @@ describe("人口推計の第1表（決定事項61）", () => {
     const wrong = table();
     (wrong[10] as Cell[])[7] = 999;
     expect(() => parse(wrong)).toThrow("男女の計");
+    // 千人単位の表（計は合っている）
+    expect(() => parse(table(1000))).toThrow("単位を確かめる");
     const noHead = table();
     noHead.splice(1, 1);
     expect(() => parse(noHead)).toThrow("人口推計");

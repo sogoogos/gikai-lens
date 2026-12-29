@@ -106,6 +106,9 @@ export function parsePopulationTable(sheets: Sheet[], asOf: string): Population[
     out.reduce((n, r) => n + r.women, 0) !== sum.women
   )
     throw new Error("人口推計：1歳ごとの合計が「総数」と合わない");
+  // 単位の取り違え（千人単位の表など）に気づくための、おおまかな確かめ
+  if (sum.total < 50_000_000 || sum.total > 200_000_000)
+    throw new Error(`人口推計：総数が1億人前後でない（${sum.total}）。単位を確かめる`);
   return Population.shape.ages.parse(out);
 }
 

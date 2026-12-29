@@ -162,6 +162,20 @@ describe("差分", () => {
     expect(diffReport(prev, data({ changes: [old] }))).not.toContain("「最近の変更」に載る分");
   });
 
+  it("人口の表が入ったとき・新しくなったときだけ、いつ現在のものかを書く", () => {
+    const at = (asOf: string) =>
+      data({
+        population: {
+          asOf,
+          sourceId: "src-a",
+          ages: Array.from({ length: 101 }, (_, age) => ({ age, total: 10, women: 5 })),
+        },
+      });
+    expect(diffReport(data({}), at("2025-10-01"))).toContain("- 2025-10-01 現在の人口が入った");
+    expect(diffReport(at("2025-10-01"), at("2026-10-01"))).toContain("前回：2025-10-01 現在");
+    expect(diffReport(at("2025-10-01"), at("2025-10-01"))).not.toContain("## 人口");
+  });
+
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");

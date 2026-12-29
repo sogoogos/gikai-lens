@@ -104,7 +104,11 @@ const left = [
     </li>
   </ul>
   <p class="small sub">
-    {women && <>議員{women.members}人のうち、女性は{women.count}人です。</>}女性の議員の人数は、{chamber.name}が公表する会派別の人数の合計です{women?.note && `（${women.note}）`}。人口は、{view.minAge}歳以上の日本人<span class="num">{formatNumber(ages.populationTotal)}</span>人のうち、女性<span class="num">{formatNumber(ages.populationWomen)}</span>人です。
+    {
+      women
+        ? `議員${women.members}人のうち、女性は${women.count}人です。女性の議員の人数は、${chamber.name}が公表する会派別の人数の合計です${women.note ? `（${women.note}）` : ""}。`
+        : `女性の議員の人数は、${chamber.name}が公表する人数のない会派があるため、出していません。`
+    }人口は、{view.minAge}歳以上の日本人<span class="num">{formatNumber(ages.populationTotal)}</span>人のうち、女性<span class="num">{formatNumber(ages.populationWomen)}</span>人です。
   </p>
   <p class="links">
     {womenLens && <a href={urls.lens(chamber, womenLens)}>{chamber.name}の議席図で見る（女性）</a>}
