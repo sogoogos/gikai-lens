@@ -18,6 +18,11 @@ describe("有権者の数の図（決定事項62）", () => {
       expect(s.labelX).toBeGreaterThanOrEqual(34);
       expect(s.labelX).toBeLessThanOrEqual(STRIP.width - 34);
       expect(s.ticks.length).toBeLessThanOrEqual(6);
+      // スマホの字の大きさ（13）の「100万人」（幅およそ50）が、枠に収まる
+      for (const t of s.ticks) {
+        expect(t.labelX).toBeGreaterThanOrEqual(26);
+        expect(t.labelX).toBeLessThanOrEqual(STRIP.width - 26);
+      }
       for (const d of [...s.dots, s.own]) {
         expect(d.x).toBeGreaterThan(0);
         expect(d.x).toBeLessThan(STRIP.width);

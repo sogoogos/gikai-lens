@@ -14,7 +14,8 @@ export interface ElectorStrip {
   own: { x: number; y: number };
   /** 「この選挙区」の字の中心（端で切れないように寄せる） */
   labelX: number;
-  ticks: { x: number; label: string }[];
+  /** labelX：字の中心（端で切れないように寄せる） */
+  ticks: { x: number; labelX: number; label: string }[];
 }
 
 /** values：全部の区の数。own：この選挙区が何番目か */
@@ -32,7 +33,7 @@ export function electorStrip(values: readonly number[], own: number): ElectorStr
   const xOf = (v: number) => pad + ((v - lo) / (hi - lo)) * (width - pad * 2);
   const binOf = (v: number) => Math.round(xOf(v) / step);
   const used = new Map<number, number>();
-  // この選挙区の点は、いちばん下に置く（大きい点なので、上の点を1つ分あける）
+  // この選挙区の点は、いちばん下に置く（ほかの点は、その上に積む）
   const ownValue = values[own] as number;
   used.set(binOf(ownValue), 1);
   const at = [...values]
@@ -44,7 +45,7 @@ export function electorStrip(values: readonly number[], own: number): ElectorStr
       return { bin, level };
     });
   const top = Math.max(...used.values());
-  const axisY = 24 + top * step + 4;
+  const axisY = 28 + top * step + 4;
   const y = (level: number) => axisY - 4 - level * step;
   const ownX = binOf(ownValue) * step;
   return {
@@ -53,9 +54,13 @@ export function electorStrip(values: readonly number[], own: number): ElectorStr
     dots: at.map(({ bin, level }) => ({ x: bin * step, y: y(level) })),
     own: { x: ownX, y: y(0) },
     labelX: Math.min(Math.max(ownX, 34), width - 34),
-    ticks: Array.from({ length: Math.round((hi - lo) / tick) + 1 }, (_, i) => ({
-      x: xOf(lo + i * tick),
-      label: `${(lo + i * tick) / 10_000}万人`,
-    })),
+    ticks: Array.from({ length: Math.round((hi - lo) / tick) + 1 }, (_, i) => {
+      const x = xOf(lo + i * tick);
+      return {
+        x,
+        labelX: Math.min(Math.max(x, 28), width - 28),
+        label: `${(lo + i * tick) / 10_000}万人`,
+      };
+    }),
   };
 }

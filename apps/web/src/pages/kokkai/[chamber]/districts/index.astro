@@ -98,6 +98,7 @@ const n = (x: number) => Math.round(x).toLocaleString("ja-JP");
             <li>
               <a class="pill" href={urls.district(d)}>
                 {d.name}
+                {electorsOf.has(d.id) && " "}
                 {electorsOf.has(d.id) && <span class="sub num">{n(electorsOf.get(d.id)?.perSeat ?? 0)}人</span>}
               </a>
             </li>

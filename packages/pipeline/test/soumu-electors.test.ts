@@ -80,7 +80,17 @@ describe("選挙人名簿登録者数の表（決定事項62）", () => {
         }),
         AS_OF,
       );
-    expect(set("s1", 1, 2, 200_001)).toThrow("都道府県ごとの計");
+    expect(set("s1", 1, 2, 200_001)).toThrow("都道府県の計と合わない");
+    // 2つの県の計が違っていて、全国の計は合っている表
+    expect(() =>
+      parseElectorTables(
+        sheets((s) => {
+          (s.s1[3] as Cell[])[2] = e1(0) + e2(0) + 10;
+          (s.s1[6] as Cell[])[2] = e1(1) + e2(1) - 10;
+        }),
+        AS_OF,
+      ),
+    ).toThrow("都道府県の計と合わない");
     expect(set("s4", 3, 2, 1)).toThrow("表の合計と合わない");
     expect(set("s2", 1, 3, 2.5)).toThrow("参考資料2の較差");
     expect(set("s5", 1, 4, 2.5)).toThrow("参考資料5の較差");
@@ -116,6 +126,13 @@ describe("置いてある表（data/reference/electors.json）", () => {
     const a = electorsFrom(file, later);
     expect(a.notes).toHaveLength(1);
     expect(a.notes[0]).toContain("衆議院の小選挙区");
+    // 全部の区が合わなくても、名前は5つまで
+    const all = electorsFrom(
+      file,
+      now.map((d) => ({ ...d, validFrom: "2027-01-01" })),
+    ).notes;
+    expect(all[0]).toContain("合わない区 289（");
+    expect(all[0]?.length).toBeLessThan(300);
     expect(a.electors?.districts).toHaveLength(file.councillor.length);
     const seats = now.map((d) =>
       d.kind === "councillor-prefectural" ? { ...d, seats: { ...d.seats, value: 99 } } : d,

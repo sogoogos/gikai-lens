@@ -71,7 +71,7 @@ export function parseElectorTables(sheets: Sheet[], asOf: string): ElectorTables
     throw new Error(`選挙人名簿登録者数：${message}`);
   };
   // 表題の字には、ふりがなが付いていることがある（「（参考資料４）サンコウシリョウ」）。表が次のシートに続くこともある
-  const groups = new Map<number, Cell[][]>();
+  const groups = new Map<number, Cell[][][]>();
   let at = 0;
   for (const sheet of sheets) {
     const head = sheet.rows.slice(0, 6).flat().map(norm);
@@ -79,38 +79,47 @@ export function parseElectorTables(sheets: Sheet[], asOf: string): ElectorTables
     if (no) at = Number(no);
     if (at >= 1 && at <= 5 && at !== 3 && !head.some((x) => x.includes(eraText(asOf))))
       fail(`参考資料${at}が${eraText(asOf)}の表でない`);
-    groups.set(at, [...(groups.get(at) ?? []), ...sheet.rows]);
+    groups.set(at, [...(groups.get(at) ?? []), sheet.rows]);
   }
-  const table = (no: number) => groups.get(no) ?? fail(`参考資料${no}がない`);
+  const pages = (no: number) => groups.get(no) ?? fail(`参考資料${no}がない`);
+  const table = (no: number) => pages(no).flat();
   const int = (v: Cell | undefined, where: string): number =>
     typeof v === "number" && Number.isInteger(v) && v > 0
       ? v
       : fail(`${where}の数が正の整数でない（${String(v)}）`);
 
-  // 参考資料1：「選挙区名｜登録者数」の組が横に並ぶ。県の終わりに「計」がある（読む順は、組ごとに上から下）
+  // 参考資料1：「選挙区名｜登録者数」の組が横に並ぶ。組ごとに上から下へ読み、県の終わりの「計」と照らす
+  // （県の途中で次の組・次のシートに続くことがある）
   const single: ElectorTables["single"] = [];
-  const rows1 = table(1);
-  const cols = [
-    ...new Set(
-      rows1.flatMap((r) => (r ?? []).flatMap((x, i) => (/第\d+区/.test(norm(x)) ? [i] : []))),
-    ),
-  ].sort((a, b) => a - b);
-  const prefTotals: number[] = [];
   const read = new Set<string>();
-  for (const row of rows1)
-    for (const col of cols) {
-      const label = norm(row?.[col]);
-      const m = /^(.+?[都道府県]第\d+区)/.exec(label);
-      if (m) {
-        const name = m[1] as string;
-        if (read.has(name)) fail(`${name}が2回ある`);
-        read.add(name);
-        single.push({ name, electors: int(row?.[col + 1], name) });
-      } else if (label.startsWith("計")) prefTotals.push(int(row?.[col + 1], "都道府県の計"));
-    }
+  let prefSum = 0;
+  let prefs = 0;
+  for (const rows of pages(1)) {
+    const cols = [
+      ...new Set(
+        rows.flatMap((r) => (r ?? []).flatMap((x, i) => (/第\d+区/.test(norm(x)) ? [i] : []))),
+      ),
+    ].sort((a, b) => a - b);
+    for (const col of cols)
+      for (const row of rows) {
+        const label = norm(row?.[col]);
+        const name = /^(.+?[都道府県]第\d+区)/.exec(label)?.[1];
+        if (name) {
+          if (read.has(name)) fail(`${name}が2回ある`);
+          read.add(name);
+          const electors = int(row?.[col + 1], name);
+          single.push({ name, electors });
+          prefSum += electors;
+        } else if (label.startsWith("計")) {
+          if (int(row?.[col + 1], "都道府県の計") !== prefSum)
+            fail(`${single.at(-1)?.name}までの合計（${prefSum}）が、都道府県の計と合わない`);
+          prefSum = 0;
+          prefs += 1;
+        }
+      }
+  }
+  if (prefs !== 47 || prefSum !== 0) fail(`都道府県の計が47でない（${prefs}）`);
   const total = single.reduce((n, x) => n + x.electors, 0);
-  if (prefTotals.length !== 47 || prefTotals.reduce((n, x) => n + x, 0) !== total)
-    fail("小選挙区の合計が、都道府県ごとの計の合計と合わない");
 
   // 参考資料4：都道府県｜定数｜登録者数｜（空）｜議員1人当たり
   const councillor: ElectorTables["councillor"] = [];
@@ -175,7 +184,14 @@ export function electorsFrom(
     });
     if (now.length !== rows.length || wrong.length > 0) {
       notes.push(
-        `選挙区ごとの有権者の数：${label}の表（${file.asOf} 現在）が、いまの選挙区・定数と合わないので載せない（表 ${rows.length}区、いま ${now.length}区${wrong.length > 0 ? `、合わない区 ${wrong.map((d) => d.name).join("・")}` : ""}）。新しい表が出たら pnpm data:fetch:electors`,
+        `選挙区ごとの有権者の数：${label}の表（${file.asOf} 現在）が、いまの選挙区・定数と合わないので載せない（表 ${rows.length}区、いま ${now.length}区${
+          wrong.length > 0
+            ? `、合わない区 ${wrong.length}（${wrong
+                .slice(0, 5)
+                .map((d) => d.name)
+                .join("・")}${wrong.length > 5 ? " など" : ""}）`
+            : ""
+        }）。新しい表が出たら pnpm data:fetch:electors`,
       );
       return;
     }

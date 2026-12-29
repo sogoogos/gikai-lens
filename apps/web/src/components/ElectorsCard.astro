@@ -56,11 +56,11 @@ const alt = `${what}の図。いちばん少ない区は${n(Math.min(...per))}�
     <svg viewBox={`0 0 ${STRIP.width} ${strip.height}`} role="img" aria-label={alt}>
       <line class="axis" x1="0" x2={STRIP.width} y1={strip.axisY} y2={strip.axisY} />
       {strip.ticks.map((t) => <line class="axis" x1={t.x} x2={t.x} y1={strip.axisY} y2={strip.axisY + 4} />)}
-      {strip.ticks.map((t) => <text x={t.x} y={strip.axisY + 16}>{t.label}</text>)}
-      <line class="own-line" x1={strip.own.x} x2={strip.own.x} y1="15" y2={strip.own.y} />
+      {strip.ticks.map((t) => <text x={t.labelX} y={strip.axisY + 16}>{t.label}</text>)}
+      <line class="own-line" x1={strip.own.x} x2={strip.own.x} y1="18" y2={strip.own.y} />
       <path class="dots" d={strip.dots.map((d) => `M${d.x} ${d.y}h0`).join("")} stroke-width={STRIP.dot} />
       <circle class="own" cx={strip.own.x} cy={strip.own.y} r="4" />
-      <text class="own-label" x={strip.labelX} y="11">この選挙区</text>
+      <text class="own-label" x={strip.labelX} y="14">この選挙区</text>
     </svg>
   </figure>
   <p class="small sub avg">全国の平均は{n(view.average)}人です（{formatDate(view.asOf)}現在）。</p>
