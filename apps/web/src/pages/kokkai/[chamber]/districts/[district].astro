@@ -1,9 +1,11 @@
 ---
+import { electorsView, hasElectorCount } from "@gikai-lens/core";
 import type { CandidateResult, District, DistrictKind, Election } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import CandidateResults from "../../../../components/CandidateResults.astro";
 import Cite from "../../../../components/Cite.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import ElectorsCard from "../../../../components/ElectorsCard.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import MemberTable from "../../../../components/MemberTable.astro";
@@ -84,14 +86,17 @@ const history = resultElections.map((e) => {
   return { e, winners: rs.filter((r) => r.elected), revived: rs.filter((r) => r.prWinner) };
 });
 const lastElection = resultElections[0];
+// 有権者の数（決定事項62）。比例代表・廃止された区にはない
+const electors = hasElectorCount(district) ? electorsView(ds, district.chamberId) : null;
 
-// 出典番号は画面に出る順（廃止された区の説明 → 現職議員 → 候補者ごとの結果 → 歴代当選者・過去の回 → 区域）。
+// 出典番号は画面に出る順（廃止された区の説明 → 現職議員 → 有権者の数 → 候補者ごとの結果 → 歴代当選者・過去の回 → 区域）。
 // 区割りの始まりの選挙は、小選挙区では歴代当選者の注、比例代表では過去の回の注に先に出る。
 // どちらの注もない区（いまの区割りで新しくできた区など）では、区域の注記があるときだけ出る
 const marked = pastElections.some(beforeMap);
 const c = new Citations()
   .add(...(district.abolished ? mapSources : []))
   .addFrom(members.map((m) => m.districtId))
+  .add(...(electors ? [electors.sourceId] : []))
   .add(...candidates.map((r) => r.sourceId))
   .add(...(marked && district.kind === "single-member" ? mapSources : []))
   .add(...pastElections.flatMap((e) => resultsOf(e).map((r) => r.sourceId)))
@@ -129,7 +134,7 @@ const thin = districtIsThin(district);
   title={title}
   description={district.abolished
     ? `${chamber.name}の${district.name}（廃止された区）。${lastElection ? `${lastElection.name}まで` : ""}の歴代当選者と候補者ごとの得票数を出典付きで掲載。`
-    : `${chamber.name}の${district.name}（${DISTRICT_KIND_LABEL[district.kind]}）。${membersWord}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
+    : `${chamber.name}の${district.name}（${DISTRICT_KIND_LABEL[district.kind]}）。${membersWord}${electors ? "・有権者の数" : ""}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -173,6 +178,8 @@ const thin = districtIsThin(district);
       </>
     )
   }
+
+  {electors && <ElectorsCard district={district} view={electors} c={c} />}
 
   {candidateElection && candidates.length > 0 && <CandidateResults district={district} election={candidateElection} results={candidates} c={c} partial={partialOf(candidateElection)} />}
 

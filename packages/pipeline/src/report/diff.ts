@@ -29,6 +29,7 @@ export type DiffInput = Pick<
   | "parties"
   | "partyMemberships"
   | "population"
+  | "electors"
   | "changes"
 >;
 
@@ -313,6 +314,18 @@ export function diffReport(
           `- ${population.asOf} 現在の人口${p.population ? `に変わった（前回：${p.population.asOf} 現在）` : "が入った"}（「国会議員と人口」のページに出る）`,
         ]
       : [],
+  );
+  // 選挙区ごとの有権者の数（決定事項62）。新しい年の表を置いたときと、区割り・定数が変わって載せなくなったときに変わる
+  const electors = next.electors;
+  section(
+    "選挙区ごとの有権者の数",
+    JSON.stringify(electors) === JSON.stringify(p.electors)
+      ? []
+      : [
+          electors
+            ? `- ${electors.asOf} 現在・${electors.districts.length}区${p.electors ? `に変わった（前回：${p.electors.asOf} 現在・${p.electors.districts.length}区）` : "が入った"}（選挙区のページと一覧に出る）`
+            : "- 載せなくなった（いまの選挙区・定数と合う表がない）",
+        ],
   );
   section(
     "選挙",

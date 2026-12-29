@@ -2,6 +2,7 @@ import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
 import { agreesWithElectedTerms, electedTermsOf, electedYearsOf } from "./elected-in.ts";
 import { unexpectedCandidateChars } from "./elections.ts";
+import { hasElectorCount } from "./electors.ts";
 import { fundValuesProblems } from "./funds-view.ts";
 import { relatedFundTargets } from "./related-funds.ts";
 
@@ -104,6 +105,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.fundReports,
       ds.relatedFundReports,
       ds.population,
+      ds.electors,
       ds.postal,
     ],
     used,
@@ -149,6 +151,23 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.abolished && d.municipalities.value !== null)
       err(`district ${d.id}: 廃止された区に区域がある`);
     if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
+  }
+  if (ds.electors) {
+    const seen = new Set<string>();
+    for (const { districtId } of ds.electors.districts) {
+      const d = districtById.get(districtId);
+      if (!d) err(`electors: 選挙区 ${districtId} がない`);
+      else if (!hasElectorCount(d)) err(`electors: ${districtId} は有権者の数を出す選挙区でない`);
+      if (seen.has(districtId)) err(`electors: ${districtId} が2回ある`);
+      seen.add(districtId);
+    }
+    // 一部の区だけだと、平均や分布が違うものになる
+    for (const c of ds.chambers) {
+      const all = ds.districts.filter((d) => d.chamberId === c.id && hasElectorCount(d));
+      const n = all.filter((d) => seen.has(d.id)).length;
+      if (n > 0 && n < all.length)
+        err(`electors: ${c.name}の選挙区の一部（${n}/${all.length}）にしか有権者の数がない`);
+    }
   }
   for (const c of ds.committees) {
     if (!chamberIds.has(c.chamberId)) err(`committee ${c.id}: 院 ${c.chamberId} がない`);

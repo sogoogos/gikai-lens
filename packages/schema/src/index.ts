@@ -2,6 +2,7 @@ export * from "./assembly.ts";
 export * from "./changes.ts";
 export * from "./curated.ts";
 export * from "./dataset.ts";
+export * from "./electors.ts";
 export * from "./finance.ts";
 export * from "./lens.ts";
 export * from "./membership.ts";

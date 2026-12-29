@@ -6,6 +6,7 @@
  */
 import {
   apportion,
+  hasElectorCount,
   partyListedNote,
   partyListName,
   personSlug,
@@ -21,6 +22,7 @@ import {
   type Dataset,
   type District,
   type Election,
+  type Electors,
   type Faction,
   type Membership,
   type Party,
@@ -75,6 +77,7 @@ const SRC = {
   electionResults: "src-sample-election-results",
   turnout: "src-sample-election-turnout",
   population: "src-sample-population",
+  electors: "src-sample-electors",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -96,6 +99,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   elections: "選挙",
   electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
   population: "人口（年齢・男女別）",
+  electors: "選挙区ごとの有権者の数",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -1059,6 +1063,7 @@ export function generateSampleDataset(): Dataset {
     fundReports: funds.fundReports,
     relatedFundReports: relatedFunds.relatedFundReports,
     population: samplePopulation(),
+    electors: sampleElectors(districts),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1090,6 +1095,22 @@ function samplePopulation(): Population {
       const total = age <= 50 ? 10_000 + age * 100 : 15_000 - (age - 50) * 280;
       return { age, total, women: Math.round(total * (age < 60 ? 0.49 : 0.55)) };
     }),
+  };
+}
+
+/** 架空の有権者の数。小選挙区は27万〜45万人、参議院の選挙区は定数1人あたり33万〜93万人（決定事項62。実在の数ではない） */
+function sampleElectors(districts: District[]): Electors {
+  const rng = new Rng(SEED + 9);
+  return {
+    asOf: "2026-09-01",
+    sourceId: SRC.electors,
+    districts: districts.filter(hasElectorCount).map((d) => ({
+      districtId: d.id,
+      electors:
+        d.kind === "single-member"
+          ? rng.int(270_000, 450_000)
+          : (d.seats.value ?? 1) * rng.int(330_000, 930_000),
+    })),
   };
 }
 

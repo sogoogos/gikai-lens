@@ -13,6 +13,7 @@ import {
   endedAtDissolution,
   memberDate,
 } from "./dataset-helpers.ts";
+import { electorsView, hasElectorCount } from "./electors.ts";
 import { fundsOverview } from "./funds-overview.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 import { type MemberRelatedFunds, relatedFundsByPerson } from "./related-funds.ts";
@@ -69,6 +70,12 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       }),
     });
 
+    const ev = electorsView(ds, chamber.id);
+    const electors = ev && {
+      asOf: ev.asOf,
+      sourceId: ev.sourceId,
+      districts: ev.districts.map((x) => [x.district.id, x.electors, x.seats]),
+    };
     for (const d of ds.districts.filter((x) => x.chamberId === chamber.id)) {
       out.set(`district:${d.id}`, {
         district: d,
@@ -76,6 +83,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
+        // 有権者の数は、院の全部の区の分布と平均も出すので、院の分をまとめて入れる（なければ何も入れない）
+        ...(electors && hasElectorCount(d) ? { electors } : {}),
         // 廃止された区のページも、選挙の結果の説明（「解散したときの議員」）が変わるので入れる
         ...dissolution,
       });
