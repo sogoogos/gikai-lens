@@ -22391,22 +22391,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-related-fund-report-2025-related-org-m89-3e9fa7272f",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/071/1-46.pdf",
-    "title": "自由民主党香川県第三選挙区支部 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-23",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m89-6eae7b5b13",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/080/3-66.pdf",
-    "title": "大野敬太郎後援会 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-23",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-related-fund-report-2025-related-org-m92-707d3c0bd0",
     "url": "https://www.pref.chiba.lg.jp/senkan/shikin/reports/20261130/contents/198080-2025.pdf",
     "title": "国民民主党千葉県第５区総支部 収支報告書（令和7年分）",
@@ -23524,22 +23508,6 @@
     "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/117_10661.pdf",
     "title": "自由民主党神奈川県第十六選挙区支部 収支報告書（令和7年分）",
     "publisher": "神奈川県選挙管理委員会",
-    "retrievedAt": "2026-12-24",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m197-6cbb9787d2",
-    "url": "https://www.pref.ehime.jp/",
-    "title": "自由民主党愛媛県第一選挙区支部 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党」のページに掲載）",
-    "publisher": "愛媛県選挙管理委員会",
-    "retrievedAt": "2026-12-24",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m197-b687c760c7",
-    "url": "https://www.pref.ehime.jp/",
-    "title": "塩崎彰久後援会 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体」のページに掲載）",
-    "publisher": "愛媛県選挙管理委員会",
     "retrievedAt": "2026-12-24",
     "licenseId": "prefecture"
   },
@@ -27004,6 +26972,38 @@
     "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
     "title": "藤田文武後援会 収支報告書（令和7年分）",
     "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m89-3e9fa7272f",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/071/1-46.pdf",
+    "title": "自由民主党香川県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m89-6eae7b5b13",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/080/66.pdf",
+    "title": "大野敬太郎後援会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m197-6cbb9787d2",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "自由民主党愛媛県第一選挙区支部 収支報告書（令和7年分。令和8年12月25日訂正。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党」のページに掲載）",
+    "publisher": "愛媛県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m197-b687c760c7",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "塩崎彰久後援会 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体」のページに掲載）",
+    "publisher": "愛媛県選挙管理委員会",
     "retrievedAt": "2026-12-30",
     "licenseId": "prefecture"
   }
