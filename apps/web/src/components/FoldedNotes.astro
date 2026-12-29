@@ -1,0 +1,47 @@
+---
+/**
+ * 長い説明を、押すと開く形にする（スマホで場所を取るため。JavaScript なしで開ける）。中身は <li> を並べる。
+ * 読み違いを防ぐ断り書き（全体ではない・評価ではない・速報結果・＊の意味など）は、ここに入れずに見えたまま残す
+ */
+interface Props {
+  /** 押す所の文字 */
+  label: string;
+  /** 同じ文字の押す所が1ページに並ぶときの、読み上げ用の区別（「第49回…の結果」） */
+  about?: string;
+}
+const { label, about } = Astro.props;
+---
+
+<details class="small sub folded-notes">
+  <summary>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
+  <ul>
+    <slot />
+  </ul>
+</details>
+
+<style is:global>
+  /* 印刷では、押せないので全文を出す（決定事項65） */
+  @supports selector(::details-content) {
+    @media print {
+      .folded-notes::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+</style>
+
+<style>
+  summary {
+    padding: 11px 0;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--link);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 4px;
+  }
+</style>

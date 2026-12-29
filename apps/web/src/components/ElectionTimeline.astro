@@ -9,10 +9,12 @@ import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
 import type { ElectionView } from "../lib/elections.ts";
 import { shortName } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
+import { preliminaryLabel } from "../lib/preliminary.ts";
 import { VIEW } from "../lib/seat-view.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import PartyName from "./PartyName.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   /** 古い順 */
@@ -111,9 +113,11 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     ))
   }
   <p class="visually-hidden" aria-live="polite" data-status></p>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? `${preliminaryLabel("当選者数", preliminary, "人数")}・席は実際の座席と違います` : "席の並びは、実際の座席とは違います"}>
+<p class="small sub note">
     {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。上の党派の一覧は、左からの並びと同じ順です。
   </p>
+</PhoneFold>
 </div>
 
 <script>

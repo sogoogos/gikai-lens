@@ -3,7 +3,9 @@
 import type { Chamber } from "@gikai-lens/schema";
 import { LABEL_NOTES } from "../lib/elections.ts";
 import { urls } from "../lib/urls.ts";
+import FoldedNotes from "./FoldedNotes.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   chamber: Chamber;
@@ -19,19 +21,26 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
 
 <section class="card" aria-labelledby="notes-h">
   <h2 id="notes-h" class="card-title">この結果の見方</h2>
+  <PhoneFold label={isSangiin ? "各回の当選者の数（参議院全体ではない）" : "党派の名前と色について"}>
   <ul class="notes small">
     <li>
       党派の名前は総務省の資料の表記のままです。名前が変わった党派や、合流・分裂した党派を結び付けてはいません。
     </li>
-    <li>
-      色は党派を見分けるためのもので、政党のイメージカラーではありません。表示しているすべての回の当選者数の合計が多い順に10色を割り当て、それ以外の党派と無所属・諸派などは灰色にしています。
-    </li>
+    <li>色は党派を見分けるためのもので、政党のイメージカラーではありません。</li>
     {
-      isSangiin ? (
+      isSangiin && (
         <li>
           参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。
         </li>
-      ) : (
+      )
+    }
+  </ul>
+  <FoldedNotes label="この結果について">
+    <li>
+      色は、表示しているすべての回の当選者数の合計が多い順に10色を割り当て、それ以外の党派と無所属・諸派などは灰色にしています。
+    </li>
+    {
+      !isSangiin && (
         <li>
           選挙の後、当選者は会派を組んで活動します。そのため、ここでの党派別の人数は、
           <a href={urls.chamber(chamber)}>議場</a>の会派別の人数とは一致しないことがあります。
@@ -44,6 +53,10 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
           "ただし、同時に行われた補欠選挙の当選者は、その回のページに外数（当選者の数に含めない数）で示しています。"
       }
     </li>
+  </FoldedNotes>
+</PhoneFold>
+  {terms.length > 0 && <ul class="notes terms small">
+    {/* 用語の説明は、表の党派名の印（※）から飛んでくるので、折りたたまない */}
     {
       terms.map(([label, note]) => (
         <li id={note.id}>
@@ -51,7 +64,7 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
         </li>
       ))
     }
-  </ul>
+  </ul>}
   <GlossaryLinks slugs={isSangiin ? ["hirei-daihyo"] : ["shosenkyoku", "hirei-daihyo", "hirei-fukkatsu"]} />
 </section>
 

@@ -7,6 +7,7 @@ import { formatNumber } from "../lib/format.ts";
 import { preliminaryNote } from "../lib/preliminary.ts";
 import { formatTurnout, turnoutKindLabel } from "../lib/turnout.ts";
 import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   electionName: string;
@@ -36,9 +37,11 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
       <dd class="num">{formatNumber(national.electors)}人</dd>
     </div>
   </dl>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? "人数は速報結果・投票率は計算した値" : "投票率は計算した値"}>
+<p class="small sub note">
     {preliminary}投票率は、投票者数÷当日の有権者数を計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
   </p>
+</PhoneFold>
   <details>
     <summary>都道府県ごとの投票率を見る</summary>
     <div class="table-wrap" tabindex="0" role="region" aria-label="都道府県ごとの投票率">

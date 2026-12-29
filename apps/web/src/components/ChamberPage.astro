@@ -38,6 +38,7 @@ import GlossaryLinks from "./GlossaryLinks.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
 import OfficialCountSource from "./OfficialCountSource.astro";
+import PhoneFold from "./PhoneFold.astro";
 import SeatChart from "./SeatChart.astro";
 import SeatThresholds from "./SeatThresholds.astro";
 import SourceList from "./SourceList.astro";
@@ -370,20 +371,25 @@ const imageAlt = pending
               c={c}
             />
             {view.official && (
-              <p class="small sub table-note">
+              <PhoneFold label={`人数は、${chamber.name}の公表によります`}>
+<p class="small sub table-note">
                 本人・所属政党・院の公表で確かめて登録した議員です（氏名の横の番号が出典）。確かめた人数が、{chamber.name}の公表する人数と同じ会派だけを出しています。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
                 <br />
                 <OfficialCountSource official={view.official} />
               </p>
+              <OfficialCountSource slot="cites" official={view.official} />
+</PhoneFold>
             )}
             {lens.predicate === "hereditary" && (
-              <p class="small sub table-note">
+              <PhoneFold label="出典で確かめられた親族と公職だけです">
+<p class="small sub table-note">
                 載せているのは、出典で確かめられた親族と公職だけです。ほかに該当する親族や公職がないという意味ではありません。
                 {view.matched.some((m) =>
                   get(personById, m.personId).hereditary.value?.relatives.some((r) => r.nameFromRecord),
                 ) &&
                   "※：出典に親族の姓名がそろっていないため、出典にある続柄などの手がかりと公式の記録を合わせて、1人に決まることを確かめました。"}
               </p>
+</PhoneFold>
             )}
             {view.unknown.length > 0 && (
               <details class="unknown">

@@ -185,7 +185,9 @@ function extraCell(m: Membership): string {
       flex: 0 0 100%;
     }
     .stack .lens::before {
+      /* 見出しの行と二度読まれないように、読み上げ用の文字を空にする（2行目を読めないブラウザは1行目を使う） */
       content: attr(data-label);
+      content: attr(data-label) / "";
       color: var(--text-sub);
     }
   }

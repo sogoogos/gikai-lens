@@ -4,8 +4,10 @@ import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gika
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
@@ -59,7 +61,7 @@ import {
   withFormattedDates,
 } from "../../../../lib/notes.ts";
 import { memberDescription, memberTitle } from "../../../../lib/page-titles.ts";
-import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import { preliminaryLabel, preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -310,6 +312,32 @@ const breadcrumbs = [
   { name: "議員一覧", href: urls.members(chamber) },
   { name, href: urls.member(person) },
 ];
+/** 「選挙と所属」の値に添えた注（スマホで1つにまとめて出す） */
+const selectionNotes = [
+  ...(partyDataPending
+    ? []
+    : partyRows.map(({ party: p, membership: pm }) => {
+        const n = partyNote(pm);
+        return n ? `政党（${p.name}）：${n}。` : "";
+      })),
+  electedParties.length > 0
+    ? `当選したときの党派：${electedPartyNote(election?.name ?? null)}。`
+    : "",
+  votesNote(candidateRows) ?? "",
+].filter((x) => x !== "");
+const selectionTopics = [
+  selectionNotes.some((n) => n.startsWith("政党（")) ? "政党" : "",
+  electedParties.length > 0 ? "党派" : "",
+].filter((x) => x !== "");
+/** その注の、押す所の文字（中にある注だけを書く） */
+const selectionLabel = [
+  votesNote(candidateRows) ? "得票数は速報結果" : "",
+  selectionTopics.length > 0 ? `${selectionTopics.join("と")}について` : "",
+]
+  .filter((x) => x !== "")
+  .join("・");
+/** 過去の選挙の結果の、速報結果によることの注記 */
+const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
 ---
 
 <Base
@@ -493,7 +521,7 @@ const breadcrumbs = [
                   {i > 0 && "・"}
                   <a href={urls.party(p)}>{p.name}</a>
                   {whenServing}
-                  {partyNote(pm) && <span class="sub small">（{partyNote(pm)}）</span>}
+                  {partyNote(pm) && <span class="sub small wide-only">（{partyNote(pm)}）</span>}
                   <Cite c={c} sourceId={pm.sourceId} />
                 </>
               ))
@@ -516,7 +544,7 @@ const breadcrumbs = [
             {electedParties.length > 0 ? (
               <>
                 {electedParties.join("・")}
-                <span class="sub small">（{electedPartyNote(election?.name ?? null)}）</span>
+                <span class="sub small wide-only">（{electedPartyNote(election?.name ?? null)}）</span>
                 {[...new Set(candidateRows.map((r) => r.sourceId))].map((id) => <Cite c={c} sourceId={id} />)}
               </>
             ) : electedPartyPending ? (
@@ -555,12 +583,26 @@ const breadcrumbs = [
                       );
                     })}
                   </ul>
-                  {votesNote(candidateRows) && <p class="small sub">{votesNote(candidateRows)}</p>}
+                  {votesNote(candidateRows) && <p class="small sub wide-only">{votesNote(candidateRows)}</p>}
                 </dd>
               </>
             )
           }
         </dl>
+        {
+          // スマホでは、上の項目の値に添えた注を、ここに1つにまとめる（決定事項65）
+          selectionNotes.length > 0 && (
+            <div class="phone-only" data-pagefind-ignore>
+              <PhoneFold label={selectionLabel}>
+                <ul class="small sub fold-list">
+                  {selectionNotes.map((n) => (
+                    <li>{n}</li>
+                  ))}
+                </ul>
+              </PhoneFold>
+            </div>
+          )
+        }
         {
           otherMemberships.length > 0 && (
             <div class="history">
@@ -673,9 +715,17 @@ const breadcrumbs = [
             ) : (
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
-            <p class="small sub">
-              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。{votesNote(pastResults.flatMap((x) => x.rows))}
+            <PhoneFold label={pastVotesNote ? `確かめられた回だけ・${preliminaryLabel("得票数", pastVotesNote)}` : "確かめられた回だけ"}>
+<p class="small sub">
+              載っていない回に立候補しなかったとは限りません。{pastVotesNote}
             </p>
+            <FoldedNotes label="この結果について">
+              <li>
+                取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。
+              </li>
+              <li>{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。</li>
+            </FoldedNotes>
+</PhoneFold>
           </section>
         )
       }
@@ -848,11 +898,6 @@ const breadcrumbs = [
                 <span class="sub small">（{speech.counts.value.meetings}の会議）</span>
                 <Cite c={c} sourceId={speech.counts.sourceId} />
               </p>
-              <p class="small sub">
-                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
-                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
-                {speech.counts.note && <>{speech.counts.note}。</>}
-              </p>
               <dl class="kv speech">
                 <dt>議員として</dt>
                 <dd class="num">{speech.counts.value.asMember}件<span class="sub small">（質問・討論、本会議での委員長報告など）</span></dd>
@@ -875,9 +920,16 @@ const breadcrumbs = [
                   </ul>
                 </>
               )}
-              <p class="small sub speech-note" data-pagefind-ignore>
+              <PhoneFold label={`${formatDate(speech.period.to)}の時点の件数です`}>
+<p class="small sub">
+                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
+                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
+                {speech.counts.note && <>{speech.counts.note}。</>}
+              </p>
+<p class="small sub speech-note" data-pagefind-ignore>
                 国会会議録の発言の単位で数えています（質疑の短いやりとりも1件）。件数は立場（大臣・委員長など）によって大きく違います。評価や順位を表すものではありません。発言の内容は会議録でご覧ください。
               </p>
+</PhoneFold>
             </>
           ) : !current ? (
             <p class="sub">いまの議員だけを数えているため、在職が終わった議員には出していません。</p>
@@ -923,18 +975,22 @@ const breadcrumbs = [
           <p class="small sub">ほかに{changes.length - CHANGES_SHOWN}件あります（古いものは「最近の変更」の月ごとのページで読めます）。</p>
         )}
         {hasPartyChanges(person.id) && <p class="small sub">{PARTY_CHANGES_NOTE}</p>}
+        <PhoneFold label={`${formatDate(CHANGES_SINCE)}からの記録です`}>
         <p class="small sub">
           {formatDate(CHANGES_SINCE)}からの記録です{PARTY_CHANGES_SINCE !== CHANGES_SINCE && `（政党の分は${formatDate(PARTY_CHANGES_SINCE)}から）`}。日付は取り込みで確かめた日で、変わった日ではありません。<a
             href={urls.changes()}>サイト全体の最近の変更</a
           >
         </p>
+</PhoneFold>
       </section>
 
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
-        <p class="small sub" data-pagefind-ignore>
+        <PhoneFold label="3親等以内・本人の初当選より前の人だけ">
+<p class="small sub" data-pagefind-ignore>
           本人の3親等以内の血族・姻族のうち、本人の初当選より前に国会議員・首長・閣僚に就いていた人だけを掲載します。私人である親族の情報は扱いません。
         </p>
+</PhoneFold>
         {
           hereditaryPending ? (
             <p>準備中<span class="sub small">（議員ごとに出典を調べている途中のため、調べ終えるまで全員「準備中」としています）</span></p>
@@ -1102,6 +1158,23 @@ const breadcrumbs = [
   .stats small {
     font-size: 11px;
     margin-left: 1px;
+  }
+  .fold-list {
+    margin: 0 0 8px;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 4px;
+  }
+  .phone-only {
+    display: none;
+  }
+  @media screen and (max-width: 599px) {
+    .phone-only {
+      display: block;
+    }
+    .wide-only {
+      display: none;
+    }
   }
   .no-report {
     margin: 16px 0 0;

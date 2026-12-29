@@ -1,16 +1,18 @@
 ---
-/**
- * 政治資金の全体のまとめ（決定事項48）：いまの議員の資金管理団体の収支を、項目ごとに合計する。
- * 議員の名前・議員ごとの金額・順位・平均・党派ごとの合計は出さない
- */
 import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
+/**
+ * 政治資金の全体のまとめ（決定事項48）：いまの議員の資金管理団体の収支を、項目ごとに合計する。
+ * 議員の名前・議員ごとの金額・順位・平均・党派ごとの合計は出さない
+ */
+import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundBalance from "../../../../components/FundBalance.astro";
 import FundTotalsTable from "../../../../components/FundTotalsTable.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { Citations } from "../../../../lib/citations.ts";
 import {
@@ -78,21 +80,19 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
   <DissolutionNotice chamber={chamber} />
   <section class="card" aria-labelledby="read-h">
     <h2 id="read-h" class="card-title">この数字の読み方</h2>
-    <ul class="read">
-      <li>
-        議員が政治資金を扱う団体として1つ指定する「資金管理団体」だけの合計です。政党の支部や後援会など、ほかの政治団体の分は含まないので、議員の政治資金の全体ではありません。
-      </li>
+    <PhoneFold label="資金管理団体だけの合計（全体ではない）">
+<p class="read">
+        議員が政治資金を扱う団体として1つ指定する「資金管理団体」だけの合計です。政党の支部や後援会など、ほかの政治団体の分は含まないので、議員の政治資金の全体ではありません。団体どうしの寄附などは、出した団体の支出と受け取った団体の収入の両方に入っていることがあります（重なりは除いていません）。金額は、評価を表すものではありません。
+    </p>
+    <FoldedNotes label="この数字について">
       <li>
         {who}の団体の、{yearLabel}の合計です。その年にはまだ議員でなかった人の団体も入り、その年に議員だった人でも、{dissolutionOf(chamber) ? "解散したとき" : "いま"}の議員でなければ入りません。
       </li>
       <li>
         金額の大きい団体の内訳ほど、合計の割合に強く表れます。ふつうの1団体の姿を表すものではないので、その項目のある団体の数も並べています。
       </li>
-      <li>
-        団体どうしの寄附などは、出した団体の支出と受け取った団体の収入の両方に入っていることがあります（重なりは除いていません）。
-      </li>
-      <li>金額は、評価を表すものではありません。</li>
-    </ul>
+    </FoldedNotes>
+</PhoneFold>
   </section>
 
   <section class="card" aria-labelledby="balance-h">
@@ -108,7 +108,9 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
       total={s.incomeThisYear}
       included={o.included}
     />
-    <p class="small sub note">団体数は、その項目が0円でない団体の数です（計は、合計に入れたすべての団体）。前年からの繰越は含みません。「うち」の行は、すぐ上の「寄附」の内訳です。</p>
+    <PhoneFold label="団体数と「うち」の行の見方">
+<p class="small sub note">団体数は、その項目が0円でない団体の数です（計は、合計に入れたすべての団体）。前年からの繰越は含みません。「うち」の行は、すぐ上の「寄附」の内訳です。</p>
+</PhoneFold>
   </section>
 
   <section class="card" aria-labelledby="expenditure-h">
@@ -119,9 +121,11 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
       total={s.expenditureTotal}
       included={o.included}
     />
-    <p class="small sub note">
+    <PhoneFold label="寄附・交付金のその先は表れません">
+<p class="small sub note">
       団体数の数え方は、収入と同じです。「寄附・交付金」は、ほかの政治団体などに出したお金です。その先で何に使われたかは、ここには表れません。
     </p>
+</PhoneFold>
   </section>
 
   <section class="card" aria-labelledby="count-h">
@@ -174,9 +178,11 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
 
   <section class="card" aria-labelledby="how-h">
     <h2 id="how-h" class="card-title">数値の作り方</h2>
-    <p class="small">
+    <PhoneFold label="AI で読み取り、合計が一致した団体だけ">
+<p class="small">
       総務省と都道府県選挙管理委員会が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致した団体だけを、議会レンズが足し合わせました。1件ずつ原本と見比べてはいません。個人の寄附者の名前は扱いません。
     </p>
+</PhoneFold>
     <GlossaryLinks slugs={["shikin-kanri-dantai", "shushi-hokokusho", "kokkai-giin-kankei-seiji-dantai"]} />
   </section>
 
@@ -186,9 +192,6 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
 <style>
   .read {
     margin: 0;
-    padding-left: 1.3em;
-    display: grid;
-    gap: 6px;
   }
   .note {
     margin-top: 12px;

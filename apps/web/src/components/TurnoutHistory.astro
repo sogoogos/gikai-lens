@@ -9,12 +9,13 @@ import type { Citations } from "../lib/citations.ts";
 import { ds, resolveSource } from "../lib/data.ts";
 import { shortName } from "../lib/elections.ts";
 import { formatDate, NO_DATA } from "../lib/format.ts";
-import { preliminaryNoteByRound } from "../lib/preliminary.ts";
+import { preliminaryLabel, preliminaryNoteByRound } from "../lib/preliminary.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "../lib/turnout.ts";
 import { turnoutLine } from "../lib/turnout-line.ts";
 import { urls } from "../lib/urls.ts";
 import { VOTING_AGE_SOURCES, votingAgeChange } from "../lib/voting-age.ts";
 import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   chamberName: string;
@@ -57,9 +58,11 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
 
 <section class="card" id="turnout" aria-labelledby="turnout-h">
   <h2 id="turnout-h" class="card-title">投票率</h2>
-  <p class="small sub">
+  <PhoneFold label={`${label}だけの投票率です`}>
+<p class="small sub">
     {kindName}の{label}の投票率（投票者数÷当日の有権者数）です。総務省の有権者数と投票者数から計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
   </p>
+</PhoneFold>
   <h3 class="sub-h" id="turnout-chart-h">全国の投票率</h3>
   <svg
     viewBox={`0 0 ${W} ${H}`}
@@ -104,11 +107,13 @@ const missing = rounds.filter((r) => !r.turnout).map((r) => shortName(r.election
       ))
     }
   </svg>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? `${preliminaryLabel("有権者数と投票者数", preliminary, "人数")}・縦は0〜100%` : "図の縦は0〜100%です"}>
+<p class="small sub note">
     {preliminary}縦は0〜100%、横は回の順（等間隔）です。{
       missing.length > 0 && `${missing.join("・")}は${NO_DATA}です。`
     }
   </p>
+</PhoneFold>
 
   {
     ageChange && (

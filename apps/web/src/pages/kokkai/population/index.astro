@@ -1,11 +1,13 @@
 ---
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
+import EntityPage from "../../../components/EntityPage.astro";
 /**
  * 国会議員と人口（#124。決定事項61）：議員の年代と女性の割合を、立候補できる年齢の日本人の人口と並べる。
  * 差・比・順位は計算せず、評価に聞こえる言葉と色を使わない。会派別には分けない。
  * 人口をまだ取り込んでいないあいだは「準備中」とし、検索に載せず、どこからもリンクしない
  */
-import DissolutionNotice from "../../../components/DissolutionNotice.astro";
-import EntityPage from "../../../components/EntityPage.astro";
+import FoldedNotes from "../../../components/FoldedNotes.astro";
+import PhoneFold from "../../../components/PhoneFold.astro";
 import PopulationSection from "../../../components/PopulationSection.astro";
 import SourceList from "../../../components/SourceList.astro";
 import { Citations } from "../../../lib/citations.ts";
@@ -43,14 +45,16 @@ const ages = populationViews.map((v) => `${v.chamber.name}は${v.minAge}歳以�
       <>
         <section class="card" aria-labelledby="read-h">
           <h2 id="read-h" class="card-title">この数字の読み方</h2>
-          <ul class="read">
-            <li>
-              人口は、{formatDate(population.asOf)}現在の日本人の人口です。その院に立候補できる年齢（{ages}）の人だけを数えています。立候補できる年齢は、公職選挙法 第10条の定めによります。
-            </li>
+          <PhoneFold label="立候補できる年齢の日本人だけの人口">
+<p class="read">
+              人口は、{formatDate(population.asOf)}現在の日本人の人口です。その院に立候補できる年齢（{ages}）の人だけを数えています。割合の違いは、評価を表すものではありません。
+          </p>
+          <FoldedNotes label="この数字について">
+            <li>立候補できる年齢は、公職選挙法 第10条の定めによります。</li>
             <li>議員の年齢は、{formatDate(refDate)}時点です。生年月日の出典は、それぞれの議員のページにあります。</li>
             <li>割合は、小数第1位までに四捨五入しています。足しても100%にならないことがあります。</li>
-            <li>割合の違いは、評価を表すものではありません。</li>
-          </ul>
+          </FoldedNotes>
+</PhoneFold>
         </section>
         {populationViews.map((v) => (
           <DissolutionNotice chamber={v.chamber} />
@@ -71,10 +75,7 @@ const ages = populationViews.map((v) => `${v.chamber.name}は${v.minAge}歳以�
 
 <style>
   .read {
-    display: grid;
-    gap: 6px;
     margin: 0;
-    padding-left: 1.2em;
   }
   .chambers {
     display: grid;

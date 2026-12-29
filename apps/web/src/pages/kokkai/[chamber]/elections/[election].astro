@@ -6,6 +6,7 @@ import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutRound from "../../../../components/TurnoutRound.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -223,9 +224,11 @@ const fmtVotes = (n: number) =>
         </tfoot>
       </table>
     </div>
-    <p class="small sub note">
+    <PhoneFold label={preliminary ? "当選者数は速報結果・「—」などの見方" : "「—」と、新・前・元の見方"}>
+<p class="small sub note">
       {preliminary}「—」は、その区分の資料にその名前がないことを表します。新・前・元は、総務省の資料の区分（新人・前職・元職）です。
     </p>
+</PhoneFold>
     {
       concurrentRows.length > 0 && (
         <p class="small note">
@@ -301,7 +304,8 @@ const fmtVotes = (n: number) =>
         </tfoot>
       </table>
     </div>
-    {preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
+    {(preliminaryVotes || hasDecimals) && <PhoneFold label={preliminaryVotes ? (hasDecimals ? "得票数は速報結果・小数点以下の数の意味" : "得票数は速報結果です") : "小数点以下の数について"}>
+{preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
     {
       hasDecimals && (
         <p class="small sub note">
@@ -309,6 +313,7 @@ const fmtVotes = (n: number) =>
         </p>
       )
     }
+</PhoneFold>}
   </section>
 
   {turnout && <TurnoutRound electionName={election.name} turnout={turnout} c={c} />}
