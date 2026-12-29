@@ -49,6 +49,34 @@ export const CuratedHereditary = z.strictObject({
 });
 export type CuratedHereditary = z.infer<typeof CuratedHereditary>;
 
+/**
+ * 「女性」と確かめた根拠の種類（docs/plan.md の決定事項60）：政党の女性議員の一覧／政党のほかの公表／
+ * 本人の公表（公式サイト・本人の SNS の自己紹介）／国会での本人の発言／院の公表（議員プロフィールなど）
+ */
+export const WomenBasis = z.enum(["party-list", "party-page", "self", "speech", "house"]);
+export type WomenBasis = z.infer<typeof WomenBasis>;
+
+/**
+ * 女性と確かめた議員（data/curated/women/{名前}.json。出典1つにつき1ファイル）。
+ * 「男性」や「確かめられなかった」は登録しない（strictObject なので、欄を足すと止まる）
+ */
+export const CuratedWomen = z.strictObject({
+  basis: WomenBasis,
+  source: CuratedSource,
+  members: z
+    .array(
+      z.strictObject({
+        personId: PersonId,
+        /** 取り違えを防ぐための氏名（データの氏名と空白を除いて同じでなければ止める） */
+        name: z.string().min(1),
+      }),
+    )
+    .min(1),
+  /** 運営者が確かめた日 */
+  checkedAt: IsoDate,
+});
+export type CuratedWomen = z.infer<typeof CuratedWomen>;
+
 /** 外字（PDF の私用領域の字）1つ。原本の字形を見て書き起こした字 */
 export const CuratedGaiji = z.strictObject({
   /** PDF の中の字の番号（私用領域。例：E043） */

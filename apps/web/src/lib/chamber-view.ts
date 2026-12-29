@@ -4,6 +4,7 @@
 import {
   addToTally,
   assignSeats,
+  checkWomen,
   emptyTally,
   evaluateLens,
   type LensResult,
@@ -68,10 +69,18 @@ export type ChamberView = {
   /** unknown のうち、準備中ではない在職者 */
   unknownOther: Membership[];
   /**
-   * 議員ごとのデータがなく、院が公表する会派別の集計だけで示すレンズ（いまは女性。決定事項21）。
-   * このときは席を強調せず、該当数と会派別のバーは集計の数を使う
+   * 院が公表する会派別の集計で人数を示すレンズ（いまは女性。決定事項21・60）。該当数と会派別のバーは集計の数を使う。
+   * 席の強調と議員の一覧は、議員ごとに確かめた人数が集計と同じ会派（shown）だけに出し、ほかの会派（countOnly）は
+   * 人数だけにする。どの会派も同じでなければ shown は空で、席を強調しない
    */
-  official: { sourceIds: string[]; note: string | null } | null;
+  official: {
+    sourceIds: string[];
+    note: string | null;
+    shown: Faction[];
+    countOnly: Faction[];
+    /** その院で、議員ごとの登録が1人でもあるか（どの会派もそろっていないときの、理由の書き方に使う） */
+    registered: boolean;
+  } | null;
   /**
    * 「非該当」を1人も判定していないレンズ（世襲のように、出典で確かめた「該当」だけを載せるもの。決定事項22）。
    * このときは「判定できた人のうちの割合」に意味がないので、割合を出さない
@@ -163,17 +172,37 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     };
   });
 
-  // 女性のレンズで、議員ごとの性別が1人もなく、すべての会派に公表された女性議員数があれば、集計で示す
-  const official =
+  // 女性のレンズは、すべての会派に公表された女性議員数があれば、集計で示す。登録は「女性」だけなので、
+  // 性別が全員分あるデータ（該当・非該当を議員ごとに判定できる）では使わない
+  const isOfficial =
     lens.predicate === "female" &&
-    tally.known === 0 &&
+    tally.notMatched === 0 &&
     ordered.length > 0 &&
-    ordered.every((f) => typeof f.womenCount?.value === "number")
-      ? {
-          sourceIds: [...new Set(ordered.map((f) => f.womenCount?.sourceId ?? ""))],
-          note: ordered[0]?.womenCount?.note ?? null,
-        }
-      : null;
+    ordered.every((f) => typeof f.womenCount?.value === "number");
+  const complete = new Set(
+    isOfficial
+      ? checkWomen(
+          ordered,
+          members.map((m) => ({
+            factionId: factionOf(m)?.id,
+            person: get(personById, m.personId),
+          })),
+        )
+          .filter((c) => c.complete)
+          .map((c) => c.factionId)
+      : [],
+  );
+  // そろったのが0人の会派だけなら、強調する席も一覧に出す議員もないので、どの会派もそろっていないときと同じに扱う
+  if (!matched.some((m) => complete.has(factionOf(m)?.id ?? ""))) complete.clear();
+  const official = isOfficial
+    ? {
+        sourceIds: [...new Set(ordered.map((f) => f.womenCount?.sourceId ?? ""))],
+        note: ordered[0]?.womenCount?.note ?? null,
+        shown: ordered.filter((f) => complete.has(f.id)),
+        countOnly: ordered.filter((f) => !complete.has(f.id)),
+        registered: members.some((m) => get(personById, m.personId).gender.value === "female"),
+      }
+    : null;
   if (official) {
     const sum = emptyTally();
     for (const f of ordered) {
@@ -195,6 +224,14 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     }
     Object.assign(tally, sum);
     unknown.length = 0;
+    // そろった会派は、登録のない議員の席を強調しない（false）。そろわない会派は、確かめた議員の席も強調しない（null）
+    for (const s of seats) {
+      if (!s.member) continue;
+      const shown = complete.has(factionOf(s.member.membership)?.id ?? "");
+      s.result = shown ? s.result === true : null;
+    }
+    const shownOnly = matched.filter((m) => complete.has(factionOf(m)?.id ?? ""));
+    matched.splice(0, matched.length, ...shownOnly);
   }
 
   const sortByKana = (a: Membership, b: Membership) =>
@@ -224,3 +261,9 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
       official === null && lens.predicate !== "all" && tally.notMatched === 0 && tally.unknown > 0,
   };
 }
+
+/** 院の集計で示すレンズで、どの会派の席も強調していないわけ（決定事項60） */
+export const noSeatReason = (official: NonNullable<ChamberView["official"]>): string =>
+  official.registered
+    ? "議員ごとに確かめられた人数が、公表された人数とそろった会派がないため、席は強調していません"
+    : "議員ごとの資料がないため、席は強調していません";

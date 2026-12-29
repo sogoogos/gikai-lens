@@ -25,7 +25,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity, publishedYearsOf, recordFundsPublication } from "@gikai-lens/core";
+import {
+  checkIntegrity,
+  clearRegisteredGender,
+  publishedYearsOf,
+  recordFundsPublication,
+} from "@gikai-lens/core";
 import {
   checkPageLastmod,
   DatasetError,
@@ -66,6 +71,7 @@ import { applyCuratedHereditary, readCuratedHereditary } from "../curated/heredi
 import { readCuratedPartyLists } from "../curated/party-lists.ts";
 import { readCuratedPdfText } from "../curated/pdf-text.ts";
 import { readCuratedSpeechSpeakers, speakerAliases } from "../curated/speech-speaker.ts";
+import { applyCuratedWomen, readCuratedWomen, womenNotes } from "../curated/women.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -173,13 +179,18 @@ const outDir = resolve(repoRoot, args.out);
 
 // 前回のデータ（人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ）。取得を始める前に読む
 const prevDir = resolve(repoRoot, args.prev);
-const prevDs = await loadPreviousDataset(prevDir).catch((e: unknown) => {
+const loadedPrev = await loadPreviousDataset(prevDir).catch((e: unknown) => {
   console.error(
     `前回のデータ（${relative(repoRoot, prevDir)}）が読めないので止めます。前回なしとして進めると、人の ID と URL が初めから付け直されます`,
   );
   console.error(e instanceof DatasetError ? e.message : e);
   process.exit(1);
 });
+// 登録した性別（決定事項60）は、毎晩、登録ファイルから入れ直す（取り下げた登録を残さないため）
+const prevDs = loadedPrev && {
+  ...loadedPrev,
+  people: loadedPrev.people.map(clearRegisteredGender),
+};
 // 前回のデータがないのを「初回」として進めると、打ち間違いなどで全員の ID と URL が付け直される。
 // 初めて作るときだけ --first-run で明示する
 if (!prevDs && !args["first-run"]) {
@@ -1060,12 +1071,20 @@ const hered = applyCuratedHereditary(
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
+// 10b-2. 性別：運営者が本人・所属政党・院の公表で「女性」と確かめて登録したもの（data/curated/women/。決定事項60）
+const women = applyCuratedWomen(
+  hered.people,
+  await readCuratedWomen(join(repoRoot, "data/curated/women")),
+);
+for (const p of women.problems) problems.push(`女性の登録：${p}`);
+console.log(`女性の登録（data/curated/women/）：${women.applied}人`);
+
 // 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）。
 // 失敗しても止めず、前回のデータのまま進む（buildFundOrgsOrKeepPrevious）
 const fund = await buildFundOrgsOrKeepPrevious(
   fetcher,
   repoRoot,
-  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  { people: women.people, memberships: shugiinMemberships, districts: out.districts },
   prevDs ? { orgs: prevDs.politicalOrganizations, sources: prevDs.sources } : null,
 );
 if (fund.summary) console.log(`\n${fund.summary}`);
@@ -1076,7 +1095,7 @@ if (fund.fallback) fallbacks.push(fund.fallback);
 const related = await buildRelatedOrgsOrKeepPrevious(
   fetcher,
   repoRoot,
-  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  { people: women.people, memberships: shugiinMemberships, districts: out.districts },
   prevDs ? { orgs: prevDs.relatedOrganizations, sources: prevDs.sources } : null,
 );
 if (related.summary) console.log(`\n${related.summary}`);
@@ -1122,7 +1141,7 @@ const party = plan.pauseParties
       fetcher,
       repoRoot,
       {
-        people: hered.people,
+        people: women.people,
         memberships: allMemberships,
         factions: [...shu.factions, ...san.members.factions],
       },
@@ -1148,6 +1167,7 @@ const stepSources = [
   ...cab.sources,
   ...sp.sources,
   ...hered.sources,
+  ...women.sources,
   ...fund.sources,
   ...related.sources,
   ...fundReportSources,
@@ -1162,7 +1182,7 @@ const assembled = assembleKokkaiDataset({
   relatedFundsShown: (prevPublished.relatedFundsPublishedYears ?? []).length > 0,
   sources: keepUnchangedSources(
     // 元議員だけが使う出典（議員一覧の前の版、元議員のプロフィールなど）を足す
-    [...stepSources, ...former.sourcesFor(hered.people).filter((s) => !stepSourceIds.has(s.id))],
+    [...stepSources, ...former.sourcesFor(women.people).filter((s) => !stepSourceIds.has(s.id))],
     prevSources,
   ),
   chambers: kokkaiChambers(
@@ -1184,7 +1204,7 @@ const assembled = assembleKokkaiDataset({
     relatedOrganizations: related.orgs,
     fundReports,
     relatedFundReports: relatedReports.reports,
-    people: hered.people,
+    people: women.people,
     memberships: allMemberships,
     factions: [...shu.factions, ...san.members.factions],
     committees: [...iin.committees, ...san.committees.committees],
@@ -1220,6 +1240,13 @@ const recorded = prevDs
   ? recordChanges(prevDs, draft, today, shu.switchedTo)
   : { changes: [], notes: [] };
 for (const n of recorded.notes) {
+  reviewNotes.push(n);
+  console.log(`  ！ ${n}`);
+}
+for (const n of womenNotes(
+  { ds: draft, refDate },
+  loadedPrev && { ds: loadedPrev, refDate: loadedPrev.manifest.generatedAt },
+)) {
   reviewNotes.push(n);
   console.log(`  ！ ${n}`);
 }

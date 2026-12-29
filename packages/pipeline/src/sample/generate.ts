@@ -448,6 +448,9 @@ export function generateSampleDataset(): Dataset {
     SURNAMES.flatMap((sn) => GIVEN_FEMALE.map((g) => [sn, g] as const)),
   );
   const people: Person[] = [];
+  /** 女性の議員（会派の女性議員数＝院の公表する集計、を作るのに使う） */
+  const womenIds = new Set<string>();
+  const unconfirmedIn = new Set<string>();
   const memberships: Membership[] = [];
   // 政党への所属（政党の一覧による。決定事項33）。会派の所属とは別に持つ。
   // 始まり・終わりは一覧で確かめた日なので、実データと同じ形の注記をつける
@@ -642,14 +645,22 @@ export function generateSampleDataset(): Dataset {
       }
     }
 
-    const genderValue = rng.chance(0.01) ? null : female ? ("female" as const) : ("male" as const);
+    // 実データと同じく「女性」だけを登録し、確かめられていない人は「データなし」にする（決定事項60）
+    // 両院のC党に1人ずつ、確かめられていない女性議員を入れる（C党だけ、人数が公表数とそろわない）
+    rng.chance(0.01); // 乱数の並びを変えないため
+    const unconfirmed = female && factionKey === "c" && !unconfirmedIn.has(chamberShort);
+    if (unconfirmed) unconfirmedIn.add(chamberShort);
+    if (female) womenIds.add(id);
     people.push({
       id,
       slug: personSlug(id, kana),
       name: s(name, "members"),
       nameKana: s(kana, "members"),
       birthDate: s(birthDate, "profiles"),
-      gender: s(genderValue, "profiles"),
+      gender: {
+        ...s(female && !unconfirmed ? ("female" as const) : null, "profiles"),
+        note: female && !unconfirmed ? "本人の公表で確認" : "資料に記載がない",
+      },
       career: career.map((c) => s(c, "profiles")),
       hereditary: s(hereditary, "relatives"),
       exBureaucrat: s(exBureaucrat, "profiles"),
@@ -981,6 +992,17 @@ export function generateSampleDataset(): Dataset {
 
   // 在職が終わった人（決定事項35）。乱数を使わず、ほかのデータを作り終えてから足す（ほかの議員のデータを変えないため）。
   // 1人目は議員一覧から外れたのを確かめただけの人、2人目は院を移った人（いまの参議院議員の、前の衆議院での在職。終わりの日は登録したもの）
+  // 会派の女性議員数（院の公表する集計にあたる。決定事項21）。いまの議員のうちの人数
+  for (const f of factions) {
+    const n = memberships.filter(
+      (m) =>
+        m.to === null &&
+        womenIds.has(m.personId) &&
+        m.affiliations.at(-1)?.value?.factionId === f.id,
+    ).length;
+    f.womenCount = s(n, "members");
+  }
+
   const formers = sampleFormerMembers({
     people,
     memberships,

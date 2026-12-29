@@ -175,7 +175,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const roles = ds.roles.filter((r) => r.personId === person.id);
     out.set(`member:${person.id}`, {
       person: hereditaryPending
-        ? { ...person, hereditary: unregisteredHereditary(person.gender.sourceId) }
+        ? { ...person, hereditary: unregisteredHereditary(person.birthDate.sourceId) }
         : person,
       // 「準備中」を外した日に、登録のない議員のページも「データなし」に変わるので、更新日を進める
       ...(hereditaryPending ? {} : { hereditaryShown: true }),

@@ -707,7 +707,7 @@ const breadcrumbs = [
           <dt>性別</dt>
           <dd>
             {person.gender.value ? genderLabel[person.gender.value] : NO_DATA}
-            <span class="sub small">{noteOf(person.gender) || "（公的資料の記載）"}</span>
+            <span class="sub small">{noteOf(person.gender)}</span>
             <Cite c={c} sourceId={person.gender.sourceId} />
           </dd>
         </dl>
