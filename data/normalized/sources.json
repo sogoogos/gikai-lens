@@ -19374,14 +19374,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-pref-fund-report-2025-m95",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/077/2-92.pdf",
-    "title": "小川淳也後援会 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-pref-fund-report-2025-m100",
     "url": "https://www.pref.ishikawa.lg.jp/",
     "title": "凱風会 収支報告書（令和7年分。石川県のサイトの「令和7年分政治資金収支報告書 国会議員関係政治団体」のページに掲載）",
@@ -19806,14 +19798,6 @@
     "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0122kuni_ni/01_10265.pdf",
     "title": "西岡よしたかサポーターズクラブ 収支報告書（令和7年分）",
     "publisher": "神奈川県選挙管理委員会",
-    "retrievedAt": "2026-12-17",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-pref-fund-report-2025-m309",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07bb0209.pdf",
-    "title": "薫風会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-17",
     "licenseId": "prefecture"
   },
@@ -20864,14 +20848,6 @@
     "url": "https://www.pref.oita.jp/",
     "title": "広友会２１ 収支報告書（令和7年分。大分県のサイトの「政治資金収支報告書の公表 ＞ 国会議員関係政治団体（令和8年11月定期公表分再掲）」のページに掲載）",
     "publisher": "大分県選挙管理委員会",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-pref-fund-report-2025-m361",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
-    "title": "藤田文武後援会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-18",
     "licenseId": "prefecture"
   },
@@ -27006,5 +26982,29 @@
       "contentSha256": "f056caa86ac34e803f0ee0d5c6caed6ce9be05ee290a6afd7c8dc6d8b353c8b3"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m95",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/077/2-92.pdf",
+    "title": "小川淳也後援会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m309",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07bb0209.pdf",
+    "title": "薫風会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m361",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
+    "title": "藤田文武後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
   }
 ]

@@ -13322,11 +13322,11 @@
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m309",
     "pdf": {
-      "sha256": "11b6518886d3040594cc9a8f6a66746e8c3ac767261fe5d12ca2cddaaddec7c2",
-      "pages": 15,
+      "sha256": "be0a920e8db7dc303a4a1009cdc9ce442378684a837dac5c3b24cff621da888d",
+      "pages": 17,
       "read": {
-        "summary": 2,
-        "expenditure": 4,
+        "summary": 4,
+        "expenditure": 6,
         "income": [],
         "incomeBands": []
       }
@@ -13380,7 +13380,7 @@
         "total": 3521132
       }
     },
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-30"
   },
   {
     "id": "fund-report-2025-fund-org-m310",
@@ -16836,16 +16836,16 @@
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m361",
     "pdf": {
-      "sha256": "19378cedd85ca28a97b09e3b2922f15b8fa98fbefdc992f726177e6b0718151a",
-      "pages": 17,
+      "sha256": "6ead5140df4fb89aa0d1e52638ab1e71383da069771d9b5cef70355414029f54",
+      "pages": 19,
       "read": {
-        "summary": 2,
-        "expenditure": 7,
+        "summary": 4,
+        "expenditure": 9,
         "income": [
-          3
+          5
         ],
         "incomeBands": [
-          3
+          5
         ]
       }
     },
@@ -16898,7 +16898,7 @@
         "total": 4099922
       }
     },
-    "checkedOn": "2026-12-18"
+    "checkedOn": "2026-12-30"
   },
   {
     "id": "fund-report-2025-fund-org-m362",
@@ -26768,7 +26768,7 @@
     "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m95",
     "pdf": {
-      "sha256": "69eaa1b9348b381cc6de8882b92ed63dd867f8bb831a36c0bc29986da9ef81ec",
+      "sha256": "e1f21be525f7e1ff6828d1a3dbc85c49f42092f8a31cb63b3cc9a3b074aa1b6b",
       "pages": 33,
       "read": {
         "summary": 2,
@@ -26830,7 +26830,7 @@
         "total": 8454510
       }
     },
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-30"
   },
   {
     "id": "fund-report-2025-fund-org-m96",
