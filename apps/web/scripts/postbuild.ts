@@ -639,7 +639,8 @@ for (const p of pageImages) {
       nameSize: fitSquare(tall ? 60 : 96, p.nameLines ?? [p.name]),
       lines,
       lineSize: fitSize(tall ? 36 : 40, lines, SQUARE),
-      note: p.note,
+      // 正方形に収めると 30px より小さくなる文は、「、」のあとで2行に分ける
+      note: fitSize(32, [p.note], SQUARE) < 30 ? p.note.split(/(?<=、)/) : p.note,
     }),
   });
 }
