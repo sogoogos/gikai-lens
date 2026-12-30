@@ -304,7 +304,7 @@ const thin = districtIsThin(district);
   <section class="card">
     <h2 class="card-title">区域</h2>
     <dl class="kv">
-      <dt>定数</dt>
+      <dt>{district.abolished && councillor ? "1回の選挙で選んだ人数" : "定数"}</dt>
       <dd class="num">{district.seats.value ?? NO_DATA}<Cite c={c} sourceId={district.seats.sourceId} /></dd>
       <dt>都道府県</dt>
       <dd>{prefs.length > 0 ? prefs.join("・") : "全国"}</dd>

@@ -141,6 +141,7 @@ export function parsePrefecturalCandidates(
         compact(text(zone(row, col.start, col.name)));
       const isHead = (row: { glyphs: PdfGlyph[] } | undefined) =>
         row !== undefined && districtHead(text(row.glyphs)) !== null;
+      const wrapped = new Set<(typeof rows)[number]>();
       rows.forEach((row, i) => {
         const head = districtHead(text(row.glyphs));
         if (head) {
@@ -183,8 +184,16 @@ export function parsePrefecturalCandidates(
           throw new Error(`${where}の候補者の行の欄（${unread.join("・")}）が読めない`);
         const ruby = next(above) ? zone(above, col.name, col.nameEnd) : [];
         // 党派の名前が長いと、上下の行に折り返される
-        const partyOf = (r: typeof above) =>
-          next(r) ? text(zone(r, col.age, col.status).filter((g) => !isSpace(g.text))) : "";
+        const partyOf = (r: typeof above) => {
+          const t = next(r)
+            ? text(zone(r, col.age, col.status).filter((g) => !isSpace(g.text)))
+            : "";
+          // 上の人の下の行と、下の人の上の行が同じ行だと、どちらの続きか決められない
+          if (r && t !== "" && wrapped.has(r))
+            throw new Error(`${where}の党派の折り返しの行が、2人の候補者の間にあって読めない`);
+          if (r && t !== "") wrapped.add(r);
+          return t;
+        };
         const party =
           partyOf(above) +
           text(zone(row, col.age, col.status).filter((g) => !isSpace(g.text))).replace(

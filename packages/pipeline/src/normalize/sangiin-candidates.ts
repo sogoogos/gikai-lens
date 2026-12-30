@@ -55,7 +55,15 @@ export interface SangiinCandidateResultsOutput {
   warnings: string[];
   /** 当選した年なのに、当選人の行と結べなかったもの（人が確かめる） */
   missing: string[];
+  /** 夜間の PR のレポートに書いて、人が確かめるもの（取り込みは止めない） */
+  review: string[];
 }
+
+/**
+ * 名前だけでは確かめられず「その区で残った1人」として結んだもののうち、運営者が確かめた人
+ * （2026-12-30。毎晩レポートに出さないため）
+ */
+const CONFIRMED_LEFTOVER: ReadonlySet<string> = new Set(["election-sangiin-27|m576"]);
 
 /** 突き合わせのあいだだけ持つ、読み（記録しない） */
 interface Row {
@@ -68,11 +76,16 @@ const OTHERS = "諸派";
 /**
  * 総務省の党派別の表が、候補者の表と違う党派に入れて集計している人（候補者の表の党派のまま載せ、照らし合わせだけ合わせる）。
  * 第27回：候補者の表で日本保守党の埼玉県の候補者の得票数が、党派別の表では諸派に入っている
- * （日本保守党の計が、この1人の得票数だけ少なく、諸派の計が同じだけ多い）
+ * （日本保守党の計が、この1人の得票数だけ少なく、諸派の計が同じだけ多い。理由は資料からは分からない）
  */
 const COUNTED_ELSEWHERE = [
   { electionId: "election-sangiin-27", district: "埼玉県", party: "日本保守党", countedAs: OTHERS },
 ] as const;
+
+const countedElsewhere = (electionId: string, r: { district: string; party: string }) =>
+  COUNTED_ELSEWHERE.find(
+    (x) => x.electionId === electionId && x.district === r.district && x.party === r.party,
+  )?.countedAs;
 
 /** 1回分の表どうしの照らし合わせ（区ごとの当選人数、党派ごとの得票数・当選人数） */
 function checkTotals(e: SangiinElectionCandidates, partyResults: ElectionPartyResult[]): string[] {
@@ -90,10 +103,7 @@ function checkTotals(e: SangiinElectionCandidates, partyResults: ElectionPartyRe
   const known = new Set(summary.map((r) => r.party));
   const sums = new Map<string, { votes: number; elected: number }>();
   for (const r of e.prefectural.rows) {
-    const moved = COUNTED_ELSEWHERE.find(
-      (x) => x.electionId === e.electionId && x.district === r.district && x.party === r.party,
-    );
-    const party = moved?.countedAs ?? (known.has(r.party) ? r.party : OTHERS);
+    const party = countedElsewhere(e.electionId, r) ?? (known.has(r.party) ? r.party : OTHERS);
     const s = sums.get(party) ?? { votes: 0, elected: 0 };
     sums.set(party, {
       votes: s.votes + r.votes,
@@ -200,6 +210,7 @@ export function buildSangiinCandidateResults(
         problems.push(where(`選挙区「${c.district}」が分からない`));
         continue;
       }
+      const countedAs = countedElsewhere(e.electionId, c);
       rows.push({
         reading: c.reading,
         r: {
@@ -208,6 +219,7 @@ export function buildSangiinCandidateResults(
           kind: "councillor-prefectural",
           name: c.name,
           party: c.party,
+          ...(countedAs ? { countedAs } : {}),
           status: c.status,
           votes: c.votes,
           elected: c.elected,
@@ -246,7 +258,8 @@ export function buildSangiinCandidateResults(
     }
   }
 
-  const missing = linkMembers(rows, full, input, dateOf, problems, warnings);
+  const review: string[] = [];
+  const missing = linkMembers(rows, full, input, dateOf, problems, warnings, review);
   return {
     candidateResults: rows
       .map((x) => x.r)
@@ -256,6 +269,7 @@ export function buildSangiinCandidateResults(
     problems,
     warnings,
     missing,
+    review,
   };
 }
 
@@ -267,6 +281,7 @@ function linkMembers(
   dateOf: (id: string) => string,
   problems: string[],
   warnings: string[],
+  review: string[],
 ): string[] {
   const personById = new Map(input.people.map((p) => [p.id, p]));
   // 同じ人の在職が2つあれば、新しいほう
@@ -293,6 +308,7 @@ function linkMembers(
       problems.push(`${r.electionId}：当選人「${r.name}」に当たる議員が1人に決まらない`);
   }
   // 名前の一部だけで届け出た人：その区で、結べていない当選人と議員が1人ずつなら、その人
+  // （参議院のサイトに、その年に当選したと書かれている人だけ）
   for (const { r } of rows) {
     if (!full.has(r.electionId) || !r.elected || r.personId || r.substitute) continue;
     if (r.kind !== "councillor-prefectural") continue;
@@ -307,17 +323,20 @@ function linkMembers(
     );
     const m = members[0];
     if (left.length !== 1 || members.length !== 1 || !m) continue;
+    const year = Number(dateOf(r.electionId).slice(0, 4));
+    if (!electedYearsOf(m.electedIn?.value).includes(year)) continue;
     r.personId = m.personId;
     linkedMembership.add(`${r.electionId}|${m.personId}`);
-    warnings.push(
-      `${r.electionId}：当選人「${r.name}」は、この区で残った1人の議員 ${m.personId} とした（名前だけでは確かめられない）`,
-    );
+    const text = `${r.electionId}：当選人「${r.name}」は、この区で残った1人の議員 ${m.personId} とした（名前だけでは確かめられない）`;
+    warnings.push(text);
+    if (!CONFIRMED_LEFTOVER.has(`${r.electionId}|${m.personId}`)) review.push(text);
   }
   for (const m of input.memberships) {
     if (!m.electionId || !full.has(m.electionId) || m.electedVia.value === "pr-replacement")
       continue;
     if (!linkedMembership.has(`${m.electionId}|${m.personId}`))
-      problems.push(
+      // 参議院のサイトで氏名が変わったときなど。ほかの更新まで止めないように、知らせるだけにする
+      review.push(
         `${m.electionId}：議員 ${m.personId}（${personById.get(m.personId)?.name.value ?? ""}）が、当選人の表にいない`,
       );
   }

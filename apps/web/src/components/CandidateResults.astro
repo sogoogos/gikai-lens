@@ -65,6 +65,7 @@ const preliminary = preliminaryNote(
 const hasTranscribed = rows.some((r) => r.transcribed);
 const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));
 const hasBracketParty = rows.some((r) => /^（.+）$/.test(r.party));
+const countedAs = [...new Set(rows.flatMap((r) => (r.countedAs ? [r.countedAs] : [])))];
 const hasSubstitute = rows.some((r) => r.substitute);
 const hasPriority = national && rows.some((r) => r.votes === null);
 /** スマホで畳んだ注の、押す所の文字（執行日・載せている範囲・速報結果） */
@@ -77,6 +78,7 @@ const leadLabel = [
   .join("・");
 /** 表に出ている印のうち、説明があるもの */
 const marks = [
+  countedAs.length > 0 ? "※" : "",
   hasSubstitute ? "補欠" : "",
   hasPriority ? "特定枠" : "",
   hasBracketParty ? "（　）" : "",
@@ -138,7 +140,7 @@ const Wrapper = embedded ? "div" : "section";
                   {href ? <a href={href}>{r.name}</a> : r.name}
                   {r.transcribed && <span class="mark" title="資料の外字などを、字形を見て書き起こした名前">＊</span>}
                 </th>
-                <td role="cell" class="party">{r.party}</td>
+                <td role="cell" class="party">{r.party}{r.countedAs && <span class="mark">※</span>}</td>
                 {single ? (
                   <>
                     <td role="cell" class="status" data-label={`${statusName}：`}>{r.status ? STATUS[r.status] : "—"}</td>
@@ -181,6 +183,7 @@ const Wrapper = embedded ? "div" : "section";
 {
     marks.length > 0 && (
       <ul class="small sub notes">
+        {countedAs.length > 0 && <li>※の候補者は、総務省の党派別の表では「{countedAs.join("」「")}」に数えられています。党派の名前は、候補者ごとの表のとおりに載せています。</li>}
         {hasSubstitute && <li>（補欠）は、欠けている議席を補う選挙を兼ねた選挙で、その議席に当選した人です。任期は、前の回に選ばれた議員の残りの分です。</li>}
         {hasPriority && <li>特定枠は、政党が順位を決めて先に当選とする人です。資料に名前の得票数がありません。</li>}
         {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
@@ -264,7 +267,7 @@ const Wrapper = embedded ? "div" : "section";
     }
     /* 参議院の選挙区は票が多い（「1,234,567.890」が入る幅） */
     .stack.single.councillor tbody tr {
-      grid-template-columns: minmax(0, 1fr) 7em 3.8em;
+      grid-template-columns: minmax(0, 1fr) 7.8em 3.8em;
     }
     .stack.national tbody tr {
       grid-template-columns: minmax(0, 1fr) auto;

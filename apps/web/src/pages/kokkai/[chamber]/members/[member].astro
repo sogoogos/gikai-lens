@@ -743,7 +743,7 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
             </p>
             <FoldedNotes label="この結果について">
               <li>
-                取り込んでいる{electionWord}{firstElection ? `（${firstElection.name}から）` : ""}のうち、{chamber.slug === "sangiin" ? "届出の名前・読みと、参議院のサイトの当選した年で" : "届出の名前・読み・ブロックと、衆議院のサイトの当選した回で"}、本人と確かめられた回だけを載せています。
+                取り込んでいる{electionWord}{firstElection ? `（${firstElection.name}から）` : ""}のうち、{chamber.slug === "sangiin" ? "届出の名前・読み・選挙区と、参議院のサイトの当選した年で" : "届出の名前・読み・ブロックと、衆議院のサイトの当選した回で"}、本人と確かめられた回だけを載せています。
               </li>
               <li>{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。</li>
             </FoldedNotes>

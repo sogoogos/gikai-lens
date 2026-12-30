@@ -997,6 +997,7 @@ const sanCand = buildSangiinCandidateResults({
   memberships: sangiinAll,
 });
 for (const p of sanCand.problems) problems.push(`候補者ごとの結果（参議院）：${p}`);
+reviewNotes.push(...sanCand.review.map((m) => `参議院の候補者ごとの結果：${m}`));
 out.districts.push(...sanCand.abolishedDistricts);
 candidateResults.push(...sanCand.candidateResults);
 console.log(

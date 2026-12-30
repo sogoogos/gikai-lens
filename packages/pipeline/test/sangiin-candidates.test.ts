@@ -162,6 +162,21 @@ describe("参議院の候補者別得票数（選挙区）", () => {
     expect(r.rows[0]?.name).toBe("カクウ 洋一");
   });
 
+  it("PDF：党派の折り返しの行を2人の候補者が使うときは止める", () => {
+    const c = { mark: "当" as const, party: "Ａ党", status: "新" };
+    expect(() =>
+      parsePrefecturalCandidates([
+        page([
+          ...header(0),
+          ...put("北海道　(定数2名)", 45, 490),
+          ...row({ ...c, name: "架空　　一郎", votes: "3,000" }, 0, 460),
+          ...put("続き", 178, 450),
+          ...row({ ...c, name: "見本　　二郎", votes: "2,000" }, 0, 440),
+        ]),
+      ]),
+    ).toThrow("折り返しの行");
+  });
+
   it("PDF：登録のない外字は止め、登録した名前の書き起こしは使う", () => {
     const bad = (name: string) =>
       page([
@@ -414,7 +429,40 @@ describe("参議院の候補者と議員の突き合わせ", () => {
       ["見本 あや", "m2"],
     ]);
     expect(r.candidateResults[1]).toMatchObject({ substitute: true });
-    expect(r.warnings.join()).toContain("残った1人の議員 m1");
+    expect(r.review.join()).toContain("残った1人の議員 m1");
+    // その年に当選したと書かれていない議員（あとから入った人）は、残った1人でも結ばない
+    const late = run(
+      [round(4, [cand("北海道", "はな", "はな", true)])],
+      [person("m1", "架空 花香", "かくう はなか")],
+      [member("m1", "e4", "sangiin-01", [2026])],
+    );
+    expect(of(late, "e4")).toEqual([["はな", null]]);
+  });
+
+  it("党派別の表で別の党派に数えられている候補者は、党派の名前を変えずに、その党派を添える", () => {
+    const r = buildSangiinCandidateResults({
+      elections: [
+        {
+          ...round(4, [cand("埼玉県", "架空 太郎", null, true, { party: "日本保守党" })]),
+          electionId: "election-sangiin-27",
+        },
+      ],
+      electionDates: new Map([["election-sangiin-27", "2025-07-20"]]),
+      districts: [...districts, district("sangiin-11", "埼玉県選挙区")],
+      partyResults: [
+        {
+          electionId: "election-sangiin-27",
+          kind: "councillor-prefectural",
+          party: "諸派",
+          votes: src(100),
+          elected: src(null),
+        } as unknown as ElectionPartyResult,
+      ],
+      people: [],
+      memberships: [],
+    });
+    expect(r.problems).toEqual([]);
+    expect(r.candidateResults[0]).toMatchObject({ party: "日本保守党", countedAs: "諸派" });
   });
 
   it("いまない選挙区は、廃止された区として置く", () => {
@@ -448,6 +496,6 @@ describe("参議院の候補者と議員の突き合わせ", () => {
     expect(all).toContain("合計 100 が党派別の表の 999 と違う");
     expect(all).toContain("Ａ党 が 1人で、党派別の表の 3人と違う");
     expect(all).toContain("比例代表の当選人：Ａ党 が 0人");
-    expect(all).toContain("議員 m9（見本 花子）が、当選人の表にいない");
+    expect(r.review.join()).toContain("議員 m9（見本 花子）が、当選人の表にいない");
   });
 });

@@ -253,6 +253,11 @@ export const CandidateResult = z.strictObject({
   votes: z.number().nonnegative().nullable(),
   /** この区分（小選挙区・比例代表）で当選したか */
   elected: z.boolean(),
+  /**
+   * 同じ資料の党派別の表で、party とは違う党派に数えられているとき、その党派（画面で注を付ける）。
+   * 同じ名前の別の団体かどうかなどの理由は、資料からは分からない
+   */
+  countedAs: z.string().min(1).optional(),
   /** 参議院の選挙区で、欠けた議席を補う補欠として当選した（任期は、前の回に選ばれた議員の残りの分） */
   substitute: z.literal(true).optional(),
   /** 小選挙区と比例代表に重複して立候補したか（比例代表の当選人では、小選挙区で落選した人＝比例復活） */
