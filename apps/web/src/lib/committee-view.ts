@@ -86,6 +86,8 @@ export function committeeFactions(committee: Committee): CommitteeFaction[] {
 
 /** 画像の委員会の名前の、字の大きさの候補（大きい順） */
 const NAME_SIZES = [50, 44, 40, 36, 32];
+/** これより大きい字の2行だと、下の会派の一覧に残る高さが足りない */
+const TWO_LINES_UP_TO = 44;
 /** これより大きい字の3行だと、下の会派の一覧に残る高さが足りない */
 const THREE_LINES_UP_TO = 32;
 
@@ -94,7 +96,7 @@ const nameParts = (name: string) =>
   name.split(/(?<=・|及び)|(?=に関する|特別委員会$|調査会$)/).filter((x) => x !== "");
 
 /**
- * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（32px より大きい字は2行まで）にする。
+ * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（44px より大きい字は1行、32px より大きい字は2行まで）にする。
  * 「に関する」だけの行になるときは、1つ小さい字にする
  */
 export function committeeNameLayout(
@@ -112,7 +114,7 @@ export function committeeNameLayout(
         lines[lines.length - 1] = last + part;
       else lines.push(part);
     }
-    const maxLines = size > THREE_LINES_UP_TO ? 2 : 3;
+    const maxLines = size > TWO_LINES_UP_TO ? 1 : size > THREE_LINES_UP_TO ? 2 : 3;
     const fits = lines.length <= maxLines && lines.every((l) => l.length <= max);
     if (fits && !lines.includes("に関する")) return { size, lines };
   }

@@ -139,7 +139,7 @@ describe("画像の会派の一覧の列の数と字の大きさ", () => {
       }
   });
 
-  it("いまのデータの委員会は、どれも26px以上の字になる", () => {
+  it("いまのデータの委員会は、どれも30px以上の字になる", () => {
     for (const c of data.ds.committees) {
       const xs = view
         .committeeFactions(c)
@@ -149,7 +149,7 @@ describe("画像の会派の一覧の列の数と字の大きさ", () => {
         expect(
           view.factionListLayout(xs, view.factionListBox(title)).size,
           c.id,
-        ).toBeGreaterThanOrEqual(26);
+        ).toBeGreaterThanOrEqual(30);
     }
   });
 });

@@ -295,11 +295,10 @@ for (const chamber of data.chambers) {
     const view = buildChamberView(chamber, lens);
     const isAll = lens.predicate === "all";
     const pct = ratio(view.tally);
-    // 左の欄は狭く、人数の説明が2行になるレンズもあるので、下に横いっぱいの1行で書く（院の名前は上に書いてある）
+    // 解散の断りは、議席図の下に1行で書く（院の名前は上に書いてある）
     const dissolvedOn = data.dissolutionOf(chamber)?.date;
     const dissolved = dissolvedOn ? `${formatDate(dissolvedOn)}に解散したときの議員` : null;
-    // 席を強調しない会派の席は、欠員と同じ枠だけの丸になるので、そのことを書く。解散中は、左の欄が下へはみ出すので、
-    // 解散の断りと同じ行に書く
+    // 席を強調しない会派の席は、欠員と同じ枠だけの丸になるので、そのことを書く
     const seatNote =
       view.official && view.official.shown.length > 0 && view.official.countOnly.length > 0
         ? "枠だけの席は、人数だけの会派か欠員"
@@ -312,12 +311,14 @@ for (const chamber of data.chambers) {
         ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
         : view.positiveOnly
           ? // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
-            `出典で確かめられた人数（ほか${view.tally.unknown}人はデータなし）`
+            ["出典で確かめられた人数", `（ほか${view.tally.unknown}人はデータなし）`]
           : view.tally.pending > 0
             ? // 準備中の人がいるあいだは割合を出さない（core の ratio）
               `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
             : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`;
-    const notes = [count, dissolved, seatNote].filter((x) => x !== null);
+    const notes = [count, dissolved, seatNote].flat().filter((x) => x !== null);
+    // 下の行が増えるほど、議席図を小さくする（高さは幅の半分ほど。枠の内側の高さに収める）
+    const chartWidth = [430, 355, 280][notes.length - 1] ?? 280;
     const people = String(isAll ? view.memberCount : view.tally.matched);
     jobs.push({
       file: urls.ogLens(chamber, lens).slice(1),
@@ -351,7 +352,7 @@ for (const chamber of data.chambers) {
               h("div", { fontSize: 34, color: C.sub }, "人"),
             ),
           ),
-          seatChartImage(view, notes.length > 2 ? 340 : notes.length > 1 ? 400 : 440),
+          seatChartImage(view, chartWidth),
           h(
             "div",
             {
