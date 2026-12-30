@@ -22,8 +22,15 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 // サイトと同じ計算を使う（数字がページと一致するように）
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
-const { committeeFactions, committeeNameLayout, committeeRoles, factionListLayout, textUnits } =
-  await import("../src/lib/committee-view.ts");
+const {
+  committeeFactions,
+  COMMITTEE_IMAGE_WIDTH,
+  committeeNameLayout,
+  factionListBox,
+  committeeRoles,
+  factionListLayout,
+  textUnits,
+} = await import("../src/lib/committee-view.ts");
 const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasImage } = await import(
   "../src/lib/district-view.ts"
 );
@@ -177,6 +184,14 @@ function seatChartImage(view: ReturnType<typeof buildChamberView>, width: number
   };
 }
 
+/** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
+const fitSize = (max: number, texts: readonly string[], width = 980) => {
+  const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
+  return Math.min(max, Math.floor(width / Math.max(1, ...texts.map(units))));
+};
+/** LINE が切り取る真ん中の正方形（630px）に収まる幅 */
+const SQUARE = 600;
+
 /** 実際のフォント名の一覧はフォント読み込み後に決まるので、描画直前に差し込む */
 const FAMILY = { body: "", logo: "" };
 
@@ -289,69 +304,66 @@ for (const chamber of data.chambers) {
       view.official && view.official.shown.length > 0 && view.official.countOnly.length > 0
         ? "枠だけの席は、人数だけの会派か欠員"
         : null;
+    // LINE は真ん中の正方形だけを切り取るので、名前と人数を上に、議席図を下に置く
+    const name = isAll ? "議席と会派" : `「${lens.label}」`;
+    const count = isAll
+      ? `定数${view.seatTotal}${dissolved ? "" : `・現員${view.memberCount}人`}`
+      : view.official
+        ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%（会派別の公表数）`
+        : view.positiveOnly
+          ? // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
+            `出典で確かめられた人数（ほか${view.tally.unknown}人はデータなし）`
+          : view.tally.pending > 0
+            ? // 準備中の人がいるあいだは割合を出さない（core の ratio）
+              `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
+            : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`;
+    const notes = [count, dissolved, seatNote].filter((x) => x !== null);
+    const people = String(isAll ? view.memberCount : view.tally.matched);
     jobs.push({
       file: urls.ogLens(chamber, lens).slice(1),
-      element: frame(
+      element: centeredFrame(
         h(
           "div",
-          { display: "flex", flex: 1, alignItems: "center", gap: 32 },
+          {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flex: 1,
+          },
           h(
             "div",
-            { display: "flex", flexDirection: "column", gap: 8, width: 450 },
-            h(
-              "div",
-              { fontSize: 38, color: C.sub, lineHeight: 1.2 },
-              isAll ? chamber.name : `${chamber.name}のレンズ`,
-            ),
-            h(
-              "div",
-              { fontSize: 56, fontWeight: 700, lineHeight: 1.25 },
-              isAll ? "議席と会派" : `「${lens.label}」`,
-            ),
-            h(
-              "div",
-              { display: "flex", alignItems: "baseline", gap: 8 },
-              h(
-                "div",
-                { fontSize: 104, fontWeight: 700, lineHeight: 1.05 },
-                String(isAll ? view.memberCount : view.tally.matched),
-              ),
-              h("div", { fontSize: 38, color: C.sub }, "人"),
-            ),
-            h(
-              "div",
-              { fontSize: 32, color: C.sub, lineHeight: 1.35 },
-              isAll
-                ? `定数${view.seatTotal}${dissolved ? "" : `・現員${view.memberCount}人`}`
-                : view.official
-                  ? `${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`
-                  : view.positiveOnly
-                    ? "出典で確かめられた人数"
-                    : view.tally.pending > 0
-                      ? // 準備中の人がいるあいだは割合を出さない（core の ratio）
-                        `判定できた${view.tally.known}人中（準備中${view.tally.pending}人）`
-                      : `判定できた${view.tally.known}人のうち${pct === null ? "—" : pct.toFixed(1)}%`,
-            ),
-            view.official &&
-              !isAll &&
-              h("div", { fontSize: 32, color: C.sub, lineHeight: 1.35 }, "（会派別の公表数）"),
-            seatNote && !dissolved && h("div", { fontSize: 26, color: C.sub }, seatNote),
-            // 画像だけを見た人が、全員を判定した人数と読まないように、データなしの人数も書く
-            view.positiveOnly &&
-              h(
-                "div",
-                { fontSize: 32, color: C.sub, lineHeight: 1.35 },
-                `（ほかの${view.tally.unknown}人はデータなし）`,
-              ),
+            { fontSize: 34, color: C.sub, lineHeight: 1.3 },
+            isAll ? chamber.name : `${chamber.name}のレンズ`,
           ),
-          seatChartImage(view, 506),
+          h(
+            "div",
+            { display: "flex", alignItems: "baseline", gap: 16 },
+            h(
+              "div",
+              { fontSize: fitSize(56, [name], 400), fontWeight: 700, lineHeight: 1.2 },
+              name,
+            ),
+            h(
+              "div",
+              { display: "flex", alignItems: "baseline", gap: 4 },
+              h("div", { fontSize: 72, fontWeight: 700, lineHeight: 1.1 }, people),
+              h("div", { fontSize: 34, color: C.sub }, "人"),
+            ),
+          ),
+          seatChartImage(view, notes.length > 2 ? 340 : notes.length > 1 ? 400 : 440),
+          h(
+            "div",
+            {
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              color: C.sub,
+              lineHeight: 1.3,
+            },
+            ...notes.map((x) => h("div", { fontSize: fitSize(30, [x], SQUARE) }, x)),
+          ),
         ),
-        dissolved &&
-          h(
-            "div",
-            { fontSize: seatNote ? 26 : 32, color: C.sub, lineHeight: 1.3 },
-            seatNote ? `${dissolved}。${seatNote}` : dissolved,
-          ),
       ),
     });
   }
@@ -369,105 +381,103 @@ for (const committee of data.ds.committees) {
     .sort()
     .at(-1);
   const dissolvedOn = data.dissolutionOf(chamber)?.date;
-  const title = committeeNameLayout(committee.name, 500);
+  const title = committeeNameLayout(committee.name, COMMITTEE_IMAGE_WIDTH);
   const list = factionListLayout(
     rows.map((r) => ({ label: r.faction?.shortName ?? "データなし", count: r.count })),
+    factionListBox(title),
   );
+  // LINE は真ん中の正方形だけを切り取るので、名前と人数を上に、会派ごとの内訳を下に置く
   jobs.push({
     file: urls.ogCommittee(committee).slice(1),
-    element: frame(
+    element: centeredFrame(
       h(
         "div",
-        { display: "flex", flex: 1, alignItems: "center", gap: 36 },
+        {
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flex: 1,
+          paddingTop: 6,
+        },
         h(
           "div",
-          { display: "flex", flexDirection: "column", gap: 4, width: 500 },
-          h("div", { fontSize: 36, lineHeight: 1.25, color: C.sub }, chamber.name),
-          h(
-            "div",
-            {
-              display: "flex",
-              flexDirection: "column",
-              fontSize: title.size,
-              fontWeight: 700,
-              lineHeight: 1.25,
-            },
-            ...title.lines.map((line) => h("div", {}, line)),
-          ),
-          h(
-            "div",
-            { display: "flex", alignItems: "baseline", gap: 10 },
-            // 画像だけが広まっても分かるように、解散中は人数のすぐ前に大きめに書く
-            h("div", { fontSize: 34, color: C.sub }, dissolvedOn ? "解散したときの委員" : "委員"),
-            h("div", { fontSize: 96, fontWeight: 700, lineHeight: 1.15 }, String(roles.length)),
-            h("div", { fontSize: 34, color: C.sub }, "人"),
-          ),
-          h(
-            "div",
-            { fontSize: 32, color: C.sub, lineHeight: 1.3 },
-            dissolvedOn
-              ? `${formatDate(dissolvedOn)}に解散`
-              : retrievedAt && `委員名簿 ${formatDate(retrievedAt)}取得`,
-          ),
+          {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            fontSize: title.size,
+            fontWeight: 700,
+            lineHeight: 1.2,
+          },
+          ...title.lines.map((line) => h("div", {}, line)),
         ),
         h(
           "div",
-          { display: "flex", flexDirection: "column", gap: 16, flex: 1 },
+          { display: "flex", alignItems: "baseline", gap: 8, fontSize: 32, color: C.sub },
+          // 画像だけが広まっても分かるように、解散中は人数のすぐ前に書く
+          h("div", {}, `${chamber.name}・${dissolvedOn ? "解散したときの委員" : "委員"}`),
           h(
             "div",
-            { display: "flex", height: 44, gap: 3 },
-            ...rows.map(({ faction, count }) => {
-              const color = PALETTE[faction?.colorToken ?? "neutral"];
-              return h("div", {
-                flexGrow: count,
-                flexBasis: 0,
-                borderRadius: 4,
+            { fontSize: 56, fontWeight: 700, lineHeight: 1.15, color: C.text },
+            String(roles.length),
+          ),
+          h("div", {}, "人"),
+        ),
+        h(
+          "div",
+          { display: "flex", width: SQUARE - 20, height: 32, gap: 3 },
+          ...rows.map(({ faction, count }) => {
+            const color = PALETTE[faction?.colorToken ?? "neutral"];
+            return h("div", {
+              flexGrow: count,
+              flexBasis: 0,
+              borderRadius: 4,
+              background: color.fill,
+              border: `2px solid ${color.line}`,
+            });
+          }),
+        ),
+        h(
+          "div",
+          { display: "flex", flexWrap: "wrap", width: SQUARE - 20 },
+          ...rows.map(({ faction, count }) => {
+            const color = PALETTE[faction?.colorToken ?? "neutral"];
+            return h(
+              "div",
+              {
+                display: "flex",
+                alignItems: "center",
+                width: Math.floor((SQUARE - 20) / list.columns),
+                height: list.rowHeight,
+                gap: 10,
+                fontSize: list.size,
+                whiteSpace: "nowrap",
+              },
+              h("div", {
+                width: 24,
+                height: 24,
+                borderRadius: 6,
                 background: color.fill,
                 border: `2px solid ${color.line}`,
-              });
-            }),
-          ),
-          h(
-            "div",
-            { display: "flex", flexWrap: "wrap" },
-            ...rows.map(({ faction, count }) => {
-              const color = PALETTE[faction?.colorToken ?? "neutral"];
-              return h(
-                "div",
-                {
-                  display: "flex",
-                  alignItems: "center",
-                  width: 452 / list.columns,
-                  height: list.rowHeight,
-                  gap: 10,
-                  fontSize: list.size,
-                  whiteSpace: "nowrap",
-                },
-                h("div", {
-                  width: 26,
-                  height: 26,
-                  borderRadius: 6,
-                  background: color.fill,
-                  border: `2px solid ${color.line}`,
-                }),
-                h("div", {}, faction?.shortName ?? "データなし"),
-                h("div", { fontWeight: 700 }, `${count}人`),
-              );
-            }),
-          ),
+              }),
+              h("div", {}, faction?.shortName ?? "データなし"),
+              h("div", { fontWeight: 700 }, `${count}人`),
+            );
+          }),
+        ),
+        h(
+          "div",
+          { fontSize: 30, color: C.sub, lineHeight: 1.3 },
+          dissolvedOn
+            ? `${formatDate(dissolvedOn)}に解散`
+            : retrievedAt && `委員名簿 ${formatDate(retrievedAt)}取得`,
         ),
       ),
     ),
   });
 }
 
-/** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
-const fitSize = (max: number, texts: readonly string[], width = 980) => {
-  const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
-  return Math.min(max, Math.floor(width / Math.max(1, ...texts.map(units))));
-};
-/** LINE が切り取る真ん中の正方形（630px）に収まる幅 */
-const SQUARE = 600;
 /** 名前の字の大きさ：真ん中の正方形に収める。長くて字が小さくなりすぎるときは、60px までにして枠の幅に収める */
 const fitSquare = (max: number, texts: readonly string[]) =>
   Math.min(fitSize(max, texts), Math.max(60, fitSize(max, texts, SQUARE)));
