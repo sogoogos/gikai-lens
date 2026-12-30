@@ -1,0 +1,60 @@
+{
+  "sourceId": "src-sample-past-elections",
+  "chamberId": "kokkai-shugiin",
+  "rounds": [
+    {
+      "name": "サンプル総選挙（架空・古い回1）",
+      "date": "2005-04-17",
+      "total": 512,
+      "parties": [
+        {
+          "party": "A党",
+          "seats": 250
+        },
+        {
+          "party": "J党",
+          "seats": 140
+        },
+        {
+          "party": "K党",
+          "seats": 60
+        },
+        {
+          "party": "C党",
+          "seats": 32
+        },
+        {
+          "party": "無所属",
+          "seats": 30
+        }
+      ]
+    },
+    {
+      "name": "サンプル総選挙（架空・古い回2）",
+      "date": "2009-06-21",
+      "total": 480,
+      "parties": [
+        {
+          "party": "A党",
+          "seats": 220
+        },
+        {
+          "party": "B党",
+          "seats": 150
+        },
+        {
+          "party": "J党",
+          "seats": 55
+        },
+        {
+          "party": "C党",
+          "seats": 30
+        },
+        {
+          "party": "無所属",
+          "seats": 25
+        }
+      ]
+    }
+  ]
+}

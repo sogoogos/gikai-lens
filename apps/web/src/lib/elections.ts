@@ -8,6 +8,7 @@ import {
   type PartyRow,
   partyColors,
   partyRows,
+  pastPartyColors,
 } from "@gikai-lens/core";
 import type {
   Chamber,
@@ -63,6 +64,36 @@ export function colorsFor(chamber: Chamber): Map<string, ColorToken> {
     colorCache.set(chamber.id, colors);
   }
   return colors;
+}
+
+export interface PastRound {
+  name: string;
+  date: string;
+  total: number;
+  /** 当選者の多い順（同数なら五十音順。無所属も人数の順） */
+  parties: { party: string; printed?: string | undefined; seats: number; colorToken: ColorToken }[];
+}
+
+/**
+ * 古い総選挙の党派別の当選者数（結果のページのない回。決定事項71）。古い順。
+ * 色は、いまの表にもある党派はその色のまま、ない党派は当選者の合計の多い順に3つだけ別の色、残りは灰色
+ * （古い回を足しても、ほかの図や表の党派の色が変わらないようにする）
+ */
+export function pastRoundsOf(chamber: Chamber): { rounds: PastRound[]; sourceId: string } | null {
+  const past = ds.pastElections;
+  if (past?.chamberId !== chamber.id) return null;
+  const colors = pastPartyColors(past.rounds, colorsFor(chamber));
+  return {
+    sourceId: past.sourceId,
+    rounds: past.rounds.map((r) => ({
+      name: r.name,
+      date: r.date,
+      total: r.total,
+      parties: r.parties
+        .map((p) => ({ ...p, colorToken: colors.get(p.party) ?? "neutral" }))
+        .sort((a, b) => b.seats - a.seats || compareKana(a.party, b.party)),
+    })),
+  };
 }
 
 /** 院の結果に出てくる区分（表の列） */

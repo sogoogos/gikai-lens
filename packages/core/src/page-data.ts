@@ -116,6 +116,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       elections,
       results: elections.map((e) => resultsOf(e.id)),
       ...turnoutData(elections.map((e) => e.id)),
+      ...(ds.pastElections?.chamberId === chamber.id ? { past: ds.pastElections } : {}),
     });
     elections.forEach((e, i) => {
       out.set(`election:${e.id}`, {

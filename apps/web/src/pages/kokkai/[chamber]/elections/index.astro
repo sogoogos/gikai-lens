@@ -9,6 +9,7 @@ import ElectionStatusTable from "../../../../components/ElectionStatusTable.astr
 import ElectionTimeline from "../../../../components/ElectionTimeline.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
+import PastElectionTable from "../../../../components/PastElectionTable.astro";
 import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutHistory from "../../../../components/TurnoutHistory.astro";
@@ -20,11 +21,16 @@ import {
   electionView,
   kindsOf,
   partiesAcross,
+  pastRoundsOf,
   resultsOf,
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
-import { preliminaryLabel, preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import {
+  isPreliminary,
+  preliminaryLabel,
+  preliminaryNoteByRound,
+} from "../../../../lib/preliminary.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -51,15 +57,20 @@ const kindName = last.kind === "general" ? "総選挙" : last.kind === "regular"
 const year = (d: string) => `${d.slice(0, 4)}年`;
 const span = `${shortName(first)}（${year(first.date)}）から${shortName(last)}（${year(last.date)}）まで`;
 
+// 総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。通常選挙は半数だけなので、議席図にしない（#29）
+const timelineOk = views.length > 1 && elections.every((e) => e.kind === "general");
+
 // 出典：各回の当選人数の表（列の見出しに付ける）と選挙の一覧
 const seatSourceIds = elections.map(
   (e) => resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
 );
 const turnouts = elections.flatMap((e) => turnoutOf(e) ?? []);
+const past = timelineOk ? pastRoundsOf(chamber) : null;
 const c = new Citations().add(
   ...seatSourceIds,
   ...turnouts.map((t) => t.sourceId),
   ...elections.map((e) => e.sourceId),
+  ...(past ? [past.sourceId] : []),
 );
 
 // 速報結果による回の注記（#106）。一部の回だけなら、その回の名前を書く
@@ -71,8 +82,21 @@ const preliminary = preliminaryNoteByRound(
   }),
 );
 
-// 総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。通常選挙は半数だけなので、議席図にしない（#29）
-const timeline = views.length > 1 && elections.every((e) => e.kind === "general");
+// 議席図には、確定した資料による古い回も並ぶので、速報結果による回の範囲を書く（決定事項71）
+const newer = elections.flatMap((e, i) => {
+  const id = seatSourceIds[i];
+  return id ? [{ round: shortName(e), source: resolveSource(id) }] : [];
+});
+const [newest] = newer.slice(-1);
+const timelinePreliminary =
+  past && newest
+    ? preliminaryNoteByRound("当選者数", [
+        ...past.rounds.map((r) => ({ round: r.name, source: resolveSource(past.sourceId) })),
+        ...(newer.length > 1 && newer.every((r) => isPreliminary(r.source))
+          ? [{ round: `${shortName(first)}から${newest.round}まで`, source: newest.source }]
+          : newer),
+      ])
+    : preliminary;
 
 /** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
 const cell = (party: string, i: number) => {
@@ -98,10 +122,10 @@ const cell = (party: string, i: number) => {
   searchable
 >
   <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.elections} pendingFor={() => false} />
-  {timeline && (
+  {timelineOk && (
     <section class="card" aria-labelledby="timeline-h">
       <h2 id="timeline-h" class="card-title">当選者の議席の移り変わり</h2>
-      <ElectionTimeline views={views} seatSourceIds={seatSourceIds} c={c} preliminary={preliminary} />
+      <ElectionTimeline views={views} past={past} seatSourceIds={seatSourceIds} c={c} preliminary={timelinePreliminary} />
     </section>
   )}
 
@@ -195,6 +219,8 @@ const cell = (party: string, i: number) => {
     </p>
 </PhoneFold>
   </section>
+
+  {past && <PastElectionTable chamberName={chamber.name} rounds={past.rounds} sourceId={past.sourceId} c={c} />}
 
   <ElectionStatusTable
     chamberName={chamber.name}
