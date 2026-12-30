@@ -18,7 +18,7 @@ import {
   resolveSource,
 } from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
-import { preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
+import { isDisputed, preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import FoldedNotes from "./FoldedNotes.astro";
@@ -61,6 +61,8 @@ const sourceIds = [...new Set(rows.map((r) => r.sourceId))];
 const preliminary = preliminaryNote(
   single || national ? "得票数" : "当選人",
   sourceIds.map(resolveSource),
+  [],
+  rows.some(isDisputed),
 );
 const hasTranscribed = rows.some((r) => r.transcribed);
 const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));

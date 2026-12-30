@@ -64,6 +64,7 @@ describe("データ配布の表（#125、決定事項34）", () => {
       "election-results",
       "election-turnout",
       "candidates",
+      "candidates-sangiin",
     ]);
   });
 
@@ -358,8 +359,33 @@ describe("配る候補者（決定事項34）", () => {
       ).length,
     );
   });
-  it("参議院の候補者ごとの結果は、まだ配らない（決定事項72）", () => {
-    expect(ds.candidateResults.some((r) => r.kind.startsWith("councillor-"))).toBe(true);
+  it("参議院の候補者ごとの結果は、衆議院とは別の表にし、いまの国会議員でない落選者を入れない（決定事項73）", () => {
+    const base = ds.candidateResults.find((r) => r.kind === "councillor-prefectural" && r.elected);
+    if (!base) throw new Error("サンプルにない");
+    const loser: CandidateResult = {
+      ...base,
+      name: "配らない 三郎",
+      votes: 987654321,
+      elected: false,
+      personId: null,
+    };
+    const out2 = buildDataFiles(
+      { ...ds, candidateResults: [...ds.candidateResults, loser] },
+      refDate,
+      links,
+    );
+    const f = file("candidates-sangiin", out2);
+    for (const text of [toCsv(f, ctx), toJson(f, ctx)]) {
+      expect(text).not.toContain("配らない 三郎");
+      expect(text).not.toContain("987654321");
+    }
+    const kinds = new Set(column("candidates-sangiin", "kind"));
+    expect(kinds).toEqual(new Set(["選挙区（参議院）", "比例代表（全国）"]));
+    // 特定枠の人だけ、得票数が空
+    const votes = column("candidates-sangiin", "votes");
+    const priority = column("candidates-sangiin", "priority");
+    expect(priority).toContain(true);
+    expect(votes.map((v) => v === null)).toEqual(priority);
     const out = JSON.stringify(file("candidates", buildDataFiles(ds, refDate, links)).rows);
     expect(out).toContain("shugiin-");
     expect(out).not.toContain("sangiin-");

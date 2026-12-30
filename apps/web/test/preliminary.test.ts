@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isDisputed,
   preliminaryLabel,
   preliminaryNote,
   preliminaryNoteByRound,
@@ -64,6 +65,14 @@ describe("選挙の結果が速報結果によることの注記（#106）", () 
     expect(preliminaryNote("得票数", [c26, c27, prelim])).toContain(
       "（第27回参議院議員通常選挙・第51回衆議院議員総選挙は、",
     );
+    // 題名から回が分からない出典は、題名のまま書く
+    expect(preliminaryNote("得票数", [s49, { ...prelim, title: "ある選挙の速報" }])).toContain(
+      "（ある選挙の速報は、",
+    );
+    // 結果調の中で数が食い違う区だけは、照らし合わせたと書かない
+    expect(isDisputed({ electionId: "election-sangiin-26", districtId: "sangiin-03" })).toBe(true);
+    expect(isDisputed({ electionId: "election-sangiin-25", districtId: "sangiin-03" })).toBe(false);
+    expect(preliminaryNote("得票数", [c26], [], true)).not.toContain("照らし合わせ");
     // だれが当選したかは照らし合わせていない
     expect(preliminaryNote("当選人", [s49])).toBe(
       "当選人は、総務省の速報結果によります。確定した結果と違うことがあります。",

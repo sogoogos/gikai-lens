@@ -20,10 +20,17 @@ const CHECKED: Record<string, readonly number[]> = {
 /** 照らし合わせていない（確定した結果がまだない）回の名前。照らし合わせた回なら null */
 function uncheckedRound(s: Titled): { no: string; kind: string } | null {
   const m = /^(第(\d+)回)(衆議院議員総選挙|参議院議員通常選挙)/.exec(s.title);
-  if (!m) return { no: "", kind: s.title };
+  if (!m) return { no: s.title, kind: "" };
   const [, no = "", n, kind = ""] = m;
   return CHECKED[kind]?.includes(Number(n)) ? null : { no, kind };
 }
+
+/**
+ * 照らし合わせたが、結果調の中で数が食い違っている区（docs/data-sources.md）。
+ * この区の候補者の表には、照らし合わせたとは書かない
+ */
+export const isDisputed = (r: { electionId: string; districtId: string }): boolean =>
+  r.electionId === "election-sangiin-26" && r.districtId === "sangiin-03";
 
 const CHECKED_TEXT = "確定した結果と照らし合わせ、";
 const YET = "確定した結果がまだない";
@@ -31,12 +38,14 @@ const YET = "確定した結果がまだない";
 /**
  * 数のそばに書く注記。速報の資料がなければ null。
  * what は、その場所に出している数（「得票数」「当選人数と得票数」など）。
- * rounds は、速報によるものが一部の回だけのときの、その回の名前
+ * rounds は、速報によるものが一部の回だけのときの、その回の名前。
+ * disputed は、照らし合わせたとは書かない表か（isDisputed）
  */
 export function preliminaryNote(
   what: string,
   sources: readonly Titled[],
   rounds: readonly string[] = [],
+  disputed = false,
 ): string | null {
   const preliminary = sources.filter(isPreliminary);
   const [s] = preliminary;
@@ -44,8 +53,8 @@ export function preliminaryNote(
   const which = rounds.length > 0 ? `${rounds.join("・")}の` : "";
   const lead = `${which}${what}は、${s.publisher}の速報結果によります。`;
   const unchecked = preliminary.map(uncheckedRound).filter((x) => x !== null);
-  // だれが当選したかは、党派ごとの人数だけを照らし合わせたので、照らし合わせたとは書かない
-  if (/当選人$|当落/.test(what) || unchecked.length === preliminary.length)
+  // 衆議院の比例代表でだれが当選したかは、党派ごとの人数だけを照らし合わせたので、照らし合わせたとは書かない
+  if (disputed || /当選人$|当落/.test(what) || unchecked.length === preliminary.length)
     return `${lead}確定した結果と違うことがあります。`;
   const same = what === "当選者数" ? "同じであること" : "大きな違いがないこと";
   const checked = `${CHECKED_TEXT}${same}を確かめています`;
