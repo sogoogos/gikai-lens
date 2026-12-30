@@ -4,7 +4,7 @@ import type { ElectionTurnout } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
 import { ds, get, resolveSource } from "../lib/data.ts";
 import { formatNumber } from "../lib/format.ts";
-import { preliminaryNote } from "../lib/preliminary.ts";
+import { preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
 import { formatTurnout, turnoutKindLabel } from "../lib/turnout.ts";
 import Cite from "./Cite.astro";
 import PhoneFold from "./PhoneFold.astro";
@@ -37,7 +37,7 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
       <dd class="num">{formatNumber(national.electors)}人</dd>
     </div>
   </dl>
-  <PhoneFold label={preliminary ? "人数は速報結果・投票率は計算した値" : "投票率は計算した値"}>
+  <PhoneFold label={preliminary ? `${preliminaryShort("人数", preliminary)}・投票率は計算した値` : "投票率は計算した値"}>
 <p class="small sub note">
     {preliminary}投票率は、投票者数÷当日の有権者数を計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
   </p>

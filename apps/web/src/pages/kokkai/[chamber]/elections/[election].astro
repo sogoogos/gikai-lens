@@ -26,7 +26,7 @@ import {
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
-import { preliminaryNote } from "../../../../lib/preliminary.ts";
+import { preliminaryNote, preliminaryShort } from "../../../../lib/preliminary.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -224,7 +224,7 @@ const fmtVotes = (n: number) =>
         </tfoot>
       </table>
     </div>
-    <PhoneFold label={preliminary ? "当選者数は速報結果・「—」などの見方" : "「—」と、新・前・元の見方"}>
+    <PhoneFold label={preliminary ? `${preliminaryShort("当選者数", preliminary)}・「—」などの見方` : "「—」と、新・前・元の見方"}>
 <p class="small sub note">
       {preliminary}「—」は、その区分の資料にその名前がないことを表します。新・前・元は、総務省の資料の区分（新人・前職・元職）です。
     </p>
@@ -304,7 +304,7 @@ const fmtVotes = (n: number) =>
         </tfoot>
       </table>
     </div>
-    {(preliminaryVotes || hasDecimals) && <PhoneFold label={preliminaryVotes ? (hasDecimals ? "得票数は速報結果・小数点以下の数の意味" : "得票数は速報結果です") : "小数点以下の数について"}>
+    {(preliminaryVotes || hasDecimals) && <PhoneFold label={preliminaryVotes ? `${preliminaryShort("得票数", preliminaryVotes)}${hasDecimals ? "・小数点以下の数の意味" : ""}` : "小数点以下の数について"}>
 {preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
     {
       hasDecimals && (

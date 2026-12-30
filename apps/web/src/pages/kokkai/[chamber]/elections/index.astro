@@ -93,7 +93,10 @@ const timelinePreliminary =
     ? preliminaryNoteByRound("当選者数", [
         ...past.rounds.map((r) => ({ round: r.name, source: resolveSource(past.sourceId) })),
         ...(newer.length > 1 && newer.every((r) => isPreliminary(r.source))
-          ? [{ round: `${shortName(first)}から${newest.round}まで`, source: newest.source }]
+          ? newer.map((r) => ({
+              round: `${shortName(first)}から${newest.round}まで`,
+              source: r.source,
+            }))
           : newer),
       ])
     : preliminary;
