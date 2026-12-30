@@ -64,6 +64,20 @@ describe("府省庁ごとの一覧", () => {
     expect(brief(v)).toEqual([["内閣府", ["r1:内閣府特命担当大臣（甲）（内閣官房）"], [], []]]);
   });
 
+  it("内閣官房の役職があとに書かれていても、内閣官房にも載せる", () => {
+    const v = view(
+      "財務副大臣、兼内閣総理大臣補佐官（架空担当）",
+      "内閣総理大臣補佐官（別の担当）",
+    );
+    expect(v.advisor.map((s) => [s.role.id, s.title, s.also])).toEqual([
+      ["r2", "内閣総理大臣補佐官（別の担当）", []],
+      ["r1", "内閣総理大臣補佐官（架空担当）", ["財務省"]],
+    ]);
+    expect(brief(v)).toEqual([
+      ["財務省", [], ["r1:財務副大臣、兼内閣総理大臣補佐官（架空担当）（内閣官房）"], []],
+    ]);
+  });
+
   it("どの府省庁にも入らない役職は、捨てずに分けておく", () => {
     const v = view("国務大臣", "架空担当");
     expect(v.others.map((r) => r.id)).toEqual(["r1", "r2"]);
@@ -77,7 +91,8 @@ describe("府省庁ごとの一覧", () => {
     );
     const v = cabinetView(roles);
     const shown = new Set([
-      ...[...v.pm, ...v.chief, ...v.deputy, ...v.advisor, ...v.others].map((r) => r.id),
+      ...[...v.pm, ...v.chief, ...v.deputy, ...v.advisor].map((s) => s.role.id),
+      ...v.others.map((r) => r.id),
       ...v.ministries.flatMap((m) =>
         [...m.minister, ...m.vice, ...m.parliamentary].map((s) => s.role.id),
       ),

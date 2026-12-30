@@ -22,7 +22,7 @@ import {
   officersOf,
   hasOrganization as ready,
 } from "../../../lib/organization-data.ts";
-import type { MinistryView, Seat } from "../../../lib/organization-view.ts";
+import type { MinistryView } from "../../../lib/organization-view.ts";
 import { COMMITTEE_KINDS } from "../../../lib/page-images.ts";
 import { urls } from "../../../lib/urls.ts";
 
@@ -44,11 +44,8 @@ const houses = kokkaiChambers.map((chamber) => {
 const parties = ds.parties.map((party) => ({ party, person: partyLeaderPerson(party) }));
 const partySourceIds = uniq(parties.map((x) => x.party.leader.sourceId));
 const everyone = [
-  ...cabinet.pm,
-  ...cabinet.chief,
-  ...cabinet.deputy,
-  ...cabinet.advisor,
   ...cabinet.others,
+  ...[...cabinet.pm, ...cabinet.chief, ...cabinet.deputy, ...cabinet.advisor].map((s) => s.role),
   ...cabinet.ministries
     .flatMap((m) => [...m.minister, ...m.vice, ...m.parliamentary])
     .map((s) => s.role),
@@ -70,8 +67,7 @@ const secretariat = [
   { label: "内閣官房副長官", list: cabinet.deputy },
   { label: "内閣総理大臣補佐官", list: cabinet.advisor },
 ].filter((x) => x.list.length > 0);
-type AnySeat = Seat<(typeof cabinet.pm)[number]>;
-type AnyMinistry = MinistryView<AnySeat["role"]>;
+type AnyMinistry = MinistryView<(typeof cabinet.others)[number]>;
 const lower = (m: AnyMinistry) =>
   [
     { label: "副大臣", list: m.vice },
@@ -113,7 +109,7 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
           <div class="top">
             <section class="card" aria-labelledby="org-pm">
               <h3 id="org-pm">内閣総理大臣</h3>
-              {cabinet.pm.length === 0 ? <p class="sub">{NO_DATA}</p> : cabinet.pm.map((r) => <OrgPerson personId={r.personId} strong />)}
+              {cabinet.pm.length === 0 ? <p class="sub">{NO_DATA}</p> : cabinet.pm.map((s) => <OrgPerson personId={s.role.personId} strong also={s.also} />)}
             </section>
             {secretariat.length > 0 && (
               <section class="card" aria-labelledby="org-kanbo">
@@ -123,8 +119,12 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
                     <div>
                       <h4>{label}</h4>
                       <ul class="people">
-                        {list.map((r) => (
-                          <li><OrgPerson personId={r.personId} /></li>
+                        {list.map((s) => (
+                          <li>
+                            <OrgPerson personId={s.role.personId} also={s.also} />
+                            {/* 担当など、見出しに書いていないことがあるときだけ、役職の名前を書く */}
+                            {s.title !== label && <p class="posts sub">{s.title}</p>}
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -138,7 +138,7 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
               <section class:list={["card", { wide: wide(m) }]} aria-label={m.name}>
                 <h3>{m.name}</h3>
                 {m.minister.length === 0 ? (
-                  <p class="small sub">大臣：{NO_DATA}</p>
+                  <p class="small sub">大臣：{NO_DATA}（国会議員でない大臣は載せていません）</p>
                 ) : (
                   <ul class="ministers">
                     {m.minister.map((s) => (

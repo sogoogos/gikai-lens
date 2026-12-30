@@ -74,19 +74,23 @@ export interface MinistryView<R> {
   parliamentary: Seat<R>[];
 }
 export interface CabinetView<R> {
-  pm: R[];
-  chief: R[];
-  deputy: R[];
-  advisor: R[];
+  pm: Seat<R>[];
+  chief: Seat<R>[];
+  deputy: Seat<R>[];
+  advisor: Seat<R>[];
   /** だれかがいる府省庁だけ */
   ministries: MinistryView<R>[];
   /** 府省庁の決まらない人 */
   others: R[];
 }
 
+/** 置き場所の名前（兼任の相手として書く） */
+const unitOf = (p: Place) =>
+  "ministry" in p ? p.ministry : p.kind === "pm" ? "内閣総理大臣" : "内閣官房";
+
 /**
- * 内閣の役職を府省庁ごとに分ける。いくつかの府省庁を兼ねる人は、それぞれに載せる。
- * 先に書かれている府省庁には役職の名前を全部、ほかの府省庁にはそこの役職だけを書く
+ * 内閣の役職を府省庁（と内閣官房）ごとに分ける。いくつかを兼ねる人は、それぞれに載せる。
+ * 先に書かれているほうには役職の名前を全部、ほかにはそこの役職だけを書く
  */
 export function cabinetView<R extends { title: string }>(roles: readonly R[]): CabinetView<R> {
   const view: CabinetView<R> = {
@@ -100,41 +104,44 @@ export function cabinetView<R extends { title: string }>(roles: readonly R[]): C
   for (const role of roles) {
     const posts = splitPosts(role.title).flatMap((text) => {
       const place = placeOf(text);
-      return place ? [{ text: text.replace(/^兼/, ""), place }] : [];
+      return place ? [{ text: text.replace(/^兼/, ""), place, unit: unitOf(place) }] : [];
     });
-    const first = posts[0]?.place;
-    if (!first) {
+    if (posts.length === 0) {
       view.others.push(role);
       continue;
     }
-    if (!("ministry" in first)) view[first.kind].push(role);
-    const names = [
-      ...new Set(posts.flatMap(({ place: p }) => ("ministry" in p ? [p.ministry] : []))),
-    ];
-    const outside = "ministry" in first ? [] : [first.kind === "pm" ? "内閣総理大臣" : "内閣官房"];
-    for (const name of names) {
-      const here = posts.filter(({ place: p }) => "ministry" in p && p.ministry === name);
+    const units = [...new Set(posts.map((x) => x.unit))];
+    for (const unit of units) {
+      const here = posts.filter((x) => x.unit === unit);
       const place = here[0]?.place;
-      const ministry = view.ministries.find((m) => m.name === name);
-      if (!ministry || !place || !("ministry" in place)) continue;
-      const main = "ministry" in first && first.ministry === name;
-      ministry[place.kind].push({
+      if (!place) continue;
+      const main = unit === units[0];
+      const seat: Seat<R> = {
         role,
         title: main ? role.title : here.map((x) => x.text).join("、"),
-        also: [...outside, ...names.filter((n) => n !== name)],
+        also: units.filter((u) => u !== unit),
         main,
-      });
+      };
+      if ("ministry" in place)
+        view.ministries.find((m) => m.name === unit)?.[place.kind].push(seat);
+      else view[place.kind].push(seat);
     }
   }
-  // 兼ねている人は、その府省庁が先に書かれている人のあとに並べる（それぞれの中は名簿の順）
+  // 兼ねている人は、そこが先に書かれている人のあとに並べる（それぞれの中は名簿の順）
   const mainFirst = (xs: Seat<R>[]) => [...xs.filter((x) => x.main), ...xs.filter((x) => !x.main)];
-  view.ministries = view.ministries
-    .map((m) => ({
-      name: m.name,
-      minister: mainFirst(m.minister),
-      vice: mainFirst(m.vice),
-      parliamentary: mainFirst(m.parliamentary),
-    }))
-    .filter((m) => m.minister.length + m.vice.length + m.parliamentary.length > 0);
-  return view;
+  return {
+    pm: mainFirst(view.pm),
+    chief: mainFirst(view.chief),
+    deputy: mainFirst(view.deputy),
+    advisor: mainFirst(view.advisor),
+    ministries: view.ministries
+      .map((m) => ({
+        name: m.name,
+        minister: mainFirst(m.minister),
+        vice: mainFirst(m.vice),
+        parliamentary: mainFirst(m.parliamentary),
+      }))
+      .filter((m) => m.minister.length + m.vice.length + m.parliamentary.length > 0),
+    others: view.others,
+  };
 }
