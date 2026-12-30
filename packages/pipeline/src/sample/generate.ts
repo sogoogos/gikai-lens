@@ -27,6 +27,7 @@ import {
   type Membership,
   type Party,
   type PartyMembership,
+  type PastElections,
   type Person,
   POPULATION_TOP_AGE,
   type Population,
@@ -78,6 +79,7 @@ const SRC = {
   turnout: "src-sample-election-turnout",
   population: "src-sample-population",
   electors: "src-sample-electors",
+  pastElections: "src-sample-past-elections",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -100,6 +102,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
   population: "人口（年齢・男女別）",
   electors: "選挙区ごとの有権者の数",
+  pastElections: "古い総選挙の党派別の当選者数",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -1064,6 +1067,7 @@ export function generateSampleDataset(): Dataset {
     relatedFundReports: relatedFunds.relatedFundReports,
     population: samplePopulation(),
     electors: sampleElectors(districts),
+    pastElections: samplePastElections(shugiin.id),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1095,6 +1099,36 @@ function samplePopulation(): Population {
       const total = age <= 50 ? 10_000 + age * 100 : 15_000 - (age - 50) * 280;
       return { age, total, women: Math.round(total * (age < 60 ? 0.49 : 0.55)) };
     }),
+  };
+}
+
+/** 架空の古い総選挙。いまはない「J党」「K党」と、席の数の違う回を入れる（決定事項71） */
+function samplePastElections(chamberId: string): PastElections {
+  const round = (n: number, date: string, seats: [string, number][]) => ({
+    name: `サンプル総選挙（架空・古い回${n}）`,
+    date,
+    total: seats.reduce((sum, [, k]) => sum + k, 0),
+    parties: seats.map(([party, k]) => ({ party, seats: k })),
+  });
+  return {
+    sourceId: SRC.pastElections,
+    chamberId,
+    rounds: [
+      round(1, "2005-04-17", [
+        ["A党", 250],
+        ["J党", 140],
+        ["K党", 60],
+        ["C党", 32],
+        ["無所属", 30],
+      ]),
+      round(2, "2009-06-21", [
+        ["A党", 220],
+        ["B党", 150],
+        ["J党", 55],
+        ["C党", 30],
+        ["無所属", 25],
+      ]),
+    ],
   };
 }
 

@@ -106,6 +106,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.relatedFundReports,
       ds.population,
       ds.electors,
+      ds.pastElections,
       ds.postal,
     ],
     used,
@@ -151,6 +152,20 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.abolished && d.municipalities.value !== null)
       err(`district ${d.id}: 廃止された区に区域がある`);
     if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
+  }
+  if (ds.pastElections) {
+    const { chamberId, rounds } = ds.pastElections;
+    if (!ds.chambers.some((c) => c.id === chamberId)) err(`pastElections: 院 ${chamberId} がない`);
+    rounds.forEach((r, i) => {
+      if (r.parties.reduce((n, p) => n + p.seats, 0) !== r.total)
+        err(`pastElections: ${r.name}の党派別の合計が計（${r.total}）と合わない`);
+      for (const d of duplicates(r.parties.map((p) => p.party)))
+        err(`pastElections: ${r.name}に${d}が2回ある`);
+      if (i > 0 && (rounds[i - 1]?.date ?? "") >= r.date) err("pastElections: 古い順でない");
+      // 結果のページのある選挙と重なると、同じ回が2度出る
+      if (ds.elections.some((e) => e.chamberId === chamberId && e.date <= r.date))
+        err(`pastElections: ${r.name}より前か同じ日の選挙が elections にある`);
+    });
   }
   if (ds.electors) {
     const seen = new Set<string>();

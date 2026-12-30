@@ -7,7 +7,7 @@
 import type { Citations } from "../lib/citations.ts";
 import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
 import type { ElectionView } from "../lib/elections.ts";
-import { shortName } from "../lib/elections.ts";
+import { type PastRound, shortName } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { preliminaryLabel } from "../lib/preliminary.ts";
 import { VIEW } from "../lib/seat-view.ts";
@@ -19,21 +19,34 @@ import PhoneFold from "./PhoneFold.astro";
 interface Props {
   /** 古い順 */
   views: ElectionView[];
+  /** 結果のページのない、もっと古い回（決定事項71）。古い順 */
+  past: { rounds: PastRound[]; sourceId: string } | null;
   /** 回ごとの、当選人数の表の出典 */
   seatSourceIds: (string | null)[];
   c: Citations;
   /** 総務省の速報結果によることの注記（#106）。速報結果の回がなければ null */
   preliminary: string | null;
 }
-const { views, seatSourceIds, c, preliminary } = Astro.props;
-const last = views.length - 1;
-const rounds = views.map((v, i) => {
+const { views, past, seatSourceIds, c, preliminary } = Astro.props;
+const older = (past?.rounds ?? []).map((r) => ({
+  href: null,
+  fullName: r.name,
+  name: /第\d+回/.exec(r.name)?.[0] ?? r.name,
+  year: r.date.slice(0, 4),
+  date: formatDate(r.date),
+  total: r.total,
+  parties: r.parties.map((p) => ({ party: p.party, n: p.seats, color: p.colorToken })),
+  blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
+  sourceId: past?.sourceId ?? null,
+}));
+const newer = views.map((v, i) => {
   const parties = v.rows.flatMap((r) => {
     const n = r.elected?.total ?? 0;
     return n > 0 ? [{ party: r.party, n, color: r.colorToken }] : [];
   });
   return {
-    election: v.election,
+    href: urls.election(v.election),
+    fullName: v.election.name,
     name: shortName(v.election),
     year: v.election.date.slice(0, 4),
     date: formatDate(v.election.date),
@@ -43,6 +56,8 @@ const rounds = views.map((v, i) => {
     sourceId: seatSourceIds[i] ?? null,
   };
 });
+const rounds = [...older, ...newer];
+const last = rounds.length - 1;
 const shown = rounds[last];
 if (!shown) throw new Error("選挙がない");
 // いちばん席の多い回の数だけ円を置き、足りない回では隠す
@@ -92,7 +107,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     rounds.map((r, i) => (
       <div data-round={i} hidden={i !== last} data-pagefind-ignore={i !== last || undefined}>
         <h3 class="round">
-          <a href={urls.election(r.election)}>{r.election.name}</a>
+          {r.href ? <a href={r.href}>{r.fullName}</a> : r.fullName}
           {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
         </h3>
         <p class="small sub num">
@@ -324,6 +339,9 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   .round {
     margin: 0;
     font-size: 16px;
+  }
+  .round {
+    min-height: 32px;
   }
   .round a {
     display: inline-flex;
