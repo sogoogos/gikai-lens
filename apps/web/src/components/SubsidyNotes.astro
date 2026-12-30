@@ -1,0 +1,25 @@
+---
+/** 政党交付金の数字の断り書き（決定事項75）。「党のお金の全部ではない」は見えたまま、細かい説明は畳む */
+import { resolveSource } from "../lib/data.ts";
+import { partySubsidies } from "../lib/party-subsidies.ts";
+import FoldedNotes from "./FoldedNotes.astro";
+
+const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publisher : "";
+---
+
+<p class="small sub note">
+  政党交付金と、その積み立て（基金）からの支出だけの数字です。寄附や党費なども含めた、党のお金の全部ではありません。
+</p>
+<FoldedNotes label="この数字について">
+  <li>政党交付金は、国が要件を満たす政党に交付するお金です。使い切らなかった分は、基金として翌年に繰り越せます。</li>
+  <li>党の本部と支部を合わせた数字です。本部から支部に渡したお金は、二重に数えていません。</li>
+  <li>{publisher}の資料は千円単位です。このページでは、1万円未満を四捨五入しています。そのため、足しても合計と合わないことがあります。</li>
+  <li>党の名前は、報告書を出したときのものです。</li>
+  <li>{publisher}の資料を加工して作成しました。金額は、評価や順位を表すものではありません。</li>
+</FoldedNotes>
+
+<style>
+  .note {
+    margin: 12px 0 0;
+  }
+</style>

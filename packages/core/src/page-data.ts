@@ -142,6 +142,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     }
   }
 
+  // 政党交付金の一覧（決定事項75）
+  if (ds.partySubsidies) out.set("party-subsidies", { partySubsidies: ds.partySubsidies });
+
   // 国会議員と人口（決定事項61）：議員の生年と、会派別の女性議員数、人口の表
   if (ds.population)
     out.set("population", {
@@ -224,6 +227,15 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`party:${party.id}`, {
       party,
       members,
+      // 政党交付金の欄（決定事項75）。資料の表にない党にも「載っていない」と出すので、年分が変われば更新日を進める
+      ...(ds.partySubsidies
+        ? {
+            subsidy: {
+              year: ds.partySubsidies.year,
+              row: ds.partySubsidies.parties.find((x) => x.partyId === party.id) ?? null,
+            },
+          }
+        : {}),
       ...changesData(changesOfParty(ds.changes, party.id)),
       ...(partyDissolved.length > 0 ? { dissolved: partyDissolved } : {}),
     });

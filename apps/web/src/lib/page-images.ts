@@ -16,6 +16,7 @@ import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { GLOSSARY } from "./glossary.ts";
 import { hasOrganization } from "./organization-data.ts";
+import { partySubsidies } from "./party-subsidies.ts";
 import { hasPopulation } from "./population-view.ts";
 import { urls } from "./urls.ts";
 
@@ -188,6 +189,18 @@ export const pageImages: PageImage[] = [
           note: "五十音順・出典つきで掲載",
         },
       ]),
+  ...(partySubsidies
+    ? [
+        {
+          path: urls.partySubsidies(),
+          file: "/og/pages/party-subsidies.png",
+          kicker: "政党",
+          name: "政党交付金",
+          line: "党ごとの額と使い道",
+          note: "五十音順・出典つきで掲載",
+        },
+      ]
+    : []),
   {
     path: urls.changes(),
     file: "/og/pages/changes.png",

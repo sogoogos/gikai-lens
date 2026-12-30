@@ -1,0 +1,535 @@
+{
+  "year": 2025,
+  "sourceId": "src-sample-party-subsidies",
+  "breakdownSourceId": "src-sample-party-subsidies-breakdown",
+  "parties": [
+    {
+      "name": "A党",
+      "partyId": "party-a",
+      "received": 96000,
+      "fundStart": 24000,
+      "spent": 87360,
+      "running": 9600,
+      "activity": 77760,
+      "fundEnd": 32645,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 720,
+          "utilities": 1440,
+          "supplies": 2160,
+          "office": 2880,
+          "organization": 3600,
+          "election": 4320,
+          "publication": 5040,
+          "publicity": 5760,
+          "fundraising": 6480,
+          "otherBusiness": 7200,
+          "research": 7920,
+          "donation": 8640,
+          "other": 9360
+        },
+        "total": 65520
+      },
+      "branches": {
+        "items": {
+          "personnel": 240,
+          "utilities": 480,
+          "supplies": 720,
+          "office": 960,
+          "organization": 1200,
+          "election": 1440,
+          "publication": 1680,
+          "publicity": 1920,
+          "fundraising": 2160,
+          "otherBusiness": 2400,
+          "research": 2640,
+          "donation": 2880,
+          "other": 3120
+        },
+        "total": 21840
+      },
+      "both": {
+        "items": {
+          "personnel": 960,
+          "utilities": 1920,
+          "supplies": 2880,
+          "office": 3840,
+          "organization": 4800,
+          "election": 5760,
+          "publication": 6720,
+          "publicity": 7680,
+          "fundraising": 8640,
+          "otherBusiness": 9600,
+          "research": 10560,
+          "donation": 11520,
+          "other": 12480
+        },
+        "total": 87360
+      }
+    },
+    {
+      "name": "旧B党",
+      "partyId": "party-b",
+      "received": 80000,
+      "fundStart": 20000,
+      "spent": 72800,
+      "running": 8000,
+      "activity": 64800,
+      "fundEnd": 27205,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 600,
+          "utilities": 1200,
+          "supplies": 1800,
+          "office": 2400,
+          "organization": 3000,
+          "election": 3600,
+          "publication": 4200,
+          "publicity": 4800,
+          "fundraising": 5400,
+          "otherBusiness": 6000,
+          "research": 6600,
+          "donation": 7200,
+          "other": 7800
+        },
+        "total": 54600
+      },
+      "branches": {
+        "items": {
+          "personnel": 200,
+          "utilities": 400,
+          "supplies": 600,
+          "office": 800,
+          "organization": 1000,
+          "election": 1200,
+          "publication": 1400,
+          "publicity": 1600,
+          "fundraising": 1800,
+          "otherBusiness": 2000,
+          "research": 2200,
+          "donation": 2400,
+          "other": 2600
+        },
+        "total": 18200
+      },
+      "both": {
+        "items": {
+          "personnel": 800,
+          "utilities": 1600,
+          "supplies": 2400,
+          "office": 3200,
+          "organization": 4000,
+          "election": 4800,
+          "publication": 5600,
+          "publicity": 6400,
+          "fundraising": 7200,
+          "otherBusiness": 8000,
+          "research": 8800,
+          "donation": 9600,
+          "other": 10400
+        },
+        "total": 72800
+      }
+    },
+    {
+      "name": "C党",
+      "partyId": "party-c",
+      "received": 64000,
+      "fundStart": 16000,
+      "spent": 58240,
+      "running": 6400,
+      "activity": 51840,
+      "fundEnd": 20565,
+      "fundYield": 5,
+      "gap": 1200,
+      "headquarters": {
+        "items": {
+          "personnel": 480,
+          "utilities": 960,
+          "supplies": 1440,
+          "office": 1920,
+          "organization": 2400,
+          "election": 2880,
+          "publication": 3360,
+          "publicity": 3840,
+          "fundraising": 4320,
+          "otherBusiness": 4800,
+          "research": 5280,
+          "donation": 5760,
+          "other": 6240
+        },
+        "total": 43680
+      },
+      "branches": {
+        "items": {
+          "personnel": 160,
+          "utilities": 320,
+          "supplies": 480,
+          "office": 640,
+          "organization": 800,
+          "election": 960,
+          "publication": 1120,
+          "publicity": 1280,
+          "fundraising": 1440,
+          "otherBusiness": 1600,
+          "research": 1760,
+          "donation": 1920,
+          "other": 2080
+        },
+        "total": 14560
+      },
+      "both": {
+        "items": {
+          "personnel": 640,
+          "utilities": 1280,
+          "supplies": 1920,
+          "office": 2560,
+          "organization": 3200,
+          "election": 3840,
+          "publication": 4480,
+          "publicity": 5120,
+          "fundraising": 5760,
+          "otherBusiness": 6400,
+          "research": 7040,
+          "donation": 7680,
+          "other": 8320
+        },
+        "total": 58240
+      }
+    },
+    {
+      "name": "D党",
+      "partyId": "party-d",
+      "received": 48000,
+      "fundStart": 12000,
+      "spent": 43680,
+      "running": 4800,
+      "activity": 38880,
+      "fundEnd": 16325,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 360,
+          "utilities": 720,
+          "supplies": 1080,
+          "office": 1440,
+          "organization": 1800,
+          "election": 2160,
+          "publication": 2520,
+          "publicity": 2880,
+          "fundraising": 3240,
+          "otherBusiness": 3600,
+          "research": 3960,
+          "donation": 4320,
+          "other": 4680
+        },
+        "total": 32760
+      },
+      "branches": {
+        "items": {
+          "personnel": 120,
+          "utilities": 240,
+          "supplies": 360,
+          "office": 480,
+          "organization": 600,
+          "election": 720,
+          "publication": 840,
+          "publicity": 960,
+          "fundraising": 1080,
+          "otherBusiness": 1200,
+          "research": 1320,
+          "donation": 1440,
+          "other": 1560
+        },
+        "total": 10920
+      },
+      "both": {
+        "items": {
+          "personnel": 480,
+          "utilities": 960,
+          "supplies": 1440,
+          "office": 1920,
+          "organization": 2400,
+          "election": 2880,
+          "publication": 3360,
+          "publicity": 3840,
+          "fundraising": 4320,
+          "otherBusiness": 4800,
+          "research": 5280,
+          "donation": 5760,
+          "other": 6240
+        },
+        "total": 43680
+      }
+    },
+    {
+      "name": "E党",
+      "partyId": "party-e",
+      "received": 32000,
+      "fundStart": 8000,
+      "spent": 29120,
+      "running": 3200,
+      "activity": 25920,
+      "fundEnd": 10885,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 240,
+          "utilities": 480,
+          "supplies": 720,
+          "office": 960,
+          "organization": 1200,
+          "election": 1440,
+          "publication": 1680,
+          "publicity": 1920,
+          "fundraising": 2160,
+          "otherBusiness": 2400,
+          "research": 2640,
+          "donation": 2880,
+          "other": 3120
+        },
+        "total": 21840
+      },
+      "branches": {
+        "items": {
+          "personnel": 80,
+          "utilities": 160,
+          "supplies": 240,
+          "office": 320,
+          "organization": 400,
+          "election": 480,
+          "publication": 560,
+          "publicity": 640,
+          "fundraising": 720,
+          "otherBusiness": 800,
+          "research": 880,
+          "donation": 960,
+          "other": 1040
+        },
+        "total": 7280
+      },
+      "both": {
+        "items": {
+          "personnel": 320,
+          "utilities": 640,
+          "supplies": 960,
+          "office": 1280,
+          "organization": 1600,
+          "election": 1920,
+          "publication": 2240,
+          "publicity": 2560,
+          "fundraising": 2880,
+          "otherBusiness": 3200,
+          "research": 3520,
+          "donation": 3840,
+          "other": 4160
+        },
+        "total": 29120
+      }
+    },
+    {
+      "name": "F党",
+      "partyId": "party-f",
+      "received": 16000,
+      "fundStart": 4000,
+      "spent": 14560,
+      "running": 1600,
+      "activity": 12960,
+      "fundEnd": 5445,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 120,
+          "utilities": 240,
+          "supplies": 360,
+          "office": 480,
+          "organization": 600,
+          "election": 720,
+          "publication": 840,
+          "publicity": 960,
+          "fundraising": 1080,
+          "otherBusiness": 1200,
+          "research": 1320,
+          "donation": 1440,
+          "other": 1560
+        },
+        "total": 10920
+      },
+      "branches": {
+        "items": {
+          "personnel": 40,
+          "utilities": 80,
+          "supplies": 120,
+          "office": 160,
+          "organization": 200,
+          "election": 240,
+          "publication": 280,
+          "publicity": 320,
+          "fundraising": 360,
+          "otherBusiness": 400,
+          "research": 440,
+          "donation": 480,
+          "other": 520
+        },
+        "total": 3640
+      },
+      "both": {
+        "items": {
+          "personnel": 160,
+          "utilities": 320,
+          "supplies": 480,
+          "office": 640,
+          "organization": 800,
+          "election": 960,
+          "publication": 1120,
+          "publicity": 1280,
+          "fundraising": 1440,
+          "otherBusiness": 1600,
+          "research": 1760,
+          "donation": 1920,
+          "other": 2080
+        },
+        "total": 14560
+      }
+    },
+    {
+      "name": "L党",
+      "partyId": null,
+      "received": 800,
+      "fundStart": 200,
+      "spent": 536,
+      "running": 48,
+      "activity": 488,
+      "fundEnd": 469,
+      "fundYield": 5,
+      "gap": 0,
+      "headquarters": {
+        "items": {
+          "personnel": 6,
+          "utilities": 12,
+          "supplies": 18,
+          "office": 0,
+          "organization": 30,
+          "election": 36,
+          "publication": 42,
+          "publicity": 0,
+          "fundraising": 54,
+          "otherBusiness": 60,
+          "research": 66,
+          "donation": 0,
+          "other": 78
+        },
+        "total": 402
+      },
+      "branches": {
+        "items": {
+          "personnel": 2,
+          "utilities": 4,
+          "supplies": 6,
+          "office": 0,
+          "organization": 10,
+          "election": 12,
+          "publication": 14,
+          "publicity": 0,
+          "fundraising": 18,
+          "otherBusiness": 20,
+          "research": 22,
+          "donation": 0,
+          "other": 26
+        },
+        "total": 134
+      },
+      "both": {
+        "items": {
+          "personnel": 8,
+          "utilities": 16,
+          "supplies": 24,
+          "office": 0,
+          "organization": 40,
+          "election": 48,
+          "publication": 56,
+          "publicity": 0,
+          "fundraising": 72,
+          "otherBusiness": 80,
+          "research": 88,
+          "donation": 0,
+          "other": 104
+        },
+        "total": 536
+      }
+    },
+    {
+      "name": "M党",
+      "partyId": null,
+      "received": 0,
+      "fundStart": null,
+      "spent": null,
+      "running": null,
+      "activity": null,
+      "fundEnd": null,
+      "fundYield": 0,
+      "gap": null,
+      "headquarters": {
+        "items": {
+          "personnel": null,
+          "utilities": null,
+          "supplies": null,
+          "office": null,
+          "organization": null,
+          "election": null,
+          "publication": null,
+          "publicity": null,
+          "fundraising": null,
+          "otherBusiness": null,
+          "research": null,
+          "donation": null,
+          "other": null
+        },
+        "total": null
+      },
+      "branches": {
+        "items": {
+          "personnel": 0,
+          "utilities": 0,
+          "supplies": 0,
+          "office": 0,
+          "organization": 0,
+          "election": 0,
+          "publication": 0,
+          "publicity": 0,
+          "fundraising": 0,
+          "otherBusiness": 0,
+          "research": 0,
+          "donation": 0,
+          "other": 0
+        },
+        "total": 0
+      },
+      "both": {
+        "items": {
+          "personnel": null,
+          "utilities": null,
+          "supplies": null,
+          "office": null,
+          "organization": null,
+          "election": null,
+          "publication": null,
+          "publicity": null,
+          "fundraising": null,
+          "otherBusiness": null,
+          "research": null,
+          "donation": null,
+          "other": null
+        },
+        "total": null
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ export * from "./finance.ts";
 export * from "./lens.ts";
 export * from "./membership.ts";
 export * from "./organization.ts";
+export * from "./party-subsidies.ts";
 export * from "./past-elections.ts";
 export * from "./person.ts";
 export * from "./population.ts";

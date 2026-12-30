@@ -31,6 +31,7 @@ export type DiffInput = Pick<
   | "population"
   | "electors"
   | "pastElections"
+  | "partySubsidies"
   | "changes"
 >;
 
@@ -338,6 +339,21 @@ export function diffReport(
           past
             ? `- ${past.rounds[0]?.name}から${past.rounds.at(-1)?.name}まで・${past.rounds.length}回分${p.pastElections ? "に変わった" : "が入った"}（衆議院の「選挙の結果」のページに出る）`
             : "- 載せなくなった",
+        ],
+  );
+  // 政党交付金（決定事項75）。新しい年の資料を置いたときと、政党の一覧が変わったときに変わる
+  const subsidies = next.partySubsidies;
+  section(
+    "政党交付金",
+    JSON.stringify(subsidies) === JSON.stringify(p.partySubsidies)
+      ? []
+      : [
+          subsidies
+            ? `- ${subsidies.year}年分・${subsidies.parties.length}の党と団体${p.partySubsidies ? `に変わった（前回：${p.partySubsidies.year}年分・${p.partySubsidies.parties.length}）` : "が入った"}（政党のページと「政党交付金」のページに出る）`
+            : "- 載せなくなった",
+          ...(subsidies?.parties ?? [])
+            .filter((x) => x.partyId === null)
+            .map((x) => `- いまの政党の一覧にない：${x.name}`),
         ],
   );
   section(

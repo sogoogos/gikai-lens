@@ -34,6 +34,8 @@ export const urls = {
   committee: (c: Committee) => `${chamberBase(get(chamberById, c.chamberId))}committees/${c.slug}/`,
   parties: () => "/parties/",
   party: (p: Party) => `/parties/${p.slug}/`,
+  /** 政党交付金の一覧（決定事項75） */
+  partySubsidies: () => "/parties/subsidies/",
   area: () => "/area/",
   /** 地図（都道府県のタイル）と都道府県ごとのページ。/pref/ は将来の都道府県議会のために空けておく */
   map: () => "/kokkai/map/",

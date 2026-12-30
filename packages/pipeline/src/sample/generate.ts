@@ -27,6 +27,7 @@ import {
   type Membership,
   type Party,
   type PartyMembership,
+  type PartySubsidies,
   type PastElections,
   type Person,
   POPULATION_TOP_AGE,
@@ -38,6 +39,8 @@ import {
   type SelfReportedTag,
   type Source,
   type SpeechStats,
+  SUBSIDY_ITEMS,
+  type SubsidyItem,
 } from "@gikai-lens/schema";
 import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
@@ -87,6 +90,8 @@ const SRC = {
   population: "src-sample-population",
   electors: "src-sample-electors",
   pastElections: "src-sample-past-elections",
+  partySubsidies: "src-sample-party-subsidies",
+  partySubsidiesBreakdown: "src-sample-party-subsidies-breakdown",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -110,6 +115,8 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   population: "人口（年齢・男女別）",
   electors: "選挙区ごとの有権者の数",
   pastElections: "古い総選挙の党派別の当選者数",
+  partySubsidies: "政党交付金の概要",
+  partySubsidiesBreakdown: "政党交付金による支出の内訳",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -1087,6 +1094,7 @@ export function generateSampleDataset(): Dataset {
     population: samplePopulation(),
     electors: sampleElectors(districts),
     pastElections: samplePastElections(shugiin.id),
+    partySubsidies: samplePartySubsidies(parties),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1118,6 +1126,87 @@ function samplePopulation(): Population {
       const total = age <= 50 ? 10_000 + age * 100 : 15_000 - (age - 50) * 280;
       return { age, total, women: Math.round(total * (age < 60 ? 0.49 : 0.55)) };
     }),
+  };
+}
+
+/**
+ * 架空の政党交付金（決定事項75。金額は千円。実在の党の数ではない）。最後の政党は資料の表にないものとし、
+ * 名前が変わった党・返還などで残高が合わない党・いまの一覧にない党・「不明」の団体を入れる
+ */
+function samplePartySubsidies(parties: Party[]): PartySubsidies {
+  const row = (name: string, partyId: string | null, k: number, gap = 0) => {
+    const part = (n: number) => {
+      const items = Object.fromEntries(
+        SUBSIDY_ITEMS.map((key, i) => [key, i % 4 === 3 && n < 40 ? 0 : (i + 1) * n]),
+      ) as PartySubsidies["parties"][number]["both"]["items"];
+      return { items, total: sum(items, SUBSIDY_ITEMS) };
+    };
+    const sum = (
+      items: PartySubsidies["parties"][number]["both"]["items"],
+      keys: readonly SubsidyItem[],
+    ) => keys.reduce((n, key) => n + (items[key] ?? 0), 0);
+    const headquarters = part(k * 3);
+    const branches = part(k);
+    const items = Object.fromEntries(
+      SUBSIDY_ITEMS.map((key) => [
+        key,
+        (headquarters.items[key] ?? 0) + (branches.items[key] ?? 0),
+      ]),
+    ) as PartySubsidies["parties"][number]["both"]["items"];
+    const spent = headquarters.total + branches.total;
+    const running = sum(items, SUBSIDY_ITEMS.slice(0, 4));
+    const received = k * 400;
+    const fundStart = k * 100;
+    return {
+      name,
+      partyId,
+      received,
+      fundStart,
+      spent,
+      running,
+      activity: spent - running,
+      fundEnd: received + fundStart + 5 - spent - gap,
+      fundYield: 5,
+      gap,
+      headquarters,
+      branches,
+      both: { items, total: spent },
+    };
+  };
+  const shown = parties.slice(0, -1);
+  const unknown = {
+    items: Object.fromEntries(SUBSIDY_ITEMS.map((key) => [key, null])) as Record<SubsidyItem, null>,
+    total: null,
+  };
+  const none = {
+    items: Object.fromEntries(SUBSIDY_ITEMS.map((key) => [key, 0])) as Record<SubsidyItem, 0>,
+    total: 0,
+  };
+  return {
+    year: 2025,
+    sourceId: SRC.partySubsidies,
+    breakdownSourceId: SRC.partySubsidiesBreakdown,
+    parties: [
+      ...shown.map((p, i) =>
+        row(i === 1 ? `旧${p.name}` : p.name, p.id, (shown.length - i) * 40, i === 2 ? 1200 : 0),
+      ),
+      row("L党", null, 2),
+      {
+        name: "M党",
+        partyId: null,
+        received: 0,
+        fundStart: null,
+        spent: null,
+        running: null,
+        activity: null,
+        fundEnd: null,
+        fundYield: 0,
+        gap: null,
+        headquarters: unknown,
+        branches: none,
+        both: unknown,
+      },
+    ],
   };
 }
 
