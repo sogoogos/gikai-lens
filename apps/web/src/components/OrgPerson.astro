@@ -1,0 +1,44 @@
+---
+/** 組織図の1人：名前（議員のページへのリンク）と、院・会派。会派は色を使わず文字で書く（決定事項69） */
+import { NO_DATA } from "../lib/format.ts";
+import { belonging, personOf } from "../lib/organization-data.ts";
+import { urls } from "../lib/urls.ts";
+
+interface Props {
+  personId: string;
+  strong?: boolean;
+  /** 兼ねているほかの府省庁 */
+  also?: string[];
+}
+const { personId, strong = false, also = [] } = Astro.props;
+const p = personOf(personId);
+---
+
+<span class="person"><a class:list={{ strong }} href={urls.member(p)}>{p.name.value ?? NO_DATA}</a><span class="sub from">{belonging(personId).text}</span>{also.length > 0 && <span class="sub from">（{also.join("・")}と兼任）</span>}</span>
+
+<style>
+  .person {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  .strong {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .from {
+    font-size: 12px;
+  }
+  /* 指で押しやすい高さ（7章：44px） */
+  @media (pointer: coarse) {
+    a {
+      min-height: 44px;
+    }
+  }
+</style>

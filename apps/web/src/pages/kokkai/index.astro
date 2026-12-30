@@ -11,6 +11,7 @@ import {
   seatTotal,
 } from "../../lib/data.ts";
 import { electionsOf } from "../../lib/elections.ts";
+import { hasOrganization } from "../../lib/organization-data.ts";
 import { populationViews } from "../../lib/population-view.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -47,6 +48,17 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
         ))
       }
     </ul>
+    {
+      hasOrganization && (
+        <section class="card party" aria-labelledby="h-organization">
+          <h2 id="h-organization">国会と内閣の組織図</h2>
+          <p class="sub">内閣・委員会・政党の、どの役職にどの議員が就いているかを並べたページ</p>
+          <p class="links">
+            <a href={urls.organization()}>組織図を見る</a>
+          </p>
+        </section>
+      )
+    }
     {
       populationViews.length > 0 && (
         <section class="card party" aria-labelledby="h-population">

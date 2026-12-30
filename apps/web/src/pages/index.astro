@@ -16,6 +16,7 @@ import {
 } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
+import { hasOrganization } from "../lib/organization-data.ts";
 import { urls } from "../lib/urls.ts";
 
 const all = lensesFor(shugiin).find((l) => l.predicate === "all");
@@ -79,6 +80,15 @@ const entrances: Entrance[] = [
           href: urls.funds(shugiin),
           title: "政治資金から",
           text: "衆議院議員の資金管理団体の収入と支出を、合計した内訳で見られます。",
+        },
+      ]
+    : []),
+  ...(hasOrganization
+    ? [
+        {
+          href: urls.organization(),
+          title: "組織図から",
+          text: "内閣・委員会・政党の、どの役職にどの議員が就いているかを見られます。",
         },
       ]
     : []),
