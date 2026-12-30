@@ -536,7 +536,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "小選挙区が属するブロック",
         (d) => (d.parentId ? must(districts, d.parentId).name : null),
       ],
-      ["seats", "定数", "参議院は、半数ずつ3年ごとに選ぶ全体の人数", (d) => d.seats.value],
+      [
+        "seats",
+        "定数",
+        "参議院は、半数ずつ3年ごとに選ぶ全体の人数。廃止された参議院の区だけは、最後の通常選挙で選んだ人数",
+        (d) => d.seats.value,
+      ],
       [
         "from",
         "使われ始めた日",
@@ -844,7 +849,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "参議院議員通常選挙の当選人と、いまの国会議員の、届出の名前・党派・得票数・当落。",
       notes: [
-        "落選した候補者は、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです。比例代表で落選した人は、サイトでも載せていません。",
+        "落選した候補者は、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです（直近の2回より前の選挙では、サイトでも記録していません）。比例代表で落選した人は、サイトでも載せていません。",
         ...leftCouncillors.map(
           ([id, n]) =>
             `${must(elections, id).name}では、入れていない選挙区の落選者が${n}人います。候補者全員の結果は、出典の資料にあります。`,
