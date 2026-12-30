@@ -33,7 +33,7 @@ describe("都道府県の共有用の画像", () => {
     for (const p of data.ds.prefectures) {
       const lines = view.prefectureImageLines(p);
       expect(lines.length, p.name).toBeLessThanOrEqual(3);
-      // 40px の字で 600px に入るのは15字まで
+      // 36px の字で 600px に入るのは16字までなので、少し余裕を見る
       for (const l of lines) expect(l.length, l).toBeLessThanOrEqual(15);
     }
   });
