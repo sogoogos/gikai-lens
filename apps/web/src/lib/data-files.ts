@@ -837,7 +837,6 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         new Map<string, number>(),
       ),
   ];
-  const countedAsLabel = "党派別の表での党派";
   const councillorFile = table(
     {
       slug: "candidates-sangiin",
@@ -854,11 +853,6 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
         ...preliminary("得票数と当落", sharedCouncillors),
         "比例代表の得票数は、その人の名前が書かれた票の数です。党派の名前の票は含みません。",
-        ...(sharedCouncillors.some((r) => r.countedAs)
-          ? [
-              `総務省の党派別の表で、候補者ごとの表と違う党派に数えられている人がいます。「${countedAsLabel}」に、その党派を書いています。`,
-            ]
-          : []),
       ],
     },
     sharedCouncillors,
@@ -910,12 +904,6 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "議員ID",
         `${MEMBER_ID}。本人と確かめられた国会議員（在職が終わった人を含む）だけ`,
         (r) => r.personId,
-      ],
-      [
-        "countedAs",
-        countedAsLabel,
-        "総務省の党派別の表で、「党派」と違う党派に数えられている人だけ。ほかは空",
-        (r) => r.countedAs ?? null,
       ],
     ],
     (r) => [r.sourceId],
