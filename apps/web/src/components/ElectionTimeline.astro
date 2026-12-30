@@ -80,8 +80,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
         aria-valuetext={data[last]?.label}
         autocomplete="off"
       />
-      <ol class:list={["ticks small sub num", { many: rounds.length > 7 }]} aria-hidden="true">
-        {rounds.map((r, i) => <li class={(last - i) % 2 === 1 ? "alt" : undefined}>{r.year}</li>)}
+      <ol class:list={["ticks small sub num", { many: rounds.length > 7, dense: rounds.length > 10 }]} aria-hidden="true">
+        {rounds.map((r, i) => <li class={(last - i) % 2 === 1 ? "alt" : (last - i) % 4 === 2 ? "alt2" : undefined}>{r.year}</li>)}
       </ol>
     </div>
     <div class="buttons">
@@ -232,6 +232,10 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     display: grid;
     gap: 8px;
   }
+  .controls,
+  .slider {
+    min-width: 0;
+  }
   .controls[hidden] {
     display: none;
   }
@@ -284,6 +288,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   .ticks li {
     width: 24px;
+    /* 回が多いと、狭い画面では目盛りの幅の合計がカードの幅を超えるので、縮められるようにする */
+    min-width: 0;
     display: flex;
     justify-content: center;
     white-space: nowrap;
@@ -294,9 +300,10 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   .ticks li:last-child {
     justify-content: flex-end;
   }
-  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下） */
+  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下。11回以上は、幅360px 未満では3つおき） */
   @media (max-width: 359px) {
-    .ticks .alt {
+    .ticks .alt,
+    .ticks.dense .alt2 {
       visibility: hidden;
     }
   }
