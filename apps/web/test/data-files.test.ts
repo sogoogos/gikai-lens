@@ -353,8 +353,15 @@ describe("配る候補者（決定事項34）", () => {
       `${election.name}では、入れていない小選挙区の落選者が${before + 2}人います`,
     );
     expect(f.rows).toHaveLength(
-      ds.candidateResults.filter((r) => isSharedCandidate(r, isServing)).length,
+      ds.candidateResults.filter(
+        (r) => !r.kind.startsWith("councillor-") && isSharedCandidate(r, isServing),
+      ).length,
     );
+  });
+  it("参議院の候補者ごとの結果は、まだ配らない（決定事項72）", () => {
+    expect(ds.candidateResults.some((r) => r.kind.startsWith("councillor-"))).toBe(true);
+    const out = JSON.stringify(file("candidates", buildDataFiles(ds, refDate, links)).rows);
+    expect(out).not.toContain("election-sangiin");
   });
 });
 
