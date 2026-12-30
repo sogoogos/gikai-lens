@@ -9,7 +9,7 @@
  * - 取得や読み取りに失敗したり、決められない人がいたりした党は、その党だけを前回のデータのままにし、ほかの党は進める（決定事項70）。
  *   失敗した党をまとめて fallback で返す（夜間の取り込みは最後に実行を失敗にする）
  * - 次のときは、どの党も前回のデータのままにする：どの党のサイトも読めない、失敗した党に前回のデータがない（初めて足した党。
- *   その党の議員だけが欠けるため）、登録した一覧に誤りがある、党によらない問題がある
+ *   その党の議員だけが欠けるため）、登録した一覧に誤りがある（突き合わせられない人がいる・中身を直したのに見た日が前のままなども）、党によらない問題がある
  */
 import type {
   CuratedPartyList,
@@ -256,7 +256,13 @@ export async function buildPartyListsOrKeepPrevious(
     // 突き合わせで決められない人がいた党も、その党だけを前回のままにして、作り直す
     while (built.problems.length > 0) {
       const all = built.problems.slice(0, 5).join(" / ");
-      if (built.partyProblems.length < built.problems.length) return keepPrevious(all);
+      // 登録した一覧の誤りは、直せば済むので、どの党も前回のままにして知らせる（「読めなかった党」の印を付けると、
+      // もともと自動では読んでいない党のページの断り書きが、実際と合わなくなる）
+      const registeredWrong = built.partyProblems.some((p) =>
+        sites.some((s) => s.id === p.partyId && s.byHand),
+      );
+      if (built.partyProblems.length < built.problems.length || registeredWrong)
+        return keepPrevious(all);
       for (const s of sites) {
         const own = built.partyProblems.filter((p) => p.partyId === s.id).map((p) => p.text);
         if (own.length === 0) continue;
