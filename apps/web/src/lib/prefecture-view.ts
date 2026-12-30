@@ -39,7 +39,7 @@ export function prefectureMembersText(current: string): string {
 }
 
 /**
- * 画像に書く行：院ごとに、選挙区とブロック。
+ * 画像に書く行：院ごとに、選挙区とブロック。ブロックは行を分ける（1行だと、LINE の正方形の切り取りで両端が欠ける）。
  * 小選挙区は数だけを書く（「小選挙区5」だと第5区と読めるので「全5区」）
  */
 export function prefectureImageLines(prefecture: Prefecture): string[] {
@@ -50,7 +50,7 @@ export function prefectureImageLines(prefecture: Prefecture): string[] {
       ...local.filter((d) => d.kind !== "single-member").map((d) => d.name),
       ...blocks.map((d) => d.name),
     ];
-    return parts.length > 0 ? [`${chamber.name}：${parts.join("・")}`] : [];
+    return parts.map((part, i) => (i === 0 ? `${chamber.name}：${part}` : part));
   });
 }
 

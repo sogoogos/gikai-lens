@@ -81,7 +81,7 @@ export function districtAreaLines(district: District, maxUnits: number): string[
     return nameLines(
       munis.map((m) => `${m.name}${m.partial ? "（一部）" : ""}`),
       maxUnits,
-      2,
+      3,
       "市区町村",
     );
   // 参議院の選挙区は、名前に都道府県が入っている
@@ -89,7 +89,7 @@ export function districtAreaLines(district: District, maxUnits: number): string[
   return nameLines(
     district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code),
     maxUnits,
-    2,
+    3,
     "都道府県",
   );
 }
