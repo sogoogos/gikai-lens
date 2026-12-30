@@ -300,7 +300,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   .ticks li:last-child {
     justify-content: flex-end;
   }
-  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下。11回以上は、幅360px 未満では3つおき） */
+  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下。11回以上は700px 以下、さらに幅360px 未満では3つおき） */
   @media (max-width: 359px) {
     .ticks .alt,
     .ticks.dense .alt2 {
@@ -309,6 +309,11 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   @media (max-width: 480px) {
     .ticks.many .alt {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 700px) {
+    .ticks.dense .alt {
       visibility: hidden;
     }
   }
