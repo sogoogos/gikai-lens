@@ -7,7 +7,8 @@
  *   かなの入った表記の漢字が、もう一方の表記に同じ順で含まれるときだけ（「森 ようすけ」と「森 洋介」など。読みが同じ別人や、
  *   前後の人とつながった表記に当てないため）。読みで決めた人は、人が確かめられるよう注意に出す
  * - 決められない人（当たる議員が2人以上・見つからない・一覧の2人が同じ議員に当たる）が1人でもいれば問題として返す
- *   （取り込みは前回のデータのまま進む）
+ *   （取り込みは、その党だけを前回のデータのままにする。決定事項70）
+ * - 読めなかった党（unread）は、前回の政党・所属・役職・出典をそのまま入れ、listUnread の印を付ける
  * - 始まりの日は入党した日ではなく、一覧で確かめた日（出典の取得日。中身が前回と同じ出典は前回の取得日のまま）。
  *   前回から載っている人は、前回の日のまま。載らなくなった人は、その日を終わりの日にする（離党した日ではない）。
  *   載らなくなった人は、氏名を注意に出す
@@ -52,15 +53,20 @@ export interface FetchedLeaderPage {
   retrievedOn: string;
 }
 
+type ListedSite = Pick<
+  PartySite,
+  "id" | "slug" | "name" | "shortName" | "colorToken" | "officialUrl" | "citeTop" | "byHand"
+>;
+/** 一覧と代表者のページを読めた党 */
+export interface ReadPartyList {
+  site: ListedSite;
+  pages: FetchedListPage[];
+  leader: FetchedLeaderPage;
+}
+
 export interface PartyListsInput {
-  lists: {
-    site: Pick<
-      PartySite,
-      "id" | "slug" | "name" | "shortName" | "colorToken" | "officialUrl" | "citeTop" | "byHand"
-    >;
-    pages: FetchedListPage[];
-    leader: FetchedLeaderPage;
-  }[];
+  /** 書き出す順。unread は、読めなかったので前回のデータのままにする党（前回のデータに政党があること） */
+  lists: (ReadPartyList | { site: ListedSite; unread: true })[];
   people: Person[];
   memberships: Membership[];
   factions: Faction[];
@@ -76,6 +82,8 @@ export interface PartyListsBuilt {
   sources: Source[];
   /** 止める問題（決められない人など）。あれば取り込みは前回のデータのまま進む */
   problems: string[];
+  /** problems のうち、1つの党の一覧に由来するもの（その党だけを前回のままにすれば、ほかの党は進められる） */
+  partyProblems: { partyId: string; text: string }[];
   /** 人が確かめてほしい注意（読みで突き合わせた人、載らなくなった人、1人も読めなくなった一覧、代表者の変化） */
   notes: string[];
   /** 党ごとの人数、一覧に残っている元議員など（取り込みの記録の行に出す） */
@@ -127,6 +135,12 @@ interface Candidate {
 
 export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
   const problems: string[] = [];
+  const partyProblems: PartyListsBuilt["partyProblems"] = [];
+  const partyProblem = (partyId: string, text: string) => {
+    problems.push(text);
+    partyProblems.push({ partyId, text });
+  };
+  const readLists = input.lists.filter((l): l is ReadPartyList => !("unread" in l));
   const notes: string[] = [];
   const summary: string[] = [];
   const peopleById = new Map(input.people.map((p) => [p.id, p]));
@@ -165,6 +179,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     e: ListedMember,
     pageHouse: House | null,
     where: string,
+    partyId: string,
   ): { c: Candidate; byKana: boolean } | null | undefined => {
     const house = e.house ?? pageHouse;
     const inHouse = candidates.filter((c) => house === null || c.house === house);
@@ -173,7 +188,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const byName = inHouse.filter((c) => names.has(c.nameKey));
     if (byName.length === 1) return { c: byName[0] as Candidate, byKana: false };
     if (byName.length > 1) {
-      problems.push(`${who}に当たる議員が${byName.length}人いて決められない`);
+      partyProblem(partyId, `${who}に当たる議員が${byName.length}人いて決められない`);
       return undefined;
     }
     // 氏名がそのまま合う元議員がいれば、読みで別のいまの議員に当てない
@@ -195,17 +210,17 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       );
       if (byKana.length === 1) return { c: byKana[0] as Candidate, byKana: true };
       if (byKana.length > 1) {
-        problems.push(`${who}に読みが同じ議員が${byKana.length}人いて決められない`);
+        partyProblem(partyId, `${who}に読みが同じ議員が${byKana.length}人いて決められない`);
         return undefined;
       }
     }
-    problems.push(`${who}が${house ?? "衆議院・参議院"}の議員の中に見つからない`);
+    partyProblem(partyId, `${who}が${house ?? "衆議院・参議院"}の議員の中に見つからない`);
     return undefined;
   };
 
   // 出典（一覧のページごとと、代表者のページ）。中身が前回と同じなら前回の取得日のまま。所属・役職の日付にもこの取得日を使う
   const sources = keepUnchangedSources(
-    input.lists.flatMap(({ site, pages, leader }) => [
+    readLists.flatMap(({ site, pages, leader }) => [
       ...pages.map(
         (p): Source => ({
           id: partyListSourceId(site.slug, p.page.house),
@@ -249,7 +264,39 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
   const listedAnywhere = new Set<string>();
   const prevPartyById = new Map(input.prev.parties.map((p) => [p.id, p]));
   const prevRoleById = new Map(input.prev.roles.map((r) => [r.id, r]));
-  for (const { site, pages, leader } of input.lists) {
+  const prevSourceById = new Map(input.prev.sources.map((s) => [s.id, s]));
+  for (const list of input.lists) {
+    const { site } = list;
+    if ("unread" in list) {
+      const kept = prevPartyById.get(site.id);
+      if (!kept) throw new Error(`前回のデータがないので、前回のままにできない：${site.name}`);
+      const records = input.prev.partyMemberships.filter((pm) => pm.partyId === site.id);
+      const open = records.filter((pm) => pm.to === null).map((pm) => pm.personId);
+      parties.push({ ...kept, listUnread: true });
+      partyMemberships.push(...records);
+      for (const id of open) listedAnywhere.add(id);
+      // 議員でなくなった人の党の役職は残さない
+      const keptRoles = input.prev.roles.filter(
+        (r) => r.orgId === site.id && pool.get(r.personId)?.former === false,
+      );
+      roles.push(...keptRoles);
+      for (const id of new Set([
+        kept.officialUrl.sourceId,
+        kept.leader.sourceId,
+        ...kept.memberListSourceIds,
+        ...keptRoles.map((r) => r.sourceId),
+      ])) {
+        const s = prevSourceById.get(id);
+        if (!s) problems.push(`${site.name}の前回の出典 ${id} がない`);
+        else if (!sourceById.has(id)) {
+          sources.push(s);
+          sourceById.set(id, s);
+        }
+      }
+      summary.push(`${site.name} 読めなかったので、前回のデータのまま（所属 ${open.length}人）`);
+      continue;
+    }
+    const { pages, leader } = list;
     const listName = partyListName(site.name);
     const pageSources = pages.map((p) => {
       const s = sourceById.get(partyListSourceId(site.slug, p.page.house));
@@ -266,14 +313,15 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     const servingByListedName = new Map<string, Set<string>>();
     for (const { p, s } of pageSources)
       for (const e of p.page.members) {
-        const r = match(e, p.page.house, listName);
+        const r = match(e, p.page.house, listName, site.id);
         if (!r) continue;
         const id = r.c.person.id;
         const before = listedAs.get(id);
         if (before !== undefined) {
           // 同じ表記が2回載っているだけなら1人とみる。表記が違う2人が同じ議員に当たれば決められない
           if (comparableName(before) !== comparableName(e.name))
-            problems.push(
+            partyProblem(
+              site.id,
               `${listName}の「${before}」と「${e.name}」が、同じ議員（${r.c.person.name.value}）に当たって決められない`,
             );
           continue;
@@ -359,7 +407,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         leader.retrievedOn <= lastSeen &&
         (ended > 0 || added > 0 || leaderChanged)
       )
-        problems.push(
+        partyProblem(
+          site.id,
           `${site.name}の登録の中身（か、議員との突き合わせの結果）が変わったのに、checkedAt が前の ${lastSeen} より後でない（${leader.retrievedOn}）。見直した日に直す`,
         );
     }
@@ -488,7 +537,6 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
   }
 
   // 終わった所属が、今回は作らなかった出典（一覧のページの分け方が変わったときなど）を指していれば、前回の出典を残す
-  const prevSourceById = new Map(input.prev.sources.map((s) => [s.id, s]));
   for (const id of new Set(partyMemberships.map((pm) => pm.sourceId))) {
     if (sourceById.has(id)) continue;
     const kept = prevSourceById.get(id);
@@ -526,7 +574,8 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         .join("、")}）`,
     );
 
-  // 運営者が見て登録した一覧（決定事項44）は毎晩確かめていないので、古くなったおそれのある人を注意に出す
+  // 運営者が見て登録した一覧（決定事項44）と、読めずに前回のままにした一覧（決定事項70）は、いまのページを確かめていないので、
+  // 古くなったおそれのある人を注意に出す
   const nameOf = (personId: string) => peopleById.get(personId)?.name.value ?? personId;
   const openOf = (partyId: string) =>
     new Set(
@@ -534,9 +583,25 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         .filter((pm) => pm.partyId === partyId && pm.to === null)
         .map((pm) => pm.personId),
     );
-  for (const { site, pages } of input.lists) {
-    if (!site.byHand) continue;
-    const checkedOn = pages.map((p) => p.retrievedOn).sort()[0] ?? "";
+  for (const list of input.lists) {
+    const { site } = list;
+    const unread = "unread" in list;
+    if (!unread && !site.byHand) continue;
+    const checkedOn =
+      (unread
+        ? (prevPartyById.get(site.id)?.memberListSourceIds ?? []).map(
+            (id) => prevSourceById.get(id)?.retrievedAt ?? "",
+          )
+        : list.pages.map((p) => p.retrievedOn)
+      ).sort()[0] ?? "";
+    const listLabel = `${site.name}の一覧（${
+      site.byHand
+        ? `${checkedOn} に運営者が見て登録`
+        : `今回は読めず、前回のまま。取得日 ${checkedOn}`
+    }）`;
+    const todo = site.byHand
+      ? `${site.name}の一覧を見直す`
+      : `${site.name}のページを見て、いまの所属を確かめる`;
     const own = openOf(site.id);
     // 前回も両方に載っていた人は出さない（両方の党が載せているだけのことがあり、見直しても変わらないため）
     const openBefore = new Set(openPrev.map((pm) => `${pm.partyId} ${pm.personId}`));
@@ -553,7 +618,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       );
     if (both.length > 0)
       notes.push(
-        `${site.name}の一覧（${checkedOn} に運営者が見て登録）と、ほかの党の一覧の両方に載るようになった議員がいる：${both.join("、")}。${site.name}の一覧を見直す`,
+        `${listLabel}と、ほかの党の一覧の両方に載るようになった議員がいる：${both.join("、")}。${todo}`,
       );
     // 議員でなくなったあとに見直しても、党の一覧に残っていることがある。見直したあとは出さない
     const lastDayOf = (id: string) =>
@@ -567,7 +632,7 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
     );
     if (gone.length > 0)
       notes.push(
-        `${site.name}の一覧（${checkedOn} に運営者が見て登録）に、いまは議員でない人がいる：${gone.map(nameOf).join("、")}。${site.name}の一覧を見直す`,
+        `${listLabel}に、いまは議員でない人がいる：${gone.map(nameOf).join("、")}。${todo}`,
       );
     // どの一覧にも載っていない議員のうち、会派の名前が党名と同じ人と、登録のあとで議員になった人
     const missing = input.memberships
@@ -576,13 +641,15 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
         const aff = m.affiliations.find((a) => a.value?.to === null)?.value;
         if (aff && factionName.get(aff.factionId) === site.name)
           return [`${nameOf(m.personId)}（会派が${site.name}）`];
-        return m.from > checkedOn ? [`${nameOf(m.personId)}（登録のあとで議員になった）`] : [];
+        return m.from > checkedOn
+          ? [`${nameOf(m.personId)}（${site.byHand ? "登録" : "取得"}のあとで議員になった）`]
+          : [];
       });
     if (missing.length > 0)
       notes.push(
-        `${site.name}の一覧（${checkedOn} に運営者が見て登録）に、その後に載ったかもしれない議員がいる：${missing.join("、")}。${site.name}の一覧を見直す`,
+        `${listLabel}に、その後に載ったかもしれない議員がいる：${missing.join("、")}。${todo}`,
       );
   }
 
-  return { parties, partyMemberships, roles, sources, problems, notes, summary };
+  return { parties, partyMemberships, roles, sources, problems, partyProblems, notes, summary };
 }

@@ -1636,7 +1636,7 @@
     "updatedAt": "2026-12-01"
   },
   "member:m134": {
-    "hash": "95372d2cb1d81507a9331a71487be3a4f6f2323ffba61e8b7d3ee2ce96a5ca43",
+    "hash": "ceff69e2112963fbea8ab56d80317bfdd9f7fe465b84621aad7b235b0fe352c1",
     "updatedAt": "2026-12-01"
   },
   "member:m135": {
@@ -2328,7 +2328,7 @@
     "updatedAt": "2026-12-01"
   },
   "member:m290": {
-    "hash": "9886fee74698614de7cf0fb97b6b3678320ad5e5b73c09ca647605c55354c978",
+    "hash": "0e015ca50df5e0b049816b288cbdb7b5ee7c2b668cc0a5bb6a4fd0e9d8c8fcb9",
     "updatedAt": "2026-12-01"
   },
   "member:m291": {
@@ -4292,7 +4292,7 @@
     "updatedAt": "2026-12-01"
   },
   "member:m95": {
-    "hash": "e1e09cd90f8b2ff2da688808a9d274a2681a1336784efc078ecd800519b3e9ff",
+    "hash": "e423c5d72178a1bf64085e1dc8e4da3f6466f31ddb468da83e73689958bbd51a",
     "updatedAt": "2026-12-01"
   },
   "member:m96": {
@@ -4309,6 +4309,10 @@
   },
   "member:m99": {
     "hash": "618cd288b73f4596c45a98cd232428afc1e119e90a66f3fb9edb9642bcb0297c",
+    "updatedAt": "2026-12-01"
+  },
+  "organization": {
+    "hash": "8856e7959d87bdf041503ab89e3381f58025e48f36611fdbe37eb1ef311c6773",
     "updatedAt": "2026-12-01"
   },
   "party:party-a": {

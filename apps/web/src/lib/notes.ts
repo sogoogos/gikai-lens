@@ -49,15 +49,15 @@ export function withFormattedDates(text: string, formatDate: (iso: string) => st
 }
 
 /**
- * どの政党の一覧にも載っていない議員に添える文（決定事項33・44）。毎日確かめている党と、運営者が一覧を見て登録した党は、
- * 確かめた日が違うので分けて書く。format は日付の書き方
+ * どの政党の一覧にも載っていない議員に添える文（決定事項33・44）。毎日確かめている党と、運営者が一覧を見て登録した党・
+ * いま一覧を読めていない党（決定事項70）は、確かめた日が違うので分けて書く。format は日付の書き方
  */
 export function partyListCheckNote(
-  check: { date: string; parties: number; byHand: { name: string; date: string }[] },
+  check: { date: string; parties: number; separately: { name: string; date: string }[] },
   format: (date: string) => string,
 ): string {
   return [
     `${format(check.date)}に、${check.parties}党の所属国会議員の一覧で確かめました。`,
-    ...check.byHand.map((p) => `${p.name}の一覧は、${format(p.date)}に確かめました。`),
+    ...check.separately.map((p) => `${p.name}の一覧は、${format(p.date)}に確かめました。`),
   ].join("");
 }

@@ -69,6 +69,13 @@ import { Rng } from "./rng.ts";
 export const SAMPLE_DATE = "2026-12-01";
 const SEED = 20261205;
 
+/** 内閣の役職の見本（架空）。組織図のページで、府省庁の決まらない役職・兼任・副大臣の見え方を確かめられるようにする */
+const SAMPLE_CABINET = [
+  "国務大臣",
+  "内閣総理大臣",
+  "総務大臣、内閣府特命担当大臣（架空の担当）",
+  "デジタル副大臣、兼内閣府副大臣",
+];
 const SRC = {
   structure: "src-sample-structure",
   prefectures: "src-sample-prefectures",
@@ -942,12 +949,12 @@ export function generateSampleDataset(): Dataset {
         (m) => m.chamberId === shugiin.id && currentPartyOf(m.personId) === "party-a",
       ),
     )
-    .slice(0, 4);
-  for (const m of ministers) {
+    .slice(0, SAMPLE_CABINET.length);
+  for (const [i, m] of ministers.entries()) {
     addRole({
       personId: m.personId,
       kind: "cabinet",
-      title: "国務大臣",
+      title: SAMPLE_CABINET[i] ?? "国務大臣",
       orgId: null,
       from: "2025-10-01",
       to: null,
