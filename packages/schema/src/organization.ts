@@ -43,6 +43,11 @@ export const Party = z.strictObject({
    * ほかの党の一覧は毎晩確かめているが、この党の一覧は、その日にしか確かめていない
    */
   listByHand: z.literal(true).optional(),
+  /**
+   * 前回の取り込みで、一覧か代表者のページを読めず（議員と突き合わせられず）、その前のデータのままにした党だけに付ける
+   * （決定事項70）。読めた日は出典の retrievedAt。読めるようになった晩に外れる
+   */
+  listUnread: z.literal(true).optional(),
 });
 export type Party = z.infer<typeof Party>;
 

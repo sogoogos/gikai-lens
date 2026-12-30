@@ -351,8 +351,17 @@ function partyPageData(
   const partyMemberships = ds.partyMemberships.filter((pm) => pm.personId === personId);
   const serving = memberships.some((m) => m.to === null);
   const listed = currentPartyMemberships(partyMemberships, personId).length > 0;
+  const unread = ds.parties.filter((p) => p.listUnread).map((p) => p.id);
   return {
     partyMemberships,
-    ...(serving && !listed ? { partyUnlisted: { parties: ds.parties.length } } : {}),
+    ...(serving && !listed
+      ? {
+          partyUnlisted: {
+            parties: ds.parties.length,
+            // 一覧を読めていない党（決定事項70）は、確かめた日を分けて書くので、付いた日と外れた日に更新日を進める
+            ...(unread.length > 0 ? { unread } : {}),
+          },
+        }
+      : {}),
   };
 }
