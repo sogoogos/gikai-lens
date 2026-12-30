@@ -116,6 +116,11 @@ import {
   textOf,
 } from "../sources/egov-law.ts";
 import {
+  PAST_ELECTIONS_FILE,
+  PastElectionsFile,
+  pastElectionsFrom,
+} from "../sources/estat-past-elections.ts";
+import {
   censusTownBases,
   ESTAT_TOWNS,
   ESTAT_TOWNS_FILE,
@@ -1191,6 +1196,10 @@ for (const n of reviewNotes) console.log(`  ！ ${n}`);
 const population = populationFrom(
   PopulationFile.parse(JSON.parse(await readFile(join(repoRoot, POPULATION_FILE), "utf8"))),
 );
+// 古い総選挙の党派別の当選者数（data/reference/。一度だけ書き写したもの。決定事項71）
+const pastEl = pastElectionsFrom(
+  PastElectionsFile.parse(JSON.parse(await readFile(join(repoRoot, PAST_ELECTIONS_FILE), "utf8"))),
+);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1205,6 +1214,7 @@ const stepSources = [
   ...hered.sources,
   ...women.sources,
   population.source,
+  pastEl.source,
   ...electors.sources,
   ...fund.sources,
   ...related.sources,
@@ -1260,6 +1270,7 @@ const assembled = assembleKokkaiDataset({
   },
   population: population.population,
   electors: electors.electors,
+  pastElections: pastEl.pastElections,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;

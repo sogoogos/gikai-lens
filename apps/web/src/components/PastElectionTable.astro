@@ -1,0 +1,124 @@
+---
+/**
+ * 結果のページのない古い総選挙の、党派別の当選者数の表（決定事項71）。
+ * 議席図のつまみはスクリプトが要るので、同じ内容をここで読めるようにする
+ */
+import { compareKana } from "@gikai-lens/core";
+import type { Citations } from "../lib/citations.ts";
+import type { PastRound } from "../lib/elections.ts";
+import { formatNumber } from "../lib/format.ts";
+import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
+
+interface Props {
+  chamberName: string;
+  /** 古い順 */
+  rounds: PastRound[];
+  sourceId: string;
+  c: Citations;
+}
+const { chamberName, rounds, sourceId, c } = Astro.props;
+const totals = new Map<string, number>();
+for (const p of rounds.flatMap((r) => r.parties))
+  totals.set(p.party, (totals.get(p.party) ?? 0) + p.seats);
+const parties = [...totals].sort(([a, x], [b, y]) => y - x || compareKana(a, b)).map(([p]) => p);
+const rowOf = (party: string) =>
+  rounds.map((r) => r.parties.find((p) => p.party === party) ?? null);
+const colorOf = (party: string) => rowOf(party).find((p) => p)?.colorToken ?? "neutral";
+const renamed = rounds.some((r) => r.parties.some((p) => p.printed));
+const years = `${rounds[0]?.date.slice(0, 4)}〜${rounds.at(-1)?.date.slice(0, 4)}年`;
+---
+
+<section class="card" id="past" aria-labelledby="past-h">
+  <h2 id="past-h" class="card-title">
+    もっと前の総選挙の当選者数（{years}）<Cite c={c} sourceId={sourceId} />
+  </h2>
+  <PhoneFold block label={`${rounds.length}回分の党派別の人数を表で見る`}>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="past-h">
+    <table role="table" class="data matrix cols">
+      <caption class="visually-hidden">
+        {chamberName}の{years}の総選挙の党派別の当選者数（行：党派、列：回）
+      </caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">党派</th>
+          {
+            rounds.map((r) => (
+              <th role="columnheader" scope="col" class="num">
+                {/第\d+回/.exec(r.name)?.[0] ?? r.name}
+                <span class="year sub">{r.date.slice(0, 4)}<span class="unit">年</span></span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          parties.map((p) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">
+                <span class={`swatch bg-${colorOf(p)}`} aria-hidden="true" /> {p}
+              </th>
+              {rowOf(p).map((x) => (
+                <td role="cell" class="num">
+                  {x ? (
+                    formatNumber(x.seats)
+                  ) : (
+                    <>
+                      <span class="sub" aria-hidden="true">
+                        —
+                      </span>
+                      <span class="visually-hidden">当選者の記載なし</span>
+                    </>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+      <tfoot role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">計</th>
+          {rounds.map((r) => <td role="cell" class="num">{formatNumber(r.total)}</td>)}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+    <p class="small sub note">
+      「—」は、その回にその名前の当選者がいないことを表します。{
+        renamed &&
+          "資料の表では党派の名前が略称で書かれているので、正式な名前に直しました。名前の変わった党派は、その回の名前のまま別の行にしています。同じ名前の行でも、同じ団体とは限りません（解散したあとに、同じ名前で新しく作られた党派など）。第41回からは小選挙区と比例代表による選挙で、それより前とは選び方が違います。"
+      }これらの回は、党派別の当選者数だけを載せています。
+    </p>
+  </PhoneFold>
+</section>
+
+<style>
+  .note {
+    margin-top: 12px;
+  }
+  .matrix th[scope="row"] {
+    white-space: normal;
+    min-width: 10em;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .matrix thead th,
+  .matrix td {
+    text-align: right;
+  }
+  .matrix thead th:first-child {
+    text-align: left;
+  }
+  .year {
+    display: block;
+    font-weight: 400;
+  }
+  .matrix tfoot th,
+  .matrix tfoot td {
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: none;
+  }
+</style>

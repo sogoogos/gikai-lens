@@ -1,0 +1,313 @@
+{
+  "title": "第44回衆議院議員総選挙・最高裁判所裁判官国民審査 結果調：選挙執行期日等（冊子の3ページ）・党派別当選人数の推移（24ページ）",
+  "publisher": "総務省",
+  "pageUrl": "https://www.e-stat.go.jp/stat-search/files?toukei=00200235",
+  "fileUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000008250356&fileKind=2",
+  "licenseId": "gov-standard-2.0",
+  "retrievedAt": "2026-12-30",
+  "sha256": "123bfcf18abe74a670aa41aa3b4e697356bd7090359482d056b2fefa3953508f",
+  "chamberId": "kokkai-shugiin",
+  "rounds": [
+    {
+      "name": "第39回衆議院議員総選挙",
+      "date": "1990-02-18",
+      "total": 512,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 275
+        },
+        {
+          "party": "日本社会党",
+          "printed": "社会",
+          "seats": 136
+        },
+        {
+          "party": "公明党",
+          "printed": "公明",
+          "seats": 45
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 16
+        },
+        {
+          "party": "民社党",
+          "printed": "民社",
+          "seats": 14
+        },
+        {
+          "party": "社会民主連合",
+          "printed": "社民連",
+          "seats": 4
+        },
+        {
+          "party": "進歩党",
+          "printed": "進歩",
+          "seats": 1
+        },
+        {
+          "party": "無所属",
+          "seats": 21
+        }
+      ]
+    },
+    {
+      "name": "第40回衆議院議員総選挙",
+      "date": "1993-07-18",
+      "total": 511,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 223
+        },
+        {
+          "party": "日本社会党",
+          "printed": "社会",
+          "seats": 70
+        },
+        {
+          "party": "新生党",
+          "printed": "新生",
+          "seats": 55
+        },
+        {
+          "party": "公明党",
+          "printed": "公明",
+          "seats": 51
+        },
+        {
+          "party": "日本新党",
+          "seats": 35
+        },
+        {
+          "party": "民社党",
+          "printed": "民社",
+          "seats": 15
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 15
+        },
+        {
+          "party": "新党さきがけ",
+          "printed": "さきがけ",
+          "seats": 13
+        },
+        {
+          "party": "社会民主連合",
+          "printed": "社民連",
+          "seats": 4
+        },
+        {
+          "party": "無所属",
+          "seats": 30
+        }
+      ]
+    },
+    {
+      "name": "第41回衆議院議員総選挙",
+      "date": "1996-10-20",
+      "total": 500,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 239
+        },
+        {
+          "party": "新進党",
+          "printed": "新進",
+          "seats": 156
+        },
+        {
+          "party": "民主党",
+          "printed": "民主",
+          "seats": 52
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 26
+        },
+        {
+          "party": "社会民主党",
+          "printed": "社民",
+          "seats": 15
+        },
+        {
+          "party": "新党さきがけ",
+          "printed": "さきがけ",
+          "seats": 2
+        },
+        {
+          "party": "民主改革連合",
+          "printed": "民改連",
+          "seats": 1
+        },
+        {
+          "party": "無所属",
+          "seats": 9
+        }
+      ]
+    },
+    {
+      "name": "第42回衆議院議員総選挙",
+      "date": "2000-06-25",
+      "total": 480,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 233
+        },
+        {
+          "party": "民主党",
+          "printed": "民主",
+          "seats": 127
+        },
+        {
+          "party": "公明党",
+          "printed": "公明",
+          "seats": 31
+        },
+        {
+          "party": "自由党",
+          "printed": "自由",
+          "seats": 22
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 20
+        },
+        {
+          "party": "社会民主党",
+          "printed": "社民",
+          "seats": 19
+        },
+        {
+          "party": "保守党",
+          "printed": "保守",
+          "seats": 7
+        },
+        {
+          "party": "無所属の会",
+          "printed": "無の会",
+          "seats": 5
+        },
+        {
+          "party": "自由連合",
+          "printed": "自連",
+          "seats": 1
+        },
+        {
+          "party": "無所属",
+          "seats": 15
+        }
+      ]
+    },
+    {
+      "name": "第43回衆議院議員総選挙",
+      "date": "2003-11-09",
+      "total": 480,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 237
+        },
+        {
+          "party": "民主党",
+          "printed": "民主",
+          "seats": 177
+        },
+        {
+          "party": "公明党",
+          "printed": "公明",
+          "seats": 34
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 9
+        },
+        {
+          "party": "社会民主党",
+          "printed": "社民",
+          "seats": 6
+        },
+        {
+          "party": "保守新党",
+          "seats": 4
+        },
+        {
+          "party": "無所属の会",
+          "printed": "無の会",
+          "seats": 1
+        },
+        {
+          "party": "自由連合",
+          "printed": "自連",
+          "seats": 1
+        },
+        {
+          "party": "無所属",
+          "seats": 11
+        }
+      ]
+    },
+    {
+      "name": "第44回衆議院議員総選挙",
+      "date": "2005-09-11",
+      "total": 480,
+      "parties": [
+        {
+          "party": "自由民主党",
+          "printed": "自民",
+          "seats": 296
+        },
+        {
+          "party": "民主党",
+          "printed": "民主",
+          "seats": 113
+        },
+        {
+          "party": "公明党",
+          "printed": "公明",
+          "seats": 31
+        },
+        {
+          "party": "日本共産党",
+          "printed": "共産",
+          "seats": 9
+        },
+        {
+          "party": "社会民主党",
+          "printed": "社民",
+          "seats": 7
+        },
+        {
+          "party": "国民新党",
+          "seats": 4
+        },
+        {
+          "party": "新党日本",
+          "seats": 1
+        },
+        {
+          "party": "新党大地",
+          "seats": 1
+        },
+        {
+          "party": "無所属",
+          "seats": 18
+        }
+      ]
+    }
+  ]
+}

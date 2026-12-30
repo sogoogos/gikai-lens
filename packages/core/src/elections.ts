@@ -93,6 +93,31 @@ export function partyColors(results: ElectionPartyResult[]): Map<string, ColorTo
   return out;
 }
 
+const PAST_PALETTE: readonly ColorToken[] = ["c13", "c12", "c11"];
+
+/**
+ * 古い総選挙（決定事項71）の党派の色。いまの表にある党派はその色のまま、ない党派は当選者の合計の多い順に
+ * c13・c12・c11（いちばん多い党派が、自由民主党の c1 と隣り合っても見分けられる順）、残りと無所属・諸派は neutral
+ */
+export function pastPartyColors(
+  rounds: { parties: { party: string; seats: number }[] }[],
+  current: ReadonlyMap<string, ColorToken>,
+): Map<string, ColorToken> {
+  const totals = new Map<string, number>();
+  for (const { party, seats } of rounds.flatMap((r) => r.parties))
+    totals.set(party, (totals.get(party) ?? 0) + seats);
+  const extra = [...totals]
+    .filter(([p]) => !current.has(p) && !NON_PARTY_LABELS.has(p))
+    .sort(([a, x], [b, y]) => y - x || compareKana(a, b))
+    .map(([p]) => p);
+  return new Map(
+    [...totals.keys()].map((p) => [
+      p,
+      current.get(p) ?? PAST_PALETTE[extra.indexOf(p)] ?? "neutral",
+    ]),
+  );
+}
+
 /** 新・前・元、女性の人数（区分を合わせたもの） */
 export interface ElectedSummary {
   total: number;

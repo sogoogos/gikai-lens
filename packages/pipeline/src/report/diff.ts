@@ -30,6 +30,7 @@ export type DiffInput = Pick<
   | "partyMemberships"
   | "population"
   | "electors"
+  | "pastElections"
   | "changes"
 >;
 
@@ -325,6 +326,18 @@ export function diffReport(
           electors
             ? `- ${electors.asOf} 現在・${electors.districts.length}区${p.electors ? `に変わった（前回：${p.electors.asOf} 現在・${p.electors.districts.length}区）` : "が入った"}（選挙区のページと一覧に出る）`
             : "- 載せなくなった（いまの選挙区・定数と合う表がない）",
+        ],
+  );
+  // 古い総選挙の党派別の当選者数（決定事項71）。運営者が書き写した表を変えたときだけ変わる
+  const past = next.pastElections;
+  section(
+    "古い総選挙の党派別の当選者数",
+    JSON.stringify(past) === JSON.stringify(p.pastElections)
+      ? []
+      : [
+          past
+            ? `- ${past.rounds[0]?.name}から${past.rounds.at(-1)?.name}まで・${past.rounds.length}回分${p.pastElections ? "に変わった" : "が入った"}（衆議院の「選挙の結果」のページに出る）`
+            : "- 載せなくなった",
         ],
   );
   section(
