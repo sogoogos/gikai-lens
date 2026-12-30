@@ -111,7 +111,7 @@ export function shortName(e: Election): string {
 /** 共有したときのカードの題名（「第45回衆院選の結果」）。正式な名前だと、LINE では「総選挙」の途中で切れる */
 export function electionCardTitle(chamber: Chamber, e: Election): string {
   const kind = { shugiin: "衆院選", sangiin: "参院選" }[chamber.slug ?? ""];
-  return kind && /第\d+回/.test(e.name) ? `${shortName(e)}${kind}の結果` : e.name;
+  return kind && /^第\d+回/.test(e.name) ? `${shortName(e)}${kind}の結果` : e.name;
 }
 
 export interface ElectionView {
