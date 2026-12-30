@@ -25,6 +25,7 @@ const { file } = Astro.props as { file: DataFile };
 
 <EntityPage
   title={`${file.name}のデータ（CSV・JSON）｜議会レンズ`}
+  cardTitle={file.name}
   description={`${file.description}CSV と JSON で配布。項目の説明・出典・利用条件つき。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },

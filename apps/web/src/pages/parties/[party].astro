@@ -43,6 +43,7 @@ const c = new Citations().add(
 <EntityPage
   share
   title={anyDissolved ? `${party.name}の国会議員（解散したときの衆議院議員を含む）｜議会レンズ` : `${party.name}の国会議員（${total}人）｜議会レンズ`}
+  cardTitle={anyDissolved ? undefined : `${party.name}の国会議員`}
   description={anyDissolved ? `${party.name}に所属する議員の一覧（院ごと。${lead}）。` : `${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },

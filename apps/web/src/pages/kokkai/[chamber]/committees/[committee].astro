@@ -71,6 +71,7 @@ const titleInput = {
 <EntityPage
   share
   title={committeeTitle(titleInput, "議会レンズ")}
+  cardTitle={dissolved ? undefined : `${committee.name}（${chamber.name}）`}
   description={committeeDescription(titleInput)}
   breadcrumbs={[
     { name: "トップ", href: "/" },

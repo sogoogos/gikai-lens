@@ -16,6 +16,8 @@ import type { PageSearchEntry } from "../lib/search-titles.ts";
 
 interface Props {
   title: string;
+  /** 共有したときのカードの題名（Seo.astro） */
+  cardTitle?: string;
   description: string;
   breadcrumbs?: Crumb[];
   noindex?: boolean;
