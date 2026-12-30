@@ -99,12 +99,12 @@ describe("どの政党の一覧にも載っていない議員に添える文（�
     const check = {
       date: "2026-12-25",
       parties: 12,
-      byHand: [{ name: "A党", date: "2026-12-19" }],
+      separately: [{ name: "A党", date: "2026-12-19" }],
     };
     expect(partyListCheckNote(check, format)).toBe(
       "〈2026-12-25〉に、12党の所属国会議員の一覧で確かめました。A党の一覧は、〈2026-12-19〉に確かめました。",
     );
-    expect(partyListCheckNote({ ...check, byHand: [] }, format)).toBe(
+    expect(partyListCheckNote({ ...check, separately: [] }, format)).toBe(
       "〈2026-12-25〉に、12党の所属国会議員の一覧で確かめました。",
     );
   });

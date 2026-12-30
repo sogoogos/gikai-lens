@@ -132,6 +132,10 @@
       "listByHand": {
         "type": "boolean",
         "const": true
+      },
+      "listUnread": {
+        "type": "boolean",
+        "const": true
       }
     },
     "required": [
