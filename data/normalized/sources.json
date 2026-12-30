@@ -693,6 +693,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-sangiin-27-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/001027842.xlsx",
+    "title": "第27回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/001027842.xlsx",
+      "sha256": "688412011f31517922a15f39da0838be6d8018b5ce3d90b76ef3847c52ed855b"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-27-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/001027823.xlsx",
+    "title": "第27回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/001027823.xlsx",
+      "sha256": "de5c989657af3a44feec80c253cabf03fef30c9d40c6a142b615a0df14c80d8f"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-sangiin-26",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin26/index.html",
     "title": "第26回参議院議員通常選挙 速報結果",
@@ -749,6 +773,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-29/main_content/000825823.xls",
       "sha256": "001986e04c3cd37097ea87987df8919f05975c9ae7041e91cc41f3f4cff3f5d8"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000825874.pdf",
+    "title": "第26回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000825874.pdf",
+      "sha256": "87b26b0cefd0757398b43980f8a2878754961dcb7ecf3ed319c76059438f954d"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-26-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000825842.xls",
+    "title": "第26回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000825842.xls",
+      "sha256": "1142868d26b5d512eb043375e949124dee162742e106c2f4e56905e1dc4d59cb"
     },
     "licenseId": "pdl-1.0"
   },
@@ -813,6 +861,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-sangiin-25-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000640536.xls",
+    "title": "第25回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000640536.xls",
+      "sha256": "ef9b618290e99ea8469ed92d3b47cbe8a3fb88da293082219b8a94486f241872"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-25-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000636680.xls",
+    "title": "第25回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000636680.xls",
+      "sha256": "0548cfcdda399a04f3ae4dac557e8eddc94ac21401d33bd47e77a5926333af2f"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-sangiin-24",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin24/index.html",
     "title": "第24回参議院議員通常選挙 速報結果",
@@ -869,6 +941,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-29/main_content/000430604.xls",
       "sha256": "da6f6fc3611d8fe564eadcd01444676c9e3eeef73c7e4f58d04787678120c3e9"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000430629.pdf",
+    "title": "第24回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000430629.pdf",
+      "sha256": "aeb376628522ddc0f037bf2133538571d6be1a9c04ff9a2f7f0c90ff6cf2cce9"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-24-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000430615.xls",
+    "title": "第24回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000430615.xls",
+      "sha256": "789e0b8821a5979bb6b6e57a872bdf51533df615cbcd7bb467e2fe56c2830e90"
     },
     "licenseId": "pdl-1.0"
   },
@@ -933,6 +1029,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-sangiin-23-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000244389.pdf",
+    "title": "第23回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000244389.pdf",
+      "sha256": "8297f2a7f5549be5f88aaa33bd49ede81dd72493a4b7eeb90bfa53a5cb72e14e"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-23-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000244374.xls",
+    "title": "第23回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000244374.xls",
+      "sha256": "11e394273804e3946358805d4b20c651349b3d936e19e1a336ae24f5db9dc301"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-sangiin-22",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin22/index_1.html",
     "title": "第22回参議院議員通常選挙 速報結果",
@@ -993,6 +1113,30 @@
     "licenseId": "pdl-1.0"
   },
   {
+    "id": "src-soumu-sangiin-22-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/main_content/000074817.pdf",
+    "title": "第22回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000074817.pdf",
+      "sha256": "c22f40c853325e22dcb1bc89432a97df0729924e4b0387497decda246d96bf89"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-22-winners-pr",
+    "url": "https://www.soumu.go.jp/main_content/000074815.xls",
+    "title": "第22回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/main_content/000074815.xls",
+      "sha256": "90d52e2dbd08d9eef8aceb3a7200129fbef3f7907ffa542451ffc38dbef3b2f3"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
     "id": "src-soumu-sangiin-21",
     "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/index.html",
     "title": "第21回参議院議員通常選挙 速報結果",
@@ -1049,6 +1193,30 @@
     "raw": {
       "path": "data/raw/www.soumu.go.jp/2026-12-29/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_2_3.xls",
       "sha256": "4873f32b97c44b67fc303b5f0e5968b881945996c448bc024eb89e3e3d7a8f19"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21-candidates-prefectural",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/pdf/sangiin21_3_13.pdf",
+    "title": "第21回参議院議員通常選挙 速報結果：候補者別得票数（選挙区）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/senkyo/senkyo_s/data/sangiin21/pdf/sangiin21_3_13.pdf",
+      "sha256": "c31834aba18c1f27bc5f9f518f2df952b5c1c0abade9678d6f56ee14e663a43f"
+    },
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-soumu-sangiin-21-winners-pr",
+    "url": "https://www.soumu.go.jp/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_10.xls",
+    "title": "第21回参議院議員通常選挙 速報結果：党派別名簿登載者別得票数、当選人数（比例代表）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-31",
+    "raw": {
+      "path": "data/raw/www.soumu.go.jp/2026-12-31/senkyo/senkyo_s/data/sangiin21/xls/sangiin21_3_10.xls",
+      "sha256": "4074e10f2104bcbba0791510bfff170a40ee0d3115d5cc8c0a746ac1b1a2f65a"
     },
     "licenseId": "pdl-1.0"
   },
@@ -7596,11 +7764,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giin.htm",
     "title": "議員一覧（50音順）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/giin/222/giin.htm",
-      "sha256": "c8625729e0efc092a2aced712e592f7c457de05aebfaf16187cc549aee4f2985",
-      "contentSha256": "44449ca466ccade44d519d0a1542b4158de5237a696de7f8a381b23e94eeee0c"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/giin/222/giin.htm",
+      "sha256": "bec40d8b9cae82a041a8283dc1ee3038a2e5849063fd56d6de729c74a771d88f",
+      "contentSha256": "0ef035d01d3924cb8bbecc6eab3b163b3c479472877f8bf79bb6f56bb279bff3"
     },
     "licenseId": "sangiin"
   },
@@ -7609,11 +7777,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giinsu.htm",
     "title": "会派別所属議員数一覧",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/giin/222/giinsu.htm",
-      "sha256": "19c837da539d2c00c83d943bb237fa3c3d18a0ac9c7cc4a21860a4443f66b6c6",
-      "contentSha256": "ee36157046d65dcc5d58ba8a582a5b0276e4801b7dff7c138543f4c970a76db6"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/giin/222/giinsu.htm",
+      "sha256": "f01f525a7985963b56158b6bdcf2aee535199b9a4b108b40b259f124344b39bb",
+      "contentSha256": "f2dc1e85f6f2794b6f035ae3cd0670f822459eb8a5c1fd20596fe1a906906f5c"
     },
     "licenseId": "sangiin"
   },
@@ -10859,11 +11027,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/yakuin.htm",
     "title": "参議院役員等一覧",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/giin/222/yakuin.htm",
-      "sha256": "1038087c9564e239a9ae2d99a02f31735568b59ecc051b83e5600905f3ec1c1f",
-      "contentSha256": "b4c6c4884fcafdedf4334abaea9c067c627bdb0abfb953925dbed96272dc350d"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/giin/222/yakuin.htm",
+      "sha256": "887e56540b2cda51f68faaa869cd576fc5de1ca21cf3e94ad94aee4b5ac039b5",
+      "contentSha256": "5a370764c4014c80e6be69a303d3b25e2517890eb7059ed5f015491b6e567504"
     },
     "licenseId": "sangiin"
   },
@@ -10924,11 +11092,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0063.htm",
     "title": "委員名簿（内閣委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0063.htm",
-      "sha256": "092b66c6de3fe5974ce87d4b3bb98ac64e746ce3a8b05951b1b856d0ce0d50f5",
-      "contentSha256": "0cf75d5f0f101904674f1925f8659572bd765d44cd94547ca88cb2835747a2c8"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0063.htm",
+      "sha256": "06eb22fcfa0ad412e36b80aba5bc6e0bc4dd4e1fb73256a66a478e85bb8a572c",
+      "contentSha256": "99d529dcd81c372a0c7d2f73d146bf727e511422a38ed4f945cc8d876b0e36a9"
     },
     "licenseId": "sangiin"
   },
@@ -10937,11 +11105,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0064.htm",
     "title": "委員名簿（総務委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0064.htm",
-      "sha256": "f40554c0832409d8376abd818687dd29a3b620696ae5c6680c5ebdef7a89d6ea",
-      "contentSha256": "a3e35a29ac06cfdf5dd5124cff88c096ef69fff858e68a9e460554bd60d84857"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0064.htm",
+      "sha256": "aeb9be0357d52b6205d52ccfc827cdcfcf3597d54c6504e241dfe782181fc31d",
+      "contentSha256": "6c7b2a63b782c0e3630ec69f5e2b759417a2848651cf20be98914e68a5d02255"
     },
     "licenseId": "sangiin"
   },
@@ -10950,11 +11118,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0065.htm",
     "title": "委員名簿（法務委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0065.htm",
-      "sha256": "3e7b86c5b1a71405223b78cbe6b99da9716ac34f7d002f3a5e9ea15930d3bbf1",
-      "contentSha256": "4c34ade17711451e34c49cbe2589179d73389890574ae073ad9188058538ce71"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0065.htm",
+      "sha256": "c7663207a603f4f81225a6185259dd477abdc21c6c9e84fd1325d106fb294849",
+      "contentSha256": "78e9545f110cf0331c48665fd3709076ecad886a0ad29639830f9571e56dbb71"
     },
     "licenseId": "sangiin"
   },
@@ -10963,11 +11131,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0066.htm",
     "title": "委員名簿（外交防衛委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0066.htm",
-      "sha256": "b115cf424e28234beb8c13a4f2d0575d737817c9f29692573fe06a9154bd5715",
-      "contentSha256": "54012fcc1fb02c11a5382e20a32dad89954a539b0b06e84aa7babeef850475f3"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0066.htm",
+      "sha256": "c0fe3daa6119e31d0bee43eeb06ea38f9d824020911fd4f7dca29b8cf155c6bd",
+      "contentSha256": "012aaabbd1cc4116534840259221649b1173ed7e241e318ca9cdd6ff16f65a2f"
     },
     "licenseId": "sangiin"
   },
@@ -10976,11 +11144,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0067.htm",
     "title": "委員名簿（財政金融委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0067.htm",
-      "sha256": "b8b44779b1448cb4e68c02e3f7aacfb6a32890b8a0dfda481cd2ac577f24e8ef",
-      "contentSha256": "09db19cabd570e886aa6461d65d1b1480a35443d2fec6eb9129f5836c3a21038"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0067.htm",
+      "sha256": "e0a1e33af4730633a8e31a46b4689de2aed470227a875200f4fd36095dcf4cfd",
+      "contentSha256": "1efb8dca2d275f31aff97962eba8d30f2840a7b582ae9abf3d362dfc1784ce63"
     },
     "licenseId": "sangiin"
   },
@@ -10989,11 +11157,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0068.htm",
     "title": "委員名簿（文教科学委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0068.htm",
-      "sha256": "cef76444e499739abafe78c95b70b82cd541302b9dac768ecb67dfa6f1fc256d",
-      "contentSha256": "fb43f4e2b629f307ab9d519254e1e0b9bba3d545a040cfa74e3d87d26bf5fe80"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0068.htm",
+      "sha256": "6b85687a776c9a0f659e5d61bdfa8c1ab417ff55f88ed73861177a78bbac6623",
+      "contentSha256": "09ae6a332570331d7682db81545c6228241f4c705402cdcd8415214357b8e1be"
     },
     "licenseId": "sangiin"
   },
@@ -11002,11 +11170,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0069.htm",
     "title": "委員名簿（厚生労働委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0069.htm",
-      "sha256": "f62f5f2fd027356b32b5f2c9688ee6f02cad3ba8e5c1599879ec2f8264dc70ae",
-      "contentSha256": "7bb5a709ee416360cbe6621339752ebe5ae3d1f7444331456d27ab9ca3facc49"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0069.htm",
+      "sha256": "7f8b913629ead85c342efbc6a3c9e974087c8bebac2e4f40b1b3b12acbe2b3b2",
+      "contentSha256": "de047c2165030523775d02244e54cb885270fc1f5322b642a7b1ad623484f416"
     },
     "licenseId": "sangiin"
   },
@@ -11015,11 +11183,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0070.htm",
     "title": "委員名簿（農林水産委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0070.htm",
-      "sha256": "b3a68b81f29aa254e7b43f4818f4c88cd8f34737efa6c56e9497b620cbfc0db1",
-      "contentSha256": "432cc1fc7af32b3ce3bdb83f931e984cfcf2359c9c938df3c03f49e5905cf165"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0070.htm",
+      "sha256": "466dc32e30020fea0d4de40779d91e7193419dbcfda7bb85cdf3cbd7d0764609",
+      "contentSha256": "8b10f0fc84282f9daba20babdd587f4360c1cef5e9f0b253c1de288af084c387"
     },
     "licenseId": "sangiin"
   },
@@ -11028,11 +11196,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0071.htm",
     "title": "委員名簿（経済産業委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0071.htm",
-      "sha256": "71fb01ed1e5962d14891fec27398f209545422fd31e5f908d051a96849bce9bf",
-      "contentSha256": "f25b896b05a0e0b074be187da90ae6babc9e50f9b3145b7e4bf199d182aba83c"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0071.htm",
+      "sha256": "01ae6c7c5bf1b643948d983edb2e4fbc0010b8544cb78b2e04a2868765d6c4e6",
+      "contentSha256": "a0c2cd04a5566665ec2d54df2065c83fe9561e00fe0613a23e54dc57088a8fa1"
     },
     "licenseId": "sangiin"
   },
@@ -11041,11 +11209,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0072.htm",
     "title": "委員名簿（国土交通委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0072.htm",
-      "sha256": "e52905357a38213ee319069f77e1da86c10821a6b1c2085d6e099113e5de1f0b",
-      "contentSha256": "36bc4756a6513eb5b971b5064464750c20ed1fab3f2250cd506fcaf04dc78fa6"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0072.htm",
+      "sha256": "cef362cfb4935da96f82a1d035d6cd2d8546112a1510d06836baea59093f11f8",
+      "contentSha256": "2865675795df2a0b5071c03a01dc01667eb24dc8e609a02e445219f1d1efc793"
     },
     "licenseId": "sangiin"
   },
@@ -11054,11 +11222,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0073.htm",
     "title": "委員名簿（環境委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0073.htm",
-      "sha256": "0b468f01c86d74d6585191dca21bd5d8688f2a236628488b27564e8bb437a1ec",
-      "contentSha256": "6577fcf247467d5860f0a273128881d6b0696b0a3673023ad242f0c834b3a1a3"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0073.htm",
+      "sha256": "e096d195ed5f61b97bcd6d130a90a5345d2c7a32f26f2e6a7d397ca3fb63e986",
+      "contentSha256": "22e14891ec3e174b6f65ebe5d074e164377a81ac83cec3bc1056ff1ff736853a"
     },
     "licenseId": "sangiin"
   },
@@ -11067,11 +11235,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0062.htm",
     "title": "委員名簿（国家基本政策委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0062.htm",
-      "sha256": "d6c7bd32dd6ed42fd5c46b0e025c80aad6fe9c5cd5e1102f75df7e5fb365f3ab",
-      "contentSha256": "c212e80ed774a3d42e9d336bd20bafe89a6bce242e81d0a792abc2de6faa2173"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0062.htm",
+      "sha256": "fc9d0a6556e0af962a66fc3a58c1134b5e3dc5255f7c91d45e3d3535f7ec6631",
+      "contentSha256": "34a9a25ac228fadcffd1a6312eaa15218cf691293331a53f200e927890782ef6"
     },
     "licenseId": "sangiin"
   },
@@ -11080,11 +11248,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0027.htm",
     "title": "委員名簿（予算委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0027.htm",
-      "sha256": "c0a11e6fca71512088023b2f7572d7a7b0bda691f63fdfa67e33068417d2b417",
-      "contentSha256": "1d0673ad053d77e0eeba08aafd5b7d26ecb13987fff49b1b8a48988e317c762e"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0027.htm",
+      "sha256": "dfcc4002d1c96b8d373edd64303f2657718cff3ef777140bc589cd8e5fb1320e",
+      "contentSha256": "13c9f1db174f53dd009ccc909115b25674c5aacbba5a3a921f35030fb2caf733"
     },
     "licenseId": "sangiin"
   },
@@ -11093,11 +11261,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0028.htm",
     "title": "委員名簿（決算委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0028.htm",
-      "sha256": "b42914d1af41b70b039e23d941e47cff59c4f2b328104f7894cfceb78d1f5021",
-      "contentSha256": "4b8eb6e267f6c523cbb5d3e3516d9a81b8a9ab1c00d3c66b994b98e52f46d0d7"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0028.htm",
+      "sha256": "b1276a4da397fe71bd4ef5daf9fa8d3220b9c7e44e4cce671d43f12e1d5fa901",
+      "contentSha256": "8117e2e3e1a4535eebc47a19bd2ce52cba712fa5029730cdfd1d04870506e5f9"
     },
     "licenseId": "sangiin"
   },
@@ -11106,11 +11274,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0061.htm",
     "title": "委員名簿（行政監視委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0061.htm",
-      "sha256": "481b616cd9570d281c306fbd0ad6b118fa879a6119931aa4ed766aaa04e1c2aa",
-      "contentSha256": "275fd90c11031b7be3dc50169ee093aca5c163504bbb280a8b616ea630e5e256"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0061.htm",
+      "sha256": "9330b7da02e09cddd06456fae32f3bd45f7e55035287c6722cd2a465988bd6b8",
+      "contentSha256": "7dd1538d95b548a58e3803b333db668f25081c86059daae8c88f2463648a6da9"
     },
     "licenseId": "sangiin"
   },
@@ -11119,11 +11287,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0029.htm",
     "title": "委員名簿（議院運営委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0029.htm",
-      "sha256": "4a50d2fc49e66e92a7a7ba19755eb907968596a936697770d129f451d5e4f27d",
-      "contentSha256": "b4f166f96fe7da8cd5cfd0e441219a54194cc04d88ec4aace315e1be318cb7ee"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0029.htm",
+      "sha256": "a5dfd488ba5789d1cb804af22e0e058f5407d8e82ec186eb37dd6e2c08538bb1",
+      "contentSha256": "d3a7bef8bed9a6fd388789c13cc0219cbfe176d0b93f4e90fab7253aba5facc5"
     },
     "licenseId": "sangiin"
   },
@@ -11132,11 +11300,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0031.htm",
     "title": "委員名簿（懲罰委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0031.htm",
-      "sha256": "4f1e2c09997facfc80f7e9ae74535b4beaf92182a04d4e880a685feb1b0f3949",
-      "contentSha256": "5e086934ac9b04712c97ca7f92ae5ce48e9d6f3aad299bb268139e180b86dd1b"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0031.htm",
+      "sha256": "2606c7f389c864141bd9db4cc6dbd41b532452f94ec6173d6d3d067961e584da",
+      "contentSha256": "8f4650b3c32d98cd8e91ffb3ca4da183d0ea428dd951f63f07df846bbbec1292"
     },
     "licenseId": "sangiin"
   },
@@ -11145,11 +11313,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0436.htm",
     "title": "委員名簿（災害対策及び東日本大震災復興特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0436.htm",
-      "sha256": "52e1027e600444d79a1253cf9a417a062451de1aed6fddafd86aefc82d1e9880",
-      "contentSha256": "03303157d70a68a7ef3e6e8b16661620e8d18cc63273e82555e07262d58e08c0"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0436.htm",
+      "sha256": "0e0cccbf44bd1240faa38c63211dc2ac31aa381e0a81aea80f556283113d6fba",
+      "contentSha256": "ec5688f116f3b80bc2e9b9a369b1d18a4db33b19781ef9994160c50ca6faa04a"
     },
     "licenseId": "sangiin"
   },
@@ -11158,11 +11326,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0437.htm",
     "title": "委員名簿（沖縄・北方問題及び地方に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0437.htm",
-      "sha256": "203b03915c2f6ec82045a653022335eef5d2d97bd7842713872e8b6907d21e8e",
-      "contentSha256": "f539a5765cd6301bfd487a0aca1f6f48419d4171144fa107d33ea71ae7b9b613"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0437.htm",
+      "sha256": "cb8de6261cebc6f01435c31806d3ec39b6a8bb8bbdd786b6b5783a54cd183d69",
+      "contentSha256": "ee7d6ea5c400010565b1a5fc59b40eb1d9852bf40bff21edac54eebf560cf38e"
     },
     "licenseId": "sangiin"
   },
@@ -11171,11 +11339,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0435.htm",
     "title": "委員名簿（政治改革に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0435.htm",
-      "sha256": "a72ee9794ce5aa77d98c1d19da1c4af7126ec5ebee39fc6e5b85863186049505",
-      "contentSha256": "197ccf97701c045b7be9db8b7983410e33ac27034d64f94cae72bc61e25c59dd"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0435.htm",
+      "sha256": "c321d2640531a3d837fc39f38891ded55476388c07dab561503f8dcd1f60555d",
+      "contentSha256": "a5699d5c60ef5547f6c0e288c55390f46d562bf448fad95bf9501821a64922a3"
     },
     "licenseId": "sangiin"
   },
@@ -11184,11 +11352,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0415.htm",
     "title": "委員名簿（北朝鮮による拉致問題等に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0415.htm",
-      "sha256": "a3c78f33a8e1fefc12f82aaf67a0bdd3df18c9a739862905bdbd0ab0110f145b",
-      "contentSha256": "0fe7748f1943da30759f4dd3a98907ffac9e7140f9968c6936d28e311ad02273"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0415.htm",
+      "sha256": "ff940748159450092f34c7669e2fd2b1a32613550d8e96e8740ab0a9931474fb",
+      "contentSha256": "b5a7f8e293be127ea95b9702e88bd8dd2745090b1a2aaf6f45e12e1a563e9e09"
     },
     "licenseId": "sangiin"
   },
@@ -11197,11 +11365,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0438.htm",
     "title": "委員名簿（政府開発援助及び国際協力・人道支援等に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0438.htm",
-      "sha256": "0d212e94ef7fe15230a2a19daecb423cb2906992f98ddae1784e10fc3eaf7ac5",
-      "contentSha256": "4d115861a9dd6f8fa8a58c707c51d19ccdde2c0e48eed74534ae7fd6bd925dd1"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0438.htm",
+      "sha256": "cdd0bb1680a0e2f49073e2882b5d7c27d1e0032109f1856edfbe6152164d1e24",
+      "contentSha256": "41abd237656a5ab5b13a6727586b0f0b80b921d4628a9620f505b61f2d8cc809"
     },
     "licenseId": "sangiin"
   },
@@ -11210,11 +11378,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0439.htm",
     "title": "委員名簿（デジタル社会の形成及び人工知能の活用等に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0439.htm",
-      "sha256": "dc118a043a3b02e79fd0b8afbf87b06c94aee6dcd245431908e86dceb9852916",
-      "contentSha256": "26321c120bf6a11f1d4b701d1d61734b70e1d26ecbacc66ed8da9402207d640e"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0439.htm",
+      "sha256": "b34da9739004b9b6fafb18b22c326d44b5bb0d8cdc90110cdeea674867a8e487",
+      "contentSha256": "63aa6b9f925321b244506abcf11be7f228a1a18760b6ad26c621a2f054f69c7b"
     },
     "licenseId": "sangiin"
   },
@@ -11223,11 +11391,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0421.htm",
     "title": "委員名簿（消費者問題に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0421.htm",
-      "sha256": "759c5b35070a8dbff6b27cef2ca78c42a62bb8b14f4dec162f2c5b37e2437a75",
-      "contentSha256": "c77361b330c0886f3553eeb28258e9588a3871a89f5f6d612306fb2a695cba4c"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0421.htm",
+      "sha256": "bde7af4227df1023845b913530a30edf353d601dbe4180e935605c84f931694b",
+      "contentSha256": "b394493ab17bbac9f745db211512dac28dee7f2da509023bb6f7063413cbad26"
     },
     "licenseId": "sangiin"
   },
@@ -11236,11 +11404,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0440.htm",
     "title": "委員名簿（こども・子育て・若者活躍に関する特別委員会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0440.htm",
-      "sha256": "823930ddbe46a4618f2f747ddce3839549a6ebe7ed1897d471055274b7fce4e7",
-      "contentSha256": "832f3fcf113440fc88a1c54e20ff492e3871ffce7637d3d9777fe3b4f29a3588"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0440.htm",
+      "sha256": "df831d0da2c4f0ed8f71932a73c3571eff3fd602d29b1a2e81e15ef72968bf33",
+      "contentSha256": "43b20aa9cfdc02ec190ce167707bc558cfd1ece26011ee95804c506772c2a3e8"
     },
     "licenseId": "sangiin"
   },
@@ -11249,11 +11417,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0804.htm",
     "title": "委員名簿（国際問題に関する調査会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0804.htm",
-      "sha256": "984d669821fff09adfbc9712854bf3d8efed785545f25258d779895b561d3b6a",
-      "contentSha256": "11415094c88333d00d8303a94eb2bef1eb22feaa0216a8614aa724f064b485ab"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0804.htm",
+      "sha256": "a344ba2c343ca6dd927fc1e1803325fb403f779a57b6f76ca2a64d7d7b5f307a",
+      "contentSha256": "8f45860ded47b0f83985fe46dd00a0098c1b79552a1e6a982a2aab1963db3743"
     },
     "licenseId": "sangiin"
   },
@@ -11262,11 +11430,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0805.htm",
     "title": "委員名簿（国民生活・経済に関する調査会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0805.htm",
-      "sha256": "1a7799cd927bee0a3498520d3e5b6b88813e1898ab696bcee74c2c7826e91c90",
-      "contentSha256": "5697d5685090dfb726837490f53deb3b97b7cdec92c93b73aec368796409409c"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0805.htm",
+      "sha256": "a37e9e75627fd8d431c2758fa3f47181b673b9cd79ac6ef7a81b2cc3d6260ce5",
+      "contentSha256": "230959f562e83719fa0c36fe44e91e72363d111fe8c393ae07e7a2d91cca5e9b"
     },
     "licenseId": "sangiin"
   },
@@ -11275,11 +11443,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0821.htm",
     "title": "委員名簿（資源エネルギー・持続可能社会に関する調査会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0821.htm",
-      "sha256": "2e5b5b41d1f17a75041d618499dd70f5dde12c3ef9556a1d0367c9941f0d050e",
-      "contentSha256": "f90fca6fb96011bfbb5d303ba061a12e30a59d4a6c0a8beb06a993be4d7b2ec8"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0821.htm",
+      "sha256": "6105f42315f65ad27dad842bff3104a8bedaa130849a92a94a1a8fc0994c3204",
+      "contentSha256": "25f42fadde22c8e108b99802f6b22b8cdde6af3a30f71e9074df94fb8d8c6a9f"
     },
     "licenseId": "sangiin"
   },
@@ -11288,11 +11456,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0905.htm",
     "title": "委員名簿（憲法審査会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0905.htm",
-      "sha256": "9af6a7cb63e3fcba7bd4ad85ae510caee837b511065da46caa511fc2277f8f9a",
-      "contentSha256": "f236d1c6d435ed6bbd51b80ea45bb6871ec91d3aff6d3be56d9d9b93f87e049d"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0905.htm",
+      "sha256": "c437ea1ae827d8fb9157679bdc4e215f921b0e13127ff4d0f76bcd1e26dd3d47",
+      "contentSha256": "6ab537b6d660e3876a8939749766be07ebdd083f3615767a524d69313817a88a"
     },
     "licenseId": "sangiin"
   },
@@ -11301,11 +11469,11 @@
     "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/konkokkai/current/list/l0901.htm",
     "title": "委員名簿（政治倫理審査会）",
     "publisher": "参議院ホームページ",
-    "retrievedAt": "2026-12-30",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/www.sangiin.go.jp/2026-12-30/japanese/joho1/kousei/konkokkai/current/list/l0901.htm",
-      "sha256": "5cbe294d00776357fea6c30a411d1ff382d51678a744baccb42244a3848b420b",
-      "contentSha256": "85630d9d42e579da22c1509d94e0565f60164597d2a29c068fe6aec03f7211e1"
+      "path": "data/raw/www.sangiin.go.jp/2026-12-31/japanese/joho1/kousei/konkokkai/current/list/l0901.htm",
+      "sha256": "ed40a2939259b3d26069c600f78202949bfc6ce63c9caadcfc40981364f664f2",
+      "contentSha256": "85bfd6d92a1b70330b7fa89db2a6728bfea3a7247f7ded4a339c2c91a38dca01"
     },
     "licenseId": "sangiin"
   },
@@ -14566,7 +14734,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「御法川 信英」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-20",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14638,7 +14806,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「武藤 容治」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-20",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14662,7 +14830,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「村岡 敏英」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-20",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14678,7 +14846,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「村上 智信」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14694,7 +14862,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「茂木 敏充」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-20",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14702,7 +14870,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「森 英介」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-20",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14750,7 +14918,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「保岡 宏武」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14822,7 +14990,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山下 貴司」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14830,7 +14998,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山田 瑛理」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14838,7 +15006,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山田 賢司」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14854,7 +15022,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山田 基靖」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14862,7 +15030,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山本 香苗」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14894,7 +15062,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「山本 大地」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14910,7 +15078,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「横田 光弘」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -14918,7 +15086,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「吉川 里奈」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15022,7 +15190,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「和田 政宗」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15030,7 +15198,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「和田 義明」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15062,7 +15230,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「渡辺 創」、2026-02-08以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-07",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15078,7 +15246,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「青木 愛」、2022-07-26以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-21",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15134,7 +15302,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「朝日 健太郎」、2022-07-26以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-11",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -15182,7 +15350,7 @@
     "url": "https://kokkai.ndl.go.jp/",
     "title": "国会会議録検索システム（発言者「安野 貴博」、2025-07-29以降の会議録で検索）",
     "publisher": "国立国会図書館",
-    "retrievedAt": "2026-12-11",
+    "retrievedAt": "2026-12-31",
     "licenseId": "pdl-1.0"
   },
   {
@@ -18082,6 +18250,366 @@
     "licenseId": "member-site"
   },
   {
+    "id": "src-curated-women-8d8a10e20dd3",
+    "url": "https://sanseito.jp/member/",
+    "title": "参政党の議員の一覧",
+    "publisher": "参政党",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-24aa444801db",
+    "url": "https://kokkai.ndl.go.jp/txt/118915104X01320150611/56",
+    "title": "第189回国会 参議院 文教科学委員会 第13号（2015-06-11）田村智子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-61513c7656c1",
+    "url": "https://kokkai.ndl.go.jp/txt/122105261X00820260309/302",
+    "title": "第221回国会 衆議院 予算委員会 第8号（2026-03-09）丹野みどりの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-640cc9da3497",
+    "url": "https://kokkai.ndl.go.jp/txt/119305261X01220170217/22",
+    "title": "第193回国会 衆議院 予算委員会 第12号（2017-02-17）豊田真由子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-269a515d5aec",
+    "url": "https://kokkai.ndl.go.jp/txt/122104006X00820260515/72",
+    "title": "第221回国会 衆議院 環境委員会 第8号（2026-05-15）なかやめぐの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-8cb6c820551c",
+    "url": "https://new-kokumin.jp/member/nabeshima-seri",
+    "title": "議員の紹介（鍋島勢理）",
+    "publisher": "国民民主党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-03cba1747ab1",
+    "url": "https://new-kokumin.jp/member/nishioka-hideko",
+    "title": "議員の紹介（西岡秀子）",
+    "publisher": "国民民主党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-1fb29f43e048",
+    "url": "https://kokkai.ndl.go.jp/txt/121705268X00220250228/143",
+    "title": "第217回国会 衆議院 予算委員会第三分科会 第2号（2025-02-28）沼崎満子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-f09599d5f275",
+    "url": "https://miho-nomura.com/profile/",
+    "title": "プロフィール",
+    "publisher": "野村美穂 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-4f4a52397fec",
+    "url": "http://www.hatano-kimie.jp/profile",
+    "title": "プロフィール",
+    "publisher": "畑野君枝 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-b7ce3c1433aa",
+    "url": "https://kokkai.ndl.go.jp/txt/121705367X00820250415/87",
+    "title": "第217回国会 衆議院 地域活性化・こども政策・デジタル社会形成に関する特別委員会 第8号（2025-04-15）日野紗里亜の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-787eca75a828",
+    "url": "https://kokkai.ndl.go.jp/txt/118305261X01720130401/103",
+    "title": "第183回国会 衆議院 予算委員会 第17号（2013-04-01）三木圭恵の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-c7129ae14cb6",
+    "url": "https://note.com/team_mirai_jp/n/nb6f3832f97ad",
+    "title": "公式 note の記事（武藤かず子、2026-01-22）",
+    "publisher": "チームみらい",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-9b50802efca7",
+    "url": "https://x.com/idomasae",
+    "title": "X の自己紹介（@idomasae）",
+    "publisher": "井戸まさえ",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-5234e7769ecc",
+    "url": "https://team-mir.ai/member/shugiin/eri-yamada",
+    "title": "議員の紹介（山田瑛理）",
+    "publisher": "チームみらい",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-613ae270f03a",
+    "url": "https://kokkai.ndl.go.jp/txt/121605206X00320241212/156",
+    "title": "第216回国会 衆議院 法務委員会 第3号（2024-12-12）吉川里奈の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-1545aaebe1e5",
+    "url": "https://kokkai.ndl.go.jp/txt/122105124X00220260304/186",
+    "title": "第221回国会 衆議院 文部科学委員会 第2号（2026-03-04）渡辺藍理の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-b6638c266980",
+    "url": "https://ishiimitsuko.com/profile/",
+    "title": "プロフィール",
+    "publisher": "石井苗子 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-7c2d57f3baea",
+    "url": "https://kokkai.ndl.go.jp/txt/119214601X00320161025/30",
+    "title": "第192回国会 参議院 総務委員会 第3号（2016-10-25）伊藤孝恵の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-cf3ddb83c736",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025038.htm",
+    "title": "議員個人の紹介（岩本 麻奈）",
+    "publisher": "参議院ホームページ",
+    "retrievedAt": "2026-12-09",
+    "licenseId": "sangiin"
+  },
+  {
+    "id": "src-curated-women-884dd16b1e3e",
+    "url": "https://x.com/uenohotaru",
+    "title": "X の自己紹介（@uenohotaru）",
+    "publisher": "上野ほたる",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-7c23b8f4e8a8",
+    "url": "https://kokkai.ndl.go.jp/txt/121714260X00820250410/49",
+    "title": "第217回国会 参議院 厚生労働委員会 第8号（2025-04-10）梅村みずほの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-51eccf82243b",
+    "url": "https://kokkai.ndl.go.jp/txt/121915385X00320251128/118",
+    "title": "第219回国会 参議院 デジタル社会の形成及び人工知能の活用等に関する特別委員会 第3号（2025-11-28）奥田ふみよの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-93f747c75773",
+    "url": "https://otsujitomomi.com/2025/07/10/%e8%be%bb%e5%85%83%e6%b8%85%e7%be%8e-%e7%ab%8b%e6%86%b2%e6%b0%91%e4%b8%bb%e5%85%9a%e4%bb%a3%e8%a1%a8%e4%bb%a3%e8%a1%8c-%e6%9d%a5%e9%b9%bf%ef%bc%81/",
+    "title": "辻元清美 立憲民主党代表代行 来鹿！",
+    "publisher": "尾辻朋実 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-2d7a0f6fdd2f",
+    "url": "https://kokkai.ndl.go.jp/txt/120815206X00420220329/264",
+    "title": "第208回国会 参議院 法務委員会 第4号（2022-03-29）嘉田由紀子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-5a85b376788d",
+    "url": "https://kokkai.ndl.go.jp/txt/121014260X00620221117/294",
+    "title": "第210回国会 参議院 厚生労働委員会 第6号（2022-11-17）木村英子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-99de387c750e",
+    "url": "https://kokkai.ndl.go.jp/txt/119315261X01320170315/155",
+    "title": "第193回国会 参議院 予算委員会 第13号（2017-03-15）吉良よし子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-0b05b3e4c058",
+    "url": "https://kokkai.ndl.go.jp/txt/121915206X00220251120/112",
+    "title": "第219回国会 参議院 法務委員会 第2号（2025-11-20）小林さやかの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-b9ce02f857ed",
+    "url": "https://kokkai.ndl.go.jp/txt/122115261X00420260318/418",
+    "title": "第221回国会 参議院 予算委員会 第4号（2026-03-18）佐々木りえの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-5d293b26c8ad",
+    "url": "https://kaori-takagi.com/hp/profile",
+    "title": "PROFILE",
+    "publisher": "高木かおり 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-c1e0d29f9495",
+    "url": "https://www.komei.or.jp/iwoman/woman/20241119joseikatsuyaku.html",
+    "title": "公明党女性委員会のページ（2024-11-19）",
+    "publisher": "公明党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-ee97ea525015",
+    "url": "https://teratashizuka.com/",
+    "title": "寺田静 公式ウェブサイト",
+    "publisher": "寺田静 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-631834718ec1",
+    "url": "https://kokkai.ndl.go.jp/txt/120114080X00120200625/131",
+    "title": "第201回国会 参議院 経済産業委員会 閉会後第1号（2020-06-25）ながえ孝子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-b14d062c5e61",
+    "url": "https://kokkai.ndl.go.jp/txt/121915386X00320251128/123",
+    "title": "第219回国会 参議院 こども・子育て・若者活躍に関する特別委員会 第3号（2025-11-28）中田優子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-a314e6c1d512",
+    "url": "https://kokkai.ndl.go.jp/txt/122114260X02020260723/42",
+    "title": "第221回国会 参議院 厚生労働委員会 第20号（2026-07-23）庭田幸恵の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-88e7793d0b1a",
+    "url": "https://kokkai.ndl.go.jp/txt/119314103X00320170403/9",
+    "title": "第193回国会 参議院 決算委員会 第3号（2017-04-03）平山佐知子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-e403792bfac0",
+    "url": "https://kokkai.ndl.go.jp/txt/117404889X00220100310/162",
+    "title": "第174回国会 衆議院 内閣委員会 第2号（2010-03-10）福島みずほの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-7686dfda1da9",
+    "url": "https://www.y-funayama.jp/",
+    "title": "参議院議員 舟山やすえ",
+    "publisher": "舟山康江 公式サイト",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-7695327aaaf8",
+    "url": "https://kokkai.ndl.go.jp/txt/121014260X00220221027/161",
+    "title": "第210回国会 参議院 厚生労働委員会 第2号（2022-10-27）松野明美の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-132a80dd092c",
+    "url": "https://kokkai.ndl.go.jp/txt/116415254X01120060329/7",
+    "title": "第164回国会 参議院 本会議 第11号（2006-03-29）森ゆうこの発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-043a5352bd12",
+    "url": "https://x.com/Tomo_Ukishima",
+    "title": "X の自己紹介（@Tomo_Ukishima）",
+    "publisher": "浮島智子",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "member-site"
+  },
+  {
+    "id": "src-curated-women-d01385a4e8c6",
+    "url": "https://www.komei.or.jp/komeinews/p388656/",
+    "title": "がんばります！新人の女性衆院議員（2025-01-15）",
+    "publisher": "公明党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-fce1462015f0",
+    "url": "https://kokkai.ndl.go.jp/txt/121704080X01220250423/171",
+    "title": "第217回国会 衆議院 経済産業委員会 第12号（2025-04-23）岡野純子の発言",
+    "publisher": "国立国会図書館",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-curated-women-d0e45207ec6f",
+    "url": "https://www.jimin.jp/women/member/w-giin.html",
+    "title": "女性国会議員（女性局メンバー）",
+    "publisher": "自由民主党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
+    "id": "src-curated-women-5d638fc70ea7",
+    "url": "https://cdp-japan.jp/members/gender/female?type=current",
+    "title": "立憲民主党の女性の議員の一覧",
+    "publisher": "立憲民主党",
+    "retrievedAt": "2026-12-29",
+    "licenseId": "party-site"
+  },
+  {
     "id": "src-stat-population",
     "url": "https://www.stat.go.jp/data/jinsui/kijun/zuhyou/2025_01.xlsx",
     "pageUrl": "https://www.stat.go.jp/data/jinsui/2.html",
@@ -18089,6 +18617,15 @@
     "publisher": "総務省統計局",
     "retrievedAt": "2026-12-29",
     "licenseId": "pdl-1.0"
+  },
+  {
+    "id": "src-estat-shugiin-44-results",
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000008250356&fileKind=2",
+    "pageUrl": "https://www.e-stat.go.jp/stat-search/files?toukei=00200235",
+    "title": "第44回衆議院議員総選挙・最高裁判所裁判官国民審査 結果調：選挙執行期日等（冊子の3ページ）・党派別当選人数の推移（24ページ）",
+    "publisher": "総務省",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "gov-standard-2.0"
   },
   {
     "id": "src-soumu-electors",
@@ -21170,6 +21707,30 @@
     "title": "一緑会 収支報告書（令和7年分。岩手県のサイトの「令和8年11月24日公表（令和7年分定期公表）」から開く「収支報告書PDFデータ【資金管理団体】」のページに掲載。自動の取得を受け付けないので、運営者がブラウザで開いて保存したものを読んだ）",
     "publisher": "岩手県選挙管理委員会",
     "retrievedAt": "2026-12-29",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m95",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/077/2-92.pdf",
+    "title": "小川淳也後援会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m309",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07bb0209.pdf",
+    "title": "薫風会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m361",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
+    "title": "藤田文武後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2026-12-30",
     "licenseId": "prefecture"
   },
   {
@@ -26577,6 +27138,38 @@
     "licenseId": "prefecture"
   },
   {
+    "id": "src-related-fund-report-2025-related-org-m89-3e9fa7272f",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/071/1-46.pdf",
+    "title": "自由民主党香川県第三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m89-6eae7b5b13",
+    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/080/66.pdf",
+    "title": "大野敬太郎後援会 収支報告書（令和7年分）",
+    "publisher": "香川県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m197-6cbb9787d2",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "自由民主党愛媛県第一選挙区支部 収支報告書（令和7年分。令和8年12月25日訂正。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党」のページに掲載）",
+    "publisher": "愛媛県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m197-b687c760c7",
+    "url": "https://www.pref.ehime.jp/",
+    "title": "塩崎彰久後援会 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体」のページに掲載）",
+    "publisher": "愛媛県選挙管理委員会",
+    "retrievedAt": "2026-12-30",
+    "licenseId": "prefecture"
+  },
+  {
     "id": "src-party-inochi",
     "url": "https://inochinoto.jp/member/",
     "title": "いのちの党の所属国会議員の一覧",
@@ -26718,32 +27311,6 @@
     "licenseId": "party-site"
   },
   {
-    "id": "src-party-jimin",
-    "url": "https://www.jimin.jp/",
-    "title": "自由民主党の所属国会議員の一覧（「議員検索」のページ。リンクはトップページ）",
-    "publisher": "自由民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/member.json",
-      "sha256": "b90875ebea9be48ebd173853a4438b6dd119ed7f4b2221b672d88c72efed32cf",
-      "contentSha256": "6b70f5e7d9be246661d4ae753c1e0bbe5ee174fed90c40b4b825d2ac6cf11325"
-    },
-    "licenseId": "party-site"
-  },
-  {
-    "id": "src-party-jimin-leader",
-    "url": "https://www.jimin.jp/",
-    "title": "自由民主党の党役員（代表者。リンクはトップページ）",
-    "publisher": "自由民主党",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/officer.json",
-      "sha256": "77062aa78f14869b02414d53f797b2a5aeadcb59491a893f3e89e6ffcd0b98a1",
-      "contentSha256": "eb344dcb34c5de8fe3a11c190eade5488a6151344a5ff024315668486e6bb5b7"
-    },
-    "licenseId": "party-site"
-  },
-  {
     "id": "src-party-mirai",
     "url": "https://team-mir.ai/",
     "title": "チームみらいの所属国会議員の一覧",
@@ -26766,32 +27333,6 @@
       "path": "data/raw/team-mir.ai/2026-12-20/index.html",
       "sha256": "83cbbed15115f92cdc98cf8178555ff273bf36d56002656656b32e7cad79c15a",
       "contentSha256": "fedddbac4b3f057485cb21f3cea6ea6f16ecdb758aebd30814ff7c450a2b4ccf"
-    },
-    "licenseId": "party-site"
-  },
-  {
-    "id": "src-party-chudo",
-    "url": "https://craj.jp/members/",
-    "title": "中道改革連合の所属国会議員の一覧",
-    "publisher": "中道改革連合",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/craj.jp/2026-12-20/members/index.html",
-      "sha256": "6da8597e7063c6a42909690869d331a9878f3f9dcaf73fde810591db55b3c0aa",
-      "contentSha256": "7400579dd2c44f142b2a0ac684bf7ce68e141794aae0c4a96cf978628a8c13bd"
-    },
-    "licenseId": "party-site"
-  },
-  {
-    "id": "src-party-chudo-leader",
-    "url": "https://craj.jp/member/4108",
-    "title": "中道改革連合の代表のプロフィール（代表者）",
-    "publisher": "中道改革連合",
-    "retrievedAt": "2026-12-20",
-    "raw": {
-      "path": "data/raw/craj.jp/2026-12-20/member/4108",
-      "sha256": "79496f02497a2853e8e52f1d53b083186a6a65a95aad382a9d0c0cfdce79d3f3",
-      "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
     },
     "licenseId": "party-site"
   },
@@ -26917,11 +27458,11 @@
     "url": "https://cdp-japan.jp/members/house/representatives",
     "title": "立憲民主党の所属国会議員の一覧（衆議院）",
     "publisher": "立憲民主党",
-    "retrievedAt": "2026-12-27",
+    "retrievedAt": "2026-12-31",
     "raw": {
-      "path": "data/raw/cdp-japan.jp/2026-12-27/members/house/representatives",
-      "sha256": "f56391eebc87b7381b8f6ea21bcd4e85f6b6df7b8dd32b95005af281d60756f7",
-      "contentSha256": "36d472ef30819da2e0eb76734d166a6cbd9f11bb7975d8ca862c9d288512740d"
+      "path": "data/raw/cdp-japan.jp/2026-12-31/members/house/representatives",
+      "sha256": "2d477739e6f25a76cf5160edc60a0b6a6ac506c032e6fb59ef6c89901971c351",
+      "contentSha256": "55a44f7ff9ecfbcc74b5f352c43347295b224b671f5fd1c71b3f9fc60e464bef"
     },
     "licenseId": "party-site"
   },
@@ -26952,59 +27493,55 @@
     "licenseId": "party-site"
   },
   {
-    "id": "src-pref-fund-report-2025-m95",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/077/2-92.pdf",
-    "title": "小川淳也後援会 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
+    "id": "src-party-jimin",
+    "url": "https://www.jimin.jp/",
+    "title": "自由民主党の所属国会議員の一覧（「議員検索」のページ。リンクはトップページ）",
+    "publisher": "自由民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/member.json",
+      "sha256": "b90875ebea9be48ebd173853a4438b6dd119ed7f4b2221b672d88c72efed32cf",
+      "contentSha256": "6b70f5e7d9be246661d4ae753c1e0bbe5ee174fed90c40b4b825d2ac6cf11325"
+    },
+    "licenseId": "party-site"
   },
   {
-    "id": "src-pref-fund-report-2025-m309",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07bb0209.pdf",
-    "title": "薫風会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
+    "id": "src-party-jimin-leader",
+    "url": "https://www.jimin.jp/",
+    "title": "自由民主党の党役員（代表者。リンクはトップページ）",
+    "publisher": "自由民主党",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/www.jimin.jp/2026-12-20/member/data/officer.json",
+      "sha256": "77062aa78f14869b02414d53f797b2a5aeadcb59491a893f3e89e6ffcd0b98a1",
+      "contentSha256": "eb344dcb34c5de8fe3a11c190eade5488a6151344a5ff024315668486e6bb5b7"
+    },
+    "licenseId": "party-site"
   },
   {
-    "id": "src-pref-fund-report-2025-m361",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07hc0248.pdf",
-    "title": "藤田文武後援会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
+    "id": "src-party-chudo",
+    "url": "https://craj.jp/members/",
+    "title": "中道改革連合の所属国会議員の一覧",
+    "publisher": "中道改革連合",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/craj.jp/2026-12-20/members/index.html",
+      "sha256": "6da8597e7063c6a42909690869d331a9878f3f9dcaf73fde810591db55b3c0aa",
+      "contentSha256": "7400579dd2c44f142b2a0ac684bf7ce68e141794aae0c4a96cf978628a8c13bd"
+    },
+    "licenseId": "party-site"
   },
   {
-    "id": "src-related-fund-report-2025-related-org-m89-3e9fa7272f",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/071/1-46.pdf",
-    "title": "自由民主党香川県第三選挙区支部 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m89-6eae7b5b13",
-    "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/029/080/66.pdf",
-    "title": "大野敬太郎後援会 収支報告書（令和7年分）",
-    "publisher": "香川県選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m197-6cbb9787d2",
-    "url": "https://www.pref.ehime.jp/",
-    "title": "自由民主党愛媛県第一選挙区支部 収支報告書（令和7年分。令和8年12月25日訂正。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 自由民主党」のページに掲載）",
-    "publisher": "愛媛県選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m197-b687c760c7",
-    "url": "https://www.pref.ehime.jp/",
-    "title": "塩崎彰久後援会 収支報告書（令和7年分。愛媛県のサイトの「令和7年分政治資金収支報告書（令和8年11月27日定期公表分） ＞ 国会議員関係政治団体」のページに掲載）",
-    "publisher": "愛媛県選挙管理委員会",
-    "retrievedAt": "2026-12-30",
-    "licenseId": "prefecture"
+    "id": "src-party-chudo-leader",
+    "url": "https://craj.jp/member/4108",
+    "title": "中道改革連合の代表のプロフィール（代表者）",
+    "publisher": "中道改革連合",
+    "retrievedAt": "2026-12-20",
+    "raw": {
+      "path": "data/raw/craj.jp/2026-12-20/member/4108",
+      "sha256": "79496f02497a2853e8e52f1d53b083186a6a65a95aad382a9d0c0cfdce79d3f3",
+      "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
+    },
+    "licenseId": "party-site"
   }
 ]

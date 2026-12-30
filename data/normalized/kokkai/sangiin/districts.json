@@ -1194,5 +1194,105 @@
     },
     "validFrom": "2019-07-21",
     "validTo": null
+  },
+  {
+    "id": "sangiin-31",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tottori",
+    "kind": "councillor-prefectural",
+    "name": "鳥取県選挙区",
+    "prefCodes": [
+      "31"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "この区があった最後の通常選挙で選んだ人数（3年ごとに半数を改選する）"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "いまの選挙区にない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "sangiin-32",
+    "chamberId": "kokkai-sangiin",
+    "slug": "shimane",
+    "kind": "councillor-prefectural",
+    "name": "島根県選挙区",
+    "prefCodes": [
+      "32"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "この区があった最後の通常選挙で選んだ人数（3年ごとに半数を改選する）"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "いまの選挙区にない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "sangiin-36",
+    "chamberId": "kokkai-sangiin",
+    "slug": "tokushima",
+    "kind": "councillor-prefectural",
+    "name": "徳島県選挙区",
+    "prefCodes": [
+      "36"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "この区があった最後の通常選挙で選んだ人数（3年ごとに半数を改選する）"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "いまの選挙区にない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
+  },
+  {
+    "id": "sangiin-39",
+    "chamberId": "kokkai-sangiin",
+    "slug": "kochi",
+    "kind": "councillor-prefectural",
+    "name": "高知県選挙区",
+    "prefCodes": [
+      "39"
+    ],
+    "number": null,
+    "parentId": null,
+    "seats": {
+      "value": 1,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "この区があった最後の通常選挙で選んだ人数（3年ごとに半数を改選する）"
+    },
+    "municipalities": {
+      "value": null,
+      "sourceId": "src-soumu-sangiin-23-candidates-prefectural",
+      "note": "いまの選挙区にない区。区域は載せていない"
+    },
+    "validFrom": null,
+    "validTo": null,
+    "abolished": true
   }
 ]

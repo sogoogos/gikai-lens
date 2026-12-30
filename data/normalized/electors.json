@@ -1,6 +1,6 @@
 {
-  "sourceId": "src-soumu-electors",
   "asOf": "2026-09-01",
+  "sourceId": "src-soumu-electors",
   "districts": [
     {"districtId":"shugiin-01-1","electors":454849},
     {"districtId":"shugiin-01-2","electors":460140},
