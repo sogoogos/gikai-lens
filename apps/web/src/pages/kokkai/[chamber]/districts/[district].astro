@@ -141,6 +141,7 @@ const thin = districtIsThin(district);
 <EntityPage
   share
   title={title}
+  cardTitle={`${district.name}（${district.abolished ? "廃止" : chamber.name}）`}
   description={district.abolished
     ? `${chamber.name}の${district.name}（廃止された区）。${lastElection ? `${lastElection.name}まで` : ""}の歴代当選者と候補者ごとの得票数を出典付きで掲載。`
     : `${chamber.name}の${district.name}（${DISTRICT_KIND_LABEL[district.kind]}）。${membersWord}${electors ? "・有権者の数" : ""}${isSingle ? "・区割り" : ""}${candidates.length > 0 ? `・${candidateElection?.name}の${isSingle ? "候補者ごとの得票数" : "当選人"}` : ""}${isSingle && history.length > 1 ? "・歴代当選者" : ""}を出典付きで掲載。`}

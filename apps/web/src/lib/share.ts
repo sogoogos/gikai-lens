@@ -5,9 +5,14 @@
  * 画面（ShareMenu.astro）とブラウザの処理の両方が、ここの関数で同じ文と URL を作る。
  */
 
+/** ページの題名から、終わりのサイト名（「｜議会レンズ」）を除く */
+export function pageOwnTitle(title: string, siteName: string): string {
+  return title.replace(new RegExp(`\\s*｜\\s*${siteName}$`), "");
+}
+
 /** ページの題名（「…｜議会レンズ」）から、共有の文に使う題名を作る。サイト名はいつも1回だけ付ける */
 export function shareTitle(title: string, siteName: string): string {
-  const own = title.replace(new RegExp(`\\s*｜\\s*${siteName}$`), "");
+  const own = pageOwnTitle(title, siteName);
   return own === siteName ? siteName : `${own}｜${siteName}`;
 }
 

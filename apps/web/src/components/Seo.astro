@@ -3,6 +3,7 @@ import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample } from "../lib/data.ts";
 import { jsonLdText } from "../lib/json-ld.ts";
 import { pageImageFor } from "../lib/page-images.ts";
+import { pageOwnTitle } from "../lib/share.ts";
 import { urls } from "../lib/urls.ts";
 
 export type Crumb = { name: string; href: string };
@@ -10,6 +11,11 @@ export type Crumb = { name: string; href: string };
 interface Props {
   /** 完全なタイトル（「｜議会レンズ」を含む） */
   title: string;
+  /**
+   * 共有したときのカードの題名（og:title）。LINE は11字ほどで切れるので、いちばん大事な語を先に、短く書く。
+   * 省略時は、ページの題名からサイト名を除いたもの（サイト名は og:site_name と画像にある）。検索に出る題名（title）は変えない
+   */
+  cardTitle?: string;
   description: string;
   /** サイト内パス（/kokkai/shugiin/ など） */
   path: string;
@@ -33,6 +39,7 @@ interface Props {
 
 const {
   title,
+  cardTitle,
   description,
   path,
   noindex = false,
@@ -46,6 +53,7 @@ const {
   canonicalPath,
 } = Astro.props;
 
+const ogTitle = cardTitle ?? pageOwnTitle(title, siteConfig.name);
 const canonical = new URL(canonicalPath ?? path, siteConfig.siteUrl).href;
 // 共有するときの URL は、canonical を別のページに向けたときも、このページ自身にする
 const ogUrl = new URL(path, siteConfig.siteUrl).href;
@@ -94,7 +102,7 @@ if (breadcrumbs.length > 0) {
 <link rel="alternate" type="application/atom+xml" title={`${siteConfig.name}：最近の変更`} href={urls.changesFeed()} />
 {updatedAt && <meta name="dcterms.modified" content={updatedAt} />}
 <meta property="og:site_name" content={siteConfig.name} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={description} />
 {!notFound && <meta property="og:url" content={ogUrl} />}
 <meta property="og:type" content={ogType} />
@@ -104,7 +112,7 @@ if (breadcrumbs.length > 0) {
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
+<meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 <meta name="twitter:image:alt" content={imageAlt} />

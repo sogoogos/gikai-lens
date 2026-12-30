@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareData, shareTitle, shareUrl, xPostUrl } from "../src/lib/share.ts";
+import { pageOwnTitle, shareData, shareTitle, shareUrl, xPostUrl } from "../src/lib/share.ts";
 
 describe("共有の文（#172、決定事項42）", () => {
   it("題名にサイト名を1回だけ付ける", () => {
@@ -10,6 +10,13 @@ describe("共有の文（#172、決定事項42）", () => {
       "架空 一郎（衆議院議員）｜議会レンズ",
     );
     expect(shareTitle("議会レンズ", "議会レンズ")).toBe("議会レンズ");
+  });
+
+  it("カードの題名は、終わりのサイト名だけを除く", () => {
+    expect(pageOwnTitle("政党の一覧｜議会レンズ", "議会レンズ")).toBe("政党の一覧");
+    expect(pageOwnTitle("議会レンズ｜いろいろな角度から", "議会レンズ")).toBe(
+      "議会レンズ｜いろいろな角度から",
+    );
   });
 
   it("X には、題名・URL・ハッシュタグだけを渡す", () => {

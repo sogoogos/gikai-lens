@@ -49,6 +49,7 @@ if (closed) c.add(...[faction.sourceId].filter((id) => id !== undefined));
   share
   noindex={closed !== null}
   title={closed ? closedTitle : `${chamber.name}の会派「${faction.name}」の${membersWord}（${members.length}人）｜議会レンズ`}
+  cardTitle={closed ? undefined : `${faction.name}（${chamber.name}の会派）`}
   description={closed ? `${chamber.name}にあった会派「${faction.name}」。いまはありません。` : dissolutionOf(chamber) ? `${chamber.name}の会派「${faction.name}」の${membersWord}${members.length}人の一覧。` : `${chamber.name}の会派「${faction.name}」に所属する議員${members.length}人の一覧。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },

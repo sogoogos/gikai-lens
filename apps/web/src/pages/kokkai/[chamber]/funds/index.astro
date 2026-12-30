@@ -64,6 +64,7 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
 <EntityPage
   share
   title={`${chamber.name}議員の資金管理団体の収入と支出（${yearLabel}）｜議会レンズ`}
+  cardTitle={`${chamber.name}議員の資金管理団体`}
   description={`${chamber.name}議員の資金管理団体${formatNumber(o.included)}団体の、${yearLabel}の収支報告書の金額を項目ごとに合計。収入の内訳、支出の内訳、前年からの繰越と翌年への繰越。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },

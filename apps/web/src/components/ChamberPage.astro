@@ -193,6 +193,7 @@ const imageAlt = pending
 
 <Base
   title={title}
+  cardTitle={pending || lensPending !== null || dissolved ? undefined : isAll ? `${chamber.name}の議席図` : `レンズ「${lens.label}」（${chamber.name}）`}
   share={pending || lensPending !== null ? false : { params: isAll ? [THRESHOLDS_PARAM] : [] }}
   description={description}
   breadcrumbs={breadcrumbs}
