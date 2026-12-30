@@ -60,6 +60,10 @@
       "elected": {
         "type": "boolean"
       },
+      "substitute": {
+        "type": "boolean",
+        "const": true
+      },
       "dualCandidacy": {
         "type": "boolean"
       },

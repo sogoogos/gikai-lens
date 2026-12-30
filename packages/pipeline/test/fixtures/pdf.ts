@@ -19,6 +19,8 @@ export function makePdf(opts: {
   cmapHeader?: string;
   /** ToUnicode に足す対応（「<0063> <>」など。壊れた PDF を作るため） */
   extraBfchar?: string[];
+  /** F1 の符号化（省けば Identity-H） */
+  encoding?: string;
   /** ページの木の Kids を書き換える（壊れた PDF を作るため） */
   kids?: (pageIds: number[]) => number[];
 }): Uint8Array {
@@ -59,7 +61,7 @@ export function makePdf(opts: {
     body: `<< /Type /Pages /Kids [${(opts.kids?.(pageIds) ?? pageIds).map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} /MediaBox [0 0 600 800] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> >>`,
   });
   objs.push({
-    body: "<< /Type /Font /Subtype /Type0 /BaseFont /Kaku /Encoding /Identity-H /DescendantFonts [4 0 R] /ToUnicode 5 0 R >>",
+    body: `<< /Type /Font /Subtype /Type0 /BaseFont /Kaku /Encoding /${opts.encoding ?? "Identity-H"} /DescendantFonts [4 0 R] ${opts.encoding ? "" : "/ToUnicode 5 0 R "}>>`,
   });
   objs.push({
     body: `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Kaku /DW 1000 /W [1 [${opts.chars.map(() => opts.width ?? 1000).join(" ")}]] >>`,

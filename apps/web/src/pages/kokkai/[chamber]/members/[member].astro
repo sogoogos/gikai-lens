@@ -126,11 +126,13 @@ const candidateRows = election
 const fmtVotes = (n: number) =>
   new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
 const resultLabel = (r: CandidateResult) =>
-  r.kind === "single-member"
-    ? `${r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
-    : r.dualCandidacy
-      ? "比例代表で当選（比例復活）"
-      : "比例代表で当選";
+  r.kind === "councillor-national-pr"
+    ? `当選（${r.votes === null ? "特定枠" : `名前の得票数 ${fmtVotes(r.votes)}票`}）`
+    : r.kind === "single-member" || r.kind === "councillor-prefectural"
+      ? `${r.elected ? (r.substitute ? "補欠として当選" : "当選") : r.prWinner ? "落選（比例代表で当選）" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
+      : r.dualCandidacy
+        ? "比例代表で当選（比例復活）"
+        : "比例代表で当選";
 // これまでの総選挙の結果（決定事項26）：取り込んでいる回のうち、本人と確かめて結んだもの。当選した選挙の回は上に出すので除く
 const chamberElections = ds.elections
   .filter(
@@ -206,6 +208,7 @@ const c = new Citations()
       : []),
   );
 
+const electionWord = chamber.slug === "sangiin" ? "通常選挙" : "総選挙";
 /** 衆議院のサイトは総選挙の回次を、参議院のサイトは年を載せている（決定事項39） */
 const electedInLabel = chamber.slug === "sangiin" ? "当選した年" : "当選した回";
 const electedViaLabel: Record<ElectedVia, string> = {
@@ -711,7 +714,7 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
       {
         chamberElections.length > 0 && (
           <section class="card" aria-labelledby="h-past-elections">
-            <h2 id="h-past-elections" class="card-title">これまでの総選挙の結果</h2>
+            <h2 id="h-past-elections" class="card-title">これまでの{electionWord}の結果</h2>
             {pastResults.length > 0 ? (
               <ul class="past-results">
                 {pastResults.map(({ e, rows }) => (
@@ -740,7 +743,7 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
             </p>
             <FoldedNotes label="この結果について">
               <li>
-                取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。
+                取り込んでいる{electionWord}{firstElection ? `（${firstElection.name}から）` : ""}のうち、{chamber.slug === "sangiin" ? "届出の名前・読みと、参議院のサイトの当選した年で" : "届出の名前・読み・ブロックと、衆議院のサイトの当選した回で"}、本人と確かめられた回だけを載せています。
               </li>
               <li>{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。</li>
             </FoldedNotes>

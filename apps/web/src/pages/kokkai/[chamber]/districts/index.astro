@@ -111,13 +111,13 @@ const n = (x: number) => Math.round(x).toLocaleString("ja-JP");
     abolished.length > 0 && (
       <section class="card">
         <h2 class="card-title">廃止された区（{abolished.length}）</h2>
-        <p class="small sub">いまの区割りにはない区です。過去の総選挙の結果だけを載せています（区域は載せていません）。</p>
+        <p class="small sub">{chamber.id === "kokkai-sangiin" ? "いまの選挙区にはない区です。過去の通常選挙の" : "いまの区割りにはない区です。過去の総選挙の"}結果だけを載せています（区域は載せていません）。</p>
         <ul class="list">
           {abolished.map(({ d, last }) => (
             <li>
               <a class="pill" href={urls.district(d)}>
                 {d.name}
-                {last && <span class="sub">（{last.name.replace(/衆議院議員総選挙$/, "")}・{last.date.slice(0, 4)}年まで）</span>}
+                {last && <span class="sub">（{last.name.replace(/衆議院議員総選挙$|参議院議員通常選挙$/, "")}・{last.date.slice(0, 4)}年まで）</span>}
               </a>
             </li>
           ))}

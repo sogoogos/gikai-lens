@@ -19,6 +19,7 @@ export const VARIANTS: Record<string, string> = {
   邊: "辺",
   邉: "辺",
   齋: "斎",
+  愼: "慎",
   齊: "斉",
   澤: "沢",
   嶋: "島",

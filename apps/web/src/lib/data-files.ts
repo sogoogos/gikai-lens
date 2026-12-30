@@ -742,9 +742,11 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   );
 
   const isServing = (personId: string) => memberOrder.has(personId);
-  const shared = ds.candidateResults.filter((r) => isSharedCandidate(r, isServing));
+  // この表は衆議院だけ（参議院の候補者ごとの結果は、別の表にするかを決めてから配る）
+  const shugiinResults = ds.candidateResults.filter((r) => !r.kind.startsWith("councillor-"));
+  const shared = shugiinResults.filter((r) => isSharedCandidate(r, isServing));
   const left = [
-    ...ds.candidateResults
+    ...shugiinResults
       .filter((r) => !isSharedCandidate(r, isServing))
       .reduce(
         (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),

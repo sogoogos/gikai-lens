@@ -28,7 +28,7 @@ export function candidateName(raw: string): string {
  * 届出の名前・党派に、入るはずのない字（本名の括弧書き・年齢の数字・PDF で読めなかった字・外字）があれば止める。
  * 行の間がつまって下の行の本名が混ざったときや、字が欠けたときに、そのまま載せないため（決定事項16）
  */
-function checkCandidateText(where: string, name: string, party: string): void {
+export function checkCandidateText(where: string, name: string, party: string): void {
   const odd = [
     ...unexpectedCandidateChars(name, "name"),
     ...unexpectedCandidateChars(party, "party"),
@@ -70,7 +70,7 @@ const isPrivateUse = (ch: string) => {
 };
 
 /** 外字を書き起こしの字に置き換える（登録のない外字はそのまま残し、checkCandidateText で止める） */
-function replaceGaiji(s: string, fixes: PdfTextFixes): { text: string; replaced: boolean } {
+export function replaceGaiji(s: string, fixes: PdfTextFixes): { text: string; replaced: boolean } {
   let replaced = false;
   let out = "";
   for (const ch of s) {
@@ -84,7 +84,7 @@ function replaceGaiji(s: string, fixes: PdfTextFixes): { text: string; replaced:
   return { text: out, replaced };
 }
 
-const isSpace = (t: string) => t === " " || t === "　";
+export const isSpace = (t: string) => t === " " || t === "　";
 const isKana = (t: string) => t !== "" && [...t].every(isKanaChar);
 
 /**
@@ -94,7 +94,7 @@ const isKana = (t: string) => t !== "" && [...t].every(isKanaChar);
  * 2つ分のあきがない名前で、かなを詰めて書いた部分（2字以上）の前後に1つ分のあきがあれば、そこを姓と名の間とみる
  * （「しのはら豪」は「しのはら 豪」。名の中の「ゆ う 子」のように、かなを1字ずつあけて書いた部分は区切らない）
  */
-function nameText(gs: PdfGlyph[]): string {
+export function nameText(gs: PdfGlyph[]): string {
   const sorted = [...gs].sort((a, b) => a.x - b.x);
   if (sorted.some((g) => isSpace(g.text))) return text(sorted);
   const gaps = sorted.map((g, i) => {
@@ -115,14 +115,14 @@ function nameText(gs: PdfGlyph[]): string {
   return sorted.map((g, i) => "　".repeat(gaps[i] ?? 0) + g.text).join("");
 }
 
-const text = (gs: PdfGlyph[]) =>
+export const text = (gs: PdfGlyph[]) =>
   [...gs]
     .sort((a, b) => a.x - b.x)
     .map((g) => g.text)
     .join("");
 
 /** 見出しの文字の位置（同じ行で、続けて書かれた文字列の先頭）。見つからなければ例外 */
-function findAll(glyphs: PdfGlyph[], word: string): PdfGlyph[] {
+export function findAll(glyphs: PdfGlyph[], word: string): PdfGlyph[] {
   const hits: PdfGlyph[] = [];
   for (const row of rowsOf(
     glyphs.filter((g) => !isSpace(g.text)),
@@ -137,7 +137,7 @@ function findAll(glyphs: PdfGlyph[], word: string): PdfGlyph[] {
 }
 
 /** 文字を行（y の差が tolerance 未満）にまとめる。行は上から、行の中は左から */
-function rowsOf(glyphs: PdfGlyph[], tolerance: number): { y: number; glyphs: PdfGlyph[] }[] {
+export function rowsOf(glyphs: PdfGlyph[], tolerance: number): { y: number; glyphs: PdfGlyph[] }[] {
   const rows: { y: number; glyphs: PdfGlyph[] }[] = [];
   for (const g of [...glyphs].sort((a, b) => b.y - a.y)) {
     const row = rows.find((r) => Math.abs(r.y - g.y) < tolerance);
@@ -256,7 +256,7 @@ function singleColumns(page: PdfPage): Columns[] {
 }
 
 /** 名前の字と、その上のルビから読みを作る（漢字などのまとまりごとに、その上にあるルビを当てる） */
-function readingOf(name: string, nameGlyphs: PdfGlyph[], ruby: PdfGlyph[]): string | null {
+export function readingOf(name: string, nameGlyphs: PdfGlyph[], ruby: PdfGlyph[]): string | null {
   const chars = nameGlyphs.filter((g) => !isSpace(g.text)).sort((a, b) => a.x - b.x);
   const flags = kanaFlags(name);
   const segs: { kana: boolean; start: number; text: string; ruby: string }[] = [];
@@ -279,7 +279,7 @@ function readingOf(name: string, nameGlyphs: PdfGlyph[], ruby: PdfGlyph[]): stri
   return toHiragana(out);
 }
 
-const NUMBER = /^\d{1,3}(,\d{3})*(\.\d+)?$/;
+export const NUMBER = /^\d{1,3}(,\d{3})*(\.\d+)?$/;
 /** 区の見出しの行（空白を除いたもの） */
 const DISTRICT_HEAD = /^(.{2,3}?[都道府県])第(\d+)区供託物没収点[\d,.]+$/;
 
@@ -553,11 +553,11 @@ function addSeats(seats: PrPartySeats[], s: PrPartySeats): void {
 
 // ---------------------------------------------------------------- Excel（第48回）
 
-const cellText = (c: Cell | undefined) => (c === null || c === undefined ? "" : String(c));
-const squeeze = (c: Cell | undefined) => cellText(c).replace(/[ 　]/g, "");
+export const cellText = (c: Cell | undefined) => (c === null || c === undefined ? "" : String(c));
+export const squeeze = (c: Cell | undefined) => cellText(c).replace(/[ 　]/g, "");
 
 /** ルビ（漢字などのまとまりの読みを空白で区切ったもの）と名前から、読みを作る。まとまりの数が合わなければ null */
-function readingFromRuby(name: string, ruby: string): string | null {
+export function readingFromRuby(name: string, ruby: string): string | null {
   // まとまりは、かなかどうかの変わり目と、姓と名の間の空白で分ける
   const segs: { kana: boolean; text: string }[] = [];
   let gap = false;

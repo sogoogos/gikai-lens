@@ -95,6 +95,23 @@ describe("PDF の文字と位置", () => {
 });
 
 describe("PDF の書き方の違い（第45〜50回の速報結果）", () => {
+  it("Shift_JIS（90ms-RKSJ-H）は、1バイトと2バイトの字が混ざっていても読む（第24回参院選）", () => {
+    // 「架A空1」＝ 89CB 41 8BF3 31。幅は、全角が1000、半角が500
+    const [page] = readPdf(
+      makePdf({
+        pages: ["BT /F1 10 Tf 100 700 Td <89CB418BF331> Tj ET"],
+        chars: ["あ"],
+        encoding: "90ms-RKSJ-H",
+      }),
+    );
+    expect(page?.glyphs.map((g) => [g.text, g.x])).toEqual([
+      ["架", 100],
+      ["A", 110],
+      ["空", 115],
+      ["1", 125],
+    ]);
+  });
+
   it("CMap の見出しの辞書が閉じていなくても、対応の部分（bfchar など）を読む", () => {
     const pdf = makePdf({
       ...simple([`BT /F1 10 Tf 50 700 Td ${code("架空")} Tj ET`]),

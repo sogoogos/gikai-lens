@@ -100,6 +100,7 @@ import {
   type Since,
   sinceNote,
 } from "../normalize/kokkai-districts.ts";
+import { buildSangiinCandidateResults } from "../normalize/sangiin-candidates.ts";
 import {
   appendixTable,
   contentInUse,
@@ -976,6 +977,29 @@ const candidateResults = recordedCandidateResults(
   linked?.candidateResults ?? [],
   sc?.electionId ?? "",
 );
+// 8a-2. 参議院議員通常選挙の候補者ごとの結果（決定事項72）。議員とは、当選した年・名前・読みで確かめて結ぶ
+const sangiinAll = [
+  ...san.members.memberships,
+  ...endedMemberships.filter((m) => m.chamberId === CHAMBER_IDS.sangiin),
+];
+const sangiinIds = new Set(sangiinAll.map((m) => m.personId));
+const sanCand = buildSangiinCandidateResults({
+  elections: el.sangiinCandidates,
+  electionDates: electionDate,
+  districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.sangiin),
+  partyResults: el.electionResults,
+  people: kokkaiPeople.filter((p) => sangiinIds.has(p.id)),
+  memberships: sangiinAll,
+});
+for (const p of sanCand.problems) problems.push(`候補者ごとの結果（参議院）：${p}`);
+out.districts.push(...sanCand.abolishedDistricts);
+candidateResults.push(...sanCand.candidateResults);
+console.log(
+  `\n候補者ごとの結果（参議院議員通常選挙 ${el.sangiinCandidates.length}回）：読んだ ${sanCand.readRows}行、記録 ${sanCand.candidateResults.length}行、議員とひも付けた ${new Set(sanCand.candidateResults.flatMap((r) => (r.personId ? [r.personId] : []))).size}人、廃止された区 ${sanCand.abolishedDistricts.length}`,
+);
+for (const w of sanCand.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+// 補欠選挙・繰上当選の年のこともあるので、知らせるだけにする
+for (const m of sanCand.missing.slice(0, 30)) console.log(`  ・ ${m}`);
 if (cand) {
   const rs = cand.candidateResults;
   const revival = cand.memberships.filter((m) => m.electedVia.value === "pr-revival").length;

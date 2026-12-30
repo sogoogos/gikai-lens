@@ -20,6 +20,7 @@ import {
   electionName,
   electionTurnout,
 } from "../normalize/elections.ts";
+import type { SangiinElectionCandidates } from "../normalize/sangiin-candidates.ts";
 import {
   type PrPartySeats,
   type PrWinnerRow,
@@ -45,6 +46,11 @@ import {
   type SeatTier,
   SOUMU,
 } from "../sources/soumu-election.ts";
+import {
+  parseNationalPrWinners,
+  parsePrefecturalCandidates,
+  parsePrefecturalCandidatesSheet,
+} from "../sources/soumu-sangiin-candidates.ts";
 import { readPdf } from "../util/pdf.ts";
 import { readSpreadsheet } from "../util/xls.ts";
 import { readXlsx } from "../util/xlsx.ts";
@@ -57,6 +63,12 @@ export interface ShugiinElectionCandidates {
   sourceIds: { single: string; pr: string };
 }
 
+/** 参議院議員通常選挙の候補者ごとの資料のリンクの名前 */
+const SANGIIN_CANDIDATE_FILES = {
+  prefectural: /^候補者別得票数（選挙区）(（別ウィンドウ）)?$/,
+  national: /^党派別名簿登載者別得票数、当選人数（比例代表）(（別ウィンドウ）)?$/,
+} as const;
+
 export interface ElectionsBuild {
   sources: Source[];
   elections: Election[];
@@ -67,6 +79,8 @@ export interface ElectionsBuild {
   turnoutMissing: string[];
   /** 衆議院議員総選挙の候補者ごとの表（古い回から） */
   shugiinCandidates: ShugiinElectionCandidates[];
+  /** 参議院議員通常選挙の候補者ごとの表（議員との突き合わせはまだ） */
+  sangiinCandidates: SangiinElectionCandidates[];
   /** 取り込まなかった回と理由 */
   skipped: string[];
   /** 前回のデータにない回のうち、読めなかったので今回は載せないものと理由 */
@@ -96,6 +110,7 @@ const emptyBuild = (): ElectionsBuild => ({
   turnout: [],
   turnoutMissing: [],
   shugiinCandidates: [],
+  sangiinCandidates: [],
   skipped: [],
   deferred: [],
   waiting: [],
@@ -173,6 +188,7 @@ export function withoutNewElections(
       electionResults: el.electionResults.filter((r) => !ids.has(r.electionId)),
       turnout: el.turnout.filter((t) => !ids.has(t.electionId)),
       shugiinCandidates: el.shugiinCandidates.filter((c) => !ids.has(c.electionId)),
+      sangiinCandidates: el.sangiinCandidates.filter((c) => !ids.has(c.electionId)),
       sources: el.sources.filter((s) => !bases.some((b) => s.id === b || s.id.startsWith(`${b}-`))),
     },
     dropped,
@@ -329,5 +345,62 @@ async function readElection(
         );
       }
     }
+  }
+
+  // 参議院議員通常選挙：候補者ごとの資料（選挙区は PDF か Excel、比例代表は Excel。決定事項72）
+  if (chamber === "sangiin") {
+    const links = pageLinks(html, p.url);
+    // 比例代表は、同じ表が PDF でも載っている回があるので、Excel だけを見る
+    const pick = (re: RegExp, ext: RegExp) => {
+      const hits = links.filter((l) => re.test(l.text) && ext.test(l.url));
+      if (new Set(hits.map((h) => h.url)).size !== 1) {
+        out.problems.push(`${name}：「${re.source}」の資料が ${hits.length}件（1件のはず）`);
+        return null;
+      }
+      return hits[0] ?? null;
+    };
+    const prefLink = pick(SANGIIN_CANDIDATE_FILES.prefectural, /\.(pdf|xlsx?)$/i);
+    const natLink = pick(SANGIIN_CANDIDATE_FILES.national, /\.xlsx?$/i);
+    if (!prefLink || !natLink) return;
+    const po = await obtain(fetcher, repoRoot, prefLink.url);
+    const no = await obtain(fetcher, repoRoot, natLink.url);
+    const pf = pdfTextFixes(pdfText.get(prefLink.url), po.snapshot.sha256);
+    const nf = pdfTextFixes(pdfText.get(natLink.url), no.snapshot.sha256);
+    const fixProblems = [...pf.problems, ...nf.problems];
+    try {
+      if (fixProblems.length === 0) {
+        const prefectural = /\.pdf$/i.test(prefLink.url)
+          ? parsePrefecturalCandidates(readPdf(po.body), pf.fixes)
+          : parsePrefecturalCandidatesSheet(readSpreadsheet(po.body, readXlsx), pf.fixes);
+        const national = parseNationalPrWinners(readSpreadsheet(no.body, readXlsx), nf.fixes);
+        fixProblems.push(
+          ...unusedPdfTextFixes(pdfText.get(prefLink.url), pf.fixes),
+          ...unusedPdfTextFixes(pdfText.get(natLink.url), nf.fixes),
+        );
+        if (fixProblems.length === 0) {
+          const title = (text: string) =>
+            `${name} 速報結果：${text.replace(/（別ウィンドウ）$/, "")}`;
+          out.sangiinCandidates.push({
+            electionId: election(chamber, p.number, "", "").id,
+            prefectural,
+            national,
+            sourceIds: {
+              prefectural: source(
+                `${base}-candidates-prefectural`,
+                prefLink.url,
+                title(prefLink.text),
+                po,
+              ),
+              national: source(`${base}-winners-pr`, natLink.url, title(natLink.text), no),
+            },
+          });
+        }
+      }
+    } catch (e) {
+      fixProblems.push(
+        `候補者ごとの資料が読めない（${e instanceof Error ? e.message : String(e)}）`,
+      );
+    }
+    out.problems.push(...fixProblems.map((m) => `${name}：${m}`));
   }
 }
