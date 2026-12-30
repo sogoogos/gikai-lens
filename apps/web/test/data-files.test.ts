@@ -361,7 +361,8 @@ describe("配る候補者（決定事項34）", () => {
   it("参議院の候補者ごとの結果は、まだ配らない（決定事項72）", () => {
     expect(ds.candidateResults.some((r) => r.kind.startsWith("councillor-"))).toBe(true);
     const out = JSON.stringify(file("candidates", buildDataFiles(ds, refDate, links)).rows);
-    expect(out).not.toContain("election-sangiin");
+    expect(out).toContain("shugiin-");
+    expect(out).not.toContain("sangiin-");
   });
 });
 
