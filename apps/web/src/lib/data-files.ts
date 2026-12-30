@@ -72,6 +72,8 @@ const VIA: Record<ElectedVia, string> = {
   "pr-replacement": "比例代表（繰上当選）",
 };
 const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
+/** 参議院の資料は「現」と書く */
+const COUNCILLOR_STATUS = { new: "新", incumbent: "現", former: "元" } as const;
 const ROLE_KIND = { cabinet: "内閣", committee: "委員会など", chamber: "院" } as const;
 const COMMITTEE_KIND = {
   standing: "常任委員会",
@@ -742,7 +744,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   );
 
   const isServing = (personId: string) => memberOrder.has(personId);
-  // この表は衆議院だけ（参議院の候補者ごとの結果は、別の表にするかを決めてから配る）
+  // 衆議院と参議院は、選挙の仕組みと項目が違うので、別の表にする（決定事項73）
   const shugiinResults = ds.candidateResults.filter((r) => !r.kind.startsWith("councillor-"));
   const shared = shugiinResults.filter((r) => isSharedCandidate(r, isServing));
   const left = [
@@ -823,6 +825,90 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     (r) => [r.sourceId],
   );
 
+  const councillors = ds.candidateResults.filter((r) => r.kind.startsWith("councillor-"));
+  const sharedCouncillors = councillors
+    .filter((r) => isSharedCandidate(r, isServing))
+    .sort((a, b) => electionSort(a.electionId, b.electionId));
+  const leftCouncillors = [
+    ...councillors
+      .filter((r) => !isSharedCandidate(r, isServing))
+      .reduce(
+        (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),
+        new Map<string, number>(),
+      ),
+  ];
+  const councillorFile = table(
+    {
+      slug: "candidates-sangiin",
+      name: "参議院議員通常選挙の当選者など",
+      description:
+        "参議院議員通常選挙の当選人と、いまの国会議員の、届出の名前・党派・得票数・当落。",
+      notes: [
+        "落選した候補者は、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです。比例代表で落選した人は、サイトでも載せていません。",
+        ...leftCouncillors.map(
+          ([id, n]) =>
+            `${must(elections, id).name}では、入れていない選挙区の落選者が${n}人います。候補者全員の結果は、出典の資料にあります。`,
+        ),
+        "このため、選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
+        "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
+        ...preliminary("得票数と当落", sharedCouncillors),
+        "比例代表の得票数は、その人の名前が書かれた票の数です。党派の名前の票は含みません。",
+      ],
+    },
+    sharedCouncillors,
+    [
+      ...electionColumns<CandidateResult>(),
+      ["kind", "種類", "選挙区（参議院）・比例代表（全国）", (r) => KIND[r.kind]],
+      ["districtId", "選挙区ID", DISTRICT_ID, (r) => r.districtId],
+      ["district", "選挙区", "選挙区の名前", (r) => must(districts, r.districtId).name],
+      ["name", "名前", "届出の名前（ひらがなの通称などを含む）", (r) => r.name],
+      [
+        "party",
+        "党派",
+        "この選挙のときに届け出た党派（資料の表記）。その後の入党・離党や、党名の変更は表しません",
+        (r) => r.party,
+      ],
+      [
+        "status",
+        "新現元",
+        "新・現・元。比例代表の資料には書かれていないので空",
+        (r) => (r.status ? COUNCILLOR_STATUS[r.status] : null),
+      ],
+      [
+        "votes",
+        "得票数",
+        "選挙区は候補者の得票数、比例代表はその人の名前の得票数。按分による小数を含むことがあります。特定枠の人は空",
+        (r) => r.votes,
+      ],
+      ["elected", "当選", "当選したら true", (r) => r.elected],
+      [
+        "substitute",
+        "補欠",
+        "欠けている議席を補う選挙を兼ねた選挙で、その議席に当選した人なら true",
+        (r) => r.substitute === true,
+      ],
+      [
+        "priority",
+        "特定枠",
+        "比例代表の特定枠（政党が決めた順に、先に当選とする人）なら true",
+        (r) => r.kind === "councillor-national-pr" && r.votes === null,
+      ],
+      [
+        "transcribed",
+        "書き起こし",
+        "資料で図形などになっている字を、字形を見て書き起こした名前なら true",
+        (r) => r.transcribed === true,
+      ],
+      [
+        "personId",
+        "議員ID",
+        `${MEMBER_ID}。本人と確かめられた国会議員（在職が終わった人を含む）だけ`,
+        (r) => r.personId,
+      ],
+    ],
+    (r) => [r.sourceId],
+  );
+
   return [
     memberFile,
     factionFile,
@@ -835,6 +921,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     // 投票率は、取り込んでからだけ配る
     ...(turnoutRows.length > 0 ? [turnoutFile] : []),
     candidateFile,
+    councillorFile,
   ].filter((f) => f.rows.length > 0);
 }
 
