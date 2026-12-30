@@ -15,6 +15,8 @@ import {
 import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { GLOSSARY } from "./glossary.ts";
+import { hasOrganization } from "./organization-data.ts";
+import { hasPopulation } from "./population-view.ts";
 import { urls } from "./urls.ts";
 
 /** 委員会の一覧の見出しと並び */
@@ -59,6 +61,8 @@ function chamberPages(chamber: Chamber): PageImage[] {
             file: of("members"),
             kicker: "議員から探す",
             name: `${dissolved}${chamber.name}議員の一覧`,
+            // 1行だと、LINE の正方形の切り取りで両端が欠ける
+            ...(dissolved ? { nameLines: [dissolved, `${chamber.name}議員の一覧`] } : {}),
             line: "会派・選挙区・当選回数",
             note: "五十音順・出典つきで掲載",
           },
@@ -139,22 +143,31 @@ export const pageImages: PageImage[] = [
     line: "都道府県ごとの国会議員と選挙区",
     note: "議員の情報を出典つきで掲載",
   },
-  {
-    path: urls.organization(),
-    file: "/og/pages/organization.png",
-    kicker: "国会と内閣",
-    name: "組織図",
-    line: "大臣・委員長・党首",
-    note: "いまの役職を出典つきで掲載",
-  },
-  {
-    path: urls.population(),
-    file: "/og/pages/population.png",
-    kicker: "国会",
-    name: "国会議員と人口",
-    line: "年代と女性の割合",
-    note: "国の統計と並べて、出典つきで掲載",
-  },
+  // 準備中のページは検索に載せないので、共通の画像のままにする
+  ...(hasOrganization
+    ? [
+        {
+          path: urls.organization(),
+          file: "/og/pages/organization.png",
+          kicker: "国会と内閣",
+          name: "組織図",
+          line: "大臣・委員長・党首",
+          note: "いまの役職を出典つきで掲載",
+        },
+      ]
+    : []),
+  ...(hasPopulation
+    ? [
+        {
+          path: urls.population(),
+          file: "/og/pages/population.png",
+          kicker: "国会",
+          name: "国会議員と人口",
+          line: "年代と女性の割合",
+          note: "国の統計と並べて、出典つきで掲載",
+        },
+      ]
+    : []),
   {
     path: urls.area(),
     file: "/og/pages/area.png",

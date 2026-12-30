@@ -50,3 +50,6 @@ export function populationView(chamber: Chamber): PopulationView | null {
 export const populationViews: PopulationView[] = ds.chambers.flatMap(
   (c) => populationView(c) ?? [],
 );
+
+/** 国会議員と人口のページに出すものがあるか（なければ「準備中」） */
+export const hasPopulation = ds.population !== undefined && populationViews.length > 0;

@@ -13,13 +13,13 @@ import SourceList from "../../../components/SourceList.astro";
 import { Citations } from "../../../lib/citations.ts";
 import { ds, lastmodOf, refDate, resolveSource, seatTotalSourceId } from "../../../lib/data.ts";
 import { formatDate } from "../../../lib/format.ts";
-import { populationViews } from "../../../lib/population-view.ts";
+import { hasPopulation, populationViews } from "../../../lib/population-view.ts";
 import { urls } from "../../../lib/urls.ts";
 
 const { population } = ds;
 const c = new Citations().add(population?.sourceId);
 for (const v of populationViews) c.add(seatTotalSourceId(v.chamber), ...(v.women?.sourceIds ?? []));
-const ready = population !== undefined && populationViews.length > 0;
+const ready = hasPopulation;
 // 出典の名前は、記録した出典から書く（サンプルの架空の人口に、実在の統計の名前を出さない）
 const source = population ? resolveSource(population.sourceId) : null;
 const ages = populationViews.map((v) => `${v.chamber.name}は${v.minAge}歳以上`).join("、");
