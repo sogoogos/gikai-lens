@@ -60,6 +60,14 @@
       "elected": {
         "type": "boolean"
       },
+      "countedAs": {
+        "type": "string",
+        "minLength": 1
+      },
+      "substitute": {
+        "type": "boolean",
+        "const": true
+      },
       "dualCandidacy": {
         "type": "boolean"
       },

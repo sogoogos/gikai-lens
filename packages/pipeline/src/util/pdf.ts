@@ -678,8 +678,17 @@ function parseToUnicode(
   return { map, bytes };
 }
 
+const sjisDecoder = new TextDecoder("shift_jis");
+/** Shift_JIS の1字。読めない字は空（読めない字として残す） */
+function sjisText(raw: Uint8Array): string {
+  const t = sjisDecoder.decode(raw);
+  return t.includes(UNREADABLE) ? "" : t;
+}
+
 interface Font {
   bytes: number;
+  /** Shift_JIS（90ms-RKSJ-H）：1バイトと2バイトの字が混ざる */
+  sjis?: true;
   toUnicode: Map<number, string> | null;
   width: (code: number) => number;
 }
@@ -700,7 +709,8 @@ function readFont(doc: PdfDocument, fd: PdfDict): Font {
   const cmap = tu instanceof PdfStream ? parseToUnicode(doc.decode(tu), room) : null;
   if (subtype === "Type0") {
     const enc = doc.resolve(fd.get("Encoding"));
-    if (enc !== "Identity-H" && enc !== "Identity-V")
+    const sjis = enc === "90ms-RKSJ-H";
+    if (enc !== "Identity-H" && enc !== "Identity-V" && !sjis)
       throw new Error(`PDF：フォントの符号化 ${String(enc)} は扱わない`);
     const descs = doc.resolve(fd.get("DescendantFonts"));
     const desc = doc.dict(Array.isArray(descs) ? descs[0] : undefined);
@@ -727,6 +737,14 @@ function readFont(doc: PdfDocument, fd: PdfDict): Font {
         }
       }
     }
+    if (sjis)
+      // 幅は CID ごとに書かれている。半角の英数字は CID 231 から（Adobe-Japan1）、全角は既定の幅
+      return {
+        bytes: 1,
+        sjis: true,
+        toUnicode: cmap?.map ?? null,
+        width: (c) => (c < 0x100 ? (widths.get(231 + c - 0x20) ?? 500) : dw),
+      };
     return { bytes: 2, toUnicode: cmap?.map ?? null, width: (c) => widths.get(c) ?? dw };
   }
   const first = Number(doc.resolve(fd.get("FirstChar")) ?? 0);
@@ -814,19 +832,30 @@ function pageGlyphs(
     if (!tf) return;
     const f = tf;
     const b = s.bytes;
-    for (let i = 0; i + f.bytes <= b.length; i += f.bytes) {
-      const code =
-        f.bytes === 2 ? ((b[i] as number) << 8) | (b[i + 1] as number) : (b[i] as number);
+    for (let i = 0; i < b.length; ) {
+      const lead = b[i] as number;
+      const size =
+        f.sjis && ((lead >= 0x81 && lead <= 0x9f) || (lead >= 0xe0 && lead <= 0xfc)) ? 2 : f.bytes;
+      if (i + size > b.length) break;
+      const code = size === 2 ? (lead << 8) | (b[i + 1] as number) : lead;
+      const raw = b.subarray(i, i + size);
+      i += size;
       const w0 = f.width(code) / 1000;
       const trm = mul([tfs * th, 0, 0, tfs, 0, rise], mul(tm, ctm));
       doc.spend("glyphs", 1);
       // ToUnicode に対応がない字・対応先が空の字は、読めない字として残す（捨てると名前の字が欠けるため）
       const text =
         f.toUnicode?.get(code) ||
+        (f.sjis ? sjisText(raw) : "") ||
         (f.bytes === 1 && code >= 0x20 && code < 0x7f ? String.fromCharCode(code) : UNREADABLE);
       const adv = (w0 * tfs + tc + (f.bytes === 1 && code === 0x20 ? tw : 0)) * th;
-      const size = Math.hypot(trm[2], trm[3]);
-      out.push({ text, x: trm[4], y: trm[5], width: w0 * Math.hypot(trm[0], trm[1]), size });
+      out.push({
+        text,
+        x: trm[4],
+        y: trm[5],
+        width: w0 * Math.hypot(trm[0], trm[1]),
+        size: Math.hypot(trm[2], trm[3]),
+      });
       tm = mul([1, 0, 0, 1, adv, 0], tm);
     }
   };

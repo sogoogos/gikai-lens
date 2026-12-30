@@ -24,13 +24,21 @@ function isUnexpectedCandidateChar(cp: number, kind: "name" | "party"): boolean 
   );
 }
 
+/** 名前の中にかっこのある党派（資料の表記のまま。本名の括弧書きが混ざったものと見分けるため、1つずつ登録する） */
+const PARTIES_WITH_PARENTHESES: ReadonlySet<string> = new Set([
+  "税金とうめい化の党（自分のことしか考えていない国会議員退場の党）",
+]);
+
 /**
  * 候補者の届出の名前・党派に、入るはずのない字があれば、その字の一覧（「（」や U+FFFD の形）を返す。
  * 本名の括弧書きは記録しない（docs/plan.md の決定事項16）。本人届出の党派は全体が括弧書き（「（無所属）」）なので、
  * 党派は外側の括弧を除いて調べる。数字は名前だけで止める
  */
 export function unexpectedCandidateChars(text: string, kind: "name" | "party"): string[] {
-  const body = kind === "party" ? text.replace(/^（(.+)）$/, "$1") : text;
+  const body =
+    kind !== "party" || PARTIES_WITH_PARENTHESES.has(text)
+      ? text.replace(/[（）]/g, (c) => (kind === "party" ? "" : c))
+      : text.replace(/^（(.+)）$/, "$1");
   const found = new Set<string>();
   for (const ch of body) {
     const cp = ch.codePointAt(0) as number;
@@ -171,3 +179,9 @@ export function partyRows(results: ElectionPartyResult[]): PartyRow[] {
     (a, b) => (b.elected?.total ?? 0) - (a.elected?.total ?? 0) || compareKana(a.party, b.party),
   );
 }
+
+/**
+ * 候補者全員を記録する、新しいほうの回の数（決定事項25・72）。参議院は3年ごとに半数を選ぶので、
+ * いまの議員が選ばれた2回分。それより前の回は、当選人と、いまの議員と結んだ人だけを記録する
+ */
+export const FULL_CANDIDATE_ROUNDS = { shugiin: 1, sangiin: 2 } as const;

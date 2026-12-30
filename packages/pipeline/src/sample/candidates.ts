@@ -16,6 +16,77 @@ import type {
 import { GIVEN_FEMALE, GIVEN_MALE, SURNAMES } from "./names.ts";
 import type { Rng } from "./rng.ts";
 
+/**
+ * 架空の、参議院議員通常選挙の候補者ごとの結果（決定事項72）。直近の2回の当選人は、その回で選ばれた議員。
+ * それより前の回は、当選人だけを架空の名前で作る（落選者は記録しないため）
+ */
+export function sampleSangiinCandidateResults(
+  rng: Rng,
+  ctx: {
+    /** 通常選挙（古い順） */
+    elections: { id: string }[];
+    sourceId: string;
+    districts: District[];
+    memberships: Membership[];
+    people: Person[];
+    parties: Party[];
+  },
+): CandidateResult[] {
+  const personById = new Map(ctx.people.map((p) => [p.id, p]));
+  const parties = [...ctx.parties.map((p) => p.name), "無所属"];
+  const statuses = ["new", "incumbent", "former"] as const;
+  const out: CandidateResult[] = [];
+  ctx.elections.forEach((e, ei) => {
+    const full = ei >= ctx.elections.length - 2;
+    for (const d of ctx.districts) {
+      const national = d.kind === "councillor-national-pr";
+      const used = new Set<string>();
+      const fictional = () => {
+        for (;;) {
+          const name = `${rng.pick(SURNAMES)[0]} ${rng.pick(rng.chance(0.3) ? GIVEN_FEMALE : GIVEN_MALE)[0]}`;
+          if (used.has(name)) continue;
+          used.add(name);
+          return name;
+        }
+      };
+      const winners: { name: string; personId: string | null }[] = full
+        ? ctx.memberships
+            .filter((m) => m.electionId === e.id && m.districtId.value === d.id)
+            .map((m) => ({
+              name: personById.get(m.personId)?.name.value ?? m.personId,
+              personId: m.personId,
+            }))
+        : Array.from({ length: (d.seats.value ?? 2) / 2 }, () => ({
+            name: fictional(),
+            personId: null,
+          }));
+      for (const w of winners) used.add(w.name);
+      const losers =
+        full && !national
+          ? Array.from({ length: rng.int(1, 4) }, () => ({ name: fictional(), personId: null }))
+          : [];
+      const top = 200_000 + rng.int(0, 400_000);
+      [...winners, ...losers].forEach((x, i) => {
+        out.push({
+          electionId: e.id,
+          districtId: d.id,
+          kind: d.kind,
+          name: x.name,
+          party: rng.pick(parties),
+          status: national ? null : rng.pick(statuses),
+          // 比例代表の最初の1人は、特定枠（名前の得票数がない）の例
+          votes: national && full && i === 0 ? null : Math.round(top * 0.85 ** i) + 1_000,
+          elected: i < winners.length,
+          dualCandidacy: false,
+          personId: x.personId,
+          sourceId: ctx.sourceId,
+        });
+      });
+    }
+  });
+  return out;
+}
+
 export interface SampleCandidates {
   candidateResults: CandidateResult[];
   /** 廃止された区（架空） */

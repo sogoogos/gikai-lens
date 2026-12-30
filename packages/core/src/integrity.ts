@@ -476,9 +476,17 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       if (e && d.chamberId !== e.chamberId) err(`${where}: 選挙区が選挙と別の院`);
       if (d.kind !== r.kind) err(`${where}: 選挙区の種類（${d.kind}）と違う`);
     }
-    if ((r.kind === "single-member") !== (r.votes !== null))
-      err(`${where}: 得票数は小選挙区だけに書く`);
-    if (r.kind === "pr-block" && !r.elected) err(`${where}: 比例代表は当選人だけを記録する`);
+    // 参議院の比例代表は、特定枠の人だけ得票数がない
+    const votesRequired = r.kind === "single-member" || r.kind === "councillor-prefectural";
+    if (votesRequired && r.votes === null) err(`${where}: 得票数がない`);
+    if (r.kind === "pr-block" && r.votes !== null)
+      err(`${where}: 衆議院の比例代表には得票数を書かない`);
+    if ((r.kind === "pr-block" || r.kind === "councillor-national-pr") && !r.elected)
+      err(`${where}: 比例代表は当選人だけを記録する`);
+    if (r.substitute && (r.kind !== "councillor-prefectural" || !r.elected))
+      err(`${where}: 補欠の印は、参議院の選挙区の当選人だけに付ける`);
+    if (r.kind.startsWith("councillor-") && r.dualCandidacy)
+      err(`${where}: 参議院に重複立候補はない`);
     // 比例復活の対応：比例代表の当選人の落選した小選挙区と、小選挙区の落選者の印
     if (r.lostInDistrictId !== undefined) {
       const ld = districtById.get(r.lostInDistrictId);
@@ -525,7 +533,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       )
         err(`${where}: ${r.personId} の当選した回と食い違う`);
     }
-    if (r.elected)
+    if (r.elected && !r.substitute)
       winners.set(
         `${r.electionId}|${r.districtId}`,
         (winners.get(`${r.electionId}|${r.districtId}`) ?? 0) + 1,

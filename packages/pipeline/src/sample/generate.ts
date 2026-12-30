@@ -41,7 +41,7 @@ import {
 } from "@gikai-lens/schema";
 import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
-import { sampleCandidateResults } from "./candidates.ts";
+import { sampleCandidateResults, sampleSangiinCandidateResults } from "./candidates.ts";
 import { sampleElectedIn } from "./elected-in.ts";
 import {
   sampleElectionCount,
@@ -1054,10 +1054,22 @@ export function generateSampleDataset(): Dataset {
       SRC.turnout,
     ),
     // 過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけ（決定事項25）
-    candidateResults: recordedCandidateResults(
-      candidates.candidateResults,
-      sampleElectionId("shugiin", SHUGIIN_LAST),
-    ),
+    candidateResults: [
+      ...recordedCandidateResults(
+        candidates.candidateResults,
+        sampleElectionId("shugiin", SHUGIIN_LAST),
+      ),
+      ...sampleSangiinCandidateResults(new Rng(SEED + 40), {
+        elections: Array.from({ length: SANGIIN_LAST }, (_, i) => ({
+          id: sampleElectionId("sangiin", i + 1),
+        })),
+        sourceId: SRC.candidates,
+        districts: districts.filter((d) => d.chamberId === sangiin.id),
+        memberships,
+        people,
+        parties,
+      }),
+    ],
     lenses,
     factions,
     districts: [...districts, ...candidates.abolished],
