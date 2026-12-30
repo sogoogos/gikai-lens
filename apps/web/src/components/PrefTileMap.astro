@@ -35,8 +35,15 @@ const layouts = [
   ...(geographic ? [{ cls: "phone", H: 140, nameY: 48, squareY: 66, squareH: 64, pad: 8 }] : []),
 ];
 type Layout = (typeof layouts)[number];
-/** スマホ用の名前の大きさ（3文字の県名は、タイルに入るように小さくする） */
-const nameClass = (label: string) => (label.length > 2 ? "t-name long" : "t-name");
+/**
+ * スマホ用の地図の3文字の県名（神奈川・和歌山・鹿児島）は、高さをほかの県とそろえたまま、
+ * タイルに入るように横幅だけを詰める（小さくすると読めない大きさになるため）。1マス幅のタイルだけ
+ */
+const NAME_WIDTH = 88;
+const squeeze = (t: (typeof tiles)[number], l: Layout) =>
+  l.cls === "phone" && t.width === 1 && t.label.length > 2
+    ? { textLength: NAME_WIDTH, lengthAdjust: "spacingAndGlyphs" as const }
+    : {};
 /** タイルの中の四角の配置（名前の下の枠に、左上から区の番号の順に並べる） */
 const squaresIn = (t: (typeof tiles)[number], l: Layout) => {
   const items = squaresOf?.(t.prefecture) ?? [];
@@ -77,7 +84,8 @@ const squaresIn = (t: (typeof tiles)[number], l: Layout) => {
           <text
             x={t.col * U + (t.width * U) / 2}
             y={t.row * l.H + (squaresOf ? l.nameY : l.nameY + 6)}
-            class={nameClass(t.label)}
+            class="t-name"
+            {...squeeze(t, l)}
             text-anchor="middle"
           >
             {t.label}
@@ -137,9 +145,6 @@ const squaresIn = (t: (typeof tiles)[number], l: Layout) => {
     }
     .phone .t-name {
       font-size: 40px;
-    }
-    .phone .t-name.long {
-      font-size: 31px;
     }
     .phone .sq {
       stroke-width: 0.8;
