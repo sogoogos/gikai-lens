@@ -493,7 +493,7 @@ function titleImage(args: {
       h(
         "div",
         { display: "flex", flexDirection: "column", alignItems: "center" },
-        ...args.lines.map((line) => h("div", { fontSize: args.lineSize, lineHeight: 1.4 }, line)),
+        ...args.lines.map((line) => h("div", { fontSize: args.lineSize, lineHeight: 1.3 }, line)),
       ),
       args.note && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, args.note),
     ),
@@ -524,8 +524,9 @@ for (const district of data.ds.districts) {
       // 小選挙区の定数はどこも1なので書かない
       kicker: `${chamber.name}・${kind}${district.kind === "single-member" || seats === null ? "" : `・定数${seats}`}`,
       name: district.name,
-      nameSize: fitSquare(112, [district.name]),
-      lines: districtAreaLines(district, 27),
+      nameSize: fitSquare(96, [district.name]),
+      // 真ん中の正方形に収まる字数（36px の字で16字）
+      lines: districtAreaLines(district, 16),
       lineSize: 36,
       note: districtContents(district),
     }),
@@ -540,9 +541,9 @@ for (const prefecture of data.ds.prefectures) {
     element: titleImage({
       kicker: "都道府県から探す",
       name: prefecture.name,
-      nameSize: 112,
+      nameSize: 96,
       lines,
-      lineSize: fitSize(40, lines),
+      lineSize: fitSize(36, lines, SQUARE),
       note: prefectureContents(),
     }),
   });
