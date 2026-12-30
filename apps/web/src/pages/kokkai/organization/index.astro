@@ -1,0 +1,373 @@
+---
+/**
+ * 国会と内閣の組織図（決定事項69）：内閣・国会・政党の順に、どの役職にどの議員が就いているかを並べる。
+ * 会派は色を使わず文字で書く。スマホでは、副大臣・大臣政務官と委員会の一覧を畳む
+ */
+import CiteList from "../../../components/CiteList.astro";
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
+import EntityPage from "../../../components/EntityPage.astro";
+import GlossaryLinks from "../../../components/GlossaryLinks.astro";
+import OrgPerson from "../../../components/OrgPerson.astro";
+import PhoneFold from "../../../components/PhoneFold.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { Citations } from "../../../lib/citations.ts";
+import { ds, lastmodOf, partyLeaderPerson } from "../../../lib/data.ts";
+import { NO_DATA } from "../../../lib/format.ts";
+import {
+  belonging,
+  cabinet,
+  cabinetSourceIds,
+  committeesOf,
+  kokkaiChambers,
+  officersOf,
+  hasOrganization as ready,
+} from "../../../lib/organization-data.ts";
+import type { MinistryView } from "../../../lib/organization-view.ts";
+import { COMMITTEE_KINDS } from "../../../lib/page-images.ts";
+import { urls } from "../../../lib/urls.ts";
+
+const uniq = (ids: (string | null)[]) => [...new Set(ids.filter((x): x is string => x !== null))];
+const houses = kokkaiChambers.map((chamber) => {
+  const officers = officersOf(chamber);
+  const committees = committeesOf(chamber);
+  return {
+    chamber,
+    officers,
+    kinds: COMMITTEE_KINDS.map(({ kind, label }) => ({
+      label,
+      list: committees.filter((x) => x.committee.kind === kind),
+    })).filter((x) => x.list.length > 0),
+    chairs: committees.flatMap((x) => x.chairs),
+    sourceIds: uniq([...officers, ...committees.flatMap((x) => x.chairs)].map((r) => r.sourceId)),
+  };
+});
+const parties = ds.parties.map((party) => ({ party, person: partyLeaderPerson(party) }));
+const partySourceIds = uniq(parties.map((x) => x.party.leader.sourceId));
+const everyone = [
+  ...cabinet.others,
+  ...[...cabinet.pm, ...cabinet.chief, ...cabinet.deputy, ...cabinet.advisor].map((s) => s.role),
+  ...cabinet.ministries
+    .flatMap((m) => [...m.minister, ...m.vice, ...m.parliamentary])
+    .map((s) => s.role),
+  ...houses.flatMap((h) => [...h.officers, ...h.chairs]),
+].map((r) => r.personId);
+const factionSourceIds = uniq(
+  [...everyone, ...parties.flatMap((x) => (x.person ? [x.person.id] : []))].map(
+    (id) => belonging(id).sourceId,
+  ),
+);
+const c = new Citations().add(
+  ...cabinetSourceIds,
+  ...houses.flatMap((h) => h.sourceIds),
+  ...partySourceIds,
+  ...factionSourceIds,
+);
+const secretariat = [
+  { label: "内閣官房長官", list: cabinet.chief },
+  { label: "内閣官房副長官", list: cabinet.deputy },
+  { label: "内閣総理大臣補佐官", list: cabinet.advisor },
+].filter((x) => x.list.length > 0);
+type AnyMinistry = MinistryView<(typeof cabinet.others)[number]>;
+const lower = (m: AnyMinistry) =>
+  [
+    { label: "副大臣", list: m.vice },
+    { label: "大臣政務官", list: m.parliamentary },
+  ].filter((x) => x.list.length > 0);
+/** 人数の多い府省庁（内閣府）は、横いっぱいに使う（1列だと縦に長くなり、隣が空く） */
+const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamentary.length > 12;
+---
+
+<EntityPage
+  share={ready}
+  title="国会と内閣の組織図：大臣・委員長・党首｜議会レンズ"
+  description="内閣の大臣・副大臣・大臣政務官、衆議院・参議院の議長と委員長、政党の代表者を、組織ごとに一覧で表示。名前から議員のページへ。出典つき。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "国会と内閣の組織図", href: urls.organization() },
+  ]}
+  heading="国会と内閣の組織図"
+  lead={ready ? "どの役職に、どの議員が就いているかを、組織ごとに並べました。" : "準備中です。"}
+  noindex={!ready}
+  updatedAt={lastmodOf("organization")}
+  searchable={ready}
+>
+  {
+    ready && (
+      <>
+        <nav class="jump" aria-label="このページの中">
+          <a href="#cabinet">内閣</a>
+          <a href="#diet">国会</a>
+          {parties.length > 0 && <a href="#parties">政党</a>}
+        </nav>
+        {kokkaiChambers.map((chamber) => (
+          <DissolutionNotice chamber={chamber} roles />
+        ))}
+
+        <section class="block" aria-labelledby="cabinet">
+          <h2 id="cabinet">内閣<CiteList c={c} sourceIds={cabinetSourceIds} /></h2>
+          <div class="top">
+            <section class="card" aria-labelledby="org-pm">
+              <h3 id="org-pm">内閣総理大臣</h3>
+              {cabinet.pm.length === 0 ? <p class="sub">{NO_DATA}</p> : cabinet.pm.map((s) => <OrgPerson personId={s.role.personId} strong also={s.also} />)}
+            </section>
+            {secretariat.length > 0 && (
+              <section class="card" aria-labelledby="org-kanbo">
+                <h3 id="org-kanbo">内閣官房</h3>
+                <div class="cols">
+                  {secretariat.map(({ label, list }) => (
+                    <div>
+                      <h4>{label}</h4>
+                      <ul class="people">
+                        {list.map((s) => (
+                          <li>
+                            <OrgPerson personId={s.role.personId} also={s.also} />
+                            {/* 担当など、見出しに書いていないことがあるときだけ、役職の名前を書く */}
+                            {s.title !== label && <p class="posts sub">{s.title}</p>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+          <div class="grid">
+            {cabinet.ministries.map((m) => (
+              <section class:list={["card", { wide: wide(m) }]} aria-label={m.name}>
+                <h3>{m.name}</h3>
+                {m.minister.length === 0 ? (
+                  <p class="small sub">大臣：{NO_DATA}（国会議員でない大臣は載せていません）</p>
+                ) : (
+                  <ul class="ministers">
+                    {m.minister.map((s) => (
+                      <li>
+                        <OrgPerson personId={s.role.personId} strong also={s.also} />
+                        <p class="posts sub">{s.title}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {lower(m).length > 0 && (
+                  <PhoneFold label={lower(m).map((x) => `${x.label}${x.list.length}人`).join("・")} about={m.name}>
+                    {lower(m).map(({ label, list }) => (
+                      <>
+                        <h4>{label}</h4>
+                        <ul class="people">
+                          {list.map((s) => (
+                            <li><OrgPerson personId={s.role.personId} also={s.also} /></li>
+                          ))}
+                        </ul>
+                      </>
+                    ))}
+                  </PhoneFold>
+                )}
+              </section>
+            ))}
+            {cabinet.others.length > 0 && (
+              <section class="card" aria-labelledby="org-others">
+                <h3 id="org-others">そのほかの役職</h3>
+                <ul class="ministers">
+                  {cabinet.others.map((r) => (
+                    <li>
+                      <OrgPerson personId={r.personId} strong />
+                      <p class="posts sub">{r.title}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+          <p class="small sub">国会議員でない人（民間から任命された大臣など）は載せていません。いくつかの府省庁を兼ねる人は、それぞれに載せています。</p>
+        </section>
+
+        <section class="block" aria-labelledby="diet">
+          <h2 id="diet">国会</h2>
+          <div class="houses">
+            {houses.map((h) => (
+              <section class="card" aria-label={h.chamber.name}>
+                <h3><a href={urls.chamber(h.chamber)}>{h.chamber.name}</a><CiteList c={c} sourceIds={h.sourceIds} /></h3>
+                <ul class="rows officers">
+                  {h.officers.map((r) => (
+                    <li><span class="sub label">{r.title}</span><OrgPerson personId={r.personId} strong /></li>
+                  ))}
+                </ul>
+                {h.kinds.map(({ label, list }) => (
+                  <PhoneFold label={`${label}（${list.length}）`} about={h.chamber.name}>
+                    <h4>{label}</h4>
+                    <ul class="rows">
+                      {list.map(({ committee, chairs }) => (
+                        <li>
+                          <a class="name" href={urls.committee(committee)}>{committee.name}</a>
+                          <span class="who">
+                            {chairs.length === 0 ? (
+                              <span class="small sub">委員長・会長：{NO_DATA}</span>
+                            ) : (
+                              chairs.map((r) => (
+                                <span class="chair"><span class="sub label">{r.title}</span><OrgPerson personId={r.personId} /></span>
+                              ))
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </PhoneFold>
+                ))}
+              </section>
+            ))}
+          </div>
+        </section>
+
+        {parties.length > 0 && (
+          <section class="block" aria-labelledby="parties">
+            <h2 id="parties">政党の代表者<CiteList c={c} sourceIds={partySourceIds} /></h2>
+            <section class="card" aria-label="政党の代表者の一覧">
+              <ul class="rows">
+                {parties.map(({ party, person }) => {
+                  const leader = party.leader.value;
+                  return (
+                    <li>
+                      <a class="name" href={urls.party(party)}>{party.name}</a>
+                      <span class="who">
+                        {leader ? (
+                          <span class="chair">
+                            <span class="sub label">{leader.title}</span>
+                            {person ? <OrgPerson personId={person.id} /> : leader.name}
+                          </span>
+                        ) : (
+                          <span class="small sub">{NO_DATA}</span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+            <p class="small sub">並びは、党の名前の五十音順です。党の役職は、代表者だけを載せています。</p>
+          </section>
+        )}
+        {factionSourceIds.length > 0 && (
+          <p class="small sub">名前の横は、院と会派です。会派の出典<CiteList c={c} sourceIds={factionSourceIds} /></p>
+        )}
+        <GlossaryLinks slugs={["iinkai", "kaiha"]} />
+        <SourceList c={c} />
+      </>
+    )
+  }
+</EntityPage>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .block,
+  .top,
+  .grid,
+  .houses {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .block > h2 {
+    font-size: 20px;
+    margin-top: 8px;
+    /* 飛んだときに、画面の上の帯に隠れないように */
+    scroll-margin-top: 80px;
+  }
+  h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  h4 {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin: 12px 0 2px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .posts {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .label {
+    font-size: 12px;
+  }
+  .rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-height: 44px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rows li:last-child {
+    border-bottom: 0;
+  }
+  .officers li {
+    justify-content: flex-start;
+    border-bottom: 0;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .who {
+    margin-left: auto;
+  }
+  .chair {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cols,
+    .wide .ministers,
+    .wide .people {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 20px;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 960px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .grid,
+    .cols,
+    .wide .ministers,
+    .wide .people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .houses {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+</style>

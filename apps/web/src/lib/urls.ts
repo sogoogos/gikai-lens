@@ -39,6 +39,8 @@ export const urls = {
   map: () => "/kokkai/map/",
   /** 国会議員と人口（#124。決定事項61） */
   population: () => "/kokkai/population/",
+  /** 国会と内閣の組織図（決定事項69） */
+  organization: () => "/kokkai/organization/",
   prefecture: (p: { code: string }) => `/kokkai/prefectures/${p.code}/`,
   search: () => "/search/",
   about: (page?: string) => (page ? `/about/${page}/` : "/about/"),
