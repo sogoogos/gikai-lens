@@ -61,7 +61,11 @@ import {
   withFormattedDates,
 } from "../../../../lib/notes.ts";
 import { memberDescription, memberTitle } from "../../../../lib/page-titles.ts";
-import { preliminaryLabel, preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import {
+  preliminaryLabel,
+  preliminaryNoteByRound,
+  preliminaryShort,
+} from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -341,9 +345,10 @@ const selectionTopics = [
   selectionNotes.some((n) => n.startsWith("政党（")) ? "政党" : "",
   electedParties.length > 0 ? "党派" : "",
 ].filter((x) => x !== "");
+const selectionVotesNote = votesNote(candidateRows);
 /** その注の、押す所の文字（中にある注だけを書く） */
 const selectionLabel = [
-  votesNote(candidateRows) ? "得票数は速報結果" : "",
+  selectionVotesNote ? preliminaryShort("得票数", selectionVotesNote) : "",
   selectionTopics.length > 0 ? `${selectionTopics.join("と")}について` : "",
 ]
   .filter((x) => x !== "")

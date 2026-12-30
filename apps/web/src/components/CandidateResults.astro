@@ -18,7 +18,7 @@ import {
   resolveSource,
 } from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
-import { preliminaryNote } from "../lib/preliminary.ts";
+import { isDisputed, preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import FoldedNotes from "./FoldedNotes.astro";
@@ -61,6 +61,8 @@ const sourceIds = [...new Set(rows.map((r) => r.sourceId))];
 const preliminary = preliminaryNote(
   single || national ? "得票数" : "当選人",
   sourceIds.map(resolveSource),
+  [],
+  rows.some(isDisputed),
 );
 const hasTranscribed = rows.some((r) => r.transcribed);
 const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));
@@ -72,7 +74,7 @@ const hasPriority = national && rows.some((r) => r.votes === null);
 const leadLabel = [
   `${formatDate(election.date)}執行`,
   single && partial ? "一部の候補者だけ" : "",
-  preliminary ? `${single || national ? "得票数" : "当選人"}は速報結果` : "",
+  preliminary ? preliminaryShort(single || national ? "得票数" : "当選人", preliminary) : "",
 ]
   .filter((x) => x !== "")
   .join("・");
