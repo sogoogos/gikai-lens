@@ -32,8 +32,16 @@ export interface PageImage {
   file: string;
   kicker: string;
   name: string;
+  /** 画像で2行に分けて書くときの、行ごとの文字（つなげると name になる） */
+  nameLines?: readonly string[];
   line: string;
   note: string;
+}
+
+/** 「第45回」と「衆議院議員総選挙」に分ける（1行だと、LINE の正方形の切り取りで両端が欠けるため） */
+export function splitElectionName(name: string): string[] {
+  const m = /^(第\d+回)(.+)$/.exec(name);
+  return m ? [m[1] as string, m[2] as string] : [name];
 }
 
 function chamberPages(chamber: Chamber): PageImage[] {
@@ -113,6 +121,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
         file: `/og/elections/${chamber.slug}-${e.slug}.png`,
         kicker: `選挙の結果・${formatDate(e.date)}執行`,
         name: e.name,
+        nameLines: splitElectionName(e.name),
         line: `当選者 ${formatNumber(view.total.total)}人（${kinds}）`,
         note: "党派別の当選者数と得票数を出典つきで掲載",
       };
@@ -129,6 +138,22 @@ export const pageImages: PageImage[] = [
     name: "地図から探す",
     line: "都道府県ごとの国会議員と選挙区",
     note: "議員の情報を出典つきで掲載",
+  },
+  {
+    path: urls.organization(),
+    file: "/og/pages/organization.png",
+    kicker: "国会と内閣",
+    name: "組織図",
+    line: "大臣・委員長・党首",
+    note: "いまの役職を出典つきで掲載",
+  },
+  {
+    path: urls.population(),
+    file: "/og/pages/population.png",
+    kicker: "国会",
+    name: "国会議員と人口",
+    line: "年代と女性の割合",
+    note: "国の統計と並べて、出典つきで掲載",
   },
   {
     path: urls.area(),

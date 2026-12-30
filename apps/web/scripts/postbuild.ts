@@ -65,7 +65,11 @@ const C = {
 /**
  * 共有用の画像の枠。スマホのタイムラインでは幅が3分の1ほどに縮むので、字は30px以上にする
  */
-function frame(...children: Child[]): El {
+const frame = (...children: Child[]) => frameWith("left", ...children);
+/** 文字だけの画像の枠。LINE は真ん中の正方形だけを切り取って出すので、ロゴも真ん中に置く */
+const centeredFrame = (...children: Child[]) => frameWith("center", ...children);
+
+function frameWith(logo: "left" | "center", ...children: Child[]): El {
   return h(
     "div",
     {
@@ -93,13 +97,19 @@ function frame(...children: Child[]): El {
       },
       h(
         "div",
-        { display: "flex", alignItems: "center", justifyContent: "space-between" },
+        {
+          display: "flex",
+          position: "relative",
+          alignItems: "center",
+          justifyContent: logo === "center" ? "center" : "space-between",
+        },
         h("div", { fontFamily: "@logo", fontSize: 40, fontWeight: 700 }, siteConfig.logoText),
         data.isSample &&
           h(
             "div",
             {
               display: "flex",
+              ...(logo === "center" ? { position: "absolute", right: 0, top: 0 } : {}),
               fontSize: 28,
               fontWeight: 700,
               color: "#5c4a14",
@@ -453,13 +463,15 @@ for (const committee of data.ds.committees) {
 /** 名前を大きく書く画像（選挙区・都道府県・政治資金・政党・会派で同じ形） */
 function titleImage(args: {
   kicker: string;
-  name: string;
+  /** 名前（2行に分けるときは2つ） */
+  name: string | readonly string[];
   nameSize: number;
   lines: readonly string[];
   lineSize: number;
   note: string | null;
 }): El {
-  return frame(
+  const names = typeof args.name === "string" ? [args.name] : args.name;
+  return centeredFrame(
     h(
       "div",
       {
@@ -471,7 +483,13 @@ function titleImage(args: {
         gap: 12,
       },
       h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, args.kicker),
-      h("div", { fontSize: args.nameSize, fontWeight: 700, lineHeight: 1.25 }, args.name),
+      h(
+        "div",
+        { display: "flex", flexDirection: "column", alignItems: "center" },
+        ...names.map((x) =>
+          h("div", { fontSize: args.nameSize, fontWeight: 700, lineHeight: 1.25 }, x),
+        ),
+      ),
       h(
         "div",
         { display: "flex", flexDirection: "column", alignItems: "center" },
@@ -483,10 +501,15 @@ function titleImage(args: {
 }
 
 /** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
-const fitSize = (max: number, texts: readonly string[]) => {
+const fitSize = (max: number, texts: readonly string[], width = 980) => {
   const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
-  return Math.min(max, Math.floor(980 / Math.max(1, ...texts.map(units))));
+  return Math.min(max, Math.floor(width / Math.max(1, ...texts.map(units))));
 };
+/** LINE が切り取る真ん中の正方形（630px）に収まる幅 */
+const SQUARE = 600;
+/** 名前の字の大きさ：真ん中の正方形に収める。長くて字が小さくなりすぎるときは、60px までにして枠の幅に収める */
+const fitSquare = (max: number, texts: readonly string[]) =>
+  Math.min(fitSize(max, texts), Math.max(60, fitSize(max, texts, SQUARE)));
 
 // 選挙区ごと（区の名前と区域。議員の氏名は載せない）
 for (const district of data.ds.districts) {
@@ -501,7 +524,7 @@ for (const district of data.ds.districts) {
       // 小選挙区の定数はどこも1なので書かない
       kicker: `${chamber.name}・${kind}${district.kind === "single-member" || seats === null ? "" : `・定数${seats}`}`,
       name: district.name,
-      nameSize: fitSize(112, [district.name]),
+      nameSize: fitSquare(112, [district.name]),
       lines: districtAreaLines(district, 27),
       lineSize: 36,
       note: districtContents(district),
@@ -591,8 +614,8 @@ for (const p of pageImages)
     file: p.file.slice(1),
     element: titleImage({
       kicker: p.kicker,
-      name: p.name,
-      nameSize: fitSize(96, [p.name]),
+      name: p.nameLines ?? p.name,
+      nameSize: fitSquare(96, p.nameLines ?? [p.name]),
       lines: [p.line],
       lineSize: fitSize(40, [p.line]),
       note: p.note,
@@ -622,21 +645,47 @@ for (const person of data.ds.people) {
     times === null ? null : `当選${times}回`,
   ].filter((x) => x !== null && x !== undefined);
   // 札の幅の見積もり（字は36px、左右の余白と枠線で52px、会派の色の四角で38px、札の間は14px）
-  const pillsWidth =
-    pills.reduce((w, x) => w + textUnits(x) * 36 + 52 + 14, 0) + (faction ? 38 : 0);
-  // 長い氏名でも1行に収まる字の大きさ（枠の中の幅 988px）。札が2行になるときは、高さが足りるように小さくする
-  const nameSize = Math.min(pillsWidth > 980 ? 88 : 112, Math.floor(980 / name.length) - 4);
+  const widths = pills.map((x) => textUnits(x) * 36 + 52 + (x === faction?.shortName ? 38 : 0));
+  const rowsIn = (width: number) => {
+    let rows = 1;
+    let used = 0;
+    for (const w of widths) {
+      if (used > 0 && used + 14 + w > width) {
+        rows += 1;
+        used = w;
+      } else used += (used > 0 ? 14 : 0) + w;
+    }
+    return rows;
+  };
+  // 札は、真ん中の正方形に2行で収まるならそこに並べ、収まらなければ枠の幅いっぱいを使う
+  const pillsWidth = rowsIn(SQUARE + 20) <= 2 ? SQUARE + 20 : 980;
+  // 氏名は1行で、真ん中の正方形に収まる大きさ（字の間の4pxの分を引く）
+  const nameSize = fitSquare(100, [name]) - 4;
   jobs.push({
     file: `og/members/${person.id}.png`,
-    element: frame(
+    element: centeredFrame(
       h(
         "div",
-        { display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 14 },
-        h("div", { fontSize: 40, color: C.sub }, person.nameKana.value ?? ""),
+        {
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          flex: 1,
+          gap: 4,
+        },
+        h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, person.nameKana.value ?? ""),
         h("div", { fontSize: nameSize, fontWeight: 700, letterSpacing: 4, lineHeight: 1.3 }, name),
         h(
           "div",
-          { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 20 },
+          {
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            width: pillsWidth,
+            gap: 14,
+            marginTop: 14,
+          },
           pill(label),
           faction && pill(faction.shortName, PALETTE[faction.colorToken]),
           district && pill(district.name),

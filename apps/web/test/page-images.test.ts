@@ -46,6 +46,17 @@ describe("一覧などのページの共有用の画像", () => {
     expect(images.pageImageFor("/data/members/")?.path).toBe("/data/");
     expect(images.pageImageFor("/glossary/kaiha/")?.name).toBe("会派");
     expect(images.pageImageFor("/about/")).toBeNull();
+    expect(images.pageImageFor("/kokkai/organization/")?.name).toBe("組織図");
+    expect(images.pageImageFor("/kokkai/population/")?.name).toBe("国会議員と人口");
     expect(images.pageImageFor("/")).toBeNull();
+  });
+
+  it("選挙の名前は、回と選挙の名前の2行に分ける。つなげると元の名前になる", () => {
+    expect(images.splitElectionName("第45回衆議院議員総選挙")).toEqual([
+      "第45回",
+      "衆議院議員総選挙",
+    ]);
+    expect(images.splitElectionName("架空の選挙")).toEqual(["架空の選挙"]);
+    for (const p of images.pageImages) if (p.nameLines) expect(p.nameLines.join("")).toBe(p.name);
   });
 });
