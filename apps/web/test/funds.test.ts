@@ -28,6 +28,7 @@ import {
   overviewExpenditure,
   overviewIncome,
   pdfPageHref,
+  relatedCorrectionLabels,
   relatedNoDataText,
   rosterAsOf,
   shareText,
@@ -107,6 +108,21 @@ describe("訂正のあった欄", () => {
         "membershipFees.amount",
       ]),
     ).toEqual(["収入総額", "政治資金パーティー開催事業費", "党費・会費", "ほかの欄"]);
+  });
+
+  it("政党の支部・後援会などの欄では、画面に出している収入総額と支出総額の訂正だけを書く", () => {
+    expect(
+      relatedCorrectionLabels([
+        "summary.expenditureTotal",
+        "expenditureTotal",
+        "summary.incomeTotal",
+        "summary.carriedToNextYear",
+        "donations.total",
+      ]),
+    ).toEqual(["収入総額", "支出総額"]);
+    expect(relatedCorrectionLabels(["expenditureTotal"])).toEqual(["支出総額"]);
+    expect(relatedCorrectionLabels(["summary.carriedFromLastYear", "donations.total"])).toEqual([]);
+    expect(relatedCorrectionLabels([])).toEqual([]);
   });
 });
 
