@@ -40,7 +40,7 @@ describe("選挙区の共有用の画像", () => {
     expect(shown().some((d) => d.abolished)).toBe(false);
   });
 
-  it("区域は2行までで、幅に収まる", () => {
+  it("区域は3行までで、幅に収まる", () => {
     for (const d of shown()) {
       const lines = view.districtAreaLines(d, 16);
       expect(lines.length, d.name).toBeLessThanOrEqual(3);

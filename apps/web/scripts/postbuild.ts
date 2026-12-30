@@ -27,6 +27,7 @@ const { committeeFactions, committeeNameLayout, committeeRoles, factionListLayou
 const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasImage } = await import(
   "../src/lib/district-view.ts"
 );
+const { wrapImageLine, wrapImageName } = await import("../src/lib/image-lines.ts");
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { pageImages } = await import("../src/lib/page-images.ts");
 const { ratio } = await import("@gikai-lens/core");
@@ -460,6 +461,17 @@ for (const committee of data.ds.committees) {
   });
 }
 
+/** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
+const fitSize = (max: number, texts: readonly string[], width = 980) => {
+  const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
+  return Math.min(max, Math.floor(width / Math.max(1, ...texts.map(units))));
+};
+/** LINE が切り取る真ん中の正方形（630px）に収まる幅 */
+const SQUARE = 600;
+/** 名前の字の大きさ：真ん中の正方形に収める。長くて字が小さくなりすぎるときは、60px までにして枠の幅に収める */
+const fitSquare = (max: number, texts: readonly string[]) =>
+  Math.min(fitSize(max, texts), Math.max(60, fitSize(max, texts, SQUARE)));
+
 /** 名前を大きく書く画像（選挙区・都道府県・政治資金・政党・会派で同じ形） */
 function titleImage(args: {
   kicker: string;
@@ -468,8 +480,10 @@ function titleImage(args: {
   nameSize: number;
   lines: readonly string[];
   lineSize: number;
-  note: string | null;
+  /** いちばん下の行（2行に分けるときは2つ） */
+  note: string | readonly string[] | null;
 }): El {
+  const notes = args.note === null ? [] : typeof args.note === "string" ? [args.note] : args.note;
   const names = typeof args.name === "string" ? [args.name] : args.name;
   return centeredFrame(
     h(
@@ -482,7 +496,11 @@ function titleImage(args: {
         flex: 1,
         gap: 12,
       },
-      h("div", { fontSize: 38, color: C.sub, lineHeight: 1.3 }, args.kicker),
+      h(
+        "div",
+        { fontSize: fitSize(38, [args.kicker], SQUARE), color: C.sub, lineHeight: 1.3 },
+        args.kicker,
+      ),
       h(
         "div",
         { display: "flex", flexDirection: "column", alignItems: "center" },
@@ -495,21 +513,22 @@ function titleImage(args: {
         { display: "flex", flexDirection: "column", alignItems: "center" },
         ...args.lines.map((line) => h("div", { fontSize: args.lineSize, lineHeight: 1.3 }, line)),
       ),
-      args.note && h("div", { fontSize: 32, color: C.sub, lineHeight: 1.4 }, args.note),
+      notes.length > 0 &&
+        h(
+          "div",
+          {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            fontSize: fitSize(32, notes, SQUARE),
+            color: C.sub,
+            lineHeight: 1.4,
+          },
+          ...notes.map((x) => h("div", {}, x)),
+        ),
     ),
   );
 }
-
-/** 1行に収まる字の大きさ（枠の中の幅 988px）。太字の英字の大文字は幅が広いので、textUnits（0.62）より広く数える */
-const fitSize = (max: number, texts: readonly string[], width = 980) => {
-  const units = (text: string) => textUnits(text) + (text.match(/[A-Z]/g)?.length ?? 0) * 0.3;
-  return Math.min(max, Math.floor(width / Math.max(1, ...texts.map(units))));
-};
-/** LINE が切り取る真ん中の正方形（630px）に収まる幅 */
-const SQUARE = 600;
-/** 名前の字の大きさ：真ん中の正方形に収める。長くて字が小さくなりすぎるときは、60px までにして枠の幅に収める */
-const fitSquare = (max: number, texts: readonly string[]) =>
-  Math.min(fitSize(max, texts), Math.max(60, fitSize(max, texts, SQUARE)));
 
 // 選挙区ごと（区の名前と区域。議員の氏名は載せない）
 for (const district of data.ds.districts) {
@@ -561,7 +580,7 @@ for (const chamber of data.chambers) {
       name: "収入と支出",
       nameSize: 96,
       lines: [line],
-      lineSize: fitSize(40, [line]),
+      lineSize: fitSize(40, [line], SQUARE),
       note: "金額は、ページに出典つきで掲載",
     }),
   });
@@ -573,25 +592,23 @@ for (const chamber of data.chambers) {
     const chamber = data.get(data.chamberById, f.chamberId);
     return chamber.assemblyId === "kokkai" && chamber.slug && factionHasImage(f);
   });
-  const nameSize = fitSize(
-    112,
-    [...data.ds.parties, ...factions].map((x) => x.name),
-  );
-  const partyLines = data.ds.parties.map((p) => partyCountLine(p));
+  const nameOf = (x: { name: string }) => wrapImageName(x.name, 9);
+  const nameSize = fitSize(96, [...data.ds.parties, ...factions].flatMap(nameOf), SQUARE);
+  const partyLines = data.ds.parties.map((p) => wrapImageLine(partyCountLine(p), 15));
   const factionLine = (f: (typeof factions)[number]) =>
     `${factionMembersWord(f)} ${factionMembers(f).length}人`;
-  const lineSize = fitSize(40, [...partyLines, ...factions.map(factionLine)]);
+  const lineSize = fitSize(40, [...partyLines.flat(), ...factions.map(factionLine)], SQUARE);
   for (const [i, party] of data.ds.parties.entries()) {
     const listDate = partyListDate(party);
     jobs.push({
       file: urls.ogParty(party).slice(1),
       element: titleImage({
         kicker: "政党",
-        name: party.name,
+        name: nameOf(party),
         nameSize,
-        lines: [partyLines[i] ?? ""],
+        lines: partyLines[i] ?? [],
         lineSize,
-        note: listDate ? `党の公式サイトの一覧から（${formatDate(listDate)}取得）` : null,
+        note: listDate ? ["党の公式サイトの一覧から", `${formatDate(listDate)}取得`] : null,
       }),
     });
   }
@@ -600,7 +617,7 @@ for (const chamber of data.chambers) {
       file: urls.ogFaction(faction).slice(1),
       element: titleImage({
         kicker: `${data.get(data.chamberById, faction.chamberId).name}の会派`,
-        name: faction.name,
+        name: nameOf(faction),
         nameSize,
         lines: [factionLine(faction)],
         lineSize,
@@ -610,18 +627,22 @@ for (const chamber of data.chambers) {
 }
 
 // 一覧・選挙の結果・そのほかの決まったページ
-for (const p of pageImages)
+for (const p of pageImages) {
+  const lines = wrapImageLine(p.line, 15);
+  const tall = lines.length > 1 && (p.nameLines?.length ?? 1) > 1;
   jobs.push({
     file: p.file.slice(1),
     element: titleImage({
       kicker: p.kicker,
       name: p.nameLines ?? p.name,
-      nameSize: fitSquare(96, p.nameLines ?? [p.name]),
-      lines: [p.line],
-      lineSize: fitSize(40, [p.line]),
+      // 名前も下の行も2行になる画像（選挙の結果）は、上下が詰まらないように字を小さくする
+      nameSize: fitSquare(tall ? 60 : 96, p.nameLines ?? [p.name]),
+      lines,
+      lineSize: fitSize(tall ? 36 : 40, lines, SQUARE),
       note: p.note,
     }),
   });
+}
 
 // 議員ごと（事実だけを載せる）
 for (const person of data.ds.people) {
