@@ -1057,6 +1057,10 @@ for await (const file of htmlFiles(dist, false)) {
   const image = /<meta property="og:image" content="([^"]+)"/.exec(moved)?.[1];
   if (image && !imageFiles.has(new URL(image).pathname.slice(1)))
     throw new Error(`${file.slice(dist.length + 1)}：共有用の画像がない（${image}）`);
+  // 図・表ごとの「共有」も、作った画像を指しているか
+  for (const [, href = ""] of moved.matchAll(/<a[^>]*\shref="(\/og\/cards\/[^"]+)"/g))
+    if (!imageFiles.has(href.slice(1)))
+      throw new Error(`${file.slice(dist.length + 1)}：図・表ごとの共有の画像がない（${href}）`);
   const missing = scriptOriginsNotInCsp(moved);
   if (missing.length > 0) {
     throw new Error(

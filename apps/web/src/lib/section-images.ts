@@ -31,7 +31,7 @@ import { STATUS_LABELS, statusShares } from "./status-breakdown.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 import { turnoutLine } from "./turnout-line.ts";
 
-type Child = El | string | null | false;
+type Child = El | string | null | false | undefined;
 interface El {
   type: string;
   props: Record<string, unknown> & { children?: Child | Child[] };
@@ -50,7 +50,7 @@ const C = {
 };
 
 const h = (style: Record<string, unknown>, ...children: Child[]): El => {
-  const kids = children.filter((c) => c !== null && c !== false);
+  const kids = children.filter((c) => c !== null && c !== false && c !== undefined);
   return {
     type: "div",
     props: {
@@ -260,7 +260,9 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   };
   const seatSources = elections.flatMap((_, i) => seatSource(i) ?? []);
   const kindName =
-    { general: "総選挙", regular: "通常選挙" }[elections.at(-1)?.kind ?? ""] ?? "選挙";
+    ({ general: "総選挙", regular: "通常選挙" } as Record<string, string>)[
+      elections.at(-1)?.kind ?? ""
+    ] ?? "選挙";
   const [first, last] = [views[0], views.at(-1)];
   if (!first || !last) return [];
   const span = `${shortName(first.election)}（${year(first.election.date)}年）から${shortName(last.election)}（${year(last.election.date)}年）まで`;
@@ -325,7 +327,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       notes: [
         r.sourceId
           ? preliminaryNoteByRound("当選者数", [
-              { round: shortName(r as never), source: resolveSource(r.sourceId) },
+              { round: /第\d+回/.exec(r.name)?.[0] ?? r.name, source: resolveSource(r.sourceId) },
             ])
           : null,
         "選挙の時点の当選者を、1人1席で表した模式図です。席の位置は実際の座席と違い、左右の位置や色に政治的な意味はありません。",
