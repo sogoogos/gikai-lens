@@ -427,39 +427,3 @@ export function relatedCorrectionLabels(paths: readonly string[]): string[] {
   ] as const;
   return shown.filter(([, keys]) => keys.some((k) => paths.includes(k))).map(([label]) => label);
 }
-
-/** 円グラフ（ドーナツ）の扇形。割合が 0 の項目は描かない。色は項目の並び順に c1〜 */
-/** color は色トークン（c1 など） */
-export type DonutSlice = { key: string; color: string; path: string };
-
-/**
- * ドーナツの扇形の SVG パス（中心 (0,0)、外径 r、内径 r0。12時の位置から時計回り）。
- * 1項目で 100% のときは、円を2つの半円に分けて描く（同じ点を始点と終点にした弧は描かれないため）
- */
-export function donutSlices(
-  rows: readonly { key: string; amount: number }[],
-  colors: readonly string[],
-  r = 50,
-  r0 = 30,
-): DonutSlice[] {
-  const total = rows.reduce((s, x) => s + x.amount, 0);
-  if (total <= 0) return [];
-  const pt = (rad: number, a: number) =>
-    `${(rad * Math.sin(a)).toFixed(3)} ${(-rad * Math.cos(a)).toFixed(3)}`;
-  const arc = (a0: number, a1: number) => {
-    const large = a1 - a0 > Math.PI ? 1 : 0;
-    return `M ${pt(r, a0)} A ${r} ${r} 0 ${large} 1 ${pt(r, a1)} L ${pt(r0, a1)} A ${r0} ${r0} 0 ${large} 0 ${pt(r0, a0)} Z`;
-  };
-  const out: DonutSlice[] = [];
-  let a = 0;
-  rows.forEach((x, i) => {
-    if (x.amount <= 0) return;
-    const color = colors[i % colors.length] ?? "neutral";
-    const sweep = (x.amount / total) * 2 * Math.PI;
-    const path =
-      x.amount === total ? `${arc(0, Math.PI)} ${arc(Math.PI, 2 * Math.PI)}` : arc(a, a + sweep);
-    out.push({ key: x.key, color, path });
-    a += sweep;
-  });
-  return out;
-}
