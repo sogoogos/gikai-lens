@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { SUBSIDY_LABEL } from "../src/lib/subsidy-labels.ts";
 
 const DATA_DIR = new URL("../../../data/sample", import.meta.url).pathname;
 let lib: typeof import("../src/lib/party-subsidies.ts");
@@ -34,7 +35,7 @@ describe("政党交付金の表示（決定事項75）", () => {
     for (const { row } of lib.subsidyList().current) {
       const items = lib.subsidyItemRows(row);
       expect(items.some((x) => x.both === 0)).toBe(false);
-      const labels = Object.values(lib.SUBSIDY_LABEL);
+      const labels = Object.values(SUBSIDY_LABEL);
       const at = items.map((x) => labels.indexOf(x.label));
       expect(at).toEqual([...at].sort((a, b) => a - b));
       expect(items.reduce((n, x) => n + (x.share ?? 0), 0)).toBeCloseTo(100, 5);

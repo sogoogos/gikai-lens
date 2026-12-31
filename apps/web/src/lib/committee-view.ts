@@ -102,9 +102,10 @@ const nameParts = (name: string) =>
 export function committeeNameLayout(
   name: string,
   width: number,
+  maxSize = Number.POSITIVE_INFINITY,
 ): { size: number; lines: string[] } {
   const parts = nameParts(name);
-  for (const size of NAME_SIZES) {
+  for (const size of NAME_SIZES.filter((x) => x <= maxSize)) {
     const max = Math.floor(width / size);
     if (name.length <= max) return { size, lines: [name] };
     const lines: string[] = [];
@@ -156,4 +157,22 @@ export function factionListLayout(
     return { columns, size: Math.min(LIST.maxSize, fit, rowHeight - 6), rowHeight };
   };
   return [1, 2, 3].map(layout).reduce((a, b) => (b.size > a.size ? b : a));
+}
+
+/** 共有画像の字の大きさの下限（px）。小さく表示される LINE や X でも読めるように */
+export const MIN_IMAGE_TEXT = 30;
+
+/**
+ * 委員会の画像の、名前と会派の一覧の字の大きさ。会派が増えて一覧の字が下限より小さくなるときは、名前の字を小さくして場所を空ける。
+ * それでも下限に届かなければ、一覧の字がいちばん大きくなる組み合わせにする（画像を作るときに知らせる）
+ */
+export function committeeImageLayout(name: string, rows: { label: string; count: number }[]) {
+  const layouts = NAME_SIZES.map((max) => {
+    const title = committeeNameLayout(name, COMMITTEE_IMAGE_WIDTH, max);
+    return { title, list: factionListLayout(rows, factionListBox(title)) };
+  });
+  return (
+    layouts.find((l) => l.list.size >= MIN_IMAGE_TEXT) ??
+    layouts.reduce((a, b) => (b.list.size > a.list.size ? b : a))
+  );
 }

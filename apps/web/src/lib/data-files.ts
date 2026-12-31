@@ -24,12 +24,16 @@ import type {
   DistrictKind,
   ElectedVia,
   Election,
+  Party,
   Person,
   Source,
+  SubsidyParty,
 } from "@gikai-lens/schema";
+import { SUBSIDY_ITEMS } from "@gikai-lens/schema";
 import { formatDate } from "./format.ts";
 import { servingConfirmedBy } from "./notes.ts";
 import { preliminaryNoteByRound } from "./preliminary.ts";
+import { SUBSIDY_LABEL } from "./subsidy-labels.ts";
 
 export type CellValue = string | number | boolean | null;
 
@@ -56,6 +60,7 @@ export interface DataFileLinks {
   member: (p: Person) => string;
   district: (d: District) => string;
   election: (e: Election) => string;
+  party: (p: Party) => string;
 }
 
 const KIND: Record<DistrictKind, string> = {
@@ -914,6 +919,101 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     (r) => [r.sourceId],
   );
 
+  // 政党交付金（決定事項76）。単位は資料のとおり千円で、サイトのように万円に丸めない。並びは資料の順
+  const subsidies = ds.partySubsidies;
+  const partyOf = (row: SubsidyParty) => ds.parties.find((p) => p.id === row.partyId) ?? null;
+  const subsidyRows = subsidies?.parties ?? [];
+  const subsidyNotes = [
+    "政党交付金と、その積み立て（基金）からの支出だけの数字です。寄附や党費なども含めた、党のお金の全部ではありません。",
+    "金額の単位は、資料のとおり千円です。資料が千円未満を四捨五入しているため、足した額と合計が少し違うことがあります。",
+    "資料に「不明」と書かれている金額は、空にしています。0 ではありません。",
+  ];
+  const subsidyColumns = <T>(row: (x: T) => SubsidyParty): ColumnOf<T>[] => [
+    ["year", "年分", "何年分の報告書か（西暦）", () => subsidies?.year ?? null],
+    ["name", "資料の団体名", "総務省の資料に書かれた名前", (x) => row(x).name],
+    [
+      "party",
+      "いまの政党名",
+      "議会レンズの政党のページの名前。報告書を出したあとに名前が変わった党は、新しい名前。政党のページがない団体は空",
+      (x) => partyOf(row(x))?.name ?? null,
+    ],
+  ];
+  const subsidyUrl = (row: SubsidyParty) => {
+    const party = partyOf(row);
+    return party ? links.party(party) : null;
+  };
+  const gapNames = subsidyRows.filter((r) => r.gap).map((r) => r.name);
+  const subsidyFile = table(
+    {
+      slug: "party-subsidies",
+      name: "政党交付金の額と繰り越し",
+      description:
+        "政党ごとの、交付された政党交付金、支出の総額、前の年からの繰り越しと翌年への繰り越し（基金の残高）。",
+      notes: [
+        ...subsidyNotes,
+        ...(gapNames.length > 0
+          ? [
+              `${gapNames.join("・")}は、交付された額・前の年からの繰り越し・運用で増えた額の合計から支出を引いた額と、翌年への繰り越しが合いません。資料には、交付金の返還があった場合などは合わないことがあると書かれています。`,
+            ]
+          : []),
+      ],
+    },
+    subsidyRows,
+    [
+      ...subsidyColumns<SubsidyParty>((r) => r),
+      ["received", "交付された額（千円）", "その年に交付された政党交付金の総額", (r) => r.received],
+      [
+        "fundStart",
+        "前の年からの繰り越し（千円）",
+        "前の年の終わりの基金の残高",
+        (r) => r.fundStart,
+      ],
+      [
+        "spent",
+        "支出の総額（千円）",
+        "政党交付金と基金からの支出。本部から支部に渡した分は、二重に数えていません",
+        (r) => r.spent,
+      ],
+      ["running", "うち経常経費（千円）", "人件費・事務所費など", (r) => r.running],
+      ["activity", "うち政治活動費（千円）", "宣伝事業費・選挙関係費など", (r) => r.activity],
+      ["fundEnd", "翌年への繰り越し（千円）", "その年の終わりの基金の残高", (r) => r.fundEnd],
+      ["fundYield", "運用で増えた額（千円）", "基金の利息など", (r) => r.fundYield],
+      ["url", "ページ", "議会レンズの政党のページ", subsidyUrl],
+    ],
+    () => [subsidies?.sourceId],
+  );
+  const subsidyItemFile = table(
+    {
+      slug: "party-subsidy-items",
+      name: "政党交付金の使い道",
+      description:
+        "政党交付金とその基金からの支出の、政党ごと・使い道の項目ごとの金額。本部の支出と支部の支出に分けた額も入っています。",
+      notes: [
+        ...subsidyNotes,
+        "項目は資料の順です。支出のない項目も、0 の行として入れています。割合は入れていません。",
+      ],
+    },
+    subsidyRows.flatMap((row) => SUBSIDY_ITEMS.map((item) => ({ row, item }))),
+    [
+      ...subsidyColumns<{ row: SubsidyParty; item: (typeof SUBSIDY_ITEMS)[number] }>((r) => r.row),
+      ["item", "使い道", "支出の項目", (r) => SUBSIDY_LABEL[r.item]],
+      ["total", "金額（千円）", "本部と支部の支出の合計", (r) => r.row.both.items[r.item] ?? null],
+      [
+        "headquarters",
+        "うち本部（千円）",
+        "本部の支出",
+        (r) => r.row.headquarters.items[r.item] ?? null,
+      ],
+      [
+        "branches",
+        "うち支部（千円）",
+        "支部の支出の合計",
+        (r) => r.row.branches.items[r.item] ?? null,
+      ],
+    ],
+    () => [subsidies?.breakdownSourceId],
+  );
+
   return [
     memberFile,
     factionFile,
@@ -927,6 +1027,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ...(turnoutRows.length > 0 ? [turnoutFile] : []),
     candidateFile,
     councillorFile,
+    // 政党交付金は、取り込んでからだけ配る（行がなければ下で外れる）
+    subsidyFile,
+    subsidyItemFile,
   ].filter((f) => f.rows.length > 0);
 }
 

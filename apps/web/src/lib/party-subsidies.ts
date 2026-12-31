@@ -8,25 +8,10 @@ import {
 } from "@gikai-lens/schema";
 import { ds } from "./data.ts";
 import { formatYen, fundsYearLabel, shareOf } from "./funds.ts";
+import { SUBSIDY_LABEL } from "./subsidy-labels.ts";
 
 /** 資料に「不明」と書かれている金額（「データなし」ではなく、資料のとおりに書く） */
 export const UNKNOWN_TEXT = "不明";
-
-export const SUBSIDY_LABEL: Readonly<Record<SubsidyItem, string>> = {
-  personnel: "人件費",
-  utilities: "光熱水費",
-  supplies: "備品・消耗品費",
-  office: "事務所費",
-  organization: "組織活動費",
-  election: "選挙関係費",
-  publication: "機関紙誌の発行事業費",
-  publicity: "宣伝事業費",
-  fundraising: "政治資金パーティー開催事業費",
-  otherBusiness: "その他の事業費",
-  research: "調査研究費",
-  donation: "寄附金",
-  other: "その他の経費",
-};
 
 /** 千円単位の金額を、1万円未満を四捨五入して書く（「131億6,243万円」）。1万円に満たない額は千円のまま */
 export function formatThousands(n: number | null): string {
