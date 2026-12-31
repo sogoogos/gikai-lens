@@ -113,12 +113,14 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
             <div class="breakdown">
               <section aria-labelledby="h-funds-income">
                 <h3 id="h-funds-income">入ったお金の内訳</h3>
+                {values.summary.incomeThisYear > 0 && <p class="sub base">割合は、本年の収入に対するものです。</p>}
                 {values.summary.incomeThisYear > 0
                   ? <FundItems items={incomeItems(values)} total={values.summary.incomeThisYear} />
                   : <p class="small sub">この年に入ったお金はありません（0円）。</p>}
               </section>
               <section aria-labelledby="h-funds-expenditure">
                 <h3 id="h-funds-expenditure">使ったお金の内訳</h3>
+                {values.expenditure.total > 0 && <p class="sub base">割合は、支出の全体に対するものです。</p>}
                 {values.expenditure.total === 0 && <p class="small sub">この年に使ったお金はありません（0円）。</p>}
                 {values.expenditure.total > 0 && expenditureItems(values).map((g) => (
                   <div class="group">
@@ -246,6 +248,10 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     margin: 0;
     font-size: 15px;
   }
+  .base {
+    margin: 2px 0 0;
+    font-size: 12px;
+  }
   .group + .group {
     margin-top: 18px;
     padding-top: 14px;
@@ -258,6 +264,9 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     gap: 12px;
     margin: 10px 0 0;
     font-size: 14px;
+  }
+  .group h4 .num {
+    white-space: nowrap;
   }
   .about {
     margin-left: 8px;

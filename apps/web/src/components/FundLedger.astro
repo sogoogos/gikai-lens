@@ -41,9 +41,11 @@ const rows = [
   }
   .ledger div {
     display: flex;
+    /* 幅320px で9けたの金額が入らないときは、金額を次の行へ送る */
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: 0 12px;
     padding: 7px 0;
   }
   dt {
@@ -69,7 +71,7 @@ const rows = [
     }
   }
   dd {
-    margin: 0;
+    margin: 0 0 0 auto;
     font-size: 15px;
     text-align: right;
     white-space: nowrap;
