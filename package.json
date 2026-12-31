@@ -25,6 +25,7 @@
     "data:fetch:shugiin": "node packages/pipeline/src/cli/fetch-shugiin.ts",
     "data:fetch:electors": "node packages/pipeline/src/cli/fetch-electors.ts",
     "data:fetch:party-subsidies": "node packages/pipeline/src/cli/fetch-party-subsidies.ts",
+    "data:fetch:kokkai-words": "node packages/pipeline/src/cli/fetch-kokkai-words.ts",
     "data:fetch:population": "node packages/pipeline/src/cli/fetch-population.ts",
     "data:fetch:estat-towns": "node packages/pipeline/src/cli/fetch-estat-towns.ts",
     "data:funds": "node packages/pipeline/src/cli/funds.ts",

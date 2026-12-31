@@ -145,6 +145,12 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   // 政党交付金の一覧（決定事項75）
   if (ds.partySubsidies) out.set("party-subsidies", { partySubsidies: ds.partySubsidies });
 
+  // 国会で出た言葉（決定事項78）：年のまとめと、月ごとのページ
+  for (const y of ds.kokkaiWords?.years ?? []) {
+    out.set(`kokkai-words:${y.year}`, { words: y, excluded: ds.kokkaiWords?.excluded });
+    for (const m of y.months) out.set(`kokkai-words:${m.month}`, { month: m, entries: y.entries });
+  }
+
   // 国会議員と人口（決定事項61）：議員の生年と、会派別の女性議員数、人口の表
   if (ds.population)
     out.set("population", {

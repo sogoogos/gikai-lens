@@ -19,6 +19,7 @@ import { hasOrganization } from "./organization-data.ts";
 import { partySubsidies } from "./party-subsidies.ts";
 import { hasPopulation } from "./population-view.ts";
 import { urls } from "./urls.ts";
+import { type WordPageView, wordPages, wordPageUrl } from "./words.ts";
 
 /** 委員会の一覧の見出しと並び */
 export const COMMITTEE_KINDS = [
@@ -40,7 +41,9 @@ export interface PageImage {
   line: string;
   note: string;
   /** 絵のある画像の種類。なければ、名前を大きく書く画像にする */
-  art?: "chamber" | "timeline" | "report";
+  art?: "chamber" | "timeline" | "report" | "words";
+  /** art が words のときの、年か月 */
+  words?: WordPageView;
 }
 
 /** 「第45回」と「衆議院議員総選挙」に分ける（1行だと、LINE の正方形の切り取りで両端が欠けるため） */
@@ -181,6 +184,17 @@ export const pageImages: PageImage[] = [
         },
       ]
     : []),
+  // 国会で出た言葉（決定事項78）：図のいちばん大きいほうの言葉を、同じレンズの形で見せる
+  ...wordPages.map((page) => ({
+    path: wordPageUrl(page),
+    file: `/og/pages/words-${page.month ?? page.year.year}.png`,
+    kicker: "国会の会議録から",
+    name: "国会で出た言葉",
+    line: page.label,
+    note: "",
+    art: "words" as const,
+    words: page,
+  })),
   {
     path: urls.area(),
     file: "/og/pages/area.png",

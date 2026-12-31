@@ -33,6 +33,7 @@ const { pageImages } = await import("../src/lib/page-images.ts");
 const { electionSeats } = await import("../src/lib/election-seats.ts");
 const { timelineOf } = await import("../src/lib/elections.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
+const { wordsImage } = await import("../src/lib/words-image.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
@@ -814,13 +815,19 @@ for (const p of pageImages) {
       element:
         p.art === "timeline" && chamber
           ? timelineImage(p.name, timelineOf(chamber))
-          : artImage(
-              p.art === "report"
-                ? svgImage(REPORT_ICON, { width: 24, height: 24 }, 140)
-                : plainChamber(data.shugiin, 350),
-              names,
-              p.line,
-            ),
+          : p.words
+            ? wordsImage({
+                title: `${p.name}（${p.line}）${data.isSample ? "架空の見本" : ""}`,
+                words: p.words.period.words,
+                logo: siteConfig.logoText,
+              })
+            : artImage(
+                p.art === "report"
+                  ? svgImage(REPORT_ICON, { width: 24, height: 24 }, 140)
+                  : plainChamber(data.shugiin, 350),
+                names,
+                p.line,
+              ),
     });
     continue;
   }

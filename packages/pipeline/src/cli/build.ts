@@ -174,6 +174,7 @@ import {
 import { POPULATION_FILE, PopulationFile, populationFrom } from "../sources/stat-population.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
+import { KOKKAI_WORDS_FILE, KokkaiWordsFile, kokkaiWordsFrom } from "../words/file.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
 const { values: args } = parseArgs({
@@ -1213,6 +1214,10 @@ const subsidies = partySubsidiesFrom(
   ),
   party.parties,
 );
+// 国会で出た言葉（data/reference/。運営者が会議録を読んで置いたもの。決定事項78）
+const words = kokkaiWordsFrom(
+  KokkaiWordsFile.parse(JSON.parse(await readFile(join(repoRoot, KOKKAI_WORDS_FILE), "utf8"))),
+);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1229,6 +1234,7 @@ const stepSources = [
   population.source,
   pastEl.source,
   ...subsidies.sources,
+  words.source,
   ...electors.sources,
   ...fund.sources,
   ...related.sources,
@@ -1286,6 +1292,7 @@ const assembled = assembleKokkaiDataset({
   electors: electors.electors,
   pastElections: pastEl.pastElections,
   partySubsidies: subsidies.partySubsidies,
+  kokkaiWords: words.kokkaiWords,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;

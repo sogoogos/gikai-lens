@@ -108,6 +108,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.electors,
       ds.pastElections,
       ds.partySubsidies,
+      ds.kokkaiWords,
       ds.postal,
     ],
     used,
@@ -154,6 +155,21 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.abolished && d.municipalities.value !== null)
       err(`district ${d.id}: 廃止された区に区域がある`);
     if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
+  }
+  for (const y of ds.kokkaiWords?.years ?? []) {
+    const entries = new Map(y.entries.map((e) => [e.word, e]));
+    for (const d of duplicates(y.entries.map((e) => e.word)))
+      err(`kokkaiWords: ${y.year}年の「${d}」が重複`);
+    for (const p of [y.whole, ...y.months])
+      for (const w of p.words) {
+        const monthly = entries.get(w.word)?.monthly;
+        const at = "month" in p ? monthly?.[Number(String(p.month).slice(5)) - 1] : undefined;
+        if (!monthly) err(`kokkaiWords: 「${w.word}」の読みと月ごとの数がない`);
+        else if (
+          "month" in p ? at !== w.speeches : monthly.reduce((n, k) => n + k, 0) !== w.speeches
+        )
+          err(`kokkaiWords: 「${w.word}」の月ごとの数が、発言の数と合わない`);
+      }
   }
   if (ds.partySubsidies) {
     const rows = ds.partySubsidies.parties;
