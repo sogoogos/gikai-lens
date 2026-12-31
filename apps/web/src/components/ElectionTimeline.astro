@@ -10,10 +10,12 @@ import { type ElectionView, electedBlocks, type PastRound, shortName } from "../
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { preliminaryLabel } from "../lib/preliminary.ts";
 import { VIEW } from "../lib/seat-view.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import PartyName from "./PartyName.astro";
 import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   /** 古い順 */
@@ -22,11 +24,13 @@ interface Props {
   past: { rounds: PastRound[]; sourceId: string } | null;
   /** 回ごとの、当選人数の表の出典 */
   seatSourceIds: (string | null)[];
+  /** 回ごとの共有（もっと古い回から順に） */
+  shares: (Share & { kai: string })[];
   c: Citations;
   /** 総務省の速報結果によることの注記（#106）。速報結果の回がなければ null */
   preliminary: string | null;
 }
-const { views, past, seatSourceIds, c, preliminary } = Astro.props;
+const { views, past, seatSourceIds, shares, c, preliminary } = Astro.props;
 const older = (past?.rounds ?? []).map((r) => ({
   href: null,
   fullName: r.name,
@@ -63,7 +67,8 @@ if (!shown) throw new Error("選挙がない");
 const most = Math.max(...rounds.map((r) => r.total));
 const seats = electionSeats(shown.blocks);
 const circles = Array.from({ length: most }, (_, i) => seats[i] ?? null);
-const data = rounds.map((r) => ({
+const data = rounds.map((r, i) => ({
+  kai: shares[i]?.kai,
   label: `${r.name}（${r.date}）`,
   blocks: r.blocks,
   parties: r.parties.map((p) => p.party),
@@ -109,10 +114,13 @@ const data = rounds.map((r) => ({
   {
     rounds.map((r, i) => (
       <div data-round={i} hidden={i !== last} data-pagefind-ignore={i !== last || undefined}>
-        <h3 class="round">
-          {r.href ? <a href={r.href}>{r.fullName}</a> : r.fullName}
-          {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
-        </h3>
+        <div class="card-head">
+          <h3 class="round">
+            {r.href ? <a href={r.href}>{r.fullName}</a> : r.fullName}
+            {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
+          </h3>
+          {shares[i] && <SectionShare share={shares[i]} />}
+        </div>
         <p class="small sub num">
           {r.date}執行・当選者{formatNumber(r.total)}人
         </p>
@@ -148,6 +156,7 @@ const data = rounds.map((r) => ({
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-timeline]")) {
     const rounds = JSON.parse(root.dataset.timeline ?? "[]") as {
+      kai?: string;
       label: string;
       blocks: SeatBlock[];
       parties: string[];
@@ -231,7 +240,13 @@ const data = rounds.map((r) => ({
     });
     // ページを離れるときに止める（「戻る」で戻ったときに、押していないのに動き続けないように）
     window.addEventListener("pagehide", stop);
-    show(last);
+    // 「共有」を押したら止める（うしろで回が進むと、画像と図の回がずれ、閉じたときに戻る先のボタンも隠れてしまう）
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("[data-section-share]")) stop();
+    });
+    // 回ごとの共有のリンク（?kai=49）で来たときは、その回を出す
+    const asked = rounds.findIndex((r) => r.kai === new URLSearchParams(location.search).get("kai"));
+    show(asked < 0 ? last : asked);
     controls.hidden = false;
   }
 </script>

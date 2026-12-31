@@ -1,0 +1,231 @@
+---
+/**
+ * 図・表ごとの共有の画面（決定事項82）。ページに1つだけ置き、押された「共有」（SectionShare.astro）の画像と題名を入れて開く。
+ * 画像はこのサイトから読むだけで、押すまで外へは何も送らない（仕様11章）
+ */
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import { isSample } from "../lib/data.ts";
+---
+
+{
+  !isSample && (
+    <dialog class="share-dialog" aria-labelledby="section-share-h" data-share-dialog data-hashtag={siteConfig.hashtag}>
+      <div class="head">
+        <h2 id="section-share-h" />
+        <button type="button" data-close>
+          閉じる
+        </button>
+      </div>
+      <div class="preview" tabindex="0" role="region" aria-label="共有する画像">
+        <img alt="" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-send hidden>
+          画像を共有
+        </button>
+        <a class="btn" data-save download>
+          画像を保存
+        </a>
+        <button type="button" class="btn" data-copy-image hidden>
+          画像をコピー
+        </button>
+        <button type="button" class="btn" data-copy-link>
+          リンクをコピー
+        </button>
+        <a class="btn" data-x target="_blank" rel="noopener noreferrer nofollow">
+          X でリンクを共有<span class="visually-hidden">（新しいタブで開きます）</span>
+        </a>
+      </div>
+      <p class="small sub status" role="status" data-status />
+    </dialog>
+  )
+}
+
+<script>
+  import { shareData, xPostUrl } from "../lib/share.ts";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-share-dialog]");
+  const find = <T extends HTMLElement>(q: string) => dialog?.querySelector<T>(q) ?? null;
+  const heading = find("h2");
+  const preview = find(".preview");
+  const img = find<HTMLImageElement>("img");
+  const send = find<HTMLButtonElement>("[data-send]");
+  const save = find<HTMLAnchorElement>("[data-save]");
+  const copyImage = find<HTMLButtonElement>("[data-copy-image]");
+  const copyLink = find<HTMLButtonElement>("[data-copy-link]");
+  const x = find<HTMLAnchorElement>("[data-x]");
+  const status = find("[data-status]");
+
+  if (dialog && heading && preview && img && send && save && copyImage && copyLink && x && status) {
+    const hashtag = dialog.dataset.hashtag ?? "";
+    let title = "";
+    let url = "";
+    let file: File | null = null;
+
+    const open = async (from: HTMLAnchorElement) => {
+      ({ title = "", url = "" } = from.dataset);
+      const src = from.href;
+      const name = src.slice(src.lastIndexOf("/") + 1);
+      heading.textContent = title.replace(/｜[^｜]+$/, "");
+      img.src = src;
+      img.alt = title;
+      save.href = src;
+      save.hidden = false;
+      preview.hidden = false;
+      save.download = `gikai-lens-${name}`;
+      x.href = xPostUrl(title, url, hashtag);
+      status.textContent = "";
+      file = null;
+      send.hidden = true;
+      copyImage.hidden = true;
+      dialog.showModal();
+      try {
+        // 押したらすぐ共有の画面を出せるように、先に画像を読んでおく
+        const blob = await (await fetch(src)).blob();
+        if (img.src !== src) return;
+        if (blob.type !== "image/png") throw new Error("画像ではない");
+        file = new File([blob], save.download, { type: "image/png" });
+        send.hidden = navigator.canShare?.({ files: [file] }) !== true;
+        copyImage.hidden = typeof ClipboardItem !== "function" || !navigator.clipboard?.write;
+      } catch {
+        if (img.src !== src) return;
+        preview.hidden = true;
+        save.hidden = true;
+        status.textContent = "画像を読み込めませんでした。リンクのコピーは使えます";
+      }
+    };
+
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-section-share]")) {
+      a.setAttribute("role", "button");
+      a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        open(a);
+      });
+      a.addEventListener("keydown", (e) => {
+        if (e.key !== " ") return;
+        e.preventDefault();
+        a.click();
+      });
+    }
+    send.addEventListener("click", async () => {
+      if (!file) return;
+      try {
+        await navigator.share({ ...shareData(title, url, hashtag), files: [file] });
+      } catch (e) {
+        if (!(e instanceof DOMException && e.name === "AbortError"))
+          status.textContent = "共有の画面を開けませんでした。「画像を保存」を使ってください";
+      }
+    });
+    copyImage.addEventListener("click", async () => {
+      if (!file) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": file })]);
+        status.textContent = "画像をコピーしました。投稿の画面に貼り付けられます";
+      } catch {
+        status.textContent = "コピーできませんでした。「画像を保存」を使ってください";
+      }
+    });
+    copyLink.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = "リンクをコピーしました";
+      } catch {
+        // コピーを許していないブラウザでは、選んで写せるように URL を出す
+        status.textContent = `コピーできませんでした。この URL を選んで写してください：${url}`;
+      }
+    });
+    find("[data-close]")?.addEventListener("click", () => dialog.close());
+    // 画面の外側を押したら閉じる
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .share-dialog {
+    width: min(560px, calc(100vw - 24px));
+    max-height: min(860px, calc(100dvh - 24px));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--text);
+    background: #fff;
+    box-shadow: 0 20px 60px rgb(30 41 59 / 28%);
+  }
+  .share-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .share-dialog::backdrop {
+    background: rgb(30 41 59 / 45%);
+  }
+  .head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 8px 10px 20px;
+  }
+  h2 {
+    flex: 1;
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .head button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--link);
+    cursor: pointer;
+  }
+  .preview {
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    border-block: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 12px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 20px 4px;
+  }
+  .actions [hidden] {
+    display: none;
+  }
+  .status {
+    min-height: 1.6em;
+    margin: 0;
+    padding: 4px 20px 14px;
+    overflow-wrap: anywhere;
+  }
+  /* 指で操作する端末では、X は「画像を共有」から選べるので出さない */
+  @media (pointer: coarse) {
+    .actions .btn {
+      flex: 1 1 40%;
+      justify-content: center;
+    }
+    .actions .btn-primary {
+      flex-basis: 100%;
+    }
+    [data-send]:not([hidden]) ~ [data-copy-image],
+    [data-send]:not([hidden]) ~ [data-x] {
+      display: none;
+    }
+  }
+</style>
