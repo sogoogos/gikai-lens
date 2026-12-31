@@ -29,6 +29,7 @@ const hasGlossary = (await glossaryEntries()).length > 0;
       <a href={urls.about("external-transmission")}>外部送信について</a>
       <a href={urls.about("operator")}>運営者情報</a>
       <a href={siteConfig.repository.url}>ソースコード</a>
+      <a href={siteConfig.xAccount.url}>X（{siteConfig.xAccount.handle}）</a>
     </nav>
     <p class="small sub">
       {siteConfig.name}（{siteConfig.logoText}）— {siteConfig.tagline}

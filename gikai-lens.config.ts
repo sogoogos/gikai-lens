@@ -27,6 +27,8 @@ export const siteConfig = {
     newIssueUrl: "https://github.com/sogoogos/gikai-lens/issues/new?template=data-error.yml",
     issuesUrl: "https://github.com/sogoogos/gikai-lens/issues",
   },
+  /** 公式の X アカウント（リンクだけ。ウィジェットは置かない） */
+  xAccount: { handle: "@gikai_lens", url: "https://x.com/gikai_lens" },
   /** サイト独自の文章のライセンス */
   contentLicense: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/deed.ja" },
   /** Cloudflare Web Analytics（本番のみ。sample モードでは出さない） */
