@@ -75,7 +75,7 @@ export function indexBy<T, K extends keyof T>(items: T[], key: K): Map<T[K], T> 
   return map;
 }
 
-/** 日本語の五十音順で並べる比較関数 */
+/** 日本語の字の順で並べる比較関数。漢字の読みは見ないので、五十音順になるのは、かなだけの文字列（ふりがな）を渡したときだけ */
 const collator = new Intl.Collator("ja");
 export function compareKana(a: string, b: string): number {
   return collator.compare(a, b);
@@ -87,7 +87,7 @@ export function kanaOf(p: Person): string {
 }
 
 /**
- * 議席図での会派の並び順：議席数の多い順（同数なら名前の五十音順）。
+ * 議席図での会派の並び順：議席数の多い順（同数なら名前の字の順）。
  * 左右の位置に政治的な意味は持たせない。
  */
 export function orderFactionsBySize(factions: Faction[], counts: Map<string, number>): Faction[] {

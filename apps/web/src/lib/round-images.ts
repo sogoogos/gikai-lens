@@ -26,7 +26,7 @@ import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 
 const votes = (n: number) => new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
 
-const ORDER = "党派は、当選者の多い順です（同じ数なら五十音順）。";
+const ORDER = "党派は、当選者の多い順です（同じ数の党派の並びに、意味はありません）。";
 
 /** 数を大きく並べた行（女性・新人・前職・元職など） */
 const facts = (items: [label: string, value: string, sub?: string][]) =>

@@ -72,7 +72,7 @@ export interface PastRound {
   name: string;
   date: string;
   total: number;
-  /** 当選者の多い順（同数なら五十音順。無所属も人数の順） */
+  /** 当選者の多い順（同数なら名前の字の順。無所属も人数の順） */
   parties: { party: string; printed?: string | undefined; seats: number; colorToken: ColorToken }[];
 }
 
@@ -168,7 +168,7 @@ export function electionView(chamber: Chamber, election: Election): ElectionView
   return { election, rows, total, byKind, votesByKind, sourceIds };
 }
 
-/** 院のすべての回を通した党派の並び（当選者数の合計の多い順、同数なら五十音順） */
+/** 院のすべての回を通した党派の並び（当選者数の合計の多い順、同数なら名前の字の順） */
 export function partiesAcross(views: ElectionView[]): string[] {
   const totals = new Map<string, number>();
   for (const v of views) {

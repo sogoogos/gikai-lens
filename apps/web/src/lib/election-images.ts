@@ -252,7 +252,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その回の資料にその名前がないことを表します。",
-      `党派は、${views.length}回の当選者の合計が多い順です（同じ数なら五十音順）。`,
+      `党派は、${views.length}回の当選者の合計が多い順です（同じ数の党派の並びに、意味はありません）。`,
       labelNotes(seated),
     ],
     source: sourceLine(seatSources),
@@ -300,7 +300,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       ],
       notes: [
         "「—」は、その回にその名前の当選者がいないことを表します。同じ名前の行でも、同じ団体とは限りません。",
-        `党派は、${past.rounds.length}回の当選者の合計が多い順です（同じ数なら五十音順）。`,
+        `党派は、${past.rounds.length}回の当選者の合計が多い順です（同じ数の党派の並びに、意味はありません）。`,
         "第41回からは小選挙区と比例代表による選挙で、それより前とは選び方が違います。",
       ],
       source: sourceLine([past.sourceId]),
