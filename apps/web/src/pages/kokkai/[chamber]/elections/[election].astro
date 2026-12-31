@@ -8,6 +8,8 @@ import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import PhoneFold from "../../../../components/PhoneFold.astro";
+import SectionShare from "../../../../components/SectionShare.astro";
+import SectionShareDialog from "../../../../components/SectionShareDialog.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutRound from "../../../../components/TurnoutRound.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -29,6 +31,7 @@ import {
 } from "../../../../lib/elections.ts";
 import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
 import { preliminaryNote, preliminaryShort } from "../../../../lib/preliminary.ts";
+import { roundShares } from "../../../../lib/section-share.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -50,6 +53,7 @@ const i = all.findIndex((e) => e.id === election.id);
 const prev = all[i - 1];
 const next = all[i + 1];
 const turnout = turnoutOf(election);
+const shares = roundShares(chamber, election);
 
 // 出典：当選人数の表、区分ごとの得票数の表、選挙の一覧
 const seatSourceIds = [...new Set(results.map((r) => r.elected.sourceId))];
@@ -114,10 +118,13 @@ const fmtVotes = (n: number) =>
   updatedAt={lastmodOf(`election:${election.id}`)}
   searchable
 >
-  <section class="card" aria-labelledby="chart-h" data-pick-scope>
-    <h2 id="chart-h" class="card-title">
-      党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
-    </h2>
+  <section class="card" id="chart" aria-labelledby="chart-h" data-pick-scope>
+    <div class="card-head">
+      <h2 id="chart-h" class="card-title">
+        党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+      </h2>
+      <SectionShare share={shares.chart} />
+    </div>
     <ElectionBars views={[view]} max={view.total.total} label={false} />
     <ColorPick
       label="色と党派"
@@ -148,9 +155,12 @@ const fmtVotes = (n: number) =>
   </section>
 
   <section class="card" id="seats" aria-labelledby="seats-h">
-    <h2 id="seats-h" class="card-title">
-      当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
-    </h2>
+    <div class="card-head">
+      <h2 id="seats-h" class="card-title">
+        当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+      </h2>
+      <SectionShare share={shares.seats} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="seats-h">
       <table role="table" class="data nums stack seats">
         <caption class="visually-hidden">{election.name}の党派別の当選人数</caption>
@@ -238,7 +248,10 @@ const fmtVotes = (n: number) =>
   </section>
 
   <section class="card" id="votes" aria-labelledby="votes-h">
-    <h2 id="votes-h" class="card-title">得票数</h2>
+    <div class="card-head">
+      <h2 id="votes-h" class="card-title">得票数</h2>
+      <SectionShare share={shares.votes} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="votes-h">
       <table role="table" class="data nums cols">
         <caption class="visually-hidden">{election.name}の党派別の得票数</caption>
@@ -313,7 +326,7 @@ const fmtVotes = (n: number) =>
 </PhoneFold>}
   </section>
 
-  {turnout && <TurnoutRound electionName={election.name} turnout={turnout} c={c} />}
+  {turnout && <TurnoutRound electionName={election.name} turnout={turnout} share={shares.turnout} c={c} />}
 
   <ElectionNotes
     chamber={chamber}
@@ -348,6 +361,7 @@ const fmtVotes = (n: number) =>
   </nav>
 
   <SourceList c={c} />
+  <SectionShareDialog />
 </EntityPage>
 
 <style>

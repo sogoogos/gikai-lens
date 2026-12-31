@@ -5,8 +5,10 @@ import type { Citations } from "../lib/citations.ts";
 import { dissolutionOf, seatTotalSourceId } from "../lib/data.ts";
 import { formatNumber, NO_DATA } from "../lib/format.ts";
 import { type PopulationView, percent } from "../lib/population-view.ts";
+import { populationShare } from "../lib/section-share.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   view: PopulationView;
@@ -40,8 +42,11 @@ const left = [
 ].filter((x) => x !== null);
 ---
 
-<section class="card" aria-labelledby={id("h")}>
-  <h2 id={id("h")} class="card-title">{chamber.name}</h2>
+<section class="card" id={chamber.slug} aria-labelledby={id("h")}>
+  <div class="card-head">
+    <h2 id={id("h")} class="card-title">{chamber.name}</h2>
+    <SectionShare share={populationShare(chamber)} />
+  </div>
   <p class="sub small">
     {dissolutionOf(chamber) ? "解散したときの" : ""}議員<span class="num">{view.members}</span>人と、<span class="num">{view.minAge}</span>歳以上の日本人{lawId && <Cite c={c} sourceId={lawId} />}<Cite c={c} sourceId={populationSourceId} />
   </p>

@@ -2,10 +2,11 @@
  * 選挙の結果のページの、図・表ごとの共有（決定事項82）。
  * 画像の置き場所・共有の文に使う題名・リンク先を、ページ（SectionShare.astro）と画像の生成（postbuild）の両方がここから読む
  */
-import type { Chamber } from "@gikai-lens/schema";
+import type { Chamber, Election } from "@gikai-lens/schema";
 import { electionsOf, hasTimeline, pastRoundsOf, shortName } from "./elections.ts";
 import { turnoutOf } from "./turnout.ts";
 import { urls } from "./urls.ts";
+import { type WordPageView, wordPageUrl } from "./words.ts";
 
 export interface SectionShare {
   /** サイト内パス */
@@ -70,3 +71,34 @@ export function electionShares(chamber: Chamber) {
       : null,
   } satisfies Record<string, SectionShare | SectionShare[] | null>;
 }
+
+/** 1回分の選挙の結果のページ */
+export function roundShares(chamber: Chamber, election: Election) {
+  const image = (key: string) => `/og/cards/${chamber.slug}-round-${election.slug}-${key}.png`;
+  const at = (hash: string) => `${urls.election(election)}#${hash}`;
+  const share = (key: string, title: string): SectionShare => ({
+    image: image(key),
+    title: `${election.name}の${title}`,
+    path: at(key),
+  });
+  return {
+    chart: share("chart", "党派別の当選者数"),
+    seats: share("seats", "党派別の当選者数の表（区分・男女・新前元）"),
+    votes: share("votes", "党派別の得票数"),
+    turnout: turnoutOf(election) ? share("turnout", "投票率") : null,
+  } satisfies Record<string, SectionShare | null>;
+}
+
+/** 国会議員と人口のページの、1つの院の分 */
+export const populationShare = (chamber: Chamber): SectionShare => ({
+  image: `/og/cards/population-${chamber.slug}.png`,
+  title: `${chamber.name}議員と人口：年代と女性の割合`,
+  path: `${urls.population()}#${chamber.slug}`,
+});
+
+/** 国会で出た言葉の、年か月の図 */
+export const wordShare = (page: WordPageView): SectionShare => ({
+  image: `/og/cards/words-${page.month ?? page.year.year}.png`,
+  title: `国会で出た言葉（${page.label}）`,
+  path: wordPageUrl(page),
+});

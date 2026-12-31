@@ -32,7 +32,10 @@ const { prefectureContents, prefectureImageLines } = await import("../src/lib/pr
 const { pageImages } = await import("../src/lib/page-images.ts");
 const { electionSeats } = await import("../src/lib/election-seats.ts");
 const { electionsOf, timelineOf } = await import("../src/lib/elections.ts");
-const { electionSectionImages } = await import("../src/lib/section-images.ts");
+const { electionSectionImages } = await import("../src/lib/election-images.ts");
+const { roundSectionImages } = await import("../src/lib/round-images.ts");
+const { populationSectionImages } = await import("../src/lib/population-images.ts");
+const { wordSectionImages } = await import("../src/lib/words-card-image.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
 const { wordsImage } = await import("../src/lib/words-image.ts");
 const { ratio } = await import("@gikai-lens/core");
@@ -924,13 +927,18 @@ for (const person of data.ds.people) {
   });
 }
 
-// 選挙の結果のページの、図・表ごと（決定事項82）
-for (const chamber of data.chambers) {
-  if (chamber.assemblyId !== "kokkai" || !chamber.slug || electionsOf(chamber).length === 0)
-    continue;
-  for (const { file, element } of electionSectionImages(chamber))
-    jobs.push({ file, element: element as El, autoHeight: true });
-}
+// 図・表ごとの、保存・投稿用の画像（決定事項82）
+for (const { file, element } of [
+  ...data.chambers
+    .filter((c) => c.assemblyId === "kokkai" && c.slug && electionsOf(c).length > 0)
+    .flatMap((c) => [
+      ...electionSectionImages(c),
+      ...electionsOf(c).flatMap((e) => roundSectionImages(c, e)),
+    ]),
+  ...populationSectionImages(),
+  ...wordSectionImages(),
+])
+  jobs.push({ file, element: element as El, autoHeight: true });
 
 // 使う文字を含むフォントの分割ファイルだけを読む（Fontsource の unicode-range を利用）
 function collectText(node: Child | Child[], out: Set<number>): void {

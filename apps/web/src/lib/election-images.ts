@@ -1,15 +1,24 @@
-/**
- * 選挙の結果のページの、図・表ごとの共有用の画像（決定事項82）。
- *
- * - 画像だけが広まっても、何の数で、どこの資料によるのかが分かるように、題名・期間・速報の断り・出典（加工したことも）・ページの URL を入れる
- * - ページに畳まずに出している断りは、画像にも入れる
- * - 数・並び・色はページと同じにする。増減や順位は書かない
- * - 幅は 1200px、高さは中身に合わせる（スマホで1枚の画像として開いて読む大きさ）
- */
+/** 選挙の結果のページ（回をまとめた一覧）の、図・表ごとの共有用の画像（決定事項82） */
 import { compareKana, turnoutRate } from "@gikai-lens/core";
-import type { Chamber, ColorToken } from "@gikai-lens/schema";
-import { siteConfig } from "../../../../gikai-lens.config.ts";
-import { isSample, resolveSource } from "./data.ts";
+import type { Chamber } from "@gikai-lens/schema";
+import {
+  C,
+  type Cell,
+  type Child,
+  drawing,
+  type Frame,
+  frame,
+  h,
+  halfNote,
+  INNER,
+  labelNotes,
+  legend,
+  type SectionImage,
+  sourceLine,
+  table,
+  year,
+} from "./card-image.ts";
+import { resolveSource } from "./data.ts";
 import { electionSeats, type SeatBlock } from "./election-seats.ts";
 import {
   colorsFor,
@@ -32,226 +41,6 @@ import { STATUS_LABELS, statusShares } from "./status-breakdown.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 import { turnoutLine } from "./turnout-line.ts";
 import { votingAgeChange } from "./voting-age.ts";
-
-type Child = El | string | null | false | undefined;
-interface El {
-  type: string;
-  props: Record<string, unknown> & { children?: Child | Child[] };
-}
-
-const W = 1200;
-const PAD = 64;
-/** 図と表の幅 */
-const INNER = W - PAD * 2;
-const C = {
-  text: "#1e293b",
-  sub: "#5d6b80",
-  border: "#dfe5ec",
-  accent: "#6fae97",
-  line: "#3f7f68",
-};
-
-const h = (style: Record<string, unknown>, ...children: Child[]): El => {
-  const kids = children.filter((c) => c !== null && c !== false && c !== undefined);
-  return {
-    type: "div",
-    props: {
-      style: { display: "flex", ...style },
-      ...(kids.length > 0 ? { children: kids.length === 1 ? kids[0] : kids } : {}),
-    },
-  };
-};
-const column = (gap: number, ...children: Child[]) =>
-  h({ flexDirection: "column", gap }, ...children);
-
-/** 文字のない図（文字は、読み込んだフォントで書くため、上に div で重ねる） */
-function drawing(content: string, width: number, height: number, shown = width): El {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${content}</svg>`;
-  return {
-    type: "img",
-    props: {
-      src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
-      width: shown,
-      height: Math.round((shown * height) / width),
-      style: {},
-    },
-  };
-}
-
-const swatch = (token: ColorToken, size = 26) =>
-  h({
-    width: size,
-    height: size,
-    flexShrink: 0,
-    borderRadius: 6,
-    background: PALETTE[token].fill,
-    border: `2px solid ${PALETTE[token].line}`,
-  });
-
-interface Frame {
-  title: string;
-  lead: string;
-  body: Child[];
-  notes: (string | null | false)[];
-  source: string;
-  path: string;
-}
-
-function frame(f: Frame): El {
-  return h(
-    {
-      width: W,
-      flexDirection: "column",
-      gap: 28,
-      padding: `52px ${PAD}px 44px`,
-      background: "#fff",
-      fontFamily: "@body",
-      color: C.text,
-    },
-    h(
-      { alignItems: "center", justifyContent: "space-between" },
-      h({ fontFamily: "@logo", fontSize: 34, fontWeight: 700 }, siteConfig.logoText),
-      isSample &&
-        h(
-          {
-            padding: "4px 18px",
-            borderRadius: 999,
-            border: "2px solid #f0dfb0",
-            background: "#fff6df",
-            color: "#5c4a14",
-            fontSize: 26,
-            fontWeight: 700,
-          },
-          "サンプルデータ（架空）",
-        ),
-    ),
-    column(
-      6,
-      h({ width: INNER, fontSize: 52, fontWeight: 700, lineHeight: 1.3 }, f.title),
-      h({ width: INNER, fontSize: 30, color: C.sub, lineHeight: 1.4 }, f.lead),
-    ),
-    ...f.body,
-    h(
-      {
-        width: INNER,
-        flexDirection: "column",
-        gap: 6,
-        paddingTop: 22,
-        borderTop: `2px solid ${C.border}`,
-        fontSize: 28,
-        lineHeight: 1.5,
-        color: C.sub,
-      },
-      ...f.notes.filter((n): n is string => Boolean(n)).map((n) => h({ width: INNER }, n)),
-      // 加工したことも書く（PDL1.0。docs/data-sources.md の「出典の示し方」）
-      h({ width: INNER }, `${f.source}。この情報をもとに議会レンズが整形・抽出して作成`),
-      h(
-        { color: C.line, fontWeight: 700 },
-        new URL(f.path, siteConfig.siteUrl).href.replace(/^https?:\/\//, ""),
-      ),
-    ),
-  );
-}
-
-/** 党派の色と名前の見本。人数があれば添える */
-const legend = (items: { name: string; color: ColorToken; n?: number }[]) =>
-  h(
-    { width: INNER, flexWrap: "wrap", gap: "12px 30px" },
-    ...items.map((p) =>
-      h(
-        { alignItems: "center", gap: 12, fontSize: 30, lineHeight: 1.3 },
-        swatch(p.color),
-        p.name,
-        p.n !== undefined && h({ fontWeight: 700 }, `${formatNumber(p.n)}`),
-      ),
-    ),
-  );
-
-interface Cell {
-  text: string;
-  sub?: string | undefined;
-  bold?: boolean;
-  /** 棒の長さ（0〜1） */
-  bar?: number;
-}
-/** 表。1列目は左寄せ、ほかは右寄せで、列の幅はそろえる */
-function table(o: {
-  first: number;
-  head: Cell[];
-  rows: { label: Cell; color?: ColorToken; cells: Cell[]; total?: boolean }[];
-}): El {
-  const n = o.head.length - 1;
-  const w = (INNER - o.first) / n;
-  const cell = (c: Cell, size: number) =>
-    h(
-      {
-        width: w,
-        flexDirection: "column",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        lineHeight: 1.25,
-      },
-      h({ fontSize: size, fontWeight: c.bold ? 700 : 400 }, c.text),
-      c.sub !== undefined && h({ fontSize: 24, color: C.sub }, c.sub),
-      c.bar !== undefined &&
-        h({
-          width: Math.max(2, c.bar * (w - 40)),
-          height: 10,
-          marginTop: 6,
-          borderRadius: 3,
-          background: C.accent,
-        }),
-    );
-  return h(
-    { flexDirection: "column", width: INNER },
-    h(
-      { padding: "0 0 12px", borderBottom: `3px solid ${C.border}`, color: C.sub },
-      h({ width: o.first, alignItems: "flex-end", fontSize: 26 }, o.head[0]?.text ?? ""),
-      ...o.head.slice(1).map((c) => cell(c, 26)),
-    ),
-    ...o.rows.map((r) =>
-      h(
-        {
-          alignItems: "center",
-          padding: "11px 0",
-          ...(r.total ? {} : { borderBottom: `1px solid ${C.border}` }),
-        },
-        h(
-          { width: o.first, alignItems: "center", gap: 14, paddingRight: 12 },
-          r.color && swatch(r.color),
-          h(
-            {
-              flexDirection: "column",
-              flexShrink: 1,
-              fontSize: 28,
-              fontWeight: r.total ? 700 : 400,
-              lineHeight: 1.25,
-            },
-            r.label.text,
-            r.label.sub !== undefined && h({ fontSize: 24, color: C.sub }, r.label.sub),
-          ),
-        ),
-        ...r.cells.map((c) => cell(r.total ? { ...c, bold: true } : c, 30)),
-      ),
-    ),
-  );
-}
-
-const year = (iso: string) => iso.slice(0, 4);
-
-/** 出典の行。資料が1つなら名前と取得日、いくつもあれば件数（資料ごとの名前と取得日はリンク先で読める） */
-function sourceLine(ids: readonly string[]): string {
-  const sources = [...new Set(ids)].map(resolveSource);
-  const [only] = sources;
-  if (only && sources.length === 1)
-    return `出典：${only.publisher}「${only.title}」（${formatDate(only.retrievedAt)}取得）`;
-  return `出典：${[...new Set(sources.map((s) => s.publisher))].join("・")}の資料${sources.length}件（それぞれの名前と取得日は、下のページにあります）`;
-}
-
-export interface SectionImage {
-  file: string;
-  element: El;
-}
 
 export function electionSectionImages(chamber: Chamber): SectionImage[] {
   const shares = electionShares(chamber);
@@ -276,9 +65,6 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       return id ? [{ round: shortName(e), source: resolveSource(id) }] : [];
     }),
   );
-  const half =
-    chamber.slug === "sangiin" &&
-    "参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。";
   const colors = colorsFor(chamber);
   const past = hasTimeline(chamber) ? pastRoundsOf(chamber) : null;
   const images: SectionImage[] = [];
@@ -336,6 +122,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
               { round: /第\d+回/.exec(r.name)?.[0] ?? r.name, source: resolveSource(r.sourceId) },
             ])
           : null,
+        i >= (past?.rounds.length ?? 0) && labelNotes(r.parties.map((p) => p.name)),
         "選挙の時点の当選者を、1人1席で表した模式図です。席の位置は実際の座席と違い、左右の位置や色に政治的な意味はありません。",
       ],
       source: sourceLine(r.sourceId ? [r.sourceId] : []),
@@ -419,7 +206,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
         ]),
       ],
       notes: [
-        half,
+        halfNote(chamber),
         preliminary,
         "棒は、すべての回で1人あたり同じ長さです。党派は、その回の当選者の多い順に左から並べています。",
       ],
@@ -428,6 +215,10 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   }
 
   // 党派別の当選者数の表
+  // 縦に長くなりすぎないように、当選者のいた党派だけにする（ほかの党派はページの表にある）
+  const seated = partiesAcross(views).filter((p) =>
+    views.some((v) => (v.rows.find((r) => r.party === p)?.elected?.total ?? 0) > 0),
+  );
   add(shares.table, {
     title: `${chamber.name}の党派別の当選者数`,
     lead: `${span}・${views.length}回の${kindName}`,
@@ -439,21 +230,16 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           ...elections.map((e) => ({ text: shortName(e), sub: `${year(e.date)}年`, bold: true })),
         ],
         rows: [
-          ...partiesAcross(views)
-            // 縦に長くなりすぎないように、当選者のいた党派だけにする（ほかの党派はページの表にある）
-            .filter((p) =>
-              views.some((v) => (v.rows.find((r) => r.party === p)?.elected?.total ?? 0) > 0),
-            )
-            .map((p) => ({
-              label: { text: p },
-              color: colors.get(p) ?? ("neutral" as const),
-              cells: views.map((v): Cell => {
-                const row = v.rows.find((r) => r.party === p);
-                return {
-                  text: !row ? "—" : row.elected ? formatNumber(row.elected.total) : "データなし",
-                };
-              }),
-            })),
+          ...seated.map((p) => ({
+            label: { text: p },
+            color: colors.get(p) ?? ("neutral" as const),
+            cells: views.map((v): Cell => {
+              const row = v.rows.find((r) => r.party === p);
+              return {
+                text: !row ? "—" : row.elected ? formatNumber(row.elected.total) : "データなし",
+              };
+            }),
+          })),
           {
             label: { text: "計" },
             total: true,
@@ -463,9 +249,11 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       }),
     ],
     notes: [
-      half,
+      halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その回の資料にその名前がないことを表します。",
+      `党派は、${views.length}回の当選者の合計が多い順です（同じ数の党派の並びに、意味はありません）。`,
+      labelNotes(seated),
     ],
     source: sourceLine(seatSources),
   });
@@ -512,6 +300,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       ],
       notes: [
         "「—」は、その回にその名前の当選者がいないことを表します。同じ名前の行でも、同じ団体とは限りません。",
+        `党派は、${past.rounds.length}回の当選者の合計が多い順です（同じ数の党派の並びに、意味はありません）。`,
         "第41回からは小選挙区と比例代表による選挙で、それより前とは選び方が違います。",
       ],
       source: sourceLine([past.sourceId]),
@@ -548,7 +337,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
         }),
       ],
       notes: [
-        half,
+        halfNote(chamber),
         preliminary,
         "％は、当選者に占める割合です。棒は、すべて1人あたり同じ長さです。",
       ],

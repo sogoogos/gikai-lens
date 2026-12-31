@@ -2,6 +2,7 @@
 import { Citations } from "../lib/citations.ts";
 import { lastmodOf } from "../lib/data.ts";
 import { formatNumber } from "../lib/format.ts";
+import { wordShare } from "../lib/section-share.ts";
 import { urls } from "../lib/urls.ts";
 /**
  * 国会で出た言葉（決定事項78）：年のまとめと、月ごとのページ。
@@ -21,6 +22,8 @@ import EntityPage from "./EntityPage.astro";
 import FoldedNotes from "./FoldedNotes.astro";
 import MonthBars from "./MonthBars.astro";
 import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
+import SectionShareDialog from "./SectionShareDialog.astro";
 import SourceList from "./SourceList.astro";
 import WordLens from "./WordLens.astro";
 
@@ -68,6 +71,7 @@ const lead = page.month
     <h2 id="h-lens" class="visually-hidden">言葉の図</h2>
     <WordLens rows={byCount}>
       <p class="small sub from">{from}から<br />言葉を押すと、発言の数が出ます</p>
+      <p class="share-lens"><SectionShare share={wordShare(page)} label="この図を共有" /></p>
       <div class="picked" data-picked-word aria-live="polite" hidden></div>
     </WordLens>
     <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野で、分野の名前を押すと、その分野の言葉だけが濃く残ります。発言の多さは、賛成・反対や、重要さを表すものではありません。図は多いほうからの一部で、全部の言葉は下の一覧にあります。</p>
@@ -113,6 +117,7 @@ const lead = page.month
     <p class="small">発言の本文は、<a href={NDL_URL} rel="noopener">国会会議録検索システム</a>で、言葉を入れて調べられます。議会レンズは、発言の本文を保存していません。</p>
   </section>
   <SourceList c={c} />
+  <SectionShareDialog />
 </EntityPage>
 
 <script>
@@ -203,6 +208,10 @@ const lead = page.month
   .from {
     text-align: center;
     margin-top: 12px;
+  }
+  .share-lens {
+    margin: 10px 0 0;
+    text-align: center;
   }
   .caution {
     margin-top: 12px;

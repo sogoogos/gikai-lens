@@ -1,14 +1,21 @@
-/** 選挙の結果のページの、図・表ごとの共有。サンプルデータ（架空）で確かめる */
+/** 図・表ごとの共有。サンプルデータ（架空）で確かめる */
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 
 vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
 const { chambers } = await import("../src/lib/data.ts");
-const { electionsOf, electionView, hasTimeline, pastRoundsOf } = await import(
+const { electionsOf, electionView, hasTimeline, LABEL_NOTES, pastRoundsOf } = await import(
   "../src/lib/elections.ts"
 );
-const { electionSectionImages } = await import("../src/lib/section-images.ts");
-const { electionShares, roundNumber } = await import("../src/lib/section-share.ts");
+const { electionSectionImages } = await import("../src/lib/election-images.ts");
+const { populationSectionImages } = await import("../src/lib/population-images.ts");
+const { populationViews } = await import("../src/lib/population-view.ts");
+const { roundSectionImages } = await import("../src/lib/round-images.ts");
+const { electionShares, populationShare, roundNumber, roundShares, wordShare } = await import(
+  "../src/lib/section-share.ts"
+);
+const { wordSectionImages } = await import("../src/lib/words-card-image.ts");
+const { wordPages } = await import("../src/lib/words.ts");
 
 const targets = chambers.filter((c) => c.slug && electionsOf(c).length > 0);
 /** 画像に書く文字を、ぜんぶつなげる */
@@ -80,6 +87,66 @@ describe("図・表ごとの共有（決定事項82）", () => {
         expect(shown.reduce((n, r) => n + (r.elected?.total ?? 0), 0)).toBe(v.total.total);
       }
     }
+  });
+});
+
+describe("ほかのページの図・表ごとの共有（決定事項82）", () => {
+  const rounds = targets.flatMap((c) => electionsOf(c).map((e) => [c, e] as const));
+  const pages = [
+    {
+      name: "各回の選挙の結果",
+      shares: rounds.flatMap(([c, e]) =>
+        Object.values(roundShares(c, e)).filter((x) => x !== null),
+      ),
+      images: rounds.flatMap(([c, e]) => roundSectionImages(c, e)),
+    },
+    {
+      name: "国会議員と人口",
+      shares: populationViews.map((v) => populationShare(v.chamber)),
+      images: populationSectionImages(),
+    },
+    { name: "国会で出た言葉", shares: wordPages.map(wordShare), images: wordSectionImages() },
+  ];
+
+  it.each(pages)("$name：ボタンの画像が過不足なく作られ、出典・URL・架空の印が入る", (page) => {
+    expect(page.images.length).toBeGreaterThan(0);
+    expect(page.images.map((i) => i.file).sort()).toEqual(
+      page.shares.map((s) => s.image.slice(1)).sort(),
+    );
+    expect(new Set(page.shares.map((s) => s.image)).size).toBe(page.shares.length);
+    for (const { file, element } of page.images) {
+      const text = textOf(element);
+      const share = page.shares.find((s) => s.image === `/${file}`);
+      expect(text, file).toContain("出典：");
+      expect(text, file).toContain(share?.path);
+      expect(text, file).toContain("サンプルデータ（架空）");
+      expect(text, file).toMatch(/議会レンズが整形・抽出して作成|を加工して作成しました/);
+      expect(text, file).not.toMatch(/undefined|NaN|null/);
+    }
+  });
+
+  it("参議院の各回の人数の画像にも、参議院全体の構成ではないことを書く", () => {
+    for (const [c, e] of rounds)
+      for (const { file, element } of roundSectionImages(c, e).slice(0, 2))
+        expect(textOf(element).includes("参議院全体の議席の構成ではありません"), file).toBe(
+          c.slug === "sangiin",
+        );
+  });
+
+  it("無所属・諸派などの区分の名前が出る表の画像には、その説明を書く", () => {
+    for (const [c, e] of rounds)
+      for (const { file, element } of roundSectionImages(c, e).slice(1, 3)) {
+        const text = textOf(element);
+        for (const [label, note] of Object.entries(LABEL_NOTES))
+          expect(text.includes(`${label}：${note.text}`), `${file} ${label}`).toBe(
+            text.replaceAll(`${label}：`, "").includes(label),
+          );
+      }
+  });
+
+  it("人口の画像には、加工して作成したことを書く（出典の決まり）", () => {
+    for (const { element } of populationSectionImages())
+      expect(textOf(element)).toContain("を加工して作成しました");
   });
 });
 

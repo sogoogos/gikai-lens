@@ -74,7 +74,7 @@ const electedTotal = (r: ElectionPartyResult) => r.elected.value?.total.total ??
 
 /**
  * 党派の名前ごとの色。同じ名前はどの回でも同じ色にする。
- * 渡した結果すべての当選者数の合計が多い順に c1〜c10 を割り当てる（同数なら五十音順）。
+ * 渡した結果すべての当選者数の合計が多い順に c1〜c10 を割り当てる（同数なら名前の字の順）。
  * 11番目以降、当選者のいない党派、政党ではない区分（無所属・諸派など）は neutral。
  * 色は見分けるためのもので、政党のイメージカラーや評価を表さない。
  */
@@ -164,8 +164,8 @@ export function summarizeElected(rows: ElectionPartyResult[]): ElectedSummary | 
 }
 
 /**
- * 1回の選挙の結果を党派ごとにまとめ、当選者数の多い順に並べる（同数なら五十音順）。
- * 当選者のいない党派（得票数だけの党派）は最後に五十音順で並べる。
+ * 1回の選挙の結果を党派ごとにまとめ、当選者数の多い順に並べる（同数なら名前の字の順）。
+ * 当選者のいない党派（得票数だけの党派）は最後に名前の字の順で並べる。
  */
 export function partyRows(results: ElectionPartyResult[]): PartyRow[] {
   const byParty = new Map<string, ElectionPartyResult[]>();

@@ -9,6 +9,7 @@ import EntityPage from "../../../components/EntityPage.astro";
 import FoldedNotes from "../../../components/FoldedNotes.astro";
 import PhoneFold from "../../../components/PhoneFold.astro";
 import PopulationSection from "../../../components/PopulationSection.astro";
+import SectionShareDialog from "../../../components/SectionShareDialog.astro";
 import SourceList from "../../../components/SourceList.astro";
 import { Citations } from "../../../lib/citations.ts";
 import { ds, lastmodOf, refDate, resolveSource, seatTotalSourceId } from "../../../lib/data.ts";
@@ -69,6 +70,7 @@ const ages = populationViews.map((v) => `${v.chamber.name}は${v.minAge}歳以�
           人口の割合は、「{source?.title}」（{source?.publisher}）を加工して作成しました。
         </p>
         <SourceList c={c} />
+        <SectionShareDialog />
       </>
     )
   }
