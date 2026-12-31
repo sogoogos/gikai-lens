@@ -23,8 +23,8 @@ describe("議席の基準（定数から計算した目安）", () => {
   });
 
   it("選んだ合計と基準の差（色や良し悪しの言葉は使わない）", () => {
-    expect(gapText(200, 233)).toBe("233より33少ない");
-    expect(gapText(233, 233)).toBe("233と同じ");
-    expect(gapText(250, 233)).toBe("233より17多い");
+    expect(gapText(200, 233)).toBe("必要な233人まで、あと33人");
+    expect(gapText(233, 233)).toBe("必要な233人とちょうど同じ");
+    expect(gapText(250, 233)).toBe("必要な233人より17人多い");
   });
 });
