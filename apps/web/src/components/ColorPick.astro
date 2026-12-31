@@ -1,0 +1,58 @@
+---
+/**
+ * 図の色の見本。名前を押すと、図の中のその会派・党派だけが濃く残る（lib/color-pick.ts。決定事項79）。
+ * 図とこの部品を、data-pick-scope を付けた要素で囲んで使う。図の側には data-mark（key と同じ値）を付ける
+ */
+interface Props {
+  /** 読み上げ用の名前（「色と会派」など） */
+  label: string;
+  /** 押したときに濃く残るもの（「席」「四角」「棒」） */
+  what: string;
+  items: { key: string; name: string; swatch: string; note?: string }[];
+}
+const { label, what, items } = Astro.props;
+---
+
+<div class="color-pick" role="group" aria-label={label}>
+  {
+    items.map((i) => (
+      <button type="button" data-pick={i.key} aria-pressed="false">
+        <span class="chip">
+          <span class={`swatch ${i.swatch}`} aria-hidden="true" />
+          {i.name}
+          {i.note && <span class="sub num">{i.note}</span>}
+        </span>
+      </button>
+    ))
+  }
+</div>
+<p class="small sub hint">名前を押すと、その{what}だけが濃く残ります</p>
+
+<style>
+  .color-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    margin-top: 8px;
+  }
+  .hint {
+    margin: 0;
+  }
+  @media (scripting: none) {
+    .hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { applyPick, pickedOf } from "../lib/color-pick.ts";
+
+  document.addEventListener("click", (e) => {
+    const button = (e.target as Element).closest<HTMLElement>("[data-pick]");
+    const root = button?.closest<HTMLElement>("[data-pick-scope]");
+    if (!button || !root) return;
+    const key = button.dataset.pick ?? null;
+    applyPick(root, pickedOf(root) === key ? null : key);
+  });
+</script>

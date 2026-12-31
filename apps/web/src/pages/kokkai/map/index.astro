@@ -2,6 +2,7 @@
 /** 地図から探す：都道府県のタイル地図と、地方ごとの一覧（同じ内容。タップしやすく、読み上げにも向く） */
 import type { ColorToken, Prefecture } from "@gikai-lens/schema";
 import CiteList from "../../../components/CiteList.astro";
+import ColorPick from "../../../components/ColorPick.astro";
 import DissolutionNotice from "../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../components/EntityPage.astro";
 import PhoneFold from "../../../components/PhoneFold.astro";
@@ -63,11 +64,20 @@ type Square = {
   /** 凡例・読み上げで数える名前（会派の略称・「会派 データなし」・「欠員」） */
   group: string;
   factionId: string | null;
+  /** 色の見本の名前と結ぶ値 */
+  mark: string;
 };
 const squaresOf = (p: Prefecture): Square[] =>
   smdOf(p).map((d) => {
     const m = memberByDistrict.get(d.id);
-    if (!m) return { colorToken: null, title: `${d.name}：欠員`, group: "欠員", factionId: null };
+    if (!m)
+      return {
+        colorToken: null,
+        title: `${d.name}：欠員`,
+        group: "欠員",
+        factionId: null,
+        mark: "欠員",
+      };
     const faction = factionOf(m);
     const name = get(personById, m.personId).name.value ?? "データなし";
     const group = faction?.shortName ?? "会派 データなし";
@@ -78,6 +88,7 @@ const squaresOf = (p: Prefecture): Square[] =>
       title: `${d.name}：${name}（${group}）`,
       group,
       factionId: faction?.id ?? null,
+      mark: faction?.id ?? group,
     };
   });
 const allSquares = prefecturesSorted().flatMap((p) => squaresOf(p));
@@ -88,6 +99,7 @@ const legend = [
       if (s.group === "欠員") return acc;
       const key = s.factionId ?? s.group;
       const row = acc.get(key) ?? {
+        key,
         group: s.group,
         colorToken: s.colorToken,
         unknown: s.unknown ?? false,
@@ -98,7 +110,7 @@ const legend = [
       return acc;
     }, new Map<
       string,
-      { group: string; colorToken: ColorToken | null; unknown: boolean; count: number }
+      { key: string; group: string; colorToken: ColorToken | null; unknown: boolean; count: number }
     >())
     .values(),
 ].sort((a, b) => b.count - a.count || a.group.localeCompare(b.group, "ja"));
@@ -156,7 +168,7 @@ const groups = geographic
   updatedAt={lastmodOf("map")}
 >
   <DissolutionNotice chamber={shugiin} kind="mixed" />
-  <section class="card" aria-labelledby="map-h">
+  <section class="card" aria-labelledby="map-h" data-pick-scope>
     <h2 id="map-h" class="visually-hidden">都道府県の地図</h2>
     <PrefTileMap
       prefectures={prefectures}
@@ -170,25 +182,21 @@ const groups = geographic
     {
       showFactions && (
         <>
-          <ul class="legend small" aria-label="色と会派">
-            {legend.map(({ group, colorToken, unknown, count }) => (
-              <li>
-                <span
-                  class={unknown || !colorToken ? "swatch unknown-swatch" : `swatch bg-${colorToken}`}
-                  aria-hidden="true"
-                />
-                {group}
-                <span class="sub num">{count}</span>
-              </li>
-            ))}
-            {vacantCount > 0 && (
-              <li>
-                <span class="swatch vacant-swatch" aria-hidden="true" />
-                欠員
-                <span class="sub num">{vacantCount}</span>
-              </li>
-            )}
-          </ul>
+          <ColorPick
+            label="色と会派"
+            what="四角"
+            items={[
+              ...legend.map(({ key, group, colorToken, unknown, count }) => ({
+                key,
+                name: group,
+                swatch: unknown || !colorToken ? "unknown-swatch" : `bg-${colorToken}`,
+                note: String(count),
+              })),
+              ...(vacantCount > 0
+                ? [{ key: "欠員", name: "欠員", swatch: "vacant-swatch", note: String(vacantCount) }]
+                : []),
+            ]}
+          />
           <PhoneFold label="色は会派です（政党ではありません）">
           <p class="small sub note">
             四角は区の番号の順に左上から並べています。色は議席図と同じ会派の色で、政党ではありません（政党の所属は{partyDataPending ? "準備中です" : "議員のページに書いています"}）。数字は小選挙区の議席の数です。都道府県ごとの会派別の数は、下の一覧にも文字で書いています。会派と議員の出典
@@ -229,27 +237,6 @@ const groups = geographic
 <style>
   .note {
     margin-top: 12px;
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .vacant-swatch {
-    background: #fff;
-    border: 1px solid var(--vacant-line);
-  }
-  .unknown-swatch {
-    background: #fff;
-    border: 1px dashed var(--text-sub);
   }
   .prefs {
     display: grid;

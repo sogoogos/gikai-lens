@@ -3,6 +3,7 @@ import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import Cite from "../../../../components/Cite.astro";
+import ColorPick from "../../../../components/ColorPick.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import ElectionStatusTable from "../../../../components/ElectionStatusTable.astro";
@@ -133,23 +134,17 @@ const cell = (party: string, i: number) => {
     </section>
   )}
 
-  <section class="card" aria-labelledby="chart-h">
+  <section class="card" aria-labelledby="chart-h" data-pick-scope>
     <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
     <ElectionBars views={views} max={max} />
-    <ul class="legend small" aria-label="色と党派">
-      {
-        colored.map((p) => (
-          <li>
-            <span class={`swatch bg-${colors.get(p)}`} aria-hidden="true" />
-            {p}
-          </li>
-        ))
-      }
-      <li>
-        <span class="swatch bg-neutral" aria-hidden="true" />
-        そのほかの党派・無所属・諸派
-      </li>
-    </ul>
+    <ColorPick
+      label="色と党派"
+      what="棒"
+      items={[
+        ...colored.map((p) => ({ key: p, name: p, swatch: `bg-${colors.get(p)}` })),
+        { key: "そのほか", name: "そのほかの党派・無所属・諸派", swatch: "bg-neutral" },
+      ]}
+    />
     <PhoneFold label="棒は、すべての回で同じ尺度です">
 <p class="small sub note">
       棒の長さは、すべての回で同じ尺度（1人あたり同じ長さ）です。党派は、その回の当選者の多い順に左から並べています。
@@ -267,19 +262,6 @@ const cell = (party: string, i: number) => {
 </EntityPage>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
   .note {
     margin-top: 12px;
   }

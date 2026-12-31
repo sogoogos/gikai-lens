@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ColorToken } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { PALETTE, VACANT_LINE } from "../src/lib/palette.ts";
+import { labelColor, PALETTE, VACANT_LINE } from "../src/lib/palette.ts";
 
 const css = readFileSync(join(import.meta.dirname, "../src/styles/global.css"), "utf8");
 
@@ -119,6 +119,11 @@ describe("会派・党派の色（決定事項38）", () => {
           10,
         );
     });
+  });
+
+  it("色の上に書く党派の名前が読める（4.5:1 以上）", () => {
+    for (const t of tokens)
+      expect(contrast(labelColor(t), PALETTE[t].fill), t).toBeGreaterThanOrEqual(4.5);
   });
 
   it("どの色も、欠員の席の白・非該当の席の薄い灰色と見分けられる", () => {

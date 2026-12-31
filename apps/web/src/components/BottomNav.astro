@@ -91,7 +91,10 @@ const items = [
       font-weight: 700;
     }
     .bottom-nav a[aria-current="page"] {
-      color: var(--link);
+      /* 色だけに頼らず、上の線と背景でも、いまの場所を示す */
+      color: var(--text);
+      background: var(--accent-soft);
+      box-shadow: inset 0 3px 0 var(--link);
     }
     svg {
       width: 22px;

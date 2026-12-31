@@ -198,6 +198,69 @@ button {
   border: 1px solid rgb(30 41 59 / 0.15);
 }
 
+.swatch.vacant-swatch {
+  background: #fff;
+  border: 1px solid var(--vacant-line);
+}
+
+.swatch.unknown-swatch {
+  background: #fff;
+  border: 1px dashed var(--text-sub);
+}
+
+/* 色の見本の名前を押して、図の中の同じ会派・党派だけを濃く残す（lib/color-pick.ts） */
+[data-pick] {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+[data-pick] .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+}
+[data-pick]:hover .chip {
+  border-color: var(--text-sub);
+}
+[data-pick][aria-pressed="true"] .chip {
+  border-color: var(--text);
+  background: var(--text);
+  color: #fff;
+}
+[data-pick][aria-pressed="true"] .chip .sub {
+  color: #fff;
+}
+[data-pick][aria-pressed="true"] .swatch {
+  border-color: #fff;
+}
+[data-mark] {
+  transition: opacity 0.2s ease;
+}
+[data-picked] [data-mark]:not([data-on]) {
+  opacity: 0.16;
+}
+@media (scripting: none) {
+  [data-pick] {
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mark] {
+    transition: none;
+  }
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
