@@ -93,6 +93,7 @@ const nav = [
     padding: 0 14px;
     border-radius: var(--radius-sm);
     color: var(--text-sub);
+    white-space: nowrap;
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
@@ -137,6 +138,20 @@ const nav = [
   }
   .search-mobile {
     display: none;
+  }
+  /* タブレットの幅では、メニューとロゴの文字が折れないように、間を詰めて検索欄を縮める */
+  @media (max-width: 1023px) {
+    .inner {
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .nav a {
+      padding: 0 9px;
+    }
+    .search {
+      flex: 0 1 260px;
+      min-width: 0;
+    }
   }
   @media (max-width: 767px) {
     .nav,

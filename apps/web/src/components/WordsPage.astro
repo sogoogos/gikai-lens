@@ -116,6 +116,8 @@ const lead = page.month
 </EntityPage>
 
 <script>
+  import { takeHandoff } from "../lib/client/handoff.ts";
+
   // 図の言葉を押すと、一覧のその言葉の行を、図のすぐ下に出す（JavaScript がなければ、一覧の行へ飛ぶ）
   const card = document.querySelector<HTMLElement>("[data-words]");
   const panel = card?.querySelector<HTMLElement>("[data-picked-word]");
@@ -136,6 +138,20 @@ const lead = page.month
       for (const b of buttons)
         b.setAttribute("aria-pressed", String(b.dataset.pickField === field));
     };
+    const pick = (word: string | undefined) => {
+      const row = rows.get(word);
+      if (!row) return false;
+      panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
+      panel.hidden = false;
+      press(null);
+      light((x) => x.dataset.word === word);
+      // 図の下が画面の外なら、見えるところまで動かす
+      panel.scrollIntoView({ block: "nearest" });
+      return true;
+    };
+    // トップページの図で押した言葉
+    const handed = takeHandoff("word");
+    if (handed) pick(handed);
     card.addEventListener("click", (e) => {
       const target = e.target as Element;
       const button = target.closest<HTMLElement>("[data-pick-field]");
@@ -147,15 +163,7 @@ const lead = page.month
         return;
       }
       const a = target.closest<SVGAElement>("a[data-word]");
-      const row = a && rows.get(a.dataset.word);
-      if (!a || !row) return;
-      e.preventDefault();
-      panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
-      panel.hidden = false;
-      press(null);
-      light((x) => x.dataset.word === a.dataset.word);
-      // 図の下が画面の外なら、見えるところまで動かす
-      panel.scrollIntoView({ block: "nearest" });
+      if (a && pick(a.dataset.word)) e.preventDefault();
     });
   }
 </script>
