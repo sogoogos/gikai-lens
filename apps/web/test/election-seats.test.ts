@@ -50,6 +50,15 @@ describe("総選挙の当選者の議席図", () => {
     }
   });
 
+  it("同じ灰色の党派がいくつあっても、席がどの党派のものかを区別する（名前を押して確かめるため）", () => {
+    const seats = electionSeats([
+      [3, "c1"],
+      [2, "neutral"],
+      [1, "neutral"],
+    ]);
+    expect(seats.map((s) => s.block)).toEqual([0, 0, 0, 1, 1, 2]);
+  });
+
   it("どの総選挙でも、党派ごとの人数を足すと当選者の数になる", () => {
     for (const chamber of data.chambers)
       for (const e of elections.electionsOf(chamber).filter((x) => x.kind === "general")) {

@@ -9,6 +9,7 @@ import { formatPercent, NO_DATA, PENDING, RATIO_HIDDEN_NOTE } from "../lib/forma
  * キーボードでは Tab で図に入り、矢印キーで席を移動する（下の script）。
  * スクリーンリーダー向けには、図の直後の表が同じ内容の代替になる。
  */
+import ColorPick from "./ColorPick.astro";
 import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
@@ -81,7 +82,7 @@ const label = isAll
         : `${view.chamber.name}の議席図。レンズ「${view.lens.label}」に該当する議員は${view.tally.matched}人（判定できた${view.tally.known}人のうち${formatPercent(pct)}）。`;
 ---
 
-<figure class="chart">
+<figure class="chart" data-pick-scope>
   <div class="frame">
   <svg
     viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
@@ -97,6 +98,7 @@ const label = isAll
             href={s.member.href}
             tabindex="-1"
             data-seat={s.index}
+            data-mark={factionOf(s.member.membership)?.id ?? "unknown"}
             id={`seat-${s.member.person.id}`}
             aria-label={s.member.person.name.value ?? "データなし"}
             {...tipOf(s)}
@@ -105,7 +107,7 @@ const label = isAll
             <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)} />
           </a>
         ) : (
-          <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)}>
+          <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} class={seatClass(s)} data-mark="vacant">
             <title>欠員</title>
           </circle>
         ),
@@ -144,6 +146,14 @@ const label = isAll
     }
   </p>
   </div>
+  {/* 条件を組み合わせるページ（showStates）には会派の条件があるので出さない */}
+  {!showStates && (
+    <ColorPick
+      label="席の色と会派"
+      what="席"
+      items={view.factions.map(({ faction }) => ({ key: faction.id, name: faction.shortName, swatch: `bg-${faction.colorToken}` }))}
+    />
+  )}
   <figcaption class="small sub">
     <PhoneFold label="左右や色の濃さに、政治的な意味はありません">
     議席は模式図で、実際の議場の座席とは異なります。会派は所属議員の多い順に左から並べており、左右の位置や色の濃さに政治的な意味はありません。
@@ -322,6 +332,9 @@ const label = isAll
     stroke: var(--line, rgb(30 41 59 / 0.18));
     stroke-width: 2;
     transition: fill 0.25s ease;
+  }
+  a[data-seat] {
+    transition: opacity 0.2s ease;
   }
   .seat.dim {
     fill: #eef1f5;

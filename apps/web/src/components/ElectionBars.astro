@@ -1,4 +1,5 @@
 ---
+import type { ColorToken } from "@gikai-lens/schema";
 /**
  * 選挙ごとの党派別の当選者数（横に積み上げた棒）。
  * すべての回で同じ尺度（1人＝同じ長さ）にし、党派は当選者の多い順に左から並べる。
@@ -7,6 +8,7 @@
  */
 import type { ElectionView } from "../lib/elections.ts";
 import { shortName } from "../lib/elections.ts";
+import { labelColor } from "../lib/palette.ts";
 import { urls } from "../lib/urls.ts";
 
 interface Props {
@@ -25,6 +27,14 @@ const H = 24;
  * 幅 390px の画面（棒の幅は約 173px）でも 8px ほどある帯の間だけに引く
  */
 const GAP_MIN = 46;
+
+/** 色の見本（ColorPick）と結ぶ値。灰色の党派は、見本では「そのほか」にまとめている */
+const markOf = (s: { party: string; colorToken: ColorToken }) =>
+  label && s.colorToken === "neutral" ? "そのほか" : s.party;
+
+/** 党派の名前（12px）が帯に入る、棒の幅の段（下の @container と同じ）。どの幅でも入らなければ undefined */
+const needOf = (s: { party: string; w: number }) =>
+  [160, 240, 400, 600, 800].find((px) => (px * s.w) / W >= s.party.length * 12.5 + 8);
 
 const segments = (v: ElectionView) => {
   let x = 0;
@@ -51,6 +61,7 @@ const segments = (v: ElectionView) => {
             </span>
           </span>
         )}
+        <span class="bar">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
@@ -59,7 +70,7 @@ const segments = (v: ElectionView) => {
         >
           <rect class="track" x="0" y="0" width={W} height={H} />
           {segments(v).map((s) => (
-            <rect class={`seg fill-${s.colorToken}`} x={s.x} y="0" width={s.w} height={H}>
+            <rect class={`seg fill-${s.colorToken}`} data-mark={markOf(s)} x={s.x} y="0" width={s.w} height={H}>
               <title>
                 {s.party} {s.n}人
               </title>
@@ -73,6 +84,18 @@ const segments = (v: ElectionView) => {
               <line class="gap" x1={s.x} y1="0" x2={s.x} y2={H} />
             ))}
         </svg>
+        {/* 広い帯には党派の名前を書く（入りきる幅の画面でだけ出す） */}
+        <svg class="names" aria-hidden="true" focusable="false">
+          {segments(v).map((s) => {
+            const need = needOf(s);
+            return need && (
+              <svg x={`${(s.x / 10).toFixed(2)}%`} width={`${(s.w / 10).toFixed(2)}%`} height="28">
+                <text class={`need-${need}`} x="50%" y="14" fill={labelColor(s.colorToken)} data-mark={markOf(s)}>{s.party}</text>
+              </svg>
+            );
+          })}
+        </svg>
+        </span>
         <span class="total num">
           {v.total.total}
           <span class="unit">人</span>
@@ -108,6 +131,48 @@ const segments = (v: ElectionView) => {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
+  }
+  .bar {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+  }
+  .names {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .names text {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  @container (width >= 160px) {
+    .names .need-160 {
+      display: block;
+    }
+  }
+  @container (width >= 240px) {
+    .names .need-240 {
+      display: block;
+    }
+  }
+  @container (width >= 400px) {
+    .names .need-400 {
+      display: block;
+    }
+  }
+  @container (width >= 600px) {
+    .names .need-600 {
+      display: block;
+    }
+  }
+  @container (width >= 800px) {
+    .names .need-800 {
+      display: block;
+    }
   }
   svg {
     display: block;

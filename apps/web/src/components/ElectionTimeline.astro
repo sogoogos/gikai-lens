@@ -63,10 +63,14 @@ if (!shown) throw new Error("選挙がない");
 const most = Math.max(...rounds.map((r) => r.total));
 const seats = electionSeats(shown.blocks);
 const circles = Array.from({ length: most }, (_, i) => seats[i] ?? null);
-const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.blocks }));
+const data = rounds.map((r) => ({
+  label: `${r.name}（${r.date}）`,
+  blocks: r.blocks,
+  parties: r.parties.map((p) => p.party),
+}));
 ---
 
-<div class="timeline" data-timeline={JSON.stringify(data)}>
+<div class="timeline" data-pick-scope data-timeline={JSON.stringify(data)}>
   <div class="controls" data-controls hidden>
     <div class="slider">
       <input
@@ -94,7 +98,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     {
       circles.map((s) =>
         s ? (
-          <circle cx={s.x} cy={s.y} r={s.r} class={`fill-${s.color}`} />
+          <circle cx={s.x} cy={s.y} r={s.r} class={`fill-${s.color}`} data-mark={shown.parties[s.block]?.party} />
         ) : (
           <circle cx="0" cy="0" r="0" />
         ),
@@ -115,17 +119,18 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
         <ul class="parties small">
           {r.parties.map((p) => (
             <li>
-              <span class={`swatch bg-${p.color}`} aria-hidden="true" />
-              <span>
-                <PartyName name={p.party} />
-              </span>
-              <span class="num">{formatNumber(p.n)}</span>
+              <button type="button" data-pick={p.party} aria-pressed="false">
+                <span class="chip"><span class={`swatch bg-${p.color}`} aria-hidden="true" />{p.party}<span class="sub num">{formatNumber(p.n)}</span></span>
+              </button>
+              <PartyName name={p.party} markOnly />
             </li>
           ))}
         </ul>
       </div>
     ))
   }
+  <p class="small sub note pick-hint">名前を押すと、その党派の席だけが濃く残ります。選んだまま回を動かせます</p>
+  <p class="small note" data-pick-absent hidden></p>
   <p class="visually-hidden" aria-live="polite" data-status></p>
   <PhoneFold label={preliminary ? `${preliminaryLabel("当選者数", preliminary, "人数")}・席は実際の座席と違います` : "席の並びは、実際の座席とは違います"}>
 <p class="small sub note">
@@ -135,6 +140,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
 </div>
 
 <script>
+  import { applyPick, pickedOf } from "../lib/color-pick.ts";
   import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
 
   /** 再生のときに、1つの回を出しておく時間 */
@@ -144,6 +150,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     const rounds = JSON.parse(root.dataset.timeline ?? "[]") as {
       label: string;
       blocks: SeatBlock[];
+      parties: string[];
     }[];
     const controls = root.querySelector<HTMLElement>("[data-controls]");
     const range = root.querySelector<HTMLInputElement>("input[type=range]");
@@ -163,12 +170,19 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
       for (const [k, circle] of circles.entries()) {
         const s = seats[k];
         circle.setAttribute("r", s?.r ?? "0");
-        if (!s) continue;
+        if (!s) {
+          // 使わない席に、前の回の党派の印を残さない
+          delete circle.dataset.mark;
+          continue;
+        }
         circle.setAttribute("cx", s.x);
         circle.setAttribute("cy", s.y);
         circle.setAttribute("class", `fill-${s.color}`);
+        circle.dataset.mark = round.parties[s.block] ?? "";
       }
       for (const d of details) d.hidden = Number(d.dataset.round) !== i;
+      // 選んでいる党派を、切り替えた回でも濃く残す
+      applyPick(root, pickedOf(root));
       range.value = String(i);
       range.setAttribute("aria-valuetext", round.label);
       // 端のボタンは、押していた人のフォーカスが外れないように、disabled にせずに印だけ付ける
@@ -340,7 +354,9 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   circle {
     stroke: var(--line, rgb(30 41 59 / 0.18));
     stroke-width: 2;
-    transition: fill 0.25s ease;
+    transition:
+      fill 0.25s ease,
+      opacity 0.2s ease;
   }
   @media (prefers-reduced-motion: reduce) {
     circle {
@@ -360,23 +376,23 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     min-height: 32px;
   }
   .parties {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 6px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
     list-style: none;
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     padding: 0;
   }
   .parties li {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-  }
-  .parties .num {
-    margin-left: auto;
-    font-weight: 700;
   }
   .note {
     margin: 0;
+  }
+  @media (scripting: none) {
+    .pick-hint {
+      display: none;
+    }
   }
 </style>

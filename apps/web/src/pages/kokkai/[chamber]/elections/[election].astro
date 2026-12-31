@@ -2,6 +2,7 @@
 import type { DistrictKind, Election } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
+import ColorPick from "../../../../components/ColorPick.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
@@ -113,22 +114,16 @@ const fmtVotes = (n: number) =>
   updatedAt={lastmodOf(`election:${election.id}`)}
   searchable
 >
-  <section class="card" aria-labelledby="chart-h">
+  <section class="card" aria-labelledby="chart-h" data-pick-scope>
     <h2 id="chart-h" class="card-title">
       党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
     </h2>
     <ElectionBars views={[view]} max={view.total.total} label={false} />
-    <ul class="legend small">
-      {
-        withSeats.map((r) => (
-          <li>
-            <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" />
-            {r.party}
-            <span class="num strong">{formatNumber(r.elected?.total ?? 0)}人</span>
-          </li>
-        ))
-      }
-    </ul>
+    <ColorPick
+      label="色と党派"
+      what="棒"
+      items={withSeats.map((r) => ({ key: r.party, name: r.party, swatch: `bg-${r.colorToken}`, note: `${formatNumber(r.elected?.total ?? 0)}人` }))}
+    />
     {preliminary && <p class="small sub note">{preliminary}</p>}
     <dl class="facts">
       <div>
@@ -356,19 +351,6 @@ const fmtVotes = (n: number) =>
 </EntityPage>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
   .strong {
     font-weight: 700;
   }
