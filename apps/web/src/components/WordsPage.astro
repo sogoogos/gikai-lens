@@ -116,6 +116,8 @@ const lead = page.month
 </EntityPage>
 
 <script>
+  import { takeHandoff } from "../lib/client/handoff.ts";
+
   // 図の言葉を押すと、一覧のその言葉の行を、図のすぐ下に出す（JavaScript がなければ、一覧の行へ飛ぶ）
   const card = document.querySelector<HTMLElement>("[data-words]");
   const panel = card?.querySelector<HTMLElement>("[data-picked-word]");
@@ -147,9 +149,9 @@ const lead = page.month
       panel.scrollIntoView({ block: "nearest" });
       return true;
     };
-    // トップページの図で押した言葉（URL の # のあと。サーバーには送られない）
-    const asked = /^#kotoba=(.+)$/.exec(location.hash)?.[1];
-    if (asked) pick(decodeURIComponent(asked));
+    // トップページの図で押した言葉
+    const handed = takeHandoff("word");
+    if (handed) pick(handed);
     card.addEventListener("click", (e) => {
       const target = e.target as Element;
       const button = target.closest<HTMLElement>("[data-pick-field]");
