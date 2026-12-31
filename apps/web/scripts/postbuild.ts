@@ -31,7 +31,8 @@ const { wrapImageLine, wrapImageName } = await import("../src/lib/image-lines.ts
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { pageImages } = await import("../src/lib/page-images.ts");
 const { electionSeats } = await import("../src/lib/election-seats.ts");
-const { timelineOf } = await import("../src/lib/elections.ts");
+const { electionsOf, timelineOf } = await import("../src/lib/elections.ts");
+const { electionSectionImages } = await import("../src/lib/section-images.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
 const { wordsImage } = await import("../src/lib/words-image.ts");
 const { ratio } = await import("@gikai-lens/core");
@@ -197,7 +198,8 @@ const SQUARE = 600;
 /** 実際のフォント名の一覧はフォント読み込み後に決まるので、描画直前に差し込む */
 const FAMILY = { body: "", logo: "" };
 
-type Job = { file: string; element: El };
+/** height を省くと、中身の高さに合わせる */
+type Job = { file: string; element: El; autoHeight?: boolean };
 const jobs: Job[] = [];
 
 /**
@@ -922,6 +924,14 @@ for (const person of data.ds.people) {
   });
 }
 
+// 選挙の結果のページの、図・表ごと（決定事項82）
+for (const chamber of data.chambers) {
+  if (chamber.assemblyId !== "kokkai" || !chamber.slug || electionsOf(chamber).length === 0)
+    continue;
+  for (const { file, element } of electionSectionImages(chamber))
+    jobs.push({ file, element: element as El, autoHeight: true });
+}
+
 // 使う文字を含むフォントの分割ファイルだけを読む（Fontsource の unicode-range を利用）
 function collectText(node: Child | Child[], out: Set<number>): void {
   if (Array.isArray(node)) for (const n of node) collectText(n, out);
@@ -1004,7 +1014,14 @@ FAMILY.logo = `${familyList("Zen Maru Gothic")}, ${FAMILY.body}`;
 
 const started = Date.now();
 for (const job of jobs) {
-  const svg = await satori(withFamilies(job.element) as never, { width: 1200, height: 630, fonts });
+  const svg = await satori(
+    withFamilies(job.element) as never,
+    {
+      width: 1200,
+      ...(job.autoHeight ? {} : { height: 630 }),
+      fonts,
+    } as Parameters<typeof satori>[1],
+  );
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
   const out = join(dist, job.file);
   await mkdir(dirname(out), { recursive: true });

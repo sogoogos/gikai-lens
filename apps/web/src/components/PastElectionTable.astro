@@ -7,17 +7,20 @@ import { compareKana } from "@gikai-lens/core";
 import type { Citations } from "../lib/citations.ts";
 import type { PastRound } from "../lib/elections.ts";
 import { formatNumber } from "../lib/format.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import Cite from "./Cite.astro";
 import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   chamberName: string;
   /** 古い順 */
   rounds: PastRound[];
   sourceId: string;
+  share: Share;
   c: Citations;
 }
-const { chamberName, rounds, sourceId, c } = Astro.props;
+const { chamberName, rounds, sourceId, share, c } = Astro.props;
 const totals = new Map<string, number>();
 for (const p of rounds.flatMap((r) => r.parties))
   totals.set(p.party, (totals.get(p.party) ?? 0) + p.seats);
@@ -30,9 +33,12 @@ const years = `${rounds[0]?.date.slice(0, 4)}〜${rounds.at(-1)?.date.slice(0, 4
 ---
 
 <section class="card" id="past" aria-labelledby="past-h">
-  <h2 id="past-h" class="card-title">
-    もっと前の総選挙の当選者数（{years}）<Cite c={c} sourceId={sourceId} />
-  </h2>
+  <div class="card-head">
+    <h2 id="past-h" class="card-title">
+      もっと前の総選挙の当選者数（{years}）<Cite c={c} sourceId={sourceId} />
+    </h2>
+    <SectionShare share={share} />
+  </div>
   <PhoneFold block label={`${rounds.length}回分の党派別の人数を表で見る`}>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="past-h">
     <table role="table" class="data matrix cols">

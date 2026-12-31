@@ -12,6 +12,8 @@ import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
 import PastElectionTable from "../../../../components/PastElectionTable.astro";
 import PhoneFold from "../../../../components/PhoneFold.astro";
+import SectionShare from "../../../../components/SectionShare.astro";
+import SectionShareDialog from "../../../../components/SectionShareDialog.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutHistory from "../../../../components/TurnoutHistory.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -33,6 +35,7 @@ import {
   preliminaryLabel,
   preliminaryNoteByRound,
 } from "../../../../lib/preliminary.ts";
+import { electionShares } from "../../../../lib/section-share.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -60,6 +63,7 @@ const year = (d: string) => `${d.slice(0, 4)}年`;
 const span = `${shortName(first)}（${year(first.date)}）から${shortName(last)}（${year(last.date)}）まで`;
 
 const timelineOk = hasTimeline(chamber);
+const shares = electionShares(chamber);
 
 // 出典：各回の当選人数の表（列の見出しに付ける）と選挙の一覧
 const seatSourceIds = elections.map(
@@ -128,14 +132,17 @@ const cell = (party: string, i: number) => {
 >
   <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.elections} pendingFor={() => false} />
   {timelineOk && (
-    <section class="card" aria-labelledby="timeline-h">
+    <section class="card" id="timeline" aria-labelledby="timeline-h">
       <h2 id="timeline-h" class="card-title">当選者の議席の移り変わり</h2>
-      <ElectionTimeline views={views} past={past} seatSourceIds={seatSourceIds} c={c} preliminary={timelinePreliminary} />
+      <ElectionTimeline views={views} past={past} seatSourceIds={seatSourceIds} shares={shares.rounds} c={c} preliminary={timelinePreliminary} />
     </section>
   )}
 
-  <section class="card" aria-labelledby="chart-h" data-pick-scope>
-    <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
+  <section class="card" id="chart" aria-labelledby="chart-h" data-pick-scope>
+    <div class="card-head">
+      <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
+      <SectionShare share={shares.chart} />
+    </div>
     <ElectionBars views={views} max={max} />
     <ColorPick
       label="色と党派"
@@ -154,7 +161,10 @@ const cell = (party: string, i: number) => {
   </section>
 
   <section class="card" id="table" aria-labelledby="table-h">
-    <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
+    <div class="card-head">
+      <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
+      <SectionShare share={shares.table} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
       <table role="table" class="data matrix cols">
         <caption class="visually-hidden">
@@ -219,19 +229,20 @@ const cell = (party: string, i: number) => {
 </PhoneFold>
   </section>
 
-  {past && <PastElectionTable chamberName={chamber.name} rounds={past.rounds} sourceId={past.sourceId} c={c} />}
+  {past && shares.past && <PastElectionTable chamberName={chamber.name} rounds={past.rounds} sourceId={past.sourceId} share={shares.past} c={c} />}
 
   <ElectionStatusTable
     chamberName={chamber.name}
     views={views}
     seatSourceIds={seatSourceIds}
     kindsText={kindsOf(chamber).map((k) => k.label).join("・")}
+    share={shares.status}
     c={c}
   />
 
   {
     turnouts.length > 0 && (
-      <TurnoutHistory chamberName={chamber.name} kindName={kindName} elections={elections} c={c} />
+      <TurnoutHistory chamberName={chamber.name} kindName={kindName} elections={elections} share={shares.turnout} c={c} />
     )
   }
 
@@ -259,6 +270,7 @@ const cell = (party: string, i: number) => {
   </section>
 
   <SourceList c={c} />
+  <SectionShareDialog />
 </EntityPage>
 
 <style>
