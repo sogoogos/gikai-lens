@@ -11,23 +11,21 @@ import { ds, fundsOverviewOf, resolveSource } from "../lib/data.ts";
 import { NO_DATA } from "../lib/format.ts";
 import {
   correctionLabels,
-  donutSlices,
-  expenditureGroups,
+  expenditureItems,
   filedWithLabel,
   formatYen,
   fundsPendingText,
   fundsYearLabel,
-  incomeRows,
+  incomeItems,
   mismatchText,
   noOrgText,
   notFoundText,
   pdfPageHref,
-  shareOf,
-  shareText,
 } from "../lib/funds.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
-import FundBalance from "./FundBalance.astro";
+import FundItems from "./FundItems.astro";
+import FundLedger from "./FundLedger.astro";
 import GlossaryLinks from "./GlossaryLinks.astro";
 import MaybeLink from "./MaybeLink.astro";
 import PhoneFold from "./PhoneFold.astro";
@@ -58,13 +56,6 @@ const pageLink = (n: number) => (pdf && source ? pdfPageHref(source.url, pdf, n)
 // 収入の項目でないページが入ることがある）。記録のない読み取り結果では出さない
 const bandPages = pdf?.read.incomeBands ?? [];
 
-// 色は global.css の c1〜c6（サイトの CSP がインラインの style を許さないので、図は SVG の属性、色見本はクラスで塗る）
-const TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
-const income = values ? incomeRows(values) : [];
-const incomeMain = income.filter((r) => !r.sub);
-const tokenOf = new Map(incomeMain.map((r, i) => [r.key, TOKENS[i % TOKENS.length]]));
-const slices = values ? donutSlices(incomeMain, TOKENS) : [];
-const groups = values ? expenditureGroups(values) : [];
 const corrections = report?.corrections ? correctionLabels(report.corrections) : [];
 ---
 
@@ -116,105 +107,29 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
         )}
         {values && report && (
           <>
-            <dl class="summary">
-              <div>
-                <dt>本年の収入</dt>
-                <dd class="num">{formatYen(values.summary.incomeThisYear)}</dd>
-              </div>
-              <div>
-                <dt>支出</dt>
-                <dd class="num">{formatYen(values.summary.expenditureTotal)}</dd>
-              </div>
-              <div>
-                <dt>翌年への繰越</dt>
-                <dd class="num">{formatYen(values.summary.carriedToNextYear)}</dd>
-              </div>
-            </dl>
-            <h3 class="small">1年の収支<Cite c={c} sourceId={report.sourceId} /></h3>
-            <FundBalance summary={values.summary} />
-
+            <h3 class="small first">1年の収支<Cite c={c} sourceId={report.sourceId} /></h3>
+            <FundLedger summary={values.summary} />
+            <p class="small sub scope">この団体だけの金額です。政党の支部や後援会などの分は含みません。</p>
             <div class="breakdown">
-              <PhoneFold block label="収入の内訳を見る">
-<div>
-                <h3 id="h-funds-income" class="small">収入の内訳（本年の収入）</h3>
-                {slices.length > 0 ? (
-                  <svg class="donut" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
-                    {slices.map((s) => (
-                      <path d={s.path} class={`slice fill-${s.color}`} />
-                    ))}
-                  </svg>
-                ) : (
-                  <p class="small sub">本年の収入はありません。</p>
-                )}
-                <div class="table-wrap">
-                  <table class="data fund" aria-labelledby="h-funds-income">
-                    <thead>
-                      <tr>
-                        <th scope="col">項目</th>
-                        <th scope="col" class="r">金額</th>
-                        <th scope="col" class="r">割合</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {income.map((r) => (
-                        <tr class={r.sub ? "sub-row" : undefined}>
-                          <th scope="row">
-                            {!r.sub && <span class={`swatch bg-${tokenOf.get(r.key)}`} aria-hidden="true" />}
-                            {r.label}
-                          </th>
-                          <td class="r num">{formatYen(r.amount)}</td>
-                          <td class="r num">{r.sub ? "" : shareText(r.amount, values.summary.incomeThisYear)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-</PhoneFold>
-
-              <PhoneFold block label="支出の内訳を見る">
-<div>
-                <h3 id="h-funds-expenditure" class="small">支出の内訳</h3>
-                <div class="table-wrap">
-                  <table class="data fund" aria-labelledby="h-funds-expenditure">
-                    <thead>
-                      <tr>
-                        <th scope="col">項目</th>
-                        <th scope="col" class="r">金額</th>
-                        <th scope="col" class="r">割合</th>
-                      </tr>
-                    </thead>
-                    {groups.map((g) => (
-                      <tbody>
-                        <tr class="group-row">
-                          <th scope="row">{g.label}</th>
-                          <td class="r num">{formatYen(g.amount)}</td>
-                          <td class="r num">{shareText(g.amount, values.expenditure.total)}</td>
-                        </tr>
-                        {g.rows.map((r) => {
-                          const share = shareOf(r.amount, values.expenditure.total);
-                          return (
-                            <tr class={r.sub ? "sub-row" : "item-row"}>
-                              <th scope="row">
-                                {r.label}
-                                {!r.sub && (
-                                  <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                    <rect width="100" height="6" rx="3" fill="var(--bg-subtle)" />
-                                    {(share ?? 0) > 0 && <rect width={(share ?? 0).toFixed(2)} height="6" rx="3" fill="var(--accent)" />}
-                                  </svg>
-                                )}
-                              </th>
-                              <td class="r num">{formatYen(r.amount)}</td>
-                              <td class="r num">{r.sub ? "" : shareText(r.amount, values.expenditure.total)}</td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    ))}
-                  </table>
-                </div>
-              </div>
-</PhoneFold>
+              <section aria-labelledby="h-funds-income">
+                <h3 id="h-funds-income">入ったお金の内訳</h3>
+                {values.summary.incomeThisYear > 0
+                  ? <FundItems items={incomeItems(values)} total={values.summary.incomeThisYear} />
+                  : <p class="small sub">この年に入ったお金はありません（0円）。</p>}
+              </section>
+              <section aria-labelledby="h-funds-expenditure">
+                <h3 id="h-funds-expenditure">使ったお金の内訳</h3>
+                {values.expenditure.total === 0 && <p class="small sub">この年に使ったお金はありません（0円）。</p>}
+                {values.expenditure.total > 0 && expenditureItems(values).map((g) => (
+                  <div class="group">
+                    <h4>
+                      <span>{g.label}<span class="sub about">{g.about}</span></span>
+                      <span class="num">{formatYen(g.amount)}</span>
+                    </h4>
+                    <FundItems items={g.items} total={values.expenditure.total} />
+                  </div>
+                ))}
+              </section>
             </div>
           </>
         )}
@@ -258,9 +173,9 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
   {
     values && (
       <div class="notes small sub" data-pagefind-ignore>
-        <PhoneFold label="資金管理団体だけの数値・AI による読み取り">
+        <PhoneFold label="AI による読み取りと、確かめ方">
 <p>
-          議員が政治資金を扱う団体として1つ指定する「資金管理団体」の収支報告書の数値です。政党の支部や後援会など、ほかの政治団体の分は含みません{related && "（下の「ほかの国会議員関係政治団体」に、団体ごとに出しています）"}。
+          資金管理団体は、議員が政治資金を扱う団体として1つ指定するものです{related && "（ほかの団体の金額は、下の「ほかの国会議員関係政治団体」に、団体ごとに出しています）"}。
         </p>
         <p>
           {source?.publisher}が公表した収支報告書（画像の PDF）を AI（Claude）で読み取り、内訳の合計と報告書に書かれた合計がすべて一致したものだけを載せています。1件ずつ原本と見比べてはいないので、正確な数値は原本でご確認ください。個人の寄附者の名前は扱いません。金額は、評価や順位を表すものではありません。
@@ -310,43 +225,17 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     gap: 4px 8px;
     margin-bottom: 12px;
   }
-  .summary {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 0 0 8px;
+  h3.first {
+    margin-bottom: 8px;
   }
-  .summary div {
-    background: var(--bg-subtle);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-  }
-  .summary dt {
-    font-size: 12px;
-    color: var(--text-sub);
-  }
-  .summary dd {
-    margin: 2px 0 0;
-    font-size: 16px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 479px) {
-    .summary {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .scope {
+    margin: 8px 0 0;
   }
   .breakdown {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin: 20px 0 12px;
-  }
-  /* 畳んだ押す所が2つ並ぶだけなので、あいだを詰める */
-  @media (max-width: 599px) {
-    .breakdown {
-      gap: 0;
-    }
+    gap: 28px 32px;
+    margin: 24px 0 20px;
   }
   @media (min-width: 1200px) {
     .breakdown {
@@ -354,54 +243,26 @@ const corrections = report?.corrections ? correctionLabels(report.corrections) :
     }
   }
   .breakdown h3 {
-    margin-bottom: 8px;
+    margin: 0;
+    font-size: 15px;
   }
-  .slice {
-    stroke: var(--line);
-    stroke-width: 0.8;
-    stroke-linejoin: round;
+  .group + .group {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
   }
-  .donut {
-    display: block;
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 12px;
+  .group h4 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 10px 0 0;
+    font-size: 14px;
   }
-  table.fund th[scope="row"] {
-    font-weight: 400;
-    color: var(--text);
-    font-size: 13px;
-    white-space: normal;
-    min-width: 9em;
-  }
-  table.fund .r {
-    text-align: right;
-    white-space: nowrap;
-  }
-  table.fund .swatch {
-    margin-right: 6px;
-  }
-  table.fund .sub-row th,
-  table.fund .sub-row td {
-    color: var(--text-sub);
+  .about {
+    margin-left: 8px;
     font-size: 12px;
-    padding-top: 4px;
-    padding-bottom: 4px;
-  }
-  table.fund .sub-row th {
-    padding-left: 24px;
-  }
-  table.fund .group-row th {
-    font-weight: 700;
-  }
-  table.fund .item-row th {
-    padding-left: 16px;
-  }
-  .bar {
-    display: block;
-    width: 100%;
-    height: 6px;
-    margin-top: 6px;
+    font-weight: 400;
   }
   .notes {
     display: grid;

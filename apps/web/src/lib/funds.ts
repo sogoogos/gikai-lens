@@ -230,6 +230,59 @@ export function expenditureGroups(v: FundReportValues): FundGroup[] {
   ];
 }
 
+/** 議員のページの内訳の1行。short は「0円の項目」に並べるときの短い名前 */
+export type FundItem = {
+  label: string;
+  short?: string;
+  amount: number;
+  subs?: { label: string; amount: number }[];
+};
+
+/**
+ * 収入の内訳（議員のページ）。寄附は、だれからのお金かが分かるように出どころごとに分ける
+ * （4つの和が寄附の合計。照合が合ったものだけを載せている）。並びは様式の順
+ */
+export function incomeItems(v: FundReportValues): FundItem[] {
+  const i = v.income;
+  const d = i.donations;
+  return [
+    { label: "党費・会費（個人が負担するもの）", short: "党費・会費", amount: i.membershipFees },
+    { label: "個人からの寄附", amount: d.individual },
+    { label: "法人その他の団体からの寄附", amount: d.corporate },
+    { label: "政治団体からの寄附", amount: d.politicalOrg },
+    { label: "政党匿名寄附", amount: d.partyAnonymous },
+    {
+      label: "事業による収入（政治資金パーティーなど）",
+      short: "事業による収入",
+      amount: i.business,
+    },
+    { label: "借入金", amount: i.loans },
+    { label: "本部・支部からの交付金", amount: i.grants },
+    { label: "その他の収入", amount: i.other },
+  ];
+}
+
+/** 支出の内訳（議員のページ）。経常経費と政治活動費に分ける */
+export function expenditureItems(
+  v: FundReportValues,
+): { label: string; about: string; amount: number; items: FundItem[] }[] {
+  const about = ["団体を維持する費用", "政治活動のための費用"];
+  return expenditureGroups(v).map((g, k) => ({
+    label: g.label,
+    about: about[k] ?? "",
+    amount: g.amount,
+    items: g.rows.reduce<FundItem[]>((acc, r) => {
+      const last = acc.at(-1);
+      const sub = { label: r.label.replace(/^うち /, ""), amount: r.amount };
+      if (r.sub && last) last.subs = [...(last.subs ?? []), sub];
+      else if (r.key === "business")
+        acc.push({ label: r.label, short: "事業費", amount: r.amount });
+      else acc.push({ label: r.label, amount: r.amount });
+      return acc;
+    }, []),
+  }));
+}
+
 /** 収支の図の1本の帯。parts は左から2つ。width と x は 0〜100（帯の全長＝収入総額） */
 type BalancePart = {
   label: string;
