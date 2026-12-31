@@ -107,12 +107,14 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.population,
       ds.electors,
       ds.pastElections,
+      ds.partySubsidies,
       ds.postal,
     ],
     used,
   );
   for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
   for (const p of ds.parties) for (const id of p.memberListSourceIds) used.add(id);
+  if (ds.partySubsidies) used.add(ds.partySubsidies.breakdownSourceId);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -152,6 +154,15 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.abolished && d.municipalities.value !== null)
       err(`district ${d.id}: 廃止された区に区域がある`);
     if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
+  }
+  if (ds.partySubsidies) {
+    const rows = ds.partySubsidies.parties;
+    for (const d of duplicates(rows.map((x) => x.name))) err(`partySubsidies: 党の名前が重複 ${d}`);
+    for (const d of duplicates(rows.flatMap((x) => x.partyId ?? [])))
+      err(`partySubsidies: 同じ政党に2つの行がある ${d}`);
+    for (const x of rows)
+      if (x.partyId !== null && !partyIds.has(x.partyId))
+        err(`partySubsidies: 政党 ${x.partyId} がない`);
   }
   if (ds.pastElections) {
     const { chamberId, rounds } = ds.pastElections;

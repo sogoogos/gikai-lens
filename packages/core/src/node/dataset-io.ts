@@ -24,6 +24,7 @@ import {
   PageLastmod,
   Party,
   PartyMembership,
+  PartySubsidies,
   PastElections,
   Person,
   PoliticalOrganization,
@@ -167,6 +168,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ? ((await r("past-elections.json", PastElections)) ?? undefined)
     : undefined;
 
+  // 政党交付金の使い道（なくてもよい：取り込む前のデータ。決定事項75）
+  const partySubsidies = (await readFile(join(dir, "party-subsidies.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("party-subsidies.json", PartySubsidies)) ?? undefined)
+    : undefined;
+
   // 最近の変更（なくてもよい：変更を記録する前のデータ。決定事項36）
   const changes = (await readFile(join(dir, "changes.json")).then(
     () => true,
@@ -302,6 +311,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ...(population ? { population } : {}),
     ...(electors ? { electors } : {}),
     ...(pastElections ? { pastElections } : {}),
+    ...(partySubsidies ? { partySubsidies } : {}),
     changes,
     postal,
     pageLastmod,
@@ -436,6 +446,12 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
       `${JSON.stringify(ds.pastElections, null, 2)}\n`,
     );
   else await rm(join(dir, "past-elections.json"), { force: true });
+  if (ds.partySubsidies)
+    await writeFile(
+      join(dir, "party-subsidies.json"),
+      `${JSON.stringify(ds.partySubsidies, null, 2)}\n`,
+    );
+  else await rm(join(dir, "party-subsidies.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

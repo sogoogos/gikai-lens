@@ -1,0 +1,50 @@
+---
+/** 政党のページの「政党交付金」の欄（決定事項75）。どの政党にも出し、資料の表にない党はそう書く */
+import type { Party } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { resolveSource } from "../lib/data.ts";
+import { partySubsidies, subsidyOf, subsidyYearLabel } from "../lib/party-subsidies.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+import GlossaryLinks from "./GlossaryLinks.astro";
+import SubsidyFigures from "./SubsidyFigures.astro";
+import SubsidyNotes from "./SubsidyNotes.astro";
+
+interface Props {
+  party: Party;
+  c: Citations;
+}
+const { party, c } = Astro.props;
+const row = subsidyOf(party);
+// 出典の名前は、記録した出典から書く（サンプルの架空の数字に、実在の役所の名前を出さない）
+const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publisher : "";
+---
+
+{
+  partySubsidies && (
+    <section class="card" aria-labelledby="h-subsidy">
+      <h2 id="h-subsidy" class="card-title">政党交付金（{subsidyYearLabel}）</h2>
+      {row ? (
+        <>
+          {row.name !== party.name && (
+            <p class="small sub was">資料には、報告書を出したときの名前「{row.name}」で載っています。</p>
+          )}
+          <SubsidyFigures row={row} c={c} />
+          <SubsidyNotes />
+        </>
+      ) : (
+        <p class="was">
+          {publisher}の{subsidyYearLabel}の資料の表に、この党は載っていません。<Cite c={c} sourceId={partySubsidies.sourceId} />
+        </p>
+      )}
+      <p class="small was"><a href={urls.partySubsidies()}>ほかの党の政党交付金を見る</a></p>
+      <GlossaryLinks slugs={["seito-kofukin"]} />
+    </section>
+  )
+}
+
+<style>
+  .was {
+    margin: 0 0 8px;
+  }
+</style>

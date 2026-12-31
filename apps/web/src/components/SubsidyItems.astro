@@ -1,0 +1,95 @@
+---
+/** 政党交付金の使い道の表（決定事項75）。並びはどの党も資料の順で、金額の順にはしない。棒はどの党・項目も同じ色 */
+import type { SubsidyParty } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { shareText } from "../lib/funds.ts";
+import { formatThousands, partySubsidies, subsidyItemRows } from "../lib/party-subsidies.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  row: SubsidyParty;
+  c: Citations;
+}
+const { row, c } = Astro.props;
+const breakdownSourceId = partySubsidies?.breakdownSourceId ?? "";
+const items = subsidyItemRows(row);
+const hasBranches = row.branches.total !== 0;
+---
+
+      <table class="data items" aria-label={`${row.name}の使い道の内訳`}>
+        <thead>
+          <tr>
+            <th scope="col">使い道<Cite c={c} sourceId={breakdownSourceId} /></th>
+            <th scope="col" class="r">金額</th>
+            <th scope="col" class="r">割合</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((r) => (
+            <>
+            <tr class:list={{ split: hasBranches }}>
+              <th scope="row">
+                {r.label}
+                <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <rect width="100" height="6" rx="3" fill="var(--bg-subtle)" />
+                  {(r.share ?? 0) > 0 && <rect width={(r.share ?? 0).toFixed(2)} height="6" rx="3" fill="var(--accent)" />}
+                </svg>
+              </th>
+              <td class="r num">{formatThousands(r.both)}</td>
+              <td class="r num">{shareText(r.both ?? 0, row.both.total ?? 0)}</td>
+            </tr>
+            {hasBranches && (
+              <tr>
+                <td colspan="3" class="parts small sub">
+                  <span>本部 {formatThousands(r.headquarters)}</span>
+                  <span>支部 {formatThousands(r.branches)}</span>
+                </td>
+              </tr>
+            )}
+            </>
+          ))}
+        </tbody>
+      </table>
+      {!hasBranches && <p class="small sub from">支部の支出はありません。全部が本部の支出です。</p>}
+
+<style>
+  .from {
+    margin: 0 0 8px;
+  }
+  .items th[scope="row"] {
+    font-weight: 400;
+    white-space: normal;
+  }
+  .items .r {
+    text-align: right;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  @media (max-width: 359px) {
+    .items :is(th, td) {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+  }
+  .bar {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: 6px;
+    margin: 4px 0;
+  }
+  /* 本部と支部の額は、狭い画面でも表が横に出ないよう、次の行に表の幅いっぱいで書く */
+  .split > * {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .items .parts {
+    padding-top: 0;
+    white-space: normal;
+  }
+  .parts span {
+    display: inline-block;
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+</style>

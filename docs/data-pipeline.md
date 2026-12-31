@@ -11,7 +11,7 @@
 - 議会レンズ側の訂正の文：`docs/corrections/`（「最近の変更」のページに出す）
 - 取得した原本：`data/raw/`（Git の対象外。公開リポジトリには入れない）
 - 運営者が出典を調べて登録するデータ：`data/curated/`（世襲・外字の書き起こし・会議録での読み・在職の終わりの日。手順は [data/curated/README.md](../data/curated/README.md)）
-- 一度だけ取得する参照データ：`data/reference/`（e-Stat の町丁・字の名前の一覧 `estat-2020-towns.json`。`pnpm data:fetch:estat-towns`。古い総選挙の党派別の当選者数 `past-elections.json`（運営者が PDF から書き写したもの）。人口推計の年齢別の人口 `population.json`。`pnpm data:fetch:population`、年に1回ほど。選挙区ごとの有権者の数 `electors.json`。`pnpm data:fetch:electors`、年に1回ほど）
+- 一度だけ取得する参照データ：`data/reference/`（e-Stat の町丁・字の名前の一覧 `estat-2020-towns.json`。`pnpm data:fetch:estat-towns`。古い総選挙の党派別の当選者数 `past-elections.json`（運営者が PDF から書き写したもの）。人口推計の年齢別の人口 `population.json`。`pnpm data:fetch:population`、年に1回ほど。選挙区ごとの有権者の数 `electors.json`。`pnpm data:fetch:electors`、年に1回ほど。政党交付金の額と使い道 `party-subsidies.json`。`pnpm data:fetch:party-subsidies`、年に1回、9月末の公表のあと）
 - JSON Schema：`data/schema/`（`pnpm data:json-schema` で生成）
 - スキーマ：`packages/schema`（zod。サイトと取り込みで共用）
 

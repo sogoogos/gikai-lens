@@ -21,6 +21,7 @@ import {
   Party,
   Role,
 } from "./organization.ts";
+import { PartySubsidies } from "./party-subsidies.ts";
 import { PastElections } from "./past-elections.ts";
 import { Person } from "./person.ts";
 import { Population } from "./population.ts";
@@ -106,6 +107,8 @@ export type Dataset = {
   electors?: Electors | undefined;
   /** 古い総選挙の党派別の当選者数（ファイルがないときは入れない。決定事項71） */
   pastElections?: PastElections | undefined;
+  /** 政党交付金の使い道（ファイルがないときは入れない。決定事項75） */
+  partySubsidies?: PartySubsidies | undefined;
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -132,6 +135,7 @@ export const FILE_SCHEMAS = {
   "population.json": Population,
   "electors.json": Electors,
   "past-elections.json": PastElections,
+  "party-subsidies.json": PartySubsidies,
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

@@ -1,0 +1,131 @@
+---
+/**
+ * 1つの党の政党交付金の数字と使い道（決定事項75）。政党のページと一覧のページで同じものを使う。
+ * 使い道の並びはどの党も資料の順で、金額の大きい順にはしない。棒はどの党・項目も同じ色
+ */
+import type { SubsidyParty } from "@gikai-lens/schema";
+import type { Citations } from "../lib/citations.ts";
+import { formatThousands, partySubsidies, subsidyItemRows } from "../lib/party-subsidies.ts";
+import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
+import SubsidyItems from "./SubsidyItems.astro";
+
+interface Props {
+  row: SubsidyParty;
+  c: Citations;
+  /** 広い画面でも内訳を畳む（党が並ぶ一覧のページ） */
+  always?: boolean;
+}
+const { row, c, always = false } = Astro.props;
+const { sourceId = "", breakdownSourceId = "" } = partySubsidies ?? {};
+const items = subsidyItemRows(row);
+const known = row.both.total !== null;
+const label = "使い道の内訳を見る";
+---
+
+<dl class="summary">
+  <div>
+    <dt>交付された額</dt>
+    <dd class="num">{formatThousands(row.received)}</dd>
+  </div>
+  <div>
+    <dt>使った額</dt>
+    <dd class="num">{formatThousands(row.spent)}</dd>
+  </div>
+  <div>
+    <dt>翌年への繰り越し</dt>
+    <dd class="num">{formatThousands(row.fundEnd)}</dd>
+  </div>
+</dl>
+<p class="small sub from">
+  前の年からの繰り越しは{row.fundStart === null ? "、資料に「不明」と書かれています" : <span class="num">{formatThousands(row.fundStart)}</span>}{row.fundStart !== null && "です"}。<Cite c={c} sourceId={sourceId} />
+</p>
+{
+  !!row.gap && (
+    <p class="small sub from">
+      交付された額と前の年からの繰り越し{!!row.fundYield && <>、運用で増えた額（<span class="num">{formatThousands(row.fundYield)}</span>）</>}の合計から、使った額を引くと、翌年への繰り越しより<span class="num">{formatThousands(Math.abs(row.gap))}</span>{row.gap > 0 ? "多く" : "少なく"}なります。資料には、交付金の返還があった場合などは合わないことがあると書かれています。
+    </p>
+  )
+}
+{
+  !known ? (
+    <p class="small sub from">使った額の内訳は、資料に「不明」と書かれています。<Cite c={c} sourceId={breakdownSourceId} /></p>
+  ) : items.length === 0 ? (
+    <p class="small sub from">この年に、政党交付金からの支出はありません。<Cite c={c} sourceId={breakdownSourceId} /></p>
+  ) : always ? (
+    <details class="breakdown">
+      <summary class="small">{label}<span class="visually-hidden">（{row.name}）</span></summary>
+      <SubsidyItems row={row} c={c} />
+    </details>
+  ) : (
+    <PhoneFold block label={label}>
+      <SubsidyItems row={row} c={c} />
+    </PhoneFold>
+  )
+}
+
+<style>
+  .breakdown > summary {
+    padding: 10px 14px;
+    margin: 8px 0 0;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    color: var(--link);
+    cursor: pointer;
+  }
+  .breakdown[open] > summary {
+    margin-bottom: 14px;
+  }
+  /* 印刷では、押せないので全部出す（決定事項65） */
+  @supports selector(::details-content) {
+    @media print {
+      .breakdown::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 8px;
+  }
+  .summary dt {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .summary dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .from {
+    margin: 0 0 8px;
+  }
+  .num {
+    white-space: nowrap;
+  }
+  @media (max-width: 599px) {
+    .summary {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 359px) {
+    .summary dd {
+      font-size: 16px;
+    }
+    .summary div {
+      gap: 8px;
+    }
+  }
+</style>

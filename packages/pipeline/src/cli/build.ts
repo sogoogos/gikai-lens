@@ -166,6 +166,11 @@ import {
 } from "../sources/koshoku/tables.ts";
 import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
 import { ELECTORS_FILE, ElectorsFile, electorsFrom } from "../sources/soumu-electors.ts";
+import {
+  PARTY_SUBSIDIES_FILE,
+  PartySubsidiesFile,
+  partySubsidiesFrom,
+} from "../sources/soumu-party-subsidies.ts";
 import { POPULATION_FILE, PopulationFile, populationFrom } from "../sources/stat-population.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
@@ -1201,6 +1206,13 @@ const population = populationFrom(
 const pastEl = pastElectionsFrom(
   PastElectionsFile.parse(JSON.parse(await readFile(join(repoRoot, PAST_ELECTIONS_FILE), "utf8"))),
 );
+// 政党交付金の使い道（data/reference/。運営者が年に1回、公表のあとに取得して置いたもの。決定事項75）
+const subsidies = partySubsidiesFrom(
+  PartySubsidiesFile.parse(
+    JSON.parse(await readFile(join(repoRoot, PARTY_SUBSIDIES_FILE), "utf8")),
+  ),
+  party.parties,
+);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1216,6 +1228,7 @@ const stepSources = [
   ...women.sources,
   population.source,
   pastEl.source,
+  ...subsidies.sources,
   ...electors.sources,
   ...fund.sources,
   ...related.sources,
@@ -1272,6 +1285,7 @@ const assembled = assembleKokkaiDataset({
   population: population.population,
   electors: electors.electors,
   pastElections: pastEl.pastElections,
+  partySubsidies: subsidies.partySubsidies,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;

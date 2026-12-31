@@ -9,6 +9,7 @@ import {
   shugiin,
 } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
+import { partySubsidies, subsidyYearLabel } from "../../lib/party-subsidies.ts";
 import { urls } from "../../lib/urls.ts";
 
 const listCount = ds.parties.reduce((n, p) => n + p.memberListSourceIds.length, 0);
@@ -42,6 +43,13 @@ const listCount = ds.parties.reduce((n, p) => n + p.memberListSourceIds.length, 
           ))
       }
     </ul>
+  </section>
+  )}
+  {partySubsidies && (
+  <section class="card" aria-labelledby="h-subsidies">
+    <h2 id="h-subsidies" class="card-title">政党交付金</h2>
+    <p class="small">国が政党に交付するお金の、党ごとの額と使い道です（{subsidyYearLabel}）。</p>
+    <p><a href={urls.partySubsidies()}>党ごとの額と使い道を見る</a></p>
   </section>
   )}
   {!partyDataPending && (

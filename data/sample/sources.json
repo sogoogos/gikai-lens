@@ -80,6 +80,22 @@
     "licenseId": "sample"
   },
   {
+    "id": "src-sample-party-subsidies",
+    "url": "https://example.com/gikai-lens-sample/partySubsidies",
+    "title": "サンプルデータ（架空）：政党交付金の概要",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-party-subsidies-breakdown",
+    "url": "https://example.com/gikai-lens-sample/partySubsidiesBreakdown",
+    "title": "サンプルデータ（架空）：政党交付金による支出の内訳",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
     "id": "src-sample-candidates",
     "url": "https://example.com/gikai-lens-sample/candidates",
     "title": "サンプルデータ（架空）：選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
