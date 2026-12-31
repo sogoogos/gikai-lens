@@ -90,7 +90,7 @@ const COLS = [
 ];
 const EDGES = COLS.map((_, i) => 260 + i * 80);
 type Block = { name: string; hq: Cell[]; branch: Cell[]; both: Cell[] };
-function breakdownPage(blocks: Block[], cols = COLS) {
+function breakdownPage(blocks: Block[], cols = COLS, unknownUp = 0) {
   const g: PdfGlyph[] = [];
   put(g, "政党交付金等による支出の内訳", 1900, { x: 10 });
   put(g, "（単位:千円）", 1880, { right: EDGES.at(-1) });
@@ -107,7 +107,10 @@ function breakdownPage(blocks: Block[], cols = COLS) {
       put(g, label, y, { x: 140 });
       if (label === "支部計") put(g, b.name, y, { x: 10 });
       cells.forEach((v, i) => {
-        if (v !== "") put(g, text(v), y, { right: EDGES[i] });
+        if (v === "不明" && unknownUp > 0) {
+          put(g, "不明", y + unknownUp, { right: EDGES[i] });
+          put(g, "-", y, { right: EDGES[i] });
+        } else if (v !== "") put(g, text(v), y, { right: EDGES[i] });
       });
       y -= 20;
     }
@@ -164,6 +167,16 @@ describe("政党交付金の概要の表", () => {
   });
 });
 
+describe("「不明」の字の位置がずれているとき", () => {
+  it("黙って 0 にせず、止める", () => {
+    expect(() => parseSubsidyBreakdown(breakdownPage(BLOCKS, COLS, 5))).toThrow("「不明」は");
+    // 1行目の党の「不明」は、読む範囲の外（見出しの側）に出る
+    const first = structuredClone(ROWS);
+    (first[0] as [string, Cell[]])[1][6] = "不明";
+    expect(() => parseSubsidySummary(summaryPage(first), 2025, GAPS)).toThrow("「不明」は");
+  });
+});
+
 describe("支出の内訳の表", () => {
   it("空欄をとばさずに、数を列の位置で項目に入れる", () => {
     const blocks = parseSubsidyBreakdown(breakdownPage(BLOCKS));
@@ -203,6 +216,25 @@ describe("置いてある表（data/reference/party-subsidies.json）", () => {
   const file = PartySubsidiesFile.parse(
     JSON.parse(readFileSync(join(import.meta.dirname, "../../..", PARTY_SUBSIDIES_FILE), "utf8")),
   );
+
+  it("内訳・本部と支部・繰り越しの計算が、丸めの範囲で合う", () => {
+    const n = (x: number | null) => x ?? 0;
+    for (const p of file.parties) {
+      for (const s of [p.headquarters, p.branches, p.both]) {
+        const sum = Object.values(s.items).reduce<number>((a, x) => a + n(x), 0);
+        if (s.total !== null) expect(Math.abs(sum - s.total), p.name).toBeLessThanOrEqual(7);
+      }
+      expect(p.both.total, p.name).toBe(p.spent);
+      if (p.both.total !== null)
+        expect(
+          Math.abs(n(p.headquarters.total) + n(p.branches.total) - p.both.total),
+          p.name,
+        ).toBeLessThanOrEqual(1.5);
+      if (p.gap === null) continue;
+      const left = n(p.received) + n(p.fundStart) + n(p.fundYield) - n(p.spent) - n(p.fundEnd);
+      expect(Math.abs(left - p.gap), p.name).toBeLessThanOrEqual(2.5);
+    }
+  });
 
   it("いまの設定の資料で、いまの政党と名前で結び付く（名前が変わった党も）", () => {
     expect(file.year).toBe(PARTY_SUBSIDIES_SOURCE.year);

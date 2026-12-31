@@ -43,7 +43,7 @@ const label = "使い道の内訳を見る";
 {
   !!row.gap && (
     <p class="small sub from">
-      交付された額と前の年からの繰り越しから、使った額を引くと、翌年への繰り越しより<span class="num">{formatThousands(Math.abs(row.gap))}</span>{row.gap > 0 ? "多く" : "少なく"}なります。資料には、交付金の返還があった場合などは合わないことがあると書かれています。
+      交付された額と前の年からの繰り越し{!!row.fundYield && <>、運用で増えた額（<span class="num">{formatThousands(row.fundYield)}</span>）</>}の合計から、使った額を引くと、翌年への繰り越しより<span class="num">{formatThousands(Math.abs(row.gap))}</span>{row.gap > 0 ? "多く" : "少なく"}なります。資料には、交付金の返還があった場合などは合わないことがあると書かれています。
     </p>
   )
 }
@@ -118,6 +118,14 @@ const label = "使い道の内訳を見る";
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
+    }
+  }
+  @media (max-width: 359px) {
+    .summary dd {
+      font-size: 16px;
+    }
+    .summary div {
+      gap: 8px;
     }
   }
 </style>

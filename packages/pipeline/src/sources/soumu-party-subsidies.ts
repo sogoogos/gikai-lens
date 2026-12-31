@@ -124,6 +124,22 @@ function same(sum: number, stated: number | null, terms: number, where: string):
   if (Math.abs(sum - stated) > terms * 0.5 + 0.5)
     fail(`${where}：足した額（${sum}）が、資料の額（${stated}）と合わない`);
 }
+/** 表の中の「不明」の字の数と、読んだ null の数が同じこと（字の位置がずれた「不明」を、黙って 0 にしない） */
+function sameUnknowns(lines: readonly Line[], read: readonly (number | null)[], where: string) {
+  const stated = lines.reduce(
+    (n, l) =>
+      n +
+      l.words
+        .map((w) => w.text)
+        .join("")
+        .split("不明").length -
+      1,
+    0,
+  );
+  const found = read.filter((x) => x === null).length;
+  if (stated !== found)
+    fail(`${where}の「不明」は${stated}か所あるのに、読めたのは${found}か所。資料の画像で確かめる`);
+}
 const add = (xs: readonly (number | null)[]) => xs.reduce<number>((n, x) => n + (x ?? 0), 0);
 
 // ---------------------------------------------------------------- 概要の表（交付額・基金・支出の総額）
@@ -224,11 +240,17 @@ export function parseSubsidySummary(
   };
   const rows = nameLines.slice(0, -1).map(read);
   const sum = read(total);
+  sameUnknowns(
+    lines.slice(from, to + 1),
+    [...rows, sum].flatMap((r) => SUMMARY_KEYS.map((k) => r[k])),
+    "概要の表",
+  );
   for (const k of SUMMARY_KEYS)
     same(add(rows.map((r) => r[k])), sum[k], rows.length, `概要の「合計」（${k}）`);
   const out = rows.map((r) => {
     same(add([r.running, r.activity]), r.spent, 2, `概要の「${r.name}」の支出`);
-    if ([r.received, r.fundStart, r.spent, r.fundEnd].includes(null)) return { ...r, gap: null };
+    if ([r.received, r.fundStart, r.spent, r.fundEnd, r.fundYield].includes(null))
+      return { ...r, gap: null };
     // 交付額＋前年末の残高−支出＋運用果実＝年末の残高
     const gap = add([r.received, r.fundStart, r.fundYield]) - (r.spent ?? 0) - (r.fundEnd ?? 0);
     if (Math.abs(gap) <= 2.5) return { ...r, gap: 0 };
@@ -355,6 +377,11 @@ export function parseSubsidyBreakdown(pages: readonly PdfPage[]): Block[] {
   }
   const sum = blocks.pop();
   if (sum?.name !== "合計") return fail("説明資料の表の最後が「合計」でない");
+  sameUnknowns(
+    lines.slice(0, parts.indexOf(sumLine) + 1),
+    [...blocks, sum].flatMap((b) => [b.hq, b.branch, b.both].flatMap((c) => Object.values(c))),
+    "説明資料の表",
+  );
   for (const b of [...blocks, sum])
     for (const [where, c] of [
       [`「${b.name}」の本部`, b.hq],

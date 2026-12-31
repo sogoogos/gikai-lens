@@ -30,7 +30,7 @@ const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publis
   share={ready}
   title={`政党交付金：党ごとの額と使い道${ready ? `（${subsidyYearLabel}）` : ""}｜議会レンズ`}
   cardTitle="政党交付金：党ごとの額と使い道"
-  description={`${subsidyYearLabel}の政党交付金について、党ごとの交付された額・使った額・翌年への繰り越しと、使い道の内訳（人件費・宣伝事業費など）を出典つきで掲載。`}
+  description={`${ready ? `${subsidyYearLabel}の` : ""}政党交付金について、党ごとの交付された額・使った額・翌年への繰り越しと、使い道の内訳（人件費・宣伝事業費など）を出典つきで掲載。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "政党", href: urls.parties() },
@@ -83,7 +83,7 @@ const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publis
       </>
     )
   }
-  <SourceList c={c} />
+  {ready && <SourceList c={c} />}
 </EntityPage>
 
 <style>
