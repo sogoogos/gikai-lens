@@ -2,6 +2,7 @@
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import DissolutionNotice from "../components/DissolutionNotice.astro";
 import TopQuestions from "../components/TopQuestions.astro";
+import TopWords from "../components/TopWords.astro";
 import Base from "../layouts/Base.astro";
 import { buildChamberView, lensesFor, shownLensesFor } from "../lib/chamber-view.ts";
 import { allChangeDays } from "../lib/changes-view.ts";
@@ -152,6 +153,8 @@ const entrances: Entrance[] = [
     </section>
 
     <DissolutionNotice chamber={shugiin} kind="mixed" />
+
+    <TopWords />
 
     <section aria-labelledby="h-entrances">
       <h2 id="h-entrances" class="visually-hidden">入口</h2>

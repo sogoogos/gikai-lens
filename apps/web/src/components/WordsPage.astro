@@ -136,6 +136,20 @@ const lead = page.month
       for (const b of buttons)
         b.setAttribute("aria-pressed", String(b.dataset.pickField === field));
     };
+    const pick = (word: string | undefined) => {
+      const row = rows.get(word);
+      if (!row) return false;
+      panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
+      panel.hidden = false;
+      press(null);
+      light((x) => x.dataset.word === word);
+      // 図の下が画面の外なら、見えるところまで動かす
+      panel.scrollIntoView({ block: "nearest" });
+      return true;
+    };
+    // トップページの図で押した言葉（URL の # のあと。サーバーには送られない）
+    const asked = /^#kotoba=(.+)$/.exec(location.hash)?.[1];
+    if (asked) pick(decodeURIComponent(asked));
     card.addEventListener("click", (e) => {
       const target = e.target as Element;
       const button = target.closest<HTMLElement>("[data-pick-field]");
@@ -147,15 +161,7 @@ const lead = page.month
         return;
       }
       const a = target.closest<SVGAElement>("a[data-word]");
-      const row = a && rows.get(a.dataset.word);
-      if (!a || !row) return;
-      e.preventDefault();
-      panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
-      panel.hidden = false;
-      press(null);
-      light((x) => x.dataset.word === a.dataset.word);
-      // 図の下が画面の外なら、見えるところまで動かす
-      panel.scrollIntoView({ block: "nearest" });
+      if (a && pick(a.dataset.word)) e.preventDefault();
     });
   }
 </script>
