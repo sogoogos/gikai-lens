@@ -247,6 +247,12 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
     min-height: 44px;
     cursor: pointer;
   }
+  @media (max-width: 599px) {
+    .choices label {
+      gap: 6px;
+      white-space: nowrap;
+    }
+  }
   .choices input {
     width: 20px;
     height: 20px;
