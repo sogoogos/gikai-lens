@@ -10,10 +10,8 @@ import { FIELD_COLOR, FIELD_LABEL, LENS_WORDS, type WordRow } from "../lib/words
 interface Props {
   /** 発言の数の多い順 */
   rows: WordRow[];
-  /** ほかのページ（トップ）に図だけを出すとき、言葉を押すと開くページ。分野のボタンは出さない */
-  href?: string;
 }
-const { rows, href } = Astro.props;
+const { rows } = Astro.props;
 const views = [
   {
     kind: "wide",
@@ -41,13 +39,13 @@ const onPhone = new Set(rows.slice(0, LENS_WORDS.phone).map((r) => r.field));
 const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r) => r.field === f));
 ---
 
-<div class:list={["word-lens", { only: href }]}>
+<div class="word-lens">
   <div class="stage">
   {
     views.map(({ kind, d, items }) => (
       <svg class={`lens ${kind}`} viewBox={`0 0 ${d} ${d}`} aria-hidden="true" data-word-lens>
         {items.map(({ item, x, y, size }) => (
-          <a href={href ? `${href}#kotoba=${encodeURIComponent(item.word)}` : `#w-${item.word}`} tabindex="-1" data-word={item.word} data-field={item.field}>
+          <a href={`#w-${item.word}`} tabindex="-1" data-word={item.word} data-field={item.field}>
             <text
               x={x}
               y={y}
@@ -63,9 +61,9 @@ const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r)
   <!-- 押した言葉の説明（図のすぐ下） -->
   <slot />
   <!-- 押すと、その分野の言葉だけを濃く残す（色を見分けにくい人にも、どの言葉がどの分野か分かるように） -->
-  {!href && <div class="legend" role="group" aria-label="分野ごとに図の言葉を見る">
+  <div class="legend" role="group" aria-label="分野ごとに図の言葉を見る">
     {fields.map((f) => <button type="button" class:list={{ "wide-only": !onPhone.has(f) }} data-pick-field={f} aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={FIELD_COLOR[f]} /></svg>{FIELD_LABEL[f]}</button>)}
-  </div>}
+  </div>
 </div>
 
 <style>
@@ -157,16 +155,6 @@ const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r)
     }
     .small {
       display: block !important;
-    }
-  }
-  /* トップでは、見出しが図の上に来る */
-  .only .stage {
-    margin-top: 0;
-    border-radius: 0;
-  }
-  @media (min-width: 1024px) {
-    .only .stage {
-      margin: 0;
     }
   }
   @media (scripting: none) {

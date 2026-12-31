@@ -1,0 +1,108 @@
+---
+/**
+ * トップページの「国会で出た言葉」（決定事項78⑨）。1年分の図を出し、言葉を押すと、その年のページで発言の数が出る。
+ * 図は読み上げの対象にせず、下のリンクから同じ言葉の一覧へ行けるようにする。データがないあいだは何も出さない
+ */
+import { formatNumber } from "../lib/format.ts";
+import { lensCloud } from "../lib/word-cloud.ts";
+import { topWordYear } from "../lib/word-years.ts";
+import { FIELD_COLOR, kokkaiWords, wordPages, wordPageUrl, wordRows } from "../lib/words.ts";
+
+const year = topWordYear(kokkaiWords?.years ?? []);
+const page = wordPages.find((p) => p.year === year && !p.month);
+const rows = page
+  ? wordRows(page).sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1))
+  : [];
+// 言葉を詰めこまず、読める大きさで出す（全部の言葉は、行き先のページにある）
+const views = [
+  {
+    kind: "wide",
+    d: 500,
+    items: lensCloud(rows.slice(0, 40), { diameter: 500, min: 14, max: 62, gap: 8 }),
+  },
+  {
+    kind: "phone",
+    d: 324,
+    items: lensCloud(rows.slice(0, 24), { diameter: 324, min: 12.5, max: 46, gap: 6 }),
+  },
+  {
+    kind: "small",
+    d: 254,
+    items: lensCloud(rows.slice(0, 18), { diameter: 254, min: 12, max: 38, gap: 5 }),
+  },
+];
+---
+
+{
+  page && (
+    <section class="card top-words" aria-labelledby="h-words">
+      <h2 id="h-words">
+        国会で出た言葉
+        <span class="sub">{page.label}</span>
+      </h2>
+      {views.map(({ kind, d, items }) => (
+        <svg class={kind} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
+          <circle cx={d / 2} cy={d / 2} r={d / 2} />
+          {items.map(({ item, x, y, size }) => (
+            <a href={wordPageUrl(page)} tabindex="-1" data-word={item.word}>
+              <text x={x} y={y} font-size={size.toFixed(1)} fill={FIELD_COLOR[item.field]}>{item.word}</text>
+            </a>
+          ))}
+        </svg>
+      ))}
+      <p class="small sub">
+        会議録の{formatNumber(page.period.speeches)}件の発言から、ほかの月より多く出た言葉を集めました。字の大きさは発言の数で、賛成・反対や重要さを表すものではありません。
+      </p>
+      <p class="go"><a class="btn" href={wordPageUrl(page)}>{page.label}の言葉を見る</a></p>
+    </section>
+  )
+}
+
+<script>
+  import { handOffWord } from "../lib/client/handoff.ts";
+
+  // 押した言葉を、URL に入れずに次のページへ渡す（別のタブで開くときは渡さない）
+  document.querySelector(".top-words")?.addEventListener("click", (e) => {
+    const ev = e as MouseEvent;
+    const word = (ev.target as Element).closest<SVGAElement>("a[data-word]")?.dataset.word;
+    if (word && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) handOffWord(word);
+  });
+</script>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  circle {
+    fill: #f1f6f4;
+  }
+  text {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  a {
+    text-decoration: none;
+  }
+  .phone,
+  svg.small {
+    display: none;
+  }
+  @media (max-width: 599px) {
+    .wide {
+      display: none;
+    }
+    .phone {
+      display: block;
+    }
+  }
+  @media (max-width: 359px) {
+    .phone {
+      display: none;
+    }
+    svg.small {
+      display: block;
+    }
+  }
+</style>
