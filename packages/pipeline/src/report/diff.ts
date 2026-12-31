@@ -32,6 +32,7 @@ export type DiffInput = Pick<
   | "electors"
   | "pastElections"
   | "partySubsidies"
+  | "kokkaiWords"
   | "changes"
 >;
 
@@ -355,6 +356,18 @@ export function diffReport(
             .filter((x) => x.partyId === null)
             .map((x) => `- いまの政党の一覧にない：${x.name}`),
         ],
+  );
+  // 国会で出た言葉（決定事項78）。運営者が会議録を読み直したときに変わる
+  const wordList = (y: {
+    year: number;
+    whole: { speeches: number };
+    months: { month: string }[];
+  }) => `- ${y.year}年：発言${y.whole.speeches}件・${y.months.length}か月分`;
+  section(
+    "国会で出た言葉",
+    JSON.stringify(next.kokkaiWords) === JSON.stringify(p.kokkaiWords)
+      ? []
+      : (next.kokkaiWords?.years.map(wordList) ?? ["- 載せなくなった"]),
   );
   section(
     "選挙",

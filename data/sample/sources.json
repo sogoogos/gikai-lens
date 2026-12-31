@@ -80,6 +80,14 @@
     "licenseId": "sample"
   },
   {
+    "id": "src-sample-words",
+    "url": "https://example.com/gikai-lens-sample/kokkaiWords",
+    "title": "サンプルデータ（架空）：会議録に出た言葉",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
     "id": "src-sample-party-subsidies",
     "url": "https://example.com/gikai-lens-sample/partySubsidies",
     "title": "サンプルデータ（架空）：政党交付金の概要",

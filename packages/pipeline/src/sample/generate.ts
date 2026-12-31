@@ -24,6 +24,7 @@ import {
   type Election,
   type Electors,
   type Faction,
+  type KokkaiWords,
   type Membership,
   type Party,
   type PartyMembership,
@@ -41,6 +42,7 @@ import {
   type SpeechStats,
   SUBSIDY_ITEMS,
   type SubsidyItem,
+  WORD_FIELDS,
 } from "@gikai-lens/schema";
 import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
@@ -90,6 +92,7 @@ const SRC = {
   population: "src-sample-population",
   electors: "src-sample-electors",
   pastElections: "src-sample-past-elections",
+  kokkaiWords: "src-sample-words",
   partySubsidies: "src-sample-party-subsidies",
   partySubsidiesBreakdown: "src-sample-party-subsidies-breakdown",
   candidates: "src-sample-candidates",
@@ -115,6 +118,7 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   population: "人口（年齢・男女別）",
   electors: "選挙区ごとの有権者の数",
   pastElections: "古い総選挙の党派別の当選者数",
+  kokkaiWords: "会議録に出た言葉",
   partySubsidies: "政党交付金の概要",
   partySubsidiesBreakdown: "政党交付金による支出の内訳",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
@@ -1095,6 +1099,7 @@ export function generateSampleDataset(): Dataset {
     electors: sampleElectors(districts),
     pastElections: samplePastElections(shugiin.id),
     partySubsidies: samplePartySubsidies(parties),
+    kokkaiWords: sampleKokkaiWords(),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1207,6 +1212,76 @@ function samplePartySubsidies(parties: Party[]): PartySubsidies {
         both: unknown,
       },
     ],
+  };
+}
+
+/** 架空の「国会で出た言葉」（決定事項78）。実際の議題と取り違えないよう、「架空」「見本」などの付いた言葉だけにする */
+function sampleKokkaiWords(): KokkaiWords {
+  const heads = [
+    ["架空", "かくう"],
+    ["見本", "みほん"],
+    ["例示", "れいじ"],
+    ["仮想", "かそう"],
+    ["サンプル", "さんぷる"],
+  ] as const;
+  const tails = [
+    ["税", "ぜい"],
+    ["道路", "どうろ"],
+    ["学校", "がっこう"],
+    ["計画", "けいかく"],
+    ["基金", "ききん"],
+    ["病院", "びょういん"],
+    ["農地", "のうち"],
+    ["エネルギー", "えねるぎー"],
+    ["条約", "じょうやく"],
+    ["制度", "せいど"],
+  ] as const;
+  const months = [4, 5, 6];
+  const words = tails.flatMap(([tail, t], i) =>
+    heads.map(([head, h], j) => {
+      const n = 620 - (i * heads.length + j) * 11;
+      const share = [n / 2, n / 4].map(Math.floor);
+      const counts = [...share, n - (share[0] ?? 0) - (share[1] ?? 0)];
+      const monthly = Array.from({ length: 12 }, (_, m) => {
+        const at = months.indexOf(m + 1);
+        return at < 0 ? 0 : (counts[(at + j) % 3] ?? 0);
+      });
+      const field = WORD_FIELDS[(i + j) % WORD_FIELDS.length] ?? "governance";
+      return { word: `${head}${tail}`, reading: `${h}${t}`, monthly, field };
+    }),
+  );
+  const pick = (countOf: (w: (typeof words)[number]) => number) =>
+    words
+      .map((w) => ({
+        word: w.word,
+        speeches: countOf(w),
+        meetings: Math.ceil(countOf(w) / 9),
+        field: w.field,
+      }))
+      .sort((a, b) => b.speeches - a.speeches);
+  return {
+    sourceId: SRC.kokkaiWords,
+    years: [
+      {
+        year: 2026,
+        whole: {
+          speeches: 9600,
+          meetings: 120,
+          words: pick((w) => w.monthly.reduce((n, k) => n + k, 0)),
+        },
+        months: months.map((m, i) => ({
+          month: `2026-${String(m).padStart(2, "0")}`,
+          speeches: 3200,
+          meetings: 40,
+          partial: i === months.length - 1,
+          words: pick((w) => w.monthly[m - 1] ?? 0).slice(0, 40),
+        })),
+        entries: words
+          .map(({ word, reading, monthly }) => ({ word, reading, monthly }))
+          .sort((a, b) => a.reading.localeCompare(b.reading, "ja")),
+      },
+    ],
+    excluded: ["架空の委員会", "架空の議事"],
   };
 }
 

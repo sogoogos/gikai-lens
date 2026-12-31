@@ -1,0 +1,29 @@
+---
+import EntityPage from "../../../components/EntityPage.astro";
+import WordsPage from "../../../components/WordsPage.astro";
+import { urls } from "../../../lib/urls.ts";
+/** 国会で出た言葉：いちばん新しい年のまとめ（決定事項78）。取り込む前は「準備中」とし、検索に載せない */
+import { wordPages } from "../../../lib/words.ts";
+
+const page = wordPages.find((p) => p.slug === null);
+---
+
+{
+  page ? (
+    <WordsPage page={page} />
+  ) : (
+    <EntityPage
+      title="国会で出た言葉｜議会レンズ"
+      description="国会の会議録に出た言葉のページ。準備中です。"
+      breadcrumbs={[
+        { name: "トップ", href: "/" },
+        { name: "国会", href: "/kokkai/" },
+        { name: "国会で出た言葉", href: urls.words() },
+      ]}
+      heading="国会で出た言葉"
+      lead="準備中です。"
+      noindex
+      searchable={false}
+    />
+  )
+}

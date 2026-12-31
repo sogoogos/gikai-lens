@@ -4,6 +4,7 @@ export * from "./curated.ts";
 export * from "./dataset.ts";
 export * from "./electors.ts";
 export * from "./finance.ts";
+export * from "./kokkai-words.ts";
 export * from "./lens.ts";
 export * from "./membership.ts";
 export * from "./organization.ts";

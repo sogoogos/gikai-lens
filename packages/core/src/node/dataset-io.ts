@@ -18,6 +18,7 @@ import {
   Electors,
   Faction,
   FundReport,
+  KokkaiWords,
   Lens,
   Manifest,
   Membership,
@@ -176,6 +177,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ? ((await r("party-subsidies.json", PartySubsidies)) ?? undefined)
     : undefined;
 
+  // 国会で出た言葉（なくてもよい：取り込む前のデータ。決定事項78）
+  const kokkaiWords = (await readFile(join(dir, "kokkai-words.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("kokkai-words.json", KokkaiWords)) ?? undefined)
+    : undefined;
+
   // 最近の変更（なくてもよい：変更を記録する前のデータ。決定事項36）
   const changes = (await readFile(join(dir, "changes.json")).then(
     () => true,
@@ -312,6 +321,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ...(electors ? { electors } : {}),
     ...(pastElections ? { pastElections } : {}),
     ...(partySubsidies ? { partySubsidies } : {}),
+    ...(kokkaiWords ? { kokkaiWords } : {}),
     changes,
     postal,
     pageLastmod,
@@ -353,6 +363,10 @@ export async function loadPreviousDataset(dir: string): Promise<Dataset | null> 
 }
 
 /** データセットを書き出す（people/ は作り直す） */
+/** 国会で出た言葉：1つの言葉を1行に書く（差分を見やすくするため） */
+export const wordsJson = (x: unknown): string =>
+  `${JSON.stringify(x, null, 1).replace(/\{\n\s*"word"[^}]*\}/g, (s) => JSON.stringify(JSON.parse(s)))}\n`;
+
 export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   const files: [string, unknown][] = [
     ["manifest.json", ds.manifest],
@@ -452,6 +466,8 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
       `${JSON.stringify(ds.partySubsidies, null, 2)}\n`,
     );
   else await rm(join(dir, "party-subsidies.json"), { force: true });
+  if (ds.kokkaiWords) await writeFile(join(dir, "kokkai-words.json"), wordsJson(ds.kokkaiWords));
+  else await rm(join(dir, "kokkai-words.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

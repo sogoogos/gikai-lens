@@ -32,6 +32,9 @@ export const urls = {
   funds: (c: Chamber) => `${chamberBase(c)}funds/`,
   committees: (c: Chamber) => `${chamberBase(c)}committees/`,
   committee: (c: Committee) => `${chamberBase(get(chamberById, c.chamberId))}committees/${c.slug}/`,
+  /** 国会で出た言葉（決定事項78）。いちばん新しい年は年なしの URL、月は ?ではなく固定の URL */
+  words: () => "/kokkai/words/",
+  wordsOf: (period: string) => `/kokkai/words/${period}/`,
   parties: () => "/parties/",
   party: (p: Party) => `/parties/${p.slug}/`,
   /** 政党交付金の一覧（決定事項75） */

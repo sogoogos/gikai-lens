@@ -8,6 +8,7 @@ import {
   RelatedFundReport,
   RelatedOrganization,
 } from "./finance.ts";
+import { KokkaiWords } from "./kokkai-words.ts";
 import { Lens } from "./lens.ts";
 import { Membership, PartyMembership } from "./membership.ts";
 import {
@@ -109,6 +110,8 @@ export type Dataset = {
   pastElections?: PastElections | undefined;
   /** 政党交付金の使い道（ファイルがないときは入れない。決定事項75） */
   partySubsidies?: PartySubsidies | undefined;
+  /** 国会で出た言葉（ファイルがないときは入れない。決定事項78） */
+  kokkaiWords?: KokkaiWords | undefined;
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -136,6 +139,7 @@ export const FILE_SCHEMAS = {
   "electors.json": Electors,
   "past-elections.json": PastElections,
   "party-subsidies.json": PartySubsidies,
+  "kokkai-words.json": KokkaiWords,
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

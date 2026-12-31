@@ -1,0 +1,230 @@
+---
+import { Citations } from "../lib/citations.ts";
+import { lastmodOf } from "../lib/data.ts";
+import { formatNumber } from "../lib/format.ts";
+import { urls } from "../lib/urls.ts";
+/**
+ * 国会で出た言葉（決定事項78）：年のまとめと、月ごとのページ。
+ * 言葉は取り込みの規則で選んだもので、順位は付けない（図は大きさ、一覧は五十音順）。だれが話したかは出さない
+ */
+import type { WordPageView } from "../lib/words.ts";
+import {
+  FIELD_LABEL,
+  kokkaiWords,
+  monthLabel,
+  NDL_URL,
+  wordPages,
+  wordPageUrl,
+  wordRows,
+} from "../lib/words.ts";
+import EntityPage from "./EntityPage.astro";
+import FoldedNotes from "./FoldedNotes.astro";
+import MonthBars from "./MonthBars.astro";
+import PhoneFold from "./PhoneFold.astro";
+import SourceList from "./SourceList.astro";
+import WordLens from "./WordLens.astro";
+
+interface Props {
+  page: WordPageView;
+}
+const { page } = Astro.props;
+const rows = wordRows(page);
+const byCount = [...rows].sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1));
+const c = new Citations().add(kokkaiWords?.sourceId);
+const siblings = wordPages.filter((p) => p.year === page.year);
+const { speeches, meetings } = page.period;
+const from = `${formatNumber(meetings)}の会議・${formatNumber(speeches)}件の発言`;
+const lead = page.month
+  ? "ほかの月より多く出た言葉です"
+  : "ほかの月より多く出た言葉を、1年分集めました";
+---
+
+<EntityPage
+  share
+  title={`国会で出た言葉（${page.label}）｜議会レンズ`}
+  cardTitle={`国会で出た言葉（${page.label}）`}
+  description={`${page.label}の衆議院・参議院の会議録（${from}）から、数の規則で選んだ${rows.length}の言葉と、その言葉が出た発言の数を掲載。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "国会で出た言葉", href: urls.words() },
+    ...(page.slug ? [{ name: page.label, href: wordPageUrl(page) }] : []),
+  ]}
+  heading={`国会で出た言葉（${page.label}）`}
+  lead={lead}
+  updatedAt={lastmodOf(`kokkai-words:${page.month ?? page.year.year}`)}
+  searchable
+>
+  <nav class="periods" aria-label="年と月の切り替え">
+    {siblings.map((p) => (
+      <a href={wordPageUrl(p)} aria-current={p === page ? "page" : undefined}>
+        {p.month ? monthLabel(p.month) : p.label}
+        {p.month && p.partial && <span class="small">（途中）</span>}
+      </a>
+    ))}
+  </nav>
+
+  <section class="card" aria-labelledby="h-lens" data-words>
+    <h2 id="h-lens" class="visually-hidden">言葉の図</h2>
+    <p class="small sub from">{from}から<br />言葉を押すと、発言の数が出ます</p>
+    <WordLens rows={byCount}>
+      <div class="picked" data-picked-word aria-live="polite" hidden></div>
+    </WordLens>
+    <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野です。発言の多さは、賛成・反対や、重要さを表すものではありません。</p>
+    {page.partial && <p class="small caution">{page.month ? "この月" : `${monthLabel(page.year.months.find((m) => m.partial)?.month ?? "")}`}の会議録は、まだ出そろっていないことがあります。</p>}
+  </section>
+
+  <section class="card" aria-labelledby="h-list">
+    <h2 id="h-list" class="card-title">言葉の一覧（五十音順）</h2>
+    <PhoneFold block label={`${rows.length}語の、発言の数を見る`}>
+      <ul class="list">
+        {rows.map((r) => (
+          <li id={`w-${r.word}`} data-row={r.word}>
+            <span class="word">{r.word}</span>
+            <span class="count">
+              <span class="part"><span class="num">{formatNumber(r.speeches)}</span>件の発言・</span><span class="part"><span class="num">{formatNumber(r.meetings)}</span>の会議</span>
+              <span class="field sub">{FIELD_LABEL[r.field]}</span>
+            </span>
+            <MonthBars monthly={r.monthly} current={page.month} />
+          </li>
+        ))}
+      </ul>
+      <p class="small sub">棒は、{page.year.year}年1月から12月までの、月ごとの発言の数です。高さは、言葉ごとに、いちばん多い月に合わせています。会議の多い月は、数も多くなります。</p>
+    </PhoneFold>
+  </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how" class="card-title">言葉の選び方</h2>
+    <p class="small">言葉は、出た回数などの数の規則で選んでいます。意見や印象では選んでいません。人の名前・党の名前・役所の名前・国会の決まった言い回しは、外しています。</p>
+    <FoldedNotes label="数え方と選び方">
+      <li>衆議院・参議院の本会議と委員会などの会議録を、発言ごとに数えています。1つの発言に何度出ても、1件です。</li>
+      <li>議員と、大臣・政府の職員・参考人の発言を数え、委員長などの議事の進行は数えていません。質問の言葉も、答弁の言葉も入ります。</li>
+      <li>数えるのは、漢字・カタカナ・英字の言葉です。ひらがなの入る言葉は、数えていません。</li>
+      <li>月の言葉は、発言に出た割合が、その年のほかの月の2倍以上の言葉のうち、偏りの大きいものです。1つの会議だけに出た言葉と、半分より多くの会議に出た言葉、発言の少ない言葉は入れません。</li>
+      <li>年の言葉は、月ごとに選んだ言葉のうち、1年の発言の数が多いものです。1年を通していつも出る言葉は、入りにくくなっています。</li>
+      <li>似た言葉は、1つだけにしています。発言が1,000件より少ない月は、図を作っていません。</li>
+      <li>色の分野は、会議の名前で決めています。言葉の意味では決めていません。</li>
+    </FoldedNotes>
+    <FoldedNotes label={`手で外した言葉（${kokkaiWords?.excluded.length ?? 0}語）`}>
+      <li>規則だけでは外せない、議事の言葉・言葉の切れ端・ふつうの言葉を、人が外しています。</li>
+      <li>{kokkaiWords?.excluded.join("、")}</li>
+    </FoldedNotes>
+    <p class="small">発言の本文は、<a href={NDL_URL} rel="noopener">国会会議録検索システム</a>で、言葉を入れて調べられます。議会レンズは、発言の本文を保存していません。</p>
+  </section>
+  <SourceList c={c} />
+</EntityPage>
+
+<script>
+  // 図の言葉を押すと、一覧のその言葉の行を、図のすぐ下に出す（JavaScript がなければ、一覧の行へ飛ぶ）
+  const card = document.querySelector<HTMLElement>("[data-words]");
+  const panel = card?.querySelector<HTMLElement>("[data-picked-word]");
+  if (card && panel) {
+    const rows = new Map(
+      [...document.querySelectorAll<HTMLElement>("[data-row]")].map((li) => [li.dataset.row, li]),
+    );
+    card.addEventListener("click", (e) => {
+      const a = (e.target as Element).closest<SVGAElement>("a[data-word]");
+      const row = a && rows.get(a.dataset.word);
+      if (!a || !row) return;
+      e.preventDefault();
+      panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
+      panel.hidden = false;
+      for (const svg of card.querySelectorAll<SVGElement>("[data-word-lens]")) {
+        svg.dataset.picked = "";
+        for (const other of svg.querySelectorAll<SVGAElement>("a[data-word]"))
+          other.toggleAttribute("data-on", other.dataset.word === a.dataset.word);
+      }
+      // 図の下が画面の外なら、見えるところまで動かす
+      panel.scrollIntoView({ block: "nearest" });
+    });
+  }
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    /* 月を切り替えたとき、前の図からゆっくり変わる（対応するブラウザだけ） */
+    @view-transition {
+      navigation: auto;
+    }
+  }
+</style>
+
+<style>
+  .periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .periods a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .periods a[aria-current="page"] {
+    background: var(--link);
+    border-color: var(--link);
+    color: #fff;
+    font-weight: 700;
+  }
+  .from {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .caution {
+    margin-top: 12px;
+  }
+  .list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0 24px;
+  }
+  .list li,
+  .picked:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+  }
+  .list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .list li:target {
+    background: var(--bg-subtle);
+  }
+  .picked {
+    /* スマホの下のメニューに隠れない位置まで動かす */
+    scroll-margin-bottom: 84px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+  }
+  .word {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .picked .word {
+    font-size: 20px;
+  }
+  .count {
+    grid-column: 1;
+    font-size: 13px;
+  }
+  .part {
+    display: inline-block;
+  }
+  .field {
+    display: block;
+  }
+</style>

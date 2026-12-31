@@ -1,0 +1,121 @@
+---
+/**
+ * 国会で出た言葉を、レンズ（円）の中に並べた図（決定事項78）。
+ * 同じ言葉と件数を下の一覧に文字で出しているので、図は読み上げの対象にしない（キーボードでは一覧をたどる）
+ */
+import { WORD_FIELDS } from "@gikai-lens/schema";
+import { lensCloud } from "../lib/word-cloud.ts";
+import { FIELD_COLOR, FIELD_LABEL, type WordRow } from "../lib/words.ts";
+
+interface Props {
+  /** 発言の数の多い順 */
+  rows: WordRow[];
+}
+const { rows } = Astro.props;
+/** スマホでは字が小さくなりすぎるので、多いほうから40語にする */
+const PHONE_WORDS = 40;
+const views = [
+  { kind: "wide", d: 720, items: lensCloud(rows, { diameter: 720, min: 14, max: 76, gap: 4 }) },
+  {
+    kind: "phone",
+    d: 358,
+    items: lensCloud(rows.slice(0, PHONE_WORDS), { diameter: 358, min: 11.5, max: 42, gap: 2.6 }),
+  },
+];
+const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
+---
+
+<div class="word-lens">
+  {
+    views.map(({ kind, d, items }) => (
+      <svg class={kind} viewBox={`0 0 ${d} ${d}`} aria-hidden="true" data-word-lens>
+        <circle class="ring" cx={d / 2} cy={d / 2} r={d / 2 - d * 0.0055} stroke-width={d * 0.0105} />
+        {items.map(({ item, x, y, size, vertical }) => (
+          <a href={`#w-${item.word}`} tabindex="-1" data-word={item.word}>
+            <text
+              x={x}
+              y={y}
+              font-size={size.toFixed(1)}
+              fill={FIELD_COLOR[item.field]}
+              class:list={[{ vertical, strong: size > (kind === "phone" ? 13 : 17) }]}
+            >{item.word}</text>
+          </a>
+        ))}
+      </svg>
+    ))
+  }
+  <!-- 押した言葉の説明（図のすぐ下） -->
+  <slot />
+  <ul class="legend">
+    {fields.map((f) => <li><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={FIELD_COLOR[f]} /></svg>{FIELD_LABEL[f]}</li>)}
+  </ul>
+</div>
+
+<style>
+  .word-lens > svg {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .phone {
+    display: none !important;
+  }
+  .ring {
+    fill: #fff;
+    stroke: var(--accent);
+  }
+  text {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .vertical {
+    writing-mode: vertical-rl;
+  }
+  a {
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  /* 押した言葉・指した言葉のほかを薄くする */
+  svg:has(a:hover) a:not(:hover),
+  svg[data-picked] a:not([data-on]) {
+    opacity: 0.3;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  .legend svg {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  @media (max-width: 599px) {
+    /* カードの余白の分も使って、字を小さくしすぎない */
+    .word-lens > svg {
+      width: calc(100% + 24px);
+      margin: 0 -12px;
+    }
+    .wide {
+      display: none !important;
+    }
+    .phone {
+      display: block !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>
