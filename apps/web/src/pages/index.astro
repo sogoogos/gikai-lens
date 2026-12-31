@@ -232,12 +232,20 @@ const entrances: Entrance[] = [
         <li><strong>出典つき</strong>：すべての値から元の資料にたどれます。</li>
         <li><strong>追跡しない</strong>：Cookie や広告の解析ツールを使いません。</li>
       </ul>
-      <p class="small"><a href={urls.about("editorial-policy")}>編集方針を読む</a></p>
+      <p class="small more">
+        <a href={`${urls.about()}#why`}>このサイトを作った理由</a>
+        <a href={urls.about("editorial-policy")}>編集方針を読む</a>
+      </p>
     </section>
   </div>
 </Base>
 
 <style>
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
   .recent {
     list-style: none;
     margin: 0 0 8px;
