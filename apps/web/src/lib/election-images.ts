@@ -100,7 +100,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       lead: `${formatDate(r.date)}執行・当選者${formatNumber(r.total)}人の党派`,
       body: [
         h(
-          { justifyContent: "center" },
+          { width: INNER, justifyContent: "center" },
           drawing(
             electionSeats(r.blocks)
               .map(
