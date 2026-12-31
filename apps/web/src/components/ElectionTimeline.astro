@@ -130,6 +130,7 @@ const data = rounds.map((r) => ({
     ))
   }
   <p class="small sub note pick-hint">名前を押すと、その党派の席だけが濃く残ります。選んだまま回を動かせます</p>
+  <p class="small note" data-pick-absent hidden></p>
   <p class="visually-hidden" aria-live="polite" data-status></p>
   <PhoneFold label={preliminary ? `${preliminaryLabel("当選者数", preliminary, "人数")}・席は実際の座席と違います` : "席の並びは、実際の座席とは違います"}>
 <p class="small sub note">
@@ -169,7 +170,11 @@ const data = rounds.map((r) => ({
       for (const [k, circle] of circles.entries()) {
         const s = seats[k];
         circle.setAttribute("r", s?.r ?? "0");
-        if (!s) continue;
+        if (!s) {
+          // 使わない席に、前の回の党派の印を残さない
+          delete circle.dataset.mark;
+          continue;
+        }
         circle.setAttribute("cx", s.x);
         circle.setAttribute("cy", s.y);
         circle.setAttribute("class", `fill-${s.color}`);

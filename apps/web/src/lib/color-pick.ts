@@ -10,8 +10,21 @@ export function applyPick(root: HTMLElement, key: string | null): void {
   else root.dataset.picked = key;
   for (const b of root.querySelectorAll<HTMLElement>("[data-pick]"))
     b.setAttribute("aria-pressed", String(b.dataset.pick === key));
-  for (const m of root.querySelectorAll<SVGElement | HTMLElement>("[data-mark]"))
-    m.toggleAttribute("data-on", m.dataset.mark === key);
+  let found = false;
+  for (const m of root.querySelectorAll<SVGElement | HTMLElement>("[data-mark]")) {
+    const on = m.dataset.mark === key;
+    m.toggleAttribute("data-on", on);
+    found ||= on;
+  }
+  // 選んだ名前が図にないとき（選挙の移り変わりで、その党派のない回に動かしたとき）は、
+  // 全部を薄くせず、ないことを書く
+  const absent = key !== null && !found;
+  root.toggleAttribute("data-absent", absent);
+  const note = root.querySelector<HTMLElement>("[data-pick-absent]");
+  if (note) {
+    note.textContent = absent ? `選んだ「${key}」は、この回の一覧にありません` : "";
+    note.hidden = !absent;
+  }
 }
 
 export const pickedOf = (root: HTMLElement): string | null => root.dataset.picked ?? null;

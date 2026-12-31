@@ -247,7 +247,7 @@ button {
 [data-mark] {
   transition: opacity 0.2s ease;
 }
-[data-picked] [data-mark]:not([data-on]) {
+[data-picked]:not([data-absent]) [data-mark]:not([data-on]) {
   opacity: 0.16;
 }
 @media (scripting: none) {
