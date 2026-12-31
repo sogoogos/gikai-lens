@@ -19,6 +19,8 @@ import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { hasOrganization } from "../lib/organization-data.ts";
 import { urls } from "../lib/urls.ts";
+import { topWordYear } from "../lib/word-years.ts";
+import { kokkaiWords, wordPages } from "../lib/words.ts";
 
 const all = lensesFor(shugiin).find((l) => l.predicate === "all");
 if (!all) throw new Error("「すべて」レンズがない");
@@ -28,6 +30,11 @@ const dissolved = dissolutionOf(shugiin) !== null;
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 // 副題に政治資金とあるが、どの議員のページにもまだ政治資金を出していないあいだは、そう書く（#108）
 const fundsPending = ds.people.every((p) => fundsOf(p.id).kind === "pending");
+
+// 主役は1つだけ、大きく出す。言葉のデータがないあいだは、議席図を主役にする
+const wordYear = topWordYear(kokkaiWords?.years ?? []);
+const words = wordPages.find((p) => p.year === wordYear && !p.month);
+const mainScene: "words" | "seats" = words ? "words" : "seats";
 
 // 最近の変更（決定事項36）：新しい3日分の件数だけを出し、中身はページで読む
 const recent = (await allChangeDays()).slice(0, 3).map((d) => ({
@@ -94,93 +101,85 @@ const entrances: Entrance[] = [
   title={`${siteConfig.name}｜${siteConfig.tagline}`}
   description={`${siteConfig.name}は、日本の議員を議席図・選挙区・人物の各方向から眺められるサイトです。すべての値に出典があり、点数やランキングはつけません。`}
 >
-  <div class="container page">
-    <header class="hero">
-      <h1>
-        <span class="logo-text">{siteConfig.logoText}</span>
-        <span class="tagline">{siteConfig.name} — {siteConfig.tagline}</span>
-      </h1>
-      <p class="sub lead">
-        すべての値に出典があり、点数やランキングはつけません。自分で見て、自分で決めるための道具です。
-      </p>
-      {
-        fundsPending && (
-          <p class="small sub funds-note">
-            政治資金（資金管理団体の収支報告書）は準備中です（<a href={urls.about("data-sources")}>データの出典</a>）。
-          </p>
-        )
-      }
-    </header>
-
+  <div class="container intro">
+    <h1>
+      <span class="name">{siteConfig.name}</span>
+      <span>{siteConfig.tagline}</span>
+    </h1>
+    {
+      fundsPending && (
+        <p class="small sub funds-note">
+          政治資金（資金管理団体の収支報告書）は準備中です（<a href={urls.about("data-sources")}>データの出典</a>）。
+        </p>
+      )
+    }
     <DissolutionNotice chamber={shugiin} kind="mixed" />
+  </div>
 
-    <div class="windows">
-      <section class="card seats" aria-labelledby="h-seats">
-        <h2 id="h-seats">
-          議場
-          <span class="sub">
-            {shugiin.name}・{dissolved ? "解散したときの議員" : "現員"}<span class="num">{currentMembers(shugiin).length}</span>人
-          </span>
-        </h2>
-        <a class="preview" href={urls.chamber(shugiin)} aria-label={`${shugiin.name}の議席図を見る`}>
-          <svg viewBox="0 0 1000 520" aria-hidden="true">
-            {
-              view.seats.map((s) => (
-                <circle
-                  cx={s.x.toFixed(1)}
-                  cy={s.y.toFixed(1)}
-                  r={s.r.toFixed(1)}
-                  class={s.member ? `fill-${s.colorToken}` : "vacant"}
-                />
-              ))
-            }
-          </svg>
-        </a>
-        <div class="lenses">
-          <p class="small sub">条件を選ぶと、当てはまる議員の席だけが浮かび上がります。</p>
-          {
-            // 議員のデータがない院（参議院。#20）のレンズと、準備中のレンズ（世襲。決定事項28）は出さない
-            chambers.filter(hasMemberData).map((c) => (
-              <div class="lens-row">
-                <h3>{c.name}</h3>
-                <ul class="pills">
-                  {shownLensesFor(c)
-                    .filter((l) => l.slug)
-                    .map((l) => (
-                      <li>
-                        <a class="pill" href={urls.lens(c, l)} aria-label={`${c.name}：${l.label}`}>
-                          {l.label}
-                        </a>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
+  {words && <TopWords page={words} main={mainScene === "words"} />}
+
+  <section class:list={["scene", { main: mainScene === "seats" }]} aria-labelledby="h-seats">
+    <div class="inner">
+      <div class="text">
+        <h2 id="h-seats">{shugiin.name}の{currentMembers(shugiin).length}人を、<br />議席図で</h2>
+        <p>
+          条件を選ぶと、当てはまる議員の席だけが浮かび上がります。{dissolved && "図は、解散したときの議員です。"}
+        </p>
+        {
+          // 議員のデータがない院（参議院。#20）のレンズと、準備中のレンズ（世襲。決定事項28）は出さない
+          chambers.filter(hasMemberData).map((c) => (
+            <div class="lens-row">
+              <h3>{c.name}</h3>
+              <ul class="pills">
+                {shownLensesFor(c)
+                  .filter((l) => l.slug)
+                  .map((l) => (
+                    <li>
+                      <a class="pill" href={urls.lens(c, l)} aria-label={`${c.name}：${l.label}`}>
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
         <p class="go">
           {
             chambers.map((c) => (
-              <a class="btn" href={urls.chamber(c)}>
+              <a class:list={["btn", { "btn-primary": mainScene === "seats" && c.id === shugiin.id }]} href={urls.chamber(c)}>
                 {c.name}の議席を見る{!hasMemberData(c) && "（準備中）"}
               </a>
             ))
           }
         </p>
-      </section>
-      <TopWords />
+      </div>
+      <a class="figure preview" href={urls.chamber(shugiin)} aria-label={`${shugiin.name}の議席図を見る`}>
+        <svg viewBox="0 0 1000 520" aria-hidden="true">
+          {
+            view.seats.map((s) => (
+              <circle
+                cx={s.x.toFixed(1)}
+                cy={s.y.toFixed(1)}
+                r={s.r.toFixed(1)}
+                class={s.member ? `fill-${s.colorToken}` : "vacant"}
+              />
+            ))
+          }
+        </svg>
+      </a>
     </div>
+  </section>
 
+  <div class="container page">
     <section aria-labelledby="h-entrances">
-      <h2 id="h-entrances" class="visually-hidden">ほかの入口</h2>
+      <h2 id="h-entrances" class="section-title">ほかの見方</h2>
       <ul class="entrances">
         {
           entrances.map((e) => (
             <li>
-              <a class="card entrance" href={e.href}>
-                <span class="e-title">{e.title}</span>
-                <span class="small sub">{e.text}</span>
-              </a>
+              <a href={e.href}>{e.title}</a>
+              <span class="small sub">{e.text}</span>
             </li>
           ))
         }
@@ -255,70 +254,92 @@ const entrances: Entrance[] = [
     gap: 24px;
     padding-top: 24px;
   }
-  .hero h1 {
+  .intro {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .intro h1 {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 18px;
-  }
-  .logo-text {
-    font-family: var(--font-logo);
-    font-size: 40px;
-    letter-spacing: 0.04em;
-  }
-  .tagline {
-    font-size: 17px;
+    gap: 0 14px;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--text-sub);
   }
-  .lead {
-    margin-top: 6px;
+  .intro .name {
+    font-weight: 700;
+    color: var(--text);
   }
   .funds-note {
     margin: 8px 0 0;
   }
-  /* 議席図と言葉の図を、同じ作りの2枚の窓として並べる */
-  .windows {
-    display: grid;
-    gap: 16px;
-  }
-  .windows > :global(.card) {
+  /* 図と言葉の1組。main は、画面の幅いっぱいの面に大きく出す（ページに1つだけ） */
+  :global(.scene .inner) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-content: space-between;
+    gap: 24px;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 28px var(--gutter);
+  }
+  :global(.scene .text) {
+    display: grid;
+    align-content: center;
     gap: 14px;
   }
-  .windows :global(.go) {
+  :global(.scene .text p) {
+    margin: 0;
+    max-width: 30em;
+  }
+  :global(.scene h2) {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  :global(.scene .go) {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .windows :global(h2) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0 12px;
-    font-size: 20px;
+  :global(.scene.main) {
+    background: #eaf1ee;
   }
-  .windows :global(h2 .sub) {
-    font-size: 14px;
-    font-weight: 400;
+  :global(.scene.main h2) {
+    font-size: 34px;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
   }
-  .windows :global(p) {
-    margin: 0;
+  /* 狭い画面では、見出し・図・説明の順にする */
+  @media (max-width: 899px) {
+    :global(.scene:not(.main) .text) {
+      display: contents;
+    }
+    :global(.scene:not(.main) .inner) {
+      gap: 14px;
+    }
+    :global(.scene:not(.main) .text > *) {
+      order: 2;
+    }
+    :global(.scene:not(.main) .text > h2) {
+      order: 0;
+    }
+    :global(.scene:not(.main) .figure) {
+      order: 1;
+    }
   }
   @media (min-width: 900px) {
-    .windows:has(> :global(.top-words)) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+    :global(.scene .inner) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 56px;
+      padding-top: 48px;
+      padding-bottom: 32px;
     }
-    /* 言葉のデータがないあいだは、議場のカードの中を2列にする */
-    .windows:not(:has(> :global(.top-words))) .seats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 40px;
+    :global(.scene.main .inner) {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      padding-top: 40px;
+      padding-bottom: 48px;
     }
-    .windows:not(:has(> :global(.top-words))) :is(h2, .go) {
-      grid-column: 1 / -1;
+    :global(.scene.main h2) {
+      font-size: 46px;
     }
   }
   .preview {
@@ -327,9 +348,7 @@ const entrances: Entrance[] = [
   .preview svg {
     display: block;
     width: 100%;
-    max-width: 720px;
     height: auto;
-    margin: 0 auto;
   }
   .preview circle {
     stroke: var(--line);
@@ -340,40 +359,8 @@ const entrances: Entrance[] = [
     stroke: var(--vacant-line);
     stroke-width: 1.4;
   }
-  .lenses {
-    display: grid;
-    gap: 14px;
-  }
   .lens-row h3 {
     font-size: 14px;
-  }
-  .entrances {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  @media (min-width: 900px) {
-    .entrances {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .entrance {
-    display: grid;
-    align-content: start;
-    gap: 4px;
-    height: 100%;
-    text-decoration: none;
-    color: var(--text);
-  }
-  a.entrance:hover {
-    border-color: var(--text-sub);
-  }
-  .e-title {
-    font-weight: 700;
-    font-size: 17px;
   }
   .pills {
     display: flex;
@@ -387,7 +374,37 @@ const entrances: Entrance[] = [
     min-height: 36px;
     text-decoration: none;
     color: var(--link);
+    background: var(--bg);
     font-size: 13px;
+  }
+  .section-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .entrances {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 900px) {
+    .entrances {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 32px;
+    }
+  }
+  .entrances li {
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .entrances a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 17px;
+    font-weight: 700;
   }
   .principles {
     margin: 0 0 12px;

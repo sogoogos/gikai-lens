@@ -1,48 +1,52 @@
 ---
 /**
  * トップページの「国会で出た言葉」（決定事項78⑨）。1年分の図を出し、言葉を押すと、その年のページで発言の数が出る。
- * 図は読み上げの対象にせず、下のリンクから同じ言葉の一覧へ行けるようにする。データがないあいだは何も出さない
+ * 図は読み上げの対象にせず、下のリンクから同じ言葉の一覧へ行けるようにする。並べ方（.scene）は、議席図と共通で、トップページに書いてある
  */
 import { formatNumber } from "../lib/format.ts";
 import { lensCloud } from "../lib/word-cloud.ts";
-import { topWordYear } from "../lib/word-years.ts";
-import { FIELD_COLOR, kokkaiWords, wordPages, wordPageUrl, wordRows } from "../lib/words.ts";
+import { FIELD_COLOR, type WordPageView, wordPageUrl, wordRows } from "../lib/words.ts";
 
-const year = topWordYear(kokkaiWords?.years ?? []);
-const page = wordPages.find((p) => p.year === year && !p.month);
-const rows = page
-  ? wordRows(page).sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1))
-  : [];
+interface Props {
+  page: WordPageView;
+  /** トップの主役として、大きく出す */
+  main: boolean;
+}
+const { page, main } = Astro.props;
+const rows = wordRows(page).sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1));
 // 言葉を詰めこまず、読める大きさで出す（全部の言葉は、行き先のページにある）
 const views = [
   {
     kind: "wide",
-    d: 500,
-    items: lensCloud(rows.slice(0, 40), { diameter: 500, min: 14, max: 62, gap: 8 }),
+    d: 620,
+    items: lensCloud(rows.slice(0, 44), { diameter: 620, min: 16, max: 84, gap: 10 }),
   },
   {
     kind: "phone",
-    d: 324,
-    items: lensCloud(rows.slice(0, 24), { diameter: 324, min: 12.5, max: 46, gap: 6 }),
+    d: 358,
+    items: lensCloud(rows.slice(0, 24), { diameter: 358, min: 13.5, max: 54, gap: 6 }),
   },
   {
-    kind: "small",
-    d: 254,
-    items: lensCloud(rows.slice(0, 18), { diameter: 254, min: 12, max: 38, gap: 5 }),
+    kind: "tiny",
+    d: 288,
+    items: lensCloud(rows.slice(0, 19), { diameter: 288, min: 12.5, max: 44, gap: 5 }),
   },
 ];
 ---
 
-{
-  page && (
-    <section class="card top-words" aria-labelledby="h-words">
-      <h2 id="h-words">
-        国会で出た言葉
-        <span class="sub">{page.label}</span>
-      </h2>
+<section class:list={["scene", { main }]} aria-labelledby="h-words" data-top-words>
+  <div class="inner">
+    <div class="text">
+      <h2 id="h-words">{page.label}、<br />国会で出た言葉</h2>
+      <p>
+        会議録の{formatNumber(page.period.speeches)}件の発言から、ほかの月より多く出た言葉を集めました。
+      </p>
+      <p class="go"><a class:list={["btn", { "btn-primary": main }]} href={wordPageUrl(page)}>{page.label}の言葉を見る</a></p>
+      <p class="small sub">字の大きさは発言の数で、賛成・反対や重要さを表すものではありません。</p>
+    </div>
+    <div class="figure">
       {views.map(({ kind, d, items }) => (
         <svg class={kind} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
-          <circle cx={d / 2} cy={d / 2} r={d / 2} />
           {items.map(({ item, x, y, size }) => (
             <a href={wordPageUrl(page)} tabindex="-1" data-word={item.word}>
               <text x={x} y={y} font-size={size.toFixed(1)} fill={FIELD_COLOR[item.field]}>{item.word}</text>
@@ -50,19 +54,15 @@ const views = [
           ))}
         </svg>
       ))}
-      <p class="small sub">
-        会議録の{formatNumber(page.period.speeches)}件の発言から、ほかの月より多く出た言葉を集めました。字の大きさは発言の数で、賛成・反対や重要さを表すものではありません。
-      </p>
-      <p class="go"><a class="btn" href={wordPageUrl(page)}>{page.label}の言葉を見る</a></p>
-    </section>
-  )
-}
+    </div>
+  </div>
+</section>
 
 <script>
   import { handOffWord } from "../lib/client/handoff.ts";
 
   // 押した言葉を、URL に入れずに次のページへ渡す（別のタブで開くときは渡さない）
-  document.querySelector(".top-words")?.addEventListener("click", (e) => {
+  document.querySelector("[data-top-words]")?.addEventListener("click", (e) => {
     const ev = e as MouseEvent;
     const word = (ev.target as Element).closest<SVGAElement>("a[data-word]")?.dataset.word;
     if (word && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) handOffWord(word);
@@ -74,9 +74,11 @@ const views = [
     display: block;
     width: 100%;
     height: auto;
-  }
-  circle {
-    fill: #f1f6f4;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px #c9dcd4,
+      0 10px 40px rgb(47 88 74 / 0.13);
   }
   text {
     text-anchor: middle;
@@ -86,7 +88,7 @@ const views = [
     text-decoration: none;
   }
   .phone,
-  svg.small {
+  .tiny {
     display: none;
   }
   @media (max-width: 599px) {
@@ -101,7 +103,7 @@ const views = [
     .phone {
       display: none;
     }
-    svg.small {
+    .tiny {
       display: block;
     }
   }
