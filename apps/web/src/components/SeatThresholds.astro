@@ -234,10 +234,10 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 0 12px;
   }
-  /* スマホでは2列にして、選んだ結果が近くに見えるようにする */
+  /* スマホでは、入る幅なら2列にして、選んだ結果が近くに見えるようにする */
   @media (max-width: 599px) {
     .choices {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
   }
   .choices label {
