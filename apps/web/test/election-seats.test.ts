@@ -14,6 +14,26 @@ beforeAll(async () => {
 });
 
 describe("総選挙の当選者の議席図", () => {
+  it("画像に並べる回は、古い順で、席の数が当選者の数と合う。半数だけを選ぶ通常選挙は並べない", () => {
+    for (const chamber of data.chambers) {
+      const rounds = elections.timelineOf(chamber);
+      const own = elections.electionsOf(chamber);
+      if (own.some((e) => e.kind !== "general")) {
+        expect(rounds).toEqual([]);
+        continue;
+      }
+      if (rounds.length === 0) continue;
+      const past = elections.pastRoundsOf(chamber)?.rounds ?? [];
+      expect(rounds.map((r) => r.year)).toEqual(
+        [...past, ...own].map((e) => e.date.slice(0, 4)).sort(),
+      );
+      expect(rounds.map((r) => r.blocks.reduce((n, [count]) => n + count, 0))).toEqual([
+        ...past.map((r) => r.total),
+        ...own.map((e) => elections.electionView(chamber, e).total.total),
+      ]);
+    }
+  });
+
   it("当選者の数だけの席を、党派の並びの順に左から割り当てる", () => {
     const seats = electionSeats([
       [300, "c1"],

@@ -6,8 +6,7 @@
  */
 import type { Citations } from "../lib/citations.ts";
 import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
-import type { ElectionView } from "../lib/elections.ts";
-import { type PastRound, shortName } from "../lib/elections.ts";
+import { type ElectionView, electedBlocks, type PastRound, shortName } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
 import { preliminaryLabel } from "../lib/preliminary.ts";
 import { VIEW } from "../lib/seat-view.ts";
@@ -52,7 +51,7 @@ const newer = views.map((v, i) => {
     date: formatDate(v.election.date),
     total: v.total.total,
     parties,
-    blocks: parties.map((p): SeatBlock => [p.n, p.color]),
+    blocks: electedBlocks(v),
     sourceId: seatSourceIds[i] ?? null,
   };
 });

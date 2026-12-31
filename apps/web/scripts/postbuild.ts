@@ -30,6 +30,9 @@ const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasIma
 const { wrapImageLine, wrapImageName } = await import("../src/lib/image-lines.ts");
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { pageImages } = await import("../src/lib/page-images.ts");
+const { electionSeats } = await import("../src/lib/election-seats.ts");
+const { timelineOf } = await import("../src/lib/elections.ts");
+const { VIEW } = await import("../src/lib/seat-view.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
@@ -165,13 +168,18 @@ function seatChartImage(view: ReturnType<typeof buildChamberView>, width: number
       return `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" fill="${fill}"${stroke}/>`;
     })
     .join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520">${circles}</svg>`;
+  return svgImage(circles, VIEW, width);
+}
+
+/** SVG の中身を、画像に置く絵にする */
+function svgImage(content: string, box: { width: number; height: number }, width: number): El {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.width} ${box.height}">${content}</svg>`;
   return {
     type: "img",
     props: {
       src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
       width,
-      height: Math.round((width * 520) / 1000),
+      height: Math.round((width * box.height) / box.width),
       style: {},
     },
   };
@@ -576,20 +584,182 @@ for (const prefecture of data.ds.prefectures) {
   });
 }
 
-// 政治資金のまとめ（金額は載せない。画像だけが広まると、何の合計かが伝わらないため）
+/** 縦に真ん中でそろえて並べる */
+const column = (gap: number, ...children: Child[]) =>
+  h(
+    "div",
+    {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap,
+    },
+    ...children,
+  );
+
+/** 絵の下に、2行の見出しと1行の説明を書く画像 */
+function artImage(art: El, name: readonly string[], line: string): El {
+  return centeredFrame(
+    h(
+      "div",
+      { display: "flex", flex: 1, justifyContent: "center" },
+      column(
+        12,
+        art,
+        column(
+          0,
+          ...name.map((x) =>
+            h("div", { fontSize: fitSize(52, name, SQUARE), fontWeight: 700, lineHeight: 1.3 }, x),
+          ),
+        ),
+        h("div", { fontSize: 32, color: C.sub, lineHeight: 1.3 }, line),
+      ),
+    ),
+  );
+}
+
+/** 議席の形だけを、サイトの色1色で描く（党派の色は使わない） */
+function plainChamber(chamber: Parameters<typeof data.dissolutionOf>[0], width: number): El {
+  const all = lensesFor(chamber).find((l) => l.predicate === "all");
+  if (!all) throw new Error("「すべて」レンズがない");
+  const circles = buildChamberView(chamber, all)
+    .seats.map(
+      (s) =>
+        `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" fill="#a9cdbf"/>`,
+    )
+    .join("");
+  return svgImage(circles, VIEW, width);
+}
+
+const REPORT_ICON = `<g fill="none" stroke="${C.link}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7" fill="#e7f2ee"/><path d="M16 16l5 5M10.5 7.2v4M10.5 13.8v.1"/></g>`;
+
+/** 選挙の回ごとの当選者の議席図を、古い順に小さく並べる（席の並びと色は、ページの議席図と同じ） */
+function timelineImage(name: string, rounds: ReturnType<typeof timelineOf>): El {
+  // 3行までに分ける。真ん中の正方形に収まるように、1行の数で大きさを決める
+  const rows = Math.min(3, Math.ceil(rounds.length / 5));
+  const per = Math.ceil(rounds.length / rows);
+  const width = Math.min(rows === 1 ? 200 : 118, Math.floor((SQUARE - 10 * (per - 1)) / per));
+  const lines: (typeof rounds)[] = [];
+  for (let i = 0; i < rows; i++) {
+    const used = lines.reduce((n, l) => n + l.length, 0);
+    lines.push(rounds.slice(used, used + Math.ceil((rounds.length - used) / (rows - i))));
+  }
+  return centeredFrame(
+    h(
+      "div",
+      { display: "flex", flex: 1, justifyContent: "center" },
+      column(
+        6,
+        h("div", { fontSize: fitSize(44, [name], SQUARE), fontWeight: 700, lineHeight: 1.3 }, name),
+        ...lines.map((line) =>
+          h(
+            "div",
+            { display: "flex", gap: 10 },
+            ...line.map((r) =>
+              column(
+                0,
+                svgImage(
+                  electionSeats(r.blocks)
+                    .map(
+                      (s) =>
+                        `<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${PALETTE[s.color].fill}"/>`,
+                    )
+                    .join(""),
+                  VIEW,
+                  width,
+                ),
+                h("div", { fontSize: MIN_IMAGE_TEXT, color: C.sub, lineHeight: 1.15 }, r.year),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** 政治団体のお金の出入りの略図。箱の大きさは金額を表さない（どれも同じ大きさにする） */
+function fundsImage(args: { kicker: string; count: string; note: string }): El {
+  const box = (text: string, background: string) =>
+    h(
+      "div",
+      {
+        display: "flex",
+        justifyContent: "center",
+        width: 172,
+        padding: "8px 0",
+        borderRadius: 14,
+        background,
+        fontSize: MIN_IMAGE_TEXT,
+        lineHeight: 1.25,
+      },
+      text,
+    );
+  const arrow = svgImage(
+    `<path d="M8 12l18 18-18 18" fill="none" stroke="${C.accent}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    { width: 36, height: 60 },
+    36,
+  );
+  const [carried, income, spent] = ["#eceff3", "#dbe4f1", "#f3e6d4"];
+  return centeredFrame(
+    h(
+      "div",
+      { display: "flex", flex: 1, justifyContent: "center" },
+      column(
+        12,
+        column(
+          0,
+          h("div", { fontSize: 54, fontWeight: 700, lineHeight: 1.3 }, "収入と支出"),
+          h(
+            "div",
+            { fontSize: fitSize(32, [args.kicker], SQUARE), color: C.sub, lineHeight: 1.3 },
+            args.kicker,
+          ),
+        ),
+        h(
+          "div",
+          { display: "flex", alignItems: "center", gap: 8 },
+          column(8, box("前年から", carried), box("寄附", income), box("事業", income)),
+          arrow,
+          h(
+            "div",
+            {
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 144,
+              height: 144,
+              borderRadius: 999,
+              border: `3px solid ${C.accent}`,
+              background: "#e7f2ee",
+              fontSize: 32,
+              fontWeight: 700,
+              lineHeight: 1.3,
+            },
+            h("div", {}, args.count),
+            h("div", {}, "団体"),
+          ),
+          arrow,
+          column(8, box("経常経費", spent), box("政治活動費", spent), box("翌年へ", carried)),
+        ),
+        h("div", { fontSize: 32, color: C.sub, lineHeight: 1.3 }, args.note),
+      ),
+    ),
+  );
+}
+
+// 政治資金のまとめ（金額も割合も載せない。画像だけが広まると、何の合計かが伝わらないため）
 for (const chamber of data.chambers) {
   const overview = data.fundsOverviewOf(chamber);
   if (chamber.assemblyId !== "kokkai" || !chamber.slug || !overview) continue;
-  const line = `${fundsYearLabel(overview.year)}・${formatNumber(overview.included)}団体の収支報告書`;
   jobs.push({
     file: urls.ogFunds(chamber).slice(1),
-    element: titleImage({
+    element: fundsImage({
       kicker: `${data.dissolutionOf(chamber) ? "解散したときの" : ""}${chamber.name}議員の資金管理団体`,
-      name: "収入と支出",
-      nameSize: 96,
-      lines: [line],
-      lineSize: fitSize(40, [line], SQUARE),
-      note: "金額は、ページに出典つきで掲載",
+      count: formatNumber(overview.included),
+      note: `${fundsYearLabel(overview.year)}の収支報告書から`,
     }),
   });
 }
@@ -636,6 +806,24 @@ for (const chamber of data.chambers) {
 
 // 一覧・選挙の結果・そのほかの決まったページ
 for (const p of pageImages) {
+  if (p.art) {
+    const names = p.nameLines ?? [p.name];
+    const chamber = data.chambers.find((c) => c.slug && urls.elections(c) === p.path);
+    jobs.push({
+      file: p.file.slice(1),
+      element:
+        p.art === "timeline" && chamber
+          ? timelineImage(p.name, timelineOf(chamber))
+          : artImage(
+              p.art === "report"
+                ? svgImage(REPORT_ICON, { width: 24, height: 24 }, 140)
+                : plainChamber(data.shugiin, 350),
+              names,
+              p.line,
+            ),
+    });
+    continue;
+  }
   const lines = wrapImageLine(p.line, 15);
   const tall = lines.length > 1 && (p.nameLines?.length ?? 1) > 1;
   jobs.push({
