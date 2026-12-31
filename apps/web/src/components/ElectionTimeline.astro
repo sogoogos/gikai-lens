@@ -240,6 +240,10 @@ const data = rounds.map((r, i) => ({
     });
     // ページを離れるときに止める（「戻る」で戻ったときに、押していないのに動き続けないように）
     window.addEventListener("pagehide", stop);
+    // 「共有」を押したら止める（うしろで回が進むと、画像と図の回がずれ、閉じたときに戻る先のボタンも隠れてしまう）
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("[data-section-share]")) stop();
+    });
     // 回ごとの共有のリンク（?kai=49）で来たときは、その回を出す
     const asked = rounds.findIndex((r) => r.kai === new URLSearchParams(location.search).get("kai"));
     show(asked < 0 ? last : asked);

@@ -9,6 +9,7 @@ import {
   type Frame,
   frame,
   h,
+  halfNote,
   INNER,
   legend,
   type SectionImage,
@@ -38,6 +39,7 @@ import { electionShares } from "./section-share.ts";
 import { STATUS_LABELS, statusShares } from "./status-breakdown.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 import { turnoutLine } from "./turnout-line.ts";
+import { votingAgeChange } from "./voting-age.ts";
 
 export function electionSectionImages(chamber: Chamber): SectionImage[] {
   const shares = electionShares(chamber);
@@ -202,6 +204,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
         ]),
       ],
       notes: [
+        halfNote(chamber),
         preliminary,
         "棒は、すべての回で1人あたり同じ長さです。党派は、その回の当選者の多い順に左から並べています。",
       ],
@@ -245,6 +248,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       }),
     ],
     notes: [
+      halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その回の資料にその名前がないことを表します。",
     ],
@@ -328,7 +332,11 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           })),
         }),
       ],
-      notes: [preliminary, "％は、当選者に占める割合です。棒は、すべて1人あたり同じ長さです。"],
+      notes: [
+        halfNote(chamber),
+        preliminary,
+        "％は、当選者に占める割合です。棒は、すべて1人あたり同じ長さです。",
+      ],
       source: sourceLine(seatSources),
     });
   }
@@ -336,6 +344,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   // 投票率
   const turnouts = elections.map((e) => turnoutOf(e));
   const known = turnouts.filter((t) => t !== null);
+  const ageChange = votingAgeChange(elections.filter((_, i) => turnouts[i]));
   if (shares.turnout && known[0]) {
     const H = 520;
     const box = { left: 110, right: INNER - 50, top: 30, bottom: H - 90 };
@@ -426,6 +435,8 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           }),
         ),
         "投票者数÷当日の有権者数です。在外投票を含みます。",
+        ageChange &&
+          `${shortName(ageChange)}から、選挙権の年齢が20歳以上から18歳以上になりました（総務省の資料。名前と取得日は、下のページにあります）。`,
       ],
       source: sourceLine(known.map((t) => t.sourceId)),
     });

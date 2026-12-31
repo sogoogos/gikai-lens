@@ -8,6 +8,7 @@ import {
   type Frame,
   frame,
   h,
+  halfNote,
   INNER,
   legend,
   type SectionImage,
@@ -131,6 +132,7 @@ export function roundSectionImages(chamber: Chamber, election: Election): Sectio
         ]),
       ],
       notes: [
+        halfNote(chamber),
         preliminary,
         "帯の長さは、1人あたり同じです。党派は、当選者の多い順に左から並べています。左右の位置や色に政治的な意味はありません。",
       ],
@@ -197,6 +199,7 @@ export function roundSectionImages(chamber: Chamber, election: Election): Sectio
       }),
     ],
     notes: [
+      halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その区分の資料にその名前がないことを表します。",
       concurrent.length > 0 &&

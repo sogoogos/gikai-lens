@@ -5,7 +5,7 @@
  * - 数・並び・色はページと同じにする。増減や順位は書かない
  * - 幅は 1200px、高さは中身に合わせる（スマホで1枚の画像として開いて読む大きさ）
  */
-import type { ColorToken } from "@gikai-lens/schema";
+import type { Chamber, ColorToken } from "@gikai-lens/schema";
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample, resolveSource } from "./data.ts";
 import { formatDate, formatNumber } from "./format.ts";
@@ -105,8 +105,8 @@ export function frame(f: Frame): El {
     ),
     column(
       6,
-      h({ fontSize: 52, fontWeight: 700, lineHeight: 1.3 }, f.title),
-      h({ fontSize: 32, color: C.sub, lineHeight: 1.4 }, f.lead),
+      h({ width: INNER, fontSize: 52, fontWeight: 700, lineHeight: 1.3 }, f.title),
+      h({ width: INNER, fontSize: 30, color: C.sub, lineHeight: 1.4 }, f.lead),
     ),
     ...f.body,
     h(
@@ -116,7 +116,7 @@ export function frame(f: Frame): El {
         gap: 6,
         paddingTop: 22,
         borderTop: `2px solid ${C.border}`,
-        fontSize: 24,
+        fontSize: 28,
         lineHeight: 1.5,
         color: C.sub,
       },
@@ -216,14 +216,23 @@ export function table(o: {
 
 export const year = (iso: string) => iso.slice(0, 4);
 
+/** 加工したことも書く（PDL1.0。docs/data-sources.md の「出典の示し方」） */
+const MADE = "この情報をもとに議会レンズが整形・抽出して作成";
+
 /** 出典の行。資料が1つなら名前と取得日、いくつもあれば件数（資料ごとの名前と取得日はリンク先で読める） */
 export function sourceLine(ids: readonly string[]): string {
   const sources = [...new Set(ids)].map(resolveSource);
   const [only] = sources;
   if (only && sources.length === 1)
-    return `出典：${only.publisher}「${only.title}」（${formatDate(only.retrievedAt)}取得）`;
-  return `出典：${[...new Set(sources.map((s) => s.publisher))].join("・")}の資料${sources.length}件（それぞれの名前と取得日は、下のページにあります）`;
+    return `出典：${only.publisher}「${only.title}」（${formatDate(only.retrievedAt)}取得）。${MADE}`;
+  return `出典：${[...new Set(sources.map((s) => s.publisher))].join("・")}の資料${sources.length}件（それぞれの名前と取得日は、下のページにあります）。${MADE}`;
 }
+
+/** 参議院の当選者の数に付ける断り（ページの「この結果の見方」と同じ文） */
+export const halfNote = (chamber: Chamber): string | null =>
+  chamber.slug === "sangiin"
+    ? "参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。"
+    : null;
 
 export interface SectionImage {
   file: string;
