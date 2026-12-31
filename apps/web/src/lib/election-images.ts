@@ -11,6 +11,7 @@ import {
   h,
   halfNote,
   INNER,
+  labelNotes,
   legend,
   type SectionImage,
   sourceLine,
@@ -121,6 +122,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
               { round: /第\d+回/.exec(r.name)?.[0] ?? r.name, source: resolveSource(r.sourceId) },
             ])
           : null,
+        i >= (past?.rounds.length ?? 0) && labelNotes(r.parties.map((p) => p.name)),
         "選挙の時点の当選者を、1人1席で表した模式図です。席の位置は実際の座席と違い、左右の位置や色に政治的な意味はありません。",
       ],
       source: sourceLine(r.sourceId ? [r.sourceId] : []),
@@ -213,6 +215,10 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   }
 
   // 党派別の当選者数の表
+  // 縦に長くなりすぎないように、当選者のいた党派だけにする（ほかの党派はページの表にある）
+  const seated = partiesAcross(views).filter((p) =>
+    views.some((v) => (v.rows.find((r) => r.party === p)?.elected?.total ?? 0) > 0),
+  );
   add(shares.table, {
     title: `${chamber.name}の党派別の当選者数`,
     lead: `${span}・${views.length}回の${kindName}`,
@@ -224,21 +230,16 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           ...elections.map((e) => ({ text: shortName(e), sub: `${year(e.date)}年`, bold: true })),
         ],
         rows: [
-          ...partiesAcross(views)
-            // 縦に長くなりすぎないように、当選者のいた党派だけにする（ほかの党派はページの表にある）
-            .filter((p) =>
-              views.some((v) => (v.rows.find((r) => r.party === p)?.elected?.total ?? 0) > 0),
-            )
-            .map((p) => ({
-              label: { text: p },
-              color: colors.get(p) ?? ("neutral" as const),
-              cells: views.map((v): Cell => {
-                const row = v.rows.find((r) => r.party === p);
-                return {
-                  text: !row ? "—" : row.elected ? formatNumber(row.elected.total) : "データなし",
-                };
-              }),
-            })),
+          ...seated.map((p) => ({
+            label: { text: p },
+            color: colors.get(p) ?? ("neutral" as const),
+            cells: views.map((v): Cell => {
+              const row = v.rows.find((r) => r.party === p);
+              return {
+                text: !row ? "—" : row.elected ? formatNumber(row.elected.total) : "データなし",
+              };
+            }),
+          })),
           {
             label: { text: "計" },
             total: true,
@@ -251,6 +252,8 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その回の資料にその名前がないことを表します。",
+      `党派は、${views.length}回の当選者の合計が多い順です（同じ数なら五十音順）。`,
+      labelNotes(seated),
     ],
     source: sourceLine(seatSources),
   });
@@ -297,6 +300,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       ],
       notes: [
         "「—」は、その回にその名前の当選者がいないことを表します。同じ名前の行でも、同じ団体とは限りません。",
+        `党派は、${past.rounds.length}回の当選者の合計が多い順です（同じ数なら五十音順）。`,
         "第41回からは小選挙区と比例代表による選挙で、それより前とは選び方が違います。",
       ],
       source: sourceLine([past.sourceId]),

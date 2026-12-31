@@ -10,6 +10,7 @@ import {
   h,
   halfNote,
   INNER,
+  labelNotes,
   legend,
   type SectionImage,
   sourceLine,
@@ -24,6 +25,8 @@ import { roundShares } from "./section-share.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 
 const votes = (n: number) => new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
+
+const ORDER = "党派は、当選者の多い順です（同じ数なら五十音順）。";
 
 /** 数を大きく並べた行（女性・新人・前職・元職など） */
 const facts = (items: [label: string, value: string, sub?: string][]) =>
@@ -135,6 +138,7 @@ export function roundSectionImages(chamber: Chamber, election: Election): Sectio
         halfNote(chamber),
         preliminary,
         "帯の長さは、1人あたり同じです。党派は、当選者の多い順に左から並べています。左右の位置や色に政治的な意味はありません。",
+        labelNotes(seated.map((p) => p.name)),
       ],
       source: sourceLine(seatSources),
     });
@@ -202,6 +206,8 @@ export function roundSectionImages(chamber: Chamber, election: Election): Sectio
       halfNote(chamber),
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その区分の資料にその名前がないことを表します。",
+      ORDER,
+      labelNotes(seated.map((p) => p.name)),
       concurrent.length > 0 &&
         `このほか、同時に行われた補欠選挙で${concurrent.join("、")}が当選しました（表の人数には含めていません）。`,
     ],
@@ -238,6 +244,8 @@ export function roundSectionImages(chamber: Chamber, election: Election): Sectio
     notes: [
       preliminaryNote("得票数", voteSources.map(resolveSource)),
       "「—」は、その区分の資料にその名前がないことを表します。",
+      `${ORDER}得票数の順ではありません。`,
+      labelNotes(view.rows.map((r) => r.party)),
       results.some((r) => r.votes.value !== null && !Number.isInteger(r.votes.value)) &&
         "小数点以下の数は、どの候補者の票か決められない票を、得票数に応じて分けたことによるものです。",
     ],

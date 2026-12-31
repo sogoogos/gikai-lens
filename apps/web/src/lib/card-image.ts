@@ -8,6 +8,7 @@
 import type { Chamber, ColorToken } from "@gikai-lens/schema";
 import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample, resolveSource } from "./data.ts";
+import { LABEL_NOTES } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { PALETTE } from "./palette.ts";
 
@@ -87,7 +88,7 @@ export function frame(f: Frame): El {
       color: C.text,
     },
     h(
-      { alignItems: "center", justifyContent: "space-between" },
+      { width: INNER, alignItems: "center", justifyContent: "space-between" },
       h({ fontFamily: "@logo", fontSize: 34, fontWeight: 700 }, siteConfig.logoText),
       isSample &&
         h(
@@ -233,6 +234,13 @@ export const halfNote = (chamber: Chamber): string | null =>
   chamber.slug === "sangiin"
     ? "参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。"
     : null;
+
+/** 画像に出る党派の名前のうち、資料の区分の名前（無所属・諸派など）の説明。ページの「この結果の見方」と同じ文 */
+export const labelNotes = (names: readonly string[]): string | null =>
+  Object.entries(LABEL_NOTES)
+    .filter(([label]) => names.includes(label))
+    .map(([label, { text }]) => `${label}：${text}`)
+    .join("") || null;
 
 export interface SectionImage {
   file: string;

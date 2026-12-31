@@ -109,7 +109,9 @@ function image(view: PopulationView): SectionImage | null {
       notes: [
         `人口は、${formatDate(ds.population.asOf)}現在の日本人のうち、${chamber.name}議員に立候補できる${minAge}歳以上の人です。割合の違いは、評価を表すものではありません。`,
         view.pending === 0 &&
-          `年代の割合は、年代の分かる議員${ages.known}人の中での割合です（${formatDate(refDate)}時点の年齢）。${left.length > 0 ? `${left.join("と、")}は入れていません。` : ""}`,
+          `年代の割合は、年代の分かる議員${ages.known}人の中での割合です（${formatDate(refDate)}時点の年齢）。${left.length > 0 ? `${left.join("と、")}は入れていません。` : ""}生年月日の出典は、それぞれの議員のページにあります。`,
+        women &&
+          `女性の議員の人数は、${chamber.name}が公表する会派別の人数の合計です${women.note ? `（${women.note}）` : ""}。`,
       ],
       source: `人口の割合は、${source.publisher}「${source.title}」（${formatDate(source.retrievedAt)}取得）を加工して作成しました。議員の人数の出典：${[...new Set(sources.map((s) => s.publisher))].join("・")}（それぞれの名前と取得日は、下のページにあります）`,
     }),

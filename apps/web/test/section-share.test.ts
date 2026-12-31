@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
 const { chambers } = await import("../src/lib/data.ts");
-const { electionsOf, electionView, hasTimeline, pastRoundsOf } = await import(
+const { electionsOf, electionView, hasTimeline, LABEL_NOTES, pastRoundsOf } = await import(
   "../src/lib/elections.ts"
 );
 const { electionSectionImages } = await import("../src/lib/election-images.ts");
@@ -131,6 +131,17 @@ describe("ほかのページの図・表ごとの共有（決定事項82）", ()
         expect(textOf(element).includes("参議院全体の議席の構成ではありません"), file).toBe(
           c.slug === "sangiin",
         );
+  });
+
+  it("無所属・諸派などの区分の名前が出る表の画像には、その説明を書く", () => {
+    for (const [c, e] of rounds)
+      for (const { file, element } of roundSectionImages(c, e).slice(1, 3)) {
+        const text = textOf(element);
+        for (const [label, note] of Object.entries(LABEL_NOTES))
+          expect(text.includes(`${label}：${note.text}`), `${file} ${label}`).toBe(
+            text.replaceAll(`${label}：`, "").includes(label),
+          );
+      }
   });
 
   it("人口の画像には、加工して作成したことを書く（出典の決まり）", () => {

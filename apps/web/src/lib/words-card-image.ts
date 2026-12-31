@@ -24,7 +24,7 @@ function image(page: WordPageView, sourceId: string): SectionImage {
     file: share.image.slice(1),
     element: frame({
       title: `国会で出た言葉 ${page.label}`,
-      lead: `${formatNumber(page.period.meetings)}の会議・${formatNumber(page.period.speeches)}件の発言のうち、ほかの月より多く出た言葉`,
+      lead: `${formatNumber(page.period.meetings)}の会議・${formatNumber(page.period.speeches)}件の発言から、ほかの月より多く出た言葉${page.month ? "" : "を1年分"}`,
       path: share.path,
       body: [
         h(
