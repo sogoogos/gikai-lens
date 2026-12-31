@@ -71,8 +71,10 @@ export function seatThresholds(total: number, isShugiin: boolean): SeatThreshold
   ];
 }
 
-/** 選んだ会派の合計と、基準との差の文（色や良し悪しの言葉は使わず、多い・少ないを同じ形で書く） */
+/** 選んだ会派の合計と、基準との差の文（色や良し悪しの言葉は使わない） */
 export function gapText(sum: number, seats: number): string {
-  if (sum === seats) return `${seats}と同じ`;
-  return sum < seats ? `${seats}より${seats - sum}少ない` : `${seats}より${sum - seats}多い`;
+  if (sum === seats) return `必要な${seats}人とちょうど同じ`;
+  return sum < seats
+    ? `必要な${seats}人まで、あと${seats - sum}人`
+    : `必要な${seats}人より${sum - seats}人多い`;
 }
