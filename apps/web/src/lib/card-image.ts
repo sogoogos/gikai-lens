@@ -70,7 +70,7 @@ export interface Frame {
   title: string;
   lead: string;
   body: Child[];
-  notes: (string | null | false)[];
+  notes: (string | null | false | undefined)[];
   source: string;
   path: string;
 }

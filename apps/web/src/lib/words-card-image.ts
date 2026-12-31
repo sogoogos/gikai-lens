@@ -84,4 +84,4 @@ function image(page: WordPageView, sourceId: string): SectionImage {
 }
 
 export const wordSectionImages = (): SectionImage[] =>
-  kokkaiWords ? wordPages.map((p) => image(p, kokkaiWords.sourceId)) : [];
+  wordPages.map((p) => image(p, kokkaiWords?.sourceId ?? ""));
