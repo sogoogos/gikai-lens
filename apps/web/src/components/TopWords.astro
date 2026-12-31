@@ -5,7 +5,7 @@
  */
 import { formatNumber } from "../lib/format.ts";
 import { lensCloud } from "../lib/word-cloud.ts";
-import { FIELD_COLOR, type WordPageView, wordPageUrl, wordRows } from "../lib/words.ts";
+import { FIELD_COLOR, monthLabel, type WordPageView, wordPageUrl, wordRows } from "../lib/words.ts";
 
 interface Props {
   page: WordPageView;
@@ -14,6 +14,7 @@ interface Props {
 }
 const { page, main } = Astro.props;
 const rows = wordRows(page).sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1));
+const partial = page.year.months.find((m) => m.partial);
 // 言葉を詰めこまず、読める大きさで出す（全部の言葉は、行き先のページにある）
 const views = [
   {
@@ -34,7 +35,7 @@ const views = [
 ];
 ---
 
-<section class:list={["scene", { main }]} aria-labelledby="h-words" data-top-words>
+<section class:list={["scene", "words", { main }]} aria-labelledby="h-words" data-top-words>
   <div class="inner">
     <div class="text">
       <h2 id="h-words">{page.label}、<br />国会で出た言葉</h2>
@@ -42,7 +43,6 @@ const views = [
         会議録の{formatNumber(page.period.speeches)}件の発言から、ほかの月より多く出た言葉を集めました。
       </p>
       <p class="go"><a class:list={["btn", { "btn-primary": main }]} href={wordPageUrl(page)}>{page.label}の言葉を見る</a></p>
-      <p class="small sub">字の大きさは発言の数で、賛成・反対や重要さを表すものではありません。</p>
     </div>
     <div class="figure">
       {views.map(({ kind, d, items }) => (
@@ -55,6 +55,7 @@ const views = [
         </svg>
       ))}
     </div>
+    <p class="small sub note">字の大きさは発言の数で、賛成・反対や重要さを表すものではありません。色は、よく出た委員会の分野です（党の色ではありません）。{partial && `${monthLabel(partial.month)}の会議録は、まだ出そろっていないことがあります。`}</p>
   </div>
 </section>
 
@@ -70,6 +71,28 @@ const views = [
 </script>
 
 <style>
+  /* 注意書きは、狭い画面では図の下、広い画面では左の説明の下 */
+  .note {
+    margin: 0;
+    max-width: 34em;
+  }
+  @media (min-width: 900px) {
+    .words .inner {
+      grid-template-rows: 1fr auto auto 1fr;
+      gap: 0 56px;
+    }
+    .words .text {
+      grid-area: 2 / 1;
+    }
+    .words .note {
+      grid-area: 3 / 1;
+      margin-top: 16px;
+    }
+    .words .figure {
+      grid-area: 1 / 2 / -1 / 3;
+      align-self: center;
+    }
+  }
   svg {
     display: block;
     width: 100%;
