@@ -153,7 +153,7 @@ function frame(f: Frame): El {
 /** 党派の色と名前の見本。人数があれば添える */
 const legend = (items: { name: string; color: ColorToken; n?: number }[]) =>
   h(
-    { flexWrap: "wrap", gap: "12px 30px" },
+    { width: INNER, flexWrap: "wrap", gap: "12px 30px" },
     ...items.map((p) =>
       h(
         { alignItems: "center", gap: 12, fontSize: 30, lineHeight: 1.3 },
