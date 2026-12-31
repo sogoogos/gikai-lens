@@ -14,9 +14,9 @@
     "sourceId": "src-sangiin-profile-m502"
   },
   "gender": {
-    "value": null,
-    "sourceId": "src-sangiin-profile-m502",
-    "note": "参議院のサイトに記載がない"
+    "value": "female",
+    "sourceId": "src-curated-women-cf3ddb83c736",
+    "note": "2026年12月30日に院の公表で確認"
   },
   "career": [],
   "hereditary": {

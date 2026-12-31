@@ -126,7 +126,8 @@
     },
     "memberListSourceIds": [
       "src-party-jimin"
-    ]
+    ],
+    "listUnread": true
   },
   {
     "id": "party-mirai",
@@ -168,7 +169,8 @@
     },
     "memberListSourceIds": [
       "src-party-chudo"
-    ]
+    ],
+    "listUnread": true
   },
   {
     "id": "party-ishin",
