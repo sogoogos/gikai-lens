@@ -22,15 +22,8 @@ process.env.GIKAI_DATA_DIR_ABS ??= resolve(repoRoot, process.env.DATA_DIR || "da
 // サイトと同じ計算を使う（数字がページと一致するように）
 const data = await import("../src/lib/data.ts");
 const { buildChamberView, lensesFor } = await import("../src/lib/chamber-view.ts");
-const {
-  committeeFactions,
-  COMMITTEE_IMAGE_WIDTH,
-  committeeNameLayout,
-  factionListBox,
-  committeeRoles,
-  factionListLayout,
-  textUnits,
-} = await import("../src/lib/committee-view.ts");
+const { committeeFactions, committeeImageLayout, committeeRoles, MIN_IMAGE_TEXT, textUnits } =
+  await import("../src/lib/committee-view.ts");
 const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasImage } = await import(
   "../src/lib/district-view.ts"
 );
@@ -382,11 +375,15 @@ for (const committee of data.ds.committees) {
     .sort()
     .at(-1);
   const dissolvedOn = data.dissolutionOf(chamber)?.date;
-  const title = committeeNameLayout(committee.name, COMMITTEE_IMAGE_WIDTH);
-  const list = factionListLayout(
+  const { title, list } = committeeImageLayout(
+    committee.name,
     rows.map((r) => ({ label: r.faction?.shortName ?? "データなし", count: r.count })),
-    factionListBox(title),
   );
+  // 会派が増えて字が小さくなりすぎたら知らせる（GitHub Actions の結果のページに注意として出る。公開は止めない）
+  if (list.size < MIN_IMAGE_TEXT)
+    console.warn(
+      `::warning::共有画像：${chamber.name}の${committee.name}の会派の一覧の字が${list.size}pxになった（目安は${MIN_IMAGE_TEXT}px以上）。画像の作りを見直す`,
+    );
   // LINE は真ん中の正方形だけを切り取るので、名前と人数を上に、会派ごとの内訳を下に置く
   jobs.push({
     file: urls.ogCommittee(committee).slice(1),

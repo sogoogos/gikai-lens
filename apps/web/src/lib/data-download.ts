@@ -19,6 +19,7 @@ export const dataFiles: DataFile[] = buildDataFiles(ds, refDate, {
   member: (p) => absolute(urls.member(p)),
   district: (d) => absolute(urls.district(d)),
   election: (e) => absolute(urls.election(e)),
+  party: (p) => absolute(urls.party(p)),
 });
 
 const ctx: DataFileContext = {
