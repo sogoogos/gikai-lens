@@ -89,12 +89,11 @@ for (const f of (await readdir(cacheDir)).filter((x) => /^\d{4}-\d{2}\.json$/.te
   counts.set(month, countMonth(cache.speeches));
   byYear.set(year, counts);
 }
-const excluded = Object.values(rules.excluded).flat();
 const ex = {
   names,
   surnames,
   parties: new Set(dataset.parties.flatMap((p) => [p.name, p.shortName])),
-  words: new Set(excluded),
+  words: new Set(Object.values(rules.excluded).flat()),
 };
 // 手元に記録のない年は、前の結果のまま残す
 const prev = await readFile(join(repoRoot, KOKKAI_WORDS_FILE), "utf8").then(
@@ -107,7 +106,7 @@ for (const [year, counts] of byYear)
 const file = KokkaiWordsFile.parse({
   retrievedAt: [...readOn.values(), prev?.retrievedAt ?? ""].sort().at(-1),
   years: [...years.values()].sort((a, b) => a.year - b.year),
-  excluded,
+  excluded: Object.entries(rules.excluded).map(([reason, words]) => ({ reason, words })),
 });
 await writeFile(join(repoRoot, KOKKAI_WORDS_FILE), wordsJson(file));
 for (const y of file.years)

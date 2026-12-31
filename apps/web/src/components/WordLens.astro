@@ -16,7 +16,7 @@ const views = [
   {
     kind: "wide",
     d: 720,
-    items: lensCloud(rows.slice(0, LENS_WORDS.wide), { diameter: 720, min: 16, max: 92, gap: 13 }),
+    items: lensCloud(rows.slice(0, LENS_WORDS.wide), { diameter: 720, min: 15, max: 84, gap: 10 }),
   },
   {
     kind: "phone",
@@ -27,6 +27,12 @@ const views = [
       max: 48,
       gap: 6,
     }),
+  },
+  // 幅360px 未満のスマホ。縮めると字が小さくなりすぎるので、言葉を減らす
+  {
+    kind: "small",
+    d: 276,
+    items: lensCloud(rows.slice(0, LENS_WORDS.small), { diameter: 276, min: 12, max: 40, gap: 5 }),
   },
 ];
 const onPhone = new Set(rows.slice(0, LENS_WORDS.phone).map((r) => r.field));
@@ -78,7 +84,8 @@ const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r)
       0 0 0 2px #c9dcd4,
       0 10px 40px rgb(47 88 74 / 0.13);
   }
-  .phone {
+  .phone,
+  .small {
     display: none !important;
   }
   .lens text {
@@ -139,6 +146,14 @@ const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r)
       display: none !important;
     }
     .phone {
+      display: block !important;
+    }
+  }
+  @media (max-width: 359px) {
+    .phone {
+      display: none !important;
+    }
+    .small {
       display: block !important;
     }
   }

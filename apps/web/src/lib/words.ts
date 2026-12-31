@@ -11,7 +11,7 @@ export const latestWordYear = kokkaiWords?.years.at(-1) ?? null;
 export { FIELD_COLOR, FIELD_LABEL } from "./word-fields.ts";
 
 /** 図に出す言葉の数（多いほうから。ほかの言葉は一覧に出す）。詰めこむと、どこを読めばよいか分からなくなる */
-export const LENS_WORDS = { wide: 45, phone: 26 } as const;
+export const LENS_WORDS = { wide: 60, phone: 26, small: 20 } as const;
 
 export interface WordPageView {
   /** URL の最後（「2026-03」）。いちばん新しい年のまとめは null */

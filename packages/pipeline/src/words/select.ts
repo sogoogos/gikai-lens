@@ -8,9 +8,9 @@
 import type { WordField } from "@gikai-lens/schema";
 
 export const RATIO = 2;
-export const MONTH_WORDS = 48;
-const MONTH_POOL = 30;
-export const YEAR_WORDS = 75;
+export const MONTH_WORDS = 54;
+const MONTH_POOL = 36;
+export const YEAR_WORDS = 100;
 /** 1年の月（会議録のない月も入れる） */
 export const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
 /** 月の図を作る、発言の数の下限 */
@@ -139,12 +139,12 @@ interface Candidate {
   speeches: number;
 }
 
-/** 似た言葉（片方がもう片方を含む、はじめや終わりの4字が同じ）を重ねて選ばない */
+/** 似た言葉（3字以上の片方がもう片方を含む、はじめや終わりの4字が同じ）を重ねて選ばない。2字の言葉は、含み合う言葉を2つまで一緒に選ぶ（「証拠」「開示」「証拠開示」） */
 function pickDistinct(rows: readonly Candidate[], max: number): Candidate[] {
   const out: Candidate[] = [];
   for (const r of rows) {
     const related = out.filter((o) => o.word.includes(r.word) || r.word.includes(o.word));
-    if (related.length > 1) continue;
+    if (related.length > 2) continue;
     if (related.some((o) => Math.min(o.word.length, r.word.length) >= 3)) continue;
     if (
       r.word.length >= 4 &&

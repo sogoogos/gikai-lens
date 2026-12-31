@@ -1281,7 +1281,7 @@ function sampleKokkaiWords(): KokkaiWords {
           .sort((a, b) => a.reading.localeCompare(b.reading, "ja")),
       },
     ],
-    excluded: ["架空の委員会", "架空の議事"],
+    excluded: [{ reason: "国会の議事で使う言葉", words: ["架空の委員会", "架空の議事"] }],
   };
 }
 

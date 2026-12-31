@@ -56,7 +56,9 @@ export type WordYear = z.infer<typeof WordYear>;
 export const KokkaiWords = SourceRef.extend({
   /** 古い順 */
   years: z.array(WordYear).min(1),
-  /** 規則だけでは外せず、手で外した言葉（公開する） */
-  excluded: z.array(z.string().min(1)),
+  /** 規則だけでは外せず、手で外した言葉。わけごと（公開する） */
+  excluded: z.array(
+    z.object({ reason: z.string().min(1), words: z.array(z.string().min(1)).min(1) }),
+  ),
 });
 export type KokkaiWords = z.infer<typeof KokkaiWords>;

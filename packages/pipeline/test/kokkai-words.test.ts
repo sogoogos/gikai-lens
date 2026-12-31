@@ -175,8 +175,10 @@ describe("置いてある表（data/reference/kokkai-words.json）", () => {
   const rules = WordRules.parse(read(WORD_RULES_FILE));
 
   it("登録した外す言葉・読みと同じで、外した言葉が入っていない", () => {
-    expect(file.excluded).toEqual(Object.values(rules.excluded).flat());
-    const excluded = new Set(file.excluded);
+    expect(file.excluded).toEqual(
+      Object.entries(rules.excluded).map(([reason, words]) => ({ reason, words })),
+    );
+    const excluded = new Set(file.excluded.flatMap((g) => g.words));
     for (const y of file.years)
       for (const e of y.entries) {
         expect(excluded.has(e.word), e.word).toBe(false);
