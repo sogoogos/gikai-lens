@@ -1,10 +1,10 @@
 /**
- * 「国会で出た言葉」の共有用の画像（決定事項78）。会議録のように敷き詰めた言葉の上に、レンズを置く。
- * 薄い字は、その年のほかの言葉。題名とレンズは、LINE が切り取る真ん中の正方形（630px）に収める
+ * 「国会で出た言葉」の共有用の画像（決定事項78）。ページの図と同じく、淡い面にレンズを置く。
+ * 題名とレンズは、LINE が切り取る真ん中の正方形（630px）に収める
  */
 import type { PickedWord } from "@gikai-lens/schema";
-import { backgroundRows, lensCloud } from "./word-cloud.ts";
-import { FIELD_COLOR } from "./words.ts";
+import { lensCloud } from "./word-cloud.ts";
+import { FIELD_COLOR } from "./word-fields.ts";
 
 interface El {
   type: "div";
@@ -17,108 +17,65 @@ const div = (style: Record<string, unknown>, children?: string | El[]): El => ({
 
 const W = 1200;
 const H = 630;
-const LENS = 492;
-const ROW = 42;
-const ROW_SIZE = 25;
-const GREEN = "#1d4a3d";
+const LENS = 500;
+const INK = "#24473c";
 
 export function wordsImage(o: {
   title: string;
-  /** レンズの中の言葉（発言の数の多い順） */
+  /** レンズの中の言葉 */
   words: readonly PickedWord[];
-  /** 後ろに敷く言葉 */
-  background: readonly string[];
   logo: string;
 }): El {
-  const top = [...o.words].sort((a, b) => b.speeches - a.speeches).slice(0, 26);
-  // 「ー」は縦書きで向きが変わるが、ここでは1字ずつ積むので、入っている言葉は横書きだけにする
-  const placed = lensCloud(top, { diameter: LENS - 16, min: 19, max: 88, gap: 5, flat: /ー/ });
-  const left = (W - LENS) / 2;
-  const topOf = 16;
+  const top = [...o.words].sort((a, b) => b.speeches - a.speeches).slice(0, 18);
+  const placed = lensCloud(top, { diameter: LENS, min: 21, max: 84, gap: 11 });
   return div(
     {
       position: "relative",
       width: W,
       height: H,
       overflow: "hidden",
-      background: GREEN,
+      background: "#eaf1ee",
       fontFamily: "@body",
+      color: INK,
     },
     [
-      ...backgroundRows(o.background, {
-        width: W + 200,
-        rows: Math.ceil(H / ROW),
-        size: ROW_SIZE,
-      }).map((r, i) =>
-        div(
-          {
-            position: "absolute",
-            top: i * ROW + 6,
-            left: r.offset,
-            gap: ROW_SIZE,
-            fontSize: ROW_SIZE,
-            lineHeight: 1.2,
-            whiteSpace: "nowrap",
-            color: "rgba(255,255,255,0.17)",
-          },
-          r.words.map((w) => div({ flexShrink: 0 }, w)),
-        ),
-      ),
-      // 題名の後ろは、言葉の行を隠して読みやすくする
-      div({
-        position: "absolute",
-        left: 0,
-        top: 380,
-        width: W,
-        height: H - 380,
-        backgroundImage: `linear-gradient(to bottom, rgba(29,74,61,0), ${GREEN} 62%)`,
-      }),
       div(
         {
           position: "absolute",
-          left,
-          top: topOf,
-          // 枠（8px）は、この外側に付く
-          width: LENS - 16,
-          height: LENS - 16,
+          left: (W - LENS) / 2,
+          top: 22,
+          width: LENS,
+          height: LENS,
           borderRadius: LENS,
           background: "#fff",
-          border: "8px solid #8cc7b1",
-          boxShadow: "0 14px 44px rgba(0,0,0,0.42)",
+          boxShadow: "0 0 0 2px #c9dcd4, 0 10px 40px rgba(47,88,74,0.13)",
         },
-        placed.map((p) => {
-          const chars = [...p.item.word];
-          const long = LENS;
-          return div(
+        placed.map((p) =>
+          div(
             {
               position: "absolute",
-              left: p.vertical ? p.x - p.size / 2 : p.x - long / 2,
-              top: p.vertical ? p.y - long / 2 : p.y - p.size / 2,
-              width: p.vertical ? p.size : long,
-              height: p.vertical ? long : p.size,
-              flexDirection: p.vertical ? "column" : "row",
-              alignItems: "center",
+              left: p.x - LENS / 2,
+              top: p.y - p.size / 2,
+              width: LENS,
               justifyContent: "center",
               fontSize: p.size,
               lineHeight: 1,
-              fontWeight: p.size > 24 ? 700 : 400,
               color: FIELD_COLOR[p.item.field],
             },
-            p.vertical ? chars.map((c) => div({}, c)) : p.item.word,
-          );
-        }),
+            p.item.word,
+          ),
+        ),
       ),
       div(
         {
           position: "absolute",
           left: 0,
-          bottom: 24,
+          bottom: 22,
           width: W,
           justifyContent: "center",
           fontSize: 42,
           fontWeight: 700,
           lineHeight: 1.3,
-          color: "#fff",
         },
         o.title,
       ),
@@ -128,9 +85,8 @@ export function wordsImage(o: {
           right: 40,
           bottom: 32,
           fontFamily: "@logo",
-          fontSize: 34,
+          fontSize: 32,
           fontWeight: 700,
-          color: "#fff",
         },
         o.logo,
       ),

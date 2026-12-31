@@ -1,5 +1,5 @@
 /**
- * 言葉を、レンズ（円）の中に重ならないように並べる（決定事項78）。ビルドのときに計算し、できた位置だけをページに書き出す。
+ * 言葉を、レンズ（円）の中に、横書きで、重ならないように並べる（決定事項78）。ビルドのときに計算し、できた位置だけをページに書き出す。
  * 字の大きさは発言の数だけで決め、数の多い言葉から順に中央から置く。同じデータなら、いつも同じ並びになる
  */
 export interface CloudWord {
@@ -11,17 +11,15 @@ export interface Placed<T extends CloudWord> {
   x: number;
   y: number;
   size: number;
-  vertical: boolean;
 }
 export interface LensOptions {
-  /** 円の直径（枠を含む） */
+  /** 円の直径。ふちから 4.5% は空けておく */
   diameter: number;
   /** 字の大きさの下限と上限（上限は、円が埋まるように伸び縮みする） */
   min: number;
   max: number;
+  /** 言葉と言葉のあいだ */
   gap: number;
-  /** 横書きだけにする言葉（英字のほかに） */
-  flat?: RegExp;
 }
 
 const LATIN = /[A-Za-z]/;
@@ -32,12 +30,12 @@ type Box = [left: number, top: number, right: number, bottom: number];
 
 function place<T extends CloudWord>(
   words: readonly T[],
-  { diameter, gap, flat }: LensOptions,
+  { diameter, gap }: LensOptions,
   min: number,
   max: number,
 ): Placed<T>[] | null {
   const r = diameter / 2;
-  const inner = r - diameter * 0.017;
+  const inner = r - diameter * 0.045;
   let seed = 7;
   const random = () => {
     seed = (seed * 16807) % 2147483647;
@@ -57,26 +55,20 @@ function place<T extends CloudWord>(
   const lo = root(words.at(-1)?.speeches ?? 0);
   const boxes: Box[] = [];
   const out: Placed<T>[] = [];
-  for (const [k, item] of words.entries()) {
+  for (const item of words) {
     const share = hi === lo ? 0 : (root(item.speeches) - lo) / (hi - lo);
     const size = min + (max - min) * share ** 1.6;
-    const latin = LATIN.test(item.word);
-    const first = !latin && k > 1 && [...item.word].length <= 6 && random() < 0.3;
+    const w = widthOf(item.word) * size + gap * 1.6;
+    const h = size + gap;
     let found: Placed<T> | null = null;
-    for (const vertical of latin || flat?.test(item.word) ? [false] : [first, !first]) {
-      const long = widthOf(item.word) * size;
-      const w = (vertical ? size : long) + gap * 1.6;
-      const h = (vertical ? long : size) + gap;
-      for (const { x, y } of spots) {
-        const box: Box = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
-        if (!inside(box)) continue;
-        if (boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]))
-          continue;
-        boxes.push(box);
-        found = { item, x, y, size, vertical };
-        break;
-      }
-      if (found) break;
+    for (const { x, y } of spots) {
+      const box: Box = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+      if (!inside(box)) continue;
+      if (boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]))
+        continue;
+      boxes.push(box);
+      found = { item, x, y, size };
+      break;
     }
     if (!found) return null;
     out.push(found);
@@ -99,26 +91,4 @@ export function lensCloud<T extends CloudWord>(words: readonly T[], o: LensOptio
     }
   }
   return [];
-}
-
-/**
- * レンズの後ろに敷く言葉の行（会議録の紙面のように見せる）。1行に width 分の言葉を、順に流し込む。
- * 行ごとにずらして始め、終わりは枠で切る。言葉が足りなければ、はじめに戻る
- */
-export function backgroundRows(
-  words: readonly string[],
-  o: { width: number; rows: number; size: number },
-): { words: string[]; offset: number }[] {
-  if (words.length === 0) return [];
-  let next = 0;
-  return Array.from({ length: o.rows }, (_, row) => {
-    const offset = -((row * 37) % 90);
-    const line: string[] = [];
-    for (let used = offset; used < o.width; ) {
-      const word = words[next++ % words.length] ?? "";
-      line.push(word);
-      used += (widthOf(word) + 1) * o.size;
-    }
-    return { words: line, offset };
-  });
 }

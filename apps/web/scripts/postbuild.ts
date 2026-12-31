@@ -34,7 +34,6 @@ const { electionSeats } = await import("../src/lib/election-seats.ts");
 const { timelineOf } = await import("../src/lib/elections.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
 const { wordsImage } = await import("../src/lib/words-image.ts");
-const { backgroundWords } = await import("../src/lib/words.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
@@ -820,7 +819,6 @@ for (const p of pageImages) {
             ? wordsImage({
                 title: `${p.name}（${p.line}）${data.isSample ? "架空の見本" : ""}`,
                 words: p.words.period.words,
-                background: backgroundWords(p.words),
                 logo: siteConfig.logoText,
               })
             : artImage(

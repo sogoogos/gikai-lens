@@ -11,8 +11,7 @@ describe("言葉をレンズの中に並べる", () => {
   const placed = lensCloud(words, { diameter: d, min: 11, max: 50, gap: 3 });
   const boxes = placed.map((p) => {
     const long = [...p.item.word].length * p.size * (/[A-Z]/.test(p.item.word) ? 0.84 : 1);
-    const [w, h] = p.vertical ? [p.size, long] : [long, p.size];
-    return { l: p.x - w / 2, r: p.x + w / 2, t: p.y - h / 2, b: p.y + h / 2 };
+    return { l: p.x - long / 2, r: p.x + long / 2, t: p.y - p.size / 2, b: p.y + p.size / 2 };
   });
 
   it("全部の言葉が、円の中に、重ならずに入る", () => {
@@ -33,7 +32,7 @@ describe("言葉をレンズの中に並べる", () => {
   });
 
   it("入りきらないときは、発言の少ない言葉から載せない", () => {
-    const few = lensCloud(words, { diameter: 120, min: 11, max: 20, gap: 3 }).map((p) => p.item);
+    const few = lensCloud(words, { diameter: 150, min: 11, max: 20, gap: 3 }).map((p) => p.item);
     expect(few.length).toBeGreaterThan(0);
     expect(few.length).toBeLessThan(words.length);
     expect(few).toEqual(words.slice(0, few.length));

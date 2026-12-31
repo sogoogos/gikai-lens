@@ -9,7 +9,6 @@ import { urls } from "../lib/urls.ts";
  */
 import type { WordPageView } from "../lib/words.ts";
 import {
-  backgroundWords,
   FIELD_LABEL,
   kokkaiWords,
   monthLabel,
@@ -51,7 +50,7 @@ const lead = page.month
     { name: "国会で出た言葉", href: urls.words() },
     ...(page.slug ? [{ name: page.label, href: wordPageUrl(page) }] : []),
   ]}
-  heading={`国会で出た言葉（${page.label}）`}
+  heading={`国会で出た言葉 ${page.label}`}
   lead={lead}
   updatedAt={lastmodOf(`kokkai-words:${page.month ?? page.year.year}`)}
   searchable
@@ -67,11 +66,11 @@ const lead = page.month
 
   <section class="card" aria-labelledby="h-lens" data-words>
     <h2 id="h-lens" class="visually-hidden">言葉の図</h2>
-    <WordLens rows={byCount} background={backgroundWords(page)}>
+    <WordLens rows={byCount}>
       <p class="small sub from">{from}から<br />言葉を押すと、発言の数が出ます</p>
       <div class="picked" data-picked-word aria-live="polite" hidden></div>
     </WordLens>
-    <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野です。発言の多さは、賛成・反対や、重要さを表すものではありません。背景の薄い字は、この年に選んだ、ほかの言葉です。</p>
+    <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野で、分野の名前を押すと、その分野の言葉だけが濃く残ります。発言の多さは、賛成・反対や、重要さを表すものではありません。図は多いほうからの一部で、全部の言葉は下の一覧にあります。</p>
     {page.partial && <p class="small caution">{page.month ? "この月" : `${monthLabel(page.year.months.find((m) => m.partial)?.month ?? "")}`}の会議録は、まだ出そろっていないことがあります。</p>}
   </section>
 
@@ -123,18 +122,37 @@ const lead = page.month
     const rows = new Map(
       [...document.querySelectorAll<HTMLElement>("[data-row]")].map((li) => [li.dataset.row, li]),
     );
+    const buttons = [...card.querySelectorAll<HTMLElement>("[data-pick-field]")];
+    // 図の言葉のうち、選んだものだけを濃く残す（null なら全部を戻す）
+    const light = (on: ((a: SVGAElement) => boolean) | null) => {
+      for (const svg of card.querySelectorAll<SVGElement>("[data-word-lens]")) {
+        svg.toggleAttribute("data-picked", on !== null);
+        for (const a of svg.querySelectorAll<SVGAElement>("a[data-word]"))
+          a.toggleAttribute("data-on", on?.(a) ?? false);
+      }
+    };
+    const press = (field: string | null) => {
+      for (const b of buttons)
+        b.setAttribute("aria-pressed", String(b.dataset.pickField === field));
+    };
     card.addEventListener("click", (e) => {
-      const a = (e.target as Element).closest<SVGAElement>("a[data-word]");
+      const target = e.target as Element;
+      const button = target.closest<HTMLElement>("[data-pick-field]");
+      if (button) {
+        const field = button.getAttribute("aria-pressed") === "true" ? null : (button.dataset.pickField ?? null);
+        press(field);
+        panel.hidden = true;
+        light(field ? (a) => a.dataset.field === field : null);
+        return;
+      }
+      const a = target.closest<SVGAElement>("a[data-word]");
       const row = a && rows.get(a.dataset.word);
       if (!a || !row) return;
       e.preventDefault();
       panel.replaceChildren(...[...row.childNodes].map((n) => n.cloneNode(true)));
       panel.hidden = false;
-      for (const svg of card.querySelectorAll<SVGElement>("[data-word-lens]")) {
-        svg.dataset.picked = "";
-        for (const other of svg.querySelectorAll<SVGAElement>("a[data-word]"))
-          other.toggleAttribute("data-on", other.dataset.word === a.dataset.word);
-      }
+      press(null);
+      light((x) => x.dataset.word === a.dataset.word);
       // 図の下が画面の外なら、見えるところまで動かす
       panel.scrollIntoView({ block: "nearest" });
     });

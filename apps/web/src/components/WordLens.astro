@@ -4,50 +4,47 @@
  * 同じ言葉と件数を下の一覧に文字で出しているので、図は読み上げの対象にしない（キーボードでは一覧をたどる）
  */
 import { WORD_FIELDS } from "@gikai-lens/schema";
-import { backgroundRows, lensCloud } from "../lib/word-cloud.ts";
-import { FIELD_COLOR, FIELD_LABEL, type WordRow } from "../lib/words.ts";
+import { lensCloud } from "../lib/word-cloud.ts";
+import { FIELD_COLOR, FIELD_LABEL, LENS_WORDS, type WordRow } from "../lib/words.ts";
 
 interface Props {
   /** 発言の数の多い順 */
   rows: WordRow[];
-  /** 後ろに薄く敷く言葉 */
-  background: string[];
 }
-const { rows, background } = Astro.props;
-/** スマホでは字が小さくなりすぎるので、多いほうから40語にする */
-const PHONE_WORDS = 40;
+const { rows } = Astro.props;
 const views = [
-  { kind: "wide", d: 720, items: lensCloud(rows, { diameter: 720, min: 14, max: 76, gap: 4 }) },
+  {
+    kind: "wide",
+    d: 720,
+    items: lensCloud(rows.slice(0, LENS_WORDS.wide), { diameter: 720, min: 16, max: 92, gap: 13 }),
+  },
   {
     kind: "phone",
-    d: 358,
-    items: lensCloud(rows.slice(0, PHONE_WORDS), { diameter: 358, min: 11.5, max: 42, gap: 2.6 }),
+    d: 346,
+    items: lensCloud(rows.slice(0, LENS_WORDS.phone), {
+      diameter: 346,
+      min: 12.5,
+      max: 48,
+      gap: 6,
+    }),
   },
 ];
-/** 後ろの言葉の行（1200×900 に描き、枠に合わせて切る） */
-const ROW = 42;
-const SIZE = 25;
-const lines = backgroundRows(background, { width: 1300, rows: Math.ceil(900 / ROW), size: SIZE });
-const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
+const onPhone = new Set(rows.slice(0, LENS_WORDS.phone).map((r) => r.field));
+const fields = WORD_FIELDS.filter((f) => rows.slice(0, LENS_WORDS.wide).some((r) => r.field === f));
 ---
 
 <div class="word-lens">
-  <div class="stage" data-pagefind-ignore>
-  <svg class="back" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {lines.map((l, i) => <text x={l.offset} y={i * ROW + 20} font-size={SIZE}>{l.words.join("　")}</text>)}
-  </svg>
+  <div class="stage">
   {
     views.map(({ kind, d, items }) => (
       <svg class={`lens ${kind}`} viewBox={`0 0 ${d} ${d}`} aria-hidden="true" data-word-lens>
-        <circle class="ring" cx={d / 2} cy={d / 2} r={d / 2 - d * 0.0055} stroke-width={d * 0.0105} />
-        {items.map(({ item, x, y, size, vertical }) => (
-          <a href={`#w-${item.word}`} tabindex="-1" data-word={item.word}>
+        {items.map(({ item, x, y, size }) => (
+          <a href={`#w-${item.word}`} tabindex="-1" data-word={item.word} data-field={item.field}>
             <text
               x={x}
               y={y}
               font-size={size.toFixed(1)}
               fill={FIELD_COLOR[item.field]}
-              class:list={[{ vertical, strong: size > (kind === "phone" ? 13 : 17) }]}
             >{item.word}</text>
           </a>
         ))}
@@ -57,75 +54,67 @@ const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
   </div>
   <!-- 押した言葉の説明（図のすぐ下） -->
   <slot />
-  <ul class="legend">
-    {fields.map((f) => <li><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={FIELD_COLOR[f]} /></svg>{FIELD_LABEL[f]}</li>)}
-  </ul>
+  <!-- 押すと、その分野の言葉だけを濃く残す（色を見分けにくい人にも、どの言葉がどの分野か分かるように） -->
+  <div class="legend" role="group" aria-label="分野ごとに図の言葉を見る">
+    {fields.map((f) => <button type="button" class:list={{ "wide-only": !onPhone.has(f) }} data-pick-field={f} aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={FIELD_COLOR[f]} /></svg>{FIELD_LABEL[f]}</button>)}
+  </div>
 </div>
 
 <style>
-  /* 会議録のように敷いた言葉の上に、レンズを置く */
   .stage {
-    position: relative;
-    overflow: hidden;
-    /* カードの左右の余白の外まで広げる */
+    /* カードの余白の外まで、淡い面を広げる */
     margin: -24px -24px 0;
     border-radius: 15px 15px 0 0;
     padding: 28px 0;
-    background: #1d4a3d;
-  }
-  .back {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .back text {
-    fill: #fff;
-    fill-opacity: 0.17;
+    background: #eaf1ee;
   }
   .lens {
-    position: relative;
     display: block;
     width: min(720px, 100% - 48px);
     margin: 0 auto;
     border-radius: 50%;
-    box-shadow: 0 14px 44px rgb(0 0 0 / 0.42);
+    background: #fff;
+    box-shadow:
+      0 0 0 2px #c9dcd4,
+      0 10px 40px rgb(47 88 74 / 0.13);
   }
   .phone {
     display: none !important;
-  }
-  .ring {
-    fill: #fff;
-    stroke: #8cc7b1;
   }
   .lens text {
     text-anchor: middle;
     dominant-baseline: central;
   }
-  .strong {
-    font-weight: 700;
-  }
-  .vertical {
-    writing-mode: vertical-rl;
-  }
   a {
     text-decoration: none;
     transition: opacity 0.15s;
   }
-  /* 押した言葉・指した言葉のほかを薄くする */
+  /* 押した言葉・選んだ分野のほかを薄くする */
   svg:has(a:hover) a:not(:hover),
   svg[data-picked] a:not([data-on]) {
-    opacity: 0.3;
+    opacity: 0.22;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 14px;
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
+    gap: 0 4px;
+    margin-top: 4px;
+  }
+  .legend button {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: var(--text);
+    font: inherit;
     font-size: 13px;
+    cursor: pointer;
+  }
+  .legend button[aria-pressed="true"] {
+    background: #eaf1ee;
+    font-weight: 700;
   }
   .legend svg {
     width: 12px;
@@ -139,18 +128,23 @@ const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
     }
   }
   @media (max-width: 599px) {
-    /* 字を小さくしすぎないよう、幅いっぱいに置く */
     .stage {
-      padding: 20px 0;
+      padding: 14px 0;
     }
     .lens {
       width: calc(100% - 12px);
     }
-    .wide {
+    .wide,
+    .wide-only {
       display: none !important;
     }
     .phone {
       display: block !important;
+    }
+  }
+  @media (scripting: none) {
+    .legend button {
+      pointer-events: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
