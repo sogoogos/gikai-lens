@@ -1,7 +1,8 @@
 /**
  * 選挙の結果のページの、図・表ごとの共有用の画像（決定事項82）。
  *
- * - 画像だけが広まっても、何の数で、どこの資料によるのかが分かるように、題名・期間・速報の断り・出典・ページの URL を入れる
+ * - 画像だけが広まっても、何の数で、どこの資料によるのかが分かるように、題名・期間・速報の断り・出典（加工したことも）・ページの URL を入れる
+ * - ページに畳まずに出している断りは、画像にも入れる
  * - 数・並び・色はページと同じにする。増減や順位は書かない
  * - 幅は 1200px、高さは中身に合わせる（スマホで1枚の画像として開いて読む大きさ）
  */
@@ -30,6 +31,7 @@ import { electionShares } from "./section-share.ts";
 import { STATUS_LABELS, statusShares } from "./status-breakdown.ts";
 import { formatTurnout, turnoutKindLabel, turnoutOf } from "./turnout.ts";
 import { turnoutLine } from "./turnout-line.ts";
+import { votingAgeChange } from "./voting-age.ts";
 
 type Child = El | string | null | false | undefined;
 interface El {
@@ -125,8 +127,8 @@ function frame(f: Frame): El {
     ),
     column(
       6,
-      h({ fontSize: 52, fontWeight: 700, lineHeight: 1.3 }, f.title),
-      h({ fontSize: 32, color: C.sub, lineHeight: 1.4 }, f.lead),
+      h({ width: INNER, fontSize: 52, fontWeight: 700, lineHeight: 1.3 }, f.title),
+      h({ width: INNER, fontSize: 30, color: C.sub, lineHeight: 1.4 }, f.lead),
     ),
     ...f.body,
     h(
@@ -136,12 +138,13 @@ function frame(f: Frame): El {
         gap: 6,
         paddingTop: 22,
         borderTop: `2px solid ${C.border}`,
-        fontSize: 24,
+        fontSize: 28,
         lineHeight: 1.5,
         color: C.sub,
       },
       ...f.notes.filter((n): n is string => Boolean(n)).map((n) => h({ width: INNER }, n)),
-      h({ width: INNER }, f.source),
+      // 加工したことも書く（PDL1.0。docs/data-sources.md の「出典の示し方」）
+      h({ width: INNER }, `${f.source}。この情報をもとに議会レンズが整形・抽出して作成`),
       h(
         { color: C.line, fontWeight: 700 },
         new URL(f.path, siteConfig.siteUrl).href.replace(/^https?:\/\//, ""),
@@ -273,6 +276,9 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       return id ? [{ round: shortName(e), source: resolveSource(id) }] : [];
     }),
   );
+  const half =
+    chamber.slug === "sangiin" &&
+    "参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。";
   const colors = colorsFor(chamber);
   const past = hasTimeline(chamber) ? pastRoundsOf(chamber) : null;
   const images: SectionImage[] = [];
@@ -413,6 +419,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
         ]),
       ],
       notes: [
+        half,
         preliminary,
         "棒は、すべての回で1人あたり同じ長さです。党派は、その回の当選者の多い順に左から並べています。",
       ],
@@ -456,6 +463,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
       }),
     ],
     notes: [
+      half,
       preliminary,
       "当選者のいた党派だけを載せています。ほかの党派は、下のページの表にあります。「—」は、その回の資料にその名前がないことを表します。",
     ],
@@ -539,7 +547,11 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           })),
         }),
       ],
-      notes: [preliminary, "％は、当選者に占める割合です。棒は、すべて1人あたり同じ長さです。"],
+      notes: [
+        half,
+        preliminary,
+        "％は、当選者に占める割合です。棒は、すべて1人あたり同じ長さです。",
+      ],
       source: sourceLine(seatSources),
     });
   }
@@ -547,6 +559,7 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   // 投票率
   const turnouts = elections.map((e) => turnoutOf(e));
   const known = turnouts.filter((t) => t !== null);
+  const ageChange = votingAgeChange(elections.filter((_, i) => turnouts[i]));
   if (shares.turnout && known[0]) {
     const H = 520;
     const box = { left: 110, right: INNER - 50, top: 30, bottom: H - 90 };
@@ -637,6 +650,8 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
           }),
         ),
         "投票者数÷当日の有権者数です。在外投票を含みます。",
+        ageChange &&
+          `${shortName(ageChange)}から、選挙権の年齢が20歳以上から18歳以上になりました（総務省の資料。名前と取得日は、下のページにあります）。`,
       ],
       source: sourceLine(known.map((t) => t.sourceId)),
     });

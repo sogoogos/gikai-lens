@@ -47,6 +47,7 @@ import { isSample } from "../lib/data.ts";
   const dialog = document.querySelector<HTMLDialogElement>("[data-share-dialog]");
   const find = <T extends HTMLElement>(q: string) => dialog?.querySelector<T>(q) ?? null;
   const heading = find("h2");
+  const preview = find(".preview");
   const img = find<HTMLImageElement>("img");
   const send = find<HTMLButtonElement>("[data-send]");
   const save = find<HTMLAnchorElement>("[data-save]");
@@ -55,7 +56,7 @@ import { isSample } from "../lib/data.ts";
   const x = find<HTMLAnchorElement>("[data-x]");
   const status = find("[data-status]");
 
-  if (dialog && heading && img && send && save && copyImage && copyLink && x && status) {
+  if (dialog && heading && preview && img && send && save && copyImage && copyLink && x && status) {
     const hashtag = dialog.dataset.hashtag ?? "";
     let title = "";
     let url = "";
@@ -69,6 +70,8 @@ import { isSample } from "../lib/data.ts";
       img.src = src;
       img.alt = title;
       save.href = src;
+      save.hidden = false;
+      preview.hidden = false;
       save.download = `gikai-lens-${name}`;
       x.href = xPostUrl(title, url, hashtag);
       status.textContent = "";
@@ -79,12 +82,16 @@ import { isSample } from "../lib/data.ts";
       try {
         // 押したらすぐ共有の画面を出せるように、先に画像を読んでおく
         const blob = await (await fetch(src)).blob();
-        if (img.src !== src || blob.type !== "image/png") return;
+        if (img.src !== src) return;
+        if (blob.type !== "image/png") throw new Error("画像ではない");
         file = new File([blob], save.download, { type: "image/png" });
         send.hidden = navigator.canShare?.({ files: [file] }) !== true;
         copyImage.hidden = typeof ClipboardItem !== "function" || !navigator.clipboard?.write;
       } catch {
-        // 読めないときも、画像の保存とリンクのコピーは使える
+        if (img.src !== src) return;
+        preview.hidden = true;
+        save.hidden = true;
+        status.textContent = "画像を読み込めませんでした。リンクのコピーは使えます";
       }
     };
 
@@ -98,7 +105,7 @@ import { isSample } from "../lib/data.ts";
       a.addEventListener("keydown", (e) => {
         if (e.key !== " ") return;
         e.preventDefault();
-        open(a);
+        a.click();
       });
     }
     send.addEventListener("click", async () => {

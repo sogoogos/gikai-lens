@@ -41,7 +41,21 @@ describe("図・表ごとの共有（決定事項82）", () => {
       expect(text, file).toContain("出典：");
       expect(text, file).toContain(`/kokkai/${chamber.slug}/elections/`);
       expect(text, file).toContain("サンプルデータ（架空）");
+      expect(text, file).toContain("議会レンズが整形・抽出して作成");
       expect(text, file).not.toMatch(/undefined|NaN|null/);
+    }
+  });
+
+  it("参議院の人数の画像には、参議院全体の構成ではないことを書く", () => {
+    for (const chamber of targets) {
+      const images = electionSectionImages(chamber).filter((i) =>
+        /-(parties|table|status)\.png$/.test(i.file),
+      );
+      expect(images).toHaveLength(3);
+      for (const { file, element } of images)
+        expect(textOf(element).includes("参議院全体の議席の構成ではありません"), file).toBe(
+          chamber.slug === "sangiin",
+        );
     }
   });
 
