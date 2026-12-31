@@ -5,16 +5,19 @@ import type { Citations } from "../lib/citations.ts";
 import { ds, get, resolveSource } from "../lib/data.ts";
 import { formatNumber } from "../lib/format.ts";
 import { preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import { formatTurnout, turnoutKindLabel } from "../lib/turnout.ts";
 import Cite from "./Cite.astro";
 import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   electionName: string;
   turnout: ElectionTurnout;
+  share: Share | null;
   c: Citations;
 }
-const { electionName, turnout, c } = Astro.props;
+const { electionName, turnout, share, c } = Astro.props;
 const label = turnoutKindLabel(turnout);
 const prefName = new Map(ds.prefectures.map((p) => [p.code, p.name]));
 const { national } = turnout;
@@ -22,7 +25,10 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
 ---
 
 <section class="card" id="turnout" aria-labelledby="turnout-h">
-  <h2 id="turnout-h" class="card-title">投票率（{label}）<Cite c={c} sourceId={turnout.sourceId} /></h2>
+  <div class="card-head">
+    <h2 id="turnout-h" class="card-title">投票率（{label}）<Cite c={c} sourceId={turnout.sourceId} /></h2>
+    {share && <SectionShare share={share} />}
+  </div>
   <dl class="facts">
     <div>
       <dt class="sub small">全国の投票率</dt>
