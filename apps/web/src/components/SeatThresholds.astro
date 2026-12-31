@@ -71,7 +71,8 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
 
   <div class="picker" data-picker hidden>
     <fieldset>
-      <legend class="legend">会派を選んで合計を見る</legend>
+      <legend class="legend">会派を足すと、議決に必要な人数に届く？</legend>
+      <p class="small how">会派にチェックを入れると、人数を足して、必要な人数との差を出します。</p>
       <ul class="choices">
         {
           view.factions.map(({ faction, count }) => (
@@ -92,7 +93,7 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
       <ul class="gaps small" data-picker-gaps></ul>
     </div>
     <p class="small sub">
-      合計は、選んだ会派の人数を足したもので、採決の結果を表すものではありません。会派の人数は「会派別の人数」と同じです。選んだ会派はページの URL に入るので、そのまま共有できます。
+      必要な人数は、上の表の目安です。採決の結果を表すものではありません。会派の人数は「会派別の人数」と同じです。選んだ会派はページの URL に入るので、そのまま共有できます。
     </p>
   </div>
 </section>
@@ -123,7 +124,7 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
       const sum = chosen.reduce((s, b) => s + Number(b.dataset.count), 0);
       result.textContent =
         chosen.length === 0
-          ? "会派を選ぶと、合計と、それぞれの基準との差を出します。"
+          ? ""
           : `選んだ${chosen.length}会派の合計：${sum}人`;
       gaps.replaceChildren(
         ...(chosen.length === 0
@@ -222,6 +223,9 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
     font-weight: 700;
     margin-bottom: 4px;
   }
+  .how {
+    margin: 0 0 4px;
+  }
   .choices {
     list-style: none;
     margin: 0;
@@ -230,12 +234,24 @@ const thresholds = seatThresholds(view.seatTotal, chamber.id === "kokkai-shugiin
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 0 12px;
   }
+  /* スマホでは、入る幅なら2列にして、選んだ結果が近くに見えるようにする */
+  @media (max-width: 599px) {
+    .choices {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+  }
   .choices label {
     display: flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
     cursor: pointer;
+  }
+  @media (max-width: 599px) {
+    .choices label {
+      gap: 6px;
+      white-space: nowrap;
+    }
   }
   .choices input {
     width: 20px;
