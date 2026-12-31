@@ -33,8 +33,8 @@ const { pageImages } = await import("../src/lib/page-images.ts");
 const { electionSeats } = await import("../src/lib/election-seats.ts");
 const { timelineOf } = await import("../src/lib/elections.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
-const { lensCloud } = await import("../src/lib/word-cloud.ts");
-const { FIELD_COLOR } = await import("../src/lib/words.ts");
+const { wordsImage } = await import("../src/lib/words-image.ts");
+const { backgroundWords } = await import("../src/lib/words.ts");
 const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
@@ -634,42 +634,6 @@ function plainChamber(chamber: Parameters<typeof data.dissolutionOf>[0], width: 
   return svgImage(circles, VIEW, width);
 }
 
-/** 国会で出た言葉（決定事項78）：発言の多いほうから、読める大きさで入る数だけを、レンズの中に並べる */
-function wordsImage(page: NonNullable<(typeof pageImages)[number]["words"]>): El {
-  const d = 346;
-  const top = [...page.period.words].sort((a, b) => b.speeches - a.speeches).slice(0, 11);
-  return h(
-    "div",
-    {
-      display: "flex",
-      position: "relative",
-      width: d,
-      height: d,
-      borderRadius: d,
-      background: "#fff",
-      border: "5px solid #6FAE97",
-    },
-    ...lensCloud(top, { diameter: d, min: 25, max: 72, gap: 5, horizontal: true }).map((p) =>
-      h(
-        "div",
-        {
-          display: "flex",
-          position: "absolute",
-          left: p.x - 5 - d / 2,
-          top: p.y - 5 - p.size / 2,
-          width: d,
-          justifyContent: "center",
-          fontSize: p.size,
-          lineHeight: 1,
-          fontWeight: 700,
-          color: FIELD_COLOR[p.item.field],
-        },
-        p.item.word,
-      ),
-    ),
-  );
-}
-
 const REPORT_ICON = `<g fill="none" stroke="${C.link}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7" fill="#e7f2ee"/><path d="M16 16l5 5M10.5 7.2v4M10.5 13.8v.1"/></g>`;
 
 /** 選挙の回ごとの当選者の議席図を、古い順に小さく並べる（席の並びと色は、ページの議席図と同じ） */
@@ -853,21 +817,12 @@ for (const p of pageImages) {
         p.art === "timeline" && chamber
           ? timelineImage(p.name, timelineOf(chamber))
           : p.words
-            ? centeredFrame(
-                h(
-                  "div",
-                  { display: "flex", flex: 1, justifyContent: "center" },
-                  column(
-                    4,
-                    wordsImage(p.words),
-                    h(
-                      "div",
-                      { fontSize: 40, fontWeight: 700, lineHeight: 1.3 },
-                      `${p.name}（${p.line}）`,
-                    ),
-                  ),
-                ),
-              )
+            ? wordsImage({
+                title: `${p.name}（${p.line}）${data.isSample ? "架空の見本" : ""}`,
+                words: p.words.period.words,
+                background: backgroundWords(p.words),
+                logo: siteConfig.logoText,
+              })
             : artImage(
                 p.art === "report"
                   ? svgImage(REPORT_ICON, { width: 24, height: 24 }, 140)

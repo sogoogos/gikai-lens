@@ -20,8 +20,8 @@ export interface LensOptions {
   min: number;
   max: number;
   gap: number;
-  /** 横書きだけにする（共有用の画像） */
-  horizontal?: boolean;
+  /** 横書きだけにする言葉（英字のほかに） */
+  flat?: RegExp;
 }
 
 const LATIN = /[A-Za-z]/;
@@ -32,7 +32,7 @@ type Box = [left: number, top: number, right: number, bottom: number];
 
 function place<T extends CloudWord>(
   words: readonly T[],
-  { diameter, gap, horizontal }: LensOptions,
+  { diameter, gap, flat }: LensOptions,
   min: number,
   max: number,
 ): Placed<T>[] | null {
@@ -63,7 +63,7 @@ function place<T extends CloudWord>(
     const latin = LATIN.test(item.word);
     const first = !latin && k > 1 && [...item.word].length <= 6 && random() < 0.3;
     let found: Placed<T> | null = null;
-    for (const vertical of latin || horizontal ? [false] : [first, !first]) {
+    for (const vertical of latin || flat?.test(item.word) ? [false] : [first, !first]) {
       const long = widthOf(item.word) * size;
       const w = (vertical ? size : long) + gap * 1.6;
       const h = (vertical ? long : size) + gap;
@@ -99,4 +99,26 @@ export function lensCloud<T extends CloudWord>(words: readonly T[], o: LensOptio
     }
   }
   return [];
+}
+
+/**
+ * レンズの後ろに敷く言葉の行（会議録の紙面のように見せる）。1行に width 分の言葉を、順に流し込む。
+ * 行ごとにずらして始め、終わりは枠で切る。言葉が足りなければ、はじめに戻る
+ */
+export function backgroundRows(
+  words: readonly string[],
+  o: { width: number; rows: number; size: number },
+): { words: string[]; offset: number }[] {
+  if (words.length === 0) return [];
+  let next = 0;
+  return Array.from({ length: o.rows }, (_, row) => {
+    const offset = -((row * 37) % 90);
+    const line: string[] = [];
+    for (let used = offset; used < o.width; ) {
+      const word = words[next++ % words.length] ?? "";
+      line.push(word);
+      used += (widthOf(word) + 1) * o.size;
+    }
+    return { words: line, offset };
+  });
 }

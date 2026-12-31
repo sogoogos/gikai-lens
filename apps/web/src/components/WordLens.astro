@@ -4,14 +4,16 @@
  * 同じ言葉と件数を下の一覧に文字で出しているので、図は読み上げの対象にしない（キーボードでは一覧をたどる）
  */
 import { WORD_FIELDS } from "@gikai-lens/schema";
-import { lensCloud } from "../lib/word-cloud.ts";
+import { backgroundRows, lensCloud } from "../lib/word-cloud.ts";
 import { FIELD_COLOR, FIELD_LABEL, type WordRow } from "../lib/words.ts";
 
 interface Props {
   /** 発言の数の多い順 */
   rows: WordRow[];
+  /** 後ろに薄く敷く言葉 */
+  background: string[];
 }
-const { rows } = Astro.props;
+const { rows, background } = Astro.props;
 /** スマホでは字が小さくなりすぎるので、多いほうから40語にする */
 const PHONE_WORDS = 40;
 const views = [
@@ -22,13 +24,21 @@ const views = [
     items: lensCloud(rows.slice(0, PHONE_WORDS), { diameter: 358, min: 11.5, max: 42, gap: 2.6 }),
   },
 ];
+/** 後ろの言葉の行（1200×900 に描き、枠に合わせて切る） */
+const ROW = 42;
+const SIZE = 25;
+const lines = backgroundRows(background, { width: 1300, rows: Math.ceil(900 / ROW), size: SIZE });
 const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
 ---
 
 <div class="word-lens">
+  <div class="stage" data-pagefind-ignore>
+  <svg class="back" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {lines.map((l, i) => <text x={l.offset} y={i * ROW + 20} font-size={SIZE}>{l.words.join("　")}</text>)}
+  </svg>
   {
     views.map(({ kind, d, items }) => (
-      <svg class={kind} viewBox={`0 0 ${d} ${d}`} aria-hidden="true" data-word-lens>
+      <svg class={`lens ${kind}`} viewBox={`0 0 ${d} ${d}`} aria-hidden="true" data-word-lens>
         <circle class="ring" cx={d / 2} cy={d / 2} r={d / 2 - d * 0.0055} stroke-width={d * 0.0105} />
         {items.map(({ item, x, y, size, vertical }) => (
           <a href={`#w-${item.word}`} tabindex="-1" data-word={item.word}>
@@ -44,6 +54,7 @@ const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
       </svg>
     ))
   }
+  </div>
   <!-- 押した言葉の説明（図のすぐ下） -->
   <slot />
   <ul class="legend">
@@ -52,20 +63,42 @@ const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
 </div>
 
 <style>
-  .word-lens > svg {
-    display: block;
+  /* 会議録のように敷いた言葉の上に、レンズを置く */
+  .stage {
+    position: relative;
+    overflow: hidden;
+    /* カードの左右の余白の外まで広げる */
+    margin: -24px -24px 0;
+    border-radius: 15px 15px 0 0;
+    padding: 28px 0;
+    background: #1d4a3d;
+  }
+  .back {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 720px;
+    height: 100%;
+  }
+  .back text {
+    fill: #fff;
+    fill-opacity: 0.17;
+  }
+  .lens {
+    position: relative;
+    display: block;
+    width: min(720px, 100% - 48px);
     margin: 0 auto;
+    border-radius: 50%;
+    box-shadow: 0 14px 44px rgb(0 0 0 / 0.42);
   }
   .phone {
     display: none !important;
   }
   .ring {
     fill: #fff;
-    stroke: var(--accent);
+    stroke: #8cc7b1;
   }
-  text {
+  .lens text {
     text-anchor: middle;
     dominant-baseline: central;
   }
@@ -100,11 +133,18 @@ const fields = WORD_FIELDS.filter((f) => rows.some((r) => r.field === f));
     margin-right: 6px;
     vertical-align: -1px;
   }
+  @media (max-width: 767px) {
+    .stage {
+      margin: -20px -16px 0;
+    }
+  }
   @media (max-width: 599px) {
-    /* カードの余白の分も使って、字を小さくしすぎない */
-    .word-lens > svg {
-      width: calc(100% + 24px);
-      margin: 0 -12px;
+    /* 字を小さくしすぎないよう、幅いっぱいに置く */
+    .stage {
+      padding: 20px 0;
+    }
+    .lens {
+      width: calc(100% - 12px);
     }
     .wide {
       display: none !important;

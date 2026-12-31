@@ -9,6 +9,7 @@ import { urls } from "../lib/urls.ts";
  */
 import type { WordPageView } from "../lib/words.ts";
 import {
+  backgroundWords,
   FIELD_LABEL,
   kokkaiWords,
   monthLabel,
@@ -66,11 +67,11 @@ const lead = page.month
 
   <section class="card" aria-labelledby="h-lens" data-words>
     <h2 id="h-lens" class="visually-hidden">言葉の図</h2>
-    <p class="small sub from">{from}から<br />言葉を押すと、発言の数が出ます</p>
-    <WordLens rows={byCount}>
+    <WordLens rows={byCount} background={backgroundWords(page)}>
+      <p class="small sub from">{from}から<br />言葉を押すと、発言の数が出ます</p>
       <div class="picked" data-picked-word aria-live="polite" hidden></div>
     </WordLens>
-    <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野です。発言の多さは、賛成・反対や、重要さを表すものではありません。</p>
+    <p class="small caution">字の大きさは、その言葉が出た発言の数です。色は、その言葉がよく出た委員会の分野です。発言の多さは、賛成・反対や、重要さを表すものではありません。背景の薄い字は、この年に選んだ、ほかの言葉です。</p>
     {page.partial && <p class="small caution">{page.month ? "この月" : `${monthLabel(page.year.months.find((m) => m.partial)?.month ?? "")}`}の会議録は、まだ出そろっていないことがあります。</p>}
   </section>
 
@@ -174,7 +175,7 @@ const lead = page.month
   }
   .from {
     text-align: center;
-    margin-bottom: 8px;
+    margin-top: 12px;
   }
   .caution {
     margin-top: 12px;

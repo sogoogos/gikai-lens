@@ -18,11 +18,11 @@ export const FIELD_LABEL: Record<WordField, string> = {
 };
 /** 白い地に字で書いても読める濃さ（コントラスト 4.5:1 以上） */
 export const FIELD_COLOR: Record<WordField, string> = {
-  foreign: "#3d6a94",
-  economy: "#a0672b",
-  living: "#8a5277",
-  land: "#3a7761",
-  governance: "#5d6b80",
+  foreign: "#2565a3",
+  economy: "#a95b12",
+  living: "#93407f",
+  land: "#24765a",
+  governance: "#46566f",
 };
 
 export interface WordPageView {
@@ -70,4 +70,11 @@ export function wordRows(p: WordPageView): WordRow[] {
     const w = picked.get(e.word);
     return w ? [{ ...w, reading: e.reading, monthly: e.monthly }] : [];
   });
+}
+
+/** レンズの後ろに薄く敷く言葉：その年に選んだ言葉のうち、このページの図にないもの（なければ図の言葉） */
+export function backgroundWords(p: WordPageView): string[] {
+  const shown = new Set(p.period.words.map((w) => w.word));
+  const rest = p.year.entries.map((e) => e.word).filter((w) => !shown.has(w));
+  return rest.length > 0 ? rest : [...shown];
 }
