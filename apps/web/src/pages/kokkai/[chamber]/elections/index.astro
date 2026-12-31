@@ -19,6 +19,7 @@ import {
   colorsFor,
   electionsOf,
   electionView,
+  hasTimeline,
   kindsOf,
   partiesAcross,
   pastRoundsOf,
@@ -57,8 +58,7 @@ const kindName = last.kind === "general" ? "総選挙" : last.kind === "regular"
 const year = (d: string) => `${d.slice(0, 4)}年`;
 const span = `${shortName(first)}（${year(first.date)}）から${shortName(last)}（${year(last.date)}）まで`;
 
-// 総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。通常選挙は半数だけなので、議席図にしない（#29）
-const timelineOk = views.length > 1 && elections.every((e) => e.kind === "general");
+const timelineOk = hasTimeline(chamber);
 
 // 出典：各回の当選人数の表（列の見出しに付ける）と選挙の一覧
 const seatSourceIds = elections.map(

@@ -2,6 +2,7 @@
  * 選挙の結果（党派別の当選人数・得票数）の表示用データをビルド時に組み立てる。
  * 党派の名前は資料の表記のまま。改称・合流した党派を結び付けない。
  */
+
 import {
   compareKana,
   type ElectedSummary,
@@ -18,6 +19,7 @@ import type {
   ElectionPartyResult,
 } from "@gikai-lens/schema";
 import { ds } from "./data.ts";
+import type { SeatBlock } from "./election-seats.ts";
 
 /** 区分の表示名と、表の列の順 */
 const KIND_LABEL: [DistrictKind, string][] = [
@@ -174,4 +176,36 @@ export function partiesAcross(views: ElectionView[]): string[] {
       totals.set(r.party, (totals.get(r.party) ?? 0) + (r.elected?.total ?? 0));
   }
   return [...totals].sort(([a, x], [b, y]) => y - x || compareKana(a, b)).map(([p]) => p);
+}
+
+/** 当選者の議席図に並べる、党派ごとの人数と色（当選者の多い順） */
+export function electedBlocks(view: ElectionView): SeatBlock[] {
+  return view.rows.flatMap((r): SeatBlock[] => {
+    const n = r.elected?.total ?? 0;
+    return n > 0 ? [[n, r.colorToken]] : [];
+  });
+}
+
+/**
+ * 当選者の議席図を回ごとに並べられるか。総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。
+ * 通常選挙は半数だけなので、議席図にしない（#29）
+ */
+export function hasTimeline(chamber: Chamber): boolean {
+  const elections = electionsOf(chamber);
+  return elections.length > 1 && elections.every((e) => e.kind === "general");
+}
+
+/** 回ごとの、選挙の年と当選者の議席図の並び（古い順）。議席図にしない院は空 */
+export function timelineOf(chamber: Chamber): { year: string; blocks: SeatBlock[] }[] {
+  if (!hasTimeline(chamber)) return [];
+  return [
+    ...(pastRoundsOf(chamber)?.rounds ?? []).map((r) => ({
+      year: r.date.slice(0, 4),
+      blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
+    })),
+    ...electionsOf(chamber).map((e) => ({
+      year: e.date.slice(0, 4),
+      blocks: electedBlocks(electionView(chamber, e)),
+    })),
+  ];
 }

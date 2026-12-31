@@ -12,7 +12,7 @@ import {
   hasMemberData,
   partyDataPending,
 } from "./data.ts";
-import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
+import { electionsOf, electionView, kindsOf, shortName, timelineOf } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { GLOSSARY } from "./glossary.ts";
 import { hasOrganization } from "./organization-data.ts";
@@ -39,6 +39,8 @@ export interface PageImage {
   nameLines?: readonly string[];
   line: string;
   note: string;
+  /** 絵のある画像の種類。なければ、名前を大きく書く画像にする */
+  art?: "chamber" | "timeline" | "report";
 }
 
 /** 「第45回」と「衆議院議員総選挙」に分ける（1行だと、LINE の正方形の切り取りで両端が欠けるため） */
@@ -52,6 +54,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
   const dissolved = dissolutionOf(chamber) ? "解散したときの" : "";
   const elections = electionsOf(chamber);
   const [first, last] = [elections[0], elections.at(-1)];
+  const timeline = timelineOf(chamber);
   const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
   return [
     // 準備中の院の一覧は検索に載せないので、共通の画像のままにする
@@ -109,9 +112,18 @@ function chamberPages(chamber: Chamber): PageImage[] {
           {
             path: urls.elections(chamber),
             file: of("elections"),
-            kicker: chamber.name,
-            name: "選挙の結果",
-            line: `${shortName(first)}から${shortName(last)}まで・${elections.length}回分`,
+            ...(timeline.length > 0
+              ? {
+                  art: "timeline" as const,
+                  kicker: "選挙の結果",
+                  name: `${chamber.name}の議席の移り変わり`,
+                  line: `${timeline[0]?.year}年から${timeline.at(-1)?.year}年まで・${timeline.length}回分`,
+                }
+              : {
+                  kicker: chamber.name,
+                  name: "選挙の結果",
+                  line: `${shortName(first)}から${shortName(last)}まで・${elections.length}回分`,
+                }),
             note: "党派別の当選者数を出典つきで掲載",
           },
         ]
@@ -201,6 +213,26 @@ export const pageImages: PageImage[] = [
         },
       ]
     : []),
+  {
+    path: urls.about(),
+    file: "/og/pages/about.png",
+    kicker: "議会レンズ",
+    name: "誰でも、同じ事実を見られるように",
+    nameLines: ["誰でも、同じ事実を", "見られるように"],
+    line: "このサイトを作った理由",
+    note: "",
+    art: "chamber",
+  },
+  {
+    path: urls.about("report"),
+    file: "/og/pages/report.png",
+    kicker: "議会レンズ",
+    name: "誤りを見つけたら教えてください",
+    nameLines: ["誤りを見つけたら", "教えてください"],
+    line: "確かめて直し、訂正も残します",
+    note: "",
+    art: "report",
+  },
   {
     path: urls.changes(),
     file: "/og/pages/changes.png",
