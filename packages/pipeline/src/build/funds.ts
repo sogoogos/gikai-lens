@@ -24,6 +24,11 @@ import type {
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
 import {
+  applyConfirmedPages,
+  type ConfirmedPages,
+  confirmedFor,
+} from "../funds/confirmed-pages.ts";
+import {
   countingUsage,
   type FundsClient,
   readIncomeBands,
@@ -106,6 +111,8 @@ export interface FundsContext {
   retryNotCollected?: boolean;
   /** 同じ年分の結果が「見つからない」（not-found）のものも探し直す（一覧のページや picks を足したとき） */
   retryNotFound?: boolean;
+  /** 使うページを運営者が決めた報告書（書かなければ funds/confirmed-pages.ts の登録。テスト用） */
+  confirmedPages?: readonly ConfirmedPages[];
   /** 読む前に、その団体の報告書かを確かめる（build/related-funds.ts） */
   verify?: (args: {
     org: PoliticalOrganization;
@@ -267,7 +274,13 @@ export type FoundReport = Extract<LocatedReport, { kind: "found" }>;
  * これまでの結果と合わせる（combineGrids）。OCR の道具が落ちたら、次の解像度で試す。試し終えていれば false。
  * どの解像度でも見分けられなければ、はじめの失敗を投げる
  */
-function surveyor(pdf: ReportPdf, pages: number, dir: string) {
+function surveyor(
+  pdf: ReportPdf,
+  pages: number,
+  dir: string,
+  /** 運営者が使うページを決めた報告書なら、そのとおりかを確かめて反映する */
+  confirm: (g: GridResult) => GridResult,
+) {
   const looks: GridResult[] = [];
   /** OCR の道具などが落ちた解像度 */
   const failed: number[] = [];
@@ -276,7 +289,7 @@ function surveyor(pdf: ReportPdf, pages: number, dir: string) {
   return {
     /** これまでに合わせた結果（はじめの next() のあとに使う） */
     get grid(): GridResult {
-      return combineGrids(looks);
+      return confirm(combineGrids(looks));
     },
     get looks() {
       return looks.length;
@@ -499,11 +512,18 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       if (wrong) caution = wrong.caution;
       const pages = totalPages(pdf);
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
-      const survey = surveyor(pdf, pages, dir);
+      const survey = surveyor(pdf, pages, dir, (g) =>
+        applyConfirmedPages(g, { pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages),
+      );
       await survey.next();
       while (unsettled(survey.grid) && (await survey.next()));
       let grid = survey.grid;
       const where = () => {
+        const confirmed = confirmedFor({ pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages);
+        const chosen =
+          confirmed && stopReason(grid) === null
+            ? `・運営者が決めたページ（使わない総括表 ${confirmed.unused.join(",")}）`
+            : "";
         const skipped = skippedOf(grid);
         const unsent = [
           skipped.length > 0 ? `合計の行が分からないので送らない ${skipped.join(",")}` : "",
@@ -519,7 +539,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         const retried = survey.grid.ocrRetries
           ? `（OCR の道具が落ち、分け方を変えて読み直した画像 ${survey.grid.ocrRetries}）`
           : "";
-        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${again}${failed}${retried}`;
+        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${chosen}${again}${failed}${retried}`;
       };
       const mismatch = (note: string, more: Partial<FundReport & FundLog> = {}) => {
         const { pdf: info, corrections, failedChecks, usage: u } = more;
