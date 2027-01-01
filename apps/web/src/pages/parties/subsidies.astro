@@ -69,7 +69,7 @@ const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publis
           </section>
         )}
         {others.length > 0 && (
-          <section aria-labelledby="h-others">
+          <section class="others" aria-labelledby="h-others">
             <h2 id="h-others" class="group">いまの政党の一覧にない団体</h2>
             <p class="small sub">資料の表には載っていて、国会議員の所属を確かめている<a href={urls.parties()}>政党の一覧</a>にはない団体です。</p>
             {others.map(({ row }, i) => (
@@ -80,6 +80,9 @@ const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publis
             ))}
           </section>
         )}
+        <p class="small files">
+          この数字は、CSV と JSON でも配っています：<a href={urls.data("party-subsidies")}>額と繰り越し</a>・<a href={urls.data("party-subsidy-items")}>使い道</a>
+        </p>
       </>
     )
   }
@@ -89,6 +92,16 @@ const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publis
 <style>
   .was {
     font-weight: 400;
+  }
+  .others > .card + .card {
+    margin-top: 20px;
+  }
+  .files {
+    margin: 16px 0;
+  }
+  .files a {
+    display: inline-block;
+    padding: 12px 0;
   }
   .group {
     font-size: 18px;
