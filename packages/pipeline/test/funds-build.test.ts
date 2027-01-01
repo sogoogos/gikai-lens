@@ -316,6 +316,30 @@ describe("報告書を読んで記録する", () => {
       expect(renders).toEqual([]);
     });
 
+    it("運営者が使うページを決めた報告書は、登録のとおりに見分けられたときだけ読む", async () => {
+      const read = async (pages: number) => {
+        grid = { ...GRID, duplicates: [4] };
+        const confirmedPages = [
+          { pdfUrl: PDF_URL, pages, summary: 2, expenditure: 3, unused: [4] },
+        ];
+        const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+        try {
+          return await buildFundReports(ds, context({ office: office(hit), confirmedPages }));
+        } finally {
+          grid = GRID;
+        }
+      };
+      expect((await read(3)).reports[0]).toMatchObject({
+        status: "ok",
+        pdf: { read: { summary: 2, expenditure: 3 } },
+      });
+      // ページ数の違う PDF（差し替え）は、これまでどおり止まる
+      expect((await read(9)).reports[0]).toMatchObject({
+        status: "mismatch",
+        note: "総括表（その2・その13）のページがほかにもある（4）",
+      });
+    });
+
     describe("支出の総括表のページがない報告書", () => {
       const single = {
         ...READ,
