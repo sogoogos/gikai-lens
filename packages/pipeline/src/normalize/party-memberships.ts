@@ -9,6 +9,8 @@
  * - 決められない人（当たる議員が2人以上・見つからない・一覧の2人が同じ議員に当たる）が1人でもいれば問題として返す
  *   （取り込みは、その党だけを前回のデータのままにする。決定事項70）
  * - 読めなかった党（unread）は、前回の政党・所属・役職・出典をそのまま入れ、listUnread の印を付ける
+ * - 読めなかった党の人が、今回ほかの党の一覧に新しく載ったら、読めなかった党の所属をその日で終わらせる（決定事項83）。
+ *   前回から両方の一覧に載っている人は、両方の党が載せているので、そのまま残す
  * - 始まりの日は入党した日ではなく、一覧で確かめた日（出典の取得日。中身が前回と同じ出典は前回の取得日のまま）。
  *   前回から載っている人は、前回の日のまま。載らなくなった人は、その日を終わりの日にする（離党した日ではない）。
  *   載らなくなった人は、氏名を注意に出す
@@ -17,7 +19,7 @@
  *   確かめた日。前回と同じ人・同じ肩書きなら前回の日のまま）。代表者が変わったら注意に出す
  */
 import { createHash } from "node:crypto";
-import { partyListedNote, partyListName } from "@gikai-lens/core";
+import { partyListedNote, partyListName, partyMovedNote } from "@gikai-lens/core";
 import type {
   Faction,
   Membership,
@@ -536,6 +538,40 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       );
   }
 
+  // 一覧を読めなかった党の人が、今回ほかの党の一覧に新しく載ったら、読めなかった党の所属をその日で終わらせる（決定事項83）。
+  // 残したままだと、党を移った人が2つの党に出続けるため。前回から両方に載っている人は、両方の党が載せているので終わらせない
+  const openBefore = new Set(openPrev.map((pm) => `${pm.partyId} ${pm.personId}`));
+  const unreadIds = new Set(input.lists.filter((l) => "unread" in l).map((l) => l.site.id));
+  const partyName = new Map(parties.map((p) => [p.id, p.name]));
+  const newlyListed = new Map(
+    partyMemberships
+      .filter(
+        (pm) =>
+          pm.to === null &&
+          !unreadIds.has(pm.partyId) &&
+          !openBefore.has(`${pm.partyId} ${pm.personId}`),
+      )
+      .map((pm) => [pm.personId, pm] as const),
+  );
+  for (const [i, pm] of partyMemberships.entries()) {
+    if (pm.to !== null || !unreadIds.has(pm.partyId)) continue;
+    const to = newlyListed.get(pm.personId);
+    if (!to) continue;
+    const [left, joined] = [partyName.get(pm.partyId) ?? "", partyName.get(to.partyId) ?? ""];
+    partyMemberships[i] = {
+      ...pm,
+      to: [pm.from, to.from].sort().at(-1) ?? pm.from,
+      sourceId: to.sourceId,
+      note: partyMovedNote(partyListName(left), partyListName(joined)),
+    };
+    // 代表者だった人でも、一覧に載っていない人と同じく、党の役職は残さない
+    const role = roles.findIndex((r) => r.orgId === pm.partyId && r.personId === pm.personId);
+    if (role >= 0) roles.splice(role, 1);
+    notes.push(
+      `${left}の一覧は今回読めなかったが、前回まで載っていた${peopleById.get(pm.personId)?.name.value ?? pm.personId}が${joined}の一覧に新しく載ったので、${left}の所属を終わらせた。${left}のページを見て確かめる`,
+    );
+  }
+
   // 終わった所属が、今回は作らなかった出典（一覧のページの分け方が変わったときなど）を指していれば、前回の出典を残す
   for (const id of new Set(partyMemberships.map((pm) => pm.sourceId))) {
     if (sourceById.has(id)) continue;
@@ -604,7 +640,6 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
       : `${site.name}のページを見て、いまの所属を確かめる`;
     const own = openOf(site.id);
     // 前回も両方に載っていた人は出さない（両方の党が載せているだけのことがあり、見直しても変わらないため）
-    const openBefore = new Set(openPrev.map((pm) => `${pm.partyId} ${pm.personId}`));
     const both = parties
       .filter((p) => p.id !== site.id)
       .flatMap((p) =>

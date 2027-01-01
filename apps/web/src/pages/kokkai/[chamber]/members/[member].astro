@@ -247,7 +247,7 @@ const partyNote = (pm: PartyMembership): string | null => {
     );
   const listed = listedPeriodBy(pm.note);
   return listed
-    ? `${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に載っていないことを確認。入党・離党の日ではありません`
+    ? `${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に${listed.moved ? `${withFormattedDates(listed.to, formatDate)}に載ったこと` : "載っていないこと"}を確認。入党・離党の日ではありません`
     : pm.note
       ? withFormattedDates(pm.note, formatDate)
       : null;

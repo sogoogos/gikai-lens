@@ -612,6 +612,16 @@ describe("政党の変更を記録する（決定事項45）", () => {
     expect(r.notes).toEqual([]);
   });
 
+  it("一覧を読めない党の所属を、ほかの党の一覧に載ったので終わらせた人は、載った1件だけ。載らなくなったとは書かない（決定事項83）", () => {
+    const [a, b] = before.parties ?? [];
+    const moved = { ...pm("m2", "party-a", DATE), sourceId: "src-party-b" };
+    const over = { partyMemberships: [pm("m1", "party-a"), moved, pm("m2", "party-b")] };
+    const unread = { ...a, listUnread: true } as Dataset["parties"][number];
+    const r = after({ ...over, parties: [unread, b as Dataset["parties"][number]] });
+    expect(brief(r.changes)).toEqual(["m2 B党 listed"]);
+    expect(r.notes).toEqual([]);
+  });
+
   it("議員でなくなった人が党の一覧から外れても、離党と読み違えられるので書かない", () => {
     const ended = membership("m2", "shugiin-ko", {
       to: "2026-12-15",
