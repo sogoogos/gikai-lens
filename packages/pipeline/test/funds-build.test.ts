@@ -317,10 +317,10 @@ describe("報告書を読んで記録する", () => {
     });
 
     it("運営者が使うページを決めた報告書は、登録のとおりに見分けられたときだけ読む", async () => {
-      const read = async (pages: number) => {
-        grid = { ...GRID, duplicates: [4] };
+      const read = async (pages: number, over: Partial<GridResult> = {}) => {
+        grid = { ...GRID, summary: 1, duplicates: [2], ...over };
         const confirmedPages = [
-          { pdfUrl: PDF_URL, pages, summary: 2, expenditure: 3, unused: [4] },
+          { pdfUrl: PDF_URL, pages, summary: 1, expenditure: 3, unused: [2] },
         ];
         const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
         try {
@@ -329,14 +329,26 @@ describe("報告書を読んで記録する", () => {
           grid = GRID;
         }
       };
-      expect((await read(3)).reports[0]).toMatchObject({
+      const ok = await read(3);
+      expect(ok.reports[0]).toMatchObject({
         status: "ok",
-        pdf: { read: { summary: 2, expenditure: 3 } },
+        pdf: { read: { summary: 1, expenditure: 3 } },
       });
+      // 総括表が2組あったことを、原本と見比べる人に知らせる
+      expect(ok.logs[0]?.detail).toContain("運営者が決めたページ（使わない総括表 2）");
+      // 訂正した総括表を見分けられず、訂正前のもの（2ページ目）だけが見つかった：何も送らずに止まる
+      renders.length = 0;
+      const lost = await read(3, { summary: 2, duplicates: [] });
+      expect(renders).toEqual([]);
+      expect(lost.reports[0]).toMatchObject({
+        status: "mismatch",
+        note: "総括表（その2・その13）のページがほかにもある（1）",
+      });
+      expect(lost.reports[0]).not.toHaveProperty("values");
       // ページ数の違う PDF（差し替え）は、これまでどおり止まる
       expect((await read(9)).reports[0]).toMatchObject({
         status: "mismatch",
-        note: "総括表（その2・その13）のページがほかにもある（4）",
+        note: "総括表（その2・その13）のページがほかにもある（2）",
       });
     });
 

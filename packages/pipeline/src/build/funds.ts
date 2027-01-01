@@ -23,7 +23,11 @@ import type {
 } from "@gikai-lens/schema";
 import type { PoliteFetcher } from "../fetch/http.ts";
 import { isAuthError } from "../funds/client.ts";
-import { applyConfirmedPages, type ConfirmedPages } from "../funds/confirmed-pages.ts";
+import {
+  applyConfirmedPages,
+  type ConfirmedPages,
+  confirmedFor,
+} from "../funds/confirmed-pages.ts";
 import {
   countingUsage,
   type FundsClient,
@@ -515,6 +519,11 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       while (unsettled(survey.grid) && (await survey.next()));
       let grid = survey.grid;
       const where = () => {
+        const confirmed = confirmedFor({ pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages);
+        const chosen =
+          confirmed && stopReason(grid) === null
+            ? `・運営者が決めたページ（使わない総括表 ${confirmed.unused.join(",")}）`
+            : "";
         const skipped = skippedOf(grid);
         const unsent = [
           skipped.length > 0 ? `合計の行が分からないので送らない ${skipped.join(",")}` : "",
@@ -530,7 +539,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         const retried = survey.grid.ocrRetries
           ? `（OCR の道具が落ち、分け方を変えて読み直した画像 ${survey.grid.ocrRetries}）`
           : "";
-        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${again}${failed}${retried}`;
+        return `${hit.note ?? ""}ページ ${pages}、その2 ${grid.summary || "なし"}・その13 ${grid.expenditure || "なし"}・その3〜6 ${grid.income.join(",") || "なし"}${unsent.length > 0 ? `（${unsent.join("・")}）` : ""}${grid.crossed.length > 0 ? `・×で消されたページ ${grid.crossed.join(",")}` : ""}${chosen}${again}${failed}${retried}`;
       };
       const mismatch = (note: string, more: Partial<FundReport & FundLog> = {}) => {
         const { pdf: info, corrections, failedChecks, usage: u } = more;

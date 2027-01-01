@@ -42,6 +42,21 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
       expect(left(grid(over)), JSON.stringify(over)).not.toEqual([]);
   });
 
+  it("訂正した書類の総括表を見分けられず、訂正前の書類だけが見つかったときも止まる", () => {
+    // ほかの総括表が見つかっていない（duplicates が空）ので、そのままでは訂正前の金額を読んでしまう
+    expect(left(grid({ summary: 7, expenditure: 12, duplicates: [], income: [] }))).toEqual([2, 4]);
+    expect(left(grid({ expenditure: 12, duplicates: [] }))).toEqual([4, 7]);
+    expect(left(grid({ summary: 7, expenditure: 0, duplicates: [], income: [] }))).toEqual([
+      2, 4, 12,
+    ]);
+    expect(left(grid({ duplicates: [], income: [3, 8] }))).toEqual([7, 12]);
+  });
+
+  it("まだ見つかっていない総括表があるだけなら、解像度を変えて見分け直せるように、そのまま返す", () => {
+    expect(left(grid({ expenditure: 0, duplicates: [] }))).toEqual([]);
+    expect(left(grid({ expenditure: 0, duplicates: [7] }))).toEqual([7]);
+  });
+
   it("訂正した書類が収支の総括表だけなら、ほかのページは訂正前の書類のものを使う", () => {
     const only: ConfirmedPages = { ...entry, summary: 2, expenditure: 12, unused: [4] };
     const found = grid({ expenditure: 12, duplicates: [4], income: [5, 6, 7] });
