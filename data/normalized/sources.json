@@ -26923,22 +26923,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-related-fund-report-2025-related-org-m255-cd92dd8939",
-    "url": "https://www.pref.osaka.lg.jp/documents/141842/07p10329.pdf",
-    "title": "自由民主党大阪府第十九選挙区支部 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-24",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m255-78b38a85fb",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ta0380.pdf",
-    "title": "谷川とむ後援会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-24",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-related-fund-report-2025-related-org-m264-c9cc6785cc",
     "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-jimin_005-1",
     "pageUrl": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/kokkai20261118",
@@ -27008,14 +26992,6 @@
     "url": "https://www.pref.gifu.lg.jp/uploaded/attachment/527375.pdf",
     "title": "自由民主党岐阜県第三選挙区支部 収支報告書（令和7年分）",
     "publisher": "岐阜県選挙管理委員会",
-    "retrievedAt": "2026-12-24",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-related-fund-report-2025-related-org-m411-b1cf65ac8d",
-    "url": "https://www.pref.osaka.lg.jp/documents/141842/07p10349.pdf",
-    "title": "自由民主党大阪府第十三選挙区支部 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-24",
     "licenseId": "prefecture"
   },
@@ -27569,5 +27545,29 @@
       "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m255-cd92dd8939",
+    "url": "https://www.pref.osaka.lg.jp/documents/141842/07p10329.pdf",
+    "title": "自由民主党大阪府第十九選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2027-01-01",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m255-78b38a85fb",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07ta0380.pdf",
+    "title": "谷川とむ後援会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2027-01-01",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-related-fund-report-2025-related-org-m411-b1cf65ac8d",
+    "url": "https://www.pref.osaka.lg.jp/documents/141842/07p10349.pdf",
+    "title": "自由民主党大阪府第十三選挙区支部 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2027-01-01",
+    "licenseId": "prefecture"
   }
 ]
