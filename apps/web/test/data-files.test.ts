@@ -21,6 +21,7 @@ const links = {
   district: (d: { id: string }) => `https://example.com/d/${d.id}/`,
   election: (e: { id: string }) => `https://example.com/e/${e.id}/`,
   party: (p: { id: string }) => `https://example.com/p/${p.id}/`,
+  words: (month: string) => `https://example.com/w/${month}/`,
 };
 const files = buildDataFiles(ds, refDate, links);
 const sources = new Map(ds.sources.map((s) => [s.id, s]));
@@ -68,6 +69,8 @@ describe("データ配布の表（#125、決定事項34）", () => {
       "candidates-sangiin",
       "party-subsidies",
       "party-subsidy-items",
+      "kokkai-words",
+      "kokkai-words-monthly",
     ]);
   });
 
@@ -139,6 +142,52 @@ describe("データ配布の表（#125、決定事項34）", () => {
     expect(turnout).toBeCloseTo((Number(voters) / Number(electors)) * 100, 2);
     const without = buildDataFiles({ ...ds, electionTurnout: [] }, refDate, links);
     expect(without.map((f) => f.slug)).not.toContain("election-turnout");
+  });
+
+  it("国会で出た言葉は、件数の順ではなく、期間ごとの五十音順。まとめの行は月とページが空（決定事項78）", () => {
+    const year = ds.kokkaiWords?.years[0];
+    if (!year) throw new Error("サンプルにない");
+    const months = column("kokkai-words", "month");
+    expect([...new Set(months)]).toEqual([null, 4, 5, 6]);
+    expect(months).toHaveLength(
+      year.whole.words.length + year.months.reduce((n, m) => n + m.words.length, 0),
+    );
+    const urls = column("kokkai-words", "url");
+    expect(months.map((m) => m === null)).toEqual(urls.map((u) => u === null));
+    expect(urls.at(-1)).toBe("https://example.com/w/2026-06/");
+    for (const m of new Set(months)) {
+      const readings = column("kokkai-words", "reading").filter((_, i) => months[i] === m);
+      const sorted = [...readings].sort((a, b) => String(a).localeCompare(String(b), "ja"));
+      expect(readings).toEqual(sorted);
+    }
+    // 月ごとの表の数は、月の行の数と同じ
+    const row = file("kokkai-words").rows.find((r) => r.cells[1] === 5)?.cells ?? [];
+    const monthly = file("kokkai-words-monthly").rows.find((r) => r.cells[1] === row[2])?.cells;
+    expect(monthly?.[3 + 4]).toBe(row[4]);
+    expect(file("kokkai-words").notes.join("")).toContain("2026年6月の会議録は、まだ出そろって");
+    const without = buildDataFiles({ ...ds, kokkaiWords: undefined }, refDate, links);
+    expect(without.map((f) => f.slug).filter((x) => x.startsWith("kokkai-words"))).toEqual([]);
+  });
+
+  it("国会で出た言葉：まだ読んでいない月は空、国会が開かれなかった月は 0", () => {
+    const words = ds.kokkaiWords;
+    if (!words) throw new Error("サンプルにない");
+    const readOn = (retrievedAt: string) =>
+      buildDataFiles(
+        {
+          ...ds,
+          sources: ds.sources.map((s) => (s.id === words.sourceId ? { ...s, retrievedAt } : s)),
+        },
+        refDate,
+        links,
+      );
+    // 7月に6月分までを読んだ
+    const files = readOn("2026-07-10");
+    const of = (m: number) => new Set(column("kokkai-words-monthly", `month${m}`, files));
+    expect([of(1), of(7), of(12)]).toEqual([new Set([0]), new Set([null]), new Set([null])]);
+    expect(of(6)).not.toContain(null);
+    const next = readOn("2027-01-10");
+    expect(new Set(column("kokkai-words-monthly", "month12", next))).toEqual(new Set([0]));
   });
 
   it("比例復活の印は、小選挙区と比例代表の両方の行に付く", () => {

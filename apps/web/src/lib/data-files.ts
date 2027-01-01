@@ -26,14 +26,18 @@ import type {
   Election,
   Party,
   Person,
+  PickedWord,
   Source,
   SubsidyParty,
+  WordPeriod,
+  WordYear,
 } from "@gikai-lens/schema";
 import { SUBSIDY_ITEMS } from "@gikai-lens/schema";
 import { formatDate } from "./format.ts";
 import { servingConfirmedBy } from "./notes.ts";
 import { preliminaryNoteByRound } from "./preliminary.ts";
 import { SUBSIDY_LABEL } from "./subsidy-labels.ts";
+import { FIELD_LABEL } from "./word-fields.ts";
 
 export type CellValue = string | number | boolean | null;
 
@@ -61,6 +65,8 @@ export interface DataFileLinks {
   district: (d: District) => string;
   election: (e: Election) => string;
   party: (p: Party) => string;
+  /** 「国会で出た言葉」の月のページ（「2026-03」） */
+  words: (month: string) => string;
 }
 
 const KIND: Record<DistrictKind, string> = {
@@ -1016,6 +1022,122 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     () => [subsidies?.breakdownSourceId],
   );
 
+  // 国会で出た言葉（決定事項78）。だれが・どの党が話したかと、発言の本文は、もとから持っていない
+  const words = ds.kokkaiWords;
+  const wordYears = [...(words?.years ?? [])].reverse();
+  const wordsReadOn = ds.sources.find((s) => s.id === words?.sourceId)?.retrievedAt ?? "";
+  const monthText = (month: string) => `${Number(month.slice(0, 4))}年${Number(month.slice(5))}月`;
+  const partialMonths = wordYears.flatMap((y) => y.months.filter((m) => m.partial));
+  const wordNotes = [
+    "言葉は、出た回数などの数の規則で選んだもので、会議録に出た言葉の全部ではありません。人の名前・党の名前・役所の名前・国会の決まった言い回しは外しています。選び方と、手で外した言葉は、「国会で出た言葉」のページに全部書いています。",
+    "発言の数は、その言葉が出た発言の数です。1つの発言に何度出ても1件と数えます。発言の多さは、賛成・反対や、重要さを表すものではありません。",
+    "議員と、大臣・政府の職員・参考人の発言を数えています。委員長などの議事の進行は入れていません。",
+    ...(partialMonths.length > 0
+      ? [
+          `${partialMonths.map((m) => monthText(m.month)).join("・")}の会議録は、まだ出そろっていないことがあります。`,
+        ]
+      : []),
+    "発言の本文と、だれが話したかは入れていません。発言の著作権は発言者にあります。",
+  ];
+  interface WordRow {
+    year: WordYear;
+    month: string | null;
+    period: WordPeriod;
+    w: PickedWord;
+    reading: string;
+  }
+  // 件数の順にはせず、取り込みで並べた読みの五十音順にする
+  const wordRowsOf = (year: WordYear, period: WordPeriod, month: string | null): WordRow[] => {
+    const picked = new Map(period.words.map((w) => [w.word, w]));
+    return year.entries.flatMap(({ word, reading }) => {
+      const w = picked.get(word);
+      return w ? [{ year, month, period, w, reading }] : [];
+    });
+  };
+  const wordFile = table(
+    {
+      slug: "kokkai-words",
+      name: "国会で出た言葉",
+      description:
+        "衆議院・参議院の会議録から数の規則で選んだ、年ごと・月ごとの言葉と、その言葉が出た発言と会議の数。",
+      notes: [
+        ...wordNotes,
+        "年の言葉は、月ごとに選んだ言葉のうち、1年の発言の数が多いものです。月の言葉は、ほかの月より多く出た言葉です。発言が1,000件より少ない月は、言葉を選んでいません。",
+        "年のまとめのあとに、月を古い順に並べています。それぞれの中は、読みの五十音順です。",
+      ],
+    },
+    wordYears.flatMap((y) => [
+      ...wordRowsOf(y, y.whole, null),
+      ...y.months.flatMap((m) => wordRowsOf(y, m, m.month)),
+    ]),
+    [
+      ["year", "年", "会議のあった年", (r) => r.year.year],
+      [
+        "month",
+        "月",
+        "会議のあった月。1年分のまとめの行は空",
+        (r) => (r.month === null ? null : Number(r.month.slice(5))),
+      ],
+      ["word", "言葉", "会議録に出た言葉", (r) => r.w.word],
+      ["reading", "読み", "ひらがな", (r) => r.reading],
+      ["speeches", "出た発言の数", "その期間に、その言葉が出た発言の数", (r) => r.w.speeches],
+      ["meetings", "出た会議の数", "その期間に、その言葉が出た会議の数", (r) => r.w.meetings],
+      [
+        "field",
+        "分野",
+        "その言葉がよく出た会議の分野（5つ）。会議の名前で決めていて、言葉の意味では決めていません",
+        (r) => FIELD_LABEL[r.w.field],
+      ],
+      [
+        "allSpeeches",
+        "数えた発言",
+        "その期間に数えた発言の全部の数（割合を出すときの分母）",
+        (r) => r.period.speeches,
+      ],
+      ["allMeetings", "数えた会議", "その期間に数えた会議の全部の数", (r) => r.period.meetings],
+      [
+        "url",
+        "ページ",
+        "議会レンズの、その月のページ。1年分のまとめの行は空",
+        (r) => (r.month === null ? null : links.words(r.month)),
+      ],
+    ],
+    () => [words?.sourceId],
+  );
+  // まだ読んでいない月は、0 ではなく空にする
+  const isUnread = (y: WordYear, i: number) =>
+    `${y.year}-${String(i + 1).padStart(2, "0")}` >= wordsReadOn.slice(0, 7) &&
+    y.entries.every((e) => e.monthly[i] === 0);
+  const wordMonthFile = table(
+    {
+      slug: "kokkai-words-monthly",
+      name: "国会で出た言葉の月ごとの数",
+      description:
+        "「国会で出た言葉」に入っている言葉が出た発言の数を、1月から12月までの月ごとに並べたもの。",
+      notes: [
+        ...wordNotes,
+        "会議の多い月は、どの言葉も数が多くなります。国会が開かれていない月は、0 か、少ない数です。",
+        "新しい年から順に並べています。年の中は、読みの五十音順です。",
+      ],
+    },
+    wordYears.flatMap((year) => year.entries.map((e) => ({ year, e }))),
+    [
+      ["year", "年", "会議のあった年", (r) => r.year.year],
+      ["word", "言葉", "会議録に出た言葉", (r) => r.e.word],
+      ["reading", "読み", "ひらがな", (r) => r.e.reading],
+      ...Array.from(
+        { length: 12 },
+        (_, i): ColumnOf<{ year: WordYear; e: WordYear["entries"][number] }> => [
+          `month${i + 1}`,
+          `${i + 1}月`,
+          `${i + 1}月に、その言葉が出た発言の数`,
+          (r) => (isUnread(r.year, i) ? null : (r.e.monthly[i] ?? null)),
+        ],
+      ),
+    ],
+    () => [words?.sourceId],
+  );
+
   return [
     memberFile,
     factionFile,
@@ -1032,6 +1154,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     // 政党交付金は、取り込んでからだけ配る（行がなければ下で外れる）
     subsidyFile,
     subsidyItemFile,
+    // 国会で出た言葉も、取り込んでからだけ配る
+    wordFile,
+    wordMonthFile,
   ].filter((f) => f.rows.length > 0);
 }
 

@@ -116,6 +116,9 @@ const lead = page.month
     </FoldedNotes>
     <p class="small">発言の本文は、<a href={NDL_URL} rel="noopener">国会会議録検索システム</a>で、言葉を入れて調べられます。議会レンズは、発言の本文を保存していません。</p>
   </section>
+  <p class="small files">
+    この数字は、CSV と JSON でも配っています：<a href={urls.data("kokkai-words")}>言葉と発言の数</a>・<a href={urls.data("kokkai-words-monthly")}>月ごとの数</a>
+  </p>
   <SourceList c={c} />
   <SectionShareDialog />
 </EntityPage>
@@ -183,6 +186,13 @@ const lead = page.month
 </style>
 
 <style>
+  .files {
+    margin: 16px 0;
+  }
+  .files a {
+    display: inline-block;
+    padding: 12px 0;
+  }
   .periods {
     display: flex;
     flex-wrap: wrap;
