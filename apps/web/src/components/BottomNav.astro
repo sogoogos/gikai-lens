@@ -64,7 +64,8 @@ const items = [
   .bottom-nav {
     display: none;
   }
-  @media (max-width: 767px) {
+  /* 紙には出さない（A4 の幅は768px より狭く、固定したままだと各ページの下に重なる） */
+  @media screen and (max-width: 767px) {
     .bottom-nav {
       position: fixed;
       left: 0;
