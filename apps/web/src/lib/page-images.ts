@@ -119,7 +119,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
               ? {
                   art: "timeline" as const,
                   kicker: "選挙の結果",
-                  name: `${chamber.name}の議席の移り変わり`,
+                  name: `${chamber.name}の当選者の議席の移り変わり`,
                   line: `${timeline[0]?.date.slice(0, 4)}年から${timeline.at(-1)?.date.slice(0, 4)}年まで・${timeline.length}回分`,
                 }
               : {

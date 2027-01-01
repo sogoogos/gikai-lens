@@ -60,3 +60,13 @@ export function ringSeats(rings: SeatRings): ElectionSeat[] {
   };
   return [...place(layout.outer, outer, 0), ...place(layout.inner, inner, outer.length)];
 }
+
+/** となりの回で、古いほうの外側の輪が、そのまま新しいほうの内側の輪になるか（同じ当選者の席として動かしてよいか） */
+export function carriesOver(older: SeatRings, newer: SeatRings): boolean {
+  const [outer, inner] = [older[0], newer[1]];
+  return (
+    inner !== undefined &&
+    outer.length === inner.length &&
+    outer.every(([n, color], i) => inner[i]?.[0] === n && inner[i]?.[1] === color)
+  );
+}
