@@ -950,7 +950,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "政党ごとの、交付された政党交付金、支出の総額、前の年からの繰り越しと翌年への繰り越し（基金の残高）。",
       notes: [
-        ...subsidyNotes("足した額と総額"),
+        ...subsidyNotes("足した額や引いた額と、総額や翌年への繰り越し"),
         ...(gapNames.length > 0
           ? [
               `${gapNames.join("・")}は、交付された額・前の年からの繰り越し・運用で増えた額の合計から支出を引いた額と、翌年への繰り越しが合いません。資料には、交付金の返還があった場合などは合わないことがあると書かれています。`,
@@ -989,7 +989,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "政党交付金とその基金からの支出の、政党ごと・使い道の項目ごとの金額。本部の支出と支部の支出に分けた額も入っています。",
       notes: [
-        ...subsidyNotes("項目を足した額と、「政党交付金の額と繰り越し」の支出の総額"),
+        ...subsidyNotes(
+          "項目を足した額と「政党交付金の額と繰り越し」の支出の総額や、本部と支部を足した額と「金額」の欄",
+        ),
         "項目は資料の順です。支出のない項目も、0 の行として入れています。割合は入れていません。",
       ],
     },
