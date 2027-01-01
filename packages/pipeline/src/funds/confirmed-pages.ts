@@ -4,6 +4,7 @@
  * 見分けた結果が登録と1つでも違えば、読まずに止める（登録の書き間違いや見分けの誤りで、別の書類を読まないため）
  */
 import type { GridResult } from "./grid.ts";
+import type { IncomeSection } from "./pages.ts";
 
 export interface ConfirmedPages {
   /** 報告書の PDF */
@@ -15,11 +16,17 @@ export interface ConfirmedPages {
   expenditure: number;
   /** 使わない総括表（訂正前の書類） */
   unused: readonly number[];
+  /**
+   * 訂正した書類に収入の項目（その3〜その6）のページがないとき、うしろの書類のそのページと、運営者が原本で読んだ合計（円）。
+   * 手書きの訂正が合計の行の外に書かれていることがあり、切り出した帯では読めないので、AI には読ませない。
+   * 金額が違えば「本年の収入 = 党費 + 寄附 + (3)〜(6)」が合わず、数値は載らない
+   */
+  income?: readonly { page: number; section: IncomeSection; total: number }[];
 }
 
 /**
  * どれも、手書きで訂正した書類が先、訂正前の書類がうしろ（運営者が 2027-01-01 に原本を見て確かめた）。訂正した書類には2つの形がある。
- * - 2つの総括表がそろっている：訂正前の書類は、どのページも使わない
+ * - 直したページだけ（2つの総括表はそろっている）：直していない収入の項目のページは、うしろの書類のものを使う（income）
  * - 表紙と「収支の総括表」だけ：訂正のないほかのページは、訂正前の書類のものを使う。訂正で支出や収入の合計が変わっていれば、
  *   訂正した総括表と合わないので、照合で落ちる（数値は載らない）。合計が同じで分け方だけが変わったものは照合では分からないので、
  *   データの Pull Request で原本と見比べる
@@ -32,6 +39,7 @@ export const CONFIRMED_PAGES: readonly ConfirmedPages[] = [
     summary: 2,
     expenditure: 4,
     unused: [7, 12],
+    income: [{ page: 8, section: 6, total: 7_962 }],
   },
   // 谷川とむ後援会（令和7年分）
   {
@@ -40,14 +48,19 @@ export const CONFIRMED_PAGES: readonly ConfirmedPages[] = [
     summary: 2,
     expenditure: 4,
     unused: [7, 9],
+    income: [{ page: 8, section: 6, total: 2_500_072 }],
   },
-  // 自由民主党大阪府第十九選挙区支部（令和7年分）
+  // 自由民主党大阪府第十九選挙区支部（令和7年分）。書類が3組あり、交付金は2組めの手書きの訂正（10ページ）が新しい
   {
     pdfUrl: "https://www.pref.osaka.lg.jp/documents/141842/07p10329.pdf",
     pages: 47,
     summary: 2,
     expenditure: 5,
     unused: [9, 13, 21],
+    income: [
+      { page: 10, section: 5, total: 13_150_000 },
+      { page: 15, section: 6, total: 9_785 },
+    ],
   },
   // 未来予想図研究会（令和7年分）。訂正した書類は、収支の総括表だけ
   {
@@ -86,13 +99,15 @@ export function applyConfirmedPages(
 ): GridResult {
   const c = confirmedFor(report, confirmed);
   if (!c) return grid;
-  // 見つかっていない総括表（0）は、解像度を変えて見分け直すので、ここでは止めない
+  // 見つかっていない総括表（0）だけでは、食い違いとしない（ほかの総括表も見つかっていなければ、解像度を変えて見分け直す）
   const agrees =
     (grid.summary === 0 || grid.summary === c.summary) &&
     (grid.expenditure === 0 || grid.expenditure === c.expenditure) &&
     grid.duplicates.every((p) => c.unused.includes(p)) &&
     // 収入のページは、使う2つの総括表のあいだにあるものだけ（2つの総括表がそろっているのに、訂正前の書類のページが混ざっていない）
-    grid.income.every((p) => p > c.summary && p < c.expenditure);
+    grid.income.every((p) => p > c.summary && p < c.expenditure) &&
+    // 収入の項目をうしろの書類から使うときは、訂正した書類にはそのページがない（同じ項目を2度数えないため）
+    (!c.income || grid.income.length === 0);
   if (!agrees) {
     const others = new Set([...grid.duplicates, c.summary, c.expenditure, ...c.unused]);
     for (const p of [grid.summary, grid.expenditure]) others.delete(p);

@@ -64,6 +64,16 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
     expect(r).toEqual({ ...found, duplicates: [] });
   });
 
+  it("収入の項目をうしろの書類から使う登録では、訂正した書類に収入のページが見つかったら止まる", () => {
+    const withIncome: ConfirmedPages = {
+      ...entry,
+      income: [{ page: 8, section: 6, total: 7_962 }],
+    };
+    const r = (g: GridResult) => applyConfirmedPages(g, { pdfUrl, pages: 14 }, [withIncome]);
+    expect(r(grid({ income: [] })).duplicates).toEqual([]);
+    expect(r(grid({ income: [3] })).duplicates).toEqual([7, 12]);
+  });
+
   it("登録のない報告書と、ページ数の変わった（差し替えられた）報告書には使わない", () => {
     expect(left(grid(), { pdfUrl: "https://example.lg.jp/b.pdf", pages: 14 })).toEqual([7, 12]);
     expect(left(grid(), { pdfUrl, pages: 15 })).toEqual([7, 12]);
@@ -77,6 +87,15 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
       expect(Math.min(...c.unused), c.pdfUrl).toBeGreaterThan(c.summary);
       expect(c.unused, c.pdfUrl).not.toContain(c.expenditure);
       expect(Math.max(...c.unused), c.pdfUrl).toBeLessThanOrEqual(c.pages);
+      // 収入の合計は、うしろの書類の、総括表でないページから。1つの項目は1ページだけ
+      const income = c.income ?? [];
+      expect(new Set(income.map((x) => x.section)).size, c.pdfUrl).toBe(income.length);
+      for (const { page, total } of income) {
+        expect(page, c.pdfUrl).toBeGreaterThan(c.expenditure);
+        expect(page, c.pdfUrl).toBeLessThanOrEqual(c.pages);
+        expect(c.unused, c.pdfUrl).not.toContain(page);
+        expect(total, c.pdfUrl).toBeGreaterThan(0);
+      }
     }
   });
 });

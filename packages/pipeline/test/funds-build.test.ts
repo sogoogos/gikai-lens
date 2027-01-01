@@ -352,6 +352,43 @@ describe("報告書を読んで記録する", () => {
       });
     });
 
+    it("訂正した書類にない収入の項目は、運営者が原本で読んだ合計で照合する。金額が違えば載せない", async () => {
+      // 本年の収入 500,000円のうち、党費は 90,000円。残りの 10,000円の「その他の収入」は、うしろの書類にしかない
+      const short = { ...READ, membershipFees: { amount: 90_000, members: 10 } };
+      const read = async (total?: number) => {
+        grid = { ...GRID, summary: 1, expenditure: 2, duplicates: [] };
+        const income =
+          total === undefined ? {} : { income: [{ page: 3, section: 6 as const, total }] };
+        const confirmedPages = [
+          { pdfUrl: PDF_URL, pages: 3, summary: 1, expenditure: 2, unused: [], ...income },
+        ];
+        const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+        try {
+          return await buildFundReports(
+            ds,
+            context({ office: office(hit), client: answering(short), confirmedPages }),
+          );
+        } finally {
+          grid = GRID;
+        }
+      };
+      const ok = await read(10_000);
+      expect(ok.reports[0]).toMatchObject({
+        status: "ok",
+        values: { income: { membershipFees: 90_000, other: 10_000, grants: 0 } },
+        // 画面の原本へのリンクに、そのページが入る
+        pdf: { read: { summary: 1, expenditure: 2, income: [3], incomeBands: [3] } },
+      });
+      expect(ok.logs[0]?.detail).toContain("原本で読んだ収入の合計 3ページ");
+      for (const wrong of [await read(9_999), await read()]) {
+        expect(wrong.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+        });
+        expect(wrong.reports[0]).not.toHaveProperty("values");
+      }
+    });
+
     describe("支出の総括表のページがない報告書", () => {
       const single = {
         ...READ,
