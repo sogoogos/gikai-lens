@@ -13,6 +13,7 @@ import {
   type LookupResult,
   lookupPostal,
   type PostalPayload,
+  sourcesFor,
 } from "../lib/postal-lookup.ts";
 import RepCardMaker, { type RepCardProps } from "./RepCardMaker.tsx";
 
@@ -188,13 +189,6 @@ function Found({
                 )}
               </div>
             )}
-            {g.bases.length > 0 && (
-              <div class="small note">
-                {g.bases.map((b) => (
-                  <p key={b}>{BASIS_TEXT[b]}</p>
-                ))}
-              </div>
-            )}
             {g.districts.map((di) => {
               const d = payload.districts[di];
               if (!d) return null;
@@ -217,6 +211,14 @@ function Found({
                 </div>
               );
             })}
+            {g.bases.length > 0 && (
+              <details class="small basis">
+                <summary>この区に決めた方法</summary>
+                {g.bases.map((b) => (
+                  <p key={b}>{BASIS_TEXT[b]}</p>
+                ))}
+              </details>
+            )}
           </section>
         );
       })}
@@ -224,7 +226,7 @@ function Found({
       <RepCardMaker key={result.postal} groups={result.groups} payload={payload} card={card} />
       <p class="small sub">
         出典：
-        {payload.sources.map((s, i) => (
+        {sourcesFor(payload, result).map((s, i) => (
           <span key={s.url}>
             {i > 0 && "、"}
             <a href={s.url} rel="noopener">

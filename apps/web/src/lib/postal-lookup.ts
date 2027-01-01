@@ -11,8 +11,11 @@ import type { DistrictKind, PostalAmbiguity, PostalBasis } from "@gikai-lens/sch
 
 export type PostalPayload = {
   v: 5;
-  /** 出典の表示用（郵便番号データ、選挙区の割り当てに使った資料） */
-  sources: { title: string; url: string; retrievedAt: string }[];
+  /**
+   * 出典の表示用（郵便番号データ、選挙区の割り当てに使った資料）。
+   * place は、その市区町村の区を決めるのにだけ使った資料（条例）の市区町村名（places と同じ書き方）
+   */
+  sources: { title: string; url: string; retrievedAt: string; place?: string }[];
   districts: {
     name: string;
     kind: DistrictKind;
@@ -203,6 +206,10 @@ export const AMBIGUITY_TEXT: Record<AmbiguityReason, string> = {
 export const BASIS_TEXT: Record<PostalBasis, string> = {
   "census-town":
     "この町名は、法律（公職選挙法 別表第一）の区域に名前が挙がっていません。令和2年国勢調査の町丁・字の一覧（e-Stat）を加工して、別表が名前を挙げる町とは別の町であることを確かめたので、別表で「ほかの区に属しない区域」とされている区としています。",
+  "office-town":
+    "法律（公職選挙法 別表第一）は、この市区町村を「〇〇支所管内」のように、役所の受け持ちで分けています。この町を受け持つ支所や出張所を、市区町村の条例で確かめました。",
+  "office-rest":
+    "法律（公職選挙法 別表第一）は、この市区町村を「〇〇支所管内」のように、役所の受け持ちで分けています。この町は、市区町村の条例でどの支所や出張所の受け持ちにもなっていないので、本庁の受け持ちとしています。町の名前は、令和2年国勢調査の町丁・字の一覧（e-Stat）を加工して確かめました。",
 };
 
 /** 表示する選挙区の種類と順番 */
@@ -272,6 +279,19 @@ export function lookupPostal(payload: PostalPayload, input: string): LookupResul
     groups.push({ kind, label, districts, ambiguous, reasons: [...reasons], bases: [...bases] });
   }
   return { status: "found", postal, places, groups };
+}
+
+/** 結果の下に出す出典。市区町村の条例は、その条例で区を決めた市区町村を調べたときだけ出す */
+export function sourcesFor(
+  payload: PostalPayload,
+  result: Extract<LookupResult, { status: "found" }>,
+): PostalPayload["sources"] {
+  const byOffice = result.groups.some((g) => g.bases.some((b) => b !== "census-town"));
+  return payload.sources.filter(
+    ({ place }) =>
+      place === undefined ||
+      (byOffice && result.places.some((p) => p === place || p.startsWith(`${place} `))),
+  );
 }
 
 export function formatPostal(postal: string): string {

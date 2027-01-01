@@ -12,6 +12,7 @@ import {
   Prefecture,
 } from "@gikai-lens/schema";
 import type { JapanPostTown } from "../sources/japanpost.ts";
+import type { OfficeTowns } from "../sources/koshoku/offices.ts";
 import {
   type Coverage,
   type CoverageIndex,
@@ -71,12 +72,16 @@ export interface KokkaiDistrictsInput {
     hokkaidoBureau: string;
     /** 令和2年国勢調査の町丁・字の名前（census を渡すときだけ） */
     census?: string;
+    /** 支所の受け持ちを定めた条例（muniKey → 出典の ID。officeTowns を渡すときだけ） */
+    offices?: ReadonlyMap<string, string>;
   };
   /**
    * 別表の町名がすべて国勢調査の一覧にある市区町村の、国勢調査の町名（alignedCensusTowns の aligned）。
    * 別表に名前のない町域のうち、この一覧にある町を「第N区に属しない区域」の区に決める（#72）
    */
   census?: ReadonlyMap<string, ReadonlySet<string>>;
+  /** 条例の支所の受け持ちの町名（muniKey ごと。別表が「〇〇支所管内」で区を分けている市区町村。決定事項86） */
+  officeTowns?: ReadonlyMap<string, OfficeTowns>;
 }
 
 export interface KokkaiDistricts {
@@ -290,8 +295,10 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
   const seen = new Set<string>();
   /** 国勢調査の町名で区を決めた町域のある都道府県（その都道府県の表の出典に足す） */
   const censusPrefs = new Set<string>();
+  /** 条例の支所の受け持ちで区を決めた町域のある都道府県 → その条例の出典 */
+  const officeSources = new Map<string, Set<string>>();
   for (const t of input.towns) {
-    const r = resolveTown(t, input.index, input.census);
+    const r = resolveTown(t, input.index, input.census, input.officeTowns);
     const smd = [...r.candidates].sort(compareDistrictKey).map(singleMemberId);
     if (smd.length === 0) throw new Error(`小選挙区が見つからない郵便番号: ${t.postalCode}`);
     const block = blockOfPref.get(t.prefCode);
@@ -311,6 +318,14 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
     } else if (r.reason === "census-town") {
       area.basis = ["census-town"];
       censusPrefs.add(t.prefCode);
+    } else if (r.reason === "office-town" || r.reason === "office-rest") {
+      area.basis = [r.reason];
+      const muni = muniKey(t.prefCode, t.municipalityName);
+      const id = sourceIds.offices?.get(muni);
+      if (!id) throw new Error(`支所の受け持ちを定めた条例の出典がない: ${muni}`);
+      officeSources.set(t.prefCode, (officeSources.get(t.prefCode) ?? new Set()).add(id));
+      // 本庁の区と、丁目のそろい方は、国勢調査の町名で確かめている（全域に支所の受け持ちがある区は使わない）
+      if ((input.officeTowns?.get(muni)?.census.size ?? 0) > 0) censusPrefs.add(t.prefCode);
     }
     // まったく同じ行は1つにする
     const dedupe = JSON.stringify(area);
@@ -324,6 +339,7 @@ export function buildKokkaiDistricts(input: KokkaiDistrictsInput): KokkaiDistric
     districtSourceIds: [
       law,
       ...(p.code === "01" ? [sourceIds.hokkaidoBureau] : []),
+      ...[...(officeSources.get(p.code) ?? [])].sort(),
       ...(censusPrefs.has(p.code) && sourceIds.census ? [sourceIds.census] : []),
     ],
     areas: (areasByPref.get(p.code) ?? []).sort((a, b) => a.postalCode.localeCompare(b.postalCode)),

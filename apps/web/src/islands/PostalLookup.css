@@ -133,6 +133,10 @@
   color: var(--link);
 }
 
+.lookup .basis p {
+  margin: 0 0 8px;
+}
+
 /* わたしの代表カード（画像にする欄） */
 .lookup .rep-card > summary {
   font-weight: 700;
