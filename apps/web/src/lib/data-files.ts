@@ -923,9 +923,9 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   const subsidies = ds.partySubsidies;
   const partyOf = (row: SubsidyParty) => ds.parties.find((p) => p.id === row.partyId) ?? null;
   const subsidyRows = subsidies?.parties ?? [];
-  const subsidyNotes = [
+  const subsidyNotes = (sum: string) => [
     "政党交付金と、その積み立て（基金）からの支出だけの数字です。寄附や党費なども含めた、党のお金の全部ではありません。",
-    "金額の単位は、資料のとおり千円です。資料が千円未満を四捨五入しているため、足した額と合計が少し違うことがあります。",
+    `金額の単位は、資料のとおり千円です。資料が千円未満を四捨五入しているため、${sum}が少し違うことがあります。`,
     "資料に「不明」と書かれている金額は、空にしています。0 ではありません。",
   ];
   const subsidyColumns = <T>(row: (x: T) => SubsidyParty): ColumnOf<T>[] => [
@@ -950,7 +950,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "政党ごとの、交付された政党交付金、支出の総額、前の年からの繰り越しと翌年への繰り越し（基金の残高）。",
       notes: [
-        ...subsidyNotes,
+        ...subsidyNotes("足した額と総額"),
         ...(gapNames.length > 0
           ? [
               `${gapNames.join("・")}は、交付された額・前の年からの繰り越し・運用で増えた額の合計から支出を引いた額と、翌年への繰り越しが合いません。資料には、交付金の返還があった場合などは合わないことがあると書かれています。`,
@@ -989,7 +989,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
       description:
         "政党交付金とその基金からの支出の、政党ごと・使い道の項目ごとの金額。本部の支出と支部の支出に分けた額も入っています。",
       notes: [
-        ...subsidyNotes,
+        ...subsidyNotes("項目を足した額と、「政党交付金の額と繰り越し」の支出の総額"),
         "項目は資料の順です。支出のない項目も、0 の行として入れています。割合は入れていません。",
       ],
     },

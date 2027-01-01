@@ -3,7 +3,7 @@ term: 政党交付金
 reading: せいとうこうふきん
 summary: 政党助成法に基づいて、国が要件を満たす政党に交付するお金です。
 draft: false
-updatedAt: "2026-12-14"
+updatedAt: "2027-01-01"
 sources:
   - title: 政党助成法 第1条（目的）
     url: https://laws.e-gov.go.jp/law/406AC0000000005
@@ -37,4 +37,4 @@ related: [shushi-hokokusho, shikin-kanri-dantai]
 
 ## 議会レンズでは
 
-政党交付金のデータは、まだ扱っていません。
+[政党交付金](/parties/subsidies/)のページに、総務省の資料による、党ごとの交付された額・使った額・翌年への繰り越しと、使い道の内訳を載せています。支部ごとの報告書は、まだ扱っていません。
