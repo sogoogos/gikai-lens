@@ -24,7 +24,8 @@ export const OfficeAreasFile = z.strictObject({
         number: z.string().min(1),
         url: HttpUrl,
         retrievedAt: IsoDate,
-        note: z.string().min(1).optional(),
+        /** どの時点の条文か、区割りのあとに受け持ちの町が変わっていないか、リンクの注意 */
+        note: z.string().min(1),
       }),
       /** 市区町村の全域が、どれかの支所・出張所の受け持ちになっている（本庁が直接受け持つ町がない） */
       coversAll: z.literal(true).optional(),
@@ -33,6 +34,11 @@ export const OfficeAreasFile = z.strictObject({
       /** 条例の町名からは決めない町と、その理由（区割りのあとに町の境が変わった所など） */
       unsettled: z
         .array(z.strictObject({ town: z.string().min(1), reason: z.string().min(1), url: HttpUrl }))
+        .min(1)
+        .optional(),
+      /** 別表が名前を挙げているのに条例に載っていない支所と、そのままでよい理由（offices.ts の buildOfficeTowns） */
+      unlisted: z
+        .array(z.strictObject({ name: z.string().min(1), reason: z.string().min(1) }))
         .min(1)
         .optional(),
       offices: z

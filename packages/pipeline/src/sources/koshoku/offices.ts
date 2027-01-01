@@ -153,9 +153,19 @@ export function buildOfficeTowns(
       } else add(law.limit.kind === "only" ? law.district : rest, t.qualified);
     }
   }
-  // 別表が名前を挙げる支所が条例にない：本庁と同じ区なら、どちらに入れても区は変わらない
-  for (const [name, l] of named)
-    if (!used.has(name) && l.district !== home) fail(`別表の「${name}」が条例の一覧にない`);
+  // 別表が名前を挙げる支所が条例の一覧になければ止める。名前が変わっただけだと、その支所の町が、別表にない支所の町として
+  // 残りの区に入ってしまう。条例に載っていない支所は、確かめて登録する（unlisted）
+  const unlisted = new Set((areas.unlisted ?? []).map((u) => normalizeName(u.name)));
+  for (const [name, l] of named) {
+    if (used.has(name)) continue;
+    if (!unlisted.has(name)) fail(`別表の「${name}」が条例の一覧にない`);
+    // 受け持ちの町は「条例にない町」として本庁の区になるので、本庁と同じ区のときだけ
+    if (l.district !== home)
+      fail(`別表の「${name}」は本庁と違う区なので、条例の一覧になければ決められない`);
+  }
+  for (const name of unlisted)
+    if (!named.has(name) || used.has(name))
+      fail(`登録した「${name}」は、別表にないか、条例の一覧にある`);
 
   const merged = new Map<string, Part[]>();
   for (const [base, parts] of byTown) {
@@ -180,11 +190,13 @@ export function buildOfficeTowns(
 }
 
 /**
- * 本庁の区ではない町の名前のうち、郵便番号データにも国勢調査にもないもの。表記の違いで当たらないと、
+ * 本庁の区ではない町と、決めないと登録した町の名前のうち、郵便番号データにも国勢調査にもないもの。表記の違いで当たらないと、
  * その町を「条例にない町」として本庁の区に入れてしまうので、人が確かめて登録する（reviewed-towns.ts）
  */
 export function unmatchedOfficeTowns(o: OfficeTowns, postalTowns: ReadonlySet<string>): string[] {
-  return [...o.away].filter((b) => !postalTowns.has(b) && !o.census.has(b)).sort();
+  return [...new Set([...o.away, ...o.unsettled])]
+    .filter((b) => !postalTowns.has(b) && !o.census.has(b))
+    .sort();
 }
 
 /** 名前が紛らわしい（「大治田」と「大治田町」、「香川町安原下」と「香川町安原下第1号」） */

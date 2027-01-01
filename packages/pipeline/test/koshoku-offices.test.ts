@@ -9,11 +9,18 @@ import {
 } from "../src/sources/koshoku/office-areas.ts";
 import {
   buildOfficeTowns,
+  censusChomes,
+  districtByOffice,
   parseOfficeText,
   parseOfficeTown,
   unmatchedOfficeTowns,
 } from "../src/sources/koshoku/offices.ts";
-import { buildCoverage, muniKey, resolvePostal } from "../src/sources/koshoku/resolve.ts";
+import {
+  buildCoverage,
+  muniKey,
+  resolvePostal,
+  splitTopLevel,
+} from "../src/sources/koshoku/resolve.ts";
 import { parseSingleMemberDistricts } from "../src/sources/koshoku/tables.ts";
 import { item, sub, table, town } from "./fixtures/koshoku.ts";
 
@@ -44,6 +51,7 @@ const areas: OfficeAreas = {
     number: "昭和50年条例第1号",
     url: "https://example.lg.jp/",
     retrievedAt: "2027-01-01",
+    note: "架空の条例",
   },
   offices: [
     { name: "例題市東支所", towns: ["東町", "大字川原", "丘一丁目", "緑町の一部"] },
@@ -97,6 +105,12 @@ describe("支所の管内で分かれる市区町村の区を、条例の町名�
   it("別表が支所の中をさらに限っていれば、そのとおりに分ける", () => {
     // 南支所は港町三丁目だけが第一区
     expect(at("港町")).toEqual(["01-1", "office-town"]);
+    const [east, south, ...others] = areas.offices;
+    if (!east || !south) throw new Error("支所がない");
+    const both = { ...south, towns: ["港町二丁目", "港町三丁目", "南町"] };
+    expect(
+      at("港町", { ...areas, offices: [east, both, ...others] }, [...CENSUS, "港町二丁目"]),
+    ).toEqual(["01-1,01-2", "split-by-office"]);
     expect(at("南町")).toEqual(["01-2", "office-town"]);
     // 川原は番地で分かれる
     expect(at("川原")).toEqual(["01-1,01-2", "split-by-office"]);
@@ -124,15 +138,55 @@ describe("支所の管内で分かれる市区町村の区を、条例の町名�
     expect(at("北町", { ...both, nested: true })).toEqual(["01-2", "office-town"]);
   });
 
-  it("別表が名前を挙げる支所が条例になければ止める（本庁と同じ区なら、区は変わらないので止めない）", () => {
-    const without = { ...areas, offices: areas.offices.slice(1) };
-    expect(() => buildOfficeTowns(entries, without, CENSUS)).not.toThrow();
+  it("別表が名前を挙げる支所が条例の一覧になければ止める。本庁と同じ区で、登録してあれば止めない", () => {
+    // 名前が変わっただけだと、その支所の町（第一区）が、残りの区（第二区）に入ってしまう
+    const [east, ...others] = areas.offices;
+    if (!east) throw new Error("支所がない");
+    const renamed = { ...areas, offices: [{ ...east, name: "例題市東総合センター" }, ...others] };
+    expect(() => buildOfficeTowns(entries, renamed, CENSUS)).toThrow("例題市東支所");
+    // 別表の名前を書いておけば、その区になる
+    const named = { ...east, name: "例題市東総合センター", lawName: "例題市東支所" };
+    expect(at("東町", { ...areas, offices: [named, ...others] })).toEqual(["01-1", "office-town"]);
+
+    const without = { ...areas, offices: others };
+    const unlisted = [{ name: "例題市東支所", reason: "条例に載っていない" }];
+    expect(() => buildOfficeTowns(entries, without, CENSUS)).toThrow("例題市東支所");
+    expect(() => buildOfficeTowns(entries, { ...without, unlisted }, CENSUS)).not.toThrow();
+    // 本庁と違う区の支所は、登録してあっても止める
     const other = entries.map((e) =>
       e.coverage.kind === "office" && e.coverage.name.startsWith("例題市東")
         ? { ...e, district: "01-3" }
         : e,
     );
-    expect(() => buildOfficeTowns(other, without, CENSUS)).toThrow("例題市東支所");
+    expect(() => buildOfficeTowns(other, { ...without, unlisted }, CENSUS)).toThrow("本庁と違う区");
+    // 条例の一覧にある支所の登録は、書きまちがい
+    expect(() => buildOfficeTowns(entries, { ...areas, unlisted }, CENSUS)).toThrow("登録した");
+  });
+
+  it("別表が町名で挙げる、本庁と違う区の町と紛らわしい町は、本庁の区に決めない", () => {
+    const law = table("別表第一", [
+      item("北海道"),
+      item("第一区"),
+      item("例題市", sub(1, "本庁管内"), sub(1, "例題市東支所管内")),
+      item("第二区"),
+      item("例題市", sub(1, "沢田町"), sub(1, "第一区に属しない区域")),
+    ]);
+    const list = buildCoverage(
+      parseSingleMemberDistricts(law),
+      new Map([["01", new Set(["例題市"])]]),
+    ).byMuni.get(KEY);
+    const east = { ...areas, offices: areas.offices.slice(0, 1) };
+    const built = buildOfficeTowns(list ?? [], east, [...CENSUS, "沢田", "沢"]);
+    expect(built.away.has("沢田町")).toBe(true);
+    expect(districtByOffice("沢田", built)).toBeNull();
+    expect(districtByOffice("本町", built)).toEqual({ district: "01-1", how: "office-rest" });
+  });
+
+  it("国勢調査の、秘匿でまとめた町名は、1つずつの町に分ける", () => {
+    expect([...censusChomes(["本町一丁目，本町二丁目", "東町"])]).toEqual([
+      ["本町", new Set([1, 2])],
+      ["東町", new Set([null])],
+    ]);
   });
 
   it("本庁の区ではない町の名前が、郵便番号データにも国勢調査にもなければ知らせる", () => {
@@ -143,6 +197,12 @@ describe("支所の管内で分かれる市区町村の区を、条例の町名�
     const built = buildOfficeTowns(entries, odd, CENSUS);
     expect(unmatchedOfficeTowns(built, new Set(["北町"]))).toEqual(["西乃町"]);
     expect(unmatchedOfficeTowns(built, new Set(["西乃町"]))).toEqual([]);
+    // 決めないと登録した町の書きまちがいも知らせる（気づかないと、本庁の区に決まってしまう）
+    const unsettled = [
+      { town: "本丁", reason: "本町の書きまちがい", url: "https://example.lg.jp/" },
+    ];
+    const typo = buildOfficeTowns(entries, { ...areas, unsettled }, CENSUS);
+    expect(unmatchedOfficeTowns(typo, new Set())).toEqual(["本丁"]);
   });
 });
 
@@ -187,6 +247,34 @@ describe("置いてある一覧", () => {
         expect(t, m.name).not.toMatch(/[|[\]〔<>]|^同|改正|附則/);
         expect(parseOfficeTown(t).base, `${m.name} ${t}`).not.toBe("");
       }
+    }
+  });
+
+  it("いまの別表が名前を挙げる支所が、どれも一覧にある", () => {
+    const districts: { municipalities?: { value: { code: string; note?: string }[] | null } }[] =
+      read("data/normalized/kokkai/shugiin/districts.json");
+    const named = districts
+      .flatMap((d) => d.municipalities?.value ?? [])
+      .flatMap((m) =>
+        splitTopLevel(m.note ?? "")
+          .filter((t) => /管内(（|$)/.test(t))
+          .map((t): [string, string] => [m.code, parseOfficeText(t).name]),
+      )
+      .filter(([, name]) => name !== "本庁");
+    expect(named.length).toBeGreaterThan(100);
+    for (const m of municipalities) {
+      const own = named.filter(([code]) => code === m.code).map(([, name]) => name);
+      expect(own.length, m.name).toBeGreaterThan(0);
+      const listed = new Set(
+        [
+          ...m.offices.map((o) => o.lawName ?? o.name),
+          ...(m.unlisted ?? []).map((u) => u.name),
+        ].map((n) => parseOfficeText(`${n}管内`).name),
+      );
+      expect(
+        own.filter((n) => !listed.has(n)),
+        m.name,
+      ).toEqual([]);
     }
   });
 
