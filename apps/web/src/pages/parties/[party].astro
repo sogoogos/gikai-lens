@@ -40,7 +40,7 @@ const unconfirmed = partyCountUnconfirmed(party);
 const count = anyDissolved
   ? byChamber.map((x) => `${partyGroupName(x.chamber)} ${x.members.length}人`).join("・")
   : `国会議員 ${total}人`;
-const lead = unconfirmed ? `${count}（党の一覧は、いま読み取れていません）` : count;
+const lead = unconfirmed ? `${count}（いま一覧を読み取れていません）` : count;
 const subsidy = subsidyOf(party);
 const leader = party.leader.value;
 const leaderPerson = partyLeaderPerson(party);
