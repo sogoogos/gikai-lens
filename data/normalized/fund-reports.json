@@ -24276,12 +24276,13 @@
     "status": "ok",
     "sourceId": "src-soumu-fund-report-2025-m55",
     "pdf": {
-      "sha256": "6b604a8a1c410f185ebedf058ea6c8c2965173ff03db93f111bc5128cade4d20",
+      "sha256": "9d70fa0a728cf51cfdcc7911403d89a7d02100920ca427dca5132f17cf140950",
       "pages": 16,
       "read": {
         "summary": 2,
         "expenditure": 4,
-        "income": []
+        "income": [],
+        "incomeBands": []
       }
     },
     "values": {
@@ -24333,7 +24334,7 @@
         "total": 4166341
       }
     },
-    "checkedOn": "2026-12-10"
+    "checkedOn": "2027-01-02"
   },
   {
     "id": "fund-report-2025-fund-org-m56",

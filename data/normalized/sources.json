@@ -18895,14 +18895,6 @@
     "licenseId": "pdl-1.0"
   },
   {
-    "id": "src-soumu-fund-report-2025-m55",
-    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100440_0016.pdf",
-    "title": "井水会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
-    "publisher": "総務省",
-    "retrievedAt": "2026-12-10",
-    "licenseId": "pdl-1.0"
-  },
-  {
     "id": "src-soumu-fund-report-2025-m56",
     "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/103300_0034.pdf",
     "title": "大川会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
@@ -27697,5 +27689,13 @@
       "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-soumu-fund-report-2025-m55",
+    "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/100440_0016.pdf",
+    "title": "井水会 収支報告書（令和8年11月27日公表(令和7年分 定期公表)）",
+    "publisher": "総務省",
+    "retrievedAt": "2027-01-02",
+    "licenseId": "pdl-1.0"
   }
 ]
