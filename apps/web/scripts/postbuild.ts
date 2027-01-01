@@ -30,8 +30,8 @@ const { DISTRICT_KIND_LABEL, districtAreaLines, districtContents, districtHasIma
 const { wrapImageLine, wrapImageName } = await import("../src/lib/image-lines.ts");
 const { prefectureContents, prefectureImageLines } = await import("../src/lib/prefecture-view.ts");
 const { pageImages } = await import("../src/lib/page-images.ts");
-const { electionSeats } = await import("../src/lib/election-seats.ts");
-const { electionsOf, timelineOf } = await import("../src/lib/elections.ts");
+const { ringSeats } = await import("../src/lib/election-seats.ts");
+const { electionsOf, ringsOf, timelineRounds } = await import("../src/lib/elections.ts");
 const { electionSectionImages } = await import("../src/lib/election-images.ts");
 const { roundSectionImages } = await import("../src/lib/round-images.ts");
 const { populationSectionImages } = await import("../src/lib/population-images.ts");
@@ -647,11 +647,11 @@ function plainChamber(chamber: Parameters<typeof data.dissolutionOf>[0], width: 
 const REPORT_ICON = `<g fill="none" stroke="${C.link}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7" fill="#e7f2ee"/><path d="M16 16l5 5M10.5 7.2v4M10.5 13.8v.1"/></g>`;
 
 /** 選挙の回ごとの当選者の議席図を、古い順に小さく並べる（席の並びと色は、ページの議席図と同じ） */
-function timelineImage(name: string, rounds: ReturnType<typeof timelineOf>): El {
+function timelineImage(name: string, rounds: ReturnType<typeof timelineRounds>): El {
   // 3行までに分ける。真ん中の正方形に収まるように、1行の数で大きさを決める
   const rows = Math.min(3, Math.ceil(rounds.length / 5));
   const per = Math.ceil(rounds.length / rows);
-  const width = Math.min(rows === 1 ? 200 : 118, Math.floor((SQUARE - 10 * (per - 1)) / per));
+  const width = Math.min([200, 165][rows - 1] ?? 118, Math.floor((SQUARE - 10 * (per - 1)) / per));
   const lines: (typeof rounds)[] = [];
   for (let i = 0; i < rows; i++) {
     const used = lines.reduce((n, l) => n + l.length, 0);
@@ -672,7 +672,7 @@ function timelineImage(name: string, rounds: ReturnType<typeof timelineOf>): El 
               column(
                 0,
                 svgImage(
-                  electionSeats(r.blocks)
+                  ringSeats(ringsOf(r))
                     .map(
                       (s) =>
                         `<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${PALETTE[s.color].fill}"/>`,
@@ -681,7 +681,11 @@ function timelineImage(name: string, rounds: ReturnType<typeof timelineOf>): El 
                   VIEW,
                   width,
                 ),
-                h("div", { fontSize: MIN_IMAGE_TEXT, color: C.sub, lineHeight: 1.15 }, r.year),
+                h(
+                  "div",
+                  { fontSize: MIN_IMAGE_TEXT, color: C.sub, lineHeight: 1.15 },
+                  r.date.slice(0, 4),
+                ),
               ),
             ),
           ),
@@ -829,7 +833,7 @@ for (const p of pageImages) {
       file: p.file.slice(1),
       element:
         p.art === "timeline" && chamber
-          ? timelineImage(p.name, timelineOf(chamber))
+          ? timelineImage(p.name, timelineRounds(chamber))
           : p.words
             ? wordsImage({
                 title: `${p.name}（${p.line}）${data.isSample ? "架空の見本" : ""}`,

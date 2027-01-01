@@ -1,7 +1,7 @@
-/** 総選挙の当選者の議席図（時間スライダー。#29）。サンプルデータ（架空）で確かめる */
+/** 選挙の当選者の議席図（時間スライダー。#29）。サンプルデータ（架空）で確かめる */
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { electionSeats } from "../src/lib/election-seats.ts";
+import { electionSeats, ringSeats, type SeatBlock } from "../src/lib/election-seats.ts";
 import { VIEW } from "../src/lib/seat-view.ts";
 
 let data: typeof import("../src/lib/data.ts");
@@ -13,24 +13,70 @@ beforeAll(async () => {
   elections = await import("../src/lib/elections.ts");
 });
 
-describe("総選挙の当選者の議席図", () => {
-  it("画像に並べる回は、古い順で、席の数が当選者の数と合う。半数だけを選ぶ通常選挙は並べない", () => {
-    for (const chamber of data.chambers) {
-      const rounds = elections.timelineOf(chamber);
+describe("選挙の当選者の議席図", () => {
+  const seatsIn = (blocks: readonly SeatBlock[] | undefined) =>
+    (blocks ?? []).reduce((n, [count]) => n + count, 0);
+
+  it("総選挙：並べる回は、もっと古い回も含めて古い順で、席の数が当選者の数と合う", () => {
+    const chambers = data.chambers.filter((c) =>
+      elections.electionsOf(c).some((e) => e.kind === "general"),
+    );
+    expect(chambers.length).toBeGreaterThan(0);
+    for (const chamber of chambers) {
+      const rounds = elections.timelineRounds(chamber);
       const own = elections.electionsOf(chamber);
-      if (own.some((e) => e.kind !== "general")) {
-        expect(rounds).toEqual([]);
-        continue;
-      }
-      if (rounds.length === 0) continue;
       const past = elections.pastRoundsOf(chamber)?.rounds ?? [];
-      expect(rounds.map((r) => r.year)).toEqual(
-        [...past, ...own].map((e) => e.date.slice(0, 4)).sort(),
-      );
-      expect(rounds.map((r) => r.blocks.reduce((n, [count]) => n + count, 0))).toEqual([
+      expect(rounds.map((r) => r.date)).toEqual([...past, ...own].map((e) => e.date).sort());
+      expect(rounds.every((r) => r.groups.length === 1)).toBe(true);
+      expect(rounds.map((r) => seatsIn(elections.ringsOf(r)[0]))).toEqual([
         ...past.map((r) => r.total),
         ...own.map((e) => elections.electionView(chamber, e).total.total),
       ]);
+    }
+  });
+
+  it("通常選挙：前の回のある回だけを並べ、外側にその回、内側に前の回の当選者を置く", () => {
+    const chambers = data.chambers.filter((c) =>
+      elections.electionsOf(c).some((e) => e.kind === "regular"),
+    );
+    expect(chambers.length).toBeGreaterThan(0);
+    for (const chamber of chambers) {
+      const own = elections.electionsOf(chamber);
+      const totals = own.map((e) => elections.electionView(chamber, e).total.total);
+      const rounds = elections.timelineRounds(chamber);
+      expect(rounds.map((r) => r.date)).toEqual(own.slice(1).map((e) => e.date));
+      for (const [i, r] of rounds.entries()) {
+        expect(r.groups.map((g) => g.date)).toEqual([own[i + 1]?.date, own[i]?.date]);
+        const [outer, inner] = elections.ringsOf(r);
+        expect([seatsIn(outer), seatsIn(inner)]).toEqual([totals[i + 1], totals[i]]);
+        expect(r.total).toBe((totals[i] ?? 0) + (totals[i + 1] ?? 0));
+        // となりの回では、外側の輪の人がそのまま内側の輪になる（切り替えたときに席を動かす前提）
+        const next = rounds[i + 1];
+        if (next) expect(elections.ringsOf(next)[1]).toEqual(outer);
+      }
+    }
+  });
+
+  it("2つの輪の席は、外側・内側の順に並び、党派の番号は外側から続く。どの席も図に収まる", () => {
+    const seats = ringSeats([
+      [
+        [80, "c1"],
+        [44, "c2"],
+      ],
+      [
+        [100, "c1"],
+        [24, "neutral"],
+      ],
+    ]);
+    expect(seats).toHaveLength(248);
+    const far = seats.map((s) => Math.hypot(Number(s.x) - VIEW.cx, Number(s.y) - VIEW.cy));
+    expect(Math.min(...far.slice(0, 124))).toBeGreaterThan(Math.max(...far.slice(124)));
+    expect([0, 80, 124, 224].map((i) => seats[i]?.block)).toEqual([0, 1, 2, 3]);
+    expect([79, 123, 223, 247].map((i) => seats[i]?.block)).toEqual([0, 1, 2, 3]);
+    for (const s of seats) {
+      expect(Number(s.x) - Number(s.r)).toBeGreaterThanOrEqual(0);
+      expect(Number(s.x) + Number(s.r)).toBeLessThanOrEqual(VIEW.width);
+      expect(Number(s.y) + Number(s.r)).toBeLessThanOrEqual(VIEW.height);
     }
   });
 

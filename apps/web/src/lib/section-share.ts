@@ -3,7 +3,14 @@
  * 画像の置き場所・共有の文に使う題名・リンク先を、ページ（SectionShare.astro）と画像の生成（postbuild）の両方がここから読む
  */
 import type { Chamber, Election } from "@gikai-lens/schema";
-import { electionsOf, hasTimeline, pastRoundsOf, shortName } from "./elections.ts";
+import {
+  electionsOf,
+  electsHalves,
+  hasTimeline,
+  pastRoundsOf,
+  shortName,
+  timelineRounds,
+} from "./elections.ts";
 import { turnoutOf } from "./turnout.ts";
 import { urls } from "./urls.ts";
 import { type WordPageView, wordPageUrl } from "./words.ts";
@@ -31,17 +38,17 @@ export function electionShares(chamber: Chamber) {
   const years = span(first.date, last.date);
   return {
     /** 議席図の回ごと（もっと古い回を含む。古い順） */
-    rounds: !hasTimeline(chamber)
-      ? []
-      : [...(past?.rounds ?? []), ...elections].map((r): SectionShare & { kai: string } => {
-          const kai = roundNumber(r.name) ?? r.date;
-          return {
-            kai,
-            image: image(`seats-${kai}`),
-            title: `${r.name}の当選者の議席図（${r.date.slice(0, 4)}年）`,
-            path: `${urls.elections(chamber)}?kai=${kai}#timeline`,
-          };
-        }),
+    rounds: timelineRounds(chamber).map((r): SectionShare & { kai: string } => {
+      const kai = roundNumber(r.name) ?? r.date;
+      return {
+        kai,
+        image: image(`seats-${kai}`),
+        title: electsHalves(chamber)
+          ? `${r.name}のあとの議席図（${r.date.slice(0, 4)}年。前の回の当選者を合わせたもの）`
+          : `${r.name}の当選者の議席図（${r.date.slice(0, 4)}年）`,
+        path: `${urls.elections(chamber)}?kai=${kai}#timeline`,
+      };
+    }),
     chart: {
       image: image("parties"),
       title: `${chamber.name}の党派別の当選者数の変遷（${years}）`,

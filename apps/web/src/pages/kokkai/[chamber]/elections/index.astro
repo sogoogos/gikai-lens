@@ -28,6 +28,7 @@ import {
   pastRoundsOf,
   resultsOf,
   shortName,
+  timelineRounds,
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
 import {
@@ -134,7 +135,7 @@ const cell = (party: string, i: number) => {
   {timelineOk && (
     <section class="card" id="timeline" aria-labelledby="timeline-h">
       <h2 id="timeline-h" class="card-title">当選者の議席の移り変わり</h2>
-      <ElectionTimeline views={views} past={past} seatSourceIds={seatSourceIds} shares={shares.rounds} c={c} preliminary={timelinePreliminary} />
+      <ElectionTimeline rounds={timelineRounds(chamber)} shares={shares.rounds} c={c} preliminary={timelinePreliminary} />
     </section>
   )}
 
@@ -249,6 +250,7 @@ const cell = (party: string, i: number) => {
   <ElectionNotes
     chamber={chamber}
     parties={parties}
+    withTimeline={timelineOk}
     concurrent={views.some((v) => v.total.concurrentByElection > 0)}
   />
 

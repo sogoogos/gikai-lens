@@ -19,18 +19,21 @@ import {
   year,
 } from "./card-image.ts";
 import { resolveSource } from "./data.ts";
-import { electionSeats, type SeatBlock } from "./election-seats.ts";
+import { ringSeats } from "./election-seats.ts";
 import {
   colorsFor,
-  electedBlocks,
   electionsOf,
   electionView,
+  electsHalves,
   hasTimeline,
   kindsOf,
   partiesAcross,
   pastRoundsOf,
   resultsOf,
+  ringsOf,
   shortName,
+  type TimelineGroup,
+  timelineRounds,
 } from "./elections.ts";
 import { formatDate, formatNumber, formatPercent } from "./format.ts";
 import { labelColor, PALETTE } from "./palette.ts";
@@ -71,39 +74,25 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
   const add = (share: { image: string; path: string }, f: Omit<Frame, "path">) =>
     images.push({ file: share.image.slice(1), element: frame({ ...f, path: share.path }) });
 
-  // 回ごとの議席図
-  const rounds = [
-    ...(past?.rounds ?? []).map((r) => ({
-      name: r.name,
-      date: r.date,
-      total: r.total,
-      parties: r.parties.map((p) => ({ name: p.party, n: p.seats, color: p.colorToken })),
-      blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
-      sourceId: past?.sourceId ?? null,
-    })),
-    ...views.map((v, i) => ({
-      name: v.election.name,
-      date: v.election.date,
-      total: v.total.total,
-      parties: v.rows.flatMap((r) => {
-        const n = r.elected?.total ?? 0;
-        return n > 0 ? [{ name: r.party, n, color: r.colorToken }] : [];
-      }),
-      blocks: electedBlocks(v),
-      sourceId: seatSource(i),
-    })),
-  ];
-  for (const [i, share] of shares.rounds.entries()) {
-    const r = rounds[i];
-    if (!r) throw new Error(`${share.title}: 回がない`);
+  // 回ごとの議席図。半数ずつ選ぶ院は、外側の輪にその回、内側の輪に前の回の当選者を置く（決定事項87）
+  const halves = electsHalves(chamber);
+  for (const [i, r] of timelineRounds(chamber).entries()) {
+    const share = shares.rounds[i];
+    if (!share) throw new Error(`${r.name}: 共有がない`);
+    const legendOf = (g: TimelineGroup) =>
+      legend(g.parties.map((p) => ({ name: p.party, n: p.n, color: p.color })));
+    const names = r.groups.flatMap((g: TimelineGroup) => g.parties.map((p) => p.party));
+    const sourceIds = r.groups.flatMap((g: TimelineGroup) => g.sourceId ?? []);
     add(share, {
       title: r.name,
-      lead: `${formatDate(r.date)}執行・当選者${formatNumber(r.total)}人の党派`,
+      lead: halves
+        ? `${formatDate(r.date)}執行・前の回の当選者と合わせた${formatNumber(r.total)}人の党派`
+        : `${formatDate(r.date)}執行・当選者${formatNumber(r.total)}人の党派`,
       body: [
         h(
           { width: INNER, justifyContent: "center" },
           drawing(
-            electionSeats(r.blocks)
+            ringSeats(ringsOf(r))
               .map(
                 (s) =>
                   `<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${PALETTE[s.color].fill}" stroke="${PALETTE[s.color].line}" stroke-width="2"/>`,
@@ -114,18 +103,37 @@ export function electionSectionImages(chamber: Chamber): SectionImage[] {
             980,
           ),
         ),
-        legend(r.parties),
+        ...r.groups.flatMap((g: TimelineGroup, k) => [
+          halves &&
+            h(
+              { fontSize: 30, fontWeight: 700, lineHeight: 1.3 },
+              `${k === 0 ? "外側：この回" : "内側：前の回"}（${year(g.date)}年）の当選者${formatNumber(g.total)}人`,
+            ),
+          legendOf(g),
+        ]),
       ],
       notes: [
-        r.sourceId
-          ? preliminaryNoteByRound("当選者数", [
-              { round: /第\d+回/.exec(r.name)?.[0] ?? r.name, source: resolveSource(r.sourceId) },
-            ])
+        sourceIds.length > 0
+          ? preliminaryNoteByRound(
+              "当選者数",
+              r.groups.flatMap((g: TimelineGroup) =>
+                g.sourceId
+                  ? [
+                      {
+                        round: /第\d+回/.exec(g.name)?.[0] ?? g.name,
+                        source: resolveSource(g.sourceId),
+                      },
+                    ]
+                  : [],
+              ),
+            )
           : null,
-        i >= (past?.rounds.length ?? 0) && labelNotes(r.parties.map((p) => p.name)),
+        r.election && labelNotes(names),
+        halves &&
+          "参議院は3年ごとに半数ずつ選びます。党派は当選したときのもので、そのあとの移動・辞職・補欠選挙などは含みません。",
         "選挙の時点の当選者を、1人1席で表した模式図です。席の位置は実際の座席と違い、左右の位置や色に政治的な意味はありません。",
       ],
-      source: sourceLine(r.sourceId ? [r.sourceId] : []),
+      source: sourceLine([...new Set(sourceIds)]),
     });
   }
 

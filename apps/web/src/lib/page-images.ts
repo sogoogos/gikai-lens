@@ -12,7 +12,7 @@ import {
   hasMemberData,
   partyDataPending,
 } from "./data.ts";
-import { electionsOf, electionView, kindsOf, shortName, timelineOf } from "./elections.ts";
+import { electionsOf, electionView, kindsOf, shortName, timelineRounds } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { GLOSSARY } from "./glossary.ts";
 import { hasOrganization } from "./organization-data.ts";
@@ -57,7 +57,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
   const dissolved = dissolutionOf(chamber) ? "解散したときの" : "";
   const elections = electionsOf(chamber);
   const [first, last] = [elections[0], elections.at(-1)];
-  const timeline = timelineOf(chamber);
+  const timeline = timelineRounds(chamber);
   const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
   return [
     // 準備中の院の一覧は検索に載せないので、共通の画像のままにする
@@ -120,7 +120,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
                   art: "timeline" as const,
                   kicker: "選挙の結果",
                   name: `${chamber.name}の議席の移り変わり`,
-                  line: `${timeline[0]?.year}年から${timeline.at(-1)?.year}年まで・${timeline.length}回分`,
+                  line: `${timeline[0]?.date.slice(0, 4)}年から${timeline.at(-1)?.date.slice(0, 4)}年まで・${timeline.length}回分`,
                 }
               : {
                   kicker: chamber.name,
