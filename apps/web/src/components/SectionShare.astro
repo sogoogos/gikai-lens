@@ -1,0 +1,64 @@
+---
+/**
+ * 図・表ごとの「共有」のボタン（決定事項82）。押すと、その図の画像と、画像を保存・共有するボタンを出す。
+ * JavaScript が動かないときは、画像へのリンクとして働く。サンプルデータのビルドには出さない（決定事項42と同じ）
+ */
+import { siteConfig } from "../../../../gikai-lens.config.ts";
+import { isSample } from "../lib/data.ts";
+import type { SectionShare } from "../lib/section-share.ts";
+import { shareTitle } from "../lib/share.ts";
+
+interface Props {
+  share: SectionShare;
+  /** ボタンの字（見出しの横に置かないときに、何を共有するのかを書く） */
+  label?: string;
+}
+const { share, label = "共有" } = Astro.props;
+---
+
+{
+  !isSample && (
+    <a
+      class="section-share"
+      href={share.image}
+      data-section-share
+      data-title={shareTitle(share.title, siteConfig.name)}
+      data-url={new URL(share.path, siteConfig.siteUrl).href}
+      data-pagefind-ignore
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 15V4m0 0L8 8m4-4 4 4M6 12H5v8h14v-8h-1" />
+      </svg>
+      {label}<span class="visually-hidden">（{share.title}）</span>
+    </a>
+  )
+}
+
+<style>
+  .section-share {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin: -10px -10px -10px 0;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .section-share:hover {
+    background: var(--bg-subtle);
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

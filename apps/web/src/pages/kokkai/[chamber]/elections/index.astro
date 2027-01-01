@@ -3,12 +3,17 @@ import type { Chamber } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
 import Cite from "../../../../components/Cite.astro";
+import ColorPick from "../../../../components/ColorPick.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import ElectionStatusTable from "../../../../components/ElectionStatusTable.astro";
 import ElectionTimeline from "../../../../components/ElectionTimeline.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
+import PastElectionTable from "../../../../components/PastElectionTable.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
+import SectionShare from "../../../../components/SectionShare.astro";
+import SectionShareDialog from "../../../../components/SectionShareDialog.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutHistory from "../../../../components/TurnoutHistory.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -17,13 +22,20 @@ import {
   colorsFor,
   electionsOf,
   electionView,
+  hasTimeline,
   kindsOf,
   partiesAcross,
+  pastRoundsOf,
   resultsOf,
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatNumber } from "../../../../lib/format.ts";
-import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import {
+  isPreliminary,
+  preliminaryLabel,
+  preliminaryNoteByRound,
+} from "../../../../lib/preliminary.ts";
+import { electionShares } from "../../../../lib/section-share.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -50,15 +62,20 @@ const kindName = last.kind === "general" ? "総選挙" : last.kind === "regular"
 const year = (d: string) => `${d.slice(0, 4)}年`;
 const span = `${shortName(first)}（${year(first.date)}）から${shortName(last)}（${year(last.date)}）まで`;
 
+const timelineOk = hasTimeline(chamber);
+const shares = electionShares(chamber);
+
 // 出典：各回の当選人数の表（列の見出しに付ける）と選挙の一覧
 const seatSourceIds = elections.map(
   (e) => resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
 );
 const turnouts = elections.flatMap((e) => turnoutOf(e) ?? []);
+const past = timelineOk ? pastRoundsOf(chamber) : null;
 const c = new Citations().add(
   ...seatSourceIds,
   ...turnouts.map((t) => t.sourceId),
   ...elections.map((e) => e.sourceId),
+  ...(past ? [past.sourceId] : []),
 );
 
 // 速報結果による回の注記（#106）。一部の回だけなら、その回の名前を書く
@@ -70,8 +87,24 @@ const preliminary = preliminaryNoteByRound(
   }),
 );
 
-// 総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。通常選挙は半数だけなので、議席図にしない（#29）
-const timeline = views.length > 1 && elections.every((e) => e.kind === "general");
+// 議席図には、確定した資料による古い回も並ぶので、速報結果による回の範囲を書く（決定事項71）
+const newer = elections.flatMap((e, i) => {
+  const id = seatSourceIds[i];
+  return id ? [{ round: shortName(e), source: resolveSource(id) }] : [];
+});
+const [newest] = newer.slice(-1);
+const timelinePreliminary =
+  past && newest
+    ? preliminaryNoteByRound("当選者数", [
+        ...past.rounds.map((r) => ({ round: r.name, source: resolveSource(past.sourceId) })),
+        ...(newer.length > 1 && newer.every((r) => isPreliminary(r.source))
+          ? newer.map((r) => ({
+              round: `${shortName(first)}から${newest.round}まで`,
+              source: r.source,
+            }))
+          : newer),
+      ])
+    : preliminary;
 
 /** 党派・回ごとの当選者数（その回の資料に名前がなければ undefined、当選人数の表になければ null） */
 const cell = (party: string, i: number) => {
@@ -84,6 +117,7 @@ const cell = (party: string, i: number) => {
 <EntityPage
   share
   title={`${chamber.name}の選挙の結果：党派別の当選者数の変遷（${span}）｜議会レンズ`}
+  cardTitle={`${chamber.name}の選挙の結果`}
   description={`${chamber.name}議員の${kindName}${elections.length}回分（${span}）の党派別の当選者数と、当選者の新人・前職・元職の人数${turnouts.length > 0 ? "、全国と都道府県ごとの投票率" : ""}。各回の男女・新前元別の人数と得票数へ。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
@@ -97,69 +131,70 @@ const cell = (party: string, i: number) => {
   searchable
 >
   <ChamberTabs slot="top" chamber={chamber} hrefFor={urls.elections} pendingFor={() => false} />
-  {timeline && (
-    <section class="card" aria-labelledby="timeline-h">
+  {timelineOk && (
+    <section class="card" id="timeline" aria-labelledby="timeline-h">
       <h2 id="timeline-h" class="card-title">当選者の議席の移り変わり</h2>
-      <ElectionTimeline views={views} seatSourceIds={seatSourceIds} c={c} preliminary={preliminary} />
+      <ElectionTimeline views={views} past={past} seatSourceIds={seatSourceIds} shares={shares.rounds} c={c} preliminary={timelinePreliminary} />
     </section>
   )}
 
-  <section class="card" aria-labelledby="chart-h">
-    <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
+  <section class="card" id="chart" aria-labelledby="chart-h" data-pick-scope>
+    <div class="card-head">
+      <h2 id="chart-h" class="card-title">党派別の当選者数の変遷</h2>
+      <SectionShare share={shares.chart} />
+    </div>
     <ElectionBars views={views} max={max} />
-    <ul class="legend small" aria-label="色と党派">
-      {
-        colored.map((p) => (
-          <li>
-            <span class={`swatch bg-${colors.get(p)}`} aria-hidden="true" />
-            {p}
-          </li>
-        ))
-      }
-      <li>
-        <span class="swatch bg-neutral" aria-hidden="true" />
-        そのほかの党派・無所属・諸派
-      </li>
-    </ul>
-    <p class="small sub note">
-      棒の長さは、すべての回で同じ尺度（1人あたり同じ長さ）です。党派は、その回の当選者の多い順に左から並べています。<a
-        href="#table">同じ内容を表で見る</a
-      >
+    <ColorPick
+      label="色と党派"
+      what="棒"
+      items={[
+        ...colored.map((p) => ({ key: p, name: p, swatch: `bg-${colors.get(p)}` })),
+        { key: "そのほか", name: "そのほかの党派・無所属・諸派", swatch: "bg-neutral" },
+      ]}
+    />
+    <PhoneFold label="棒は、すべての回で同じ尺度です">
+<p class="small sub note">
+      棒の長さは、すべての回で同じ尺度（1人あたり同じ長さ）です。党派は、その回の当選者の多い順に左から並べています。
     </p>
+</PhoneFold>
+    <p class="small note"><a href="#table">同じ内容を表で見る</a></p>
   </section>
 
   <section class="card" id="table" aria-labelledby="table-h">
-    <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
+    <div class="card-head">
+      <h2 id="table-h" class="card-title">党派別の当選者数（表）</h2>
+      <SectionShare share={shares.table} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
-      <table class="data matrix">
+      <table role="table" class="data matrix cols">
         <caption class="visually-hidden">
           {chamber.name}の{kindName}の党派別の当選者数（行：党派、列：回）
         </caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
             {
               elections.map((e, i) => (
-                <th scope="col" class="num">
+                <th role="columnheader" scope="col" class="num">
                   <a href={urls.election(e)}>{shortName(e)}</a>
                   {seatSourceIds[i] && <Cite c={c} sourceId={seatSourceIds[i] as string} />}
-                  <span class="year sub">{year(e.date)}</span>
+                  <span class="year sub">{year(e.date).replace("年", "")}<span class="unit">年</span></span>
                 </th>
               ))
             }
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             parties.map((p) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${colors.get(p) ?? "neutral"}`} aria-hidden="true" /> <PartyName name={p} />
                 </th>
                 {elections.map((_, i) => {
                   const n = cell(p, i);
                   return (
-                    <td class="num">
+                    <td role="cell" class="num">
                       {n === undefined ? (
                         <>
                           <span class="sub" aria-hidden="true">
@@ -179,30 +214,35 @@ const cell = (party: string, i: number) => {
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
-            {views.map((v) => <td class="num">{formatNumber(v.total.total)}</td>)}
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
+            {views.map((v) => <td role="cell" class="num">{formatNumber(v.total.total)}</td>)}
           </tr>
         </tfoot>
       </table>
     </div>
-    <p class="small sub note">
+    <PhoneFold label={preliminary ? `${preliminaryLabel("当選者数", preliminary)}・「—」などの見方` : "「—」と「データなし」の見方"}>
+<p class="small sub note">
       {preliminary}「—」は、その回の資料にその名前がないことを表します。「データなし」は、得票数の表にはあるが当選人数の表に名前がない党派です。
     </p>
+</PhoneFold>
   </section>
+
+  {past && shares.past && <PastElectionTable chamberName={chamber.name} rounds={past.rounds} sourceId={past.sourceId} share={shares.past} c={c} />}
 
   <ElectionStatusTable
     chamberName={chamber.name}
     views={views}
     seatSourceIds={seatSourceIds}
     kindsText={kindsOf(chamber).map((k) => k.label).join("・")}
+    share={shares.status}
     c={c}
   />
 
   {
     turnouts.length > 0 && (
-      <TurnoutHistory chamberName={chamber.name} kindName={kindName} elections={elections} c={c} />
+      <TurnoutHistory chamberName={chamber.name} kindName={kindName} elections={elections} share={shares.turnout} c={c} />
     )
   }
 
@@ -230,22 +270,10 @@ const cell = (party: string, i: number) => {
   </section>
 
   <SourceList c={c} />
+  <SectionShareDialog />
 </EntityPage>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
   .note {
     margin-top: 12px;
   }

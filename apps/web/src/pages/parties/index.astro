@@ -1,5 +1,6 @@
 ---
 import EntityPage from "../../components/EntityPage.astro";
+import PhoneFold from "../../components/PhoneFold.astro";
 import {
   ds,
   PARTY_PENDING_NOTE,
@@ -8,7 +9,10 @@ import {
   shugiin,
 } from "../../lib/data.ts";
 import { formatDate } from "../../lib/format.ts";
+import { partySubsidies, subsidyYearLabel } from "../../lib/party-subsidies.ts";
 import { urls } from "../../lib/urls.ts";
+
+const listCount = ds.parties.reduce((n, p) => n + p.memberListSourceIds.length, 0);
 ---
 
 <EntityPage
@@ -41,12 +45,20 @@ import { urls } from "../../lib/urls.ts";
     </ul>
   </section>
   )}
+  {partySubsidies && (
+  <section class="card" aria-labelledby="h-subsidies">
+    <h2 id="h-subsidies" class="card-title">政党交付金</h2>
+    <p class="small">国が政党に交付するお金の、党ごとの額と使い道です（{subsidyYearLabel}）。</p>
+    <p><a href={urls.partySubsidies()}>党ごとの額と使い道を見る</a></p>
+  </section>
+  )}
   {!partyDataPending && (
   <section class="card" id="lists" aria-labelledby="h-lists">
     <h2 id="h-lists" class="card-title">確かめた所属国会議員の一覧</h2>
     <p class="small">
       議員の政党の所属は、各政党の公式サイトの所属国会議員の一覧で確かめています。どの一覧にも載っていない議員は、議員のページにそう書いています。
     </p>
+    <PhoneFold label={`${listCount}件の一覧と取得日を見る`}>
     <ul class="sources small">
       {
         ds.parties.flatMap((p) =>
@@ -61,6 +73,7 @@ import { urls } from "../../lib/urls.ts";
           )
       }
     </ul>
+    </PhoneFold>
   </section>
   )}
 </EntityPage>

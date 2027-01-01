@@ -12,10 +12,14 @@ import {
   hasMemberData,
   partyDataPending,
 } from "./data.ts";
-import { electionsOf, electionView, kindsOf, shortName } from "./elections.ts";
+import { electionsOf, electionView, kindsOf, shortName, timelineOf } from "./elections.ts";
 import { formatDate, formatNumber } from "./format.ts";
 import { GLOSSARY } from "./glossary.ts";
+import { hasOrganization } from "./organization-data.ts";
+import { partySubsidies } from "./party-subsidies.ts";
+import { hasPopulation } from "./population-view.ts";
 import { urls } from "./urls.ts";
+import { type WordPageView, wordPages, wordPageUrl } from "./words.ts";
 
 /** 委員会の一覧の見出しと並び */
 export const COMMITTEE_KINDS = [
@@ -32,8 +36,20 @@ export interface PageImage {
   file: string;
   kicker: string;
   name: string;
+  /** 画像で2行に分けて書くときの、行ごとの文字（つなげると name になる） */
+  nameLines?: readonly string[];
   line: string;
   note: string;
+  /** 絵のある画像の種類。なければ、名前を大きく書く画像にする */
+  art?: "chamber" | "timeline" | "report" | "words";
+  /** art が words のときの、年か月 */
+  words?: WordPageView;
+}
+
+/** 「第45回」と「衆議院議員総選挙」に分ける（1行だと、LINE の正方形の切り取りで両端が欠けるため） */
+export function splitElectionName(name: string): string[] {
+  const m = /^(第\d+回)(.+)$/.exec(name);
+  return m ? [m[1] as string, m[2] as string] : [name];
 }
 
 function chamberPages(chamber: Chamber): PageImage[] {
@@ -41,6 +57,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
   const dissolved = dissolutionOf(chamber) ? "解散したときの" : "";
   const elections = electionsOf(chamber);
   const [first, last] = [elections[0], elections.at(-1)];
+  const timeline = timelineOf(chamber);
   const committees = ds.committees.filter((c) => c.chamberId === chamber.id);
   return [
     // 準備中の院の一覧は検索に載せないので、共通の画像のままにする
@@ -51,6 +68,8 @@ function chamberPages(chamber: Chamber): PageImage[] {
             file: of("members"),
             kicker: "議員から探す",
             name: `${dissolved}${chamber.name}議員の一覧`,
+            // 1行だと、LINE の正方形の切り取りで両端が欠ける
+            ...(dissolved ? { nameLines: [dissolved, `${chamber.name}議員の一覧`] } : {}),
             line: "会派・選挙区・当選回数",
             note: "五十音順・出典つきで掲載",
           },
@@ -96,9 +115,18 @@ function chamberPages(chamber: Chamber): PageImage[] {
           {
             path: urls.elections(chamber),
             file: of("elections"),
-            kicker: chamber.name,
-            name: "選挙の結果",
-            line: `${shortName(first)}から${shortName(last)}まで・${elections.length}回分`,
+            ...(timeline.length > 0
+              ? {
+                  art: "timeline" as const,
+                  kicker: "選挙の結果",
+                  name: `${chamber.name}の議席の移り変わり`,
+                  line: `${timeline[0]?.year}年から${timeline.at(-1)?.year}年まで・${timeline.length}回分`,
+                }
+              : {
+                  kicker: chamber.name,
+                  name: "選挙の結果",
+                  line: `${shortName(first)}から${shortName(last)}まで・${elections.length}回分`,
+                }),
             note: "党派別の当選者数を出典つきで掲載",
           },
         ]
@@ -113,6 +141,7 @@ function chamberPages(chamber: Chamber): PageImage[] {
         file: `/og/elections/${chamber.slug}-${e.slug}.png`,
         kicker: `選挙の結果・${formatDate(e.date)}執行`,
         name: e.name,
+        nameLines: splitElectionName(e.name),
         line: `当選者 ${formatNumber(view.total.total)}人（${kinds}）`,
         note: "党派別の当選者数と得票数を出典つきで掲載",
       };
@@ -130,6 +159,42 @@ export const pageImages: PageImage[] = [
     line: "都道府県ごとの国会議員と選挙区",
     note: "議員の情報を出典つきで掲載",
   },
+  // 準備中のページは検索に載せないので、共通の画像のままにする
+  ...(hasOrganization
+    ? [
+        {
+          path: urls.organization(),
+          file: "/og/pages/organization.png",
+          kicker: "国会と内閣",
+          name: "組織図",
+          line: "大臣・委員長・党首",
+          note: "いまの役職を出典つきで掲載",
+        },
+      ]
+    : []),
+  ...(hasPopulation
+    ? [
+        {
+          path: urls.population(),
+          file: "/og/pages/population.png",
+          kicker: "国会",
+          name: "国会議員と人口",
+          line: "年代と女性の割合",
+          note: "国の統計と並べて、出典つきで掲載",
+        },
+      ]
+    : []),
+  // 国会で出た言葉（決定事項78）：図のいちばん大きいほうの言葉を、同じレンズの形で見せる
+  ...wordPages.map((page) => ({
+    path: wordPageUrl(page),
+    file: `/og/pages/words-${page.month ?? page.year.year}.png`,
+    kicker: "国会の会議録から",
+    name: "国会で出た言葉",
+    line: page.label,
+    note: "",
+    art: "words" as const,
+    words: page,
+  })),
   {
     path: urls.area(),
     file: "/og/pages/area.png",
@@ -150,6 +215,38 @@ export const pageImages: PageImage[] = [
           note: "五十音順・出典つきで掲載",
         },
       ]),
+  ...(partySubsidies
+    ? [
+        {
+          path: urls.partySubsidies(),
+          file: "/og/pages/party-subsidies.png",
+          kicker: "政党",
+          name: "政党交付金",
+          line: "党ごとの額と使い道",
+          note: "五十音順・出典つきで掲載",
+        },
+      ]
+    : []),
+  {
+    path: urls.about(),
+    file: "/og/pages/about.png",
+    kicker: "議会レンズ",
+    name: "誰でも、同じ事実を見られるように",
+    nameLines: ["誰でも、同じ事実を", "見られるように"],
+    line: "このサイトを作った理由",
+    note: "",
+    art: "chamber",
+  },
+  {
+    path: urls.about("report"),
+    file: "/og/pages/report.png",
+    kicker: "議会レンズ",
+    name: "誤りを見つけたら教えてください",
+    nameLines: ["誤りを見つけたら", "教えてください"],
+    line: "確かめて直し、訂正も残します",
+    note: "",
+    art: "report",
+  },
   {
     path: urls.changes(),
     file: "/og/pages/changes.png",

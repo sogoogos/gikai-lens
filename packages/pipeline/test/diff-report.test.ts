@@ -162,6 +162,52 @@ describe("差分", () => {
     expect(diffReport(prev, data({ changes: [old] }))).not.toContain("「最近の変更」に載る分");
   });
 
+  it("人口の表が入ったとき・新しくなったときだけ、いつ現在のものかを書く", () => {
+    const at = (asOf: string) =>
+      data({
+        population: {
+          asOf,
+          sourceId: "src-a",
+          ages: Array.from({ length: 101 }, (_, age) => ({ age, total: 10, women: 5 })),
+        },
+      });
+    expect(diffReport(data({}), at("2025-10-01"))).toContain("- 2025-10-01 現在の人口が入った");
+    expect(diffReport(at("2025-10-01"), at("2026-10-01"))).toContain("前回：2025-10-01 現在");
+    expect(diffReport(at("2025-10-01"), at("2025-10-01"))).not.toContain("## 人口");
+  });
+
+  it("選挙区ごとの有権者の数が入った・変わった・載せなくなったことを書く", () => {
+    const at = (asOf: string) =>
+      data({
+        electors: { asOf, sourceId: "src-a", districts: [{ districtId: "d1", electors: 300_000 }] },
+      });
+    expect(diffReport(data({}), at("2025-09-01"))).toContain("2025-09-01 現在・1区が入った");
+    expect(diffReport(at("2025-09-01"), at("2026-09-01"))).toContain("前回：2025-09-01 現在・1区");
+    expect(diffReport(at("2025-09-01"), data({}))).toContain("載せなくなった");
+    expect(diffReport(at("2025-09-01"), at("2025-09-01"))).not.toContain("有権者の数");
+  });
+
+  it("古い総選挙の表が入った・変わったことを書く", () => {
+    const at = (seats: number) =>
+      data({
+        pastElections: {
+          sourceId: "src-a",
+          chamberId: "c",
+          rounds: [
+            {
+              name: "第1回",
+              date: "1990-01-01",
+              total: seats,
+              parties: [{ party: "甲党", seats }],
+            },
+          ],
+        },
+      });
+    expect(diffReport(data({}), at(3))).toContain("第1回から第1回まで・1回分が入った");
+    expect(diffReport(at(3), at(4))).toContain("1回分に変わった");
+    expect(diffReport(at(3), at(3))).not.toContain("古い総選挙");
+  });
+
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");

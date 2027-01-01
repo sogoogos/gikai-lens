@@ -15,16 +15,21 @@ import {
   Election,
   ElectionPartyResult,
   ElectionTurnout,
+  Electors,
   Faction,
   FundReport,
+  KokkaiWords,
   Lens,
   Manifest,
   Membership,
   PageLastmod,
   Party,
   PartyMembership,
+  PartySubsidies,
+  PastElections,
   Person,
   PoliticalOrganization,
+  Population,
   PostalTable,
   Prefecture,
   RelatedFundReport,
@@ -139,6 +144,46 @@ export async function loadDataset(dir: string): Promise<Dataset> {
   ))
     ? ((await r("party-memberships.json", z.array(PartyMembership))) ?? [])
     : [];
+
+  // 人口（なくてもよい：取り込む前のデータ。決定事項61）
+  const population = (await readFile(join(dir, "population.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("population.json", Population)) ?? undefined)
+    : undefined;
+
+  // 選挙区ごとの有権者の数（なくてもよい：取り込む前のデータ。決定事項62）
+  const electors = (await readFile(join(dir, "electors.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("electors.json", Electors)) ?? undefined)
+    : undefined;
+
+  // 古い総選挙の党派別の当選者数（なくてもよい。決定事項71）
+  const pastElections = (await readFile(join(dir, "past-elections.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("past-elections.json", PastElections)) ?? undefined)
+    : undefined;
+
+  // 政党交付金の使い道（なくてもよい：取り込む前のデータ。決定事項75）
+  const partySubsidies = (await readFile(join(dir, "party-subsidies.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("party-subsidies.json", PartySubsidies)) ?? undefined)
+    : undefined;
+
+  // 国会で出た言葉（なくてもよい：取り込む前のデータ。決定事項78）
+  const kokkaiWords = (await readFile(join(dir, "kokkai-words.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("kokkai-words.json", KokkaiWords)) ?? undefined)
+    : undefined;
 
   // 最近の変更（なくてもよい：変更を記録する前のデータ。決定事項36）
   const changes = (await readFile(join(dir, "changes.json")).then(
@@ -272,6 +317,11 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     relatedOrganizations,
     fundReports,
     relatedFundReports,
+    ...(population ? { population } : {}),
+    ...(electors ? { electors } : {}),
+    ...(pastElections ? { pastElections } : {}),
+    ...(partySubsidies ? { partySubsidies } : {}),
+    ...(kokkaiWords ? { kokkaiWords } : {}),
     changes,
     postal,
     pageLastmod,
@@ -313,6 +363,10 @@ export async function loadPreviousDataset(dir: string): Promise<Dataset | null> 
 }
 
 /** データセットを書き出す（people/ は作り直す） */
+/** 国会で出た言葉：1つの言葉を1行に書く（差分を見やすくするため） */
+export const wordsJson = (x: unknown): string =>
+  `${JSON.stringify(x, null, 1).replace(/\{\n\s*"word"[^}]*\}/g, (s) => JSON.stringify(JSON.parse(s)))}\n`;
+
 export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   const files: [string, unknown][] = [
     ["manifest.json", ds.manifest],
@@ -383,6 +437,37 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   else await rm(join(dir, "related-fund-reports.json"), { force: true });
   if (ds.changes.length > 0) await writeFile(join(dir, "changes.json"), linesJson(ds.changes));
   else await rm(join(dir, "changes.json"), { force: true });
+  if (ds.population)
+    await writeFile(
+      join(dir, "population.json"),
+      `{\n  "asOf": ${JSON.stringify(ds.population.asOf)},\n  "sourceId": ${JSON.stringify(ds.population.sourceId)},\n${ds.population.note ? `  "note": ${JSON.stringify(ds.population.note)},\n` : ""}  "ages": [\n${ds.population.ages.map((a) => `    ${JSON.stringify(a)}`).join(",\n")}\n  ]\n}\n`,
+    );
+  else await rm(join(dir, "population.json"), { force: true });
+  if (ds.electors) {
+    const { districts, ...meta } = ds.electors;
+    await writeFile(
+      join(dir, "electors.json"),
+      `{\n${Object.entries(meta)
+        .map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`)
+        .join(
+          "",
+        )}  "districts": [\n${districts.map((x) => `    ${JSON.stringify(x)}`).join(",\n")}\n  ]\n}\n`,
+    );
+  } else await rm(join(dir, "electors.json"), { force: true });
+  if (ds.pastElections)
+    await writeFile(
+      join(dir, "past-elections.json"),
+      `${JSON.stringify(ds.pastElections, null, 2)}\n`,
+    );
+  else await rm(join(dir, "past-elections.json"), { force: true });
+  if (ds.partySubsidies)
+    await writeFile(
+      join(dir, "party-subsidies.json"),
+      `${JSON.stringify(ds.partySubsidies, null, 2)}\n`,
+    );
+  else await rm(join(dir, "party-subsidies.json"), { force: true });
+  if (ds.kokkaiWords) await writeFile(join(dir, "kokkai-words.json"), wordsJson(ds.kokkaiWords));
+  else await rm(join(dir, "kokkai-words.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

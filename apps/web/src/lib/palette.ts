@@ -24,8 +24,22 @@ export const PALETTE: Record<ColorToken, { fill: string; line: string }> = {
   c10: { fill: "#d3af96", line: "#8f7766" },
   c11: { fill: "#576baa", line: "#576baa" },
   c12: { fill: "#79658f", line: "#79658f" },
+  c13: { fill: "#68414a", line: "#68414a" },
   neutral: { fill: "#9296a6", line: "#787b88" },
 };
 
 /** 欠員の席の縁（白い背景との明るさの比 3:1 以上） */
 export const VACANT_LINE = "#7c8a9d";
+
+const luminance = (hex: string) => {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
+    const v = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** 会派・党派の色の上に書く字の色。黒い字と白い字のうち、読みやすいほう */
+export const labelColor = (t: ColorToken): "#000000" | "#ffffff" => {
+  const l = luminance(PALETTE[t].fill) + 0.05;
+  return l / (luminance("#000000") + 0.05) >= 1.05 / l ? "#000000" : "#ffffff";
+};

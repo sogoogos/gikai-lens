@@ -1,0 +1,140 @@
+---
+/**
+ * 運営費の公開。金額は運営者の記録による（払う先はドル建て）。変わったら、AS_OF と一緒に直す。
+ * 開発に使う道具の契約は、ほかの用途と分けられないので、金額を書かずにそのことを書く
+ */
+import EntityPage from "../../components/EntityPage.astro";
+import { urls } from "../../lib/urls.ts";
+
+const AS_OF = "2026年12月31日";
+/** 円に直すときの目安（1ドルあたりの円） */
+const YEN = 150;
+const costs = [
+  {
+    label: "ドメイン（gikai-lens.org）",
+    usd: 11,
+    text: "サイトの住所にあたる名前の、1年分の登録料です。",
+  },
+  {
+    label: "収支報告書の読み取り",
+    usd: 3,
+    text: "画像で公表される政治資金の収支報告書から、AI（Claude）で金額を読み取る利用料です。令和7年分の約1,000団体を読むのにかかった額で、読み直しを含みます。",
+  },
+];
+const total = costs.reduce((n, c) => n + c.usd, 0);
+const yen = (usd: number) => `約${new Intl.NumberFormat("ja-JP").format(usd * YEN)}円`;
+const free = [
+  { label: "サイトの置き場所と配信", text: "Cloudflare の無料プラン" },
+  { label: "毎晩のデータの取り込みと点検", text: "GitHub の、公開しているプログラム向けの無料枠" },
+  { label: "もとのデータ", text: "国や都道府県、政党などが公表している資料" },
+];
+---
+
+<EntityPage
+  title="運営費の公開｜議会レンズ"
+  description="議会レンズの運営にかかっている費用と、そのお金の出どころ。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+    { name: "運営費の公開", href: urls.about("costs") },
+  ]}
+  heading="運営費の公開"
+  lead="政治資金を載せるサイトなので、このサイトのお金のことも書いておきます。"
+>
+  <section class="card" aria-labelledby="h-costs">
+    <h2 id="h-costs" class="card-title">1年にかかる費用</h2>
+    <p class="total"><strong>約{total}ドル</strong><span class="sub">（{yen(total)}）</span></p>
+    <dl class="rows">
+      {
+        costs.map((c) => (
+          <div>
+            <dt>{c.label}</dt>
+            <dd class="num">約{c.usd}ドル<span class="sub yen">（{yen(c.usd)}）</span></dd>
+            <dd class="sub text">{c.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="small sub">{AS_OF}時点の見込みです。ドルで払っているので、円は1ドル{YEN}円で計算した目安です。</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-free">
+    <h2 id="h-free" class="card-title">費用がかかっていないもの</h2>
+    <dl class="rows">
+      {
+        free.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd class="num">0円</dd>
+            <dd class="sub text">{f.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="card" aria-labelledby="h-excluded">
+    <h2 id="h-excluded" class="card-title">上の金額に入れていないもの</h2>
+    <p>
+      開発に使う道具（Claude Code）の利用料は、入れていません。運営者が個人で契約していて、ほかの用途にも使っているため、このサイトの分だけを分けられません。運営者の作業の時間も、金額にしていません。
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="h-income">
+    <h2 id="h-income" class="card-title">お金の出どころ</h2>
+    <p>費用は、すべて運営者が個人で払っています。</p>
+    <p>
+      広告は載せていません。寄付は、いまは受け付けていません。特定の政党・候補者・団体からの資金提供や依頼も受けていません。
+    </p>
+  </section>
+</EntityPage>
+
+<style>
+  .total {
+    margin: 0 0 8px;
+  }
+  .total strong {
+    font-size: 26px;
+  }
+  .rows {
+    margin: 0 0 12px;
+  }
+  .rows div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .rows dt {
+    font-weight: 700;
+  }
+  .rows dd {
+    margin: 0;
+  }
+  .rows .num {
+    text-align: right;
+    font-weight: 700;
+  }
+  .yen {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .rows .text {
+    grid-column: 1 / -1;
+    max-width: 44em;
+    font-size: 14px;
+  }
+  @media (max-width: 599px) {
+    .yen {
+      display: block;
+    }
+  }
+  section p {
+    max-width: 44em;
+  }
+  section p + p {
+    margin-top: 10px;
+  }
+</style>

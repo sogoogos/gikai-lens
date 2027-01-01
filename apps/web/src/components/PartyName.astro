@@ -10,15 +10,19 @@ import { LABEL_NOTES } from "../lib/elections.ts";
 
 interface Props {
   name: string;
+  /** 印だけを出す（名前をボタンにして、印のリンクをその外に置くとき） */
+  markOnly?: boolean;
 }
-const { name } = Astro.props;
+const { name, markOnly = false } = Astro.props;
 const note = LABEL_NOTES[name];
 const chars = [...name];
 const last = chars.pop();
 ---
 
 {
-  note ? (
+  markOnly ? (
+    note && <a class="note-mark" href={`#${note.id}`} aria-label={`${name}の説明`}>※</a>
+  ) : note ? (
     <>
       {chars.join("")}
       <span class="keep">

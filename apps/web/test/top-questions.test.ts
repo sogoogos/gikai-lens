@@ -23,6 +23,15 @@ describe("トップの「問いから見る」", () => {
     expect(qs[3]?.answers[1]?.text).toBe("50.00%");
     expect(qs[5]?.answers).toEqual([{ chamber: "", text: "郵便番号から調べる", href: "/area/" }]);
   });
+  it("国会議員と人口の問いは、人口のデータがあるときだけ出す", () => {
+    const text = "議員の年代と女性の割合を、人口と並べると？";
+    const has = (href: string | null) =>
+      topQuestions([chamber("甲院")], "/area/", href).find((q) => q.text === text)?.answers;
+    expect(has(null)).toBeUndefined();
+    expect(has("/kokkai/population/")).toEqual([
+      { chamber: "", text: "並べて見る", href: "/kokkai/population/" },
+    ]);
+  });
   it("どの院も数を出せない問いは出さない", () => {
     const none = { "first-term": "準備中", women: "準備中", "age-70-plus": "準備中" };
     const qs = topQuestions([chamber("甲院", { lens: none })], "/area/");

@@ -26,6 +26,7 @@ import { electionsOf } from "../lib/elections.ts";
 import { formatDate, formatPercent } from "../lib/format.ts";
 import { memberRowSourceIds } from "../lib/member-table.ts";
 import { asOfDate } from "../lib/notes.ts";
+import { populationViews } from "../lib/population-view.ts";
 import { THRESHOLDS_PARAM } from "../lib/seat-thresholds.ts";
 import { urls } from "../lib/urls.ts";
 import ChamberTabs from "./ChamberTabs.astro";
@@ -37,6 +38,7 @@ import GlossaryLinks from "./GlossaryLinks.astro";
 import LensNav from "./LensNav.astro";
 import MemberTable from "./MemberTable.astro";
 import OfficialCountSource from "./OfficialCountSource.astro";
+import PhoneFold from "./PhoneFold.astro";
 import SeatChart from "./SeatChart.astro";
 import SeatThresholds from "./SeatThresholds.astro";
 import SourceList from "./SourceList.astro";
@@ -116,7 +118,7 @@ const title = pending
     : lensPending
       ? `${chamber.name}のレンズ「${lens.label}」（準備中）｜議会レンズ`
       : view.official
-        ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、該当する議員の一覧と席の強調を出さない
+        ? // 院が公表する会派別の人数だけで示すレンズ（女性）は、一部の会派の議員しか一覧に出ないことがあるので、「一覧と議席図」と書かない
           `${chamber.name}のレンズ「${lens.label}」：該当${view.tally.matched}人（会派別の公表数）${titleNote}｜議会レンズ`
         : `${chamber.name}のレンズ「${lens.label}」：${view.positiveOnly ? "出典で確かめられた" : "該当"}${view.tally.matched}人の一覧と議席図${titleNote}｜議会レンズ`;
 const summary = view.official
@@ -138,7 +140,16 @@ const description = pending
 // 出典番号（表示する順に登録する）：定数、会派（名前・所属議員数・欠員）、議席図の席の議員、表の行、院の公表数
 const seatSourceId = seatTotalSourceId(chamber);
 const factionIds = pending ? [] : factionSourceIds(chamber);
-const showTable = !pending && lensPending === null && !isAll && view.official === null;
+const showTable =
+  !pending &&
+  lensPending === null &&
+  !isAll &&
+  (view.official === null || view.official.shown.length > 0);
+// 院の集計で示すレンズ（女性。決定事項60）で、確かめられた人数が集計とそろわず、人数だけを示す会派
+const countOnlyNote =
+  view.official && view.official.shown.length > 0 && view.official.countOnly.length > 0
+    ? `${view.official.countOnly.map((f) => `「${f.shortName}」`).join("")}は、確かめられた人数が${chamber.name}の公表する人数とそろっていないため、席の強調と下の一覧に入れず、人数だけを示しています。`
+    : null;
 // 定数を出すのは、院のトップと準備中の院だけ
 // 議席図の席にふれると出る氏名・会派・選挙区・当選回数の出典（衆議院の議員一覧など）
 const seatMemberIds =
@@ -172,14 +183,22 @@ const breadcrumbs = [
   { name: chamber.name, href: urls.chamber(chamber) },
   ...(isAll ? [] : [{ name: `レンズ：${lens.label}`, href: urls.lens(chamber, lens) }]),
 ];
+// 共有用の画像の説明。準備中のとき（院ごと・レンズごと）は、画像に議席図がない
+const imageAlt = pending
+  ? `${chamber.name}（準備中）`
+  : lensPending !== null
+    ? `${chamber.name}のレンズ「${lens.label}」（準備中）`
+    : `${chamber.name}の議席図（${isAll ? "議席と会派" : lens.label}）`;
 ---
 
 <Base
   title={title}
+  cardTitle={pending || lensPending !== null || dissolved ? undefined : isAll ? `${chamber.name}の議席図` : `レンズ「${lens.label}」（${chamber.name}）`}
   share={pending || lensPending !== null ? false : { params: isAll ? [THRESHOLDS_PARAM] : [] }}
   description={description}
   breadcrumbs={breadcrumbs}
   ogImage={pending ? urls.ogPending(chamber) : urls.ogLens(chamber, lens)}
+  ogImageAlt={imageAlt}
   updatedAt={lastmodOf(`chamber:${chamber.id}`)}
   noindex={pending || lensPending !== null}
 >
@@ -267,6 +286,7 @@ const breadcrumbs = [
           <strong>{isAll ? "すべての議員" : `「${lens.label}」の定義`}</strong>
           {!isAll && <span>{lens.definition}</span>}
           {lensNote && <span>{lensNote}</span>}
+          {countOnlyNote && <span>{countOnlyNote}</span>}
         </p>
         <SeatChart view={view} />
         {seatMemberIds.length > 0 && (
@@ -291,6 +311,12 @@ const breadcrumbs = [
             {asOfText}
           </p>
         )}
+        {(lens.predicate === "female" || lens.predicate === "age-70-plus") &&
+          populationViews.some((v) => v.chamber.id === chamber.id) && (
+            <p class="small sub faction-source">
+              <a href={urls.population()}>国会議員の年代と女性の割合を、人口と並べて見る</a>
+            </p>
+          )}
         {officerNote && (
           <p class="small sub faction-source">
             {officerNote.text}
@@ -311,7 +337,7 @@ const breadcrumbs = [
 
     <section class="card" id="members" aria-labelledby="members-h">
       <h2 id="members-h" class="card-title">
-        {isAll ? `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する${view.positiveOnly ? "と、出典で確かめられた" : ""}議員（${view.tally.matched}人）`}
+        {isAll ? `${dissolved ? "解散したときの" : ""}${chamber.name}議員の一覧（${view.memberCount}人）` : `「${lens.label}」に該当する${view.positiveOnly ? "と、出典で確かめられた" : ""}議員（${view.official && view.official.shown.length > 0 && view.matched.length < view.tally.matched ? `${view.tally.matched}人のうち、一覧に出しているのは${view.matched.length}人` : `${view.tally.matched}人`}）`}
       </h2>
       {
         isAll ? (
@@ -330,7 +356,7 @@ const breadcrumbs = [
               </a>
             )}
           </p>
-        ) : view.official ? (
+        ) : view.official && view.official.shown.length === 0 ? (
           <p class="sub">
             議員全員の{lens.predicate === "female" ? "性別" : "データ"}をそろえて載せた公的資料がないため、該当する議員の一覧は出していません。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
             <br />
@@ -345,14 +371,26 @@ const breadcrumbs = [
               captionHidden
               c={c}
             />
+            {view.official && (
+              <PhoneFold label={`人数は、${chamber.name}の公表によります`}>
+<p class="small sub table-note">
+                本人・所属政党・院の公表で確かめて登録した議員です（氏名の横の番号が出典）。確かめた人数が、{chamber.name}の公表する人数と同じ会派だけを出しています。人数（{view.tally.matched}人）は、{chamber.name}が公表している会派別の人数によります。
+                <br />
+                <OfficialCountSource official={view.official} />
+              </p>
+              <OfficialCountSource slot="cites" official={view.official} />
+</PhoneFold>
+            )}
             {lens.predicate === "hereditary" && (
-              <p class="small sub table-note">
+              <PhoneFold label="出典で確かめられた親族と公職だけです">
+<p class="small sub table-note">
                 載せているのは、出典で確かめられた親族と公職だけです。ほかに該当する親族や公職がないという意味ではありません。
                 {view.matched.some((m) =>
                   get(personById, m.personId).hereditary.value?.relatives.some((r) => r.nameFromRecord),
                 ) &&
                   "※：出典に親族の姓名がそろっていないため、出典にある続柄などの手がかりと公式の記録を合わせて、1人に決まることを確かめました。"}
               </p>
+</PhoneFold>
             )}
             {view.unknown.length > 0 && (
               <details class="unknown">

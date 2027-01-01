@@ -11,13 +11,17 @@ import {
   seatTotal,
 } from "../../lib/data.ts";
 import { electionsOf } from "../../lib/elections.ts";
+import { hasOrganization } from "../../lib/organization-data.ts";
+import { populationViews } from "../../lib/population-view.ts";
 import { urls } from "../../lib/urls.ts";
+import { kokkaiWords } from "../../lib/words.ts";
 
 const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 ---
 
 <Base
   title="国会（衆議院・参議院）の議員と議席｜議会レンズ"
+  cardTitle="国会の議員と議席"
   description="衆議院・参議院の議席図、会派別の人数、議員の一覧。"
   breadcrumbs={[
     { name: "トップ", href: "/" },
@@ -46,6 +50,39 @@ const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
         ))
       }
     </ul>
+    {
+      hasOrganization && (
+        <section class="card party" aria-labelledby="h-organization">
+          <h2 id="h-organization">国会と内閣の組織図</h2>
+          <p class="sub">内閣・委員会・政党の、どの役職にどの議員が就いているかを並べたページ</p>
+          <p class="links">
+            <a href={urls.organization()}>組織図を見る</a>
+          </p>
+        </section>
+      )
+    }
+    {
+      kokkaiWords && (
+        <section class="card party" aria-labelledby="h-words">
+          <h2 id="h-words">国会で出た言葉</h2>
+          <p class="sub">会議録から、その月によく出た言葉を集めたページ</p>
+          <p class="links">
+            <a href={urls.words()}>言葉を見る</a>
+          </p>
+        </section>
+      )
+    }
+    {
+      populationViews.length > 0 && (
+        <section class="card party" aria-labelledby="h-population">
+          <h2 id="h-population">国会議員と人口</h2>
+          <p class="sub">議員の年代と女性の割合を、日本の人口と並べたページ</p>
+          <p class="links">
+            <a href={urls.population()}>年代と女性の割合を見る</a>
+          </p>
+        </section>
+      )
+    }
     {
       !partyDataPending && (
         <section class="card party" aria-labelledby="h-parties">

@@ -6,6 +6,7 @@
  */
 import {
   apportion,
+  hasElectorCount,
   partyListedNote,
   partyListName,
   personSlug,
@@ -21,11 +22,17 @@ import {
   type Dataset,
   type District,
   type Election,
+  type Electors,
   type Faction,
+  type KokkaiWords,
   type Membership,
   type Party,
   type PartyMembership,
+  type PartySubsidies,
+  type PastElections,
   type Person,
+  POPULATION_TOP_AGE,
+  type Population,
   type PostalArea,
   type Prefecture,
   type Role,
@@ -33,10 +40,13 @@ import {
   type SelfReportedTag,
   type Source,
   type SpeechStats,
+  SUBSIDY_ITEMS,
+  type SubsidyItem,
+  WORD_FIELDS,
 } from "@gikai-lens/schema";
 import { recordedCandidateResults } from "../normalize/candidates.ts";
 import { kokkaiLenses } from "../normalize/lenses.ts";
-import { sampleCandidateResults } from "./candidates.ts";
+import { sampleCandidateResults, sampleSangiinCandidateResults } from "./candidates.ts";
 import { sampleElectedIn } from "./elected-in.ts";
 import {
   sampleElectionCount,
@@ -64,6 +74,13 @@ import { Rng } from "./rng.ts";
 export const SAMPLE_DATE = "2026-12-01";
 const SEED = 20261205;
 
+/** 内閣の役職の見本（架空）。組織図のページで、府省庁の決まらない役職・兼任・副大臣の見え方を確かめられるようにする */
+const SAMPLE_CABINET = [
+  "国務大臣",
+  "内閣総理大臣",
+  "総務大臣、内閣府特命担当大臣（架空の担当）",
+  "デジタル副大臣、兼内閣府副大臣",
+];
 const SRC = {
   structure: "src-sample-structure",
   prefectures: "src-sample-prefectures",
@@ -72,6 +89,12 @@ const SRC = {
   elections: "src-sample-elections",
   electionResults: "src-sample-election-results",
   turnout: "src-sample-election-turnout",
+  population: "src-sample-population",
+  electors: "src-sample-electors",
+  pastElections: "src-sample-past-elections",
+  kokkaiWords: "src-sample-words",
+  partySubsidies: "src-sample-party-subsidies",
+  partySubsidiesBreakdown: "src-sample-party-subsidies-breakdown",
   candidates: "src-sample-candidates",
   districts: "src-sample-districts",
   members: "src-sample-members",
@@ -92,6 +115,12 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   partyLists: "政党の所属国会議員の一覧",
   elections: "選挙",
   electionResults: "選挙 速報結果：党派別の結果（当選人数・得票数）",
+  population: "人口（年齢・男女別）",
+  electors: "選挙区ごとの有権者の数",
+  pastElections: "古い総選挙の党派別の当選者数",
+  kokkaiWords: "会議録に出た言葉",
+  partySubsidies: "政党交付金の概要",
+  partySubsidiesBreakdown: "政党交付金による支出の内訳",
   turnout: "選挙 速報結果：都道府県別の有権者数・投票者数",
   candidates:
     "選挙 速報結果：候補者ごとの結果（届出の名前・党派・得票数・当落・新前元・重複立候補）",
@@ -448,6 +477,9 @@ export function generateSampleDataset(): Dataset {
     SURNAMES.flatMap((sn) => GIVEN_FEMALE.map((g) => [sn, g] as const)),
   );
   const people: Person[] = [];
+  /** 女性の議員（会派の女性議員数＝院の公表する集計、を作るのに使う） */
+  const womenIds = new Set<string>();
+  const unconfirmedIn = new Set<string>();
   const memberships: Membership[] = [];
   // 政党への所属（政党の一覧による。決定事項33）。会派の所属とは別に持つ。
   // 始まり・終わりは一覧で確かめた日なので、実データと同じ形の注記をつける
@@ -642,14 +674,22 @@ export function generateSampleDataset(): Dataset {
       }
     }
 
-    const genderValue = rng.chance(0.01) ? null : female ? ("female" as const) : ("male" as const);
+    // 実データと同じく「女性」だけを登録し、確かめられていない人は「データなし」にする（決定事項60）
+    // 両院のC党に1人ずつ、確かめられていない女性議員を入れる（C党だけ、人数が公表数とそろわない）
+    rng.chance(0.01); // 乱数の並びを変えないため
+    const unconfirmed = female && factionKey === "c" && !unconfirmedIn.has(chamberShort);
+    if (unconfirmed) unconfirmedIn.add(chamberShort);
+    if (female) womenIds.add(id);
     people.push({
       id,
       slug: personSlug(id, kana),
       name: s(name, "members"),
       nameKana: s(kana, "members"),
       birthDate: s(birthDate, "profiles"),
-      gender: s(genderValue, "profiles"),
+      gender: {
+        ...s(female && !unconfirmed ? ("female" as const) : null, "profiles"),
+        note: female && !unconfirmed ? "本人の公表で確認" : "資料に記載がない",
+      },
       career: career.map((c) => s(c, "profiles")),
       hereditary: s(hereditary, "relatives"),
       exBureaucrat: s(exBureaucrat, "profiles"),
@@ -920,12 +960,12 @@ export function generateSampleDataset(): Dataset {
         (m) => m.chamberId === shugiin.id && currentPartyOf(m.personId) === "party-a",
       ),
     )
-    .slice(0, 4);
-  for (const m of ministers) {
+    .slice(0, SAMPLE_CABINET.length);
+  for (const [i, m] of ministers.entries()) {
     addRole({
       personId: m.personId,
       kind: "cabinet",
-      title: "国務大臣",
+      title: SAMPLE_CABINET[i] ?? "国務大臣",
       orgId: null,
       from: "2025-10-01",
       to: null,
@@ -981,6 +1021,17 @@ export function generateSampleDataset(): Dataset {
 
   // 在職が終わった人（決定事項35）。乱数を使わず、ほかのデータを作り終えてから足す（ほかの議員のデータを変えないため）。
   // 1人目は議員一覧から外れたのを確かめただけの人、2人目は院を移った人（いまの参議院議員の、前の衆議院での在職。終わりの日は登録したもの）
+  // 会派の女性議員数（院の公表する集計にあたる。決定事項21）。いまの議員のうちの人数
+  for (const f of factions) {
+    const n = memberships.filter(
+      (m) =>
+        m.to === null &&
+        womenIds.has(m.personId) &&
+        m.affiliations.at(-1)?.value?.factionId === f.id,
+    ).length;
+    f.womenCount = s(n, "members");
+  }
+
   const formers = sampleFormerMembers({
     people,
     memberships,
@@ -1014,10 +1065,22 @@ export function generateSampleDataset(): Dataset {
       SRC.turnout,
     ),
     // 過去の回は、当選人・比例復活の人と、いまの議員と結んだ落選者だけ（決定事項25）
-    candidateResults: recordedCandidateResults(
-      candidates.candidateResults,
-      sampleElectionId("shugiin", SHUGIIN_LAST),
-    ),
+    candidateResults: [
+      ...recordedCandidateResults(
+        candidates.candidateResults,
+        sampleElectionId("shugiin", SHUGIIN_LAST),
+      ),
+      ...sampleSangiinCandidateResults(new Rng(SEED + 40), {
+        elections: Array.from({ length: SANGIIN_LAST }, (_, i) => ({
+          id: sampleElectionId("sangiin", i + 1),
+        })),
+        sourceId: SRC.candidates,
+        districts: districts.filter((d) => d.chamberId === sangiin.id),
+        memberships,
+        people,
+        parties,
+      }),
+    ],
     lenses,
     factions,
     districts: [...districts, ...candidates.abolished],
@@ -1032,6 +1095,11 @@ export function generateSampleDataset(): Dataset {
     relatedOrganizations: relatedFunds.relatedOrganizations,
     fundReports: funds.fundReports,
     relatedFundReports: relatedFunds.relatedFundReports,
+    population: samplePopulation(),
+    electors: sampleElectors(districts),
+    pastElections: samplePastElections(shugiin.id),
+    partySubsidies: samplePartySubsidies(parties),
+    kokkaiWords: sampleKokkaiWords(),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1052,6 +1120,215 @@ export function generateSampleDataset(): Dataset {
   };
   // 政治資金は衆議院のいまの議員全員がそろっているので、公開した年分として記録した状態にする（実データの取り込みと同じ）
   return recordFundsPublication(dataset, SAMPLE_DATE);
+}
+
+/** 架空の人口。50歳をいちばん多くし、上の年齢ほど減らす（決定事項61。実在の統計ではない） */
+function samplePopulation(): Population {
+  return {
+    asOf: "2025-10-01",
+    sourceId: SRC.population,
+    ages: Array.from({ length: POPULATION_TOP_AGE + 1 }, (_, age) => {
+      const total = age <= 50 ? 10_000 + age * 100 : 15_000 - (age - 50) * 280;
+      return { age, total, women: Math.round(total * (age < 60 ? 0.49 : 0.55)) };
+    }),
+  };
+}
+
+/**
+ * 架空の政党交付金（決定事項75。金額は千円。実在の党の数ではない）。最後の政党は資料の表にないものとし、
+ * 名前が変わった党・返還などで残高が合わない党・いまの一覧にない党・「不明」の団体を入れる
+ */
+function samplePartySubsidies(parties: Party[]): PartySubsidies {
+  const row = (name: string, partyId: string | null, k: number, gap = 0) => {
+    const part = (n: number) => {
+      const items = Object.fromEntries(
+        SUBSIDY_ITEMS.map((key, i) => [key, i % 4 === 3 && n < 40 ? 0 : (i + 1) * n]),
+      ) as PartySubsidies["parties"][number]["both"]["items"];
+      return { items, total: sum(items, SUBSIDY_ITEMS) };
+    };
+    const sum = (
+      items: PartySubsidies["parties"][number]["both"]["items"],
+      keys: readonly SubsidyItem[],
+    ) => keys.reduce((n, key) => n + (items[key] ?? 0), 0);
+    const headquarters = part(k * 3);
+    const branches = part(k);
+    const items = Object.fromEntries(
+      SUBSIDY_ITEMS.map((key) => [
+        key,
+        (headquarters.items[key] ?? 0) + (branches.items[key] ?? 0),
+      ]),
+    ) as PartySubsidies["parties"][number]["both"]["items"];
+    const spent = headquarters.total + branches.total;
+    const running = sum(items, SUBSIDY_ITEMS.slice(0, 4));
+    const received = k * 400;
+    const fundStart = k * 100;
+    return {
+      name,
+      partyId,
+      received,
+      fundStart,
+      spent,
+      running,
+      activity: spent - running,
+      fundEnd: received + fundStart + 5 - spent - gap,
+      fundYield: 5,
+      gap,
+      headquarters,
+      branches,
+      both: { items, total: spent },
+    };
+  };
+  const shown = parties.slice(0, -1);
+  const unknown = {
+    items: Object.fromEntries(SUBSIDY_ITEMS.map((key) => [key, null])) as Record<SubsidyItem, null>,
+    total: null,
+  };
+  const none = {
+    items: Object.fromEntries(SUBSIDY_ITEMS.map((key) => [key, 0])) as Record<SubsidyItem, 0>,
+    total: 0,
+  };
+  return {
+    year: 2025,
+    sourceId: SRC.partySubsidies,
+    breakdownSourceId: SRC.partySubsidiesBreakdown,
+    parties: [
+      ...shown.map((p, i) =>
+        row(i === 1 ? `旧${p.name}` : p.name, p.id, (shown.length - i) * 40, i === 2 ? 1200 : 0),
+      ),
+      row("L党", null, 2),
+      {
+        name: "M党",
+        partyId: null,
+        received: 0,
+        fundStart: null,
+        spent: null,
+        running: null,
+        activity: null,
+        fundEnd: null,
+        fundYield: 0,
+        gap: null,
+        headquarters: unknown,
+        branches: none,
+        both: unknown,
+      },
+    ],
+  };
+}
+
+/** 架空の「国会で出た言葉」（決定事項78）。実際の議題と取り違えないよう、「架空」「見本」などの付いた言葉だけにする */
+function sampleKokkaiWords(): KokkaiWords {
+  const heads = [
+    ["架空", "かくう"],
+    ["見本", "みほん"],
+    ["例示", "れいじ"],
+    ["仮想", "かそう"],
+    ["サンプル", "さんぷる"],
+  ] as const;
+  const tails = [
+    ["税", "ぜい"],
+    ["道路", "どうろ"],
+    ["学校", "がっこう"],
+    ["計画", "けいかく"],
+    ["基金", "ききん"],
+    ["病院", "びょういん"],
+    ["農地", "のうち"],
+    ["エネルギー", "えねるぎー"],
+    ["条約", "じょうやく"],
+    ["制度", "せいど"],
+  ] as const;
+  const months = [4, 5, 6];
+  const words = tails.flatMap(([tail, t], i) =>
+    heads.map(([head, h], j) => {
+      const n = 620 - (i * heads.length + j) * 11;
+      const share = [n / 2, n / 4].map(Math.floor);
+      const counts = [...share, n - (share[0] ?? 0) - (share[1] ?? 0)];
+      const monthly = Array.from({ length: 12 }, (_, m) => {
+        const at = months.indexOf(m + 1);
+        return at < 0 ? 0 : (counts[(at + j) % 3] ?? 0);
+      });
+      const field = WORD_FIELDS[(i + j) % WORD_FIELDS.length] ?? "governance";
+      return { word: `${head}${tail}`, reading: `${h}${t}`, monthly, field };
+    }),
+  );
+  const pick = (countOf: (w: (typeof words)[number]) => number) =>
+    words
+      .map((w) => ({
+        word: w.word,
+        speeches: countOf(w),
+        meetings: Math.ceil(countOf(w) / 9),
+        field: w.field,
+      }))
+      .sort((a, b) => b.speeches - a.speeches);
+  return {
+    sourceId: SRC.kokkaiWords,
+    years: [
+      {
+        year: 2026,
+        whole: {
+          speeches: 9600,
+          meetings: 120,
+          words: pick((w) => w.monthly.reduce((n, k) => n + k, 0)),
+        },
+        months: months.map((m, i) => ({
+          month: `2026-${String(m).padStart(2, "0")}`,
+          speeches: 3200,
+          meetings: 40,
+          partial: i === months.length - 1,
+          words: pick((w) => w.monthly[m - 1] ?? 0).slice(0, 40),
+        })),
+        entries: words
+          .map(({ word, reading, monthly }) => ({ word, reading, monthly }))
+          .sort((a, b) => a.reading.localeCompare(b.reading, "ja")),
+      },
+    ],
+    excluded: [{ reason: "国会の議事で使う言葉", words: ["架空の委員会", "架空の議事"] }],
+  };
+}
+
+/** 架空の古い総選挙。いまはない「J党」「K党」と、席の数の違う回を入れる（決定事項71） */
+function samplePastElections(chamberId: string): PastElections {
+  const round = (n: number, date: string, seats: [string, number][]) => ({
+    name: `サンプル総選挙（架空・古い回${n}）`,
+    date,
+    total: seats.reduce((sum, [, k]) => sum + k, 0),
+    parties: seats.map(([party, k]) => ({ party, seats: k })),
+  });
+  return {
+    sourceId: SRC.pastElections,
+    chamberId,
+    rounds: [
+      round(1, "2005-04-17", [
+        ["A党", 250],
+        ["J党", 140],
+        ["K党", 60],
+        ["C党", 32],
+        ["無所属", 30],
+      ]),
+      round(2, "2009-06-21", [
+        ["A党", 220],
+        ["B党", 150],
+        ["J党", 55],
+        ["C党", 30],
+        ["無所属", 25],
+      ]),
+    ],
+  };
+}
+
+/** 架空の有権者の数。小選挙区は27万〜45万人、参議院の選挙区は定数1人あたり33万〜93万人（決定事項62。実在の数ではない） */
+function sampleElectors(districts: District[]): Electors {
+  const rng = new Rng(SEED + 9);
+  return {
+    asOf: "2026-09-01",
+    sourceId: SRC.electors,
+    districts: districts.filter(hasElectorCount).map((d) => ({
+      districtId: d.id,
+      electors:
+        d.kind === "single-member"
+          ? rng.int(270_000, 450_000)
+          : (d.seats.value ?? 1) * rng.int(330_000, 930_000),
+    })),
+  };
 }
 
 /** 在職が終わった架空の人：衆議院の比例代表の議員だった人と、衆議院から参議院へ移った人 */

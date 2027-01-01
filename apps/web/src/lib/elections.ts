@@ -2,12 +2,14 @@
  * 選挙の結果（党派別の当選人数・得票数）の表示用データをビルド時に組み立てる。
  * 党派の名前は資料の表記のまま。改称・合流した党派を結び付けない。
  */
+
 import {
   compareKana,
   type ElectedSummary,
   type PartyRow,
   partyColors,
   partyRows,
+  pastPartyColors,
 } from "@gikai-lens/core";
 import type {
   Chamber,
@@ -17,6 +19,7 @@ import type {
   ElectionPartyResult,
 } from "@gikai-lens/schema";
 import { ds } from "./data.ts";
+import type { SeatBlock } from "./election-seats.ts";
 
 /** 区分の表示名と、表の列の順 */
 const KIND_LABEL: [DistrictKind, string][] = [
@@ -65,6 +68,36 @@ export function colorsFor(chamber: Chamber): Map<string, ColorToken> {
   return colors;
 }
 
+export interface PastRound {
+  name: string;
+  date: string;
+  total: number;
+  /** 当選者の多い順（同数なら名前の字の順。無所属も人数の順） */
+  parties: { party: string; printed?: string | undefined; seats: number; colorToken: ColorToken }[];
+}
+
+/**
+ * 古い総選挙の党派別の当選者数（結果のページのない回。決定事項71）。古い順。
+ * 色は、いまの表にもある党派はその色のまま、ない党派は当選者の合計の多い順に3つだけ別の色、残りは灰色
+ * （古い回を足しても、ほかの図や表の党派の色が変わらないようにする）
+ */
+export function pastRoundsOf(chamber: Chamber): { rounds: PastRound[]; sourceId: string } | null {
+  const past = ds.pastElections;
+  if (past?.chamberId !== chamber.id) return null;
+  const colors = pastPartyColors(past.rounds, colorsFor(chamber));
+  return {
+    sourceId: past.sourceId,
+    rounds: past.rounds.map((r) => ({
+      name: r.name,
+      date: r.date,
+      total: r.total,
+      parties: r.parties
+        .map((p) => ({ ...p, colorToken: colors.get(p.party) ?? "neutral" }))
+        .sort((a, b) => b.seats - a.seats || compareKana(a.party, b.party)),
+    })),
+  };
+}
+
 /** 院の結果に出てくる区分（表の列） */
 export function kindsOf(chamber: Chamber): { kind: DistrictKind; label: string }[] {
   const present = new Set(electionsOf(chamber).flatMap((e) => resultsOf(e).map((r) => r.kind)));
@@ -75,6 +108,12 @@ export function kindsOf(chamber: Chamber): { kind: DistrictKind; label: string }
 export function shortName(e: Election): string {
   const m = /第(\d+)回/.exec(e.name);
   return m ? `第${m[1]}回` : e.date;
+}
+
+/** 共有したときのカードの題名（「第45回衆院選の結果」）。正式な名前だと、LINE では「総選挙」の途中で切れる */
+export function electionCardTitle(chamber: Chamber, e: Election): string {
+  const kind = { shugiin: "衆院選", sangiin: "参院選" }[chamber.slug ?? ""];
+  return kind && /^第\d+回/.test(e.name) ? `${shortName(e)}${kind}の結果` : e.name;
 }
 
 export interface ElectionView {
@@ -129,7 +168,7 @@ export function electionView(chamber: Chamber, election: Election): ElectionView
   return { election, rows, total, byKind, votesByKind, sourceIds };
 }
 
-/** 院のすべての回を通した党派の並び（当選者数の合計の多い順、同数なら五十音順） */
+/** 院のすべての回を通した党派の並び（当選者数の合計の多い順、同数なら名前の字の順） */
 export function partiesAcross(views: ElectionView[]): string[] {
   const totals = new Map<string, number>();
   for (const v of views) {
@@ -137,4 +176,36 @@ export function partiesAcross(views: ElectionView[]): string[] {
       totals.set(r.party, (totals.get(r.party) ?? 0) + (r.elected?.total ?? 0));
   }
   return [...totals].sort(([a, x], [b, y]) => y - x || compareKana(a, b)).map(([p]) => p);
+}
+
+/** 当選者の議席図に並べる、党派ごとの人数と色（当選者の多い順） */
+export function electedBlocks(view: ElectionView): SeatBlock[] {
+  return view.rows.flatMap((r): SeatBlock[] => {
+    const n = r.elected?.total ?? 0;
+    return n > 0 ? [[n, r.colorToken]] : [];
+  });
+}
+
+/**
+ * 当選者の議席図を回ごとに並べられるか。総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。
+ * 通常選挙は半数だけなので、議席図にしない（#29）
+ */
+export function hasTimeline(chamber: Chamber): boolean {
+  const elections = electionsOf(chamber);
+  return elections.length > 1 && elections.every((e) => e.kind === "general");
+}
+
+/** 回ごとの、選挙の年と当選者の議席図の並び（古い順）。議席図にしない院は空 */
+export function timelineOf(chamber: Chamber): { year: string; blocks: SeatBlock[] }[] {
+  if (!hasTimeline(chamber)) return [];
+  return [
+    ...(pastRoundsOf(chamber)?.rounds ?? []).map((r) => ({
+      year: r.date.slice(0, 4),
+      blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
+    })),
+    ...electionsOf(chamber).map((e) => ({
+      year: e.date.slice(0, 4),
+      blocks: electedBlocks(electionView(chamber, e)),
+    })),
+  ];
 }

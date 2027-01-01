@@ -81,6 +81,44 @@ const { title, description, path, draft = false } = Astro.props;
     font-size: 12px;
     white-space: nowrap;
   }
+  /* 列の多い表（lib/doc-tables.ts）は、スマホでは1行ずつ縦に積み、列の名前を値の上に出す */
+  @media (max-width: 599px) {
+    .prose :global(.doc-stack),
+    .prose :global(.doc-stack tbody),
+    .prose :global(.doc-stack tr),
+    .prose :global(.doc-stack td) {
+      display: block;
+      overflow: visible;
+    }
+    .prose :global(.doc-stack thead) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .prose :global(.doc-stack tr) {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .prose :global(.doc-stack td) {
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+    .prose :global(.doc-stack td:first-child) {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .prose :global(.doc-stack td:not(:first-child)::before) {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+      content: attr(data-label);
+      content: attr(data-label) / "";
+    }
+  }
   .prose :global(code) {
     font-size: 0.9em;
     background: var(--bg-subtle);

@@ -13,10 +13,12 @@ import {
   fundsYearLabel,
   noRelatedOrgText,
   pdfPageHref,
+  relatedCorrectionLabels,
   relatedNoDataText,
 } from "../lib/funds.ts";
 import Cite from "./Cite.astro";
 import MaybeLink from "./MaybeLink.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   related: MemberRelatedFunds;
@@ -34,6 +36,7 @@ const view = ({ org, report }: RelatedFundItem) => {
     pdf,
     summary: report?.status === "ok" ? (report.values?.summary ?? null) : null,
     href: pdf && source ? pdfPageHref(source.url, pdf, pdf.read.summary) : undefined,
+    corrections: relatedCorrectionLabels(report?.corrections ?? []),
     noData: relatedNoDataText(report, source?.publisher ?? "", yearLabel),
   };
 };
@@ -62,11 +65,14 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
           {s.title}
         </h4>
         {s.id === "h-funds-related-groups" && (
-          <p class="small sub">
+          <PhoneFold label="ほかの議員も関係する団体の金額です">
+<p class="small sub">
             国会議員が主宰するか、国会議員が主な構成員になっている団体です。複数の議員が関係する団体の金額は、この議員だけのものではなく、関係するどの議員のページにも同じ金額が出ます。
           </p>
+</PhoneFold>
         )}
-        <ul class="orgs">
+        <PhoneFold block label={`${s.items.length}団体の収入と支出を見る`}>
+<ul class="orgs">
           {s.items.map((x) => (
             <li>
               <p class="name">
@@ -93,6 +99,11 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
                   <span class="sub small">（{x.noData}）</span>
                 </p>
               )}
+              {x.summary && x.corrections.length > 0 && (
+                <p class="small sub">
+                  原本で、印刷された金額が線で消されて訂正されていた欄：{x.corrections.join("・")}（訂正後の金額を載せています）
+                </p>
+              )}
               {x.report && (
                 <p class="small sub">
                   {x.pdf ? (
@@ -109,15 +120,18 @@ const notLinked = [...related.own, ...related.groups].some((x) => x.report?.pdf?
             </li>
           ))}
         </ul>
+</PhoneFold>
       </section>
     ))
   }
   {
     sections.length > 0 && (
       <div class="notes small sub" data-pagefind-ignore>
-        <p>
+        <PhoneFold label="合計は出していません（重なりがあるため）">
+<p>
           収入総額は、前年からの繰越を含みます。団体どうしでお金が動くことがあり、足すと同じお金を二重に数えるので、合計は出していません。読み取り方と確かめ方は、資金管理団体と同じです。
         </p>
+</PhoneFold>
         {notLinked && (
           <p>
             PDF へのリンクがない団体は、届出先のサイトのリンクの決まりに合わせています。出典の題名に書いたページから開けます。

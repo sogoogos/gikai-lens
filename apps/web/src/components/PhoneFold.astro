@@ -1,0 +1,78 @@
+---
+/**
+ * スマホ（幅600px 未満）でだけ、注を畳む（決定事項65）。広い画面と印刷では、全文をそのまま出す。
+ * 押す所の文字（label）は、注の要点を短く書いた1行にする（閉じたままでも、数字を取り違えないように）。
+ * 中の FoldedNotes は、スマホでは押す所を出さずに一緒に開く（押す所をカードごとに1つにするため）。
+ * 中に出典の番号があるときは、slot="cites" にも同じ番号を渡す（閉じたままでも出典にたどれるように。編集原則3）。
+ * ::details-content を使えないブラウザでは、広い画面でも畳んだ形になる（押せば読める）
+ */
+interface Props {
+  label: string;
+  /** 同じ文字の押す所が1ページに並ぶときの、読み上げ用の区別（「第49回…の結果」） */
+  about?: string;
+  /** 注ではなく、表や一覧を畳むとき（押す所を、枠のある行にする） */
+  block?: boolean;
+}
+const { label, about, block = false } = Astro.props;
+// 条件つきで渡された slot は、中身が空でも has が true になるので、中身で見分ける
+const cites = Astro.slots.has("cites") ? (await Astro.slots.render("cites")).trim() : "";
+---
+
+<details class:list={["phone-fold", { block }]}>
+  <summary class="small" data-pagefind-ignore>{label}{about && <span class="visually-hidden">（{about}）</span>}</summary>
+  <slot />
+</details>
+{
+  cites !== "" && (
+    <p class="fold-cites small sub" data-pagefind-ignore>
+      <Fragment set:html={cites} />
+    </p>
+  )
+}
+
+<style is:global>
+  .phone-fold > summary {
+    padding: 11px 0;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--link);
+  }
+  .phone-fold.block > summary {
+    padding: 10px 14px;
+    margin: 8px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+  .phone-fold.block[open] > summary {
+    margin-bottom: 14px;
+  }
+  .fold-cites {
+    margin: 0 0 8px;
+  }
+  /* 開いているあいだは、中の同じ番号が見えるので出さない */
+  .phone-fold[open] + .fold-cites {
+    display: none;
+  }
+  @supports selector(::details-content) {
+    @media print, (min-width: 600px) {
+      .phone-fold > summary,
+      .fold-cites {
+        display: none;
+      }
+      .phone-fold::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+    @media screen and (max-width: 599px) {
+      .phone-fold details.folded-notes > summary {
+        display: none;
+      }
+      .phone-fold details.folded-notes::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+</style>

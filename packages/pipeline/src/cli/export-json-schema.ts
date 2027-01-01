@@ -10,6 +10,7 @@ import {
   CuratedPartyList,
   CuratedPdfText,
   CuratedSpeechSpeaker,
+  CuratedWomen,
   FILE_SCHEMAS,
 } from "@gikai-lens/schema";
 import { z } from "zod";
@@ -25,6 +26,7 @@ const schemas: Record<string, z.ZodType> = {
   "curated/party-lists/{id}.json": CuratedPartyList,
   "curated/pdf-text/{file}.json": CuratedPdfText,
   "curated/speech-speaker/{id}.json": CuratedSpeechSpeaker,
+  "curated/women/{name}.json": CuratedWomen,
 };
 
 const written = new Set<string>();

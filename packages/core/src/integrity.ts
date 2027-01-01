@@ -2,6 +2,7 @@ import type { Dataset } from "@gikai-lens/schema";
 import { currentMemberships, seatCountAt } from "./dataset-helpers.ts";
 import { agreesWithElectedTerms, electedTermsOf, electedYearsOf } from "./elected-in.ts";
 import { unexpectedCandidateChars } from "./elections.ts";
+import { hasElectorCount } from "./electors.ts";
 import { fundValuesProblems } from "./funds-view.ts";
 import { relatedFundTargets } from "./related-funds.ts";
 
@@ -103,12 +104,18 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.relatedOrganizations,
       ds.fundReports,
       ds.relatedFundReports,
+      ds.population,
+      ds.electors,
+      ds.pastElections,
+      ds.partySubsidies,
+      ds.kokkaiWords,
       ds.postal,
     ],
     used,
   );
   for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
   for (const p of ds.parties) for (const id of p.memberListSourceIds) used.add(id);
+  if (ds.partySubsidies) used.add(ds.partySubsidies.breakdownSourceId);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -148,6 +155,61 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     if (d.abolished && d.municipalities.value !== null)
       err(`district ${d.id}: 廃止された区に区域がある`);
     if (!d.abolished && d.validFrom === null) err(`district ${d.id}: いまの区割りの開始日がない`);
+  }
+  for (const y of ds.kokkaiWords?.years ?? []) {
+    const entries = new Map(y.entries.map((e) => [e.word, e]));
+    for (const d of duplicates(y.entries.map((e) => e.word)))
+      err(`kokkaiWords: ${y.year}年の「${d}」が重複`);
+    for (const p of [y.whole, ...y.months])
+      for (const w of p.words) {
+        const monthly = entries.get(w.word)?.monthly;
+        const at = "month" in p ? monthly?.[Number(String(p.month).slice(5)) - 1] : undefined;
+        if (!monthly) err(`kokkaiWords: 「${w.word}」の読みと月ごとの数がない`);
+        else if (
+          "month" in p ? at !== w.speeches : monthly.reduce((n, k) => n + k, 0) !== w.speeches
+        )
+          err(`kokkaiWords: 「${w.word}」の月ごとの数が、発言の数と合わない`);
+      }
+  }
+  if (ds.partySubsidies) {
+    const rows = ds.partySubsidies.parties;
+    for (const d of duplicates(rows.map((x) => x.name))) err(`partySubsidies: 党の名前が重複 ${d}`);
+    for (const d of duplicates(rows.flatMap((x) => x.partyId ?? [])))
+      err(`partySubsidies: 同じ政党に2つの行がある ${d}`);
+    for (const x of rows)
+      if (x.partyId !== null && !partyIds.has(x.partyId))
+        err(`partySubsidies: 政党 ${x.partyId} がない`);
+  }
+  if (ds.pastElections) {
+    const { chamberId, rounds } = ds.pastElections;
+    if (!ds.chambers.some((c) => c.id === chamberId)) err(`pastElections: 院 ${chamberId} がない`);
+    rounds.forEach((r, i) => {
+      if (r.parties.reduce((n, p) => n + p.seats, 0) !== r.total)
+        err(`pastElections: ${r.name}の党派別の合計が計（${r.total}）と合わない`);
+      for (const d of duplicates(r.parties.map((p) => p.party)))
+        err(`pastElections: ${r.name}に${d}が2回ある`);
+      if (i > 0 && (rounds[i - 1]?.date ?? "") >= r.date) err("pastElections: 古い順でない");
+      // 結果のページのある選挙と重なると、同じ回が2度出る
+      if (ds.elections.some((e) => e.chamberId === chamberId && e.date <= r.date))
+        err(`pastElections: ${r.name}より前か同じ日の選挙が elections にある`);
+    });
+  }
+  if (ds.electors) {
+    const seen = new Set<string>();
+    for (const { districtId } of ds.electors.districts) {
+      const d = districtById.get(districtId);
+      if (!d) err(`electors: 選挙区 ${districtId} がない`);
+      else if (!hasElectorCount(d)) err(`electors: ${districtId} は有権者の数を出す選挙区でない`);
+      if (seen.has(districtId)) err(`electors: ${districtId} が2回ある`);
+      seen.add(districtId);
+    }
+    // 一部の区だけだと、平均や分布が違うものになる
+    for (const c of ds.chambers) {
+      const all = ds.districts.filter((d) => d.chamberId === c.id && hasElectorCount(d));
+      const n = all.filter((d) => seen.has(d.id)).length;
+      if (n > 0 && n < all.length)
+        err(`electors: ${c.name}の選挙区の一部（${n}/${all.length}）にしか有権者の数がない`);
+    }
   }
   for (const c of ds.committees) {
     if (!chamberIds.has(c.chamberId)) err(`committee ${c.id}: 院 ${c.chamberId} がない`);
@@ -441,9 +503,17 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       if (e && d.chamberId !== e.chamberId) err(`${where}: 選挙区が選挙と別の院`);
       if (d.kind !== r.kind) err(`${where}: 選挙区の種類（${d.kind}）と違う`);
     }
-    if ((r.kind === "single-member") !== (r.votes !== null))
-      err(`${where}: 得票数は小選挙区だけに書く`);
-    if (r.kind === "pr-block" && !r.elected) err(`${where}: 比例代表は当選人だけを記録する`);
+    // 参議院の比例代表は、特定枠の人だけ得票数がない
+    const votesRequired = r.kind === "single-member" || r.kind === "councillor-prefectural";
+    if (votesRequired && r.votes === null) err(`${where}: 得票数がない`);
+    if (r.kind === "pr-block" && r.votes !== null)
+      err(`${where}: 衆議院の比例代表には得票数を書かない`);
+    if ((r.kind === "pr-block" || r.kind === "councillor-national-pr") && !r.elected)
+      err(`${where}: 比例代表は当選人だけを記録する`);
+    if (r.substitute && (r.kind !== "councillor-prefectural" || !r.elected))
+      err(`${where}: 補欠の印は、参議院の選挙区の当選人だけに付ける`);
+    if (r.kind.startsWith("councillor-") && r.dualCandidacy)
+      err(`${where}: 参議院に重複立候補はない`);
     // 比例復活の対応：比例代表の当選人の落選した小選挙区と、小選挙区の落選者の印
     if (r.lostInDistrictId !== undefined) {
       const ld = districtById.get(r.lostInDistrictId);
@@ -490,7 +560,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       )
         err(`${where}: ${r.personId} の当選した回と食い違う`);
     }
-    if (r.elected)
+    if (r.elected && !r.substitute)
       winners.set(
         `${r.electionId}|${r.districtId}`,
         (winners.get(`${r.electionId}|${r.districtId}`) ?? 0) + 1,

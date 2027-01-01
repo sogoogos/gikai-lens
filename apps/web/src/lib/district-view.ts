@@ -81,7 +81,7 @@ export function districtAreaLines(district: District, maxUnits: number): string[
     return nameLines(
       munis.map((m) => `${m.name}${m.partial ? "（一部）" : ""}`),
       maxUnits,
-      2,
+      3,
       "市区町村",
     );
   // 参議院の選挙区は、名前に都道府県が入っている
@@ -89,7 +89,7 @@ export function districtAreaLines(district: District, maxUnits: number): string[
   return nameLines(
     district.prefCodes.map((code) => prefByCode.get(code)?.name ?? code),
     maxUnits,
-    2,
+    3,
     "都道府県",
   );
 }
@@ -97,10 +97,11 @@ export function districtAreaLines(district: District, maxUnits: number): string[
 /** 画像の下に書く、ページに載せているもの。ページにあるものだけを書く。氏名は書かない */
 export function districtContents(district: District): string | null {
   const chamber = get(chamberById, district.chamberId);
-  const isSingle = district.kind === "single-member";
+  const byCandidate =
+    district.kind === "single-member" || district.kind === "councillor-prefectural";
   const items = [
     (district.municipalities.value ?? []).length > 0 && "区割り",
-    isSingle && districtResultElections(district).length > 1
+    byCandidate && districtResultElections(district).length > 1
       ? "歴代の当選者"
       : hasMemberData(chamber) &&
         districtMembers(district).length > 0 &&

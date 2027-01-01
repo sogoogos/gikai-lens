@@ -1,0 +1,97 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import GlossaryLinks from "../../components/GlossaryLinks.astro";
+import SourceList from "../../components/SourceList.astro";
+import SubsidyFigures from "../../components/SubsidyFigures.astro";
+import SubsidyNotes from "../../components/SubsidyNotes.astro";
+import type { Citations as C } from "../../lib/citations.ts";
+/**
+ * 政党交付金の一覧（決定事項75）。並びはいまの政党の五十音順で、金額の順にはしない。
+ * 党どうしの差・前の年からの増減・順位は出さない。データを取り込む前は「準備中」とし、検索に載せず、どこからもリンクしない
+ */
+import { Citations } from "../../lib/citations.ts";
+import { lastmodOf, resolveSource } from "../../lib/data.ts";
+import {
+  partiesWithoutSubsidy,
+  partySubsidies,
+  subsidyList,
+  subsidyYearLabel,
+} from "../../lib/party-subsidies.ts";
+import { urls } from "../../lib/urls.ts";
+
+const ready = partySubsidies !== null;
+const { current, others } = subsidyList();
+const absent = partiesWithoutSubsidy();
+const c: C = new Citations().add(partySubsidies?.sourceId, partySubsidies?.breakdownSourceId);
+const publisher = partySubsidies ? resolveSource(partySubsidies.sourceId).publisher : "";
+---
+
+<EntityPage
+  share={ready}
+  title={`政党交付金：党ごとの額と使い道${ready ? `（${subsidyYearLabel}）` : ""}｜議会レンズ`}
+  cardTitle="政党交付金：党ごとの額と使い道"
+  description={`${ready ? `${subsidyYearLabel}の` : ""}政党交付金について、党ごとの交付された額・使った額・翌年への繰り越しと、使い道の内訳（人件費・宣伝事業費など）を出典つきで掲載。`}
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "政党", href: urls.parties() },
+    { name: "政党交付金", href: urls.partySubsidies() },
+  ]}
+  heading="政党交付金"
+  lead={ready ? `${subsidyYearLabel}の、党ごとの交付された額と使い道です` : "準備中です。"}
+  noindex={!ready}
+  updatedAt={lastmodOf("party-subsidies")}
+  searchable={ready}
+>
+  {
+    ready && (
+      <>
+        <section class="card" aria-labelledby="h-read">
+          <h2 id="h-read" class="card-title">この数字の読み方</h2>
+          <SubsidyNotes />
+          <p class="small sub">並びは、政党の名前の五十音順です。</p>
+          <GlossaryLinks slugs={["seito-kofukin"]} />
+        </section>
+        {current.map(({ row, party }) => party && (
+          <section class="card" aria-labelledby={`h-${party.slug}`}>
+            <h2 id={`h-${party.slug}`} class="card-title">
+              <a href={urls.party(party)}>{party.name}</a>
+              {row.name !== party.name && <span class="sub small was">（資料では「{row.name}」）</span>}
+            </h2>
+            <SubsidyFigures row={row} c={c} always />
+          </section>
+        ))}
+        {absent.length > 0 && (
+          <section class="card" aria-labelledby="h-absent">
+            <h2 id="h-absent" class="card-title">資料の表に載っていない政党</h2>
+            <p class="small">
+              {publisher}の{subsidyYearLabel}の資料の表に、次の政党は載っていません：{absent.map((p, i) => <>{i > 0 && "・"}<a href={urls.party(p)}>{p.name}</a></>)}
+            </p>
+          </section>
+        )}
+        {others.length > 0 && (
+          <section aria-labelledby="h-others">
+            <h2 id="h-others" class="group">いまの政党の一覧にない団体</h2>
+            <p class="small sub">資料の表には載っていて、国会議員の所属を確かめている<a href={urls.parties()}>政党の一覧</a>にはない団体です。</p>
+            {others.map(({ row }, i) => (
+              <section class="card" aria-labelledby={`h-other-${i}`}>
+                <h3 id={`h-other-${i}`} class="card-title">{row.name}</h3>
+                <SubsidyFigures row={row} c={c} always />
+              </section>
+            ))}
+          </section>
+        )}
+      </>
+    )
+  }
+  {ready && <SourceList c={c} />}
+</EntityPage>
+
+<style>
+  .was {
+    font-weight: 400;
+  }
+  .group {
+    font-size: 18px;
+    margin: 24px 0 8px;
+  }
+</style>

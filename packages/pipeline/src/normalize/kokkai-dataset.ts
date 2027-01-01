@@ -9,14 +9,19 @@ import type {
   Chamber,
   Committee,
   Dataset,
+  Electors,
   Faction,
   FundReport,
+  KokkaiWords,
   Membership,
   PageLastmod,
   Party,
   PartyMembership,
+  PartySubsidies,
+  PastElections,
   Person,
   PoliticalOrganization,
+  Population,
   RelatedFundReport,
   RelatedOrganization,
   Role,
@@ -213,6 +218,14 @@ export function assembleKokkaiDataset(args: {
     parties?: Party[];
     partyMemberships?: PartyMembership[];
   };
+  /** 人口（決定事項61） */
+  population?: Population;
+  /** 選挙区ごとの有権者の数（決定事項62） */
+  electors?: Electors | undefined;
+  /** 古い総選挙の党派別の当選者数（決定事項71） */
+  pastElections?: PastElections;
+  partySubsidies?: PartySubsidies;
+  kokkaiWords?: KokkaiWords;
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -259,6 +272,11 @@ export function assembleKokkaiDataset(args: {
     relatedOrganizations: args.members?.relatedOrganizations ?? [],
     fundReports: args.members?.fundReports ?? [],
     relatedFundReports: args.members?.relatedFundReports ?? [],
+    ...(args.population ? { population: args.population } : {}),
+    ...(args.electors ? { electors: args.electors } : {}),
+    ...(args.pastElections ? { pastElections: args.pastElections } : {}),
+    ...(args.partySubsidies ? { partySubsidies: args.partySubsidies } : {}),
+    ...(args.kokkaiWords ? { kokkaiWords: args.kokkaiWords } : {}),
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],
     postal: districts.postal,

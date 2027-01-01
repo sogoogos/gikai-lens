@@ -3,6 +3,7 @@ import { siteConfig } from "../../../../gikai-lens.config.ts";
 import { isSample } from "../lib/data.ts";
 import { jsonLdText } from "../lib/json-ld.ts";
 import { pageImageFor } from "../lib/page-images.ts";
+import { pageOwnTitle } from "../lib/share.ts";
 import { urls } from "../lib/urls.ts";
 
 export type Crumb = { name: string; href: string };
@@ -10,6 +11,11 @@ export type Crumb = { name: string; href: string };
 interface Props {
   /** 完全なタイトル（「｜議会レンズ」を含む） */
   title: string;
+  /**
+   * 共有したときのカードの題名（og:title）。LINE は11字ほどで切れるので、いちばん大事な語を先に、短く書く。
+   * 省略時は、ページの題名からサイト名を除いたもの（サイト名は og:site_name と画像にある）。検索に出る題名（title）は変えない
+   */
+  cardTitle?: string;
   description: string;
   /** サイト内パス（/kokkai/shugiin/ など） */
   path: string;
@@ -20,6 +26,8 @@ interface Props {
    */
   notFound?: boolean;
   ogImage?: string;
+  /** 共有用の画像の説明（読み上げ用）。ogImage を渡すときに書く */
+  ogImageAlt?: string;
   ogType?: "website" | "article" | "profile";
   breadcrumbs?: Crumb[];
   jsonLd?: Record<string, unknown>[];
@@ -31,11 +39,13 @@ interface Props {
 
 const {
   title,
+  cardTitle,
   description,
   path,
   noindex = false,
   notFound = false,
   ogImage,
+  ogImageAlt,
   ogType = "website",
   breadcrumbs = [],
   jsonLd = [],
@@ -43,13 +53,19 @@ const {
   canonicalPath,
 } = Astro.props;
 
+const ogTitle = cardTitle ?? pageOwnTitle(title, siteConfig.name);
 const canonical = new URL(canonicalPath ?? path, siteConfig.siteUrl).href;
 // 共有するときの URL は、canonical を別のページに向けたときも、このページ自身にする
 const ogUrl = new URL(path, siteConfig.siteUrl).href;
-const ogImageUrl = new URL(
-  ogImage ?? pageImageFor(path)?.file ?? "/og/default.png",
-  siteConfig.siteUrl,
-).href;
+const pageImage = ogImage ? null : pageImageFor(path);
+const ogImageUrl = new URL(ogImage ?? pageImage?.file ?? "/og/default.png", siteConfig.siteUrl)
+  .href;
+// 画像の説明は、画像に書いてあることだけにする
+const imageAlt = ogImage
+  ? (ogImageAlt ?? title)
+  : pageImage
+    ? `${pageImage.kicker}、${pageImage.name}、${pageImage.line}`
+    : `${siteConfig.name}：${siteConfig.tagline}`;
 // サンプルデータのビルドは検索に載せない
 const robots = isSample || noindex ? "noindex, nofollow" : "index, follow";
 
@@ -86,7 +102,7 @@ if (breadcrumbs.length > 0) {
 <link rel="alternate" type="application/atom+xml" title={`${siteConfig.name}：最近の変更`} href={urls.changesFeed()} />
 {updatedAt && <meta name="dcterms.modified" content={updatedAt} />}
 <meta property="og:site_name" content={siteConfig.name} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={description} />
 {!notFound && <meta property="og:url" content={ogUrl} />}
 <meta property="og:type" content={ogType} />
@@ -94,10 +110,12 @@ if (breadcrumbs.length > 0) {
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
+<meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
 {
   structured.map((obj) => (
     <script is:inline type="application/ld+json" set:html={jsonLdText(obj)} />

@@ -85,24 +85,27 @@ export function committeeFactions(committee: Committee): CommitteeFaction[] {
 }
 
 /** 画像の委員会の名前の、字の大きさの候補（大きい順） */
-const NAME_SIZES = [56, 50, 44, 40, 36, 32];
-/** これより大きい字の3行は、画像の枠の高さに収まらない */
-const THREE_LINES_UP_TO = 44;
+const NAME_SIZES = [50, 44, 40, 36, 32];
+/** これより大きい字の2行だと、下の会派の一覧に残る高さが足りない */
+const TWO_LINES_UP_TO = 44;
+/** これより大きい字の3行だと、下の会派の一覧に残る高さが足りない */
+const THREE_LINES_UP_TO = 32;
 
 /** 言葉の途中で切れないように、名前を分けてよい所：「・」「及び」のあと、「に関する」「特別委員会」「調査会」の前 */
 const nameParts = (name: string) =>
   name.split(/(?<=・|及び)|(?=に関する|特別委員会$|調査会$)/).filter((x) => x !== "");
 
 /**
- * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（44px より大きい字は2行まで）にする。
+ * 画像に大きく書く委員会の名前の、行と字の大きさ。幅（px）に収まるいちばん大きい字で、3行まで（44px より大きい字は1行、32px より大きい字は2行まで）にする。
  * 「に関する」だけの行になるときは、1つ小さい字にする
  */
 export function committeeNameLayout(
   name: string,
   width: number,
+  maxSize = Number.POSITIVE_INFINITY,
 ): { size: number; lines: string[] } {
   const parts = nameParts(name);
-  for (const size of NAME_SIZES) {
+  for (const size of NAME_SIZES.filter((x) => x <= maxSize)) {
     const max = Math.floor(width / size);
     if (name.length <= max) return { size, lines: [name] };
     const lines: string[] = [];
@@ -112,7 +115,7 @@ export function committeeNameLayout(
         lines[lines.length - 1] = last + part;
       else lines.push(part);
     }
-    const maxLines = size > THREE_LINES_UP_TO ? 2 : 3;
+    const maxLines = size > TWO_LINES_UP_TO ? 1 : size > THREE_LINES_UP_TO ? 2 : 3;
     const fits = lines.length <= maxLines && lines.every((l) => l.length <= max);
     if (fits && !lines.includes("に関する")) return { size, lines };
   }
@@ -120,31 +123,56 @@ export function committeeNameLayout(
   return { size: NAME_SIZES.at(-1) ?? 32, lines: [name] };
 }
 
-/** 画像の会派の一覧の、色の四角・すき間を除いた幅（px）と、行に使える高さ */
-const LIST = { width: 452, height: 312, chip: 50, maxSize: 32, maxRow: 48 };
+/** 委員会の画像の幅（LINE が切り取る真ん中の正方形に収まる幅。px） */
+export const COMMITTEE_IMAGE_WIDTH = 600;
+
+/** 会派の一覧に使える幅と高さ（px）。高さは、ロゴ・名前・人数・帯・いちばん下の行の残り */
+export const factionListBox = (title: { size: number; lines: string[] }) => ({
+  width: COMMITTEE_IMAGE_WIDTH - 20,
+  height: 222 - Math.ceil(title.lines.length * title.size * 1.2),
+});
+
+/** 画像の会派の一覧の、色の四角とすき間の幅（px）、字と行のいちばん大きい値 */
+const LIST = { chip: 46, maxSize: 32, maxRow: 48 };
 
 /** 字の幅の目安（全角を1とする）。数字と半角の字は 0.62 で見積もる */
 export const textUnits = (text: string) =>
   [...text].reduce((a, c) => a + ((c.codePointAt(0) ?? 0) < 0x100 ? 0.62 : 1), 0);
 
 /**
- * 画像の会派の一覧の、列の数・字の大きさ・行の高さ。どの行も折り返さない大きさにする。
- * ふだんは2列。略称が長くて字が小さくなるときは、1列と比べて字の大きいほうにする
+ * 画像の会派の一覧の、列の数・字の大きさ・行の高さ。どの行も折り返さず、幅と高さ（px）に収まる大きさにする。
+ * 1〜3列のうち、字がいちばん大きくなるものを選ぶ（同じなら列の少ないほう）
  */
-export function factionListLayout(rows: { label: string; count: number }[]): {
-  columns: 1 | 2;
-  size: number;
-  rowHeight: number;
-} {
+export function factionListLayout(
+  rows: { label: string; count: number }[],
+  box: { width: number; height: number },
+): { columns: number; size: number; rowHeight: number } {
   const units = Math.max(...rows.map((r) => textUnits(`${r.label}${r.count}人`)));
-  const layout = (columns: 1 | 2) => {
+  const layout = (columns: number) => {
     const rowHeight = Math.min(
       LIST.maxRow,
-      Math.floor(LIST.height / Math.ceil(rows.length / columns)),
+      Math.floor(box.height / Math.ceil(rows.length / columns)),
     );
-    const fit = Math.floor((LIST.width / columns - LIST.chip) / units);
+    const fit = Math.floor((Math.floor(box.width / columns) - LIST.chip) / units);
     return { columns, size: Math.min(LIST.maxSize, fit, rowHeight - 6), rowHeight };
   };
-  const [two, one] = [layout(2), layout(1)];
-  return one.size > two.size ? one : two;
+  return [1, 2, 3].map(layout).reduce((a, b) => (b.size > a.size ? b : a));
+}
+
+/** 共有画像の字の大きさの下限（px）。小さく表示される LINE や X でも読めるように */
+export const MIN_IMAGE_TEXT = 30;
+
+/**
+ * 委員会の画像の、名前と会派の一覧の字の大きさ。会派が増えて一覧の字が下限より小さくなるときは、名前の字を小さくして場所を空ける。
+ * それでも下限に届かなければ、一覧の字がいちばん大きくなる組み合わせにする（画像を作るときに知らせる）
+ */
+export function committeeImageLayout(name: string, rows: { label: string; count: number }[]) {
+  const layouts = NAME_SIZES.map((max) => {
+    const title = committeeNameLayout(name, COMMITTEE_IMAGE_WIDTH, max);
+    return { title, list: factionListLayout(rows, factionListBox(title)) };
+  });
+  return (
+    layouts.find((l) => l.list.size >= MIN_IMAGE_TEXT) ??
+    layouts.reduce((a, b) => (b.list.size > a.list.size ? b : a))
+  );
 }

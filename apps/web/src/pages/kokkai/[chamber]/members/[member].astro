@@ -4,8 +4,10 @@ import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gika
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
+import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { lensesFor, lensPending } from "../../../../lib/chamber-view.ts";
@@ -59,7 +61,11 @@ import {
   withFormattedDates,
 } from "../../../../lib/notes.ts";
 import { memberDescription, memberTitle } from "../../../../lib/page-titles.ts";
-import { preliminaryNoteByRound } from "../../../../lib/preliminary.ts";
+import {
+  preliminaryLabel,
+  preliminaryNoteByRound,
+  preliminaryShort,
+} from "../../../../lib/preliminary.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -124,11 +130,13 @@ const candidateRows = election
 const fmtVotes = (n: number) =>
   new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
 const resultLabel = (r: CandidateResult) =>
-  r.kind === "single-member"
-    ? `${r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
-    : r.dualCandidacy
-      ? "比例代表で当選（比例復活）"
-      : "比例代表で当選";
+  r.kind === "councillor-national-pr"
+    ? `当選（${r.votes === null ? "特定枠" : `名前の得票数 ${fmtVotes(r.votes)}票`}）`
+    : r.kind === "single-member" || r.kind === "councillor-prefectural"
+      ? `${r.elected ? (r.substitute ? "補欠として当選" : "当選") : r.prWinner ? "落選（比例代表で当選）" : "落選"}（${r.votes === null ? NO_DATA : `${fmtVotes(r.votes)}票`}）`
+      : r.dualCandidacy
+        ? "比例代表で当選（比例復活）"
+        : "比例代表で当選";
 // これまでの総選挙の結果（決定事項26）：取り込んでいる回のうち、本人と確かめて結んだもの。当選した選挙の回は上に出すので除く
 const chamberElections = ds.elections
   .filter(
@@ -204,6 +212,7 @@ const c = new Citations()
       : []),
   );
 
+const electionWord = chamber.slug === "sangiin" ? "通常選挙" : "総選挙";
 /** 衆議院のサイトは総選挙の回次を、参議院のサイトは年を載せている（決定事項39） */
 const electedInLabel = chamber.slug === "sangiin" ? "当選した年" : "当選した回";
 const electedViaLabel: Record<ElectedVia, string> = {
@@ -310,10 +319,47 @@ const breadcrumbs = [
   { name: "議員一覧", href: urls.members(chamber) },
   { name, href: urls.member(person) },
 ];
+/** 「選挙と所属」の値に添えた注（スマホで1つにまとめて出す） */
+const selectionNotes = [
+  ...(partyDataPending
+    ? []
+    : partyRows.map(({ party: p, membership: pm }) => {
+        const n = partyNote(pm);
+        return n ? `政党（${p.name}）：${n}。` : "";
+      })),
+  electedParties.length > 0
+    ? `当選したときの党派：${electedPartyNote(election?.name ?? null)}。`
+    : "",
+  votesNote(candidateRows) ?? "",
+].filter((x) => x !== "");
+/** スマホの目次（長いページの中で、見たい項目へ飛ぶ） */
+const JUMPS = [
+  ["h-election", "選挙と所属"],
+  ["h-committees", "委員会・役職"],
+  ["h-speech", "国会での発言"],
+  ["h-funds", "政治資金"],
+  ["h-relatives", "親族の公職経験"],
+  ["sources", "出典"],
+] as const;
+const selectionTopics = [
+  selectionNotes.some((n) => n.startsWith("政党（")) ? "政党" : "",
+  electedParties.length > 0 ? "党派" : "",
+].filter((x) => x !== "");
+const selectionVotesNote = votesNote(candidateRows);
+/** その注の、押す所の文字（中にある注だけを書く） */
+const selectionLabel = [
+  selectionVotesNote ? preliminaryShort("得票数", selectionVotesNote) : "",
+  selectionTopics.length > 0 ? `${selectionTopics.join("と")}について` : "",
+]
+  .filter((x) => x !== "")
+  .join("・");
+/** 過去の選挙の結果の、速報結果によることの注記 */
+const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
 ---
 
 <Base
   title={title}
+  cardTitle={`${name}（${label}）`}
   share={{ title: `${name}（${label}）` }}
   description={description}
   breadcrumbs={breadcrumbs}
@@ -328,6 +374,7 @@ const breadcrumbs = [
     ...(person.nameKana.value ? { sort: person.nameKana.value } : {}),
   }}
   ogImage={`/og/members/${person.id}.png`}
+  ogImageAlt={`${name}${kana ? `（${kana}）` : ""}・${label}`}
   updatedAt={lastmodOf(`member:${person.id}`)}
 >
   <div class="container layout">
@@ -374,28 +421,26 @@ const breadcrumbs = [
         </div>
       </dl>
 
+      {
+        tags.length > 0 && (
       <div class="self-reported">
         <p class="sr-head small">
           <span>本人の申告による特徴</span>
           {latestReport && <span class="sub">申告日 {formatDate(latestReport)}</span>}
         </p>
-        {
-          tags.length > 0 ? (
-            <ul class="tags">
-              {tags.map((t) => (
-                <li class="pill self-tag">#{t.text}</li>
-              ))}
-            </ul>
-          ) : (
-            <p class="small sub">申告はありません</p>
-          )
-        }
+        <ul class="tags">
+          {tags.map((t) => (
+            <li class="pill self-tag">#{t.text}</li>
+          ))}
+        </ul>
         <p class="small sub help" data-pagefind-ignore>
           議員事務所から申告された内容をそのまま掲載しています（運営者は付けていません）。<a
             href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a
           >
         </p>
       </div>
+        )
+      }
 
       <div class="actions" data-pagefind-ignore>
         {
@@ -407,7 +452,25 @@ const breadcrumbs = [
         }
         <a class="btn" href={urls.members(chamber)}>ほかの議員を見る</a>
       </div>
+      {
+        // 申告がない人は、下に1行だけ出す
+        tags.length === 0 && (
+          <p class="small sub no-report">
+            本人の申告による特徴：申告はありません（<a href={`${urls.about("editorial-policy")}#self-reported`}>詳しく</a>）
+          </p>
+        )
+      }
     </aside>
+
+    <nav class="jump phone-only" aria-label="このページの項目" data-pagefind-ignore>
+      <ul>
+        {JUMPS.map(([id, label]) => (
+          <li>
+            <a class="pill" href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <div class="main">
       {
@@ -486,7 +549,7 @@ const breadcrumbs = [
                   {i > 0 && "・"}
                   <a href={urls.party(p)}>{p.name}</a>
                   {whenServing}
-                  {partyNote(pm) && <span class="sub small">（{partyNote(pm)}）</span>}
+                  {partyNote(pm) && <span class="sub small wide-only">（{partyNote(pm)}）</span>}
                   <Cite c={c} sourceId={pm.sourceId} />
                 </>
               ))
@@ -509,7 +572,7 @@ const breadcrumbs = [
             {electedParties.length > 0 ? (
               <>
                 {electedParties.join("・")}
-                <span class="sub small">（{electedPartyNote(election?.name ?? null)}）</span>
+                <span class="sub small wide-only">（{electedPartyNote(election?.name ?? null)}）</span>
                 {[...new Set(candidateRows.map((r) => r.sourceId))].map((id) => <Cite c={c} sourceId={id} />)}
               </>
             ) : electedPartyPending ? (
@@ -548,12 +611,26 @@ const breadcrumbs = [
                       );
                     })}
                   </ul>
-                  {votesNote(candidateRows) && <p class="small sub">{votesNote(candidateRows)}</p>}
+                  {votesNote(candidateRows) && <p class="small sub wide-only">{votesNote(candidateRows)}</p>}
                 </dd>
               </>
             )
           }
         </dl>
+        {
+          // スマホでは、上の項目の値に添えた注を、ここに1つにまとめる（決定事項65）
+          selectionNotes.length > 0 && (
+            <div class="phone-only" data-pagefind-ignore>
+              <PhoneFold label={selectionLabel}>
+                <ul class="small sub fold-list">
+                  {selectionNotes.map((n) => (
+                    <li>{n}</li>
+                  ))}
+                </ul>
+              </PhoneFold>
+            </div>
+          )
+        }
         {
           otherMemberships.length > 0 && (
             <div class="history">
@@ -643,7 +720,7 @@ const breadcrumbs = [
       {
         chamberElections.length > 0 && (
           <section class="card" aria-labelledby="h-past-elections">
-            <h2 id="h-past-elections" class="card-title">これまでの総選挙の結果</h2>
+            <h2 id="h-past-elections" class="card-title">これまでの{electionWord}の結果</h2>
             {pastResults.length > 0 ? (
               <ul class="past-results">
                 {pastResults.map(({ e, rows }) => (
@@ -666,9 +743,17 @@ const breadcrumbs = [
             ) : (
               <p class="sub">本人と確かめられた回はありません。</p>
             )}
-            <p class="small sub">
-              取り込んでいる総選挙{firstElection ? `（${firstElection.name}から）` : ""}のうち、届出の名前・読み・ブロックと、衆議院のサイトの当選した回で、本人と確かめられた回だけを載せています。載っていない回に立候補しなかったとは限りません。{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。{votesNote(pastResults.flatMap((x) => x.rows))}
+            <PhoneFold label={pastVotesNote ? `確かめられた回だけ・${preliminaryLabel("得票数", pastVotesNote)}` : "確かめられた回だけ"}>
+<p class="small sub">
+              載っていない回に立候補しなかったとは限りません。{pastVotesNote}
             </p>
+            <FoldedNotes label="この結果について">
+              <li>
+                取り込んでいる{electionWord}{firstElection ? `（${firstElection.name}から）` : ""}のうち、{chamber.slug === "sangiin" ? "届出の名前・読み・選挙区と、参議院のサイトの当選した年で" : "届出の名前・読み・ブロックと、衆議院のサイトの当選した回で"}、本人と確かめられた回だけを載せています。
+              </li>
+              <li>{firstElection && `${firstElection.name}より前の当選と、`}補欠選挙・繰上当選は、ここには出ません。</li>
+            </FoldedNotes>
+</PhoneFold>
           </section>
         )
       }
@@ -707,7 +792,7 @@ const breadcrumbs = [
           <dt>性別</dt>
           <dd>
             {person.gender.value ? genderLabel[person.gender.value] : NO_DATA}
-            <span class="sub small">{noteOf(person.gender) || "（公的資料の記載）"}</span>
+            <span class="sub small">{noteOf(person.gender)}</span>
             <Cite c={c} sourceId={person.gender.sourceId} />
           </dd>
         </dl>
@@ -841,11 +926,6 @@ const breadcrumbs = [
                 <span class="sub small">（{speech.counts.value.meetings}の会議）</span>
                 <Cite c={c} sourceId={speech.counts.sourceId} />
               </p>
-              <p class="small sub">
-                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
-                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
-                {speech.counts.note && <>{speech.counts.note}。</>}
-              </p>
               <dl class="kv speech">
                 <dt>議員として</dt>
                 <dd class="num">{speech.counts.value.asMember}件<span class="sub small">（質問・討論、本会議での委員長報告など）</span></dd>
@@ -868,9 +948,16 @@ const breadcrumbs = [
                   </ul>
                 </>
               )}
-              <p class="small sub speech-note" data-pagefind-ignore>
+              <PhoneFold label={`${formatDate(speech.period.to)}の時点の件数です`}>
+<p class="small sub">
+                {formatDate(speech.period.to)}の時点で公開されていた会議録で数えています。
+                会議録の公開には数週間かかるため、直近の発言は含まれていないことがあります。
+                {speech.counts.note && <>{speech.counts.note}。</>}
+              </p>
+<p class="small sub speech-note" data-pagefind-ignore>
                 国会会議録の発言の単位で数えています（質疑の短いやりとりも1件）。件数は立場（大臣・委員長など）によって大きく違います。評価や順位を表すものではありません。発言の内容は会議録でご覧ください。
               </p>
+</PhoneFold>
             </>
           ) : !current ? (
             <p class="sub">いまの議員だけを数えているため、在職が終わった議員には出していません。</p>
@@ -916,18 +1003,22 @@ const breadcrumbs = [
           <p class="small sub">ほかに{changes.length - CHANGES_SHOWN}件あります（古いものは「最近の変更」の月ごとのページで読めます）。</p>
         )}
         {hasPartyChanges(person.id) && <p class="small sub">{PARTY_CHANGES_NOTE}</p>}
+        <PhoneFold label={`${formatDate(CHANGES_SINCE)}からの記録です`}>
         <p class="small sub">
           {formatDate(CHANGES_SINCE)}からの記録です{PARTY_CHANGES_SINCE !== CHANGES_SINCE && `（政党の分は${formatDate(PARTY_CHANGES_SINCE)}から）`}。日付は取り込みで確かめた日で、変わった日ではありません。<a
             href={urls.changes()}>サイト全体の最近の変更</a
           >
         </p>
+</PhoneFold>
       </section>
 
       <section class="card" aria-labelledby="h-relatives">
         <h2 id="h-relatives" class="card-title">親族の公職経験</h2>
-        <p class="small sub" data-pagefind-ignore>
+        <PhoneFold label="3親等以内・本人の初当選より前の人だけ">
+<p class="small sub" data-pagefind-ignore>
           本人の3親等以内の血族・姻族のうち、本人の初当選より前に国会議員・首長・閣僚に就いていた人だけを掲載します。私人である親族の情報は扱いません。
         </p>
+</PhoneFold>
         {
           hereditaryPending ? (
             <p>準備中<span class="sub small">（議員ごとに出典を調べている途中のため、調べ終えるまで全員「準備中」としています）</span></p>
@@ -1095,6 +1186,41 @@ const breadcrumbs = [
   .stats small {
     font-size: 11px;
     margin-left: 1px;
+  }
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jump a {
+    min-height: 44px;
+    padding-inline: 14px;
+    text-decoration: none;
+    background: var(--bg);
+  }
+  .fold-list {
+    margin: 0 0 8px;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 4px;
+  }
+  .phone-only {
+    display: none;
+  }
+  @media screen and (max-width: 599px) {
+    .phone-only {
+      display: block;
+    }
+    .wide-only {
+      display: none;
+    }
+  }
+  .no-report {
+    margin: 16px 0 0;
+    text-align: left;
   }
   .self-reported {
     width: 100%;

@@ -43,6 +43,11 @@ export const Party = z.strictObject({
    * ほかの党の一覧は毎晩確かめているが、この党の一覧は、その日にしか確かめていない
    */
   listByHand: z.literal(true).optional(),
+  /**
+   * 前回の取り込みで、一覧か代表者のページを読めず（議員と突き合わせられず）、その前のデータのままにした党だけに付ける
+   * （決定事項70）。読めた日は出典の retrievedAt。読めるようになった晩に外れる
+   */
+  listUnread: z.literal(true).optional(),
 });
 export type Party = z.infer<typeof Party>;
 
@@ -241,10 +246,20 @@ export const CandidateResult = z.strictObject({
   party: z.string().min(1),
   /** 新・前・元。資料に書かれていないとき（比例代表の当選人の表）は null */
   status: z.enum(["new", "incumbent", "former"]).nullable(),
-  /** 得票数（小選挙区。按分による小数を含む）。比例代表は政党の得票なので null */
+  /**
+   * 得票数（小選挙区と、参議院の選挙区・比例代表。按分による小数を含む）。
+   * 衆議院の比例代表は政党の得票なので null。参議院の比例代表はその人の名前の得票数で、特定枠の人は null
+   */
   votes: z.number().nonnegative().nullable(),
   /** この区分（小選挙区・比例代表）で当選したか */
   elected: z.boolean(),
+  /**
+   * 同じ資料の党派別の表で、party とは違う党派に数えられているとき、その党派（画面で注を付ける）。
+   * 同じ名前の別の団体かどうかなどの理由は、資料からは分からない
+   */
+  countedAs: z.string().min(1).optional(),
+  /** 参議院の選挙区で、欠けた議席を補う補欠として当選した（任期は、前の回に選ばれた議員の残りの分） */
+  substitute: z.literal(true).optional(),
   /** 小選挙区と比例代表に重複して立候補したか（比例代表の当選人では、小選挙区で落選した人＝比例復活） */
   dualCandidacy: z.boolean(),
   /** 比例代表の当選人が比例復活のとき、落選した小選挙区（資料で突き合わせた） */

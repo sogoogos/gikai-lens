@@ -1,0 +1,20 @@
+---
+/** 有権者の数の説明（決定事項62）。長くて場所を取るので、押すと開く形にする（JavaScript なしで開ける） */
+import type { ElectorsView } from "@gikai-lens/core";
+import { resolveSource } from "../lib/data.ts";
+import { formatDate } from "../lib/format.ts";
+import FoldedNotes from "./FoldedNotes.astro";
+
+interface Props {
+  view: ElectorsView;
+}
+const { view } = Astro.props;
+const source = resolveSource(view.sourceId);
+---
+
+<FoldedNotes label="この数字について">
+    <li>{formatDate(view.asOf)}現在の選挙人名簿の登録者数です。在外選挙人名簿の登録者を含みます。</li>
+    <li>選挙の当日の有権者の数とは違います。</li>
+    <slot />
+    <li>「{source.title}」（{source.publisher}）を加工して作成しました。</li>
+</FoldedNotes>

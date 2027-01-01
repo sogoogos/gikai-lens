@@ -6,51 +6,76 @@
  */
 import type { Citations } from "../lib/citations.ts";
 import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
-import type { ElectionView } from "../lib/elections.ts";
-import { shortName } from "../lib/elections.ts";
+import { type ElectionView, electedBlocks, type PastRound, shortName } from "../lib/elections.ts";
 import { formatDate, formatNumber } from "../lib/format.ts";
+import { preliminaryLabel } from "../lib/preliminary.ts";
 import { VIEW } from "../lib/seat-view.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
 import PartyName from "./PartyName.astro";
+import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   /** 古い順 */
   views: ElectionView[];
+  /** 結果のページのない、もっと古い回（決定事項71）。古い順 */
+  past: { rounds: PastRound[]; sourceId: string } | null;
   /** 回ごとの、当選人数の表の出典 */
   seatSourceIds: (string | null)[];
+  /** 回ごとの共有（もっと古い回から順に） */
+  shares: (Share & { kai: string })[];
   c: Citations;
   /** 総務省の速報結果によることの注記（#106）。速報結果の回がなければ null */
   preliminary: string | null;
 }
-const { views, seatSourceIds, c, preliminary } = Astro.props;
-const last = views.length - 1;
-const rounds = views.map((v, i) => {
+const { views, past, seatSourceIds, shares, c, preliminary } = Astro.props;
+const older = (past?.rounds ?? []).map((r) => ({
+  href: null,
+  fullName: r.name,
+  name: /第\d+回/.exec(r.name)?.[0] ?? r.name,
+  year: r.date.slice(0, 4),
+  date: formatDate(r.date),
+  total: r.total,
+  parties: r.parties.map((p) => ({ party: p.party, n: p.seats, color: p.colorToken })),
+  blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
+  sourceId: past?.sourceId ?? null,
+}));
+const newer = views.map((v, i) => {
   const parties = v.rows.flatMap((r) => {
     const n = r.elected?.total ?? 0;
     return n > 0 ? [{ party: r.party, n, color: r.colorToken }] : [];
   });
   return {
-    election: v.election,
+    href: urls.election(v.election),
+    fullName: v.election.name,
     name: shortName(v.election),
     year: v.election.date.slice(0, 4),
     date: formatDate(v.election.date),
     total: v.total.total,
     parties,
-    blocks: parties.map((p): SeatBlock => [p.n, p.color]),
+    blocks: electedBlocks(v),
     sourceId: seatSourceIds[i] ?? null,
   };
 });
+const rounds = [...older, ...newer];
+const last = rounds.length - 1;
 const shown = rounds[last];
 if (!shown) throw new Error("選挙がない");
 // いちばん席の多い回の数だけ円を置き、足りない回では隠す
 const most = Math.max(...rounds.map((r) => r.total));
 const seats = electionSeats(shown.blocks);
 const circles = Array.from({ length: most }, (_, i) => seats[i] ?? null);
-const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.blocks }));
+const data = rounds.map((r, i) => ({
+  kai: shares[i]?.kai,
+  label: `${r.name}（${r.date}）`,
+  blocks: r.blocks,
+  parties: r.parties.map((p) => p.party),
+}));
 ---
 
-<div class="timeline" data-timeline={JSON.stringify(data)}>
+<div class="timeline" data-pick-scope data-timeline={JSON.stringify(data)}>
   <div class="controls" data-controls hidden>
     <div class="slider">
       <input
@@ -63,8 +88,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
         aria-valuetext={data[last]?.label}
         autocomplete="off"
       />
-      <ol class="ticks small sub num" aria-hidden="true">
-        {rounds.map((r) => <li>{r.year}</li>)}
+      <ol class:list={["ticks small sub num", { many: rounds.length > 7, dense: rounds.length > 10 }]} aria-hidden="true">
+        {rounds.map((r, i) => <li class={(last - i) % 2 === 1 ? "alt" : (last - i) % 4 === 2 ? "alt2" : undefined}>{r.year}</li>)}
       </ol>
     </div>
     <div class="buttons">
@@ -78,7 +103,7 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     {
       circles.map((s) =>
         s ? (
-          <circle cx={s.x} cy={s.y} r={s.r} class={`fill-${s.color}`} />
+          <circle cx={s.x} cy={s.y} r={s.r} class={`fill-${s.color}`} data-mark={shown.parties[s.block]?.party} />
         ) : (
           <circle cx="0" cy="0" r="0" />
         ),
@@ -89,34 +114,41 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   {
     rounds.map((r, i) => (
       <div data-round={i} hidden={i !== last} data-pagefind-ignore={i !== last || undefined}>
-        <h3 class="round">
-          <a href={urls.election(r.election)}>{r.election.name}</a>
-          {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
-        </h3>
+        <div class="card-head">
+          <h3 class="round">
+            {r.href ? <a href={r.href}>{r.fullName}</a> : r.fullName}
+            {r.sourceId && <Cite c={c} sourceId={r.sourceId} />}
+          </h3>
+          {shares[i] && <SectionShare share={shares[i]} />}
+        </div>
         <p class="small sub num">
           {r.date}執行・当選者{formatNumber(r.total)}人
         </p>
         <ul class="parties small">
           {r.parties.map((p) => (
             <li>
-              <span class={`swatch bg-${p.color}`} aria-hidden="true" />
-              <span>
-                <PartyName name={p.party} />
-              </span>
-              <span class="num">{formatNumber(p.n)}</span>
+              <button type="button" data-pick={p.party} aria-pressed="false">
+                <span class="chip"><span class={`swatch bg-${p.color}`} aria-hidden="true" />{p.party}<span class="sub num">{formatNumber(p.n)}</span></span>
+              </button>
+              <PartyName name={p.party} markOnly />
             </li>
           ))}
         </ul>
       </div>
     ))
   }
+  <p class="small sub note pick-hint">名前を押すと、その党派の席だけが濃く残ります。選んだまま回を動かせます</p>
+  <p class="small note" data-pick-absent hidden></p>
   <p class="visually-hidden" aria-live="polite" data-status></p>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? `${preliminaryLabel("当選者数", preliminary, "人数")}・席は実際の座席と違います` : "席の並びは、実際の座席とは違います"}>
+<p class="small sub note">
     {preliminary}選挙の時点の当選者を、1人1席で表した模式図です。そのあとの補欠選挙・会派の移動・辞職などは含みません。席の位置は実際の議場の座席とは異なり、党派はその回の当選者の多い順に左から並べています。左右の位置や色の濃さに政治的な意味はありません。灰色の席には、複数の党派と無所属が入っています。上の党派の一覧は、左からの並びと同じ順です。
   </p>
+</PhoneFold>
 </div>
 
 <script>
+  import { applyPick, pickedOf } from "../lib/color-pick.ts";
   import { electionSeats, type SeatBlock } from "../lib/election-seats.ts";
 
   /** 再生のときに、1つの回を出しておく時間 */
@@ -124,8 +156,10 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-timeline]")) {
     const rounds = JSON.parse(root.dataset.timeline ?? "[]") as {
+      kai?: string;
       label: string;
       blocks: SeatBlock[];
+      parties: string[];
     }[];
     const controls = root.querySelector<HTMLElement>("[data-controls]");
     const range = root.querySelector<HTMLInputElement>("input[type=range]");
@@ -145,12 +179,19 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
       for (const [k, circle] of circles.entries()) {
         const s = seats[k];
         circle.setAttribute("r", s?.r ?? "0");
-        if (!s) continue;
+        if (!s) {
+          // 使わない席に、前の回の党派の印を残さない
+          delete circle.dataset.mark;
+          continue;
+        }
         circle.setAttribute("cx", s.x);
         circle.setAttribute("cy", s.y);
         circle.setAttribute("class", `fill-${s.color}`);
+        circle.dataset.mark = round.parties[s.block] ?? "";
       }
       for (const d of details) d.hidden = Number(d.dataset.round) !== i;
+      // 選んでいる党派を、切り替えた回でも濃く残す
+      applyPick(root, pickedOf(root));
       range.value = String(i);
       range.setAttribute("aria-valuetext", round.label);
       // 端のボタンは、押していた人のフォーカスが外れないように、disabled にせずに印だけ付ける
@@ -199,7 +240,13 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     });
     // ページを離れるときに止める（「戻る」で戻ったときに、押していないのに動き続けないように）
     window.addEventListener("pagehide", stop);
-    show(last);
+    // 「共有」を押したら止める（うしろで回が進むと、画像と図の回がずれ、閉じたときに戻る先のボタンも隠れてしまう）
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("[data-section-share]")) stop();
+    });
+    // 回ごとの共有のリンク（?kai=49）で来たときは、その回を出す
+    const asked = rounds.findIndex((r) => r.kai === new URLSearchParams(location.search).get("kai"));
+    show(asked < 0 ? last : asked);
     controls.hidden = false;
   }
 </script>
@@ -212,6 +259,10 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   .controls {
     display: grid;
     gap: 8px;
+  }
+  .controls,
+  .slider {
+    min-width: 0;
   }
   .controls[hidden] {
     display: none;
@@ -265,6 +316,8 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   .ticks li {
     width: 24px;
+    /* 回が多いと、狭い画面では目盛りの幅の合計がカードの幅を超えるので、縮められるようにする */
+    min-width: 0;
     display: flex;
     justify-content: center;
     white-space: nowrap;
@@ -274,6 +327,23 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   }
   .ticks li:last-child {
     justify-content: flex-end;
+  }
+  /* 年の字が重ならないように、狭い画面では、いちばん新しい回から1つおきに出す（7回は幅360px 未満、8回以上は480px 以下。11回以上は700px 以下、さらに幅360px 未満では3つおき） */
+  @media (max-width: 359px) {
+    .ticks .alt,
+    .ticks.dense .alt2 {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 480px) {
+    .ticks.many .alt {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 700px) {
+    .ticks.dense .alt {
+      visibility: hidden;
+    }
   }
   .buttons {
     display: flex;
@@ -299,7 +369,9 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
   circle {
     stroke: var(--line, rgb(30 41 59 / 0.18));
     stroke-width: 2;
-    transition: fill 0.25s ease;
+    transition:
+      fill 0.25s ease,
+      opacity 0.2s ease;
   }
   @media (prefers-reduced-motion: reduce) {
     circle {
@@ -310,29 +382,32 @@ const data = rounds.map((r) => ({ label: `${r.name}（${r.date}）`, blocks: r.b
     margin: 0;
     font-size: 16px;
   }
+  .round {
+    min-height: 32px;
+  }
   .round a {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
   }
   .parties {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 6px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
     list-style: none;
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     padding: 0;
   }
   .parties li {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-  }
-  .parties .num {
-    margin-left: auto;
-    font-weight: 700;
   }
   .note {
     margin: 0;
+  }
+  @media (scripting: none) {
+    .pick-hint {
+      display: none;
+    }
   }
 </style>

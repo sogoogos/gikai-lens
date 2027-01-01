@@ -26,12 +26,13 @@ const pages = [
   },
   { href: urls.about("report"), title: "誤りを報告する", text: "データの誤りの報告方法" },
   { href: urls.about("operator"), title: "運営者情報", text: "運営者と連絡先" },
+  { href: urls.about("costs"), title: "運営費の公開", text: "1年にかかる費用と、お金の出どころ" },
 ];
 ---
 
 <EntityPage
   title="このサイトについて｜議会レンズ"
-  description={`${siteConfig.name}の編集方針・データの出典・外部送信・運営者情報。`}
+  description={`${siteConfig.name}を作った理由と、編集方針・データの出典・外部送信・運営者情報。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "このサイトについて", href: "/about/" },
@@ -39,6 +40,15 @@ const pages = [
   heading="このサイトについて"
   lead={siteConfig.tagline}
 >
+  <section class="card why" id="why" aria-labelledby="h-why">
+    <h2 id="h-why" class="card-title">このサイトを作った理由</h2>
+    <p>政治については、いろいろな意見があります。違っていてよいと思います。</p>
+    <p>ただ、その元になる事実は、誰でも同じものを見られるほうがいい。そう考えて、このサイトを作りました。</p>
+    <p>
+      載せているのは、国や都道府県、議員、政党などが公表した記録です。公表された記録が、いつも正しいとは限りません。このサイトが写し間違えることもあります。だから、すべてに出典を付けています。気になったら、元の資料を確かめてください。
+    </p>
+    <p>結論は、ここには書いていません。</p>
+  </section>
   <ul class="list">
     {
       pages.map((p) => (
@@ -52,6 +62,15 @@ const pages = [
 </EntityPage>
 
 <style>
+  .why p {
+    max-width: 38em;
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .why p:last-child {
+    margin-bottom: 0;
+  }
   .list {
     display: grid;
     gap: 12px;

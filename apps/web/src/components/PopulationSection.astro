@@ -1,0 +1,199 @@
+---
+import { shownLensesFor } from "../lib/chamber-view.ts";
+/** 国会議員と人口のページの、1つの院の分（決定事項61） */
+import type { Citations } from "../lib/citations.ts";
+import { dissolutionOf, seatTotalSourceId } from "../lib/data.ts";
+import { formatNumber, NO_DATA } from "../lib/format.ts";
+import { type PopulationView, percent } from "../lib/population-view.ts";
+import { populationShare } from "../lib/section-share.ts";
+import { urls } from "../lib/urls.ts";
+import Cite from "./Cite.astro";
+import SectionShare from "./SectionShare.astro";
+
+interface Props {
+  view: PopulationView;
+  c: Citations;
+  populationSourceId: string;
+}
+const { view, c, populationSourceId } = Astro.props;
+const { chamber, ages, women } = view;
+const lawId = seatTotalSourceId(chamber);
+const bandLabel = (b: { from: number; to: number | null }) =>
+  b.to === null ? `${b.from}歳以上` : b.from % 10 === 0 ? `${b.from}代` : `${b.from}〜${b.to}歳`;
+const rows = ages.bands.map((b) => ({
+  label: bandLabel(b),
+  count: b.members,
+  member: percent(b.members, ages.known),
+  population: percent(b.population, ages.populationTotal),
+}));
+// style 属性は CSP で止まるので、svg の width 属性で長さを決める。
+// 棒の長さは、2つの院でも、年代と女性の割合でも同じ目盛り。いちばん長い棒の右に数字を書く場所を残す
+// （幅 320px の画面でも、棒が縮まず、割合どおりの長さになる）
+const width = (p: number) => `${Math.min(100, p * 1.1).toFixed(2)}%`;
+const text = (p: number) => `${p.toFixed(1)}%`;
+const lensOf = (predicate: string) =>
+  shownLensesFor(chamber).find((l) => l.predicate === predicate);
+const womenLens = lensOf("female");
+const oldLens = lensOf("age-70-plus");
+const id = (s: string) => `${chamber.slug}-${s}`;
+const left = [
+  ages.noBirth > 0 ? `生年のデータがない${ages.noBirth}人` : null,
+  ages.ambiguous > 0 ? `生まれた月日が分からず、年代が決まらない${ages.ambiguous}人` : null,
+].filter((x) => x !== null);
+---
+
+<section class="card" id={chamber.slug} aria-labelledby={id("h")}>
+  <div class="card-head">
+    <h2 id={id("h")} class="card-title">{chamber.name}</h2>
+    <SectionShare share={populationShare(chamber)} />
+  </div>
+  <p class="sub small">
+    {dissolutionOf(chamber) ? "解散したときの" : ""}議員<span class="num">{view.members}</span>人と、<span class="num">{view.minAge}</span>歳以上の日本人{lawId && <Cite c={c} sourceId={lawId} />}<Cite c={c} sourceId={populationSourceId} />
+  </p>
+  <p class="key small sub" aria-hidden="true">
+    <span><i class="bar members"></i>議員</span>
+    <span><i class="bar population"></i>人口</span>
+  </p>
+
+  <h3 id={id("age")}>年代</h3>
+  {
+    view.pending > 0 ? (
+      <p class="sub">生年が準備中の議員が{view.pending}人いるため、割合は出していません。</p>
+    ) : (
+      <>
+        <ul class="rows" aria-labelledby={id("age")}>
+          {rows.map((r) => (
+            <li>
+              <span class="label num">{r.label}</span>
+              <span class="pair">
+                <span class="line">
+                  <svg class="bar members" width={width(r.member)} height="12" aria-hidden="true" />
+                  <span class="num"><span class="visually-hidden">議員</span>{text(r.member)}（{r.count}人）</span>
+                </span>
+                <span class="line">
+                  <svg class="bar population" width={width(r.population)} height="12" aria-hidden="true" />
+                  <span class="num"><span class="visually-hidden">人口</span>{text(r.population)}</span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="small sub">
+          議員の割合は、年代の分かる<span class="num">{ages.known}</span>人の中での割合です。{left.length > 0 && `${left.join("と、")}は入れていません。`}{view.minAge}歳になる前は立候補できないため、それより下の年代は、議員も人口も入れていません。
+        </p>
+      </>
+    )
+  }
+
+  <h3 id={id("women")}>女性の割合</h3>
+  <ul class="rows" aria-labelledby={id("women")}>
+    <li>
+      <span class="label">議員</span>
+      {
+        women ? (
+          <span class="line">
+            <svg class="bar members" width={width(percent(women.count, women.members))} height="12" aria-hidden="true" />
+            <span class="num">{text(percent(women.count, women.members))}（{women.count}人）{women.sourceIds.map((s) => <Cite c={c} sourceId={s} />)}</span>
+          </span>
+        ) : (
+          <span class="sub">{NO_DATA}</span>
+        )
+      }
+    </li>
+    <li>
+      <span class="label">人口</span>
+      <span class="line">
+        <svg class="bar population" width={width(percent(ages.populationWomen, ages.populationTotal))} height="12" aria-hidden="true" />
+        <span class="num">{text(percent(ages.populationWomen, ages.populationTotal))}</span>
+      </span>
+    </li>
+  </ul>
+  <p class="small sub">
+    {
+      women
+        ? `議員${women.members}人のうち、女性は${women.count}人です。女性の議員の人数は、${chamber.name}が公表する会派別の人数の合計です${women.note ? `（${women.note}）` : ""}。`
+        : `女性の議員の人数は、${chamber.name}が公表する人数のない会派があるため、出していません。`
+    }人口は、{view.minAge}歳以上の日本人<span class="num">{formatNumber(ages.populationTotal)}</span>人のうち、女性<span class="num">{formatNumber(ages.populationWomen)}</span>人です。
+  </p>
+  <p class="links">
+    {womenLens && <a href={urls.lens(chamber, womenLens)}>{chamber.name}の議席図で見る（女性）</a>}
+    {oldLens && <a href={urls.lens(chamber, oldLens)}>{chamber.name}の議席図で見る（{oldLens.label}）</a>}
+  </p>
+</section>
+
+<style>
+  section {
+    align-content: start;
+  }
+  h3 {
+    font-size: 15px;
+    margin: 18px 0 8px;
+  }
+  p {
+    margin: 6px 0 0;
+  }
+  .key {
+    display: flex;
+    gap: 16px;
+  }
+  .key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key .bar {
+    width: 12px;
+    border-radius: 3px;
+  }
+  .rows {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .pair {
+    display: grid;
+    gap: 3px;
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .line .bar {
+    flex: none;
+  }
+  .bar {
+    display: block;
+    height: 12px;
+    border-radius: 0 4px 4px 0;
+    box-sizing: border-box;
+  }
+  .members {
+    background: var(--link);
+  }
+  .population {
+    background: var(--border-strong);
+    border: 1px solid var(--vacant-line);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

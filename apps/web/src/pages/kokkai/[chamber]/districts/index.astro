@@ -1,10 +1,16 @@
 ---
+import { electorsView } from "@gikai-lens/core";
 import type { Chamber, District } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import ChamberTabs from "../../../../components/ChamberTabs.astro";
+import Cite from "../../../../components/Cite.astro";
+import ElectorsNote from "../../../../components/ElectorsNote.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { Citations } from "../../../../lib/citations.ts";
 import { assemblyById, dissolutionOf, ds, get, prefByCode } from "../../../../lib/data.ts";
+import { formatDate } from "../../../../lib/format.ts";
 import { urls } from "../../../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -40,12 +46,19 @@ for (const d of districts) {
       : "広域（比例ブロック・合区・全国）";
   groups.set(key, [...(groups.get(key) ?? []), d]);
 }
+
+// 選挙区ごとの有権者の数（決定事項62）。「何倍か」はこのページにだけ書き、いちばん多い区・少ない区の名前は書かない
+const electors = electorsView(ds, chamber.id);
+const electorsOf = new Map(electors?.districts.map((x) => [x.district.id, x]) ?? []);
+const perMember = electors?.districts.some((x) => x.seats > 1) ?? false;
+const c = new Citations().add(...(electors ? [electors.sourceId] : []));
+const n = (x: number) => Math.round(x).toLocaleString("ja-JP");
 ---
 
 <EntityPage
   share
   title={`${chamber.name}の選挙区一覧｜議会レンズ`}
-  description={`${chamber.name}の選挙区・比例ブロックの一覧。各選挙区の${dissolutionOf(chamber) ? "解散したときの議員" : "現職議員"}と区割り。`}
+  description={`${chamber.name}の選挙区・比例ブロックの一覧。各選挙区の${dissolutionOf(chamber) ? "解散したときの議員" : "現職議員"}・区割り${electors ? "・有権者の数" : ""}。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: assembly.name, href: `${assembly.urlBase}/` },
@@ -59,6 +72,24 @@ for (const d of districts) {
   <p class="to-map"><a href={urls.map()}>地図から都道府県を選ぶ</a></p>
   <GlossaryLinks slugs={chamber.id === "kokkai-shugiin" ? ["shosenkyoku", "hirei-daihyo"] : ["hirei-daihyo"]} />
   {
+    electors && (
+      <section class="card" aria-labelledby="electors-h">
+        <h2 id="electors-h" class="card-title">選挙区ごとの有権者の数</h2>
+        <p>
+          {perMember ? "議員1人あたりの有権者は、" : "小選挙区1区あたりの有権者は、"}平均で<strong class="num">{n(electors.average)}人</strong>です。
+          {perMember ? "議員1人あたりがいちばん多い区は、" : "いちばん多い区は、"}いちばん少ない区の<strong class="num">{electors.ratio.toFixed(3)}倍</strong>です<Cite c={c} sourceId={electors.sourceId} />。
+        </p>
+        <p class="small sub">
+          区の名前の横の数は、{perMember ? "議員1人あたりの有権者の数です" : "その区の有権者の数です"}（{formatDate(electors.asOf)}現在）。
+        </p>
+        <ElectorsNote view={electors}>
+          <li>いちばん多い区と少ない区の比は「一票の較差」と呼ばれることがあります。</li>
+          <li>比例代表の数は、この表にありません。</li>
+        </ElectorsNote>
+      </section>
+    )
+  }
+  {
     [...groups].map(([name, ds]) => (
       <section class="card">
         <h2 class="card-title">{name}</h2>
@@ -67,6 +98,8 @@ for (const d of districts) {
             <li>
               <a class="pill" href={urls.district(d)}>
                 {d.name}
+                {electorsOf.has(d.id) && " "}
+                {electorsOf.has(d.id) && <span class="sub num">{n(electorsOf.get(d.id)?.perSeat ?? 0)}人</span>}
               </a>
             </li>
           ))}
@@ -78,13 +111,13 @@ for (const d of districts) {
     abolished.length > 0 && (
       <section class="card">
         <h2 class="card-title">廃止された区（{abolished.length}）</h2>
-        <p class="small sub">いまの区割りにはない区です。過去の総選挙の結果だけを載せています（区域は載せていません）。</p>
+        <p class="small sub">{chamber.id === "kokkai-sangiin" ? "いまの選挙区にはない区です。過去の通常選挙の" : "いまの区割りにはない区です。過去の総選挙の"}結果だけを載せています（区域は載せていません）。</p>
         <ul class="list">
           {abolished.map(({ d, last }) => (
             <li>
               <a class="pill" href={urls.district(d)}>
                 {d.name}
-                {last && <span class="sub">（{last.name.replace(/衆議院議員総選挙$/, "")}・{last.date.slice(0, 4)}年まで）</span>}
+                {last && <span class="sub">（{last.name.replace(/衆議院議員総選挙$|参議院議員通常選挙$/, "")}・{last.date.slice(0, 4)}年まで）</span>}
               </a>
             </li>
           ))}
@@ -92,9 +125,16 @@ for (const d of districts) {
       </section>
     )
   }
+  {electors && <SourceList c={c} />}
 </EntityPage>
 
 <style>
+  #electors-h ~ p {
+    margin: 0;
+  }
+  #electors-h ~ p + p {
+    margin-top: 10px;
+  }
   .to-map {
     margin: 0;
   }
@@ -111,5 +151,6 @@ for (const d of districts) {
     color: var(--link);
     min-height: 36px;
     font-size: 13px;
+    gap: 6px;
   }
 </style>

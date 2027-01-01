@@ -80,7 +80,7 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
   });
 
   it("短い名前は大きい字で1行にする。幅ちょうどの字数でも、最後の1字だけが落ちない", () => {
-    expect(layout("予算委員会")).toEqual({ size: 56, lines: ["予算委員会"] });
+    expect(layout("予算委員会")).toEqual({ size: 50, lines: ["予算委員会"] });
     for (const name of ["架空の八字委員会", "架空の十文字の委員会", "架空の十一文字の委員会"]) {
       const { size, lines } = layout(name);
       expect(lines, name).toEqual([name]);
@@ -97,10 +97,10 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
     }
   });
 
-  it("44px より大きい字は2行まで（3行だと枠の高さに収まらない）", () => {
-    const { size, lines } = layout("架空創生及びデジタル架空形成特別委員会");
+  it("32px より大きい字は2行まで（3行だと、下の会派の一覧の字が小さくなりすぎる）", () => {
+    const { size, lines } = layout("架空活性化・こども架空・デジタル架空形成に関する特別委員会");
     expect(lines.length).toBe(3);
-    expect(size).toBe(44);
+    expect(size).toBe(32);
   });
 
   it("分けられる所がない長い名前は、そのまま（折り返しに任せる）", () => {
@@ -112,35 +112,54 @@ describe("画像に書く委員会の名前の行と字の大きさ", () => {
 describe("画像の会派の一覧の列の数と字の大きさ", () => {
   const rows = (labels: string[], count = 10) => labels.map((label) => ({ label, count }));
 
-  it("略称が3字までなら2列で、いちばん大きい字にする", () => {
-    expect(view.factionListLayout(rows(["架空", "見本党"]))).toMatchObject({
+  const box = { width: 580, height: 122 };
+
+  it("会派が少なければ列を少なくし、いちばん大きい字にする", () => {
+    expect(view.factionListLayout(rows(["架空", "見本党"]), box)).toMatchObject({
+      columns: 1,
+      size: 32,
+    });
+    expect(view.factionListLayout(rows(["架空", "見本党", "例示党", "仮名"]), box)).toMatchObject({
       columns: 2,
       size: 32,
     });
   });
 
-  it("略称が長いときは、1列か小さい字にして、折り返さない", () => {
-    expect(view.factionListLayout(rows(["架空", "B党・無ク", "C党"]))).toMatchObject({
-      columns: 1,
-      size: 32,
-    });
+  it("略称が長くても会派が多くても、幅と高さからはみ出さない", () => {
     for (let length = 1; length <= 8; length++)
       for (let n = 1; n <= 14; n++) {
         const xs = rows(Array.from({ length: n }, () => "架".repeat(length)));
-        const l = view.factionListLayout(xs);
+        const l = view.factionListLayout(xs, box);
         const units = view.textUnits(`${xs[0]?.label}10人`);
-        expect(units * l.size + 50, `${length}字${n}会派`).toBeLessThanOrEqual(452 / l.columns);
-        expect(Math.ceil(n / l.columns) * l.rowHeight).toBeLessThanOrEqual(312);
+        expect(units * l.size + 46, `${length}字${n}会派`).toBeLessThanOrEqual(
+          box.width / l.columns,
+        );
+        expect(Math.ceil(n / l.columns) * l.rowHeight).toBeLessThanOrEqual(box.height);
         expect(l.size).toBeLessThan(l.rowHeight);
       }
   });
 
-  it("いまのデータの委員会は、どれも30px以上の字になる", () => {
-    for (const c of data.ds.committees) {
-      const xs = view
-        .committeeFactions(c)
-        .map((r) => ({ label: r.faction?.shortName ?? "データなし", count: r.count }));
-      if (xs.length > 0) expect(view.factionListLayout(xs).size, c.id).toBeGreaterThanOrEqual(30);
-    }
+  it("名前が長くても会派が増えても、12会派までは30px以上の字になる", () => {
+    for (const name of [
+      "予算委員会",
+      "政治改革に関する特別委員会",
+      "資源エネルギー・持続可能社会に関する調査会",
+      "東日本大震災復興及び原子力問題調査特別委員会",
+      ...data.ds.committees.map((c) => c.name),
+    ])
+      for (let n = 1; n <= 12; n++) {
+        const xs = rows(Array.from({ length: n }, () => "架空"));
+        const { title, list } = view.committeeImageLayout(name, xs);
+        expect(list.size, `${name} ${n}会派`).toBeGreaterThanOrEqual(view.MIN_IMAGE_TEXT);
+        expect(title.size).toBeGreaterThanOrEqual(view.MIN_IMAGE_TEXT);
+        expect(Math.ceil(n / list.columns) * list.rowHeight).toBeLessThanOrEqual(
+          view.factionListBox(title).height,
+        );
+      }
+  });
+
+  it("場所が足りるときは、名前の字を小さくしない", () => {
+    const { title } = view.committeeImageLayout("予算委員会", rows(["架空", "見本党"]));
+    expect(title.size).toBe(50);
   });
 });

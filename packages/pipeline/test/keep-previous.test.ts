@@ -570,6 +570,24 @@ const VOTES_MISMATCH = xlsx([
   ["今回", 100, 99],
 ]);
 
+/** 候補者ごとの表（参議院の選挙区・比例代表）。A党の新人が1人ずつ当選 */
+const CAND_HEAD = ["当落", "候補者氏名", "年齢", "党派", "新現元別", "職業", "得票数"];
+const CANDIDATES = xlsx([
+  ["（13）候補者別得票数（選挙区）"],
+  [...CAND_HEAD, ...CAND_HEAD],
+  [],
+  ["北海道  (定数1名)"],
+  [],
+  ["当", "架　空　　一　郎", 50, "A党", "新", "農業", 100],
+]);
+const NATIONAL = xlsx([
+  ["政党等の名称"],
+  [null, null, null, "A党"],
+  ["得票総数(a)+(b)"],
+  ["当選人数", null, null, 1],
+  [1, "当", "見　本　　花　子", null, null, 10],
+]);
+
 describe("選挙の結果", () => {
   const page = (body: string) =>
     new Response(`<html><head><meta charset="utf-8"></head><body>${body}</body></html>`);
@@ -590,8 +608,16 @@ describe("選挙の結果", () => {
       return page(`令和${m[1]}年7月20日執行
         <a href="seats.xlsx">党派別男女別新前元別当選人数</a>
         <a href="pr.xlsx">党派別得票数（比例代表）</a>
-        <a href="pref.xlsx">党派別得票数（選挙区）</a>`);
-    return new Response(new Blob([m?.[2] === "seats.xlsx" ? SEATS : VOTES]));
+        <a href="pref.xlsx">党派別得票数（選挙区）</a>
+        <a href="candidates.xlsx">候補者別得票数（選挙区）</a>
+        <a href="national.pdf">党派別名簿登載者別得票数、当選人数（比例代表）</a>
+        <a href="national.xlsx">党派別名簿登載者別得票数、当選人数（比例代表）</a>`);
+    const files: Record<string, typeof SEATS> = {
+      "seats.xlsx": SEATS,
+      "candidates.xlsx": CANDIDATES,
+      "national.xlsx": NATIONAL,
+    };
+    return new Response(new Blob([files[m?.[2] ?? ""] ?? VOTES]));
   };
   const intervals = { "www.soumu.go.jp": 1000 };
   type Pick = (url: string) => boolean;
@@ -638,8 +664,21 @@ describe("選挙の結果", () => {
         `${id}-seats`,
         `${id}-votes-pr`,
         `${id}-votes-prefectural`,
+        `${id}-candidates-prefectural`,
+        `${id}-winners-pr`,
       ]),
     );
+    // 参議院の候補者ごとの表（比例代表は、PDF もあるときは Excel を読む。決定事項72）
+    expect(
+      el.sangiinCandidates.map((c) => [
+        c.electionId,
+        c.prefectural.rows.map((r) => r.name),
+        c.national.winners.map((w) => w.name),
+      ]),
+    ).toEqual([
+      ["election-sangiin-4", ["架空 一郎"], ["見本 花子"]],
+      ["election-sangiin-3", ["架空 一郎"], ["見本 花子"]],
+    ]);
   });
 
   it("投票率の表がない・読めない回は、党派別の結果を載せたまま、理由を返す", async () => {

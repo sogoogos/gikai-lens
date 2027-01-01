@@ -14,12 +14,13 @@ import {
 import {
   balanceBars,
   correctionLabels,
-  donutSlices,
   excludedRows,
   expenditureGroups,
+  expenditureItems,
   formatYen,
   fundsPendingText,
   fundsYearLabel,
+  incomeItems,
   incomeRows,
   mismatchText,
   noOrgText,
@@ -28,6 +29,7 @@ import {
   overviewExpenditure,
   overviewIncome,
   pdfPageHref,
+  relatedCorrectionLabels,
   relatedNoDataText,
   rosterAsOf,
   shareText,
@@ -108,24 +110,56 @@ describe("訂正のあった欄", () => {
       ]),
     ).toEqual(["収入総額", "政治資金パーティー開催事業費", "党費・会費", "ほかの欄"]);
   });
+
+  it("政党の支部・後援会などの欄では、画面に出している収入総額と支出総額の訂正だけを書く", () => {
+    expect(
+      relatedCorrectionLabels([
+        "summary.expenditureTotal",
+        "expenditureTotal",
+        "summary.incomeTotal",
+        "summary.carriedToNextYear",
+        "donations.total",
+      ]),
+    ).toEqual(["収入総額", "支出総額"]);
+    expect(relatedCorrectionLabels(["expenditureTotal"])).toEqual(["支出総額"]);
+    expect(relatedCorrectionLabels(["summary.carriedFromLastYear", "donations.total"])).toEqual([]);
+    expect(relatedCorrectionLabels([])).toEqual([]);
+  });
 });
 
-describe("収入の内訳の円グラフ", () => {
-  it("0 円の項目は描かず、1項目だけで 100% のときは円を2つの弧に分けて描く", () => {
-    const rows = [
-      { key: "a", amount: 0 },
-      { key: "b", amount: 30 },
-      { key: "c", amount: 70 },
-    ];
-    const slices = donutSlices(rows, ["red", "green", "blue"]);
-    expect(slices.map((s) => [s.key, s.color])).toEqual([
-      ["b", "green"],
-      ["c", "blue"],
-    ]);
-    const whole = donutSlices([{ key: "a", amount: 5 }], ["red"]);
-    expect(whole).toHaveLength(1);
-    expect(whole[0]?.path.match(/M /g)).toHaveLength(2);
-    expect(donutSlices([{ key: "a", amount: 0 }], ["red"])).toEqual([]);
+describe("議員のページの内訳（決定事項79。サンプルデータ）", () => {
+  it("寄附を出どころごとに分けても、項目の和が本年の収入と同じ", () => {
+    expect(okReports.length).toBeGreaterThan(0);
+    for (const r of okReports) {
+      const sum = incomeItems(r.values).reduce((n, i) => n + i.amount, 0);
+      expect(sum, r.id).toBe(r.values.summary.incomeThisYear);
+    }
+  });
+
+  it("支出の項目の和が、経常経費・政治活動費の合計と支出の総額に合う", () => {
+    for (const r of okReports) {
+      const groups = expenditureItems(r.values);
+      for (const g of groups)
+        expect(
+          g.items.reduce((n, i) => n + i.amount, 0),
+          `${r.id} ${g.label}`,
+        ).toBe(g.amount);
+      expect(
+        groups.reduce((n, g) => n + g.amount, 0),
+        r.id,
+      ).toBe(r.values.expenditure.total);
+    }
+  });
+
+  it("項目の並びは、金額によらず様式の順", () => {
+    const orders = new Set(
+      okReports.map((r) =>
+        incomeItems(r.values)
+          .map((i) => i.label)
+          .join(),
+      ),
+    );
+    expect(orders.size).toBe(1);
   });
 });
 
@@ -250,12 +284,11 @@ describe("名簿にない議員の文", () => {
 });
 
 describe("本年の収入が 0 円の団体（サンプルデータ）", () => {
-  it("サンプルにあり、内訳は 0 円で、円グラフは描かない", () => {
+  it("サンプルにあり、内訳は 0 円", () => {
     const zero = okReports.find((r) => r.values.summary.incomeThisYear === 0);
     if (!zero) throw new Error("サンプルに本年の収入が 0 円の団体がない");
     const main = incomeRows(zero.values).filter((x) => !x.sub);
     expect(main.every((x) => x.amount === 0)).toBe(true);
-    expect(donutSlices(main, ["red"])).toEqual([]);
     expect(fundValuesProblems(zero.values)).toEqual([]);
   });
 });

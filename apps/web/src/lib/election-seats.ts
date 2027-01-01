@@ -14,6 +14,8 @@ export interface ElectionSeat {
   y: string;
   r: string;
   color: ColorToken;
+  /** 何番目の党派の席か */
+  block: number;
 }
 
 /** 当選者の数だけの席を、党派の並びの順に左から割り当てる */
@@ -22,11 +24,12 @@ export function electionSeats(blocks: readonly SeatBlock[]): ElectionSeat[] {
   const r = (layout.seatRadius * VIEW.radius).toFixed(1);
   return assignSeats(
     layout,
-    blocks.map(([count, color]) => ({ key: color, count })),
+    blocks.map(([count], i) => ({ key: i, count })),
   ).map(({ seat, key }) => ({
     x: (VIEW.cx + seat.x * VIEW.radius).toFixed(1),
     y: (VIEW.cy - seat.y * VIEW.radius).toFixed(1),
     r,
-    color: key ?? "neutral",
+    color: (key === null ? null : blocks[key]?.[1]) ?? "neutral",
+    block: key ?? -1,
   }));
 }

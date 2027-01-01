@@ -32,11 +32,20 @@ export const urls = {
   funds: (c: Chamber) => `${chamberBase(c)}funds/`,
   committees: (c: Chamber) => `${chamberBase(c)}committees/`,
   committee: (c: Committee) => `${chamberBase(get(chamberById, c.chamberId))}committees/${c.slug}/`,
+  /** 国会で出た言葉（決定事項78）。いちばん新しい年は年なしの URL、月は ?ではなく固定の URL */
+  words: () => "/kokkai/words/",
+  wordsOf: (period: string) => `/kokkai/words/${period}/`,
   parties: () => "/parties/",
   party: (p: Party) => `/parties/${p.slug}/`,
+  /** 政党交付金の一覧（決定事項75） */
+  partySubsidies: () => "/parties/subsidies/",
   area: () => "/area/",
   /** 地図（都道府県のタイル）と都道府県ごとのページ。/pref/ は将来の都道府県議会のために空けておく */
   map: () => "/kokkai/map/",
+  /** 国会議員と人口（#124。決定事項61） */
+  population: () => "/kokkai/population/",
+  /** 国会と内閣の組織図（決定事項69） */
+  organization: () => "/kokkai/organization/",
   prefecture: (p: { code: string }) => `/kokkai/prefectures/${p.code}/`,
   search: () => "/search/",
   about: (page?: string) => (page ? `/about/${page}/` : "/about/"),

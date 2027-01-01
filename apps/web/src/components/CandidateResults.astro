@@ -3,6 +3,7 @@
  * 選挙区ページの、1回の選挙の候補者ごとの結果（docs/plan.md の決定事項16）。
  * 小選挙区は候補者全員を得票の多い順に（得票数の棒はすべて同じ色）、
  * 比例代表のブロックは当選人を資料の順に出す。
+ * 参議院（決定事項72）：選挙区は候補者全員、比例代表は当選人と、その人の名前の得票数（特定枠の人はない）。
  * embedded のときは、カードと見出しを付けない（過去の回を開いて見る形で使う）。
  * 過去の回の小選挙区は、当選人・比例代表で当選した落選者・いまの議員だけを記録している（決定事項25）ので、partial で注記する
  */
@@ -17,9 +18,11 @@ import {
   resolveSource,
 } from "../lib/data.ts";
 import { formatDate } from "../lib/format.ts";
-import { preliminaryNote } from "../lib/preliminary.ts";
+import { isDisputed, preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import FoldedNotes from "./FoldedNotes.astro";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   district: District;
@@ -34,8 +37,13 @@ const { district, election, results, c, embedded = false, partial = false } = As
 const nowMembers = dissolutionOf(get(chamberById, district.chamberId))
   ? "解散したときの議員"
   : "いまの議員";
-const single = district.kind === "single-member";
-const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
+/** 候補者ごとに得票数を比べる区（衆議院の小選挙区・参議院の選挙区） */
+const councillor = district.kind.startsWith("councillor-");
+const single = district.kind === "single-member" || district.kind === "councillor-prefectural";
+const national = district.kind === "councillor-national-pr";
+// 参議院の資料は「現」と書く
+const STATUS = { new: "新", incumbent: councillor ? "現" : "前", former: "元" } as const;
+const statusName = councillor ? "新現元" : "新前元";
 const fmtVotes = (n: number) =>
   new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 3 }).format(n);
 
@@ -50,10 +58,35 @@ const lostIn = (r: CandidateResult) =>
   r.lostInDistrictId ? get(districtById, r.lostInDistrictId) : null;
 const sourceIds = [...new Set(rows.map((r) => r.sourceId))];
 /** 得票数・当選人が速報によるときの注記（#106） */
-const preliminary = preliminaryNote(single ? "得票数" : "当選人", sourceIds.map(resolveSource));
+const preliminary = preliminaryNote(
+  single || national ? "得票数" : "当選人",
+  sourceIds.map(resolveSource),
+  [],
+  rows.some(isDisputed),
+);
 const hasTranscribed = rows.some((r) => r.transcribed);
 const hasDecimals = rows.some((r) => r.votes !== null && !Number.isInteger(r.votes));
 const hasBracketParty = rows.some((r) => /^（.+）$/.test(r.party));
+const countedAs = [...new Set(rows.flatMap((r) => (r.countedAs ? [r.countedAs] : [])))];
+const hasSubstitute = rows.some((r) => r.substitute);
+const hasPriority = national && rows.some((r) => r.votes === null);
+/** スマホで畳んだ注の、押す所の文字（執行日・載せている範囲・速報結果） */
+const leadLabel = [
+  `${formatDate(election.date)}執行`,
+  single && partial ? "一部の候補者だけ" : "",
+  preliminary ? preliminaryShort(single || national ? "得票数" : "当選人", preliminary) : "",
+]
+  .filter((x) => x !== "")
+  .join("・");
+/** 表に出ている印のうち、説明があるもの */
+const marks = [
+  countedAs.length > 0 ? "※" : "",
+  hasSubstitute ? "補欠" : "",
+  hasPriority ? "特定枠" : "",
+  hasBracketParty ? "（　）" : "",
+  hasDecimals ? "小数点以下" : "",
+  hasTranscribed ? "＊" : "",
+].filter((x) => x !== "");
 const headingId = `candidates-${election.id}`;
 const Wrapper = embedded ? "div" : "section";
 ---
@@ -66,49 +99,54 @@ const Wrapper = embedded ? "div" : "section";
       </h2>
     )
   }
-  <p class="small sub lead">
-    {formatDate(election.date)}執行。{single ? (partial ? `当選人・比例代表で当選した落選者と、${nowMembers}を、得票の多い順に並べています。` : "候補者を得票の多い順に並べています。") : "資料の順に並べています。"}{preliminary}
+  <PhoneFold label={leadLabel} about={single ? "候補者" : "当選人"}>
+<p class="small sub lead">
+    {formatDate(election.date)}執行。{single ? (partial ? `当選人${councillor ? "" : "・比例代表で当選した落選者"}と、${nowMembers}を、得票の多い順に並べています。` : "候補者を得票の多い順に並べています。") : national ? "資料の順（党派ごと）に並べています。得票数は、その人の名前が書かれた票の数です（政党名の票は含みません）。" : "資料の順に並べています。"}{preliminary}
     {sourceIds.map((id) => <Cite c={c} sourceId={id} />)}
   </p>
+  <Fragment slot="cites">出典{sourceIds.map((id) => <Cite c={c} sourceId={id} />)}</Fragment>
+</PhoneFold>
   <div class="table-wrap" tabindex="0" role="region" aria-label={`${election.name}の${single ? "候補者ごとの得票数" : "比例代表の当選人"}`}>
-    <table class="data cand">
+    <table role="table" class:list={["data cand stack", { single, national, councillor }]}>
       <caption class="visually-hidden">
         {single ? `${district.name}の候補者ごとの得票数` : `${district.name}の比例代表の当選人`}
       </caption>
-      <thead>
-        <tr>
-          <th scope="col">届出の名前</th>
-          <th scope="col">党派</th>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">届出の名前</th>
+          <th role="columnheader" scope="col">党派</th>
           {
             single ? (
               <>
-                <th scope="col">新前元</th>
-                <th scope="col" class="r">得票数</th>
-                <th scope="col">当落</th>
-                <th scope="col">比例代表との重複立候補</th>
+                <th role="columnheader" scope="col">{statusName}</th>
+                <th role="columnheader" scope="col" class="r">得票数</th>
+                <th role="columnheader" scope="col">当落</th>
+                {!councillor && <th role="columnheader" scope="col">比例代表との重複立候補</th>}
               </>
+            ) : national ? (
+              <th role="columnheader" scope="col" class="r">名前の得票数</th>
             ) : (
-              <th scope="col">小選挙区との重複立候補</th>
+              <th role="columnheader" scope="col">小選挙区との重複立候補</th>
             )
           }
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {
           rows.map((r) => {
             const href = memberLink(r);
             const lost = single ? null : r.dualCandidacy ? lostIn(r) : null;
             return (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   {href ? <a href={href}>{r.name}</a> : r.name}
                   {r.transcribed && <span class="mark" title="資料の外字などを、字形を見て書き起こした名前">＊</span>}
                 </th>
-                <td class="party">{r.party}</td>
+                <td role="cell" class="party">{r.party}{r.countedAs && <span class="mark">※</span>}</td>
                 {single ? (
                   <>
-                    <td>{r.status ? STATUS[r.status] : "—"}</td>
-                    <td class="r votes">
+                    <td role="cell" class="status" data-label={`${statusName}：`}>{r.status ? STATUS[r.status] : "—"}</td>
+                    <td role="cell" class="r votes">
                       <span class="v">{r.votes === null ? "—" : fmtVotes(r.votes)}</span>
                       {/* 幅は SVG の図形で指定する（style 属性は、サイトの CSP で止められるため） */}
                       <svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
@@ -116,11 +154,13 @@ const Wrapper = embedded ? "div" : "section";
                         <rect x="0" y="0" width={(((r.votes ?? 0) / max) * 100).toFixed(1)} height="6" class="fill" />
                       </svg>
                     </td>
-                    <td>{r.elected ? "当選" : r.prWinner ? "落選（比例代表で当選）" : "落選"}</td>
-                    <td>{r.dualCandidacy ? "あり" : "なし"}</td>
+                    <td role="cell" class="result">{r.elected ? "当選" : "落選"}{r.substitute && <span class="pr">（補欠）</span>}{r.prWinner && <span class="pr">（比例代表で<wbr />当選）</span>}</td>
+                    {!councillor && <td role="cell" class="dual" data-label="比例代表との重複立候補：">{r.dualCandidacy ? "あり" : "なし"}</td>}
                   </>
+                ) : national ? (
+                  <td role="cell" class="r named">{r.votes === null ? "特定枠" : fmtVotes(r.votes)}</td>
                 ) : (
-                  <td>
+                  <td role="cell" class={r.dualCandidacy ? "smd" : "smd none"} data-label="小選挙区との重複立候補：">
                     {r.dualCandidacy ? (
                       lost ? (
                         <>
@@ -141,15 +181,26 @@ const Wrapper = embedded ? "div" : "section";
       </tbody>
     </table>
   </div>
-  <ul class="small sub notes">
+  <PhoneFold label={marks.length > 0 ? `${marks.join("・")}の意味と、この表について` : "この表について"} about={`${election.name}の結果`}>
+{
+    marks.length > 0 && (
+      <ul class="small sub notes">
+        {countedAs.length > 0 && <li>※の候補者は、総務省の党派別の表では「{countedAs.join("」「")}」に数えられています。党派の名前は、候補者ごとの表のとおりに載せています。</li>}
+        {hasSubstitute && <li>（補欠）は、欠けている議席を補う選挙を兼ねた選挙で、その議席に当選した人です。任期は、前の回に選ばれた議員の残りの分です。</li>}
+        {hasPriority && <li>特定枠は、政党が順位を決めて先に当選とする人です。資料に名前の得票数がありません。</li>}
+        {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
+        {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}
+        {hasTranscribed && <li>＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。異体字は通用の字体にしたものがあります。</li>}
+      </ul>
+    )
+  }
+  <FoldedNotes label="この表について" about={`${election.name}の結果`}>
     <li>届出の名前は、立候補の届出のとおりです（ひらがなの通称を含みます）。年齢・職業は載せていません。</li>
-    {single && partial && <li>過去の回は、当選人・比例代表で当選した落選者と、{nowMembers}として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
-    {single && <li>新前元は、総務省の資料の区分（新人・前職・元職）です。</li>}
-    {hasBracketParty && <li>党派の（　）は、本人届出・推薦届出の候補者について、所属を証明した政治団体などの名前です（「（無所属）」は所属なし）。</li>}
-    {hasDecimals && <li>小数点以下の数は、どの候補者の票か決められない票（同じ名字の候補者がいる場合など）を、得票数に応じて分けた（按分した）ことによるものです。</li>}
-    {!single && <li>比例代表の名簿の順位は載せていません。</li>}
-    {hasTranscribed && <li>＊の名前は、資料で外字（文字コードのない字）や図形で書かれた字を、字形を見て書き起こしたものです。異体字は通用の字体にしたものがあります。</li>}
-  </ul>
+    {single && partial && <li>{councillor ? "古い回" : "過去の回"}は、当選人{councillor ? "" : "・比例代表で当選した落選者"}と、{nowMembers}として載せている人だけを載せています。ほかの候補者は載せていません。</li>}
+    {single && <li>{councillor ? "新現元は、総務省の資料の区分（新人・現職・元職）です。" : "新前元は、総務省の資料の区分（新人・前職・元職）です。"}</li>}
+    {!single && <li>{national ? "比例代表で落選した人は載せていません。" : "比例代表の名簿の順位は載せていません。"}</li>}
+  </FoldedNotes>
+</PhoneFold>
 </Wrapper>
 
 <style>
@@ -193,6 +244,10 @@ const Wrapper = embedded ? "div" : "section";
   .bar .fill {
     fill: var(--accent);
   }
+  .named {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   .notes {
     margin: 12px 0 0;
     padding-left: 1.2em;
@@ -201,5 +256,74 @@ const Wrapper = embedded ? "div" : "section";
     margin-left: 2px;
     color: var(--text-sub);
     font-weight: normal;
+  }
+  /* スマホ：名前・得票数・当落を1行目に。党派は名前の下、新前元と重複立候補はその下に小さく */
+  @media (max-width: 599px) {
+    .stack tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px 8px;
+    }
+    .stack.single tbody tr {
+      grid-template-columns: minmax(0, 1fr) 5.4em 4.9em;
+    }
+    /* 参議院の選挙区は票が多い（「1,234,567.890」が入る幅） */
+    .stack.single.councillor tbody tr {
+      grid-template-columns: minmax(0, 1fr) 7.8em 3.8em;
+    }
+    .stack.national tbody tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .stack .named {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+    }
+    .stack.cand th[scope="row"] {
+      font-size: 15px;
+      white-space: normal;
+    }
+    .stack .party {
+      grid-row: 2;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .stack .votes {
+      grid-area: 1 / 2 / 3 / 3;
+      min-width: 0;
+    }
+    .stack .result {
+      grid-area: 1 / 3 / 3 / 4;
+      font-weight: 700;
+    }
+    .stack .pr {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .stack .status {
+      grid-column: 1;
+    }
+    .stack .status,
+    .stack .dual {
+      grid-row: 3;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .stack .dual {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+    .stack .smd {
+      font-size: 13px;
+    }
+    .stack .status::before,
+    .stack .smd.none::before,
+    .stack .dual::before {
+      /* 見出しの行と二度読まれないように、読み上げ用の文字を空にする（2行目を読めないブラウザは1行目を使う） */
+      content: attr(data-label);
+      content: attr(data-label) / "";
+    }
   }
 </style>

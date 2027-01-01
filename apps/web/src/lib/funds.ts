@@ -230,6 +230,59 @@ export function expenditureGroups(v: FundReportValues): FundGroup[] {
   ];
 }
 
+/** 議員のページの内訳の1行。short は「0円の項目」に並べるときの短い名前 */
+export type FundItem = {
+  label: string;
+  short?: string;
+  amount: number;
+  subs?: { label: string; amount: number }[];
+};
+
+/**
+ * 収入の内訳（議員のページ）。寄附は、だれからのお金かが分かるように出どころごとに分ける
+ * （4つの和が寄附の合計。照合が合ったものだけを載せている）。並びは様式の順
+ */
+export function incomeItems(v: FundReportValues): FundItem[] {
+  const i = v.income;
+  const d = i.donations;
+  return [
+    { label: "党費・会費（個人が負担するもの）", short: "党費・会費", amount: i.membershipFees },
+    { label: "個人からの寄附", amount: d.individual },
+    { label: "法人その他の団体からの寄附", amount: d.corporate },
+    { label: "政治団体からの寄附", amount: d.politicalOrg },
+    { label: "政党匿名寄附", amount: d.partyAnonymous },
+    {
+      label: "事業による収入（政治資金パーティーなど）",
+      short: "事業による収入",
+      amount: i.business,
+    },
+    { label: "借入金", amount: i.loans },
+    { label: "本部・支部からの交付金", amount: i.grants },
+    { label: "その他の収入", amount: i.other },
+  ];
+}
+
+/** 支出の内訳（議員のページ）。経常経費と政治活動費に分ける */
+export function expenditureItems(
+  v: FundReportValues,
+): { label: string; about: string; amount: number; items: FundItem[] }[] {
+  const about = ["団体を維持する費用", "政治活動のための費用"];
+  return expenditureGroups(v).map((g, k) => ({
+    label: g.label,
+    about: about[k] ?? "",
+    amount: g.amount,
+    items: g.rows.reduce<FundItem[]>((acc, r) => {
+      const last = acc.at(-1);
+      const sub = { label: r.label.replace(/^うち /, ""), amount: r.amount };
+      if (r.sub && last) last.subs = [...(last.subs ?? []), sub];
+      else if (r.key === "business")
+        acc.push({ label: r.label, short: "事業費", amount: r.amount });
+      else acc.push({ label: r.label, amount: r.amount });
+      return acc;
+    }, []),
+  }));
+}
+
 /** 収支の図の1本の帯。parts は左から2つ。width と x は 0〜100（帯の全長＝収入総額） */
 type BalancePart = {
   label: string;
@@ -363,38 +416,14 @@ export function correctionLabels(paths: readonly string[]): string[] {
   return [...labels.filter((l) => l !== "ほかの欄"), ...labels.filter((l) => l === "ほかの欄")];
 }
 
-/** 円グラフ（ドーナツ）の扇形。割合が 0 の項目は描かない。色は項目の並び順に c1〜 */
-/** color は色トークン（c1 など） */
-export type DonutSlice = { key: string; color: string; path: string };
-
 /**
- * ドーナツの扇形の SVG パス（中心 (0,0)、外径 r、内径 r0。12時の位置から時計回り）。
- * 1項目で 100% のときは、円を2つの半円に分けて描く（同じ点を始点と終点にした弧は描かれないため）
+ * 政党の支部・後援会などの欄で、訂正のあった欄の名前。この欄に出すのは収入総額と支出総額だけなので、
+ * ほかの欄の訂正は書かない（支出の合計は、支出総額と同じ額なので、支出総額としてまとめる）
  */
-export function donutSlices(
-  rows: readonly { key: string; amount: number }[],
-  colors: readonly string[],
-  r = 50,
-  r0 = 30,
-): DonutSlice[] {
-  const total = rows.reduce((s, x) => s + x.amount, 0);
-  if (total <= 0) return [];
-  const pt = (rad: number, a: number) =>
-    `${(rad * Math.sin(a)).toFixed(3)} ${(-rad * Math.cos(a)).toFixed(3)}`;
-  const arc = (a0: number, a1: number) => {
-    const large = a1 - a0 > Math.PI ? 1 : 0;
-    return `M ${pt(r, a0)} A ${r} ${r} 0 ${large} 1 ${pt(r, a1)} L ${pt(r0, a1)} A ${r0} ${r0} 0 ${large} 0 ${pt(r0, a0)} Z`;
-  };
-  const out: DonutSlice[] = [];
-  let a = 0;
-  rows.forEach((x, i) => {
-    if (x.amount <= 0) return;
-    const color = colors[i % colors.length] ?? "neutral";
-    const sweep = (x.amount / total) * 2 * Math.PI;
-    const path =
-      x.amount === total ? `${arc(0, Math.PI)} ${arc(Math.PI, 2 * Math.PI)}` : arc(a, a + sweep);
-    out.push({ key: x.key, color, path });
-    a += sweep;
-  });
-  return out;
+export function relatedCorrectionLabels(paths: readonly string[]): string[] {
+  const shown = [
+    ["収入総額", ["summary.incomeTotal"]],
+    ["支出総額", ["summary.expenditureTotal", "expenditureTotal"]],
+  ] as const;
+  return shown.filter(([, keys]) => keys.some((k) => paths.includes(k))).map(([label]) => label);
 }

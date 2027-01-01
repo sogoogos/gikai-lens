@@ -20,6 +20,7 @@ const links = {
   member: (p: { id: string }) => `https://example.com/m/${p.id}/`,
   district: (d: { id: string }) => `https://example.com/d/${d.id}/`,
   election: (e: { id: string }) => `https://example.com/e/${e.id}/`,
+  party: (p: { id: string }) => `https://example.com/p/${p.id}/`,
 };
 const files = buildDataFiles(ds, refDate, links);
 const sources = new Map(ds.sources.map((s) => [s.id, s]));
@@ -64,6 +65,9 @@ describe("データ配布の表（#125、決定事項34）", () => {
       "election-results",
       "election-turnout",
       "candidates",
+      "candidates-sangiin",
+      "party-subsidies",
+      "party-subsidy-items",
     ]);
   });
 
@@ -353,8 +357,72 @@ describe("配る候補者（決定事項34）", () => {
       `${election.name}では、入れていない小選挙区の落選者が${before + 2}人います`,
     );
     expect(f.rows).toHaveLength(
-      ds.candidateResults.filter((r) => isSharedCandidate(r, isServing)).length,
+      ds.candidateResults.filter(
+        (r) => !r.kind.startsWith("councillor-") && isSharedCandidate(r, isServing),
+      ).length,
     );
+  });
+  it("参議院の候補者ごとの結果は、衆議院とは別の表にし、いまの国会議員でない落選者を入れない（決定事項73）", () => {
+    const base = ds.candidateResults.find((r) => r.kind === "councillor-prefectural" && r.elected);
+    if (!base) throw new Error("サンプルにない");
+    const loser: CandidateResult = {
+      ...base,
+      name: "配らない 三郎",
+      votes: 987654321,
+      elected: false,
+      personId: null,
+    };
+    const out2 = buildDataFiles(
+      { ...ds, candidateResults: [...ds.candidateResults, loser] },
+      refDate,
+      links,
+    );
+    const f = file("candidates-sangiin", out2);
+    for (const text of [toCsv(f, ctx), toJson(f, ctx)]) {
+      expect(text).not.toContain("配らない 三郎");
+      expect(text).not.toContain("987654321");
+    }
+    const kinds = new Set(column("candidates-sangiin", "kind"));
+    expect(kinds).toEqual(new Set(["選挙区（参議院）", "比例代表（全国）"]));
+    // 特定枠の人だけ、得票数が空
+    const votes = column("candidates-sangiin", "votes");
+    const priority = column("candidates-sangiin", "priority");
+    expect(priority).toContain(true);
+    expect(votes.map((v) => v === null)).toEqual(priority);
+    const out = JSON.stringify(file("candidates", buildDataFiles(ds, refDate, links)).rows);
+    expect(out).toContain("shugiin-");
+    expect(out).not.toContain("sangiin-");
+  });
+});
+
+describe("政党交付金の表（決定事項76）", () => {
+  const subsidies = ds.partySubsidies;
+  if (!subsidies) throw new Error("サンプルに政党交付金がない");
+
+  it("資料の順・千円のままで、「不明」は 0 ではなく空にする", () => {
+    expect(column("party-subsidies", "name")).toEqual(subsidies.parties.map((p) => p.name));
+    expect(column("party-subsidies", "received")).toEqual(subsidies.parties.map((p) => p.received));
+    const spent = column("party-subsidies", "spent");
+    expect(spent).toEqual(subsidies.parties.map((p) => p.spent));
+    expect(spent).toContain(null);
+  });
+
+  it("使い道の表は、党ごとに13項目がそろい、足すと支出の総額になる", () => {
+    const names = column("party-subsidy-items", "name");
+    const totals = column("party-subsidy-items", "total");
+    for (const p of subsidies.parties) {
+      const xs = totals.filter((_, i) => names[i] === p.name);
+      expect(xs).toHaveLength(13);
+      if (p.spent === null) continue;
+      const sum = xs.reduce<number>((n, x) => n + Number(x), 0);
+      expect(Math.abs(sum - p.spent)).toBeLessThanOrEqual(7);
+    }
+  });
+
+  it("取り込む前は配らない", () => {
+    const { partySubsidies: _, ...before } = ds;
+    const slugs = buildDataFiles(before, refDate, links).map((f) => f.slug);
+    expect(slugs.filter((s) => s.startsWith("party-"))).toEqual([]);
   });
 });
 

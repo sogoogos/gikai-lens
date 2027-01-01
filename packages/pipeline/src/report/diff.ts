@@ -28,6 +28,11 @@ export type DiffInput = Pick<
   | "relatedOrganizations"
   | "parties"
   | "partyMemberships"
+  | "population"
+  | "electors"
+  | "pastElections"
+  | "partySubsidies"
+  | "kokkaiWords"
   | "changes"
 >;
 
@@ -303,6 +308,67 @@ export function diffReport(
   );
   const elName = new Map(next.elections.map((e) => [e.id, e.name]));
   const crPlace = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
+  // 人口（決定事項61）。運営者が新しい年の表を置いたときだけ変わる
+  const population = next.population;
+  section(
+    "人口",
+    population && JSON.stringify(population) !== JSON.stringify(p.population)
+      ? [
+          `- ${population.asOf} 現在の人口${p.population ? `に変わった（前回：${p.population.asOf} 現在）` : "が入った"}（「国会議員と人口」のページに出る）`,
+        ]
+      : [],
+  );
+  // 選挙区ごとの有権者の数（決定事項62）。新しい年の表を置いたときと、区割り・定数が変わって載せなくなったときに変わる
+  const electors = next.electors;
+  section(
+    "選挙区ごとの有権者の数",
+    JSON.stringify(electors) === JSON.stringify(p.electors)
+      ? []
+      : [
+          electors
+            ? `- ${electors.asOf} 現在・${electors.districts.length}区${p.electors ? `に変わった（前回：${p.electors.asOf} 現在・${p.electors.districts.length}区）` : "が入った"}（選挙区のページと一覧に出る）`
+            : "- 載せなくなった（いまの選挙区・定数と合う表がない）",
+        ],
+  );
+  // 古い総選挙の党派別の当選者数（決定事項71）。運営者が書き写した表を変えたときだけ変わる
+  const past = next.pastElections;
+  section(
+    "古い総選挙の党派別の当選者数",
+    JSON.stringify(past) === JSON.stringify(p.pastElections)
+      ? []
+      : [
+          past
+            ? `- ${past.rounds[0]?.name}から${past.rounds.at(-1)?.name}まで・${past.rounds.length}回分${p.pastElections ? "に変わった" : "が入った"}（衆議院の「選挙の結果」のページに出る）`
+            : "- 載せなくなった",
+        ],
+  );
+  // 政党交付金（決定事項75）。新しい年の資料を置いたときと、政党の一覧が変わったときに変わる
+  const subsidies = next.partySubsidies;
+  section(
+    "政党交付金",
+    JSON.stringify(subsidies) === JSON.stringify(p.partySubsidies)
+      ? []
+      : [
+          subsidies
+            ? `- ${subsidies.year}年分・${subsidies.parties.length}の党と団体${p.partySubsidies ? `に変わった（前回：${p.partySubsidies.year}年分・${p.partySubsidies.parties.length}）` : "が入った"}（政党のページと「政党交付金」のページに出る）`
+            : "- 載せなくなった",
+          ...(subsidies?.parties ?? [])
+            .filter((x) => x.partyId === null)
+            .map((x) => `- いまの政党の一覧にない：${x.name}`),
+        ],
+  );
+  // 国会で出た言葉（決定事項78）。運営者が会議録を読み直したときに変わる
+  const wordList = (y: {
+    year: number;
+    whole: { speeches: number };
+    months: { month: string }[];
+  }) => `- ${y.year}年：発言${y.whole.speeches}件・${y.months.length}か月分`;
+  section(
+    "国会で出た言葉",
+    JSON.stringify(next.kokkaiWords) === JSON.stringify(p.kokkaiWords)
+      ? []
+      : (next.kokkaiWords?.years.map(wordList) ?? ["- 載せなくなった"]),
+  );
   section(
     "選挙",
     empty(el) && empty(er) && empty(et) && empty(cr)

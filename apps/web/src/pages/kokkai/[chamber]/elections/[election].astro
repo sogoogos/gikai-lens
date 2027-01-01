@@ -2,10 +2,14 @@
 import type { DistrictKind, Election } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
+import ColorPick from "../../../../components/ColorPick.astro";
 import ElectionBars from "../../../../components/ElectionBars.astro";
 import ElectionNotes from "../../../../components/ElectionNotes.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 import PartyName from "../../../../components/PartyName.astro";
+import PhoneFold from "../../../../components/PhoneFold.astro";
+import SectionShare from "../../../../components/SectionShare.astro";
+import SectionShareDialog from "../../../../components/SectionShareDialog.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import TurnoutRound from "../../../../components/TurnoutRound.astro";
 import { Citations } from "../../../../lib/citations.ts";
@@ -18,6 +22,7 @@ import {
   resolveSource,
 } from "../../../../lib/data.ts";
 import {
+  electionCardTitle,
   electionsOf,
   electionView,
   kindsOf,
@@ -25,7 +30,8 @@ import {
   shortName,
 } from "../../../../lib/elections.ts";
 import { formatDate, formatNumber, formatPercent, NO_DATA } from "../../../../lib/format.ts";
-import { preliminaryNote } from "../../../../lib/preliminary.ts";
+import { preliminaryNote, preliminaryShort } from "../../../../lib/preliminary.ts";
+import { roundShares } from "../../../../lib/section-share.ts";
 import { turnoutOf } from "../../../../lib/turnout.ts";
 import { urls } from "../../../../lib/urls.ts";
 
@@ -47,6 +53,7 @@ const i = all.findIndex((e) => e.id === election.id);
 const prev = all[i - 1];
 const next = all[i + 1];
 const turnout = turnoutOf(election);
+const shares = roundShares(chamber, election);
 
 // 出典：当選人数の表、区分ごとの得票数の表、選挙の一覧
 const seatSourceIds = [...new Set(results.map((r) => r.elected.sourceId))];
@@ -97,6 +104,7 @@ const fmtVotes = (n: number) =>
 <EntityPage
   share
   title={`${election.name}（${date}）の党派別の当選者数・得票数｜議会レンズ`}
+  cardTitle={electionCardTitle(chamber, election)}
   description={`${election.name}（${date}執行）の結果。当選者${view.total.total}人（${byKindText}）の党派別の内訳、男女・新前元別の人数、党派別の得票数${turnout ? "、都道府県ごとの投票率" : ""}。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
@@ -110,22 +118,19 @@ const fmtVotes = (n: number) =>
   updatedAt={lastmodOf(`election:${election.id}`)}
   searchable
 >
-  <section class="card" aria-labelledby="chart-h">
-    <h2 id="chart-h" class="card-title">
-      党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
-    </h2>
+  <section class="card" id="chart" aria-labelledby="chart-h" data-pick-scope>
+    <div class="card-head">
+      <h2 id="chart-h" class="card-title">
+        党派別の当選者数{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+      </h2>
+      <SectionShare share={shares.chart} />
+    </div>
     <ElectionBars views={[view]} max={view.total.total} label={false} />
-    <ul class="legend small">
-      {
-        withSeats.map((r) => (
-          <li>
-            <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" />
-            {r.party}
-            <span class="num strong">{formatNumber(r.elected?.total ?? 0)}人</span>
-          </li>
-        ))
-      }
-    </ul>
+    <ColorPick
+      label="色と党派"
+      what="棒"
+      items={withSeats.map((r) => ({ key: r.party, name: r.party, swatch: `bg-${r.colorToken}`, note: `${formatNumber(r.elected?.total ?? 0)}人` }))}
+    />
     {preliminary && <p class="small sub note">{preliminary}</p>}
     <dl class="facts">
       <div>
@@ -150,28 +155,31 @@ const fmtVotes = (n: number) =>
   </section>
 
   <section class="card" id="seats" aria-labelledby="seats-h">
-    <h2 id="seats-h" class="card-title">
-      当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
-    </h2>
+    <div class="card-head">
+      <h2 id="seats-h" class="card-title">
+        当選人数（区分・男女・新前元別）{seatSourceIds.map((id) => <Cite c={c} sourceId={id} />)}
+      </h2>
+      <SectionShare share={shares.seats} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="seats-h">
-      <table class="data nums">
+      <table role="table" class="data nums stack seats">
         <caption class="visually-hidden">{election.name}の党派別の当選人数</caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
-            {kinds.map((k) => <th scope="col">{k.label}</th>)}
-            <th scope="col">計</th>
-            <th scope="col">うち女性</th>
-            <th scope="col">新</th>
-            <th scope="col">前</th>
-            <th scope="col">元</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
+            {kinds.map((k) => <th role="columnheader" scope="col">{k.label}</th>)}
+            <th role="columnheader" scope="col">計</th>
+            <th role="columnheader" scope="col">うち女性</th>
+            <th role="columnheader" scope="col">新</th>
+            <th role="columnheader" scope="col">前</th>
+            <th role="columnheader" scope="col">元</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             view.rows.map((r) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {r.elected ? (
@@ -179,7 +187,7 @@ const fmtVotes = (n: number) =>
                     {kinds.map((k) => {
                       const n = seatCell(r, k.kind);
                       return (
-                        <td>
+                        <td role="cell" data-label={k.label}>
                           {n === undefined ? (
                             <>
                               <span class="sub" aria-hidden="true">
@@ -195,14 +203,14 @@ const fmtVotes = (n: number) =>
                         </td>
                       );
                     })}
-                    <td class="strong">{formatNumber(r.elected.total)}</td>
-                    <td>{formatNumber(r.elected.female)}</td>
-                    <td>{formatNumber(r.elected.new)}</td>
-                    <td>{formatNumber(r.elected.incumbent)}</td>
-                    <td>{formatNumber(r.elected.former)}</td>
+                    <td role="cell" class="strong total">{formatNumber(r.elected.total)}</td>
+                    <td role="cell" data-label="うち女性">{formatNumber(r.elected.female)}</td>
+                    <td role="cell" data-label="新">{formatNumber(r.elected.new)}</td>
+                    <td role="cell" data-label="前">{formatNumber(r.elected.incumbent)}</td>
+                    <td role="cell" data-label="元">{formatNumber(r.elected.former)}</td>
                   </>
                 ) : (
-                  <td colspan={kinds.length + 5} class="sub small nodata">
+                  <td role="cell" colspan={kinds.length + 5} class="sub small nodata">
                     {NO_DATA}（当選人数の表にこの名前がない）
                   </td>
                 )}
@@ -210,22 +218,24 @@ const fmtVotes = (n: number) =>
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
-            {kinds.map((k) => <td>{formatNumber(view.byKind.get(k.kind) ?? 0)}</td>)}
-            <td>{formatNumber(view.total.total)}</td>
-            <td>{formatNumber(view.total.female)}</td>
-            <td>{formatNumber(view.total.new)}</td>
-            <td>{formatNumber(view.total.incumbent)}</td>
-            <td>{formatNumber(view.total.former)}</td>
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
+            {kinds.map((k) => <td role="cell" data-label={k.label}>{formatNumber(view.byKind.get(k.kind) ?? 0)}</td>)}
+            <td role="cell" class="total">{formatNumber(view.total.total)}</td>
+            <td role="cell" data-label="うち女性">{formatNumber(view.total.female)}</td>
+            <td role="cell" data-label="新">{formatNumber(view.total.new)}</td>
+            <td role="cell" data-label="前">{formatNumber(view.total.incumbent)}</td>
+            <td role="cell" data-label="元">{formatNumber(view.total.former)}</td>
           </tr>
         </tfoot>
       </table>
     </div>
-    <p class="small sub note">
+    <PhoneFold label={preliminary ? `${preliminaryShort("当選者数", preliminary)}・「—」などの見方` : "「—」と、新・前・元の見方"}>
+<p class="small sub note">
       {preliminary}「—」は、その区分の資料にその名前がないことを表します。新・前・元は、総務省の資料の区分（新人・前職・元職）です。
     </p>
+</PhoneFold>
     {
       concurrentRows.length > 0 && (
         <p class="small note">
@@ -238,18 +248,21 @@ const fmtVotes = (n: number) =>
   </section>
 
   <section class="card" id="votes" aria-labelledby="votes-h">
-    <h2 id="votes-h" class="card-title">得票数</h2>
+    <div class="card-head">
+      <h2 id="votes-h" class="card-title">得票数</h2>
+      <SectionShare share={shares.votes} />
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="votes-h">
-      <table class="data nums">
+      <table role="table" class="data nums cols">
         <caption class="visually-hidden">{election.name}の党派別の得票数</caption>
-        <thead>
-          <tr>
-            <th scope="col">党派</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">党派</th>
             {
               kinds.map((k) => {
                 const id = voteSourceId(k.kind);
                 return (
-                  <th scope="col">
+                  <th role="columnheader" scope="col">
                     {k.label}
                     {id && <Cite c={c} sourceId={id} />}
                   </th>
@@ -258,17 +271,17 @@ const fmtVotes = (n: number) =>
             }
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             view.rows.map((r) => (
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th role="rowheader" scope="row">
                   <span class={`swatch bg-${r.colorToken}`} aria-hidden="true" /> <PartyName name={r.party} />
                 </th>
                 {kinds.map((k) => {
                   const v = voteCell(r, k.kind);
                   return (
-                    <td>
+                    <td role="cell">
                       {v === undefined ? (
                         <>
                           <span class="sub" aria-hidden="true">
@@ -288,20 +301,21 @@ const fmtVotes = (n: number) =>
             ))
           }
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">計</th>
+        <tfoot role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">計</th>
             {
               kinds.map((k) => {
                 const v = view.votesByKind.get(k.kind);
-                return <td>{v === undefined ? NO_DATA : fmtVotes(v)}</td>;
+                return <td role="cell">{v === undefined ? NO_DATA : fmtVotes(v)}</td>;
               })
             }
           </tr>
         </tfoot>
       </table>
     </div>
-    {preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
+    {(preliminaryVotes || hasDecimals) && <PhoneFold label={preliminaryVotes ? `${preliminaryShort("得票数", preliminaryVotes)}${hasDecimals ? "・小数点以下の数の意味" : ""}` : "小数点以下の数について"}>
+{preliminaryVotes && <p class="small sub note">{preliminaryVotes}</p>}
     {
       hasDecimals && (
         <p class="small sub note">
@@ -309,9 +323,10 @@ const fmtVotes = (n: number) =>
         </p>
       )
     }
+</PhoneFold>}
   </section>
 
-  {turnout && <TurnoutRound electionName={election.name} turnout={turnout} c={c} />}
+  {turnout && <TurnoutRound electionName={election.name} turnout={turnout} share={shares.turnout} c={c} />}
 
   <ElectionNotes
     chamber={chamber}
@@ -346,22 +361,10 @@ const fmtVotes = (n: number) =>
   </nav>
 
   <SourceList c={c} />
+  <SectionShareDialog />
 </EntityPage>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
   .strong {
     font-weight: 700;
   }
@@ -437,6 +440,48 @@ const fmtVotes = (n: number) =>
     .pager .all,
     .pager .next {
       text-align: left;
+    }
+  }
+  /* スマホ：1行目に党派と計、2行目に区分・女性・新前元 */
+  @media (max-width: 599px) {
+    .seats.stack tfoot {
+      display: block;
+    }
+    .seats.stack tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+    }
+    .seats.stack tfoot tr {
+      padding: 8px 0;
+    }
+    .seats.stack th[scope="row"] {
+      order: -2;
+      /* 計の数の幅（4けたと「人」）を残し、党派の名前はその左に収める */
+      flex: 0 0 calc(100% - 5.5em);
+      font-size: 14px;
+    }
+    .seats.stack .total {
+      order: -1;
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .seats.stack .total::after {
+      content: "人";
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .seats.stack td:not(.total) {
+      font-size: 13px;
+    }
+    .seats.stack td[data-label]::before {
+      margin-right: 2px;
+      font-weight: 400;
+      color: var(--text-sub);
+      content: attr(data-label);
+      content: attr(data-label) / "";
     }
   }
 </style>

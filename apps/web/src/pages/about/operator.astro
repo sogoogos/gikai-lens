@@ -2,6 +2,7 @@
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import ContactEmail from "../../components/ContactEmail.astro";
 import EntityPage from "../../components/EntityPage.astro";
+import { urls } from "../../lib/urls.ts";
 ---
 
 <EntityPage
@@ -32,11 +33,13 @@ import EntityPage from "../../components/EntityPage.astro";
           )
         }
       </dd>
+      <dt>X</dt>
+      <dd><a href={siteConfig.xAccount.url} rel="noopener noreferrer">{siteConfig.xAccount.handle}</a></dd>
       <dt>ソースコード</dt>
       <dd><a href={siteConfig.repository.url}>{siteConfig.repository.url}</a></dd>
     </dl>
     <p class="small sub note">
-      特定の政党・候補者・団体からの資金提供や依頼は受けていません。
+      特定の政党・候補者・団体からの資金提供や依頼は受けていません。1年にかかる費用は、<a href={urls.about("costs")}>運営費の公開</a>に載せています。
     </p>
   </section>
 </EntityPage>

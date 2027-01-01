@@ -3,6 +3,7 @@ import { siteConfig } from "../../../../gikai-lens.config.ts";
 import type { Citations } from "../lib/citations.ts";
 import { formatDate } from "../lib/format.ts";
 import { urls } from "../lib/urls.ts";
+import PhoneFold from "./PhoneFold.astro";
 
 interface Props {
   c: Citations;
@@ -19,6 +20,7 @@ const houseSites = [
 
 <section class="card sources" id="sources" aria-labelledby="sources-h" data-pagefind-ignore>
   <h2 id="sources-h" class="card-title">出典</h2>
+  <PhoneFold block label={`出典 ${c.size}件を見る`}>
   <ol>
     {
       c.list().map(({ n, source }) => (
@@ -35,6 +37,7 @@ const houseSites = [
       ))
     }
   </ol>
+  </PhoneFold>
   {
     houseSites.length > 0 && (
       <p class="small sub">
@@ -48,6 +51,31 @@ const houseSites = [
     >でも受け付けています。
   </p>
 </section>
+
+<script>
+  // 出典番号や※の飛び先が畳んだ中にあれば開く（自動で開かないブラウザのため）
+  const reveal = () => {
+    let id = location.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // 壊れた URL（%zz など）は、そのままの文字で探す
+    }
+    const target = id ? document.getElementById(id) : null;
+    let closed = false;
+    for (let d = target?.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
+      if (!d.open) closed = d.open = true;
+    }
+    if (closed) target?.scrollIntoView();
+  };
+  addEventListener("hashchange", reveal);
+  // 同じ番号をもう一度押したとき（URL が変わらず、hashchange が起きない）
+  addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+    if (a?.getAttribute("href") === location.hash) reveal();
+  });
+  reveal();
+</script>
 
 <style>
   ol {

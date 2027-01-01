@@ -2,6 +2,7 @@
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import DissolutionNotice from "../../components/DissolutionNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
+import PhoneFold from "../../components/PhoneFold.astro";
 import PostalLookup from "../../islands/PostalLookup.tsx";
 import {
   dissolutionOf,
@@ -64,6 +65,7 @@ const card = {
 
 <EntityPage
   title={title}
+  cardTitle="地元の代表を調べる"
   description={`郵便番号を入れると、その地域の衆議院小選挙区・比例代表ブロック・参議院選挙区と${membersText}を表示します。入力した番号はどこにも送信しません。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
@@ -84,11 +86,13 @@ const card = {
   </section>
   <section class="card small sub">
     <h2 class="card-title">この結果について</h2>
+    <PhoneFold label="候補が複数になる場合と、正確な投票区の確かめ方">
     <ul class="notes">
       <li>市区町村が複数の選挙区にまたがる場合、町名・番地レベルで判別できるときだけ1つに決めて表示し、それ以外は「候補」として並べます。</li>
       <li>選挙区は郵便番号と区割りの資料を突き合わせて作っています。正確な投票区は市区町村の選挙管理委員会でご確認ください。</li>
       <li>比例代表（参議院の全国比例を含む）の議員は、この地域に限らず全国・ブロック単位で選ばれています。</li>
     </ul>
+    </PhoneFold>
   </section>
 </EntityPage>
 

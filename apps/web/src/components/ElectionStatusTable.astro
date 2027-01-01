@@ -7,9 +7,12 @@ import type { Citations } from "../lib/citations.ts";
 import type { ElectionView } from "../lib/elections.ts";
 import { shortName } from "../lib/elections.ts";
 import { formatNumber, formatPercent } from "../lib/format.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import { STATUS_LABELS, statusShares } from "../lib/status-breakdown.ts";
 import { urls } from "../lib/urls.ts";
 import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   chamberName: string;
@@ -18,18 +21,24 @@ interface Props {
   seatSourceIds: (string | null)[];
   /** 区分の名前（「小選挙区・比例代表」など） */
   kindsText: string;
+  share: Share;
   c: Citations;
 }
-const { chamberName, views, seatSourceIds, kindsText, c } = Astro.props;
+const { chamberName, views, seatSourceIds, kindsText, share, c } = Astro.props;
 const max = Math.max(1, ...views.map((v) => v.total.total));
 const year = (d: string) => `${d.slice(0, 4)}年`;
 ---
 
 <section class="card" id="status" aria-labelledby="status-h">
-  <h2 id="status-h" class="card-title">当選者の新人・前職・元職</h2>
-  <p class="small sub">
+  <div class="card-head">
+    <h2 id="status-h" class="card-title">当選者の新人・前職・元職</h2>
+    <SectionShare share={share} />
+  </div>
+  <PhoneFold label="新人・前職・元職の人数と割合の見方">
+<p class="small sub">
     各回の当選者（{kindsText}の合計）のうち、新人・前職・元職の人数と、当選者に占める割合です。新・前・元は、総務省の資料の区分（新人・前職・元職）です。棒は、すべて同じ尺度（1人あたり同じ長さ）です。割合は小数第1位までに四捨五入しているので、足しても100%にならないことがあります。
   </p>
+</PhoneFold>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="status-h">
     <table class="data status">
       <caption class="visually-hidden">{chamberName}の各回の当選者の新人・前職・元職の人数（行：回）</caption>

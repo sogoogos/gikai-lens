@@ -24,13 +24,21 @@ function isUnexpectedCandidateChar(cp: number, kind: "name" | "party"): boolean 
   );
 }
 
+/** 名前の中にかっこのある党派（資料の表記のまま。本名の括弧書きが混ざったものと見分けるため、1つずつ登録する） */
+const PARTIES_WITH_PARENTHESES: ReadonlySet<string> = new Set([
+  "税金とうめい化の党（自分のことしか考えていない国会議員退場の党）",
+]);
+
 /**
  * 候補者の届出の名前・党派に、入るはずのない字があれば、その字の一覧（「（」や U+FFFD の形）を返す。
  * 本名の括弧書きは記録しない（docs/plan.md の決定事項16）。本人届出の党派は全体が括弧書き（「（無所属）」）なので、
  * 党派は外側の括弧を除いて調べる。数字は名前だけで止める
  */
 export function unexpectedCandidateChars(text: string, kind: "name" | "party"): string[] {
-  const body = kind === "party" ? text.replace(/^（(.+)）$/, "$1") : text;
+  const body =
+    kind !== "party" || PARTIES_WITH_PARENTHESES.has(text)
+      ? text.replace(/[（）]/g, (c) => (kind === "party" ? "" : c))
+      : text.replace(/^（(.+)）$/, "$1");
   const found = new Set<string>();
   for (const ch of body) {
     const cp = ch.codePointAt(0) as number;
@@ -66,7 +74,7 @@ const electedTotal = (r: ElectionPartyResult) => r.elected.value?.total.total ??
 
 /**
  * 党派の名前ごとの色。同じ名前はどの回でも同じ色にする。
- * 渡した結果すべての当選者数の合計が多い順に c1〜c10 を割り当てる（同数なら五十音順）。
+ * 渡した結果すべての当選者数の合計が多い順に c1〜c10 を割り当てる（同数なら名前の字の順）。
  * 11番目以降、当選者のいない党派、政党ではない区分（無所属・諸派など）は neutral。
  * 色は見分けるためのもので、政党のイメージカラーや評価を表さない。
  */
@@ -83,6 +91,31 @@ export function partyColors(results: ElectionPartyResult[]): Map<string, ColorTo
     out.set(party, PALETTE[i] ?? "neutral");
   });
   return out;
+}
+
+const PAST_PALETTE: readonly ColorToken[] = ["c13", "c12", "c11"];
+
+/**
+ * 古い総選挙（決定事項71）の党派の色。いまの表にある党派はその色のまま、ない党派は当選者の合計の多い順に
+ * c13・c12・c11（いちばん多い党派が、自由民主党の c1 と隣り合っても見分けられる順）、残りと無所属・諸派は neutral
+ */
+export function pastPartyColors(
+  rounds: { parties: { party: string; seats: number }[] }[],
+  current: ReadonlyMap<string, ColorToken>,
+): Map<string, ColorToken> {
+  const totals = new Map<string, number>();
+  for (const { party, seats } of rounds.flatMap((r) => r.parties))
+    totals.set(party, (totals.get(party) ?? 0) + seats);
+  const extra = [...totals]
+    .filter(([p]) => !current.has(p) && !NON_PARTY_LABELS.has(p))
+    .sort(([a, x], [b, y]) => y - x || compareKana(a, b))
+    .map(([p]) => p);
+  return new Map(
+    [...totals.keys()].map((p) => [
+      p,
+      current.get(p) ?? PAST_PALETTE[extra.indexOf(p)] ?? "neutral",
+    ]),
+  );
 }
 
 /** 新・前・元、女性の人数（区分を合わせたもの） */
@@ -131,8 +164,8 @@ export function summarizeElected(rows: ElectionPartyResult[]): ElectedSummary | 
 }
 
 /**
- * 1回の選挙の結果を党派ごとにまとめ、当選者数の多い順に並べる（同数なら五十音順）。
- * 当選者のいない党派（得票数だけの党派）は最後に五十音順で並べる。
+ * 1回の選挙の結果を党派ごとにまとめ、当選者数の多い順に並べる（同数なら名前の字の順）。
+ * 当選者のいない党派（得票数だけの党派）は最後に名前の字の順で並べる。
  */
 export function partyRows(results: ElectionPartyResult[]): PartyRow[] {
   const byParty = new Map<string, ElectionPartyResult[]>();
@@ -146,3 +179,9 @@ export function partyRows(results: ElectionPartyResult[]): PartyRow[] {
     (a, b) => (b.elected?.total ?? 0) - (a.elected?.total ?? 0) || compareKana(a.party, b.party),
   );
 }
+
+/**
+ * 候補者全員を記録する、新しいほうの回の数（決定事項25・72）。参議院は3年ごとに半数を選ぶので、
+ * いまの議員が選ばれた2回分。それより前の回は、当選人と、いまの議員と結んだ人だけを記録する
+ */
+export const FULL_CANDIDATE_ROUNDS = { shugiin: 1, sangiin: 2 } as const;

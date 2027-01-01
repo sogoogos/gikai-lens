@@ -2,7 +2,7 @@
  * データ配布ページ（/data/。#125、決定事項34）で配る表。サイトの表示と同じデータから、ビルド時に作る。
  *
  * 配るのは、サイトに出しているデータだけ。次のものは配らない：
- * - 世襲（親族の氏名を含むので、出典と注意書きのあるページでだけ見せる）と、値がまだない項目（性別・本人申告）。載せるようになったら、ここに足す
+ * - 世襲（親族の氏名を含むので、出典と注意書きのあるページでだけ見せる。決定事項57）・性別（確かめられた議員だけなので、出典のあるページでだけ見せる。決定事項60）と、値がまだない項目（本人申告）。載せるようになったら、ここに足す
  * - 政治資金（サイトに載せるまでは準備中。載せたあとに、配る形を決めて足す。決定事項41）
  * - 政党への所属と政党の役職（利用条件を問い合わせている政党がある。決定事項40。返事を見て、配るかを決める）
  * - 小選挙区で落選した候補者の行のうち、比例復活でも、いまの国会議員でもない人のもの（多くはいまは私人。人数と理由だけを書く）
@@ -24,12 +24,16 @@ import type {
   DistrictKind,
   ElectedVia,
   Election,
+  Party,
   Person,
   Source,
+  SubsidyParty,
 } from "@gikai-lens/schema";
+import { SUBSIDY_ITEMS } from "@gikai-lens/schema";
 import { formatDate } from "./format.ts";
 import { servingConfirmedBy } from "./notes.ts";
 import { preliminaryNoteByRound } from "./preliminary.ts";
+import { SUBSIDY_LABEL } from "./subsidy-labels.ts";
 
 export type CellValue = string | number | boolean | null;
 
@@ -56,6 +60,7 @@ export interface DataFileLinks {
   member: (p: Person) => string;
   district: (d: District) => string;
   election: (e: Election) => string;
+  party: (p: Party) => string;
 }
 
 const KIND: Record<DistrictKind, string> = {
@@ -72,6 +77,8 @@ const VIA: Record<ElectedVia, string> = {
   "pr-replacement": "比例代表（繰上当選）",
 };
 const STATUS = { new: "新", incumbent: "前", former: "元" } as const;
+/** 参議院の資料は「現」と書く */
+const COUNCILLOR_STATUS = { new: "新", incumbent: "現", former: "元" } as const;
 const ROLE_KIND = { cabinet: "内閣", committee: "委員会など", chamber: "院" } as const;
 const COMMITTEE_KIND = {
   standing: "常任委員会",
@@ -187,7 +194,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         ),
         withoutParties("政党への所属"),
         withoutFunds,
-        "世襲と性別は、入れていません。世襲は、出典で確かめられた議員だけを、議員のページと議場レンズで見られます。性別は、サイトでも「データなし」です。",
+        "世襲と性別は、入れていません。世襲は、出典で確かめられた議員だけを、議員のページと議場レンズで見られます。性別は、「女性」と確かめられた議員だけを、議員のページと議場レンズで見られます。",
       ],
     },
     members,
@@ -534,7 +541,12 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "小選挙区が属するブロック",
         (d) => (d.parentId ? must(districts, d.parentId).name : null),
       ],
-      ["seats", "定数", "参議院は、半数ずつ3年ごとに選ぶ全体の人数", (d) => d.seats.value],
+      [
+        "seats",
+        "定数",
+        "参議院は、半数ずつ3年ごとに選ぶ全体の人数。廃止された参議院の区だけは、最後の通常選挙で選んだ人数",
+        (d) => d.seats.value,
+      ],
       [
         "from",
         "使われ始めた日",
@@ -742,9 +754,11 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   );
 
   const isServing = (personId: string) => memberOrder.has(personId);
-  const shared = ds.candidateResults.filter((r) => isSharedCandidate(r, isServing));
+  // 衆議院と参議院は、選挙の仕組みと項目が違うので、別の表にする（決定事項73）
+  const shugiinResults = ds.candidateResults.filter((r) => !r.kind.startsWith("councillor-"));
+  const shared = shugiinResults.filter((r) => isSharedCandidate(r, isServing));
   const left = [
-    ...ds.candidateResults
+    ...shugiinResults
       .filter((r) => !isSharedCandidate(r, isServing))
       .reduce(
         (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),
@@ -821,6 +835,185 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     (r) => [r.sourceId],
   );
 
+  const councillors = ds.candidateResults.filter((r) => r.kind.startsWith("councillor-"));
+  const sharedCouncillors = councillors
+    .filter((r) => isSharedCandidate(r, isServing))
+    .sort((a, b) => electionSort(a.electionId, b.electionId));
+  const leftCouncillors = [
+    ...councillors
+      .filter((r) => !isSharedCandidate(r, isServing))
+      .reduce(
+        (n, r) => n.set(r.electionId, (n.get(r.electionId) ?? 0) + 1),
+        new Map<string, number>(),
+      ),
+  ];
+  const councillorFile = table(
+    {
+      slug: "candidates-sangiin",
+      name: "参議院議員通常選挙の当選者など",
+      description:
+        "参議院議員通常選挙の当選人と、いまの国会議員の、届出の名前・党派・得票数・当落。",
+      notes: [
+        "落選した候補者は、いまの国会議員だけを入れています。ほかの落選者の多くは、いまは私人のためです（直近の2回より前の選挙では、サイトでも記録していません）。比例代表で落選した人は、サイトでも載せていません。",
+        ...leftCouncillors.map(
+          ([id, n]) =>
+            `${must(elections, id).name}では、入れていない選挙区の落選者が${n}人います。候補者全員の結果は、出典の資料にあります。`,
+        ),
+        "このため、選挙区ごとの得票の合計や得票率は、この表からは計算できません。",
+        "「党派」は選挙のときの届出で、いまの所属政党ではありません。その後の入党・離党や、党名の変更は表しません。",
+        ...preliminary("得票数と当落", sharedCouncillors),
+        "比例代表の得票数は、その人の名前が書かれた票の数です。党派の名前の票は含みません。",
+      ],
+    },
+    sharedCouncillors,
+    [
+      ...electionColumns<CandidateResult>(),
+      ["kind", "種類", "選挙区（参議院）・比例代表（全国）", (r) => KIND[r.kind]],
+      ["districtId", "選挙区ID", DISTRICT_ID, (r) => r.districtId],
+      ["district", "選挙区", "選挙区の名前", (r) => must(districts, r.districtId).name],
+      ["name", "名前", "届出の名前（ひらがなの通称などを含む）", (r) => r.name],
+      [
+        "party",
+        "党派",
+        "この選挙のときに届け出た党派（資料の表記）。その後の入党・離党や、党名の変更は表しません",
+        (r) => r.party,
+      ],
+      [
+        "status",
+        "新現元",
+        "新・現・元。比例代表の資料には書かれていないので空",
+        (r) => (r.status ? COUNCILLOR_STATUS[r.status] : null),
+      ],
+      [
+        "votes",
+        "得票数",
+        "選挙区は候補者の得票数、比例代表はその人の名前の得票数。按分による小数を含むことがあります。特定枠の人は空",
+        (r) => r.votes,
+      ],
+      ["elected", "当選", "当選したら true", (r) => r.elected],
+      [
+        "substitute",
+        "補欠",
+        "欠けている議席を補う選挙を兼ねた選挙で、その議席に当選した人なら true",
+        (r) => r.substitute === true,
+      ],
+      [
+        "priority",
+        "特定枠",
+        "比例代表の特定枠（政党が決めた順に、先に当選とする人）なら true",
+        (r) => r.kind === "councillor-national-pr" && r.votes === null,
+      ],
+      [
+        "transcribed",
+        "書き起こし",
+        "資料で図形などになっている字を、字形を見て書き起こした名前なら true",
+        (r) => r.transcribed === true,
+      ],
+      [
+        "personId",
+        "議員ID",
+        `${MEMBER_ID}。本人と確かめられた国会議員（在職が終わった人を含む）だけ`,
+        (r) => r.personId,
+      ],
+    ],
+    (r) => [r.sourceId],
+  );
+
+  // 政党交付金（決定事項76）。単位は資料のとおり千円で、サイトのように万円に丸めない。並びは資料の順
+  const subsidies = ds.partySubsidies;
+  const partyOf = (row: SubsidyParty) => ds.parties.find((p) => p.id === row.partyId) ?? null;
+  const subsidyRows = subsidies?.parties ?? [];
+  const subsidyNotes = [
+    "政党交付金と、その積み立て（基金）からの支出だけの数字です。寄附や党費なども含めた、党のお金の全部ではありません。",
+    "金額の単位は、資料のとおり千円です。資料が千円未満を四捨五入しているため、足した額と合計が少し違うことがあります。",
+    "資料に「不明」と書かれている金額は、空にしています。0 ではありません。",
+  ];
+  const subsidyColumns = <T>(row: (x: T) => SubsidyParty): ColumnOf<T>[] => [
+    ["year", "年分", "何年分の報告書か（西暦）", () => subsidies?.year ?? null],
+    ["name", "資料の団体名", "総務省の資料に書かれた名前", (x) => row(x).name],
+    [
+      "party",
+      "いまの政党名",
+      "議会レンズの政党のページの名前。報告書を出したあとに名前が変わった党は、新しい名前。政党のページがない団体は空",
+      (x) => partyOf(row(x))?.name ?? null,
+    ],
+  ];
+  const subsidyUrl = (row: SubsidyParty) => {
+    const party = partyOf(row);
+    return party ? links.party(party) : null;
+  };
+  const gapNames = subsidyRows.filter((r) => r.gap).map((r) => r.name);
+  const subsidyFile = table(
+    {
+      slug: "party-subsidies",
+      name: "政党交付金の額と繰り越し",
+      description:
+        "政党ごとの、交付された政党交付金、支出の総額、前の年からの繰り越しと翌年への繰り越し（基金の残高）。",
+      notes: [
+        ...subsidyNotes,
+        ...(gapNames.length > 0
+          ? [
+              `${gapNames.join("・")}は、交付された額・前の年からの繰り越し・運用で増えた額の合計から支出を引いた額と、翌年への繰り越しが合いません。資料には、交付金の返還があった場合などは合わないことがあると書かれています。`,
+            ]
+          : []),
+      ],
+    },
+    subsidyRows,
+    [
+      ...subsidyColumns<SubsidyParty>((r) => r),
+      ["received", "交付された額（千円）", "その年に交付された政党交付金の総額", (r) => r.received],
+      [
+        "fundStart",
+        "前の年からの繰り越し（千円）",
+        "前の年の終わりの基金の残高",
+        (r) => r.fundStart,
+      ],
+      [
+        "spent",
+        "支出の総額（千円）",
+        "政党交付金と基金からの支出。本部から支部に渡した分は、二重に数えていません",
+        (r) => r.spent,
+      ],
+      ["running", "うち経常経費（千円）", "人件費・事務所費など", (r) => r.running],
+      ["activity", "うち政治活動費（千円）", "宣伝事業費・選挙関係費など", (r) => r.activity],
+      ["fundEnd", "翌年への繰り越し（千円）", "その年の終わりの基金の残高", (r) => r.fundEnd],
+      ["fundYield", "運用で増えた額（千円）", "基金の利息など", (r) => r.fundYield],
+      ["url", "ページ", "議会レンズの政党のページ", subsidyUrl],
+    ],
+    () => [subsidies?.sourceId],
+  );
+  const subsidyItemFile = table(
+    {
+      slug: "party-subsidy-items",
+      name: "政党交付金の使い道",
+      description:
+        "政党交付金とその基金からの支出の、政党ごと・使い道の項目ごとの金額。本部の支出と支部の支出に分けた額も入っています。",
+      notes: [
+        ...subsidyNotes,
+        "項目は資料の順です。支出のない項目も、0 の行として入れています。割合は入れていません。",
+      ],
+    },
+    subsidyRows.flatMap((row) => SUBSIDY_ITEMS.map((item) => ({ row, item }))),
+    [
+      ...subsidyColumns<{ row: SubsidyParty; item: (typeof SUBSIDY_ITEMS)[number] }>((r) => r.row),
+      ["item", "使い道", "支出の項目", (r) => SUBSIDY_LABEL[r.item]],
+      ["total", "金額（千円）", "本部と支部の支出の合計", (r) => r.row.both.items[r.item] ?? null],
+      [
+        "headquarters",
+        "うち本部（千円）",
+        "本部の支出",
+        (r) => r.row.headquarters.items[r.item] ?? null,
+      ],
+      [
+        "branches",
+        "うち支部（千円）",
+        "支部の支出の合計",
+        (r) => r.row.branches.items[r.item] ?? null,
+      ],
+    ],
+    () => [subsidies?.breakdownSourceId],
+  );
+
   return [
     memberFile,
     factionFile,
@@ -833,6 +1026,10 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     // 投票率は、取り込んでからだけ配る
     ...(turnoutRows.length > 0 ? [turnoutFile] : []),
     candidateFile,
+    councillorFile,
+    // 政党交付金は、取り込んでからだけ配る（行がなければ下で外れる）
+    subsidyFile,
+    subsidyItemFile,
   ].filter((f) => f.rows.length > 0);
 }
 

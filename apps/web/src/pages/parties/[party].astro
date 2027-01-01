@@ -5,6 +5,7 @@ import Cite from "../../components/Cite.astro";
 import DissolutionNotice from "../../components/DissolutionNotice.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import MemberTable from "../../components/MemberTable.astro";
+import PartySubsidyCard from "../../components/PartySubsidyCard.astro";
 import SourceList from "../../components/SourceList.astro";
 import SubjectChanges from "../../components/SubjectChanges.astro";
 import {
@@ -16,6 +17,7 @@ import { Citations } from "../../lib/citations.ts";
 import { dissolutionOf, ds, lastmodOf, partyLeaderPerson } from "../../lib/data.ts";
 import { NO_DATA } from "../../lib/format.ts";
 import { partyGroupName, partyMembers } from "../../lib/group-view.ts";
+import { formatThousands, subsidyOf, subsidyYearLabel } from "../../lib/party-subsidies.ts";
 import { urls } from "../../lib/urls.ts";
 
 export const getStaticPaths = (() =>
@@ -31,18 +33,22 @@ const anyDissolved = byChamber.some((x) => dissolutionOf(x.chamber) !== null);
 const lead = anyDissolved
   ? byChamber.map((x) => `${partyGroupName(x.chamber)} ${x.members.length}人`).join("・")
   : `国会議員 ${total}人`;
+const subsidy = subsidyOf(party);
 const leader = party.leader.value;
 const leaderPerson = partyLeaderPerson(party);
 const c = new Citations().add(
   party.officialUrl.sourceId,
   party.leader.sourceId,
   ...party.memberListSourceIds,
+  ds.partySubsidies?.sourceId,
+  subsidy ? ds.partySubsidies?.breakdownSourceId : undefined,
 );
 ---
 
 <EntityPage
   share
   title={anyDissolved ? `${party.name}の国会議員（解散したときの衆議院議員を含む）｜議会レンズ` : `${party.name}の国会議員（${total}人）｜議会レンズ`}
+  cardTitle={anyDissolved ? undefined : `${party.name}の国会議員`}
   description={anyDissolved ? `${party.name}に所属する議員の一覧（院ごと。${lead}）。` : `${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
@@ -79,6 +85,23 @@ const c = new Citations().add(
       )}
       <Cite c={c} sourceId={party.leader.sourceId} />
     </dd>
+    {
+      ds.partySubsidies && (
+        <>
+          <dt>政党交付金</dt>
+          <dd>
+            {subsidy ? (
+              <>
+                <span class="num">{formatThousands(subsidy.received)}</span>（{subsidyYearLabel}。<a href="#h-subsidy">使い道を見る</a>）
+              </>
+            ) : (
+              <>{subsidyYearLabel}の資料の表に載っていません</>
+            )}
+            <Cite c={c} sourceId={ds.partySubsidies.sourceId} />
+          </dd>
+        </>
+      )
+    }
     <dt>所属議員の出典</dt>
     <dd>
       党の公式サイトの所属国会議員の一覧
@@ -88,6 +111,13 @@ const c = new Citations().add(
         party.listByHand && (
           <p class="sub small">
             この党の一覧は、夜間の自動の取り込みでは取得できなかったので、運営者が一覧と代表者のページをブラウザで見て登録しています（見た日は出典の取得日）。その後の変更は、次に見直すまで反映されません。
+          </p>
+        )
+      }
+      {
+        party.listUnread && (
+          <p class="sub small">
+            この党の一覧か代表者のページは、いま夜間の自動の取り込みで読み取れていません。前に読み取れたときの内容を載せています（その日は出典の取得日）。その後の変更は、読み取れるようになるまで反映されません。
           </p>
         )
       }
@@ -104,6 +134,7 @@ const c = new Citations().add(
       </section>
     ))
   }
+  <PartySubsidyCard party={party} c={c} />
   <SubjectChanges days={changesForParty(party.id)} since={PARTY_CHANGES_SINCE} note={PARTY_CHANGES_NOTE} />
   <SourceList c={c} />
 </EntityPage>

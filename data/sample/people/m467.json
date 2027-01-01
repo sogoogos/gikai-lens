@@ -14,8 +14,9 @@
     "sourceId": "src-sample-profiles"
   },
   "gender": {
-    "value": "female",
-    "sourceId": "src-sample-profiles"
+    "value": null,
+    "sourceId": "src-sample-profiles",
+    "note": "資料に記載がない"
   },
   "career": [
     {

@@ -25,7 +25,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { checkIntegrity, publishedYearsOf, recordFundsPublication } from "@gikai-lens/core";
+import {
+  checkIntegrity,
+  clearRegisteredGender,
+  publishedYearsOf,
+  recordFundsPublication,
+} from "@gikai-lens/core";
 import {
   checkPageLastmod,
   DatasetError,
@@ -66,6 +71,7 @@ import { applyCuratedHereditary, readCuratedHereditary } from "../curated/heredi
 import { readCuratedPartyLists } from "../curated/party-lists.ts";
 import { readCuratedPdfText } from "../curated/pdf-text.ts";
 import { readCuratedSpeechSpeakers, speakerAliases } from "../curated/speech-speaker.ts";
+import { applyCuratedWomen, readCuratedWomen, womenNotes } from "../curated/women.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import {
@@ -94,6 +100,7 @@ import {
   type Since,
   sinceNote,
 } from "../normalize/kokkai-districts.ts";
+import { buildSangiinCandidateResults } from "../normalize/sangiin-candidates.ts";
 import {
   appendixTable,
   contentInUse,
@@ -108,6 +115,11 @@ import {
   mainProvisionArticle,
   textOf,
 } from "../sources/egov-law.ts";
+import {
+  PAST_ELECTIONS_FILE,
+  PastElectionsFile,
+  pastElectionsFrom,
+} from "../sources/estat-past-elections.ts";
 import {
   censusTownBases,
   ESTAT_TOWNS,
@@ -153,8 +165,16 @@ import {
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
 import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
+import { ELECTORS_FILE, ElectorsFile, electorsFrom } from "../sources/soumu-electors.ts";
+import {
+  PARTY_SUBSIDIES_FILE,
+  PartySubsidiesFile,
+  partySubsidiesFrom,
+} from "../sources/soumu-party-subsidies.ts";
+import { POPULATION_FILE, PopulationFile, populationFrom } from "../sources/stat-population.ts";
 import { jstDate } from "../util/date.ts";
 import { readZip } from "../util/zip.ts";
+import { KOKKAI_WORDS_FILE, KokkaiWordsFile, kokkaiWordsFrom } from "../words/file.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
 const { values: args } = parseArgs({
@@ -173,13 +193,18 @@ const outDir = resolve(repoRoot, args.out);
 
 // 前回のデータ（人の ID（URL）・出典の取得日・ページの更新日を引き継ぐ）。取得を始める前に読む
 const prevDir = resolve(repoRoot, args.prev);
-const prevDs = await loadPreviousDataset(prevDir).catch((e: unknown) => {
+const loadedPrev = await loadPreviousDataset(prevDir).catch((e: unknown) => {
   console.error(
     `前回のデータ（${relative(repoRoot, prevDir)}）が読めないので止めます。前回なしとして進めると、人の ID と URL が初めから付け直されます`,
   );
   console.error(e instanceof DatasetError ? e.message : e);
   process.exit(1);
 });
+// 登録した性別（決定事項60）は、毎晩、登録ファイルから入れ直す（取り下げた登録を残さないため）
+const prevDs = loadedPrev && {
+  ...loadedPrev,
+  people: loadedPrev.people.map(clearRegisteredGender),
+};
 // 前回のデータがないのを「初回」として進めると、打ち間違いなどで全員の ID と URL が付け直される。
 // 初めて作るときだけ --first-run で明示する
 if (!prevDs && !args["first-run"]) {
@@ -963,6 +988,30 @@ const candidateResults = recordedCandidateResults(
   linked?.candidateResults ?? [],
   sc?.electionId ?? "",
 );
+// 8a-2. 参議院議員通常選挙の候補者ごとの結果（決定事項72）。議員とは、当選した年・名前・読みで確かめて結ぶ
+const sangiinAll = [
+  ...san.members.memberships,
+  ...endedMemberships.filter((m) => m.chamberId === CHAMBER_IDS.sangiin),
+];
+const sangiinIds = new Set(sangiinAll.map((m) => m.personId));
+const sanCand = buildSangiinCandidateResults({
+  elections: el.sangiinCandidates,
+  electionDates: electionDate,
+  districts: out.districts.filter((d) => d.chamberId === CHAMBER_IDS.sangiin),
+  partyResults: el.electionResults,
+  people: kokkaiPeople.filter((p) => sangiinIds.has(p.id)),
+  memberships: sangiinAll,
+});
+for (const p of sanCand.problems) problems.push(`候補者ごとの結果（参議院）：${p}`);
+reviewNotes.push(...sanCand.review.map((m) => `参議院の候補者ごとの結果：${m}`));
+out.districts.push(...sanCand.abolishedDistricts);
+candidateResults.push(...sanCand.candidateResults);
+console.log(
+  `\n候補者ごとの結果（参議院議員通常選挙 ${el.sangiinCandidates.length}回）：読んだ ${sanCand.readRows}行、記録 ${sanCand.candidateResults.length}行、議員とひも付けた ${new Set(sanCand.candidateResults.flatMap((r) => (r.personId ? [r.personId] : []))).size}人、廃止された区 ${sanCand.abolishedDistricts.length}`,
+);
+for (const w of sanCand.warnings.slice(0, 30)) console.log(`  ！ ${w}`);
+// 補欠選挙・繰上当選の年のこともあるので、知らせるだけにする
+for (const m of sanCand.missing.slice(0, 30)) console.log(`  ・ ${m}`);
 if (cand) {
   const rs = cand.candidateResults;
   const revival = cand.memberships.filter((m) => m.electedVia.value === "pr-revival").length;
@@ -1060,12 +1109,20 @@ const hered = applyCuratedHereditary(
 for (const p of hered.problems) problems.push(`世襲の登録：${p}`);
 console.log(`\n世襲の登録（data/curated/hereditary/）：${hered.applied}人`);
 
+// 10b-2. 性別：運営者が本人・所属政党・院の公表で「女性」と確かめて登録したもの（data/curated/women/。決定事項60）
+const women = applyCuratedWomen(
+  hered.people,
+  await readCuratedWomen(join(repoRoot, "data/curated/women")),
+);
+for (const p of women.problems) problems.push(`女性の登録：${p}`);
+console.log(`女性の登録（data/curated/women/）：${women.applied}人`);
+
 // 10c. 議員の資金管理団体（総務省の政治団体名簿。決定事項31。画面には、政治資金の数値と一緒に出す）。
 // 失敗しても止めず、前回のデータのまま進む（buildFundOrgsOrKeepPrevious）
 const fund = await buildFundOrgsOrKeepPrevious(
   fetcher,
   repoRoot,
-  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  { people: women.people, memberships: shugiinMemberships, districts: out.districts },
   prevDs ? { orgs: prevDs.politicalOrganizations, sources: prevDs.sources } : null,
 );
 if (fund.summary) console.log(`\n${fund.summary}`);
@@ -1076,7 +1133,7 @@ if (fund.fallback) fallbacks.push(fund.fallback);
 const related = await buildRelatedOrgsOrKeepPrevious(
   fetcher,
   repoRoot,
-  { people: hered.people, memberships: shugiinMemberships, districts: out.districts },
+  { people: women.people, memberships: shugiinMemberships, districts: out.districts },
   prevDs ? { orgs: prevDs.relatedOrganizations, sources: prevDs.sources } : null,
 );
 if (related.summary) console.log(`\n${related.summary}`);
@@ -1122,7 +1179,7 @@ const party = plan.pauseParties
       fetcher,
       repoRoot,
       {
-        people: hered.people,
+        people: women.people,
         memberships: allMemberships,
         factions: [...shu.factions, ...san.members.factions],
       },
@@ -1133,9 +1190,34 @@ const party = plan.pauseParties
 for (const line of party.summary) console.log(`  ${line}`);
 reviewNotes.push(...party.notes);
 if (party.fallback) fallbacks.push(party.fallback);
+// 選挙区ごとの有権者の数（data/reference/。運営者が年に1回ほど取得して置いたもの。決定事項62）
+const electors = electorsFrom(
+  ElectorsFile.parse(JSON.parse(await readFile(join(repoRoot, ELECTORS_FILE), "utf8"))),
+  out.districts,
+);
+reviewNotes.push(...electors.notes);
 for (const n of reviewNotes) console.log(`  ！ ${n}`);
 
 // 11. データセットにまとめる（前回と中身が同じ出典は、前回の取得日のまま）
+// 国会議員と並べる人口（data/reference/。運営者が年に1回ほど取得して置いたもの。決定事項61）
+const population = populationFrom(
+  PopulationFile.parse(JSON.parse(await readFile(join(repoRoot, POPULATION_FILE), "utf8"))),
+);
+// 古い総選挙の党派別の当選者数（data/reference/。一度だけ書き写したもの。決定事項71）
+const pastEl = pastElectionsFrom(
+  PastElectionsFile.parse(JSON.parse(await readFile(join(repoRoot, PAST_ELECTIONS_FILE), "utf8"))),
+);
+// 政党交付金の使い道（data/reference/。運営者が年に1回、公表のあとに取得して置いたもの。決定事項75）
+const subsidies = partySubsidiesFrom(
+  PartySubsidiesFile.parse(
+    JSON.parse(await readFile(join(repoRoot, PARTY_SUBSIDIES_FILE), "utf8")),
+  ),
+  party.parties,
+);
+// 国会で出た言葉（data/reference/。運営者が会議録を読んで置いたもの。決定事項78）
+const words = kokkaiWordsFrom(
+  KokkaiWordsFile.parse(JSON.parse(await readFile(join(repoRoot, KOKKAI_WORDS_FILE), "utf8"))),
+);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1148,6 +1230,12 @@ const stepSources = [
   ...cab.sources,
   ...sp.sources,
   ...hered.sources,
+  ...women.sources,
+  population.source,
+  pastEl.source,
+  ...subsidies.sources,
+  words.source,
+  ...electors.sources,
   ...fund.sources,
   ...related.sources,
   ...fundReportSources,
@@ -1162,7 +1250,7 @@ const assembled = assembleKokkaiDataset({
   relatedFundsShown: (prevPublished.relatedFundsPublishedYears ?? []).length > 0,
   sources: keepUnchangedSources(
     // 元議員だけが使う出典（議員一覧の前の版、元議員のプロフィールなど）を足す
-    [...stepSources, ...former.sourcesFor(hered.people).filter((s) => !stepSourceIds.has(s.id))],
+    [...stepSources, ...former.sourcesFor(women.people).filter((s) => !stepSourceIds.has(s.id))],
     prevSources,
   ),
   chambers: kokkaiChambers(
@@ -1184,7 +1272,7 @@ const assembled = assembleKokkaiDataset({
     relatedOrganizations: related.orgs,
     fundReports,
     relatedFundReports: relatedReports.reports,
-    people: hered.people,
+    people: women.people,
     memberships: allMemberships,
     factions: [...shu.factions, ...san.members.factions],
     committees: [...iin.committees, ...san.committees.committees],
@@ -1200,6 +1288,11 @@ const assembled = assembleKokkaiDataset({
     parties: party.parties,
     partyMemberships: party.partyMemberships,
   },
+  population: population.population,
+  electors: electors.electors,
+  pastElections: pastEl.pastElections,
+  partySubsidies: subsidies.partySubsidies,
+  kokkaiWords: words.kokkaiWords,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;
@@ -1220,6 +1313,13 @@ const recorded = prevDs
   ? recordChanges(prevDs, draft, today, shu.switchedTo)
   : { changes: [], notes: [] };
 for (const n of recorded.notes) {
+  reviewNotes.push(n);
+  console.log(`  ！ ${n}`);
+}
+for (const n of womenNotes(
+  { ds: draft, refDate },
+  loadedPrev && { ds: loadedPrev, refDate: loadedPrev.manifest.generatedAt },
+)) {
   reviewNotes.push(n);
   console.log(`  ！ ${n}`);
 }

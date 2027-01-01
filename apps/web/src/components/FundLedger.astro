@@ -1,0 +1,89 @@
+---
+/**
+ * 1年の収支を、家計簿の計算の形で見せる：前年からの繰越＋入ったお金−使ったお金＝翌年への繰越。
+ * 増えた・減ったは色や印で評価しない（編集原則2）
+ */
+import type { FundReportValues } from "@gikai-lens/schema";
+import { formatYen } from "../lib/funds.ts";
+
+interface Props {
+  summary: FundReportValues["summary"];
+}
+const { summary: s } = Astro.props;
+const rows = [
+  { sign: "", label: "前年からの繰越", amount: s.carriedFromLastYear },
+  { sign: "＋", label: "入ったお金", term: "本年の収入", amount: s.incomeThisYear, main: true },
+  { sign: "−", label: "使ったお金", term: "支出", amount: s.expenditureTotal, main: true },
+  { sign: "＝", label: "翌年への繰越", amount: s.carriedToNextYear, total: true },
+];
+---
+
+<dl class="ledger">
+  {
+    rows.map((r) => (
+      <div class:list={{ main: r.main, total: r.total }}>
+        <dt>
+          <span class="sign" aria-hidden="true">{r.sign}</span>
+          <span>{r.label}{r.term && <span class="sub term">{r.term}</span>}</span>
+        </dt>
+        <dd class="num">{formatYen(r.amount)}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .ledger {
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .ledger div {
+    display: flex;
+    /* 幅320px で9けたの金額が入らないときは、金額を次の行へ送る */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 7px 0;
+  }
+  dt {
+    display: flex;
+    font-size: 14px;
+  }
+  .sign {
+    flex: none;
+    width: 1.6em;
+    color: var(--text-sub);
+  }
+  /* 報告書での呼び名 */
+  .term {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  @media (max-width: 599px) {
+    .term {
+      display: block;
+      margin-left: 0;
+    }
+  }
+  dd {
+    margin: 0 0 0 auto;
+    font-size: 15px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .main dt {
+    font-weight: 700;
+  }
+  .main dd {
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .total {
+    border-top: 1px solid var(--text-aux);
+  }
+</style>

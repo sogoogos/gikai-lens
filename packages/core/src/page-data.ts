@@ -13,9 +13,13 @@ import {
   endedAtDissolution,
   memberDate,
 } from "./dataset-helpers.ts";
+import { electorsView, hasElectorCount } from "./electors.ts";
 import { fundsOverview } from "./funds-overview.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 import { type MemberRelatedFunds, relatedFundsByPerson } from "./related-funds.ts";
+
+/** 委員会の長の役職か（委員会は委員長、調査会・審査会は会長。組織図にはこれだけを出す） */
+export const isCommitteeChair = (title: string): boolean => title === "委員長" || title === "会長";
 
 /** 世襲の登録を反映する前の値（登録のない議員は、このまま「データなし」） */
 export const unregisteredHereditary = (sourceId: string): Person["hereditary"] => ({
@@ -69,6 +73,12 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       }),
     });
 
+    const ev = electorsView(ds, chamber.id);
+    const electors = ev && {
+      asOf: ev.asOf,
+      sourceId: ev.sourceId,
+      districts: ev.districts.map((x) => [x.district.id, x.electors, x.seats]),
+    };
     for (const d of ds.districts.filter((x) => x.chamberId === chamber.id)) {
       out.set(`district:${d.id}`, {
         district: d,
@@ -76,6 +86,8 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
           .filter((m) => m.districtId.value === d.id)
           .map((m) => ({ personId: m.personId, name: nameOf(m.personId) })),
         candidates: ds.candidateResults.filter((r) => r.districtId === d.id),
+        // 有権者の数は、院の全部の区の分布と平均も出すので、院の分をまとめて入れる（なければ何も入れない）
+        ...(electors && hasElectorCount(d) ? { electors } : {}),
         // 廃止された区のページも、選挙の結果の説明（「解散したときの議員」）が変わるので入れる
         ...dissolution,
       });
@@ -104,6 +116,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       elections,
       results: elections.map((e) => resultsOf(e.id)),
       ...turnoutData(elections.map((e) => e.id)),
+      ...(ds.pastElections?.chamberId === chamber.id ? { past: ds.pastElections } : {}),
     });
     elections.forEach((e, i) => {
       out.set(`election:${e.id}`, {
@@ -129,6 +142,74 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     }
   }
 
+  // 政党交付金の一覧（決定事項75）
+  if (ds.partySubsidies) out.set("party-subsidies", { partySubsidies: ds.partySubsidies });
+
+  // 国会で出た言葉（決定事項78）：年のまとめと、月ごとのページ
+  for (const y of ds.kokkaiWords?.years ?? []) {
+    out.set(`kokkai-words:${y.year}`, { words: y, excluded: ds.kokkaiWords?.excluded });
+    for (const m of y.months) out.set(`kokkai-words:${m.month}`, { month: m, entries: y.entries });
+  }
+
+  // 国会議員と人口（決定事項61）：議員の生年と、会派別の女性議員数、人口の表
+  if (ds.population)
+    out.set("population", {
+      population: ds.population,
+      chambers: ds.chambers.map((chamber) => ({
+        chamberId: chamber.id,
+        births: currentMemberships(ds, chamber.id, memberDate(chamber, refDate)).map((m) => {
+          const p = personById.get(m.personId);
+          return {
+            personId: m.personId,
+            birthDate: p?.birthDate.value ?? null,
+            // 準備中（#162）の人がいるあいだは割合を出さないので、印が外れたら更新日を進める
+            ...(p?.birthDate.pending ? { pending: true } : {}),
+          };
+        }),
+        women: currentFactions(ds, chamber.id).map((f) => f.womenCount ?? null),
+        ...dissolutionData(chamber),
+      })),
+    });
+
+  // 国会と内閣の組織図（決定事項69）：内閣・議長など・委員長と会長・政党の代表者。
+  // 出さないもの（ふつうの委員、役職を確かめた日）が変わっても、更新日は進めない
+  const shownRoles = ds.roles.filter(
+    (r) =>
+      r.from <= refDate &&
+      (r.to === null || refDate <= r.to) &&
+      (r.kind !== "committee" || isCommitteeChair(r.title)),
+  );
+  if (shownRoles.length > 0) {
+    const belongs = (personId: string) => {
+      // 在職が2つ以上ある人は、新しい在職（ページに出すのと同じ）
+      const m = ds.memberships
+        .filter((x) => x.personId === personId)
+        .sort((a, b) => (a.from < b.from ? 1 : -1))[0];
+      const chamber = m && chamberById.get(m.chamberId);
+      if (!m || !chamber) return null;
+      const factionId = affiliationAt(m, memberDate(chamber, refDate))?.factionId;
+      return {
+        chamberId: chamber.id,
+        serving: m.to === null || refDate <= m.to,
+        faction: ds.factions.find((f) => f.id === factionId)?.shortName ?? null,
+      };
+    };
+    out.set("organization", {
+      roles: shownRoles.map((r) => ({
+        kind: r.kind,
+        title: r.title,
+        orgId: r.orgId,
+        sourceId: r.sourceId,
+        personId: r.personId,
+        name: nameOf(r.personId),
+        ...belongs(r.personId),
+      })),
+      committees: ds.committees.map((c) => ({ id: c.id, name: c.name, kind: c.kind })),
+      parties: ds.parties.map((p) => ({ id: p.id, name: p.name, leader: p.leader })),
+      chambers: ds.chambers.map((c) => ({ id: c.id, name: c.name, ...dissolutionData(c) })),
+    });
+  }
+
   // 解散中の院（政党・都道府県のページと地図は、院をまたいで出すので、まとめて入れる）
   const dissolved = ds.chambers.flatMap((c) =>
     c.dissolution ? [{ chamberId: c.id, ...c.dissolution }] : [],
@@ -152,6 +233,15 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     out.set(`party:${party.id}`, {
       party,
       members,
+      // 政党交付金の欄（決定事項75）。資料の表にない党にも「載っていない」と出すので、年分が変われば更新日を進める
+      ...(ds.partySubsidies
+        ? {
+            subsidy: {
+              year: ds.partySubsidies.year,
+              row: ds.partySubsidies.parties.find((x) => x.partyId === party.id) ?? null,
+            },
+          }
+        : {}),
       ...changesData(changesOfParty(ds.changes, party.id)),
       ...(partyDissolved.length > 0 ? { dissolved: partyDissolved } : {}),
     });
@@ -175,7 +265,7 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
     const roles = ds.roles.filter((r) => r.personId === person.id);
     out.set(`member:${person.id}`, {
       person: hereditaryPending
-        ? { ...person, hereditary: unregisteredHereditary(person.gender.sourceId) }
+        ? { ...person, hereditary: unregisteredHereditary(person.birthDate.sourceId) }
         : person,
       // 「準備中」を外した日に、登録のない議員のページも「データなし」に変わるので、更新日を進める
       ...(hereditaryPending ? {} : { hereditaryShown: true }),
@@ -322,8 +412,17 @@ function partyPageData(
   const partyMemberships = ds.partyMemberships.filter((pm) => pm.personId === personId);
   const serving = memberships.some((m) => m.to === null);
   const listed = currentPartyMemberships(partyMemberships, personId).length > 0;
+  const unread = ds.parties.filter((p) => p.listUnread).map((p) => p.id);
   return {
     partyMemberships,
-    ...(serving && !listed ? { partyUnlisted: { parties: ds.parties.length } } : {}),
+    ...(serving && !listed
+      ? {
+          partyUnlisted: {
+            parties: ds.parties.length,
+            // 一覧を読めていない党（決定事項70）は、確かめた日を分けて書くので、付いた日と外れた日に更新日を進める
+            ...(unread.length > 0 ? { unread } : {}),
+          },
+        }
+      : {}),
   };
 }

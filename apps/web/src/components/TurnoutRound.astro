@@ -4,16 +4,20 @@ import type { ElectionTurnout } from "@gikai-lens/schema";
 import type { Citations } from "../lib/citations.ts";
 import { ds, get, resolveSource } from "../lib/data.ts";
 import { formatNumber } from "../lib/format.ts";
-import { preliminaryNote } from "../lib/preliminary.ts";
+import { preliminaryNote, preliminaryShort } from "../lib/preliminary.ts";
+import type { SectionShare as Share } from "../lib/section-share.ts";
 import { formatTurnout, turnoutKindLabel } from "../lib/turnout.ts";
 import Cite from "./Cite.astro";
+import PhoneFold from "./PhoneFold.astro";
+import SectionShare from "./SectionShare.astro";
 
 interface Props {
   electionName: string;
   turnout: ElectionTurnout;
+  share: Share | null;
   c: Citations;
 }
-const { electionName, turnout, c } = Astro.props;
+const { electionName, turnout, share, c } = Astro.props;
 const label = turnoutKindLabel(turnout);
 const prefName = new Map(ds.prefectures.map((p) => [p.code, p.name]));
 const { national } = turnout;
@@ -21,7 +25,10 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
 ---
 
 <section class="card" id="turnout" aria-labelledby="turnout-h">
-  <h2 id="turnout-h" class="card-title">投票率（{label}）<Cite c={c} sourceId={turnout.sourceId} /></h2>
+  <div class="card-head">
+    <h2 id="turnout-h" class="card-title">投票率（{label}）<Cite c={c} sourceId={turnout.sourceId} /></h2>
+    {share && <SectionShare share={share} />}
+  </div>
   <dl class="facts">
     <div>
       <dt class="sub small">全国の投票率</dt>
@@ -36,9 +43,11 @@ const preliminary = preliminaryNote("有権者数と投票者数", [resolveSourc
       <dd class="num">{formatNumber(national.electors)}人</dd>
     </div>
   </dl>
-  <p class="small sub note">
+  <PhoneFold label={preliminary ? `${preliminaryShort("人数", preliminary)}・投票率は計算した値` : "投票率は計算した値"}>
+<p class="small sub note">
     {preliminary}投票率は、投票者数÷当日の有権者数を計算し、小数第2位までに四捨五入しています。在外投票を含みます。比例代表の投票率は載せていません。
   </p>
+</PhoneFold>
   <details>
     <summary>都道府県ごとの投票率を見る</summary>
     <div class="table-wrap" tabindex="0" role="region" aria-label="都道府県ごとの投票率">

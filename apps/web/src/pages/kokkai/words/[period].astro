@@ -1,0 +1,14 @@
+---
+import WordsPage from "../../../components/WordsPage.astro";
+/** 国会で出た言葉：月ごとと、前の年のまとめ（決定事項78） */
+import { wordPages } from "../../../lib/words.ts";
+
+export function getStaticPaths() {
+  return wordPages.flatMap((page) =>
+    page.slug ? [{ params: { period: page.slug }, props: { page } }] : [],
+  );
+}
+const { page } = Astro.props;
+---
+
+<WordsPage page={page} />
