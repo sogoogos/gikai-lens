@@ -4,6 +4,7 @@ import { lastmodOf } from "../lib/data.ts";
 import { formatNumber } from "../lib/format.ts";
 import { wordShare } from "../lib/section-share.ts";
 import { urls } from "../lib/urls.ts";
+import { unreadMonthsText } from "../lib/word-years.ts";
 /**
  * 国会で出た言葉（決定事項78）：年のまとめと、月ごとのページ。
  * 言葉は取り込みの規則で選んだもので、順位は付けない（図は大きさ、一覧は五十音順）。だれが話したかは出さない
@@ -32,6 +33,7 @@ interface Props {
 }
 const { page } = Astro.props;
 const rows = wordRows(page);
+const unread = unreadMonthsText(page.year);
 const byCount = [...rows].sort((a, b) => b.speeches - a.speeches || (a.word < b.word ? -1 : 1));
 const c = new Citations().add(kokkaiWords?.sourceId);
 const siblings = wordPages.filter((p) => p.year === page.year);
@@ -93,7 +95,7 @@ const lead = page.month
           </li>
         ))}
       </ul>
-      <p class="small sub">棒は、{page.year.year}年1月から12月までの、月ごとの発言の数です。高さは、言葉ごとに、いちばん多い月に合わせています。会議の多い月は、数も多くなります。</p>
+      <p class="small sub">棒は、{page.year.year}年1月から12月までの、月ごとの発言の数です。高さは、言葉ごとに、いちばん多い月に合わせています。会議の多い月は、数も多くなります。{unread && `${unread}は、まだ会議録を数えていません。`}</p>
     </PhoneFold>
   </section>
 
@@ -231,7 +233,7 @@ const lead = page.month
     margin: 0 0 12px;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 0 24px;
   }
   .list li,
