@@ -21333,14 +21333,6 @@
     "licenseId": "prefecture"
   },
   {
-    "id": "src-pref-fund-report-2025-m255",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0303.pdf",
-    "title": "泉秀会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "prefecture"
-  },
-  {
     "id": "src-pref-fund-report-2025-m267",
     "url": "https://www.pref.aomori.lg.jp/soshiki/senkan/07_kokkaikenkei.html",
     "title": "津島淳後援会 収支報告書（令和7年分。令和8年12月10日一部訂正あり。「国会議員関係政治団体（再掲）」のページに掲載）",
@@ -21459,14 +21451,6 @@
     "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/2-r81127kokkai026.pdf",
     "title": "秀明会 収支報告書（令和7年分）",
     "publisher": "福岡県選挙管理委員会",
-    "retrievedAt": "2026-12-18",
-    "licenseId": "prefecture"
-  },
-  {
-    "id": "src-pref-fund-report-2025-m411",
-    "url": "https://www.pref.osaka.lg.jp/documents/141852/07cb0189.pdf",
-    "title": "未来予想図研究会 収支報告書（令和7年分）",
-    "publisher": "大阪府選挙管理委員会",
     "retrievedAt": "2026-12-18",
     "licenseId": "prefecture"
   },
@@ -27569,5 +27553,21 @@
       "contentSha256": "e2e63688bdb5b70c69628683d622cf4f12e8de3c12520e7dfd974c348c28ce87"
     },
     "licenseId": "party-site"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m255",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07se0303.pdf",
+    "title": "泉秀会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2027-01-01",
+    "licenseId": "prefecture"
+  },
+  {
+    "id": "src-pref-fund-report-2025-m411",
+    "url": "https://www.pref.osaka.lg.jp/documents/141852/07cb0189.pdf",
+    "title": "未来予想図研究会 収支報告書（令和7年分）",
+    "publisher": "大阪府選挙管理委員会",
+    "retrievedAt": "2027-01-01",
+    "licenseId": "prefecture"
   }
 ]
