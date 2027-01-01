@@ -6,10 +6,12 @@ import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import EntityPage from "../../../../components/EntityPage.astro";
 /**
  * 政治資金の全体のまとめ（決定事項48）：いまの議員の資金管理団体の収支を、項目ごとに合計する。
- * 議員の名前・議員ごとの金額・順位・平均・党派ごとの合計は出さない
+ * 議員の名前・議員ごとの金額・順位・党派ごとの合計は出さない。
+ * 団体ごとの金額の広がり（決定事項84）は、名前を出さずに、金額の段ごとの団体の数だけを見せる
  */
 import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundBalance from "../../../../components/FundBalance.astro";
+import FundsSpread from "../../../../components/FundsSpread.astro";
 import FundTotalsTable from "../../../../components/FundTotalsTable.astro";
 import GlossaryLinks from "../../../../components/GlossaryLinks.astro";
 import PhoneFold from "../../../../components/PhoneFold.astro";
@@ -21,6 +23,7 @@ import {
   ds,
   fundsCtx,
   fundsOverviewOf,
+  fundsSpreadOf,
   get,
   lastmodOf,
   resolveSource,
@@ -50,13 +53,24 @@ const assembly = get(assemblyById, chamber.assemblyId);
 const o = fundsOverviewOf(chamber);
 if (!o) throw new Error(`${chamber.id}: 政治資金のまとめがない`);
 const yearLabel = fundsYearLabel(o.year);
+const spread = fundsSpreadOf(chamber);
 const s = o.totals.summary;
 const excluded = excludedRows(o.excluded);
 // 名簿の時点（「令和8年3月31日」）。議員のページの「データなし」の説明と同じく、いつの名簿かを書く
 const rosterDate = fundsCtx.orgListSourceId
   ? rosterAsOf(resolveSource(fundsCtx.orgListSourceId).title)
   : null;
-const c = new Citations().add(fundsCtx.orgListSourceId);
+const c = new Citations().add(fundsCtx.orgListSourceId, spread?.rosterSourceId);
+// 平均がまん中より高くない年分では、その説明を出さない
+const skewed =
+  spread &&
+  [spread.own, spread.related].every((g) => [g.income, g.spent].every((x) => x.mean > x.median));
+const missing = spread
+  ? [
+      { label: "資金管理団体", count: spread.own.missing },
+      { label: "支部・後援会など", count: spread.related.missing },
+    ].filter((x) => x.count > 0)
+  : [];
 const who = `${dissolutionOf(chamber) ? "解散したときの" : "いまの"}${chamber.name}議員`;
 const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.name ?? code;
 ---
@@ -100,6 +114,26 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
     <h2 id="balance-h" class="card-title">1年の収支（{formatNumber(o.included)}団体の合計）</h2>
     <FundBalance summary={s} />
   </section>
+
+  {
+    spread && (
+      <section class="card" aria-labelledby="spread-h">
+        <h2 id="spread-h" class="card-title">団体ごとの金額の広がり</h2>
+        <p class="small lead">1つの点が1つの団体です。上の段ほど金額が大きく、数字は団体の数です。</p>
+        <FundsSpread spread={spread} />
+        <p class="small">団体ごとの金額で、議員ごとの合計ではありません。支部や後援会が2つ以上ある議員もいます<Cite c={c} sourceId={spread.rosterSourceId} />。金額の大きさは、評価を表すものではありません。</p>
+        <FoldedNotes label="この図について">
+          <li>「まん中の団体」は、金額の順に並べたときに、ちょうど中央に来る団体の金額です（団体の数が偶数なら、中央の2つの平均）。{skewed && "平均は、金額の大きい団体があるため、まん中より高くなります（表の終わりに書いています）。"}</li>
+          <li>「入ったお金」は本年の収入で、前年からの繰越は含みません。「使ったお金」は支出の総額です。</li>
+          <li>資金管理団体から支部への寄附のように、団体どうしで動いたお金は、両方の団体の金額に入っています。</li>
+          {missing.length > 0 && (
+            <li>数値を載せられていない団体（{missing.map((x) => `${x.label}${formatNumber(x.count)}団体`).join("、")}）は、図に入っていません。報告書が見つかっていない、読み取った金額が正しいかをまだ確かめられていないなどのためです。</li>
+          )}
+          <li>複数の議員が関係することのある政策研究団体は、入れていません。</li>
+        </FoldedNotes>
+      </section>
+    )
+  }
 
   <section class="card" aria-labelledby="income-h">
     <h2 id="income-h" class="card-title">収入の内訳（本年の収入 {formatYen(s.incomeThisYear)}）</h2>
@@ -191,6 +225,9 @@ const prefName = (code: string) => ds.prefectures.find((p) => p.code === code)?.
 </EntityPage>
 
 <style>
+  .lead {
+    margin: 0 0 12px;
+  }
   .read {
     margin: 0;
   }

@@ -1,0 +1,231 @@
+---
+/**
+ * 団体ごとの金額の広がり（決定事項84）：1点が1団体。左に資金管理団体、右に政党の支部・後援会などを、金額の段ごとに並べる。
+ * 議員の名前・順位は出さず、点も押せない。点は1色で、多い・少ないを色分けしない（編集原則2）。図と同じ数を、下の表でも読める
+ */
+import type { FundsSpread } from "@gikai-lens/core";
+import { formatNumber } from "../lib/format.ts";
+import { aboutYen, fitStack, type SpreadSize, spreadDots, spreadRows } from "../lib/funds.ts";
+
+interface Props {
+  spread: FundsSpread;
+}
+const { spread } = Astro.props;
+const { own, related } = spread;
+const kinds = [
+  { key: "income", label: "入ったお金", own: own.income, related: related.income },
+  { key: "spent", label: "使ったお金", own: own.spent, related: related.spent },
+] as const;
+// 段の高さは、2つの図で同じにする（切り替えたときに、点の多さを見比べられるように）
+const most = Math.max(
+  ...kinds.flatMap((k) => spreadRows(k.own, k.related).flatMap((r) => [r.own, r.related])),
+);
+const size = (s: Omit<SpreadSize, "stack">, min: number): SpreadSize => ({
+  ...s,
+  stack: fitStack(most, s, min),
+});
+const sizes = [
+  { kind: "phone", s: size({ w: 324, pitch: 3.9, label: 84, font: 11.5 }, 9) },
+  { kind: "wide", s: size({ w: 900, pitch: 7.8, label: 124, font: 14 }, 7) },
+];
+const GAP = 5;
+const HEAD = 4;
+---
+
+<div class="spread">
+  <fieldset class="kinds">
+    <legend class="visually-hidden">図に出す金額</legend>
+    {kinds.map((k, i) => (
+      <label>
+        <input type="radio" name="spread-kind" value={k.key} checked={i === 0} />
+        <span>{k.label}</span>
+      </label>
+    ))}
+  </fieldset>
+  {
+    kinds.map((k) => {
+      const rows = spreadRows(k.own, k.related);
+      return (
+        <div class:list={["view", k.key]}>
+          <dl class="heads">
+            <div>
+              <dt>資金管理団体<span class="small sub">議員1人に1つ</span></dt>
+              <dd><span class="small sub">まん中の団体</span><strong class="num">{aboutYen(k.own.median)}</strong></dd>
+            </div>
+            <div>
+              <dt>政党の支部・後援会など<span class="small sub">2つ以上の議員もいる</span></dt>
+              <dd><span class="small sub">まん中の団体</span><strong class="num">{aboutYen(k.related.median)}</strong></dd>
+            </div>
+          </dl>
+          {sizes.map(({ kind, s }) => {
+            const h = s.pitch * s.stack;
+            return (
+              <svg class={kind} viewBox={`0 0 ${s.w} ${HEAD + rows.length * (h + GAP)}`} aria-hidden="true" focusable="false">
+                {rows.map((r, i) => {
+                  const y = HEAD + i * (h + GAP);
+                  const mid = y + h / 2 + s.font * 0.36;
+                  const end = (n: number) => Math.ceil(n / s.stack) * s.pitch + s.label / 2 + 5;
+                  return (
+                    <g>
+                      <text x={s.w / 2} y={mid} text-anchor="middle" font-size={s.font}>{r.label}</text>
+                      <path
+                        d={[
+                          ...spreadDots(r.own, "left", s),
+                          ...spreadDots(r.related, "right", s),
+                        ]
+                          .map((p) => `M${p.x.toFixed(1)} ${(y + p.y + s.pitch / 2).toFixed(1)}h0`)
+                          .join("")}
+                        stroke-width={s.pitch * 0.78}
+                      />
+                      {r.own > 0 && <text class="n" x={s.w / 2 - end(r.own)} y={mid} text-anchor="end" font-size={s.font}>{formatNumber(r.own)}</text>}
+                      {r.related > 0 && <text class="n" x={s.w / 2 + end(r.related)} y={mid} font-size={s.font}>{formatNumber(r.related)}</text>}
+                    </g>
+                  );
+                })}
+              </svg>
+            );
+          })}
+          <details class="table">
+            <summary class="small">同じ数を表で見る</summary>
+            <table class="data">
+              <thead>
+                <tr><th scope="col">{k.label}</th><th scope="col" class="num">資金管理団体</th><th scope="col" class="num">支部・後援会など</th></tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr><th scope="row">{r.label}</th><td class="num">{formatNumber(r.own)}</td><td class="num">{formatNumber(r.related)}</td></tr>
+                ))}
+                <tr><th scope="row">まん中の団体</th><td class="num">{aboutYen(k.own.median)}</td><td class="num">{aboutYen(k.related.median)}</td></tr>
+                <tr><th scope="row">平均</th><td class="num">{aboutYen(k.own.mean)}</td><td class="num">{aboutYen(k.related.mean)}</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      );
+    })
+  }
+</div>
+
+<style>
+  .kinds {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+  }
+  .kinds label {
+    position: relative;
+    display: inline-flex;
+  }
+  .kinds input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .kinds span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border-strong, var(--border));
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .kinds input:checked + span {
+    color: #fff;
+    background: var(--link);
+    border-color: var(--link);
+  }
+  .kinds input:focus-visible + span {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .spread:has(input[value="income"]:checked) .view.spent,
+  .spread:has(input[value="spent"]:checked) .view.income {
+    display: none;
+  }
+  .table {
+    margin-top: 8px;
+  }
+  .table summary {
+    padding: 11px 0;
+    min-height: 44px;
+    color: var(--link);
+    cursor: pointer;
+  }
+  .table table {
+    margin-bottom: 14px;
+  }
+  .table .num {
+    text-align: right;
+  }
+  .heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 8px;
+  }
+  /* 狭い画面で片方の名前が2行になっても、金額の高さをそろえる */
+  .heads > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .heads > div:first-child {
+    text-align: right;
+  }
+  .heads dt {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .heads span {
+    display: block;
+    font-weight: 400;
+  }
+  .heads dd {
+    margin: 6px 0 0;
+  }
+  .heads strong {
+    font-size: 18px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  path {
+    stroke: #589a82;
+    stroke-linecap: round;
+  }
+  text {
+    fill: var(--text);
+  }
+  .n {
+    fill: var(--text-sub);
+  }
+  svg.wide {
+    display: none;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (min-width: 800px) {
+    svg.phone {
+      display: none;
+    }
+    svg.wide {
+      display: block;
+    }
+    .heads {
+      gap: 140px;
+      max-width: 900px;
+      margin: 0 auto 12px;
+    }
+    .heads strong {
+      font-size: 24px;
+    }
+  }
+</style>
