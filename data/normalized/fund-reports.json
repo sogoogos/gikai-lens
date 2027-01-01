@@ -10180,8 +10180,29 @@
     "year": 2025,
     "status": "mismatch",
     "sourceId": "src-pref-fund-report-2025-m255",
-    "note": "総括表（その2・その13）のページがほかにもある（7、12）",
-    "checkedOn": "2026-12-18"
+    "pdf": {
+      "sha256": "997a18f1ef18baab0e6ceed928d2dd775e41c07d969345c55dc7f13220506e3e",
+      "pages": 19,
+      "read": {
+        "summary": 2,
+        "expenditure": 4,
+        "income": [],
+        "incomeBands": []
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.incomeThisYear",
+      "summary.expenditureTotal",
+      "donations.individual",
+      "donations.subtotal",
+      "donations.total",
+      "political.other",
+      "political.subtotal",
+      "expenditureTotal"
+    ],
+    "note": "合わない式：本年の収入 = 党費 + 寄附 + (3)〜(6)",
+    "checkedOn": "2027-01-01"
   },
   {
     "id": "fund-report-2025-fund-org-m256",
@@ -20308,10 +20329,77 @@
     "orgId": "fund-org-m411",
     "personId": "m411",
     "year": 2025,
-    "status": "mismatch",
+    "status": "ok",
     "sourceId": "src-pref-fund-report-2025-m411",
-    "note": "総括表（その2・その13）のページがほかにもある（6）",
-    "checkedOn": "2026-12-18"
+    "pdf": {
+      "sha256": "2c265a614bba962f8057ce9af8c3b31646bdfb0cf344760be41ec62b465f7a10",
+      "pages": 28,
+      "read": {
+        "summary": 2,
+        "expenditure": 16,
+        "income": [
+          7
+        ],
+        "incomeBands": [
+          7
+        ]
+      }
+    },
+    "values": {
+      "summary": {
+        "incomeTotal": 54874546,
+        "carriedFromLastYear": 50276844,
+        "incomeThisYear": 4597702,
+        "expenditureTotal": 3825782,
+        "carriedToNextYear": 51048764
+      },
+      "income": {
+        "membershipFees": 0,
+        "donations": {
+          "individual": 4570000,
+          "corporate": 0,
+          "politicalOrg": 0,
+          "subtotal": 4570000,
+          "partyAnonymous": 0,
+          "total": 4570000
+        },
+        "business": 0,
+        "loans": 0,
+        "grants": 0,
+        "other": 27702
+      },
+      "expenditure": {
+        "ordinary": {
+          "personnel": 1291600,
+          "utilities": 0,
+          "supplies": 19957,
+          "office": 1497508,
+          "subtotal": 2809065
+        },
+        "political": {
+          "organization": 949397,
+          "election": 0,
+          "business": {
+            "total": 67320,
+            "publication": 0,
+            "advertising": 67320,
+            "fundraisingParty": 0,
+            "other": 0
+          },
+          "research": 0,
+          "donationsGrants": 0,
+          "other": 0,
+          "subtotal": 1016717
+        },
+        "total": 3825782
+      }
+    },
+    "corrections": [
+      "summary.incomeTotal",
+      "summary.carriedFromLastYear",
+      "summary.carriedToNextYear"
+    ],
+    "checkedOn": "2027-01-01"
   },
   {
     "id": "fund-report-2025-fund-org-m412",
