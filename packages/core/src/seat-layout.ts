@@ -6,6 +6,8 @@
  * 3. 全席を角度順（左→右）に並べる
  * 4. 左から順にグループ（会派）へ割り当てる
  *
+ * 半数ずつ選ぶ議会の図では、行を外側と内側の2つの輪に分ける（layoutRings）。
+ *
  * 座標は外周半径1の単位系。中心 (0,0)、x は左が負、y は上が正（0〜1）。
  */
 
@@ -67,6 +69,17 @@ export function layoutHemicycle(total: number, options: LayoutOptions = {}): Hem
   const radii = Array.from({ length: rows }, (_, i) =>
     rows === 1 ? (innerRadius + 1) / 2 : innerRadius + ((1 - innerRadius) * i) / (rows - 1),
   );
+  const { seats, arcGap } = placeRows(total, radii);
+
+  // 隣の席と重ならない半径
+  const radialGap = rows === 1 ? 1 - innerRadius : (1 - innerRadius) / (rows - 1);
+  const seatRadius = 0.42 * Math.min(radialGap, arcGap);
+
+  return { seats, seatRadius, rows, innerRadius };
+}
+
+/** 行（半径の並び）に席を配り、左から角度の順に並べる。arcGap は同じ行の隣の席との間隔のうち、いちばん狭いもの */
+function placeRows(total: number, radii: number[]): { seats: SeatPosition[]; arcGap: number } {
   const perRow = apportion(total, radii);
 
   const raw: Omit<SeatPosition, "index">[] = [];
@@ -82,15 +95,57 @@ export function layoutHemicycle(total: number, options: LayoutOptions = {}): Hem
   raw.sort((a, b) => b.angle - a.angle || a.row - b.row);
   const seats = raw.map((s, index) => ({ index, ...s }));
 
-  // 隣の席と重ならない半径
-  const radialGap = rows === 1 ? 1 - innerRadius : (1 - innerRadius) / (rows - 1);
   let arcGap = Number.POSITIVE_INFINITY;
   perRow.forEach((n, row) => {
     if (n > 1) arcGap = Math.min(arcGap, chord(radii[row] ?? 1, Math.PI / (n - 1)));
   });
-  const seatRadius = 0.42 * Math.min(radialGap, arcGap);
+  return { seats, arcGap };
+}
 
-  return { seats, seatRadius, rows, innerRadius };
+export type RingsLayout = {
+  outer: SeatPosition[];
+  inner: SeatPosition[];
+  /** 席（円）の半径 */
+  seatRadius: number;
+};
+
+/** 2つの輪のあいだに空ける幅（行の間隔に対する比） */
+const RING_GAP = 0.9;
+
+/**
+ * 外側と内側の2つの輪に分けた半円。半数ずつ選ぶ議会で、今回の当選者を外側、前の回の当選者を内側に置く。
+ * 行の数は1つの半円のときと同じにし、席の大きさがそろうように、行の長さの比が人数の比に最も近い所で分ける。
+ */
+export function layoutRings(
+  outer: number,
+  inner: number,
+  options: LayoutOptions = {},
+): RingsLayout {
+  for (const n of [outer, inner])
+    if (!Number.isInteger(n) || n < 0) throw new Error(`席数が不正: ${n}`);
+  const rows = Math.max(2, options.rows ?? defaultRows(outer + inner));
+  const innerRadius = options.innerRadius ?? 0.36;
+  const step = (1 - innerRadius) / (rows - 1 + RING_GAP);
+  const split = (k: number) => ({
+    outer: Array.from({ length: k }, (_, i) => 1 - (k - 1 - i) * step),
+    inner: Array.from({ length: rows - k }, (_, i) => innerRadius + i * step),
+  });
+  const sum = (radii: number[]) => radii.reduce((s, r) => s + r, 0);
+  const share = outer + inner === 0 ? 0.5 : outer / (outer + inner);
+  const off = (k: number) => {
+    const { outer: o, inner: i } = split(k);
+    return Math.abs(sum(o) / (sum(o) + sum(i)) - share);
+  };
+  let best = 1;
+  for (let k = 2; k < rows; k++) if (off(k) < off(best)) best = k;
+  const radii = split(best);
+  const a = placeRows(outer, radii.outer);
+  const b = placeRows(inner, radii.inner);
+  return {
+    outer: a.seats,
+    inner: b.seats,
+    seatRadius: 0.42 * Math.min(step, a.arcGap, b.arcGap),
+  };
 }
 
 function chord(r: number, theta: number): number {

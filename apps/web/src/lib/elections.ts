@@ -19,7 +19,7 @@ import type {
   ElectionPartyResult,
 } from "@gikai-lens/schema";
 import { ds } from "./data.ts";
-import type { SeatBlock } from "./election-seats.ts";
+import type { SeatBlock, SeatRings } from "./election-seats.ts";
 
 /** 区分の表示名と、表の列の順 */
 const KIND_LABEL: [DistrictKind, string][] = [
@@ -178,34 +178,99 @@ export function partiesAcross(views: ElectionView[]): string[] {
   return [...totals].sort(([a, x], [b, y]) => y - x || compareKana(a, b)).map(([p]) => p);
 }
 
-/** 当選者の議席図に並べる、党派ごとの人数と色（当選者の多い順） */
-export function electedBlocks(view: ElectionView): SeatBlock[] {
-  return view.rows.flatMap((r): SeatBlock[] => {
-    const n = r.elected?.total ?? 0;
-    return n > 0 ? [[n, r.colorToken]] : [];
-  });
-}
-
 /**
  * 当選者の議席図を回ごとに並べられるか。総選挙は全部の議席を選ぶので、当選者がそのまま議場の全体になる。
- * 通常選挙は半数だけなので、議席図にしない（#29）
+ * 通常選挙は半数だけを選ぶので、前の回の当選者と合わせて並べる（決定事項87）。2つの混ざった院は並べない
  */
 export function hasTimeline(chamber: Chamber): boolean {
   const elections = electionsOf(chamber);
-  return elections.length > 1 && elections.every((e) => e.kind === "general");
+  if (elections.length < 2) return false;
+  return elections.every((e) => e.kind === "general") || electsHalves(chamber);
 }
 
-/** 回ごとの、選挙の年と当選者の議席図の並び（古い順）。議席図にしない院は空 */
-export function timelineOf(chamber: Chamber): { year: string; blocks: SeatBlock[] }[] {
+/** 半数ずつ選ぶ院か（結果のある選挙が、どれも通常選挙） */
+export function electsHalves(chamber: Chamber): boolean {
+  const elections = electionsOf(chamber);
+  return elections.length > 1 && elections.every((e) => e.kind === "regular");
+}
+
+/** 議席図の、1つの選挙の当選者 */
+export interface TimelineGroup {
+  /** 選挙の名前（「第51回衆議院議員総選挙」） */
+  name: string;
+  /** 執行の日 */
+  date: string;
+  total: number;
+  /** 当選者の多い順 */
+  parties: { party: string; n: number; color: ColorToken }[];
+  /** 当選人数の表の出典 */
+  sourceId: string | null;
+}
+
+/** 議席図の1回分。groups は、総選挙なら1つ、通常選挙なら「その回・前の回」の2つ */
+export interface TimelineRound {
+  name: string;
+  date: string;
+  /** 結果のページのない古い回は null */
+  election: Election | null;
+  total: number;
+  groups: [TimelineGroup] | [now: TimelineGroup, before: TimelineGroup];
+}
+
+/** 回次が1つ違いか（「第26回…」の次が「第27回…」）。回次の分からない名前は、続いているとみなさない */
+export function isNextRound(before: string, now: string): boolean {
+  const [a, b] = [before, now].map((name) => Number(/第(\d+)回/.exec(name)?.[1] ?? Number.NaN));
+  return a !== undefined && b !== undefined && b - a === 1;
+}
+
+/** 当選者の議席図に並べる回（古い順）。議席図にしない院は空 */
+export function timelineRounds(chamber: Chamber): TimelineRound[] {
   if (!hasTimeline(chamber)) return [];
+  const elections = electionsOf(chamber);
+  const groups = elections.map((e): TimelineGroup => {
+    const view = electionView(chamber, e);
+    return {
+      name: e.name,
+      date: e.date,
+      total: view.total.total,
+      parties: view.rows.flatMap((r) => {
+        const n = r.elected?.total ?? 0;
+        return n > 0 ? [{ party: r.party, n, color: r.colorToken }] : [];
+      }),
+      sourceId: resultsOf(e).find((r) => r.elected.value)?.elected.sourceId ?? null,
+    };
+  });
+  const halves = electsHalves(chamber);
+  const past = halves ? null : pastRoundsOf(chamber);
   return [
-    ...(pastRoundsOf(chamber)?.rounds ?? []).map((r) => ({
-      year: r.date.slice(0, 4),
-      blocks: r.parties.map((p): SeatBlock => [p.seats, p.colorToken]),
-    })),
-    ...electionsOf(chamber).map((e) => ({
-      year: e.date.slice(0, 4),
-      blocks: electedBlocks(electionView(chamber, e)),
-    })),
+    ...(past?.rounds ?? []).map((r): TimelineRound => {
+      const parties = r.parties.map((p) => ({ party: p.party, n: p.seats, color: p.colorToken }));
+      const { name, date, total } = r;
+      const sourceId = past?.sourceId ?? null;
+      return {
+        name,
+        date,
+        election: null,
+        total,
+        groups: [{ name, date, total, parties, sourceId }],
+      };
+    }),
+    ...elections.flatMap((election, i): TimelineRound[] => {
+      const [now, before] = [groups[i], groups[i - 1]];
+      const { name, date } = election;
+      if (!now) return [];
+      // 間の回のデータがないと、「前の回」ではない選挙の当選者を内側に置いてしまう。続いている回だけを並べる
+      if (halves && !(before && isNextRound(before.name, name))) return [];
+      return halves && before
+        ? [{ name, date, election, total: now.total + before.total, groups: [now, before] }]
+        : [{ name, date, election, total: now.total, groups: [now] }];
+    }),
   ];
+}
+
+/** 議席図に置くまとまり（配置に使う、党派ごとの人数と色だけ） */
+export function ringsOf(round: TimelineRound): SeatRings {
+  const blocks = (g: TimelineGroup) => g.parties.map((p): SeatBlock => [p.n, p.color]);
+  const [now, before] = round.groups;
+  return before ? [blocks(now), blocks(before)] : [blocks(now)];
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apportion, assignSeats, layoutHemicycle } from "../src/seat-layout.ts";
+import { apportion, assignSeats, layoutHemicycle, layoutRings } from "../src/seat-layout.ts";
 
 describe("apportion", () => {
   it("合計が必ず total になる", () => {
@@ -7,6 +7,50 @@ describe("apportion", () => {
       const counts = apportion(total, [0.38, 0.5, 0.7, 0.9, 1]);
       expect(counts.reduce((s, c) => s + c, 0)).toBe(total);
     }
+  });
+});
+
+describe("layoutRings（半数ずつ選ぶ議会の2つの輪）", () => {
+  it.each([
+    [124, 124],
+    [121, 121],
+    [124, 121],
+    [25, 25],
+    [3, 2],
+    [1, 0],
+    [0, 5],
+  ])("人数のとおりに置き、席は重ならず、外側の輪は内側より外にある（%i人と%i人）", (a, b) => {
+    const { outer, inner, seatRadius } = layoutRings(a, b);
+    expect([outer.length, inner.length]).toEqual([a, b]);
+    const all = [...outer, ...inner];
+    for (const [i, p] of all.entries())
+      for (const q of all.slice(i + 1))
+        expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThan(seatRadius * 2);
+    const far = (s: { x: number; y: number }) => Math.hypot(s.x, s.y);
+    if (a > 0 && b > 0)
+      // 輪のあいだは、席1つ分より広く空ける（2つの輪に見えるように）
+      expect(Math.min(...outer.map(far)) - Math.max(...inner.map(far))).toBeGreaterThan(
+        seatRadius * 4,
+      );
+    for (const ring of [outer, inner])
+      for (const [i, s] of ring.entries())
+        if (i > 0) expect(s.angle).toBeLessThanOrEqual(ring[i - 1]?.angle ?? 9);
+  });
+
+  it.each([
+    [124, 124, 3, 5],
+    [40, 208, 1, 7],
+    [208, 40, 6, 2],
+  ])("行は、人数の比に近い所で分ける（%i人と%i人で、外側%i行・内側%i行）", (a, b, o, i) => {
+    const rowsIn = (seats: { x: number; y: number }[]) =>
+      new Set(seats.map((s) => Math.hypot(s.x, s.y).toFixed(6))).size;
+    const { outer, inner } = layoutRings(a, b);
+    expect([rowsIn(outer), rowsIn(inner)]).toEqual([o, i]);
+  });
+
+  it("席の数が不正なら止める", () => {
+    expect(() => layoutRings(-1, 3)).toThrow("席数が不正");
+    expect(() => layoutRings(1.5, 3)).toThrow("席数が不正");
   });
 });
 

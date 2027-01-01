@@ -13,8 +13,10 @@ interface Props {
   parties: string[];
   /** 同時に行われた補欠選挙の当選者がいる回を含むか */
   concurrent: boolean;
+  /** 議席の移り変わりの図のあるページか（図だけは、前の回の当選者も合わせている） */
+  withTimeline?: boolean;
 }
-const { chamber, parties, concurrent } = Astro.props;
+const { chamber, parties, concurrent, withTimeline = false } = Astro.props;
 const isSangiin = chamber.id === "kokkai-sangiin";
 const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(label));
 ---
@@ -30,7 +32,7 @@ const terms = Object.entries(LABEL_NOTES).filter(([label]) => parties.includes(l
     {
       isSangiin && (
         <li>
-          参議院は3年ごとに定数の半数を選びます。ここでの人数は各回の当選者の数で、参議院全体の議席の構成ではありません。
+          参議院は3年ごとに定数の半数を選びます。{withTimeline ? "棒と表の人数は" : "ここでの人数は"}各回の当選者の数で、参議院全体の議席の構成ではありません。
         </li>
       )
     }
