@@ -21,12 +21,14 @@ interface Props {
   share?: boolean;
   /** 共有用の画像（なければ共通の画像） */
   ogImage?: string;
+  /** 共有用の画像に書いた、見出しの下の行（見出しの下の文と違うとき） */
+  imageLine?: string;
 }
-const { heading, lead, searchKeys = [], ...base } = Astro.props;
+const { heading, lead, searchKeys = [], imageLine = lead, ...base } = Astro.props;
 // 検索の題名の索引：題名は見出し、説明は見出しの下の文
 // ページごとの共有用の画像の説明（見出しと、その下の短い1行。文のときは見出しだけ）
 const imageAlt = base.ogImage
-  ? [heading, lead && lead.length <= 30 && !lead.includes("。") ? lead : ""]
+  ? [heading, imageLine && imageLine.length <= 30 && !imageLine.includes("。") ? imageLine : ""]
       .filter((x) => x !== "")
       .join("、")
   : undefined;

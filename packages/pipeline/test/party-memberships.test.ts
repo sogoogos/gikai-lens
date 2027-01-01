@@ -1,4 +1,4 @@
-import { checkIntegrity, partyListedNote } from "@gikai-lens/core";
+import { checkIntegrity, partyListedNote, partyMovedNote } from "@gikai-lens/core";
 import {
   type CuratedPartyList,
   type Faction,
@@ -943,13 +943,104 @@ describe("政党の所属の取り込み（取得・準備中・失敗）", () =
     expect(open(r)).toEqual(open(prev));
   });
 
-  it("読めない党の人が、ほかの党の一覧に載るか、議員でなくなれば、注意に出す。議員でなくなった人の党の役職は残さない", async () => {
-    const prev = await run([party("a", [ichiro]), party("b", [])], null);
+  it("読めない党の人が、ほかの党の一覧に新しく載ったら、読めない党の所属を、その一覧を確かめた日で終わらせる（決定事項83）", async () => {
+    const prev = await run([party("a", [ichiro, hanako]), party("b", [])], null);
+    expect(prev.roles.map((r) => `${r.orgId} ${r.personId}`)).toEqual(["party-a m1"]);
     const moved = await run([party("a", null), party("b", [ichiro])], prev);
-    expect(open(moved)).toEqual(["party-a m1", "party-b m1"]);
-    expect(moved.notes.join("\n")).toMatch(
-      /A党の一覧（今回は読めず、前回のまま。取得日 [\d-]+）と、ほかの党の一覧の両方に載るようになった議員がいる：架空 一郎（B党）。A党のページを見て、いまの所属を確かめる/,
+    // 移っていない人は、前回のまま残す
+    expect(open(moved)).toEqual(["party-a m2", "party-b m1"]);
+    const joined = moved.partyMemberships.find((pm) => pm.partyId === "party-b");
+    const before = prev.partyMemberships.find((pm) => pm.personId === "m1");
+    expect(moved.partyMemberships.filter((pm) => pm.to !== null)).toEqual([
+      {
+        ...before,
+        to: joined?.from,
+        sourceId: joined?.sourceId,
+        note: partyMovedNote("A党の所属国会議員の一覧", "B党の所属国会議員の一覧"),
+      },
+    ]);
+    // 代表者だった人の、読めない党の役職は残さない（代表者の欄の氏名は、前に読めたまま）
+    expect(moved.roles.filter((r) => r.orgId === "party-a")).toEqual([]);
+    expect(moved.parties[0]?.leader).toEqual(prev.parties[0]?.leader);
+    expect(moved.notes.join("\n")).toContain(
+      "A党の一覧は今回読めなかったが、前回まで載っていた架空 一郎がB党の一覧に新しく載ったので、A党の所属を終わらせた",
     );
+    // 次の晩も読めなくても、終わったまま。同じ注意は出さない
+    const next = await run([party("a", null), party("b", [ichiro])], moved);
+    expect(next.partyMemberships).toEqual(moved.partyMemberships);
+    expect(next.notes.join("\n")).not.toContain("所属を終わらせた");
+    // 前と同じ中身でまた読めて、まだ載っていれば、ずっと載っていたとみて、終わらせた記録を元に戻す（重ねない）
+    const again = await run([party("a", [ichiro, hanako]), party("b", [ichiro])], next);
+    expect(again.partyMemberships.filter((pm) => pm.partyId === "party-a")).toEqual(
+      prev.partyMemberships.filter((pm) => pm.partyId === "party-a"),
+    );
+    expect(open(again).sort()).toEqual(["party-a m1", "party-a m2", "party-b m1"]);
+    expect(again.roles.filter((r) => r.orgId === "party-a")).toEqual(
+      prev.roles.filter((r) => r.orgId === "party-a"),
+    );
+    expect(again.notes.join("\n")).toContain("終わらせていた所属を元に戻した");
+  });
+
+  it("中身の変わった一覧で、終わらせた人がまた載っていれば、その日から新しい記録にする（決定事項83）", async () => {
+    const prev = await run([party("a", [ichiro, hanako]), party("b", [])], null);
+    const moved = await run([party("a", null), party("b", [ichiro])], prev);
+    const back = (r: typeof moved, to: string) => ({
+      ...r,
+      partyMemberships: r.partyMemberships.map((pm) =>
+        pm.to === null ? pm : { ...pm, from: "2026-01-01", to },
+      ),
+    });
+    const again = await run(
+      [party("a", [ichiro]), party("b", [ichiro])],
+      back(moved, "2026-01-02"),
+    );
+    const own = again.partyMemberships.filter(
+      (pm) => pm.partyId === "party-a" && pm.personId === "m1",
+    );
+    expect(own.map((pm) => pm.to)).toEqual(["2026-01-02", null]);
+    expect((own[1]?.from ?? "") > "2026-01-02").toBe(true);
+  });
+
+  it("2つの党の両方に載っている議員がほかにいれば、新しく載った人の所属を終わらせず、注意だけ出す（決定事項83）", async () => {
+    const prev = await run([party("a", [ichiro, hanako]), party("b", [hanako])], null);
+    const r = await run([party("a", null), party("b", [hanako, ichiro])], prev);
+    expect(open(r).sort()).toEqual(["party-a m1", "party-a m2", "party-b m1", "party-b m2"]);
+    const text = r.notes.join("\n");
+    expect(text).not.toContain("所属を終わらせた");
+    expect(text).toContain("両方に載るようになった議員がいる：架空 一郎（B党）");
+  });
+
+  it("同じ晩に2つの党へ新しく載ったら、両方の党の名前を知らせる。読めない党の一覧のほうが新しければ終わらせない", async () => {
+    const prev = await run([party("a", [ichiro]), party("b", []), party("c", [])], null);
+    const two = [party("a", null), party("b", [ichiro]), party("c", [ichiro])];
+    const r = await run(two, prev);
+    expect(open(r)).toEqual(["party-b m1", "party-c m1"]);
+    expect(r.notes.join("\n")).toContain("B党とC党の一覧に新しく載ったので、A党の所属を終わらせた");
+    const later = await run(two, {
+      ...prev,
+      sources: prev.sources.map((s) =>
+        s.id === "src-party-a" ? { ...s, retrievedAt: "2999-01-01" } : s,
+      ),
+    });
+    expect(open(later)).toEqual(["party-a m1", "party-b m1", "party-c m1"]);
+    expect(later.notes.join("\n")).not.toContain("所属を終わらせた");
+  });
+
+  it("前回から両方の党の一覧に載っている人は、片方が読めなくなっても、どちらの所属も終わらせない", async () => {
+    const prev = await run([party("a", [ichiro]), party("b", [ichiro])], null);
+    expect(open(prev)).toEqual(["party-a m1", "party-b m1"]);
+    const r = await run([party("a", null), party("b", [ichiro])], prev);
+    expect(open(r)).toEqual(["party-a m1", "party-b m1"]);
+    // 両方とも読めなければ、どちらかに移ったとはみない
+    const none = await run([party("a", null), party("b", null), party("c", [hanako])], {
+      ...prev,
+      parties: [...prev.parties, { ...prev.parties[0], id: "party-c" } as Party],
+    });
+    expect(open(none)).toEqual(["party-a m1", "party-b m1", "party-c m2"]);
+  });
+
+  it("読めない党の人が議員でなくなれば、注意に出す。その人の党の役職は残さない", async () => {
+    const prev = await run([party("a", [ichiro]), party("b", [])], null);
     const left = await run([party("a", null), party("b", [])], prev, {
       memberships: MEMBERSHIPS.map((m) => (m.personId === "m1" ? { ...m, to: "2099-12-31" } : m)),
     });

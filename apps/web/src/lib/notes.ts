@@ -17,14 +17,18 @@ export function confirmedBy(note: string | undefined): string | null {
 /**
  * 政党の一覧から消えた所属（決定事項33）の、始まりと終わりを確かめた資料。
  * 「入党した日ではなく、A党の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、
- * A党の所属国会議員の一覧に載っていないことを確かめた日」→ 始まり・終わりとも「A党の所属国会議員の一覧」
+ * A党の所属国会議員の一覧に載っていないことを確かめた日」→ 始まり・終わりとも「A党の所属国会議員の一覧」。
+ * 一覧を読めない党の所属を、ほかの党の一覧に載ったので終わらせたとき（決定事項83）は「…B党の所属国会議員の一覧に載ったことを
+ * 確かめた日」→ 終わりは「B党の所属国会議員の一覧」で、moved が true
  */
-export function listedPeriodBy(note: string | undefined): { from: string; to: string } | null {
+export function listedPeriodBy(
+  note: string | undefined,
+): { from: string; to: string; moved: boolean } | null {
   const m =
-    /^入党した日ではなく、(.+)で確かめた日。終わりの日は、離党した日ではなく、(.+)に載っていないことを確かめた日$/.exec(
+    /^入党した日ではなく、(.+)で確かめた日。終わりの日は、離党した日ではなく、(.+)に(載っていない|載った)ことを確かめた日$/.exec(
       note ?? "",
     );
-  return m?.[1] && m[2] ? { from: m[1], to: m[2] } : null;
+  return m?.[1] && m[2] ? { from: m[1], to: m[2], moved: m[3] === "載った" } : null;
 }
 
 /**
