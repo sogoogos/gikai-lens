@@ -247,7 +247,8 @@ export function diffReport(
   );
 
   // 郵便番号（都道府県ごとの件数と例）
-  const name = new Map(next.districts.map((d) => [d.id, d.name]));
+  // 区割りの改定でなくなった区の名前は、前回のデータにだけある
+  const name = new Map([...p.districts, ...next.districts].map((d) => [d.id, d.name]));
   const rows = (d: DiffInput) =>
     d.postal.flatMap((t) => t.areas.map((a) => ({ ...a, prefCode: t.prefCode })));
   const pd = keyedDiff(

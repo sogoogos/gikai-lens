@@ -141,20 +141,33 @@ describe("差分", () => {
     if (!one || !two) throw new Error("区がない");
     const many = Array.from({ length: 40 }, (_, i) => `町${i}`);
     const rows = (ids: (town: string) => string[]) =>
-      postal([...many, "本町", "東町"].map((town) => ["0000001", town, ids(town)]));
+      postal(
+        [...many, "本町", "東町"].map((town) => [
+          "0000001",
+          town,
+          [...ids(town), "shugiin-block-a"],
+        ]),
+      );
     const md = diffReport(
       data({ postal: rows((t) => (t === "本町" || t === "東町" ? [one] : [one, two])) }),
-      data({ postal: rows((t) => (t === "本町" ? [two] : t === "東町" ? [one, two] : [one])) }),
+      data({ postal: rows((t) => (t === "本町" ? [two] : t === "東町" ? [two, one] : [two])) }),
     );
     expect(md).toContain("別の1つの区に変わった町域が1件あります");
     expect(md).toContain("- 〒000-0001 見本市 本町：架空県第1区 → 架空県第2区");
     expect(md.indexOf("見本市 本町：")).toBeLessThan(md.indexOf("| 都道府県コード |"));
     expect(md).toContain("複数から1つに決まったもの 40件、1つから複数になったもの 1件");
 
+    // 改定でなくなった区も、ID でなく名前で出す
+    const gone = diffReport(
+      data({ postal: rows(() => [one]) }),
+      data({ districts: [district(two, "架空県第2区")], postal: rows(() => [two]) }),
+    );
+    expect(gone).toContain("- 〒000-0001 見本市 町0：架空県第1区 → 架空県第2区");
+
     // 候補が決まっただけのときと、小選挙区でない区だけが変わったときは、確かめてほしいと書かない
     const settled = diffReport(
       data({ postal: rows(() => [one, two]) }),
-      data({ postal: rows(() => [one]) }),
+      data({ postal: rows(() => [two]) }),
     );
     expect(settled).not.toContain("別の1つの区に変わった");
     const block = diffReport(
