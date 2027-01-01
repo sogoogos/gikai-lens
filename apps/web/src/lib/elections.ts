@@ -217,19 +217,26 @@ export interface TimelineRound {
   groups: [TimelineGroup] | [now: TimelineGroup, before: TimelineGroup];
 }
 
-/** 回次が1つ違いか（「第26回…」の次が「第27回…」）。回次の分からない名前は、続いているとみなさない */
-export function isNextRound(before: string, now: string): boolean {
-  const [a, b] = [before, now].map((name) => Number(/第(\d+)回/.exec(name)?.[1] ?? Number.NaN));
-  return a !== undefined && b !== undefined && b - a === 1;
+/**
+ * 半数ずつ選ぶ選挙を、「その回・前の回」の組にする（古い順に渡す）。回次が1つ違いのものだけを組にする。
+ * 間の回のデータがないとき、「前の回」ではない選挙の当選者を内側の輪に置かないため。回次の分からない名前も組にしない
+ */
+export function halfPairs<T extends { name: string }>(rounds: readonly T[]): [now: T, before: T][] {
+  const number = (r: T) => Number(/第(\d+)回/.exec(r.name)?.[1] ?? Number.NaN);
+  return rounds.flatMap((now, i): [T, T][] => {
+    const before = rounds[i - 1];
+    return before && number(now) - number(before) === 1 ? [[now, before]] : [];
+  });
 }
 
 /** 当選者の議席図に並べる回（古い順）。議席図にしない院は空 */
 export function timelineRounds(chamber: Chamber): TimelineRound[] {
   if (!hasTimeline(chamber)) return [];
   const elections = electionsOf(chamber);
-  const groups = elections.map((e): TimelineGroup => {
+  const own = elections.map((e): TimelineGroup & { election: Election } => {
     const view = electionView(chamber, e);
     return {
+      election: e,
       name: e.name,
       date: e.date,
       total: view.total.total,
@@ -255,16 +262,25 @@ export function timelineRounds(chamber: Chamber): TimelineRound[] {
         groups: [{ name, date, total, parties, sourceId }],
       };
     }),
-    ...elections.flatMap((election, i): TimelineRound[] => {
-      const [now, before] = [groups[i], groups[i - 1]];
-      const { name, date } = election;
-      if (!now) return [];
-      // 間の回のデータがないと、「前の回」ではない選挙の当選者を内側に置いてしまう。続いている回だけを並べる
-      if (halves && !(before && isNextRound(before.name, name))) return [];
-      return halves && before
-        ? [{ name, date, election, total: now.total + before.total, groups: [now, before] }]
-        : [{ name, date, election, total: now.total, groups: [now] }];
-    }),
+    ...(halves
+      ? halfPairs(own).map(
+          ([now, before]): TimelineRound => ({
+            name: now.name,
+            date: now.date,
+            election: now.election,
+            total: now.total + before.total,
+            groups: [now, before],
+          }),
+        )
+      : own.map(
+          (now): TimelineRound => ({
+            name: now.name,
+            date: now.date,
+            election: now.election,
+            total: now.total,
+            groups: [now],
+          }),
+        )),
   ];
 }
 

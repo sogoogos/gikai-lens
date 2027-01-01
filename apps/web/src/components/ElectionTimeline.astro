@@ -181,7 +181,7 @@ const rowsOf = ([now, before]: readonly [TimelineGroup, TimelineGroup]) => {
 
 <script>
   import { applyPick, pickedOf } from "../lib/color-pick.ts";
-  import { ringSeats, type SeatRings } from "../lib/election-seats.ts";
+  import { carriesOver, ringSeats, type SeatRings } from "../lib/election-seats.ts";
 
   /** 再生のときに、1つの回を出しておく時間 */
   const PLAY_MS = 1600;
@@ -220,6 +220,7 @@ const rowsOf = ([now, before]: readonly [TimelineGroup, TimelineGroup]) => {
       moving = [];
       const [old, now] = [rounds[from], rounds[to]];
       if (!old?.rings[1] || !now?.rings[1] || Math.abs(to - from) !== 1) return;
+      if (!(to > from ? carriesOver(old.rings, now.rings) : carriesOver(now.rings, old.rings))) return;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const [oldSeats, seats] = [ringSeats(old.rings), ringSeats(now.rings)];
       const [oldOuter, outer] = [sizeOf(from), sizeOf(to)];

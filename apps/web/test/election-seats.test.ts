@@ -1,7 +1,12 @@
 /** 選挙の当選者の議席図（時間スライダー。#29）。サンプルデータ（架空）で確かめる */
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { electionSeats, ringSeats, type SeatBlock } from "../src/lib/election-seats.ts";
+import {
+  carriesOver,
+  electionSeats,
+  ringSeats,
+  type SeatBlock,
+} from "../src/lib/election-seats.ts";
 import { VIEW } from "../src/lib/seat-view.ts";
 
 let data: typeof import("../src/lib/data.ts");
@@ -57,11 +62,34 @@ describe("選挙の当選者の議席図", () => {
     }
   });
 
-  it("前の回は、回次が1つ違いのときだけ。間が抜けているときと、回次の分からない名前は、前の回とみなさない", () => {
-    expect(elections.isNextRound("第26回の選挙", "第27回の選挙")).toBe(true);
-    expect(elections.isNextRound("第25回の選挙", "第27回の選挙")).toBe(false);
-    expect(elections.isNextRound("第27回の選挙", "第26回の選挙")).toBe(false);
-    expect(elections.isNextRound("選挙", "第1回の選挙")).toBe(false);
+  it("前の回と組にするのは、回次が1つ違いのときだけ。間が抜けた回と、回次の分からない名前は組にしない", () => {
+    const names = [
+      "第1回の選挙",
+      "第2回の選挙",
+      "第4回の選挙",
+      "第5回の選挙",
+      "選挙",
+      "第6回の選挙",
+    ];
+    const pairs = elections.halfPairs(names.map((name) => ({ name })));
+    expect(pairs.map(([now, before]) => [now.name, before.name])).toEqual([
+      ["第2回の選挙", "第1回の選挙"],
+      ["第5回の選挙", "第4回の選挙"],
+    ]);
+  });
+
+  it("席を動かすのは、古い回の外側の輪が、そのまま新しい回の内側の輪になるときだけ", () => {
+    const a: SeatBlock[] = [
+      [3, "c1"],
+      [2, "c2"],
+    ];
+    const b: SeatBlock[] = [
+      [3, "c1"],
+      [1, "c2"],
+    ];
+    expect(carriesOver([a, b], [b, a])).toBe(true);
+    expect(carriesOver([a, b], [a, b])).toBe(false);
+    expect(carriesOver([a], [b])).toBe(false);
   });
 
   it("2つの輪の席は、外側・内側の順に並び、党派の番号は外側から続く。どの席も図に収まる", () => {
