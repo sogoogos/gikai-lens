@@ -205,7 +205,13 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
         ...belongs(r.personId),
       })),
       committees: ds.committees.map((c) => ({ id: c.id, name: c.name, kind: c.kind })),
-      parties: ds.parties.map((p) => ({ id: p.id, name: p.name, leader: p.leader })),
+      parties: ds.parties.map((p) => ({
+        id: p.id,
+        name: p.name,
+        leader: p.leader,
+        // 一覧か代表者のページを読めていない党（決定事項70）には、代表者の行に断りを添える
+        ...(p.listUnread ? { unread: true } : {}),
+      })),
       chambers: ds.chambers.map((c) => ({ id: c.id, name: c.name, ...dissolutionData(c) })),
     });
   }

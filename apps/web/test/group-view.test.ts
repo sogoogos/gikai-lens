@@ -1,5 +1,6 @@
 /** 政党・会派のページと共有用の画像に書く人数。サンプルデータ（架空）で確かめる */
 import { fileURLToPath } from "node:url";
+import { partyListName, partyMovedNote } from "@gikai-lens/core";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 let data: typeof import("../src/lib/data.ts");
@@ -45,6 +46,27 @@ describe("政党・会派の人数", () => {
         ...party.memberListSourceIds.map((id) => data.resolveSource(id).retrievedAt),
       ];
       expect(all, party.name).toContain(view.partyListDate(party));
+    }
+  });
+
+  it("一覧を読めないあいだに、ほかの党の一覧に載った人を外した党は、画像に人数を書かない（決定事項83）", () => {
+    const party = data.ds.parties[0];
+    if (!party) throw new Error("政党がない");
+    const before = data.ds.partyMemberships;
+    const unread = { ...party, listUnread: true as const };
+    expect(view.partyCountUnconfirmed(unread)).toBe(false);
+    const pm = before.find((x) => x.partyId === party.id && x.to === null);
+    if (!pm) throw new Error("所属がない");
+    const note = partyMovedNote(partyListName(party.name), partyListName("乙党"));
+    data.ds.partyMemberships = before.map((x) => (x === pm ? { ...x, to: "2999-01-01", note } : x));
+    try {
+      expect(view.partyCountUnconfirmed(unread)).toBe(true);
+      expect(view.partyCountLine(unread)).toBe("国会議員の一覧");
+      // また読めた党は、一覧の人数なので書く
+      expect(view.partyCountUnconfirmed(party)).toBe(false);
+      expect(view.partyCountLine(party)).toMatch(/^国会議員 \d+人/);
+    } finally {
+      data.ds.partyMemberships = before;
     }
   });
 

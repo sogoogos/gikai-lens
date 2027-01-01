@@ -235,6 +235,7 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
                           <span class="chair">
                             <span class="sub label">{leader.title}</span>
                             {person ? <OrgPerson personId={person.id} /> : leader.name}
+                            {party.listUnread && <span class="sub label">（前に読み取れたときの内容）</span>}
                           </span>
                         ) : (
                           <span class="small sub">{NO_DATA}</span>
