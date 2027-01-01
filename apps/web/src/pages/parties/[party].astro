@@ -16,7 +16,12 @@ import {
 import { Citations } from "../../lib/citations.ts";
 import { dissolutionOf, ds, lastmodOf, partyLeaderPerson } from "../../lib/data.ts";
 import { NO_DATA } from "../../lib/format.ts";
-import { partyGroupName, partyMembers } from "../../lib/group-view.ts";
+import {
+  partyCountLine,
+  partyCountUnconfirmed,
+  partyGroupName,
+  partyMembers,
+} from "../../lib/group-view.ts";
 import { formatThousands, subsidyOf, subsidyYearLabel } from "../../lib/party-subsidies.ts";
 import { urls } from "../../lib/urls.ts";
 
@@ -30,9 +35,12 @@ const { party } = Astro.props as { party: Party };
 const byChamber = partyMembers(party);
 const total = byChamber.reduce((s, x) => s + x.members.length, 0);
 const anyDissolved = byChamber.some((x) => dissolutionOf(x.chamber) !== null);
-const lead = anyDissolved
+// 一覧を読めないあいだに、ほかの党の一覧に載った人を外した党：人数は断りを添えて書き、題名・説明文には書かない
+const unconfirmed = partyCountUnconfirmed(party);
+const count = anyDissolved
   ? byChamber.map((x) => `${partyGroupName(x.chamber)} ${x.members.length}人`).join("・")
   : `国会議員 ${total}人`;
+const lead = unconfirmed ? `${count}（いま一覧を読み取れていません）` : count;
 const subsidy = subsidyOf(party);
 const leader = party.leader.value;
 const leaderPerson = partyLeaderPerson(party);
@@ -47,9 +55,9 @@ const c = new Citations().add(
 
 <EntityPage
   share
-  title={anyDissolved ? `${party.name}の国会議員（解散したときの衆議院議員を含む）｜議会レンズ` : `${party.name}の国会議員（${total}人）｜議会レンズ`}
+  title={anyDissolved ? `${party.name}の国会議員（解散したときの衆議院議員を含む）｜議会レンズ` : unconfirmed ? `${party.name}の国会議員｜議会レンズ` : `${party.name}の国会議員（${total}人）｜議会レンズ`}
   cardTitle={anyDissolved ? undefined : `${party.name}の国会議員`}
-  description={anyDissolved ? `${party.name}に所属する議員の一覧（院ごと。${lead}）。` : `${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
+  description={unconfirmed ? `${party.name}に所属する${anyDissolved ? "" : "国会"}議員の一覧（院ごと）。党の公式サイトの一覧は、いま読み取れていません。` : anyDissolved ? `${party.name}に所属する議員の一覧（院ごと。${lead}）。` : `${party.name}に所属する国会議員${total}人の一覧（院ごと）。`}
   breadcrumbs={[
     { name: "トップ", href: "/" },
     { name: "政党", href: urls.parties() },
@@ -58,6 +66,8 @@ const c = new Citations().add(
   heading={party.name}
   lead={lead}
   ogImage={urls.ogParty(party)}
+  imageLine={unconfirmed ? partyCountLine(party) : lead}
+  noindex={total === 0}
   updatedAt={lastmodOf(`party:${party.id}`)}
   searchable
   searchKeys={[party.shortName]}
@@ -117,7 +127,7 @@ const c = new Citations().add(
       {
         party.listUnread && (
           <p class="sub small">
-            この党の一覧か代表者のページは、いま夜間の自動の取り込みで読み取れていません。前に読み取れたときの内容を載せています（その日は出典の取得日）。その後の変更は、読み取れるようになるまで反映されません。
+            この党の一覧か代表者のページは、いま夜間の自動の取り込みで読み取れていません。前に読み取れたときの内容を載せています（その日は出典の取得日）。その後の変更は、ほかの党の一覧に新しく載った議員を外すほかは、読み取れるようになるまで反映されません。
           </p>
         )
       }

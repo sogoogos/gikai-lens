@@ -13,6 +13,19 @@ export function partyListedNote(listName: string, ended: boolean): string {
   }`;
 }
 
+/**
+ * 一覧を読めない党（決定事項70）の所属を、ほかの党の一覧に新しく載ったので終わらせたときの注記（決定事項83）。
+ * movedTo は、載ったほうの一覧の名前。読めない党の一覧に載っていないことは確かめていないので、そうは書かない
+ */
+export function partyMovedNote(listName: string, movedTo: string): string {
+  return `入党した日ではなく、${listName}で確かめた日。終わりの日は、離党した日ではなく、${movedTo}に載ったことを確かめた日`;
+}
+
+/** partyMovedNote の注記か（ほかの党の一覧に載ったので終わらせた所属。決定事項83） */
+export function isPartyMovedNote(note: string | undefined): boolean {
+  return /に載ったことを確かめた日$/.test(note ?? "");
+}
+
 /** 政党の所属国会議員の一覧の名前（注記と出典の題に使う） */
 export function partyListName(partyName: string): string {
   return `${partyName}の所属国会議員の一覧`;

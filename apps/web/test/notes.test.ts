@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { partyListedNote, partyListName } from "@gikai-lens/core";
+import { partyListedNote, partyListName, partyMovedNote } from "@gikai-lens/core";
 import { describe, expect, it } from "vitest";
 import { formatDate } from "../src/lib/format.ts";
 import {
@@ -82,7 +82,19 @@ describe("政党の一覧で確かめた所属の注記（決定事項33）", ()
     expect(listedPeriodBy(partyListedNote(list, true))).toEqual({
       from: "A党の所属国会議員の一覧",
       to: "A党の所属国会議員の一覧",
+      moved: false,
     });
+  });
+
+  it("ほかの党の一覧に載ったので終わらせた所属は、載ったほうの一覧の名前を返す（決定事項83）", () => {
+    const note = partyMovedNote(list, partyListName("B党"));
+    expect(listedPeriodBy(note)).toEqual({
+      from: "A党の所属国会議員の一覧",
+      to: "B党の所属国会議員の一覧",
+      moved: true,
+    });
+    expect(confirmedBy(note)).toBeNull();
+    expect(note).not.toContain("載っていない");
   });
 
   it("終わった所属の注記は、始まりの日だけの注記として読まない。いまの所属の注記は期間として読まない", () => {

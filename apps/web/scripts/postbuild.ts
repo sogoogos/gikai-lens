@@ -42,8 +42,14 @@ const { ratio } = await import("@gikai-lens/core");
 const { urls } = await import("../src/lib/urls.ts");
 const { formatDate, formatNumber } = await import("../src/lib/format.ts");
 const { fundsYearLabel } = await import("../src/lib/funds.ts");
-const { factionHasImage, factionMembers, factionMembersWord, partyCountLine, partyListDate } =
-  await import("../src/lib/group-view.ts");
+const {
+  factionHasImage,
+  factionMembers,
+  factionMembersWord,
+  partyCountLine,
+  partyCountUnconfirmed,
+  partyListDate,
+} = await import("../src/lib/group-view.ts");
 const { memberLabel, shownAffiliation } = await import("../src/lib/member-status.ts");
 const { toSearchEntry } = await import("../src/lib/search-titles.ts");
 const { searchEntryFromHtml } = await import("../src/lib/search-entry-html.ts");
@@ -792,7 +798,11 @@ for (const chamber of data.chambers) {
         nameSize,
         lines: partyLines[i] ?? [],
         lineSize,
-        note: listDate ? ["党の公式サイトの一覧から", `${formatDate(listDate)}取得`] : null,
+        note: partyCountUnconfirmed(party)
+          ? ["党の公式サイトの一覧を、", "いまは読み取れていません"]
+          : listDate
+            ? ["党の公式サイトの一覧から", `${formatDate(listDate)}取得`]
+            : null,
       }),
     });
   }

@@ -355,6 +355,9 @@ export function recordChanges(
       const ended = next.partyMemberships
         .filter((pm) => pm.partyId === p.id && pm.personId === id && pm.to !== null)
         .sort((x, y) => ((x.to ?? "") < (y.to ?? "") ? 1 : -1))[0];
+      // 一覧を読めない党の所属を、ほかの党の一覧に載ったので終わらせた人（決定事項83）。この党の一覧に載っていないことは
+      // 確かめていないので「載らなくなった」と書かない（ほかの党の一覧に載ったことは、その党の変更に出る）
+      if (ended && p.listUnread && !p.memberListSourceIds.includes(ended.sourceId)) continue;
       push(id, ended?.sourceId ?? was.get(id)?.sourceId ?? "", "delisted");
     }
 

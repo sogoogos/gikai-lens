@@ -1,6 +1,7 @@
 /**
  * 政党・会派のページと、その共有用の画像（scripts/postbuild.ts）で同じ計算を使うもの。
  */
+import { isPartyMovedNote } from "@gikai-lens/core";
 import type { Chamber, Faction, Membership, Party } from "@gikai-lens/schema";
 import {
   byKana,
@@ -48,8 +49,25 @@ export const factionMembers = (faction: Faction): Membership[] =>
 export const factionMembersWord = (faction: Faction): string =>
   dissolutionOf(get(chamberById, faction.chamberId)) ? "解散したときの所属議員" : "所属議員";
 
+/**
+ * 人数が、どの日の一覧の人数でもない党か：一覧を読めないあいだ（決定事項70）に、ほかの党の一覧に載った人を外した党
+ * （決定事項83）。断りを添えられない所（共有用の画像・題名・説明文）には、人数を書かない
+ */
+export function partyCountUnconfirmed(party: Party): boolean {
+  if (!party.listUnread) return false;
+  const readOn = party.memberListSourceIds.map((id) => resolveSource(id).retrievedAt).sort()[0];
+  return ds.partyMemberships.some(
+    (pm) =>
+      pm.partyId === party.id &&
+      pm.to !== null &&
+      pm.to >= (readOn ?? "") &&
+      isPartyMovedNote(pm.note),
+  );
+}
+
 /** 政党の画像に書く、議員の数の行 */
 export function partyCountLine(party: Party): string {
+  if (partyCountUnconfirmed(party)) return "国会議員の一覧";
   const groups = partyMembers(party);
   if (groups.some((x) => dissolutionOf(x.chamber)))
     return groups.map((x) => `${partyGroupName(x.chamber)} ${x.members.length}人`).join("・");

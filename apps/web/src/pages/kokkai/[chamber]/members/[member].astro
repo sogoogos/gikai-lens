@@ -1,8 +1,14 @@
 ---
-import { electedInLabels, evaluateLens, lensValuePending } from "@gikai-lens/core";
+import {
+  electedInLabels,
+  evaluateLens,
+  isPartyMovedNote,
+  lensValuePending,
+} from "@gikai-lens/core";
 import type { CandidateResult, ElectedVia, PartyMembership, Person } from "@gikai-lens/schema";
 import type { GetStaticPaths } from "astro";
 import Cite from "../../../../components/Cite.astro";
+import CiteList from "../../../../components/CiteList.astro";
 import DissolutionNotice from "../../../../components/DissolutionNotice.astro";
 import FoldedNotes from "../../../../components/FoldedNotes.astro";
 import FundsCard from "../../../../components/FundsCard.astro";
@@ -89,6 +95,11 @@ const faction = affiliation ? (factionById.get(affiliation.factionId) ?? null) :
 // 政党への所属（政党の一覧で確かめたもの。決定事項33）。元議員は在職の最後の日の所属
 const partyRows = partiesOf(person.id, current ? null : (membership.to ?? refDate));
 const partyHistory = partyHistoryOf(person.id);
+/** 政党の所属の出典。ほかの党の一覧に載ったので終わらせた所属（決定事項83）は、前に載っていた党の一覧も示す */
+const partySourceIds = (pm: PartyMembership): string[] => [
+  ...(isPartyMovedNote(pm.note) ? (partyById.get(pm.partyId)?.memberListSourceIds ?? []) : []),
+  pm.sourceId,
+];
 /** 元議員のときに、所属に添える言葉 */
 const whenServing = current ? "" : "（在職当時）";
 // 院の解散中は、解散したときの議員のページ。題名と見出しは「前衆議院議員」にし、断り書きを出す（決定事項47②）
@@ -186,7 +197,7 @@ const c = new Citations()
       m.end?.sourceId,
     ]),
   )
-  .add(...(partyDataPending ? [] : partyHistory.map((pm) => pm.sourceId)))
+  .add(...(partyDataPending ? [] : partyHistory.flatMap(partySourceIds)))
   .addFrom(person.birthDate)
   .addFrom(person.career)
   .addFrom(person.exBureaucrat)
@@ -247,7 +258,7 @@ const partyNote = (pm: PartyMembership): string | null => {
     );
   const listed = listedPeriodBy(pm.note);
   return listed
-    ? `${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に載っていないことを確認。入党・離党の日ではありません`
+    ? `${formatDate(pm.from)}に${withFormattedDates(listed.from, formatDate)}で確認、${formatDate(pm.to)}に${listed.moved ? `${withFormattedDates(listed.to, formatDate)}に載ったこと` : "載っていないこと"}を確認。入党・離党の日ではありません`
     : pm.note
       ? withFormattedDates(pm.note, formatDate)
       : null;
@@ -550,7 +561,7 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
                   <a href={urls.party(p)}>{p.name}</a>
                   {whenServing}
                   {partyNote(pm) && <span class="sub small wide-only">（{partyNote(pm)}）</span>}
-                  <Cite c={c} sourceId={pm.sourceId} />
+                  <CiteList c={c} sourceIds={partySourceIds(pm)} />
                 </>
               ))
             ) : current && partyListCheck ? (
@@ -706,7 +717,7 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
                         : `${formatDate(pm.from)}〜${pm.to ? formatDate(pm.to) : "現在"}：`}
                       {p?.name ?? NO_DATA}
                       {note && `（${note}）`}
-                      <Cite c={c} sourceId={pm.sourceId} />
+                      <CiteList c={c} sourceIds={partySourceIds(pm)} />
                     </li>
                   );
                 })}

@@ -232,9 +232,10 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
                       <a class="name" href={urls.party(party)}>{party.name}</a>
                       <span class="who">
                         {leader ? (
-                          <span class="chair">
+                          <span class="chair leader">
                             <span class="sub label">{leader.title}</span>
                             {person ? <OrgPerson personId={person.id} /> : leader.name}
+                            {party.listUnread && <span class="sub label before">（前に読み取れたときの内容）</span>}
                           </span>
                         ) : (
                           <span class="small sub">{NO_DATA}</span>
@@ -340,6 +341,13 @@ const wide = (m: AnyMinistry) => m.minister.length + m.vice.length + m.parliamen
     flex-wrap: wrap;
     align-items: center;
     column-gap: 8px;
+  }
+  .leader {
+    justify-content: flex-end;
+  }
+  /* 幅が足りず次の行に回ったとき、下の線とくっつかないようにする */
+  .before {
+    padding: 4px 0;
   }
   @media (min-width: 600px) {
     .grid {

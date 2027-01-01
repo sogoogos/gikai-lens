@@ -4539,9 +4539,9 @@
     "personId": "m463",
     "partyId": "party-chudo",
     "from": "2026-12-20",
-    "to": null,
-    "sourceId": "src-party-chudo",
-    "note": "入党した日ではなく、中道改革連合の所属国会議員の一覧で確かめた日"
+    "to": "2026-12-31",
+    "sourceId": "src-party-rikken-shugiin",
+    "note": "入党した日ではなく、中道改革連合の所属国会議員の一覧で確かめた日。終わりの日は、離党した日ではなく、立憲民主党の所属国会議員の一覧に載ったことを確かめた日"
   },
   {
     "personId": "m111",
