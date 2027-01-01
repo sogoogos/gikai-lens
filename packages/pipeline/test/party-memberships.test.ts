@@ -1195,6 +1195,67 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     expect(r.fallback).not.toContain("取得してはいけない");
   });
 
+  it("読めない党の人が、登録した一覧に新しく載っても、読めない党の所属は終わらせず、注意に出す（決定事項83）", async () => {
+    const auto = (name: string, members: ListedMember[] | null): PartySite => ({
+      ...site,
+      id: `party-${name}`,
+      slug: name,
+      name: `${name}党`,
+      host: "example.com",
+      minIntervalMs: 0,
+      terms: { status: "none" },
+      read: async (get) => {
+        const url = `https://example.com/${name}`;
+        await get(url);
+        if (members === null) throw new Error("読めない");
+        return [{ url, house: null, rawUrl: url, members }];
+      },
+      leader: {
+        label: "党役員",
+        read: async (get) => {
+          const url = `https://example.com/${name}-leader`;
+          await get(url);
+          return { url, rawUrl: url, title: "代表", name: "党外 太郎", kana: null };
+        },
+      },
+    });
+    const [, san] = reg().pages;
+    const before = reg({
+      pages: san ? [{ house: "衆議院", count: 0, members: [] }, san] : [],
+      checkedAt: "2026-12-18",
+    });
+    const prev = (
+      await run([before], {
+        sites: [byHandSite, auto("auto", [listed("見本 花子", null, "衆議院")]), auto("other", [])],
+      })
+    ).r;
+    expect(prev.fallback).toBeNull();
+    const { r } = await run([reg()], {
+      sites: [byHandSite, auto("auto", null), auto("other", [])],
+      // 中身が変わらない一覧の取得日は、読めていても前のまま。登録を見た日のほうが後でも、移った日とは決められない
+      prev: {
+        ...prev,
+        sources: prev.sources.map((x) =>
+          x.id === "src-party-auto" ? { ...x, retrievedAt: "2026-12-10" } : x,
+        ),
+        partyMemberships: prev.partyMemberships.map((pm) =>
+          pm.partyId === "party-auto" ? { ...pm, from: "2026-12-10" } : pm,
+        ),
+      },
+    });
+    expect(
+      r.partyMemberships.filter((pm) => pm.personId === "m2").map((pm) => [pm.partyId, pm.to]),
+    ).toEqual([
+      ["party-a", null],
+      ["party-auto", null],
+    ]);
+    const text = r.notes.join("\n");
+    expect(text).not.toContain("所属を終わらせた");
+    expect(text).toContain(
+      "両方に載るようになった議員がいる：見本 花子（A党）。auto党のページを見て",
+    );
+  });
+
   it("登録に誤りがあれば、ほかの党が読めていても、どの党も前回のままにする（「読めなかった党」の印は付けない）", async () => {
     const auto = (members: ListedMember[]): PartySite => ({
       ...site,

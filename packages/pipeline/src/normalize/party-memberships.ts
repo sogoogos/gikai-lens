@@ -566,14 +566,17 @@ export function buildPartyLists(input: PartyListsInput): PartyListsBuilt {
   // なった人として、下の注意に出る）：
   // - 前回から両方に載っている人（両方の党が載せている）
   // - 前回、その2つの党の両方に載っている議員がほかにいる（両方に載ることがある党の組）
-  // - 読めない党の一覧を確かめた日のほうが後（移った先が、運営者が前に見て登録した一覧のとき）
+  // - 移った先が、運営者が見て登録する党（決定事項44。見た日が、読めない党の一覧をまだ読めていた日より前のことがある）
+  // - 読めない党の一覧を確かめた日のほうが後
   const openBefore = new Set(openPrev.map((pm) => `${pm.partyId} ${pm.personId}`));
   const unreadIds = new Set(input.lists.filter((l) => "unread" in l).map((l) => l.site.id));
+  const byHandIds = new Set(input.lists.filter((l) => l.site.byHand).map((l) => l.site.id));
   const partyName = new Map(parties.map((p) => [p.id, p.name]));
   const newlyListed = partyMemberships.filter(
     (pm) =>
       pm.to === null &&
       !unreadIds.has(pm.partyId) &&
+      !byHandIds.has(pm.partyId) &&
       !openBefore.has(`${pm.partyId} ${pm.personId}`),
   );
   const sharesMembers = (a: string, b: string) =>
