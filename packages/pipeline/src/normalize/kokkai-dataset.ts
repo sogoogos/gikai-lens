@@ -140,7 +140,13 @@ export function sameContent(a: Source, b: Source): boolean {
 export function manifestDescription(args: {
   /** ほかの国会議員関係政治団体を議員ページに出しているか（決定事項52） */
   relatedFundsShown?: boolean;
-  elections?: Partial<Pick<Dataset, "candidateResults" | "electionTurnout">>;
+  elections?: Partial<Pick<Dataset, "elections" | "candidateResults" | "electionTurnout">>;
+  /** 年に1回ほど運営者が取り込むもの（人口・有権者の数・昔の総選挙・政党交付金）と、国会で出た言葉 */
+  population?: Population | undefined;
+  electors?: Electors | undefined;
+  pastElections?: PastElections | undefined;
+  partySubsidies?: PartySubsidies | undefined;
+  kokkaiWords?: KokkaiWords | undefined;
   members?: {
     memberships: Membership[];
     speechStats?: SpeechStats[];
@@ -157,15 +163,28 @@ export function manifestDescription(args: {
   const roles = "役職（議長・副議長、委員会の役職、内閣の役職）";
   // 政党の役職は、党の代表者だけを載せる（決定事項29・33）
   const hasPartyLeaders = (m?.parties ?? []).some((p) => p.leader.value !== null);
+  const chamberOfElection = new Map(
+    (args.elections?.elections ?? []).map((e) => [e.id, e.chamberId] as const),
+  );
+  const hasCandidates = (chamberId: string) =>
+    (args.elections?.candidateResults ?? []).some(
+      (r) => chamberOfElection.get(r.electionId) === chamberId,
+    );
+  const pastYears = (args.pastElections?.rounds ?? []).map((r) => r.date.slice(0, 4)).sort();
   const items = [
     "国会の院・都道府県・選挙区・郵便番号",
     "選挙の党派別の結果",
     ...((args.elections?.electionTurnout ?? []).length > 0 ? ["選挙の投票率のもとの数"] : []),
-    ...((args.elections?.candidateResults ?? []).length > 0
-      ? ["衆議院議員総選挙の候補者ごとの結果"]
+    ...(hasCandidates(CHAMBER_IDS.shugiin) ? ["衆議院議員総選挙の候補者ごとの結果"] : []),
+    ...(hasCandidates(CHAMBER_IDS.sangiin) ? ["参議院議員通常選挙の候補者ごとの結果"] : []),
+    ...(pastYears.length > 0
+      ? [`${pastYears[0]}〜${pastYears.at(-1)}年の総選挙の党派別の当選者数`]
       : []),
+    ...(args.electors ? ["選挙区ごとの有権者の数"] : []),
+    ...(args.population ? ["日本の人口（年齢・男女別）"] : []),
     ...(m ? [`${hasSangiin ? "衆議院・参議院" : "衆議院"}の議員・会派・委員会・${roles}`] : []),
     ...((m?.speechStats ?? []).length > 0 ? ["国会での発言件数"] : []),
+    ...(args.kokkaiWords ? ["国会会議録に出た言葉と発言の数"] : []),
     ...((m?.politicalOrganizations ?? []).length > 0 ? ["議員の資金管理団体"] : []),
     ...((m?.relatedOrganizations ?? []).length > 0
       ? [`議員に関係する国会議員関係政治団体${notShown}`]
@@ -180,6 +199,7 @@ export function manifestDescription(args: {
       ? ["政党と政党への所属（政党の公式サイトの所属国会議員の一覧）"]
       : []),
     ...(hasPartyLeaders ? ["政党の代表者"] : []),
+    ...(args.partySubsidies ? ["政党交付金の党ごとの額と使い道"] : []),
   ];
   const pending = [
     ...(m && !hasSangiin ? ["参議院の議員・会派・委員会"] : []),

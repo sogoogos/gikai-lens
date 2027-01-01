@@ -144,11 +144,34 @@ describe("manifest.json の説明（#53）", () => {
     expect(desc(true)).not.toContain("準備中");
   });
 
+  it("人口・有権者の数・昔の総選挙・国会で出た言葉・政党交付金と、参議院の候補者ごとの結果があれば、それも書く", () => {
+    const results = (electionId: string) => ({ electionId }) as never;
+    const elections = [
+      { id: "e-shu", chamberId: "kokkai-shugiin" },
+      { id: "e-san", chamberId: "kokkai-sangiin" },
+    ] as never[];
+    const text = manifestDescription({
+      elections: { elections, candidateResults: [results("e-san")] },
+      population: {} as never,
+      electors: {} as never,
+      pastElections: { rounds: [{ date: "1993-07-18" }, { date: "1990-02-18" }] } as never,
+      kokkaiWords: {} as never,
+      partySubsidies: {} as never,
+    });
+    expect(text).toContain(
+      "選挙の党派別の結果、参議院議員通常選挙の候補者ごとの結果、1990〜1993年の総選挙の党派別の当選者数、選挙区ごとの有権者の数、日本の人口（年齢・男女別）、国会会議録に出た言葉と発言の数、政党交付金の党ごとの額と使い道。",
+    );
+    expect(text).not.toContain("衆議院議員総選挙の候補者");
+  });
+
   it("発言件数・資金管理団体・収支報告書・候補者ごとの結果・政党があれば、それも書く", () => {
     const one = [{}] as never[];
     expect(
       manifestDescription({
-        elections: { candidateResults: one },
+        elections: {
+          elections: [{ id: "e-shu", chamberId: "kokkai-shugiin" }] as never[],
+          candidateResults: [{ electionId: "e-shu" }] as never[],
+        },
         members: {
           memberships: [ms("kokkai-shugiin"), ms("kokkai-sangiin")],
           speechStats: one,
