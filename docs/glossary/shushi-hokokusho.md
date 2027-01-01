@@ -3,12 +3,12 @@ term: 収支報告書
 reading: しゅうしほうこくしょ
 summary: 政治団体が、1年間の収入・支出などを書いて、毎年、都道府県の選挙管理委員会または総務大臣に出す報告書です。
 draft: false
-updatedAt: "2026-12-29"
+updatedAt: "2027-01-01"
 sources:
   - title: 政治資金規正法 第12条（報告書の提出）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
-    retrievedAt: "2026-12-14"
+    retrievedAt: "2027-01-01"
   - title: 政治資金規正法 第19条の10（国会議員関係政治団体の報告書の記載等）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
@@ -16,11 +16,11 @@ sources:
   - title: 政治資金規正法 第20条（収支報告書の公表）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
-    retrievedAt: "2026-12-14"
+    retrievedAt: "2027-01-01"
   - title: 政治資金規正法 附則（令和7年1月8日法律第2号）第2条・第3条（経過措置）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
-    retrievedAt: "2026-12-29"
+    retrievedAt: "2027-01-01"
 related: [shikin-kanri-dantai, kokkai-giin-kankei-seiji-dantai, seito-kofukin]
 pages: [funds, data-sources]
 ---

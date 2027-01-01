@@ -16,7 +16,7 @@ sources:
   - title: 政治資金規正法 第12条（報告書の提出）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
-    retrievedAt: "2026-12-14"
+    retrievedAt: "2027-01-01"
   - title: 政治資金規正法 第19条の7（国会議員関係政治団体）
     url: https://laws.e-gov.go.jp/law/323AC1000000194
     publisher: デジタル庁（e-Gov 法令検索）
