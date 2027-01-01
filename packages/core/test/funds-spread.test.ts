@@ -93,6 +93,21 @@ describe("団体ごとの金額の広がり（決定事項84）", () => {
     expect(s?.rosterSourceId).toBe("src-roster");
   });
 
+  it("解散中は、解散したときの議員の団体を数える", () => {
+    const until = memberships.map((m) => ({ ...m, to: m.personId === "a" ? "2026-11-20" : null }));
+    const dissolved = { id: SHUGIIN, dissolution: { date: "2026-11-20", sourceId: "src-d" } };
+    const count = (c: Chamber) =>
+      fundsSpread({ memberships: until }, ctx, c, REF, relatedOf())?.own.income.count;
+    expect(count(dissolved as unknown as Chamber)).toBe(2);
+    expect(count(chamber)).toBe(1);
+  });
+
+  it("まだ読み取っていない資金管理団体も、数値のない団体に数える", () => {
+    const reportByOrg = new Map([...ctx.reportByOrg].filter(([id]) => id !== "org-c"));
+    const s = fundsSpread({ memberships }, { ...ctx, reportByOrg }, chamber, REF, relatedOf());
+    expect(s?.own).toMatchObject({ missing: 1, income: { count: 2 } });
+  });
+
   it("名前や議員ごとの金額を持たない", () => {
     const text = JSON.stringify(fundsSpread({ memberships }, ctx, chamber, REF, relatedOf()));
     expect(text).not.toMatch(/架空の会|org-|personId/);

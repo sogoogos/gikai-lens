@@ -47,9 +47,10 @@ const HEAD = 4;
       const rows = spreadRows(k.own, k.related);
       return (
         <div class:list={["view", k.key]}>
+          <p class="view-name">{k.label}</p>
           <dl class="heads">
             <div>
-              <dt>資金管理団体<span class="small sub">議員1人に1つ</span></dt>
+              <dt>資金管理団体<span class="small sub">議員1人に1つまで</span></dt>
               <dd><span class="small sub">まん中の団体</span><strong class="num">{aboutYen(k.own.median)}</strong></dd>
             </div>
             <div>
@@ -144,6 +145,25 @@ const HEAD = 4;
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
+  .view {
+    position: relative;
+  }
+  .view-name {
+    margin: 16px 0 8px;
+    font-weight: 700;
+  }
+  /* 切り替えられるときは、選んだボタンで分かるので、見た目からは外す（読み上げには残す） */
+  @supports selector(:has(*)) {
+    .view-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
   .spread:has(input[value="income"]:checked) .view.spent,
   .spread:has(input[value="spent"]:checked) .view.income {
     display: none;
@@ -162,6 +182,20 @@ const HEAD = 4;
   }
   .table .num {
     text-align: right;
+  }
+  /* 狭い画面でも、表が欄に収まるようにする */
+  @media (max-width: 359px) {
+    .table th,
+    .table td {
+      padding-inline: 4px;
+    }
+    .table thead th {
+      white-space: normal;
+    }
+    .table td {
+      font-size: 12px;
+      white-space: nowrap;
+    }
   }
   .heads {
     display: grid;
@@ -206,6 +240,11 @@ const HEAD = 4;
   }
   .n {
     fill: var(--text-sub);
+  }
+  /* タブレットと印刷で、画面や紙より長くならないようにする */
+  svg.phone {
+    max-width: 420px;
+    margin: 0 auto;
   }
   svg.wide {
     display: none;
