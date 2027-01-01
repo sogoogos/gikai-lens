@@ -267,14 +267,39 @@ export function diffReport(
     for (const [, b] of pd.changed) bump(b.prefCode, 2);
     const place = (a: { postalCode: string; municipalityName: string; townName: string }) =>
       `〒${a.postalCode.slice(0, 3)}-${a.postalCode.slice(3)} ${a.municipalityName}${a.townName ? ` ${a.townName}` : ""}`;
-    const smd = (ids: string[]) =>
-      ids
-        .filter((id) => /^shugiin-\d{2}-\d+$/.test(id))
-        .map((id) => name.get(id) ?? id)
-        .join("・");
+    const smdIds = (a: { districtIds: string[] }) =>
+      a.districtIds.filter((id) => /^shugiin-\d{2}-\d+$/.test(id));
+    const smd = (ids: string[]) => ids.map((id) => name.get(id) ?? id).join("・");
+    // 小選挙区の変わり方。別の1つの区に変わったものは、区割りの改定でなければ読み取りや突き合わせのまちがいのおそれがある
+    // （支所の受け持ちの一覧から支所が抜けたときなど）ので、ほかの変更に埋もれないように先に出す
+    const moved: string[] = [];
+    let settled = 0;
+    let unsettled = 0;
+    for (const [a, b] of pd.changed) {
+      const [from, to] = [smdIds(a), smdIds(b)];
+      if (from.length === 1 && to.length === 1 && from[0] !== to[0])
+        moved.push(`- ${place(b)}：${smd(from)} → ${smd(to)}`);
+      if (from.length > 1 && to.length === 1) settled++;
+      if (from.length === 1 && to.length > 1) unsettled++;
+    }
     section("郵便番号", [
       count(pd),
       "",
+      ...(moved.length > 0
+        ? [
+            `**小選挙区が、別の1つの区に変わった町域が${moved.length}件あります。** 区割りの改定でなければ、読み取りや突き合わせのまちがいのおそれがあります。マージの前に確かめてください。`,
+            "",
+            ...moved.slice(0, LIMIT),
+            ...more(moved.length),
+            "",
+          ]
+        : []),
+      ...(settled + unsettled > 0
+        ? [
+            `小選挙区の候補が複数から1つに決まったもの ${settled}件、1つから複数になったもの ${unsettled}件`,
+            "",
+          ]
+        : []),
       "| 都道府県コード | 追加 | 削除 | 変更 |",
       "|---|---|---|---|",
       ...[...byPref]
@@ -284,9 +309,9 @@ export function diffReport(
       "例：",
       ...[
         ...pd.changed.map(
-          ([a, b]) => `- ${place(b)}：小選挙区 ${smd(a.districtIds)} → ${smd(b.districtIds)}`,
+          ([a, b]) => `- ${place(b)}：小選挙区 ${smd(smdIds(a))} → ${smd(smdIds(b))}`,
         ),
-        ...pd.added.map((a) => `- 追加 ${place(a)}：${smd(a.districtIds)}`),
+        ...pd.added.map((a) => `- 追加 ${place(a)}：${smd(smdIds(a))}`),
         ...pd.removed.map((a) => `- 削除 ${place(a)}`),
       ].slice(0, LIMIT),
       ...more(pd.added.length + pd.changed.length + pd.removed.length),

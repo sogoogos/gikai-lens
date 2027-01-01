@@ -406,6 +406,44 @@ describe("報告書を読んで記録する", () => {
       }
     });
 
+    it("収入の合計を登録した報告書で、訂正した書類にも収入の項目のページが見つかったら、何も送らずに止まる", async () => {
+      // うしろの書類の総括表は見つからず、重なりでは気づけない
+      grid = { ...GRID, summary: 1, expenditure: 3, income: [2], duplicates: [] };
+      const confirmedPages = [
+        {
+          pdfUrl: PDF_URL,
+          pages: 3,
+          sha256: sha256(BODY),
+          summary: 1,
+          expenditure: 3,
+          unused: [],
+          income: [{ page: 3, section: 6 as const, total: 10_000 }],
+        },
+      ];
+      let sent = 0;
+      const client = answering(READ);
+      const create = client.messages.create;
+      client.messages.create = async () => {
+        sent++;
+        return create();
+      };
+      const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
+      try {
+        const r = await buildFundReports(
+          ds,
+          context({ office: office(hit), client, confirmedPages }),
+        );
+        expect(r.reports[0]).toMatchObject({
+          status: "mismatch",
+          note: "収入の合計を登録した報告書で、訂正した書類にも収入の項目のページがある（2）",
+        });
+        expect(r.reports[0]).not.toHaveProperty("values");
+        expect(sent).toBe(0);
+      } finally {
+        grid = GRID;
+      }
+    });
+
     describe("支出の総括表のページがない報告書", () => {
       const single = {
         ...READ,

@@ -136,6 +136,35 @@ describe("差分", () => {
     expect(md).toContain("自動ではマージしません");
   });
 
+  it("小選挙区が別の1つの区に変わった町域を、ほかの変更より先に出す。候補が決まった・増えた件数も書く", () => {
+    const [one, two] = ["shugiin-01-1", "shugiin-01-2"];
+    if (!one || !two) throw new Error("区がない");
+    const many = Array.from({ length: 40 }, (_, i) => `町${i}`);
+    const rows = (ids: (town: string) => string[]) =>
+      postal([...many, "本町", "東町"].map((town) => ["0000001", town, ids(town)]));
+    const md = diffReport(
+      data({ postal: rows((t) => (t === "本町" || t === "東町" ? [one] : [one, two])) }),
+      data({ postal: rows((t) => (t === "本町" ? [two] : t === "東町" ? [one, two] : [one])) }),
+    );
+    expect(md).toContain("別の1つの区に変わった町域が1件あります");
+    expect(md).toContain("- 〒000-0001 見本市 本町：架空県第1区 → 架空県第2区");
+    expect(md.indexOf("見本市 本町：")).toBeLessThan(md.indexOf("| 都道府県コード |"));
+    expect(md).toContain("複数から1つに決まったもの 40件、1つから複数になったもの 1件");
+
+    // 候補が決まっただけのときと、小選挙区でない区だけが変わったときは、確かめてほしいと書かない
+    const settled = diffReport(
+      data({ postal: rows(() => [one, two]) }),
+      data({ postal: rows(() => [one]) }),
+    );
+    expect(settled).not.toContain("別の1つの区に変わった");
+    const block = diffReport(
+      data({ postal: rows(() => [one, "shugiin-block-a"]) }),
+      data({ postal: rows(() => [one, "shugiin-block-b"]) }),
+    );
+    expect(block).toContain("## 郵便番号");
+    expect(block).not.toContain("別の1つの区に変わった");
+  });
+
   it("「最近の変更」に載る分を、種類ごとの件数で出す（前からの分は数えない）", () => {
     const change = (kind: "member" | "faction"): Change => {
       const base = {

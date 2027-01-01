@@ -19,7 +19,7 @@
 
 1. 取得した原本は `data/raw/` に保存し、出典レジストリ（`sources.json`）に URL・取得日・ハッシュ（`raw.sha256`）と、使った部分のハッシュ（`raw.contentSha256`）を記録する。前回と中身が同じ出典は、前回の記録をそのまま使う（`keepUnchangedSources`。URL・題名・発行者・利用条件が変わったときは新しい記録）。
 2. 正規化して、スキーマ（`packages/schema`）で検証する（`pnpm data:validate`）。
-3. 差分レポートを作る（`pnpm data:diff`）。新しい議員のページの URL（ローマ字）のうち、長音を読みの区切りで決めたもの（こう＋いち → koichi、いの＋うえ → inoue など、かなの形だけでは決めきれないもの）は別に並べる。
+3. 差分レポートを作る（`pnpm data:diff`）。新しい議員のページの URL（ローマ字）のうち、長音を読みの区切りで決めたもの（こう＋いち → koichi、いの＋うえ → inoue など、かなの形だけでは決めきれないもの）は別に並べる。小選挙区が別の1つの区に変わった町域は、郵便番号の欄のはじめに出す（条例の支所の一覧から支所が抜けると、止まらずに町が別の区に入るため。区割りの改定のときも、ここに並ぶ）。
 4. 夜間の自動処理は GitHub Actions の「夜間のデータ更新」（`.github/workflows/nightly-data.yml`）。毎日3時17分に、Cloudflare Workers の Cron Triggers から起動する（`tools/nightly-trigger/`。GitHub の予定実行は数時間遅れて日中に始まっていたので使わない）。起動できなかった日は、見張りのワークフロー（`.github/workflows/nightly-watch.yml`）が失敗して運営者に知らせる。差分があれば、差分レポートを本文にした Pull Request を作るだけで、自動ではマージしない。
 5. 夜間の自動処理が取得した原本は、その実行の中だけで使い、どこにも残さない。
 
