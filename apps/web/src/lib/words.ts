@@ -49,7 +49,8 @@ export const wordPageUrl = (p: WordPageView) => (p.slug ? urls.wordsOf(p.slug) :
 
 export interface WordRow extends PickedWord {
   reading: string;
-  monthly: number[];
+  /** null は、会議録をまだ読んでいない月 */
+  monthly: (number | null)[];
 }
 /** 五十音順 */
 export function wordRows(p: WordPageView): WordRow[] {

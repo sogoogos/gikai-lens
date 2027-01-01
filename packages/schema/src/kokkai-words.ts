@@ -38,12 +38,15 @@ const WordYear = z.strictObject({
       partial: z.boolean(),
     }),
   ),
-  /** 選んだ言葉の読み（ひらがな）と、1月から12月までの月ごとの発言の数 */
+  /**
+   * 選んだ言葉の読み（ひらがな）と、1月から12月までの月ごとの発言の数。
+   * null は、会議録をまだ読んでいない月か、まだ少ししか公開されていない月（0 は、読んで、出なかった月）
+   */
   entries: z.array(
     z.strictObject({
       word: z.string().min(2),
       reading: z.string().regex(/^[ぁ-ゖー]+$/),
-      monthly: z.array(Count).length(12),
+      monthly: z.array(Count.nullable()).length(12),
     }),
   ),
 });

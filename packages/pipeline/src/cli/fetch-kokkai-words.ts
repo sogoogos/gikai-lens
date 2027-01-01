@@ -15,6 +15,8 @@ import { jstDate } from "../util/date.ts";
 import {
   KOKKAI_WORDS_FILE,
   KokkaiWordsFile,
+  missedMonths,
+  settledMonths,
   WORD_RULES_FILE,
   WordRules,
   wordYear,
@@ -101,8 +103,24 @@ const prev = await readFile(join(repoRoot, KOKKAI_WORDS_FILE), "utf8").then(
   () => null,
 );
 const years = new Map((prev?.years ?? []).map((y) => [y.year, y]));
-for (const [year, counts] of byYear)
-  years.set(year, wordYear(year, selectWords(counts, ex), counts, readOn, rules));
+for (const [year, read] of byYear) {
+  const counts = settledMonths(read, readOn);
+  const early = [...read.keys()].filter((m) => !counts.has(m));
+  if (early.length > 0)
+    console.warn(
+      `${early.join("・")}：会議録がまだ少ししか公開されていないので、数に入れない。出そろってから、もう一度読む`,
+    );
+  const missed = missedMonths(year, read);
+  if (missed.length > 0)
+    console.warn(`${missed.join("・")}：まだ読んでいない。読み忘れていないか確かめる`);
+  const selection = selectWords(counts, ex);
+  // 言葉は、ほかの月と比べて選ぶので、1か月分だけでは選べない
+  if (selection.whole.words.length === 0) {
+    console.warn(`${year}年：まだ言葉を選べないので、入れない（2か月分以上が要る）`);
+    continue;
+  }
+  years.set(year, wordYear(year, selection, counts, readOn, rules));
+}
 const file = KokkaiWordsFile.parse({
   retrievedAt: [...readOn.values(), prev?.retrievedAt ?? ""].sort().at(-1),
   years: [...years.values()].sort((a, b) => a.year - b.year),

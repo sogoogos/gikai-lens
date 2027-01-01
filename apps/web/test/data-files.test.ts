@@ -169,25 +169,10 @@ describe("データ配布の表（#125、決定事項34）", () => {
     expect(without.map((f) => f.slug).filter((x) => x.startsWith("kokkai-words"))).toEqual([]);
   });
 
-  it("国会で出た言葉：まだ読んでいない月は空、国会が開かれなかった月は 0", () => {
-    const words = ds.kokkaiWords;
-    if (!words) throw new Error("サンプルにない");
-    const readOn = (retrievedAt: string) =>
-      buildDataFiles(
-        {
-          ...ds,
-          sources: ds.sources.map((s) => (s.id === words.sourceId ? { ...s, retrievedAt } : s)),
-        },
-        refDate,
-        links,
-      );
-    // 7月に6月分までを読んだ
-    const files = readOn("2026-07-10");
-    const of = (m: number) => new Set(column("kokkai-words-monthly", `month${m}`, files));
+  it("国会で出た言葉：まだ読んでいない月は空、読んで出なかった月は 0", () => {
+    const of = (m: number) => new Set(column("kokkai-words-monthly", `month${m}`));
     expect([of(1), of(7), of(12)]).toEqual([new Set([0]), new Set([null]), new Set([null])]);
     expect(of(6)).not.toContain(null);
-    const next = readOn("2027-01-10");
-    expect(new Set(column("kokkai-words-monthly", "month12", next))).toEqual(new Set([0]));
   });
 
   it("比例復活の印は、小選挙区と比例代表の両方の行に付く", () => {

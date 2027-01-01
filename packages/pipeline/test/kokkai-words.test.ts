@@ -6,7 +6,9 @@ import {
   KOKKAI_WORDS_FILE,
   KokkaiWordsFile,
   kokkaiWordsFrom,
+  missedMonths,
   readingOf,
+  settledMonths,
   WORD_RULES_FILE,
   WordRules,
   wordYear,
@@ -151,9 +153,25 @@ describe("月と年の言葉を選ぶ", () => {
     expect(y.entries[0]).toEqual({
       word: "架空税",
       reading: "かくうぜい",
-      monthly: [0, 0, 0, 200, 0, 0, 0, 0, 0, 0, 0, 0],
+      // 読んでいない月は null、読んで出なかった月は 0
+      monthly: [null, null, null, 200, 0, 0, null, null, null, null, null, null],
     });
     expect(y.months.map((m) => m.partial)).toEqual([false, true]);
+  });
+
+  it("月が終わってすぐに読み、まだ少ししか公開されていない月は、数に入れない", () => {
+    const at = (june: string) =>
+      settledMonths(counts, new Map([...counts.keys()].map((m) => [m, june])));
+    // 4月・5月は、途中でも数が多いので入れる
+    expect([...at("2026-07-10").keys()]).toEqual(["2026-04", "2026-05"]);
+    // 出そろったころに読めば、少ない月も入れる（国会が開かれていない月など）
+    expect([...at("2026-07-29").keys()]).toEqual(["2026-04", "2026-05", "2026-06"]);
+  });
+
+  it("読んだ月のあいだにある、読んでいない月を知らせる", () => {
+    const read = new Map([...counts].filter(([m]) => m !== "2026-05"));
+    expect(missedMonths(2026, read)).toEqual(["2026-01", "2026-02", "2026-03", "2026-05"]);
+    expect(missedMonths(2026, new Map())).toEqual([]);
   });
 });
 

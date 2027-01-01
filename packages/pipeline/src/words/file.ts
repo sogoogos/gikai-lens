@@ -7,7 +7,7 @@ import {
 } from "@gikai-lens/schema";
 import { z } from "zod";
 import { NDL, NDL_TOP_URL } from "../sources/ndl-speech.ts";
-import { MONTHS, type MonthCounts, type Selection } from "./select.ts";
+import { MIN_SPEECHES, MONTHS, type MonthCounts, type Selection } from "./select.ts";
 
 export const KOKKAI_WORDS_FILE = "data/reference/kokkai-words.json";
 export const WORD_RULES_FILE = "data/curated/kokkai-words/rules.json";
@@ -43,6 +43,27 @@ export function isPartial(month: string, readOn: string): boolean {
   return Date.parse(`${readOn}T00:00:00Z`) < Date.UTC(y, m, 1 + SETTLED_DAYS);
 }
 
+/**
+ * 数に入れる月だけにする。月が終わってすぐに読み、まだ少ししか公開されていない月は、読んでいない月と同じに扱う
+ * （0 や少ない数を出すと、会議がなかったように見えるため）。出そろってから読み直せば入る
+ */
+export function settledMonths(
+  counts: ReadonlyMap<string, MonthCounts>,
+  readOn: ReadonlyMap<string, string>,
+): Map<string, MonthCounts> {
+  return new Map(
+    [...counts].filter(
+      ([month, c]) => c.speeches >= MIN_SPEECHES || !isPartial(month, readOn.get(month) ?? ""),
+    ),
+  );
+}
+
+/** 読み忘れのおそれがある月（手元に記録のある、いちばん新しい月より前なのに、記録がない月） */
+export function missedMonths(year: number, read: ReadonlyMap<string, unknown>): string[] {
+  const last = [...read.keys()].sort().at(-1) ?? "";
+  return MONTHS.map((m) => `${year}-${m}`).filter((m) => m < last && !read.has(m));
+}
+
 /** 1年分の結果。読みが登録されていない言葉があれば止める（読みを推測で載せないため） */
 export function wordYear(
   year: number,
@@ -71,7 +92,10 @@ export function wordYear(
       .map((word) => ({
         word,
         reading: readingOf(word, rules) ?? "",
-        monthly: MONTHS.map((m) => counts.get(`${year}-${m}`)?.words.get(word)?.speeches ?? 0),
+        monthly: MONTHS.map((m) => {
+          const c = counts.get(`${year}-${m}`);
+          return c ? (c.words.get(word)?.speeches ?? 0) : null;
+        }),
       }))
       .sort((a, b) => a.reading.localeCompare(b.reading, "ja") || (a.word < b.word ? -1 : 1)),
   };
