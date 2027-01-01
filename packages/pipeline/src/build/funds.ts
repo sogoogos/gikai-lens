@@ -136,6 +136,8 @@ export interface FundLog {
   detail: string;
   values?: FundReportValues;
   corrections?: string[];
+  /** 運営者が使うページを決めて読んだもの（データの Pull Request で、原本と見比べるため） */
+  confirmed?: ConfirmedPages;
   failedChecks?: { label: string; stated: number | null; computed: number | null }[];
   usage?: Usage;
   /** 読んだが、その団体の報告書かを人が確かめる理由 */
@@ -211,9 +213,16 @@ const READ_DPIS = [150, 220] as const;
  * 送る画像を Claude に読ませ、照合する。はじめの読みで合わなければ、解像度を上げてもう1回だけ読む
  * （数字の読み違いのため。どちらの読みも、照合がすべて合ったときだけ使う）。
  * その13 のない報告書は、その2 だけで読む（funds/extract.ts の readSinglePage。value が null なら、支出の内訳が分からない）。
- * onePage は、収入と支出の内訳がすべて その2 に載っていた（帯は送らない）
+ * onePage は、収入と支出の内訳がすべて その2 に載っていた（帯は送らない）。
+ * byHand は、運営者が原本で読んだ収入の項目の合計（funds/confirmed-pages.ts）
  */
-async function readReport(client: FundsClient, pdf: ReportPdf, dir: string, grid: GridResult) {
+async function readReport(
+  client: FundsClient,
+  pdf: ReportPdf,
+  dir: string,
+  grid: GridResult,
+  byHand: NonNullable<ConfirmedPages["income"]>,
+) {
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const add = (u: Usage) => {
     usage.inputTokens += u.inputTokens;
@@ -236,6 +245,9 @@ async function readReport(client: FundsClient, pdf: ReportPdf, dir: string, grid
       income = b.value;
       add(b.usage);
     }
+    // 小計と10万円未満の行は読んでいないので -1（合計だけを使う）
+    for (const { section, total } of byHand)
+      income.push({ section, pageSubtotal: -1, under100k: -1, total });
     const check = reconcile(s.value, income, listed);
     // 2回目も合わなければ、はじめの読みを記録する
     if (!read || check.ok) read = { value: s.value, check, onePage: listed !== null };
@@ -316,6 +328,7 @@ function surveyor(
 
 /** 読まずに止める理由（総括表が見つからない・ほかにもある・見分け直すと食い違う）。なければ null */
 function stopReason(g: GridResult): string | null {
+  if (g.stop) return g.stop;
   if (g.summary === 0) return "その2（収支の総括表）のページを見分けられない";
   if (g.duplicates.length > 0)
     // 訂正の前と後の両方が付いているなど。どちらを使うか決められない
@@ -334,7 +347,10 @@ const skippedOf = (g: GridResult) =>
  * 帯を作れなかったページは数えない（ほかの解像度で帯ができても使わない。combineGrids）
  */
 const unsettled = (g: GridResult) =>
-  g.duplicates.length === 0 && g.conflicts.length === 0 && (g.summary === 0 || g.expenditure === 0);
+  !g.stop &&
+  g.duplicates.length === 0 &&
+  g.conflicts.length === 0 &&
+  (g.summary === 0 || g.expenditure === 0);
 
 /** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
 export function pdfInfoOf(
@@ -511,18 +527,20 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       if (wrong && "stop" in wrong) throw new Error(wrong.stop);
       if (wrong) caution = wrong.caution;
       const pages = totalPages(pdf);
+      const file = { pdfUrl: hit.pdfUrl, pages, sha256: digest };
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir, (g) =>
-        applyConfirmedPages(g, { pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages),
+        applyConfirmedPages(g, file, ctx.confirmedPages),
       );
       await survey.next();
       while (unsettled(survey.grid) && (await survey.next()));
       let grid = survey.grid;
+      const confirmed = confirmedFor(file, ctx.confirmedPages);
+      const byHand = confirmed?.income ?? [];
       const where = () => {
-        const confirmed = confirmedFor({ pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages);
         const chosen =
           confirmed && stopReason(grid) === null
-            ? `・運営者が決めたページ（使わない総括表 ${confirmed.unused.join(",")}）`
+            ? `・運営者が決めたページ（使わない総括表 ${confirmed.unused.join(",")}${byHand.length > 0 ? `、原本で読んだ収入の合計 ${byHand.map((x) => `${x.page}ページ`).join(",")}` : ""}）`
             : "";
         const skipped = skippedOf(grid);
         const unsent = [
@@ -587,7 +605,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         usage.outputTokens += x.outputTokens;
       });
       const readWith = async (c: FundsClient, g: GridResult) =>
-        (await readReport(c, pdf, dir, g)).read;
+        (await readReport(c, pdf, dir, g, byHand)).read;
       let read = await readWith(client, grid);
       // 合わなければ、解像度を変えて見分け直す。読むページか帯が、まだ送っていない組み合わせに変わったときだけ、もう一度送る
       // （照合がすべて合った読みだけを使う。どれも合わなければ、はじめの読みを記録する）
@@ -610,7 +628,8 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
         mismatch(stopped, { usage: u });
         continue;
       }
-      const bandPages = grid.bands.map((b) => b.page);
+      const handPages = byHand.map((x) => x.page);
+      const bandPages = [...grid.bands.map((b) => b.page), ...handPages];
       const skipped = skippedOf(grid);
       if (!read) {
         mismatch("その13（支出の総括表）のページを見分けられない", { usage: u });
@@ -619,6 +638,7 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       const { value, check, onePage } = read;
       const pdfInfo = pdfInfoOf(hit, digest, {
         ...grid,
+        income: [...grid.income, ...handPages],
         pages,
         bandPages,
         // 内訳がすべて その2 に載っている様式では、収入の内訳も支出の総括表も、そのページ
@@ -637,7 +657,14 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           checkedOn,
         });
         sources.push(source);
-        log({ status: "ok", detail: where(), values, ...corrections, usage: u });
+        log({
+          status: "ok",
+          detail: where(),
+          values,
+          ...corrections,
+          ...(confirmed ? { confirmed } : {}),
+          usage: u,
+        });
       } else {
         const failed = check.checks.filter((c) => !c.ok);
         const note = [

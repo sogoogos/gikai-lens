@@ -126,6 +126,8 @@ export interface GridResult {
   refused: number[];
   /** 解像度を変えて見分け直すと、判断が食い違ったページ（combineGrids）。どちらが正しいか決められないので、読まない */
   conflicts: number[];
+  /** 運営者が使うページを決めた報告書で、見分けた結果と食い違い、読まずに止める理由（funds/confirmed-pages.ts） */
+  stop?: string;
   /** tesseract が落ちて、分け方を変えて読み直した画像の数（記録に出す） */
   ocrRetries?: number;
 }

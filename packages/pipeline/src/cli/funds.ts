@@ -43,7 +43,13 @@ import { selectSavedPdfs } from "../build/funds-manual.ts";
 import { buildRelatedFundReports, mergeRelatedFundReports } from "../build/related-funds.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
 import { createFundsClient } from "../funds/client.ts";
-import { FUNDS_MODELS, type FundsModelName, fundsCost, withModel } from "../funds/extract.ts";
+import {
+  FUNDS_MODELS,
+  type FundsModelName,
+  fundsCost,
+  SECTION_NAME,
+  withModel,
+} from "../funds/extract.ts";
 import { latestFundsPublication } from "../funds/publications.ts";
 import { publicationNotice, relatedPublicationNotice } from "../funds/publish-notice.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
@@ -298,6 +304,27 @@ function reportMarkdown(r: typeof result, notice: string): string {
       ),
       "",
     );
+  }
+  const chosen = by("ok").filter((l) => l.confirmed);
+  if (chosen.length > 0) {
+    lines.push(
+      "### 運営者が使うページを決めて読んだもの",
+      "",
+      "訂正した書類と訂正前の書類の両方が付いています（決定事項85）。原本で読んだ合計は、項目を取り違えても照合では分からないので、項目・ページ・金額を見比べてください。",
+      "",
+    );
+    for (const l of chosen) {
+      const c = l.confirmed;
+      if (!c) continue;
+      lines.push(
+        `- **${l.personName}（${l.personId}）・${l.orgName}**：収支の総括表 ${c.summary}ページ、支出の総括表 ${c.expenditure}ページ。使わない総括表 ${c.unused.join("、")}ページ`,
+        ...(c.income ?? []).map(
+          (x) =>
+            `  - 運営者が原本で読んだ合計：${SECTION_NAME[x.section]} ${x.page}ページ ${yen(x.total)}`,
+        ),
+      );
+    }
+    lines.push("");
   }
   const cautions = r.logs.filter((l) => l.caution);
   if (cautions.length > 0)
