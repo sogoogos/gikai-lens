@@ -45,7 +45,7 @@ const data = rounds.map((r, i) => ({
   label: `${r.election ? shortName(r.election) : (/第\d+回/.exec(r.name)?.[0] ?? r.name)}（${formatDate(r.date)}）`,
   rings: ringsOf(r),
   parties: partiesOf(r),
-  ...(halves ? { years: r.groups.map((g: TimelineGroup) => year(g.date)) } : {}),
+  ...(halves ? { years: r.groups.map((g: TimelineGroup) => g.date.slice(0, 4)) } : {}),
 }));
 const ringNames = ["外側", "内側"];
 /** 2つの輪の党派を1つの表にする。外側の並びのあとに、内側にだけいる党派を続ける（図の左からの並びと同じ順） */
@@ -101,7 +101,7 @@ const rowsOf = ([now, before]: readonly [TimelineGroup, TimelineGroup]) => {
       halves && (
         <p class="rings num" aria-hidden="true">
           {shown.groups.map((g: TimelineGroup, k) => (
-            <span>{ringNames[k]} <b data-ring-year>{year(g.date)}</b></span>
+            <span>{ringNames[k]} <b data-ring-year>{g.date.slice(0, 4)}</b></span>
           ))}
         </p>
       )
