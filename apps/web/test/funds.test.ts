@@ -12,11 +12,13 @@ import {
   SAMPLE_DATE,
 } from "../../../packages/pipeline/src/sample/generate.ts";
 import {
+  aboutYen,
   balanceBars,
   correctionLabels,
   excludedRows,
   expenditureGroups,
   expenditureItems,
+  fitStack,
   formatYen,
   fundsPendingText,
   fundsYearLabel,
@@ -33,6 +35,8 @@ import {
   relatedNoDataText,
   rosterAsOf,
   shareText,
+  spreadDots,
+  spreadRows,
 } from "../src/lib/funds.ts";
 
 const ds = generateSampleDataset();
@@ -350,6 +354,59 @@ describe("政治資金の全体のまとめの表（決定事項48。サンプ�
     const rows = excludedRows({ ...o.excluded, mismatch: 0 });
     expect(rows.map((r) => r.key)).not.toContain("mismatch");
     expect(rows.every((r) => r.count > 0)).toBe(true);
+  });
+});
+
+describe("団体ごとの金額の広がりの図（決定事項84）", () => {
+  const spread = (zero: number, bands: number[], over: number) => ({
+    count: zero + over + bands.reduce((n, x) => n + x, 0),
+    zero,
+    bands,
+    over,
+    median: 0,
+    mean: 0,
+  });
+  const own = spread(7, [184, 69, 36, 33, 16, 10, 3, 4, 3, 0], 8);
+  const related = spread(45, [263, 120, 87, 45, 23, 13, 13, 2, 6, 1], 1);
+
+  it("金額の大きい段が上で、0円がいちばん下。どの団体も1回だけ数える", () => {
+    const rows = spreadRows(own, related);
+    expect(rows.map((r) => r.label)).toEqual([
+      "1億円以上",
+      ...[9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => `${n},000万円台`),
+      "1,000万円未満",
+      "0円",
+    ]);
+    expect(rows.reduce((n, r) => n + r.own, 0)).toBe(own.count);
+    expect(rows.reduce((n, r) => n + r.related, 0)).toBe(related.count);
+  });
+
+  it("いちばん多い段も、数字と一緒に図の幅に収まる", () => {
+    for (const s of [
+      { w: 324, pitch: 3.9, label: 84, font: 11.5 },
+      { w: 900, pitch: 7.8, label: 124, font: 14 },
+    ])
+      for (const most of [1, 45, 278, 619, 999]) {
+        const size = { ...s, stack: fitStack(most, s, 9) };
+        const dots = spreadDots(most, "right", size);
+        expect(dots).toHaveLength(most);
+        // 数字3けたの幅（1字は文字の大きさの6割あまり）
+        expect(Math.max(...dots.map((d) => d.x)) + s.pitch / 2 + 5 + s.font * 1.9).toBeLessThan(
+          s.w,
+        );
+        expect(Math.max(...dots.map((d) => d.y))).toBeLessThan(size.stack * s.pitch);
+        // 左は、まん中をはさんで右と同じ形
+        const left = spreadDots(most, "left", size);
+        expect(left.map((d) => s.w - d.x)).toEqual(dots.map((d) => expect.closeTo(d.x, 6)));
+      }
+  });
+
+  it("金額は、10万円の位までのおよその値で書く", () => {
+    expect(aboutYen(9_498_000)).toBe("約950万円");
+    expect(aboutYen(18_690_115)).toBe("約1,870万円");
+    expect(aboutYen(123_456_789)).toBe("約1億2,350万円");
+    expect(aboutYen(0)).toBe("0円");
+    expect(aboutYen(30_000)).toBe("10万円未満");
   });
 });
 

@@ -7,7 +7,14 @@ import {
 } from "@gikai-lens/schema";
 import { z } from "zod";
 import { NDL, NDL_TOP_URL } from "../sources/ndl-speech.ts";
-import { MONTHS, type MonthCounts, type Selection } from "./select.ts";
+import {
+  type Exclusions,
+  MIN_SPEECHES,
+  MONTHS,
+  type MonthCounts,
+  type Selection,
+  selectWords,
+} from "./select.ts";
 
 export const KOKKAI_WORDS_FILE = "data/reference/kokkai-words.json";
 export const WORD_RULES_FILE = "data/curated/kokkai-words/rules.json";
@@ -43,6 +50,27 @@ export function isPartial(month: string, readOn: string): boolean {
   return Date.parse(`${readOn}T00:00:00Z`) < Date.UTC(y, m, 1 + SETTLED_DAYS);
 }
 
+/**
+ * 数に入れる月だけにする。月が終わってすぐに読み、まだ少ししか公開されていない月は、読んでいない月と同じに扱う
+ * （0 や少ない数を出すと、会議がなかったように見えるため）。出そろってから読み直せば入る
+ */
+export function settledMonths(
+  counts: ReadonlyMap<string, MonthCounts>,
+  readOn: ReadonlyMap<string, string>,
+): Map<string, MonthCounts> {
+  return new Map(
+    [...counts].filter(
+      ([month, c]) => c.speeches >= MIN_SPEECHES || !isPartial(month, readOn.get(month) ?? ""),
+    ),
+  );
+}
+
+/** その年の、読み忘れのおそれがある月（手元に記録のある、いちばん新しい月より前なのに、記録がない月） */
+export function missedMonths(year: number, read: ReadonlyMap<string, unknown>): string[] {
+  const last = [...read.keys()].sort().at(-1) ?? "";
+  return MONTHS.map((m) => `${year}-${m}`).filter((m) => m < last && !read.has(m));
+}
+
 /** 1年分の結果。読みが登録されていない言葉があれば止める（読みを推測で載せないため） */
 export function wordYear(
   year: number,
@@ -71,10 +99,68 @@ export function wordYear(
       .map((word) => ({
         word,
         reading: readingOf(word, rules) ?? "",
-        monthly: MONTHS.map((m) => counts.get(`${year}-${m}`)?.words.get(word)?.speeches ?? 0),
+        monthly: MONTHS.map((m) => {
+          const c = counts.get(`${year}-${m}`);
+          return c ? (c.words.get(word)?.speeches ?? 0) : null;
+        }),
       }))
       .sort((a, b) => a.reading.localeCompare(b.reading, "ja") || (a.word < b.word ? -1 : 1)),
   };
+}
+
+const numberedMonths = (y: KokkaiWords["years"][number] | undefined) =>
+  MONTHS.filter((_, i) => typeof y?.entries[0]?.monthly[i] === "number").map(
+    (m) => `${y?.year}-${m}`,
+  );
+
+/**
+ * 手元の記録にある年を選び直し、ほかの年は前の結果のまま残す。前に数が入っていた月が入らなくなる年があれば、
+ * 止める（手元の記録がそろっていないのに、読んだ月だけの年に置き換えないため）
+ */
+export function mergeYears(
+  /** 月 → 数えた結果（手元の記録の全部の年） */
+  read: ReadonlyMap<string, MonthCounts>,
+  readOn: ReadonlyMap<string, string>,
+  prev: KokkaiWordsFile | null,
+  ex: Exclusions,
+  rules: WordRules,
+): { file: KokkaiWordsFile; warnings: string[] } {
+  const warnings: string[] = [];
+  const years = new Map((prev?.years ?? []).map((y) => [y.year, y]));
+  // 結果に使った月を読んだ日だけを、出典の取得日にする
+  const used = prev ? [prev.retrievedAt] : [];
+  for (const year of [...new Set([...read.keys()].map((m) => Number(m.slice(0, 4))))].sort()) {
+    const mine = new Map([...read].filter(([m]) => m.startsWith(`${year}-`)));
+    const counts = settledMonths(mine, readOn);
+    const early = [...mine.keys()].filter((m) => !counts.has(m)).sort();
+    if (early.length > 0)
+      warnings.push(
+        `${early.join("・")}：会議録がまだ少ししか公開されていないので、数に入れない。出そろってから、もう一度読む`,
+      );
+    const missed = missedMonths(year, read);
+    if (missed.length > 0)
+      warnings.push(`${missed.join("・")}：まだ読んでいない。読み忘れていないか確かめる`);
+    const lost = numberedMonths(years.get(year)).filter((m) => !counts.has(m));
+    if (lost.length > 0)
+      throw new Error(
+        `${lost.join("・")}：前に数が入っていたのに、手元の記録から数えられない。その月を読み直してから、もう一度選ぶ`,
+      );
+    const selection = selectWords(counts, ex);
+    if (selection.whole.words.length === 0) {
+      warnings.push(
+        `${year}年：まだ言葉を選べないので、入れない（ほかの月と比べて選ぶので、発言の多い月が2つほど要る）`,
+      );
+      continue;
+    }
+    years.set(year, wordYear(year, selection, counts, readOn, rules));
+    used.push(...[...counts.keys()].map((m) => readOn.get(m) ?? ""));
+  }
+  const file = KokkaiWordsFile.parse({
+    retrievedAt: used.sort().at(-1),
+    years: [...years.values()].sort((a, b) => a.year - b.year),
+    excluded: Object.entries(rules.excluded).map(([reason, words]) => ({ reason, words })),
+  });
+  return { file, warnings };
 }
 
 export function kokkaiWordsFrom(file: KokkaiWordsFile): {

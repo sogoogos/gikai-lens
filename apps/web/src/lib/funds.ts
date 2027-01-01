@@ -3,7 +3,8 @@
  * 何を出すか（数値・理由つきの「データなし」・準備中）は core の funds-view.ts で決める。ここは文言と数値の並べ方だけ。
  */
 
-import type { FundsContext, FundsOverview, FundsPendingWhy } from "@gikai-lens/core";
+import type { AmountSpread, FundsContext, FundsOverview, FundsPendingWhy } from "@gikai-lens/core";
+import { SPREAD_STEP } from "@gikai-lens/core";
 import type {
   Chamber,
   FundReport,
@@ -11,7 +12,7 @@ import type {
   PoliticalOrganization,
   RelatedFundReport,
 } from "@gikai-lens/schema";
-import { formatPercent } from "./format.ts";
+import { formatNumber, formatPercent } from "./format.ts";
 
 /** 西暦の年分 → 「令和7年分」 */
 export function fundsYearLabel(year: number): string {
@@ -426,4 +427,60 @@ export function relatedCorrectionLabels(paths: readonly string[]): string[] {
     ["支出総額", ["summary.expenditureTotal", "expenditureTotal"]],
   ] as const;
   return shown.filter(([, keys]) => keys.some((k) => paths.includes(k))).map(([label]) => label);
+}
+
+/** だいたいの金額（10万円の位まで）。「約950万円」「約1,870万円」 */
+export function aboutYen(n: number): string {
+  if (n === 0) return "0円";
+  if (n < 100_000) return "10万円未満";
+  return `約${formatYen(Math.round(n / 100_000) * 100_000)}`;
+}
+
+export interface SpreadRow {
+  label: string;
+  own: number;
+  related: number;
+}
+/** 広がりの図と表の行。上が金額の大きい段 */
+export function spreadRows(own: AmountSpread, related: AmountSpread): SpreadRow[] {
+  const man = SPREAD_STEP / 10_000;
+  const bands = own.bands.map((n, i) => ({
+    label: i === 0 ? `${formatNumber(man)}万円未満` : `${formatNumber(man * i)}万円台`,
+    own: n,
+    related: related.bands[i] ?? 0,
+  }));
+  return [
+    { label: "1億円以上", own: own.over, related: related.over },
+    ...bands.reverse(),
+    { label: "0円", own: own.zero, related: related.zero },
+  ];
+}
+
+export interface SpreadSize {
+  /** 図の幅 */
+  w: number;
+  /** 点と点の間隔 */
+  pitch: number;
+  /** 1列に縦に並べる点の数 */
+  stack: number;
+  /** まん中の金額の欄の幅 */
+  label: number;
+  font: number;
+}
+/** 図の端に書く数字のための余白（数字3けた分） */
+const countWidth = (s: Pick<SpreadSize, "font">) => 5 + s.font * 2;
+/** いちばん多い段が図に収まる、1列の点の数（min より少なくはしない） */
+export function fitStack(most: number, s: Omit<SpreadSize, "stack">, min: number): number {
+  const columns = Math.floor((s.w / 2 - s.label / 2 - countWidth(s)) / s.pitch);
+  return Math.max(min, Math.ceil(most / columns));
+}
+/** 点の置き場所。まん中から外へ、1列ずつ積む。どの段も高さは同じなので、長さが団体の数になる。いっぱいにならない列は、段のまん中に寄せる */
+export function spreadDots(n: number, side: "left" | "right", s: SpreadSize) {
+  const inner = s.w / 2 + (side === "left" ? -1 : 1) * (s.label / 2 + s.pitch / 2);
+  return Array.from({ length: n }, (_, i) => ({
+    x: inner + (side === "left" ? -1 : 1) * Math.floor(i / s.stack) * s.pitch,
+    y:
+      ((i % s.stack) + (s.stack - Math.min(s.stack, n - Math.floor(i / s.stack) * s.stack)) / 2) *
+      s.pitch,
+  }));
 }

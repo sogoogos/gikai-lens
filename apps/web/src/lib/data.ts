@@ -13,8 +13,10 @@ import {
   endedAtDissolution,
   type FundsContext,
   type FundsOverview,
+  type FundsSpread,
   fundsContext,
   fundsOverview,
+  fundsSpread,
   type MemberFunds,
   type MemberRelatedFunds,
   memberDate,
@@ -147,6 +149,10 @@ export const relatedFundsShown = relatedFundsOfPerson !== null;
 /** 議員ページの、ほかの国会議員関係政治団体（決定事項50）。出さないときは null */
 export const relatedFundsOf = (personId: string): MemberRelatedFunds | null =>
   fundsOf(personId).kind === "pending" ? null : (relatedFundsOfPerson?.(personId) ?? null);
+
+/** 団体ごとの金額の広がりの図（決定事項84）。出せないときは null */
+export const fundsSpreadOf = (chamber: Chamber): FundsSpread | null =>
+  fundsSpread(ds, fundsCtx, chamber, refDate, relatedFundsOfPerson);
 
 /** 議員ページの政治資金の欄に出すもの（議員ページを置く院で決める） */
 export function fundsOf(personId: string): MemberFunds {

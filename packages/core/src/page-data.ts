@@ -15,6 +15,7 @@ import {
 } from "./dataset-helpers.ts";
 import { electorsView, hasElectorCount } from "./electors.ts";
 import { fundsOverview } from "./funds-overview.ts";
+import { fundsSpread } from "./funds-spread.ts";
 import { fundsContext, type MemberFunds, memberFunds, primaryChamberOf } from "./funds-view.ts";
 import { type MemberRelatedFunds, relatedFundsByPerson } from "./related-funds.ts";
 
@@ -49,7 +50,12 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
   for (const chamber of ds.chambers) {
     // 政治資金の全体のまとめ（決定事項48）。出さない院・準備中は、ページがない
     const overview = fundsOverview(ds, fundsCtx, chamber, refDate);
-    if (overview) out.set(`funds:${chamber.id}`, { overview, ...dissolutionData(chamber) });
+    if (overview)
+      out.set(`funds:${chamber.id}`, {
+        overview,
+        spread: fundsSpread(ds, fundsCtx, chamber, refDate, relatedOf),
+        ...dissolutionData(chamber),
+      });
     // 解散中は、解散したときの議員を、解散の日の所属で出す（決定事項47②）
     const asOf = memberDate(chamber, refDate);
     const current = currentMemberships(ds, chamber.id, asOf);

@@ -166,10 +166,17 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
         const at = "month" in p ? monthly?.[Number(String(p.month).slice(5)) - 1] : undefined;
         if (!monthly) err(`kokkaiWords: 「${w.word}」の読みと月ごとの数がない`);
         else if (
-          "month" in p ? at !== w.speeches : monthly.reduce((n, k) => n + k, 0) !== w.speeches
+          "month" in p
+            ? at !== w.speeches
+            : monthly.reduce<number>((n, k) => n + (k ?? 0), 0) !== w.speeches
         )
           err(`kokkaiWords: 「${w.word}」の月ごとの数が、発言の数と合わない`);
       }
+    // まだ読んでいない月（null）は、どの言葉でも同じ
+    const unread = new Set(
+      y.entries.map((e) => e.monthly.map((n) => (n === null ? 1 : 0)).join("")),
+    );
+    if (unread.size > 1) err(`kokkaiWords: ${y.year}年の、まだ読んでいない月が言葉によって違う`);
   }
   if (ds.partySubsidies) {
     const rows = ds.partySubsidies.parties;

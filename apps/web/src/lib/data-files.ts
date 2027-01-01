@@ -1025,7 +1025,6 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
   // 国会で出た言葉（決定事項78）。だれが・どの党が話したかと、発言の本文は、もとから持っていない
   const words = ds.kokkaiWords;
   const wordYears = [...(words?.years ?? [])].reverse();
-  const wordsReadOn = ds.sources.find((s) => s.id === words?.sourceId)?.retrievedAt ?? "";
   const monthText = (month: string) => `${Number(month.slice(0, 4))}年${Number(month.slice(5))}月`;
   const partialMonths = wordYears.flatMap((y) => y.months.filter((m) => m.partial));
   const wordNotes = [
@@ -1104,10 +1103,6 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
     ],
     () => [words?.sourceId],
   );
-  // まだ読んでいない月は、0 ではなく空にする
-  const isUnread = (y: WordYear, i: number) =>
-    `${y.year}-${String(i + 1).padStart(2, "0")}` >= wordsReadOn.slice(0, 7) &&
-    y.entries.every((e) => e.monthly[i] === 0);
   const wordMonthFile = table(
     {
       slug: "kokkai-words-monthly",
@@ -1116,7 +1111,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
         "「国会で出た言葉」に入っている言葉が出た発言の数を、1月から12月までの月ごとに並べたもの。",
       notes: [
         ...wordNotes,
-        "空の月は、まだ会議録を調べていない月です。会議録の公開には数週間かかるので、取得日に近い月の数は、あとで増えることがあります。0 でも、まだ公開されていないだけのことがあります。",
+        "空の月は、まだ会議録を調べていない月か、会議録がまだ少ししか公開されていない月です。0 の月は、会議録を調べて、その言葉が出なかった月です。",
         "会議の多い月は、どの言葉も数が多くなります。国会が開かれていない月は、0 か、少ない数です。",
         "新しい年から順に並べています。年の中は、読みの五十音順です。",
       ],
@@ -1132,7 +1127,7 @@ export function buildDataFiles(ds: Dataset, refDate: string, links: DataFileLink
           `month${i + 1}`,
           `${i + 1}月`,
           `${i + 1}月に、その言葉が出た発言の数`,
-          (r) => (isUnread(r.year, i) ? null : (r.e.monthly[i] ?? null)),
+          (r) => r.e.monthly[i] ?? null,
         ],
       ),
     ],

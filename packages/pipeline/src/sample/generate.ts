@@ -1244,6 +1244,8 @@ function sampleKokkaiWords(): KokkaiWords {
       const counts = [...share, n - (share[0] ?? 0) - (share[1] ?? 0)];
       const monthly = Array.from({ length: 12 }, (_, m) => {
         const at = months.indexOf(m + 1);
+        // 7月からは、まだ読んでいないことにする
+        if (m >= 6) return null;
         return at < 0 ? 0 : (counts[(at + j) % 3] ?? 0);
       });
       const field = WORD_FIELDS[(i + j) % WORD_FIELDS.length] ?? "governance";
@@ -1267,7 +1269,7 @@ function sampleKokkaiWords(): KokkaiWords {
         whole: {
           speeches: 9600,
           meetings: 120,
-          words: pick((w) => w.monthly.reduce((n, k) => n + k, 0)),
+          words: pick((w) => w.monthly.reduce<number>((n, k) => n + (k ?? 0), 0)),
         },
         months: months.map((m, i) => ({
           month: `2026-${String(m).padStart(2, "0")}`,
