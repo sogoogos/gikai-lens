@@ -42,17 +42,25 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
       expect(left(grid(over)), JSON.stringify(over)).not.toEqual([]);
   });
 
+  it("訂正した書類が収支の総括表だけなら、ほかのページは訂正前の書類のものを使う", () => {
+    const only: ConfirmedPages = { ...entry, summary: 2, expenditure: 12, unused: [4] };
+    const found = grid({ expenditure: 12, duplicates: [4], income: [5, 6, 7] });
+    const r = applyConfirmedPages(found, { pdfUrl, pages: 14 }, [only]);
+    expect(r).toEqual({ ...found, duplicates: [] });
+  });
+
   it("登録のない報告書と、ページ数の変わった（差し替えられた）報告書には使わない", () => {
     expect(left(grid(), { pdfUrl: "https://example.lg.jp/b.pdf", pages: 14 })).toEqual([7, 12]);
     expect(left(grid(), { pdfUrl, pages: 15 })).toEqual([7, 12]);
   });
 
-  it("置いてある登録は、使う総括表より後ろのページだけを除く", () => {
+  it("置いてある登録は、訂正した収支の総括表より後ろのページだけを除く", () => {
     expect(new Set(CONFIRMED_PAGES.map((c) => c.pdfUrl)).size).toBe(CONFIRMED_PAGES.length);
     for (const c of CONFIRMED_PAGES) {
       expect(c.summary, c.pdfUrl).toBeLessThan(c.expenditure);
       expect(c.unused.length, c.pdfUrl).toBeGreaterThan(0);
-      expect(Math.min(...c.unused), c.pdfUrl).toBeGreaterThan(c.expenditure);
+      expect(Math.min(...c.unused), c.pdfUrl).toBeGreaterThan(c.summary);
+      expect(c.unused, c.pdfUrl).not.toContain(c.expenditure);
       expect(Math.max(...c.unused), c.pdfUrl).toBeLessThanOrEqual(c.pages);
     }
   });
