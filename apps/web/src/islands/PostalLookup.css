@@ -133,6 +133,15 @@
   color: var(--link);
 }
 
+/* 開けることを示すブラウザの印を出す（flex にすると消える） */
+.lookup .basis > summary {
+  display: list-item;
+  padding: 11px 0;
+}
+.lookup .basis p {
+  margin: 0 0 8px;
+}
+
 /* わたしの代表カード（画像にする欄） */
 .lookup .rep-card > summary {
   font-weight: 700;

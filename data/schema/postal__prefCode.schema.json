@@ -76,7 +76,9 @@
             "items": {
               "type": "string",
               "enum": [
-                "census-town"
+                "census-town",
+                "office-town",
+                "office-rest"
               ]
             }
           }

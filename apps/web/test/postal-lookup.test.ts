@@ -7,6 +7,7 @@ import {
   normalizePostal,
   type PostalAreaInput,
   type PostalPayload,
+  sourcesFor,
 } from "../src/lib/postal-lookup.ts";
 
 const area = (
@@ -192,6 +193,35 @@ describe("lookupPostal", () => {
     const plain = lookupPostal(payload, "0000003");
     if (plain.status !== "found") throw new Error(plain.status);
     expect(plain.groups.every((g) => g.bases.length === 0)).toBe(true);
+  });
+
+  it("市区町村の条例の出典は、条例で区を決めた市区町村を調べたときだけ出す", () => {
+    const src = (title: string, place?: string) => ({
+      title,
+      url: `https://example.com/${title}`,
+      retrievedAt: "2026-12-01",
+      ...(place ? { place } : {}),
+    });
+    const p: PostalPayload = {
+      ...payload,
+      sources: [src("法律"), src("B市の条例", "A県 B市"), src("B市場町の条例", "A県 B市場町")],
+      ...encodePostalAreas([
+        area("0000011", "A県 B市", "本町", [0, 2, 3], undefined, ["office-town"]),
+        area("0000012", "A県 B市場町", "", [1, 2, 3], undefined, ["office-rest"]),
+        area("0000013", "A県 B市", "東町", [0, 1, 2, 3], ["split-by-office"]),
+        area("0000014", "A県 B市", "西町", [0, 2, 3]),
+      ]),
+    };
+    const titles = (postal: string) => {
+      const r = lookupPostal(p, postal);
+      if (r.status !== "found") throw new Error(r.status);
+      return sourcesFor(p, r).map((s) => s.title);
+    };
+    expect(titles("0000011")).toEqual(["法律", "B市の条例"]);
+    expect(titles("0000012")).toEqual(["法律", "B市場町の条例"]);
+    // 条例で決めていない結果には出さない
+    expect(titles("0000013")).toEqual(["法律"]);
+    expect(titles("0000014")).toEqual(["法律"]);
   });
 
   it("見つからない・不正な入力", () => {

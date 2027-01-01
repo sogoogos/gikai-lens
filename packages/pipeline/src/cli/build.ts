@@ -136,11 +136,22 @@ import {
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
 import {
+  OFFICE_AREAS_FILE,
+  OfficeAreasFile,
+  officeSourceId,
+} from "../sources/koshoku/office-areas.ts";
+import {
+  buildOfficeTowns,
+  type OfficeTowns,
+  unmatchedOfficeTowns,
+} from "../sources/koshoku/offices.ts";
+import {
   alignedCensusTowns,
   type BureauAreas,
   buildCoverage,
   bureauShortName,
   muniKey,
+  normalizeTown,
   resolvePostal,
   unmatchedTownRefs,
   usesCensusTowns,
@@ -154,7 +165,11 @@ import {
   waitingOf,
   waitingOver,
 } from "../sources/koshoku/reviewed-application.ts";
-import { REVIEWED_UNMATCHED_TOWNS, TOWN_ALIASES } from "../sources/koshoku/reviewed-towns.ts";
+import {
+  REVIEWED_UNMATCHED_OFFICE_TOWNS,
+  REVIEWED_UNMATCHED_TOWNS,
+  TOWN_ALIASES,
+} from "../sources/koshoku/reviewed-towns.ts";
 import {
   type ChamberSeats,
   KOSHOKU_LAW_ID,
@@ -573,7 +588,47 @@ console.log(
       : ""
   }、一覧がない ${noCensus.length}${noCensus.length > 0 ? `（${noCensus.slice(0, 10).map(muniName).join("、")}。一覧を取り直す：pnpm data:fetch:estat-towns）` : ""}`,
 );
-const postal = resolvePostal(towns, index, census);
+// 条例の支所の受け持ちの町名（data/reference/。運営者が確かめて置いたもの。#72・決定事項86）。
+// 別表が「〇〇支所管内」で区を分けている市区町村で、別表に名前のない町域を決めるのに使う
+const officeAreas = OfficeAreasFile.parse(
+  JSON.parse(await readFile(join(repoRoot, OFFICE_AREAS_FILE), "utf8")),
+).municipalities;
+const officeTowns = new Map<string, OfficeTowns>();
+const officeSourceIds = new Map<string, string>();
+const reviewedOffice = new Set(REVIEWED_UNMATCHED_OFFICE_TOWNS.map((r) => `${r.muni} ${r.town}`));
+for (const m of officeAreas) {
+  const key = muniOfCode.get(m.code);
+  const entries = key ? index.byMuni.get(key) : undefined;
+  if (!key || !entries?.some((e) => e.coverage.kind === "office")) {
+    console.log(
+      `  ！ 支所の受け持ちの一覧の ${m.code}（${m.name}）は、いまの別表では支所の管内で分かれていない（使わない）`,
+    );
+    continue;
+  }
+  const names = estat.municipalities.find((x) => x.code === m.code)?.towns ?? [];
+  check(
+    m.coversAll === true || names.length > 0,
+    `${m.name}：国勢調査の町名の一覧がない（pnpm data:fetch:estat-towns で取得する）`,
+  );
+  const built = buildOfficeTowns(entries, m, names);
+  const postalNames = new Set(
+    towns
+      .filter((t) => t.kind === "named" && muniKey(t.prefCode, t.municipalityName) === key)
+      .map((t) => normalizeTown(t.town)),
+  );
+  for (const town of unmatchedOfficeTowns(built, postalNames))
+    check(
+      reviewedOffice.has(`${key} ${town}`),
+      `条例の支所の受け持ちの「${town}」（${key}）に当たる町が、郵便番号データにも国勢調査にもない。表記の違いでないことを確かめて、REVIEWED_UNMATCHED_OFFICE_TOWNS に登録する（packages/pipeline/src/sources/koshoku/reviewed-towns.ts）`,
+    );
+  officeTowns.set(key, built);
+  officeSourceIds.set(key, officeSourceId(m));
+}
+const postal = resolvePostal(towns, index, census, officeTowns);
+const settledBy = (r: string) => postal.filter((p) => p.reasons.some((x) => x === r)).length;
+console.log(
+  `支所の管内で分かれる市区町村のうち、条例の受け持ちの町名を使うもの ${officeTowns.size}：支所の町名で決まった郵便番号 ${settledBy("office-town")}、本庁の区に決まった ${settledBy("office-rest")}、候補が複数のまま ${settledBy("split-by-office")}`,
+);
 
 const unresolvedBureau = postal.filter((p) => p.reasons.includes("bureau-unresolved")).length;
 check(
@@ -665,8 +720,10 @@ const out = buildKokkaiDistricts({
     japanpost: "src-japanpost-ken-all",
     hokkaidoBureau: "src-hokkaido-shicho",
     census: "src-estat-2020-towns",
+    offices: officeSourceIds,
   },
   census,
+  officeTowns,
 });
 // 国勢調査の町名で区を決めた町域があれば、その出典を足す
 if (out.postal.some((t) => t.districtSourceIds.includes("src-estat-2020-towns"))) {
@@ -675,8 +732,27 @@ if (out.postal.some((t) => t.districtSourceIds.includes("src-estat-2020-towns"))
     url: estat.pageUrl,
     title: estat.title,
     publisher: estat.publisher,
-    retrievedAt: estat.retrievedAt,
+    // 市区町村を足して取り直した日があれば、そのうちいちばん新しい日
+    retrievedAt: estat.municipalities.reduce(
+      (d, m) => (m.retrievedAt && m.retrievedAt > d ? m.retrievedAt : d),
+      estat.retrievedAt,
+    ),
     licenseId: ESTAT_TOWNS.licenseId,
+  };
+  check(Source.safeParse(s).success, `出典 ${s.id} がスキーマに合わない`);
+  sources.push(s);
+}
+// 条例の支所の受け持ちで区を決めた町域があれば、その条例を出典に足す
+for (const m of officeAreas) {
+  const id = officeSourceId(m);
+  if (!out.postal.some((t) => t.districtSourceIds.includes(id))) continue;
+  const s: Source = {
+    id,
+    url: m.ordinance.url,
+    title: `${m.ordinance.title}（${m.ordinance.number}）`,
+    publisher: m.name,
+    retrievedAt: m.ordinance.retrievedAt,
+    licenseId: "law",
   };
   check(Source.safeParse(s).success, `出典 ${s.id} がスキーマに合わない`);
   sources.push(s);

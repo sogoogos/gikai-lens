@@ -41,6 +41,8 @@ export const EstatTownsFile = z.strictObject({
       /** 境界データに書かれた市区町村名 */
       name: z.string().min(1),
       url: HttpUrl,
+      /** 取得した日（日本時間）。書いていなければ、上の retrievedAt */
+      retrievedAt: IsoDate.optional(),
       /** 取得した ZIP の sha256 */
       sha256: z.string().regex(/^[0-9a-f]{64}$/),
       /** 町丁・字の名前（境界データの S_NAME。重複を除いて並べたもの） */
