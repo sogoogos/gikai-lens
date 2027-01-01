@@ -1254,6 +1254,18 @@ describe("運営者が見て登録した一覧（決定事項44）", () => {
     expect(text).toContain(
       "両方に載るようになった議員がいる：見本 花子（A党）。auto党のページを見て",
     );
+    // 運営者が読めない党のページを見て終わらせたら、次の晩もそのまま
+    const ended = r.partyMemberships.map((pm) =>
+      pm.partyId === "party-auto"
+        ? { ...pm, to: pm.from, note: partyMovedNote("auto党の一覧", "A党の一覧") }
+        : pm,
+    );
+    const next = await run([reg()], {
+      sites: [byHandSite, auto("auto", null), auto("other", [])],
+      prev: { ...r, partyMemberships: ended },
+    });
+    expect(next.r.partyMemberships).toEqual(ended);
+    expect(next.r.notes.join("")).not.toContain("見本 花子");
   });
 
   it("登録に誤りがあれば、ほかの党が読めていても、どの党も前回のままにする（「読めなかった党」の印は付けない）", async () => {
