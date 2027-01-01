@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { checkIntegrity } from "@gikai-lens/core";
 import { describe, expect, it } from "vitest";
+import { generateSampleDataset, SAMPLE_DATE } from "../src/sample/generate.ts";
 import {
   isPartial,
   KOKKAI_WORDS_FILE,
   KokkaiWordsFile,
   kokkaiWordsFrom,
+  mergeYears,
   missedMonths,
   readingOf,
   settledMonths,
@@ -162,8 +165,9 @@ describe("月と年の言葉を選ぶ", () => {
   it("月が終わってすぐに読み、まだ少ししか公開されていない月は、数に入れない", () => {
     const at = (june: string) =>
       settledMonths(counts, new Map([...counts.keys()].map((m) => [m, june])));
-    // 4月・5月は、途中でも数が多いので入れる
-    expect([...at("2026-07-10").keys()]).toEqual(["2026-04", "2026-05"]);
+    // 5月は途中でも、数が多いので入れる。6月は少ないので入れない
+    expect([...at("2026-06-10").keys()]).toEqual(["2026-04", "2026-05"]);
+    expect([...at("2026-07-28").keys()]).toEqual(["2026-04", "2026-05"]);
     // 出そろったころに読めば、少ない月も入れる（国会が開かれていない月など）
     expect([...at("2026-07-29").keys()]).toEqual(["2026-04", "2026-05", "2026-06"]);
   });
@@ -172,6 +176,60 @@ describe("月と年の言葉を選ぶ", () => {
     const read = new Map([...counts].filter(([m]) => m !== "2026-05"));
     expect(missedMonths(2026, read)).toEqual(["2026-01", "2026-02", "2026-03", "2026-05"]);
     expect(missedMonths(2026, new Map())).toEqual([]);
+    // 年をまたいで読んだとき
+    expect(missedMonths(2026, new Map([...counts, ["2027-01", month("別年税")]]))).toEqual(
+      ["01", "02", "03", "07", "08", "09", "10", "11", "12"].map((m) => `2026-${m}`),
+    );
+  });
+
+  describe("年ごとの結果を、前の結果と合わせる", () => {
+    const rules = {
+      excluded: {},
+      readings: { 架空税: "かくうぜい", 見本税: "みほんぜい", 別年税: "べつねんぜい" },
+    };
+    const ex = { ...none, words: new Set<string>() };
+    const on = (read: ReadonlyMap<string, unknown>, day: string) =>
+      new Map([...read.keys()].map((m) => [m, day]));
+    const first = mergeYears(counts, on(counts, "2026-08-01"), null, ex, rules).file;
+
+    it("言葉を選べない年は入れず、出典の取得日も進めない", () => {
+      const read = new Map([["2027-01", month("別年税")]]);
+      const next = mergeYears(read, on(read, "2027-03-01"), first, ex, rules);
+      expect(next.file).toEqual(first);
+      expect(next.warnings.at(-1)).toContain("2027年：まだ言葉を選べない");
+    });
+
+    it("ほかの月の発言がとても少ない年も、まだ入れない", () => {
+      const few = countMonth(Array.from({ length: 70 }, (_, i) => speech(i, ["少数月"])));
+      const read = new Map([
+        ["2027-01", few],
+        ["2027-02", month("別年税")],
+      ]);
+      const next = mergeYears(read, on(read, "2027-08-01"), first, ex, rules);
+      expect(next.file).toEqual(first);
+    });
+
+    it("年をまたいで読んだときも、前の年の読み忘れを知らせる", () => {
+      const read = new Map([...counts, ["2027-01", month("別年税")]]);
+      const next = mergeYears(read, on(read, "2027-08-01"), first, ex, rules);
+      expect(next.warnings[0]).toContain("2026-12：まだ読んでいない");
+    });
+
+    it("数に入れた月を読んだ日だけを、取得日にする", () => {
+      const read = new Map([...counts, ["2026-07", countMonth([speech(1, ["少数月"])])]]);
+      const readOn = on(read, "2026-08-02").set("2026-07", "2026-08-03");
+      const next = mergeYears(read, readOn, first, ex, rules);
+      expect(next.file.retrievedAt).toBe("2026-08-02");
+      expect(next.warnings[0]).toContain("2026-07");
+      expect(next.file.years[0]?.entries[0]?.monthly[6]).toBeNull();
+    });
+
+    it("前に数が入っていた月が手元の記録になければ、止める", () => {
+      const read = new Map([...counts].filter(([m]) => m !== "2026-04"));
+      expect(() => mergeYears(read, on(read, "2026-08-02"), first, ex, rules)).toThrow(
+        /^2026-04：/,
+      );
+    });
   });
 });
 
@@ -184,6 +242,21 @@ it("カタカナの言葉の読みは、そのままひらがなにする", () =
 it("月の終わりから4週間たつまでは「途中」とする", () => {
   expect(isPartial("2026-12", "2027-01-28")).toBe(true);
   expect(isPartial("2026-12", "2027-01-29")).toBe(false);
+});
+
+it("整合性の検証：数に入れていない月は、どの言葉でも同じでなければならない", () => {
+  const ds = generateSampleDataset();
+  const words = ds.kokkaiWords;
+  if (!words) throw new Error("サンプルに言葉のデータがない");
+  const problems = (d: typeof ds) =>
+    checkIntegrity(d, SAMPLE_DATE).filter((x) => x.includes("まだ読んでいない月"));
+  expect(problems(ds)).toEqual([]);
+  // 1つの言葉だけ、読んでいない月（null）を 0 にする。合計は変わらない
+  const broken = structuredClone(words);
+  const first = broken.years[0]?.entries[0];
+  if (!first) throw new Error("言葉がない");
+  first.monthly = first.monthly.map((n) => n ?? 0);
+  expect(problems({ ...ds, kokkaiWords: broken })).toHaveLength(1);
 });
 
 describe("置いてある表（data/reference/kokkai-words.json）", () => {

@@ -211,8 +211,9 @@ export function selectWords(counts: ReadonlyMap<string, MonthCounts>, ex: Exclus
   const pool = new Set<string>();
   const months: Selection["months"] = [];
   for (const [month, c] of [...counts].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (c.speeches < MIN_SPEECHES) continue;
     const rest = total - c.speeches;
+    // ほかの月と比べて選ぶので、ほかの月の発言が少なすぎても選ばない
+    if (c.speeches < MIN_SPEECHES || rest < MIN_SPEECHES) continue;
     const rows: Candidate[] = [];
     for (const [word, e] of c.words) {
       const n = e.speeches;
