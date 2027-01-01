@@ -6,6 +6,7 @@ export * from "./elections.ts";
 export * from "./electors.ts";
 export * from "./finance.ts";
 export * from "./funds-overview.ts";
+export * from "./funds-spread.ts";
 export * from "./funds-view.ts";
 export * from "./integrity.ts";
 export * from "./lens.ts";
