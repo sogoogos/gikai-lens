@@ -11,6 +11,7 @@
  * 推測で1つに決めることはしない。
  */
 import type { JapanPostTown } from "../japanpost.ts";
+import { districtByOffice, type OfficeTowns } from "./offices.ts";
 import { type AreaNode, kanjiNumber, prefByName, type SingleMemberRow } from "./tables.ts";
 
 /** 選挙区のキー：都道府県コード-区の番号（例 13-1） */
@@ -331,6 +332,10 @@ export type Reason =
   | "unlisted-town"
   /** 別表に名前がなく、令和2年国勢調査の町丁・字の一覧にある別の町なので、「第N区に属しない区域」の区にした */
   | "census-town"
+  /** 条例で、受け持つ支所の町名にある（offices.ts） */
+  | "office-town"
+  /** 条例の支所の町名になく、国勢調査にある町なので、本庁の区にした（offices.ts） */
+  | "office-rest"
   | "not-found";
 
 export interface PostalDistricts {
@@ -390,14 +395,17 @@ export function alignedCensusTowns(
 
 /**
  * 郵便番号データの1行（町域）の小選挙区の候補。
- * census は alignedCensusTowns で残した国勢調査の町名（別表に名前のない町域を決めるのに使う）
+ * census は alignedCensusTowns で残した国勢調査の町名（別表に名前のない町域を決めるのに使う）。
+ * officeTowns は、条例の支所の受け持ちの町名（別表が「〇〇支所管内」で区を分けている市区町村）
  */
 export function resolveTown(
   t: JapanPostTown,
   index: CoverageIndex,
   census: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
+  officeTowns: ReadonlyMap<string, OfficeTowns> = new Map(),
 ): { candidates: Set<DistrictKey>; reason: Reason } {
-  const entries = index.byMuni.get(muniKey(t.prefCode, t.municipalityName)) ?? [];
+  const muni = muniKey(t.prefCode, t.municipalityName);
+  const entries = index.byMuni.get(muni) ?? [];
   const all = new Set(entries.map((e) => e.district));
   if (all.size === 0) return { candidates: all, reason: "not-found" };
   if (all.size === 1)
@@ -435,12 +443,12 @@ export function resolveTown(
   if (full.size === 0 && partial.size === 0) {
     // 別表に名前のない町域。国勢調査の町丁・字の一覧にある町なら、別表が挙げる町とは別の町なので、
     // 「第N区に属しない区域」の区に決める（別表の町名がすべて一覧にある市区町村だけ）
-    if (
-      offices.size === 0 &&
-      remainders.size === 1 &&
-      census.get(muniKey(t.prefCode, t.municipalityName))?.has(town)
-    )
+    if (offices.size === 0 && remainders.size === 1 && census.get(muni)?.has(town))
       return { candidates: remainders, reason: "census-town" };
+    // 支所の管内で分かれている市区町村は、条例の受け持ちの町名で決める
+    const byOffice = officeTowns.get(muni);
+    const d = offices.size > 0 && byOffice ? districtByOffice(town, byOffice) : null;
+    if (d) return { candidates: new Set([d.district]), reason: d.how };
     // それ以外は、「第N区に属しない区域」の区に入るとは限らない（別表のあとにできた町名・
     // 表記の違いなど）ので、その市区町村を含む区をすべて候補にする
     return { candidates: all, reason: offices.size > 0 ? "split-by-office" : "unlisted-town" };
@@ -493,10 +501,11 @@ export function resolvePostal(
   towns: JapanPostTown[],
   index: CoverageIndex,
   census: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
+  officeTowns: ReadonlyMap<string, OfficeTowns> = new Map(),
 ): PostalDistricts[] {
   const byPostal = new Map<string, { candidates: Set<DistrictKey>; reasons: Set<Reason> }>();
   for (const t of towns) {
-    const r = resolveTown(t, index, census);
+    const r = resolveTown(t, index, census, officeTowns);
     const cur = byPostal.get(t.postalCode) ?? { candidates: new Set(), reasons: new Set() };
     for (const d of r.candidates) cur.candidates.add(d);
     cur.reasons.add(r.reason);

@@ -13,11 +13,13 @@ describe("データの出典の区分", () => {
       src("c", "架空市", "municipality"),
       src("d", "架空の党", "party-site"),
       src("e", "衆議院", "shugiin"),
+      src("src-office-areas-99999", "架空市", "law"),
     ];
     const groups = groupSources(list);
     expect(groups.map((g) => g.name)).toEqual([
       "衆議院",
       "都道府県の選挙管理委員会",
+      "市区町村の条例（支所の受け持ち）",
       "政党の公式サイト",
       "そのほか",
     ]);

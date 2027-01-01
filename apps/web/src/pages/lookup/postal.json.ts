@@ -30,6 +30,7 @@ import {
   type PostalPayload,
   UNLISTED_TEXT,
 } from "../../lib/postal-lookup.ts";
+import { OFFICE_SOURCE_PREFIX } from "../../lib/source-groups.ts";
 import { urls } from "../../lib/urls.ts";
 
 export const GET: APIRoute = () => {
@@ -163,12 +164,29 @@ export const GET: APIRoute = () => {
     ];
   });
 
+  // 市区町村の条例（決定事項86）は、どの市区町村のものかを付けて配る
+  const ordinancePlace = new Map(
+    ds.postal.flatMap((t) =>
+      t.areas
+        .filter((a) => a.basis?.some((b) => b !== "census-town"))
+        .map((a): [string, string] => [
+          `${OFFICE_SOURCE_PREFIX}${a.municipalityCode}`,
+          `${prefByCode.get(t.prefCode)?.name ?? ""} ${a.municipalityName}`,
+        ]),
+    ),
+  );
   const sourceIds = [...new Set(ds.postal.flatMap((t) => [t.sourceId, ...t.districtSourceIds]))];
   const payload: PostalPayload = {
     v: 5,
     sources: sourceIds.map((id) => {
       const s = resolveSource(id);
-      return { title: s.title, url: s.url, retrievedAt: s.retrievedAt };
+      const place = ordinancePlace.get(id);
+      return {
+        title: s.title,
+        url: s.url,
+        retrievedAt: s.retrievedAt,
+        ...(place ? { place } : {}),
+      };
     }),
     districts,
     members,

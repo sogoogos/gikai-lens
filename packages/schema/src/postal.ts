@@ -20,8 +20,10 @@ export type PostalAmbiguity = z.infer<typeof PostalAmbiguity>;
  * 区を1つに決めたときの決め方のうち、画面で断るもの。
  * census-town：法律の区域（別表第一）に名前のない町域を、令和2年国勢調査の町丁・字の一覧にある別の町として、
  * 「第N区に属しない区域」の区にした（別表の町名がすべて国勢調査の一覧にある市区町村だけ。決定事項30）
+ * office-town・office-rest：別表が「〇〇支所管内」で区を分けている市区町村で、条例の支所の受け持ちの町名から決めた
+ * （office-town は受け持つ支所の区、office-rest はどの支所の受け持ちでもない町なので本庁の区。決定事項86）
  */
-export const PostalBasis = z.enum(["census-town"]);
+export const PostalBasis = z.enum(["census-town", "office-town", "office-rest"]);
 export type PostalBasis = z.infer<typeof PostalBasis>;
 
 /** 郵便番号の1区域（町域）と、それを含む選挙区 */
