@@ -37,6 +37,17 @@ describe("layoutRings（半数ずつ選ぶ議会の2つの輪）", () => {
         if (i > 0) expect(s.angle).toBeLessThanOrEqual(ring[i - 1]?.angle ?? 9);
   });
 
+  it.each([
+    [124, 124, 3, 5],
+    [40, 208, 1, 7],
+    [208, 40, 6, 2],
+  ])("行は、人数の比に近い所で分ける（%i人と%i人で、外側%i行・内側%i行）", (a, b, o, i) => {
+    const rowsIn = (seats: { x: number; y: number }[]) =>
+      new Set(seats.map((s) => Math.hypot(s.x, s.y).toFixed(6))).size;
+    const { outer, inner } = layoutRings(a, b);
+    expect([rowsIn(outer), rowsIn(inner)]).toEqual([o, i]);
+  });
+
   it("席の数が不正なら止める", () => {
     expect(() => layoutRings(-1, 3)).toThrow("席数が不正");
     expect(() => layoutRings(1.5, 3)).toThrow("席数が不正");

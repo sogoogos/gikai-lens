@@ -217,6 +217,12 @@ export interface TimelineRound {
   groups: [TimelineGroup] | [now: TimelineGroup, before: TimelineGroup];
 }
 
+/** 回次が1つ違いか（「第26回…」の次が「第27回…」）。回次の分からない名前は、続いているとみなさない */
+export function isNextRound(before: string, now: string): boolean {
+  const [a, b] = [before, now].map((name) => Number(/第(\d+)回/.exec(name)?.[1] ?? Number.NaN));
+  return a !== undefined && b !== undefined && b - a === 1;
+}
+
 /** 当選者の議席図に並べる回（古い順）。議席図にしない院は空 */
 export function timelineRounds(chamber: Chamber): TimelineRound[] {
   if (!hasTimeline(chamber)) return [];
@@ -252,7 +258,9 @@ export function timelineRounds(chamber: Chamber): TimelineRound[] {
     ...elections.flatMap((election, i): TimelineRound[] => {
       const [now, before] = [groups[i], groups[i - 1]];
       const { name, date } = election;
-      if (!now || (halves && !before)) return [];
+      if (!now) return [];
+      // 間の回のデータがないと、「前の回」ではない選挙の当選者を内側に置いてしまう。続いている回だけを並べる
+      if (halves && !(before && isNextRound(before.name, name))) return [];
       return halves && before
         ? [{ name, date, election, total: now.total + before.total, groups: [now, before] }]
         : [{ name, date, election, total: now.total, groups: [now] }];

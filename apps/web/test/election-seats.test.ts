@@ -57,6 +57,13 @@ describe("選挙の当選者の議席図", () => {
     }
   });
 
+  it("前の回は、回次が1つ違いのときだけ。間が抜けているときと、回次の分からない名前は、前の回とみなさない", () => {
+    expect(elections.isNextRound("第26回の選挙", "第27回の選挙")).toBe(true);
+    expect(elections.isNextRound("第25回の選挙", "第27回の選挙")).toBe(false);
+    expect(elections.isNextRound("第27回の選挙", "第26回の選挙")).toBe(false);
+    expect(elections.isNextRound("選挙", "第1回の選挙")).toBe(false);
+  });
+
   it("2つの輪の席は、外側・内側の順に並び、党派の番号は外側から続く。どの席も図に収まる", () => {
     const seats = ringSeats([
       [

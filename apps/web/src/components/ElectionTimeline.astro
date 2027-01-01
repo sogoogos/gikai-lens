@@ -139,7 +139,7 @@ const rowsOf = ([now, before]: readonly [TimelineGroup, TimelineGroup]) => {
               <tr>
                 <th scope="col">当選者の党派</th>
                 {r.groups.map((g: TimelineGroup, k) => (
-                  <th scope="col">
+                  <th scope="col" abbr={`${ringNames[k]} ${year(g.date)}`}>
                     {ringNames[k]}{g.sourceId && <Cite c={c} sourceId={g.sourceId} />}
                     <span class="sub">{year(g.date)}</span>
                   </th>
@@ -323,7 +323,9 @@ const rowsOf = ([now, before]: readonly [TimelineGroup, TimelineGroup]) => {
     });
     // 回ごとの共有のリンク（?kai=49）で来たときは、その回を出す
     const asked = rounds.findIndex((r) => r.kai === new URLSearchParams(location.search).get("kai"));
-    show(asked < 0 ? last : asked);
+    // 開いたときは動かさない（1つ前の回のリンクで開いても、切り替えたことにしない）
+    current = asked < 0 ? last : asked;
+    show(current);
     controls.hidden = false;
   }
 </script>
