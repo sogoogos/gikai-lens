@@ -256,7 +256,8 @@ export interface IncomeBand {
   total: Uint8Array;
 }
 
-const SECTION_NAME: Record<IncomeSection, string> = {
+/** 収入の項目の名前（様式の番号つき） */
+export const SECTION_NAME: Record<IncomeSection, string> = {
   3: "(3) 機関紙誌の発行その他の事業による収入",
   4: "(4) 借入金",
   5: "(5) 本部又は支部から供与された交付金に係る収入",

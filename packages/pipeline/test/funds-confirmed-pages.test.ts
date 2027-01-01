@@ -8,7 +8,9 @@ import type { GridResult } from "../src/funds/grid.ts";
 
 const pdfUrl = "https://example.lg.jp/a.pdf";
 // 2〜4ページが手書きで訂正した書類、7〜12ページが訂正前の書類
-const entry: ConfirmedPages = { pdfUrl, pages: 14, summary: 2, expenditure: 4, unused: [7, 12] };
+const sha256 = "a".repeat(64);
+const file = { pdfUrl, pages: 14, sha256 };
+const entry: ConfirmedPages = { ...file, summary: 2, expenditure: 4, unused: [7, 12] };
 const grid = (over: Partial<GridResult> = {}): GridResult => ({
   summary: 2,
   expenditure: 4,
@@ -20,8 +22,7 @@ const grid = (over: Partial<GridResult> = {}): GridResult => ({
   conflicts: [],
   ...over,
 });
-const left = (g: GridResult, report = { pdfUrl, pages: 14 }) =>
-  applyConfirmedPages(g, report, [entry]).duplicates;
+const left = (g: GridResult, report = file) => applyConfirmedPages(g, report, [entry]).duplicates;
 
 describe("総括表が2組ある報告書の、運営者が決めたページ（決定事項85）", () => {
   it("登録のとおりなら、訂正前の総括表を使わないものとして除く", () => {
@@ -60,7 +61,7 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
   it("訂正した書類が収支の総括表だけなら、ほかのページは訂正前の書類のものを使う", () => {
     const only: ConfirmedPages = { ...entry, summary: 2, expenditure: 12, unused: [4] };
     const found = grid({ expenditure: 12, duplicates: [4], income: [5, 6, 7] });
-    const r = applyConfirmedPages(found, { pdfUrl, pages: 14 }, [only]);
+    const r = applyConfirmedPages(found, file, [only]);
     expect(r).toEqual({ ...found, duplicates: [] });
   });
 
@@ -69,19 +70,21 @@ describe("総括表が2組ある報告書の、運営者が決めたページ（
       ...entry,
       income: [{ page: 8, section: 6, total: 7_962 }],
     };
-    const r = (g: GridResult) => applyConfirmedPages(g, { pdfUrl, pages: 14 }, [withIncome]);
-    expect(r(grid({ income: [] })).duplicates).toEqual([]);
-    expect(r(grid({ income: [3] })).duplicates).toEqual([7, 12]);
+    const r = (g: GridResult) => applyConfirmedPages(g, file, [withIncome]);
+    expect(r(grid({ income: [] }))).toMatchObject({ duplicates: [] });
+    expect(r(grid({ income: [] })).stop).toBeUndefined();
+    expect(r(grid({ income: [3] })).stop).toContain("収入の項目のページがある（3）");
   });
 
-  it("登録のない報告書と、ページ数の変わった（差し替えられた）報告書には使わない", () => {
-    expect(left(grid(), { pdfUrl: "https://example.lg.jp/b.pdf", pages: 14 })).toEqual([7, 12]);
-    expect(left(grid(), { pdfUrl, pages: 15 })).toEqual([7, 12]);
+  it("登録のない報告書と、中身の変わった（差し替えられた）報告書には使わない", () => {
+    expect(left(grid(), { ...file, pdfUrl: "https://example.lg.jp/b.pdf" })).toEqual([7, 12]);
+    expect(left(grid(), { ...file, sha256: "b".repeat(64) })).toEqual([7, 12]);
   });
 
   it("置いてある登録は、訂正した収支の総括表より後ろのページだけを除く", () => {
     expect(new Set(CONFIRMED_PAGES.map((c) => c.pdfUrl)).size).toBe(CONFIRMED_PAGES.length);
     for (const c of CONFIRMED_PAGES) {
+      expect(c.sha256, c.pdfUrl).toMatch(/^[0-9a-f]{64}$/);
       expect(c.summary, c.pdfUrl).toBeLessThan(c.expenditure);
       expect(c.unused.length, c.pdfUrl).toBeGreaterThan(0);
       expect(Math.min(...c.unused), c.pdfUrl).toBeGreaterThan(c.summary);

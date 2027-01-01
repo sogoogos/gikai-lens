@@ -136,6 +136,8 @@ export interface FundLog {
   detail: string;
   values?: FundReportValues;
   corrections?: string[];
+  /** 運営者が使うページを決めて読んだもの（データの Pull Request で、原本と見比べるため） */
+  confirmed?: ConfirmedPages;
   failedChecks?: { label: string; stated: number | null; computed: number | null }[];
   usage?: Usage;
   /** 読んだが、その団体の報告書かを人が確かめる理由 */
@@ -326,6 +328,7 @@ function surveyor(
 
 /** 読まずに止める理由（総括表が見つからない・ほかにもある・見分け直すと食い違う）。なければ null */
 function stopReason(g: GridResult): string | null {
+  if (g.stop) return g.stop;
   if (g.summary === 0) return "その2（収支の総括表）のページを見分けられない";
   if (g.duplicates.length > 0)
     // 訂正の前と後の両方が付いているなど。どちらを使うか決められない
@@ -344,7 +347,10 @@ const skippedOf = (g: GridResult) =>
  * 帯を作れなかったページは数えない（ほかの解像度で帯ができても使わない。combineGrids）
  */
 const unsettled = (g: GridResult) =>
-  g.duplicates.length === 0 && g.conflicts.length === 0 && (g.summary === 0 || g.expenditure === 0);
+  !g.stop &&
+  g.duplicates.length === 0 &&
+  g.conflicts.length === 0 &&
+  (g.summary === 0 || g.expenditure === 0);
 
 /** 読んだ報告書の情報（データに残すもの）。PDF にリンクしない届出先なら、その印を付ける */
 export function pdfInfoOf(
@@ -521,14 +527,15 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
       if (wrong && "stop" in wrong) throw new Error(wrong.stop);
       if (wrong) caution = wrong.caution;
       const pages = totalPages(pdf);
+      const file = { pdfUrl: hit.pdfUrl, pages, sha256: digest };
       // ページを見分ける。総括表が見つからなければ、解像度を変えてもう一度見分け、結果を合わせる
       const survey = surveyor(pdf, pages, dir, (g) =>
-        applyConfirmedPages(g, { pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages),
+        applyConfirmedPages(g, file, ctx.confirmedPages),
       );
       await survey.next();
       while (unsettled(survey.grid) && (await survey.next()));
       let grid = survey.grid;
-      const confirmed = confirmedFor({ pdfUrl: hit.pdfUrl, pages }, ctx.confirmedPages);
+      const confirmed = confirmedFor(file, ctx.confirmedPages);
       const byHand = confirmed?.income ?? [];
       const where = () => {
         const chosen =
@@ -650,7 +657,14 @@ export async function buildFundReports(ds: Dataset, ctx: FundsContext): Promise<
           checkedOn,
         });
         sources.push(source);
-        log({ status: "ok", detail: where(), values, ...corrections, usage: u });
+        log({
+          status: "ok",
+          detail: where(),
+          values,
+          ...corrections,
+          ...(confirmed ? { confirmed } : {}),
+          usage: u,
+        });
       } else {
         const failed = check.checks.filter((c) => !c.ok);
         const note = [

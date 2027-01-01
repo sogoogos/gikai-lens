@@ -317,10 +317,17 @@ describe("報告書を読んで記録する", () => {
     });
 
     it("運営者が使うページを決めた報告書は、登録のとおりに見分けられたときだけ読む", async () => {
-      const read = async (pages: number, over: Partial<GridResult> = {}) => {
+      const read = async (body: Uint8Array, over: Partial<GridResult> = {}) => {
         grid = { ...GRID, summary: 1, duplicates: [2], ...over };
         const confirmedPages = [
-          { pdfUrl: PDF_URL, pages, summary: 1, expenditure: 3, unused: [2] },
+          {
+            pdfUrl: PDF_URL,
+            pages: 3,
+            sha256: sha256(body),
+            summary: 1,
+            expenditure: 3,
+            unused: [2],
+          },
         ];
         const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
         try {
@@ -329,7 +336,7 @@ describe("報告書を読んで記録する", () => {
           grid = GRID;
         }
       };
-      const ok = await read(3);
+      const ok = await read(BODY);
       expect(ok.reports[0]).toMatchObject({
         status: "ok",
         pdf: { read: { summary: 1, expenditure: 3 } },
@@ -338,15 +345,15 @@ describe("報告書を読んで記録する", () => {
       expect(ok.logs[0]?.detail).toContain("運営者が決めたページ（使わない総括表 2）");
       // 訂正した総括表を見分けられず、訂正前のもの（2ページ目）だけが見つかった：何も送らずに止まる
       renders.length = 0;
-      const lost = await read(3, { summary: 2, duplicates: [] });
+      const lost = await read(BODY, { summary: 2, duplicates: [] });
       expect(renders).toEqual([]);
       expect(lost.reports[0]).toMatchObject({
         status: "mismatch",
         note: "総括表（その2・その13）のページがほかにもある（1）",
       });
       expect(lost.reports[0]).not.toHaveProperty("values");
-      // ページ数の違う PDF（差し替え）は、これまでどおり止まる
-      expect((await read(9)).reports[0]).toMatchObject({
+      // 中身の違う PDF（差し替え）は、これまでどおり止まる
+      expect((await read(new TextEncoder().encode("差し替え前"))).reports[0]).toMatchObject({
         status: "mismatch",
         note: "総括表（その2・その13）のページがほかにもある（2）",
       });
@@ -360,7 +367,15 @@ describe("報告書を読んで記録する", () => {
         const income =
           total === undefined ? {} : { income: [{ page: 3, section: 6 as const, total }] };
         const confirmedPages = [
-          { pdfUrl: PDF_URL, pages: 3, summary: 1, expenditure: 2, unused: [], ...income },
+          {
+            pdfUrl: PDF_URL,
+            pages: 3,
+            sha256: sha256(BODY),
+            summary: 1,
+            expenditure: 2,
+            unused: [],
+            ...income,
+          },
         ];
         const hit = { kind: "found" as const, pdfUrl: PDF_URL, source };
         try {
@@ -380,6 +395,8 @@ describe("報告書を読んで記録する", () => {
         pdf: { read: { summary: 1, expenditure: 2, income: [3], incomeBands: [3] } },
       });
       expect(ok.logs[0]?.detail).toContain("原本で読んだ収入の合計 3ページ");
+      // データの Pull Request に、項目・ページ・金額を出す
+      expect(ok.logs[0]?.confirmed?.income).toEqual([{ page: 3, section: 6, total: 10_000 }]);
       for (const wrong of [await read(9_999), await read()]) {
         expect(wrong.reports[0]).toMatchObject({
           status: "mismatch",
