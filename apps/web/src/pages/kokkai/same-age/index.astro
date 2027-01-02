@@ -33,7 +33,11 @@ const first = years[0] ?? refYear;
 const last = years.at(-1) ?? refYear;
 const counts = years.map((y) => births.filter((b) => b === y).length);
 const most = Math.max(1, ...counts);
-const listed = [...new Set(births)].sort((a, b) => a - b);
+// 生まれ年の記載がない議員は、最後の組に並べる（名前がどこにも出ないことのないように）
+const listed: (number | null)[] = [
+  ...[...new Set(births)].sort((a, b) => a - b),
+  ...(unknown > 0 ? [null] : []),
+];
 const candidacy: Candidacy[] = halls.map((h) => [h.chamber.name, h.minAge]);
 
 // 出典：立候補できる年齢（公職選挙法。定数の出典と同じ）、会派、議員の一覧
@@ -78,7 +82,7 @@ for (const h of halls) {
         <label class="year">
           <span class="visually-hidden">生まれ年</span>
           <span class="y-big num" aria-hidden="true" data-year-big>生まれ年を選ぶ</span>
-          <span class="y-sub num" aria-hidden="true" data-year-sub>下の丸を左右に動かしても選べます</span>
+          <span class="y-sub num" aria-hidden="true" data-year-sub><span>下の丸を左右に動かしても選べます</span></span>
           <select data-year-select autocomplete="off">
             <option value="">生まれ年を選ぶ</option>
             {years.map((y) => <option value={y} data-wareki={wareki(y)}>{`${y}年（${wareki(y)}）`}</option>)}
@@ -106,6 +110,7 @@ for (const h of halls) {
           value={Math.round((first + last) / 2)}
           step="1"
           data-year-range
+          aria-valuetext="まだ選んでいません"
           autocomplete="off"
           aria-label="生まれ年"
         />
@@ -168,8 +173,8 @@ for (const h of halls) {
         <summary>生まれ年ごとの一覧</summary>
         {
           listed.map((y) => (
-            <section data-list={y}>
-              <h2 class="num">{`${y}年（${wareki(y)}）`}</h2>
+            <section data-list={y ?? "none"}>
+              <h2 class="num">{y === null ? `生まれ年の記載がない議員（${unknown}人）` : `${y}年（${wareki(y)}）`}</h2>
               {halls.map((h) => {
                 const xs = h.people.filter((p) => p.born === y);
                 return (
@@ -240,8 +245,14 @@ for (const h of halls) {
       });
       for (const b of bars) b.classList.toggle("on", b.dataset.bar === String(year));
       part("year-big").textContent = `${year}年生まれ`;
-      part("year-sub").textContent =
-        `${select.selectedOptions[0]?.dataset.wareki ?? ""}・${refYear}年に${refYear - year}歳`;
+      // 和暦と年齢は、狭い画面では2行に分ける（どの年でも同じ高さにする）
+      part("year-sub").replaceChildren(
+        ...[select.selectedOptions[0]?.dataset.wareki ?? "", `${refYear}年に${refYear - year}歳`].map((text) => {
+          const span = document.createElement("span");
+          span.textContent = text;
+          return span;
+        }),
+      );
       part("older").textContent = String(r.older);
       part("younger").textContent = String(r.younger);
       const later = r.candidacyFrom && candidacyText(r.candidacyFrom);
@@ -324,6 +335,7 @@ for (const h of halls) {
     font-size: 26px;
     font-weight: 700;
     line-height: 1.25;
+    white-space: nowrap;
   }
   .y-big::after {
     content: "";
@@ -338,6 +350,10 @@ for (const h of halls) {
     color: var(--text-sub);
     font-size: 13px;
     line-height: 1.5;
+    white-space: nowrap;
+  }
+  .y-sub :global(span + span)::before {
+    content: "・";
   }
   /* 文字の上に、透明な選択欄を重ねる（押すと端末の選択画面が開く） */
   .year select {
@@ -423,7 +439,7 @@ for (const h of halls) {
   .later {
     max-width: 760px;
     width: 100%;
-    min-height: 24px;
+    min-height: 26px;
     margin: 2px auto 0;
     font-size: 13px;
     line-height: 1.6;
@@ -581,14 +597,32 @@ for (const h of halls) {
     color: var(--link);
     cursor: pointer;
   }
-  @media (max-width: 359px) {
+  /* 狭い画面：年の見出しと下の行を折り返さず、つまみを動かしても枠の高さを変えない */
+  @media (max-width: 389px) {
     .y-big {
       gap: 6px;
-      font-size: 18px;
-      white-space: nowrap;
+      font-size: 5.7vw;
     }
     .y-sub {
+      font-size: 3.15vw;
+    }
+    .later {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 359px) {
+    .y-sub {
+      display: grid;
+      min-height: 3em;
       font-size: 11px;
+      white-space: normal;
+    }
+    .y-sub :global(span + span)::before {
+      content: none;
+    }
+    .around,
+    .later {
+      min-height: 48px;
     }
   }
   @media (min-width: 900px) {

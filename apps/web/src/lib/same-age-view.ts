@@ -60,4 +60,9 @@ export function sameAgeHall(chamber: Chamber): SameAgeHall | null {
 const kokkai = ds.chambers.filter((c) => c.assemblyId === "kokkai");
 export const sameAgeHalls: SameAgeHall[] = kokkai.flatMap((c) => sameAgeHall(c) ?? []);
 /** どちらの院もそろっているときだけページを出す（片方だけの人数を、国会全体の人数と読まれないように） */
-export const hasSameAge = sameAgeHalls.length > 0 && sameAgeHalls.length === kokkai.length;
+export const allReady = (
+  halls: readonly Pick<SameAgeHall, "chamber">[],
+  chambers: readonly Chamber[],
+): boolean =>
+  chambers.length > 0 && chambers.every((c) => halls.some((h) => h.chamber.id === c.id));
+export const hasSameAge = allReady(sameAgeHalls, kokkai);

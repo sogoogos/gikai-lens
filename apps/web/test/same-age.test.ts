@@ -11,7 +11,9 @@ import {
 } from "../src/lib/same-age.ts";
 
 vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
-const { sameAgeHall, sameAgeHalls, hasSameAge } = await import("../src/lib/same-age-view.ts");
+const { allReady, sameAgeHall, sameAgeHalls, hasSameAge } = await import(
+  "../src/lib/same-age-view.ts"
+);
 const { currentMembers, ds, personById } = await import("../src/lib/data.ts");
 
 const candidacy: Candidacy[] = [
@@ -102,6 +104,14 @@ describe("表示用データ（サンプル）", () => {
       expect(kana).toEqual([...kana].sort(collator.compare));
     },
   );
+  it("どちらかの院がそろっていなければ、ページを出さない", () => {
+    const [a, b] = ds.chambers;
+    if (!a || !b) throw new Error("院が2つない");
+    expect(allReady([{ chamber: a }, { chamber: b }], [a, b])).toBe(true);
+    expect(allReady([{ chamber: a }], [a, b])).toBe(false);
+    expect(allReady([{ chamber: b }], [a, b])).toBe(false);
+    expect(allReady([], [])).toBe(false);
+  });
   it("生年が準備中の議員がいる院は出さない（人数を少なく見せない）", () => {
     const chamber = ds.chambers[0];
     const member = chamber && currentMembers(chamber)[0];
