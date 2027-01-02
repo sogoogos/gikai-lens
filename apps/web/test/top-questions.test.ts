@@ -32,6 +32,15 @@ describe("トップの「問いから見る」", () => {
       { chamber: "", text: "並べて見る", href: "/kokkai/population/" },
     ]);
   });
+  it("同い年の議員の問いは、議員の生まれた年がそろっているときだけ出す", () => {
+    const text = "自分と同い年の議員は、何人いる？";
+    const has = (href: string | null) =>
+      topQuestions([chamber("甲院")], "/area/", null, href).find((q) => q.text === text)?.answers;
+    expect(has(null)).toBeUndefined();
+    expect(has("/kokkai/same-age/")).toEqual([
+      { chamber: "", text: "生まれ年を選ぶ", href: "/kokkai/same-age/" },
+    ]);
+  });
   it("どの院も数を出せない問いは出さない", () => {
     const none = { "first-term": "準備中", women: "準備中", "age-70-plus": "準備中" };
     const qs = topQuestions([chamber("甲院", { lens: none })], "/area/");

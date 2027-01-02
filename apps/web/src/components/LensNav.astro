@@ -1,6 +1,7 @@
 ---
 /** レンズの切り替え。各レンズは固定URLのページなので、ボタンは普通のリンク */
 import type { Chamber, Lens } from "@gikai-lens/schema";
+import { hasSameAge } from "../lib/same-age-view.ts";
 import { urls } from "../lib/urls.ts";
 
 interface Props {
@@ -32,6 +33,12 @@ const { chamber, lenses, current } = Astro.props;
         条件を組み合わせる
       </a>
     </li>
+    {/* 生まれ年を選ぶページ（決定事項91）。両院を1ページで見せる */}
+    {hasSameAge && (
+      <li>
+        <a href={urls.sameAge()}>同い年</a>
+      </li>
+    )}
   </ul>
 </nav>
 

@@ -5,6 +5,7 @@ import { dissolutionOf, ds, hasMemberData, refDate } from "../lib/data.ts";
 import { electionsOf } from "../lib/elections.ts";
 import { formatDate } from "../lib/format.ts";
 import { populationViews } from "../lib/population-view.ts";
+import { hasSameAge } from "../lib/same-age-view.ts";
 import { type LensSlug, QUESTION_LENSES, topQuestions } from "../lib/top-questions.ts";
 import { formatTurnout, turnoutOf } from "../lib/turnout.ts";
 import { urls } from "../lib/urls.ts";
@@ -46,6 +47,7 @@ const questions = topQuestions(
     }),
   urls.area(),
   populationViews.length > 0 ? urls.population() : null,
+  hasSameAge ? urls.sameAge() : null,
 );
 ---
 
