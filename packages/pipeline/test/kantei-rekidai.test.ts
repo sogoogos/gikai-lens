@@ -226,6 +226,6 @@ describe("置いてある名簿（data/reference/cabinets.json）", () => {
   it("役職の名前に、印や代理・日付が残っていない", () => {
     for (const r of file.rows)
       for (const t of r.titles)
-        expect(t).not.toMatch(/^兼|▲|臨時代理|事務代理|廃止|^(平成|令和).*～$/);
+        expect(t).not.toMatch(/^兼|▲|臨時代理|事務代理|廃止|設置］|^(平成|令和).*～$/);
   });
 });
