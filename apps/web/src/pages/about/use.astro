@@ -85,8 +85,8 @@ const cautions: { title: string; text: string }[] = [
       ]
     : []),
   {
-    title: "席の位置や色に、意味はありません",
-    text: "議席図は模式図で、実際の座席とは違います。色は党派を見分けるためのもので、党のイメージカラーではありません。",
+    title: "席の左右や色に、意味はありません",
+    text: "議席図は模式図で、実際の座席とは違います。いまの議員の議席図では、会派の中で当選回数の多い議員ほど、後ろ（外側）の席に置いています。色は党派を見分けるためのもので、党のイメージカラーではありません。",
   },
 ];
 ---
@@ -128,7 +128,7 @@ const cautions: { title: string; text: string }[] = [
           <div>
             <dt>数字を使うとき</dt>
             <dd>
-              総務省「{exampleSource.title}」をもとに議会レンズが整理・整形
+              {exampleSource.publisher}「{exampleSource.title}」をもとに議会レンズが整理・整形
               <br />
               <span class="url">{url(urls.election(exampleElection))}</span>
               <br />
