@@ -330,6 +330,25 @@ describe("照合", () => {
       ok: false,
       unreadable: ["membershipFees.amount"],
     });
+  });
+
+  it("党費・会費の員数だけが読めないときは、止めない（員数は載せない）", () => {
+    const fees = { ...READ.membershipFees, members: -1 };
+    const noCount: SummaryRead = {
+      ...READ,
+      membershipFees: fees,
+      unreadable: ["membershipFees.members"],
+    };
+    expect(reconcile(noCount, bands)).toMatchObject({ ok: true, unreadable: [] });
+    // ほかの欄も読めなければ、これまでどおり止める
+    const other: SummaryRead = {
+      ...noCount,
+      unreadable: [...noCount.unreadable, "donations.individual"],
+    };
+    expect(reconcile(other, bands)).toMatchObject({
+      ok: false,
+      unreadable: ["donations.individual"],
+    });
     // その3 の帯を送らなかった（本年の収入が合わない）
     expect(reconcile(READ, bands.slice(1)).ok).toBe(false);
     const over = { ...READ, donations: { ...READ.donations, specifiedOfIndividual: 400_000 } };
