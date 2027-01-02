@@ -5,7 +5,7 @@
  */
 import { siteConfig } from "../../../../../gikai-lens.config.ts";
 import EntityPage from "../../components/EntityPage.astro";
-import { ds, fundsOverviewOf, shugiin } from "../../lib/data.ts";
+import { ds, fundsOverviewOf, shugiin, sourceById } from "../../lib/data.ts";
 import { electionsOf, hasTimeline } from "../../lib/elections.ts";
 import { fundsYearLabel } from "../../lib/funds.ts";
 import { glossaryEntries } from "../../lib/glossary-entries.ts";
@@ -19,6 +19,8 @@ const funds = fundsOverviewOf(shugiin);
 const fundsYear = funds ? fundsYearLabel(funds.year) : null;
 const url = (path: string) => `${siteConfig.siteUrl.replace(/\/$/, "")}${path}`;
 const exampleElection = electionsOf(shugiin).at(-1);
+// 例の資料の名前は、出典のデータから取る（資料が変わっても、ずれないように）
+const exampleSource = exampleElection && sourceById.get(exampleElection.sourceId);
 
 interface Link {
   href: string;
@@ -34,13 +36,13 @@ const questions: { q: string; links: Link[] }[] = [
     q: "議席は、どう変わってきたか",
     links: chambers
       .filter(hasTimeline)
-      .map((c) => ({ href: `${urls.elections(c)}#timeline`, text: c.name })),
+      .map((c) => ({ href: `${urls.elections(c)}#timeline`, text: `${c.name}の議席` })),
   },
   {
     q: "投票率は、選挙の回や都道府県でどう違うか",
     links: chambers
       .filter((c) => electionsOf(c).some((e) => turnoutOf(e)))
-      .map((c) => ({ href: `${urls.elections(c)}#turnout`, text: c.name })),
+      .map((c) => ({ href: `${urls.elections(c)}#turnout`, text: `${c.name}の投票率` })),
   },
   {
     q: "議員の年代や女性の割合は、人口と比べてどうか",
@@ -78,7 +80,7 @@ const cautions: { title: string; text: string }[] = [
     ? [
         {
           title: "政治資金は、全体ではありません",
-          text: `衆議院議員に関係する団体の、${fundsYear}です。報告書の画像を AI で読み取り、内訳と合計が合ったものだけを載せています。1件ずつ原本と見比べてはいないので、記事などに使うときは、ページのリンクから原本を確かめてください。`,
+          text: `まとめのページの合計は、議員1人に1つまでの「資金管理団体」の、${fundsYear}だけです。政党の支部や後援会などの分と、数字をまだ載せられていない団体の分は入っていません。報告書の画像を AI で読み取り、内訳と合計が合ったものだけを載せています。1件ずつ原本と見比べてはいないので、記事などに使うときは、ページのリンクから原本を確かめてください。`,
         },
       ]
     : []),
@@ -105,10 +107,10 @@ const cautions: { title: string; text: string }[] = [
     <ul class="points">
       <li><strong>事前の連絡はいりません。</strong></li>
       <li>
-        サイトの文章・図・共有用の画像は、「議会レンズ」の名前とページの URL を書けば使えます（<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a>）。切り取ったり作り直したりしたときは、そのことも書いてください。
+        サイトの文章・図・共有用の画像は、「議会レンズ」の名前とページの URL を書けば、商用でも使えます（<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a>）。切り取ったり作り直したりしたときは、そのことも書いてください。
       </li>
       <li>
-        もとの資料の条件は、国会や総務省など、出典ごとに違います。<a href={urls.data()}>データの配布</a>の「利用条件」にまとめています。
+        もとの資料の条件は、国会・総務省・都道府県・政党など、出典ごとに違います。<a href={urls.about("data-sources")}>データの出典</a>の「出典と利用条件」にまとめています。
       </li>
       <li>議会レンズが、授業や記事の主張に賛成しているように見える書き方はしないでください。</li>
     </ul>
@@ -122,11 +124,11 @@ const cautions: { title: string; text: string }[] = [
         <dd>議会レンズ「衆議院の選挙の結果」<br /><span class="url">{url(urls.elections(shugiin))}</span><br />（2027年1月2日に閲覧）</dd>
       </div>
       {
-        exampleElection && (
+        exampleElection && exampleSource && (
           <div>
             <dt>数字を使うとき</dt>
             <dd>
-              総務省「{exampleElection.name} 速報結果」をもとに議会レンズが整理・整形
+              総務省「{exampleSource.title}」をもとに議会レンズが整理・整形
               <br />
               <span class="url">{url(urls.election(exampleElection))}</span>
               <br />
