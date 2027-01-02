@@ -1,4 +1,5 @@
 import type { Dataset, Person } from "@gikai-lens/schema";
+import { cabinetItems } from "./career.ts";
 import {
   changesOfCommittee,
   changesOfFaction,
@@ -118,11 +119,17 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       const turnout = ds.electionTurnout.filter((t) => ids.includes(t.electionId));
       return turnout.length > 0 ? { turnout } : {};
     };
+    // それより前の回の選挙の日（olderDates）は議員の経歴だけに使い、このページには出さないので除く
+    const pastShown = () => {
+      if (ds.pastElections?.chamberId !== chamber.id) return {};
+      const { olderDates: _, ...past } = ds.pastElections;
+      return { past };
+    };
     out.set(`elections:${chamber.id}`, {
       elections,
       results: elections.map((e) => resultsOf(e.id)),
       ...turnoutData(elections.map((e) => e.id)),
-      ...(ds.pastElections?.chamberId === chamber.id ? { past: ds.pastElections } : {}),
+      ...pastShown(),
     });
     elections.forEach((e, i) => {
       out.set(`election:${e.id}`, {
@@ -289,6 +296,9 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       speechStats: ds.speechStats
         .filter((s) => s.personId === person.id)
         .map(({ checkedOn: _, ...rest }) => rest),
+      // 国会と内閣での経歴の、内閣での役職（決定事項90）。当選は memberships に入っている。役職のない人には入れない
+      // （名簿を取り込んでも、その人のページのデータは変わらないので、更新日を進めない）
+      ...cabinetPostsOf(ds, person.id),
       candidates: ds.candidateResults.filter((r) => r.personId === person.id),
       districts: ds.districts.filter((d) => districtIds.has(d.id)).map((d) => d.name),
       factions: ds.factions.filter((f) => factionIds.has(f.id)).map((f) => f.name),
@@ -389,6 +399,12 @@ export function canonicalJson(value: unknown): string {
     }
     return v;
   });
+}
+
+/** 議員ページの経歴の、内閣での役職（ページの更新日用） */
+function cabinetPostsOf(ds: Dataset, personId: string) {
+  const items = ds.cabinetHistory ? cabinetItems(ds.cabinetHistory, personId) : [];
+  return items.length > 0 ? { cabinetPosts: items } : {};
 }
 
 /** 議員ページの政治資金の欄の中身（ページの更新日用）。準備中なら何も入れない。読み取った日（checkedOn）は除く */

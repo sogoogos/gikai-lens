@@ -1,0 +1,145 @@
+{
+  "title": "curated/cabinet-turnover.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "cabinetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "vice-minister": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https?:\\/\\/\\S+$",
+              "format": "uri"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publisher": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retrievedAt": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "licenseId": {
+              "type": "string",
+              "enum": [
+                "sample",
+                "self-reported",
+                "pdl-1.0",
+                "gov-standard-2.0",
+                "law",
+                "cc-by-4.0",
+                "shugiin",
+                "sangiin",
+                "japanpost-zipcode",
+                "member-site",
+                "party-site",
+                "prefecture",
+                "municipality",
+                "interview",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "url",
+            "title",
+            "publisher",
+            "retrievedAt",
+            "licenseId"
+          ],
+          "additionalProperties": false
+        },
+        "secretary": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https?:\\/\\/\\S+$",
+              "format": "uri"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publisher": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retrievedAt": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "licenseId": {
+              "type": "string",
+              "enum": [
+                "sample",
+                "self-reported",
+                "pdl-1.0",
+                "gov-standard-2.0",
+                "law",
+                "cc-by-4.0",
+                "shugiin",
+                "sangiin",
+                "japanpost-zipcode",
+                "member-site",
+                "party-site",
+                "prefecture",
+                "municipality",
+                "interview",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "url",
+            "title",
+            "publisher",
+            "retrievedAt",
+            "licenseId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "vice-minister",
+        "secretary"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    }
+  },
+  "required": [
+    "cabinetId",
+    "on",
+    "sources",
+    "reason",
+    "checkedAt"
+  ],
+  "additionalProperties": false
+}

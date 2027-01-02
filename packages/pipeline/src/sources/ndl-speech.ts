@@ -30,10 +30,13 @@ export function speechQueryUrl(q: {
   until: string;
   startRecord?: number;
   maximumRecords?: number;
+  /** 発言者の肩書き（部分一致。半角空白は OR） */
+  position?: string;
 }): string {
   const u = new URL(`${ORIGIN}/api/speech`);
   // 半角空白は OR になるので除く
   u.searchParams.set("speaker", q.speaker.replace(/[\s　]/g, ""));
+  if (q.position) u.searchParams.set("speakerPosition", q.position);
   u.searchParams.set("from", q.from);
   u.searchParams.set("until", q.until);
   u.searchParams.set("maximumRecords", String(q.maximumRecords ?? NDL.maximumRecords));

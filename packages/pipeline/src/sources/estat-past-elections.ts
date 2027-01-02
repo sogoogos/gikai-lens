@@ -24,6 +24,8 @@ export const PastElectionsFile = z.strictObject({
   /** 取得した PDF の sha256 */
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   chamberId: PastElections.shape.chamberId,
+  /** 第35〜38回（1979〜1986年）の選挙の日だけ。冊子の3ページの同じ表から（決定事項90） */
+  olderDates: PastElections.shape.olderDates,
   rounds: PastElections.shape.rounds,
 });
 export type PastElectionsFile = z.infer<typeof PastElectionsFile>;
@@ -33,7 +35,12 @@ export function pastElectionsFrom(file: PastElectionsFile): {
   source: Source;
 } {
   return {
-    pastElections: { sourceId: SOURCE_ID, chamberId: file.chamberId, rounds: file.rounds },
+    pastElections: {
+      sourceId: SOURCE_ID,
+      chamberId: file.chamberId,
+      ...(file.olderDates ? { olderDates: file.olderDates } : {}),
+      rounds: file.rounds,
+    },
     source: {
       id: SOURCE_ID,
       url: file.fileUrl,

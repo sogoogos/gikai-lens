@@ -6,6 +6,7 @@
  */
 import type {
   Assembly,
+  CabinetHistory,
   Chamber,
   Committee,
   Dataset,
@@ -147,6 +148,7 @@ export function manifestDescription(args: {
   pastElections?: PastElections | undefined;
   partySubsidies?: PartySubsidies | undefined;
   kokkaiWords?: KokkaiWords | undefined;
+  cabinetHistory?: CabinetHistory | undefined;
   members?: {
     memberships: Membership[];
     speechStats?: SpeechStats[];
@@ -183,6 +185,7 @@ export function manifestDescription(args: {
     ...(args.electors ? ["選挙区ごとの有権者の数"] : []),
     ...(args.population ? ["日本の人口（年齢・男女別）"] : []),
     ...(m ? [`${hasSangiin ? "衆議院・参議院" : "衆議院"}の議員・会派・委員会・${roles}`] : []),
+    ...(args.cabinetHistory ? ["議員の歴代の内閣での役職"] : []),
     ...((m?.speechStats ?? []).length > 0 ? ["国会での発言件数"] : []),
     ...(args.kokkaiWords ? ["国会会議録に出た言葉と発言の数"] : []),
     ...((m?.politicalOrganizations ?? []).length > 0 ? ["議員の資金管理団体"] : []),
@@ -246,6 +249,8 @@ export function assembleKokkaiDataset(args: {
   pastElections?: PastElections;
   partySubsidies?: PartySubsidies;
   kokkaiWords?: KokkaiWords;
+  /** 歴代の内閣での役職（決定事項90） */
+  cabinetHistory?: CabinetHistory;
   pageLastmod: PageLastmod;
 }): Dataset {
   const { sources, chambers, districts, pageLastmod } = args;
@@ -297,6 +302,7 @@ export function assembleKokkaiDataset(args: {
     ...(args.pastElections ? { pastElections: args.pastElections } : {}),
     ...(args.partySubsidies ? { partySubsidies: args.partySubsidies } : {}),
     ...(args.kokkaiWords ? { kokkaiWords: args.kokkaiWords } : {}),
+    ...(args.cabinetHistory ? { cabinetHistory: args.cabinetHistory } : {}),
     // 最近の変更は、前回のデータと比べてから足す（cli/build.ts。決定事項36）
     changes: [],
     postal: districts.postal,

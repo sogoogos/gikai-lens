@@ -2,7 +2,7 @@
  * 運営者が出典を調べて登録するデータ（data/curated/）。取り込みのときに検証し、データセットに反映する。
  */
 import { z } from "zod";
-import { EntityId, HttpUrl, IsoDate, PersonId, Sha256 } from "./primitives.ts";
+import { EntityId, HttpUrl, IsoDate, PartialDate, PersonId, Sha256 } from "./primitives.ts";
 import { LicenseId } from "./source.ts";
 
 /** 調べたときに見た出典 */
@@ -154,6 +154,61 @@ export const CuratedSpeechSpeaker = z.strictObject({
   checkedAt: IsoDate,
 });
 export type CuratedSpeechSpeaker = z.infer<typeof CuratedSpeechSpeaker>;
+
+/**
+ * 歴代の内閣での役職の突き合わせを補う登録（docs/plan.md の決定事項90。data/curated/cabinet-posts/{人のID}.json）。
+ * 首相官邸の名簿と国会会議録だけでは決められないところを、運営者が公式の記録で確かめて登録する
+ */
+export const CuratedCabinetPosts = z
+  .strictObject({
+    personId: PersonId,
+    /** 取り違えを防ぐための氏名（データの氏名と字体・空白を除いて同じでなければ止める） */
+    name: z.string().min(1),
+    /** 首相官邸の名簿でのふりがな（名簿の誤りなどで、データのふりがなと違うときだけ） */
+    rosterKana: z
+      .string()
+      .regex(/^[\p{Script=Hiragana}ー\s]+$/u)
+      .optional(),
+    /** 会議録での氏名の書き方（ひらがなと漢字の交ぜ書きなど、データの氏名と違うときだけ） */
+    recordNames: z.array(z.string().min(1)).min(1).optional(),
+    /** 名簿と会議録に載っている同じ氏名の人が、この人ではないとき true */
+    namesake: z.literal(true).optional(),
+    /** 内閣の途中で就いたのに、名簿に日が書かれていない役職の、就いた日（日が分からなければ年月だけ） */
+    starts: z
+      .array(
+        z.strictObject({
+          /** data/reference/cabinets.json の内閣の id */
+          cabinetId: EntityId,
+          /** 名簿に書かれている役職の名前 */
+          title: z.string().min(1),
+          from: PartialDate,
+          source: CuratedSource,
+        }),
+      )
+      .min(1)
+      .optional(),
+    /** 登録する理由と、確かめたこと */
+    reason: z.string().min(1),
+    checkedAt: IsoDate,
+  })
+  .refine((c) => c.rosterKana || c.recordNames || c.namesake || c.starts, {
+    message: "rosterKana・recordNames・namesake・starts のどれかを書く",
+  });
+export type CuratedCabinetPosts = z.infer<typeof CuratedCabinetPosts>;
+
+/**
+ * 名簿が、途中の一斉の入れ替えのあとの顔ぶれしか載せていない内閣の、入れ替えの日の出典
+ * （docs/plan.md の決定事項90。data/curated/cabinet-turnover.json）
+ */
+export const CuratedCabinetTurnover = z.strictObject({
+  cabinetId: EntityId,
+  on: IsoDate,
+  /** 役職の種類ごとの出典 */
+  sources: z.strictObject({ "vice-minister": CuratedSource, secretary: CuratedSource }),
+  reason: z.string().min(1),
+  checkedAt: IsoDate,
+});
+export type CuratedCabinetTurnover = z.infer<typeof CuratedCabinetTurnover>;
 
 /**
  * 在職の終わりの登録（docs/plan.md の決定事項35。data/curated/departures/{在職のID}.json）。

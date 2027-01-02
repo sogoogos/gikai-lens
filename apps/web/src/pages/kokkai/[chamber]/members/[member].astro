@@ -1,5 +1,6 @@
 ---
 import {
+  careerOf,
   electedInLabels,
   evaluateLens,
   isPartyMovedNote,
@@ -199,7 +200,6 @@ const c = new Citations()
   )
   .add(...(partyDataPending ? [] : partyHistory.flatMap(partySourceIds)))
   .addFrom(person.birthDate)
-  .addFrom(person.career)
   .addFrom(person.exBureaucrat)
   .add(...roles.map((r) => r.sourceId))
   .addFrom(hereditaryPending || person.hereditary.value === null ? undefined : person.hereditary)
@@ -267,9 +267,14 @@ const partyNote = (pm: PartyMembership): string | null => {
 const partyNoteIsDated = (pm: PartyMembership) =>
   pm.to === null ? confirmedBy(pm.note) !== null : listedPeriodBy(pm.note) !== null;
 
-const careerSorted = [...person.career]
-  .filter((x) => x.value)
-  .sort((a, b) => ((a.value?.start ?? "") < (b.value?.start ?? "") ? -1 : 1));
+// 国会と内閣での経歴（決定事項90）。新しい順。長いときは、先の数件だけを開いて出す（残りが2件までなら、畳まずに全部出す）
+const career = careerOf(ds, person.id);
+const CAREER_SHOWN = 6;
+const careerOpen = career.length <= CAREER_SHOWN + 2 ? career.length : CAREER_SHOWN;
+const careerParts = [career.slice(0, careerOpen), career.slice(careerOpen)];
+// 参議院でも当選した人（衆議院の議員一覧の「1（参2）」）
+const otherHouseWins = membership.timesElected.note ?? null;
+c.add(...career.flatMap((x) => x.sourceIds));
 
 const lensResults = lensesFor(chamber)
   .filter((l) => l.predicate !== "all")
@@ -810,7 +815,47 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
       </section>
 
       <section class="card wide" aria-labelledby="h-career">
-        <h2 id="h-career" class="card-title">経歴・活動</h2>
+        <h2 id="h-career" class="card-title">国会と内閣での経歴</h2>
+        {career.length === 0 && <p class="sub">{NO_DATA}</p>}
+        {
+          careerParts.map(
+            (items, n) =>
+              items.length > 0 && (
+                <Fragment>
+                  {n === 1 && <Fragment set:html={`<details class="career-more"><summary>これより前の${items.length}件</summary>`} />}
+                  <ol class="career">
+                    {items.map((x) => (
+                      <li class={x.kind}>
+                        <span class="when num">{x.when}</span>
+                        <span class="what">
+                          {x.text}
+                          <CiteList c={c} sourceIds={x.sourceIds} />
+                          {x.charge && <span class="small sub">{x.charge}</span>}
+                          {x.sub && (
+                            <span class="small sub">
+                              {x.sub}
+                              {x.byRecord && "（会議録で確認）"}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  {n === 1 && <Fragment set:html="</details>" />}
+                </Fragment>
+              ),
+          )
+        }
+        {
+          otherHouseWins && (
+            <p class="sub career-other">
+              {otherHouseWins}
+              <Cite c={c} sourceId={membership.timesElected.sourceId} />
+            </p>
+          )
+        }
+        {/* 内閣での役職の名簿を、まだ取り込んでいないとき */}
+        {!ds.cabinetHistory && <p class="sub">内閣での役職：{PENDING}</p>}
         {/* 元官僚のレンズの判定に使う値（#103）。レンズのページの表と同じ府省庁を、ここにも出典つきで出す */}
         <dl class="kv career-facts">
           <dt>府省庁での勤務</dt>
@@ -827,36 +872,11 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
             <Cite c={c} sourceId={person.exBureaucrat.sourceId} />
           </dd>
         </dl>
-        {
-          careerSorted.length === 0 ? (
-            <p class="sub">経歴の項目（年と所属・役職）：{NO_DATA}</p>
-          ) : (
-            <ol class="timeline">
-              {careerSorted.map((e) => (
-                <li>
-                  <span class="when num sub small">
-                    {e.value?.start.slice(0, 4)}
-                    {e.value?.end ? `〜${e.value.end.slice(0, 4)}` : ""}
-                  </span>
-                  <span class="what">
-                    {e.value?.text}
-                    <Cite c={c} sourceId={e.sourceId} />
-                  </span>
-                </li>
-              ))}
-              {current && (
-                <li class="now">
-                  <span class="when sub small">現在</span>
-                  <span class="what">
-                    {chamber.name}議員
-                    {membership.timesElected.value ? `（当選${membership.timesElected.value}回）` : ""}
-                    <Cite c={c} sourceId={membership.timesElected.sourceId} />
-                  </span>
-                </li>
-              )}
-            </ol>
-          )
-        }
+        <PhoneFold label="経歴の見方（学歴と職歴は載せていません）">
+          <p class="small sub">
+            選挙の当選と、大臣・副大臣・大臣政務官などの役職を、新しい順に並べています。役職の年月は、その内閣が始まった月か、途中で就いた月です。2013年9月までの副大臣・大臣政務官などは、公式の名簿が見つからないため、国会会議録の肩書きで確かめました（「会議録で確認」の年月は、その肩書きの発言が最初に載った月で、就いた月とは限りません）。その役職での発言が会議録にないときは、載っていません。当選は、いまの院での分です。学歴や職歴は、全員を同じようにそろえられる公式の資料がないため、載せていません。
+          </p>
+        </PhoneFold>
       </section>
 
       <section class="card" aria-labelledby="h-committees">
@@ -1368,31 +1388,49 @@ const pastVotesNote = votesNote(pastResults.flatMap((x) => x.rows));
     align-items: center;
     gap: 6px;
   }
-  .timeline {
+  .career {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 20px;
-    border-left: 2px solid var(--border);
-    display: grid;
-    gap: 14px;
-  }
-  .timeline li {
-    position: relative;
+    padding: 0;
     display: grid;
   }
-  .timeline li::before {
-    content: "";
-    position: absolute;
-    left: -27px;
-    top: 6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--accent);
+  .career li {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 0 8px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
   }
-  .timeline li.now::before {
-    background: var(--accent);
+  .career .when {
+    color: var(--text-sub);
+  }
+  .career .when,
+  .career .what {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .career .post .what {
+    font-weight: 700;
+  }
+  .career .what .sub {
+    display: block;
+    font-weight: 400;
+  }
+  /* details は set:html で出すので、印（data-astro-cid）が付かない */
+  :global(.career-more > summary) {
+    padding: 10px 0;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--link);
+    border-top: 1px solid var(--border);
+  }
+  .career-other {
+    margin: 0;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .career-facts {
+    margin-top: 14px;
   }
   .what {
     font-size: 15px;

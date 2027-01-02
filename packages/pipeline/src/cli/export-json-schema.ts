@@ -5,6 +5,8 @@
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
+  CuratedCabinetPosts,
+  CuratedCabinetTurnover,
   CuratedDeparture,
   CuratedHereditary,
   CuratedPartyList,
@@ -21,6 +23,8 @@ await mkdir(outDir, { recursive: true });
 // 運営者が登録するデータ（data/curated/）。登録するときにエディタで形式を確かめられるように
 const schemas: Record<string, z.ZodType> = {
   ...FILE_SCHEMAS,
+  "curated/cabinet-posts/{id}.json": CuratedCabinetPosts,
+  "curated/cabinet-turnover.json": CuratedCabinetTurnover,
   "curated/departures/{id}.json": CuratedDeparture,
   "curated/hereditary/{id}.json": CuratedHereditary,
   "curated/party-lists/{id}.json": CuratedPartyList,

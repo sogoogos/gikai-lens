@@ -28,6 +28,8 @@
     "data:fetch:kokkai-words": "node packages/pipeline/src/cli/fetch-kokkai-words.ts",
     "data:fetch:population": "node packages/pipeline/src/cli/fetch-population.ts",
     "data:fetch:estat-towns": "node packages/pipeline/src/cli/fetch-estat-towns.ts",
+    "data:fetch:cabinets": "node packages/pipeline/src/cli/fetch-cabinets.ts",
+    "data:fetch:cabinet-speech-posts": "node packages/pipeline/src/cli/fetch-cabinet-speech-posts.ts",
     "data:funds": "node packages/pipeline/src/cli/funds.ts",
     "data:funds-recheck": "node packages/pipeline/src/cli/funds-recheck.ts",
     "data:funds-latest": "node packages/pipeline/src/cli/funds-latest.ts",

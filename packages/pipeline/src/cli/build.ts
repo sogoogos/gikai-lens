@@ -66,6 +66,7 @@ import {
   SHUGIIN_HOST_INTERVAL,
 } from "../build/shugiin-members.ts";
 import { buildSpeechStatsFromApi, NDL_HOST_INTERVAL } from "../build/speech-stats.ts";
+import { readCuratedCabinetPosts, readCuratedCabinetTurnover } from "../curated/cabinet-posts.ts";
 import { readCuratedDepartures } from "../curated/departures.ts";
 import { applyCuratedHereditary, readCuratedHereditary } from "../curated/hereditary.ts";
 import { readCuratedPartyLists } from "../curated/party-lists.ts";
@@ -74,6 +75,7 @@ import { readCuratedSpeechSpeakers, speakerAliases } from "../curated/speech-spe
 import { applyCuratedWomen, readCuratedWomen, womenNotes } from "../curated/women.ts";
 import { obtain } from "../fetch/cached.ts";
 import { PoliteFetcher } from "../fetch/http.ts";
+import { buildCabinetHistory } from "../normalize/cabinet-history.ts";
 import {
   buildCandidateResults,
   buildPastCandidateResults,
@@ -135,6 +137,7 @@ import {
 } from "../sources/hokkaido-bureau.ts";
 import { SOURCE_HOSTS } from "../sources/hosts.ts";
 import { JAPANPOST, parseUtfKenAll } from "../sources/japanpost.ts";
+import { CABINETS_FILE, CabinetsFile } from "../sources/kantei-rekidai.ts";
 import {
   OFFICE_AREAS_FILE,
   OfficeAreasFile,
@@ -179,6 +182,7 @@ import {
   parseSeatsArticle,
   parseSingleMemberDistricts,
 } from "../sources/koshoku/tables.ts";
+import { CABINET_SPEECH_POSTS_FILE, CabinetSpeechPostsFile } from "../sources/ndl-cabinet-posts.ts";
 import { PARTY_HOST_INTERVALS } from "../sources/party-sites.ts";
 import { ELECTORS_FILE, ElectorsFile, electorsFrom } from "../sources/soumu-electors.ts";
 import {
@@ -1294,6 +1298,19 @@ const subsidies = partySubsidiesFrom(
 const words = kokkaiWordsFrom(
   KokkaiWordsFile.parse(JSON.parse(await readFile(join(repoRoot, KOKKAI_WORDS_FILE), "utf8"))),
 );
+// 議員の、歴代の内閣での役職（data/reference/。運営者が首相官邸の名簿と国会会議録から取得して置いたもの。決定事項90）
+const readReference = async (path: string): Promise<unknown> =>
+  JSON.parse(await readFile(join(repoRoot, path), "utf8"));
+const careers = buildCabinetHistory({
+  file: CabinetsFile.parse(await readReference(CABINETS_FILE)),
+  speech: CabinetSpeechPostsFile.parse(await readReference(CABINET_SPEECH_POSTS_FILE)),
+  curated: await readCuratedCabinetPosts(join(repoRoot, "data/curated/cabinet-posts")),
+  turnover: await readCuratedCabinetTurnover(join(repoRoot, "data/curated/cabinet-turnover.json")),
+  people: women.people,
+  cabinetRoles: cab.roles,
+});
+for (const n of careers.notes) console.log(`  ！ ${n}`);
+reviewNotes.push(...careers.notes);
 const prevSources = prevDs?.sources ?? [];
 const stepSources = [
   ...sources,
@@ -1311,6 +1328,7 @@ const stepSources = [
   pastEl.source,
   ...subsidies.sources,
   words.source,
+  ...careers.sources,
   ...electors.sources,
   ...fund.sources,
   ...related.sources,
@@ -1369,6 +1387,7 @@ const assembled = assembleKokkaiDataset({
   pastElections: pastEl.pastElections,
   partySubsidies: subsidies.partySubsidies,
   kokkaiWords: words.kokkaiWords,
+  cabinetHistory: careers.history,
   pageLastmod: {},
 });
 const refDate = assembled.manifest.generatedAt;

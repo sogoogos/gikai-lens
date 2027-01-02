@@ -1,0 +1,20 @@
+{
+  "personId": "m710",
+  "name": "渡辺 猛之",
+  "starts": [
+    {
+      "cabinetId": "cabinet-99-1",
+      "title": "国土交通副大臣",
+      "from": "2021-04",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/99_suga/meibo/fukudaijin/watanabe_takeyuki.html",
+        "title": "国土交通副大臣 渡辺 猛之 (わたなべ たけゆき)（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    }
+  ],
+  "reason": "首相官邸の名簿には、途中で就いた日が書かれていない。首相官邸の経歴のページに、2021年4月に就いたとある。前任の岩井茂樹が2021年4月30日に退いたこととも合う",
+  "checkedAt": "2027-01-02"
+}

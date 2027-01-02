@@ -1,0 +1,32 @@
+{
+  "personId": "m378",
+  "name": "細野 豪志",
+  "starts": [
+    {
+      "cabinetId": "cabinet-94-3",
+      "title": "内閣府特命担当大臣〔消費者及び食品安全 節電啓発等担当〕",
+      "from": "2011-06",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/105/meibo/daijin/hosono_goshi.html",
+        "title": "防災大臣 細野 豪志（ほその ごうし）（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    },
+    {
+      "cabinetId": "cabinet-94-3",
+      "title": "内閣府特命担当大臣〔原子力損害賠償支援機構（平成23年8月10日～） 原発事故の収束及び再発防止担当（平成23年6月27日～）〕",
+      "from": "2011-06",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/105/meibo/daijin/hosono_goshi.html",
+        "title": "防災大臣 細野 豪志（ほその ごうし）（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    }
+  ],
+  "reason": "首相官邸の名簿には、途中で就いた日が書かれていない。首相官邸の経歴のページに、2011年6月に就いたとある。名簿の担当の行の「平成23年6月27日～」とも合う",
+  "checkedAt": "2027-01-02"
+}

@@ -1,0 +1,20 @@
+{
+  "personId": "m310",
+  "name": "西田 昭二",
+  "starts": [
+    {
+      "cabinetId": "cabinet-101-3",
+      "title": "総務大臣政務官",
+      "from": "2024-01",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/101_kishida/meibo/seimukan/nishida_shoji.html",
+        "title": "総務大臣政務官 西田 昭二 (にしだ しょうじ)（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    }
+  ],
+  "reason": "首相官邸の名簿には、途中で就いた日が書かれていない。首相官邸の経歴のページに、2024年1月に就いたとある。前任の小森卓郎が2024年1月31日に退いたこととも合う",
+  "checkedAt": "2027-01-02"
+}

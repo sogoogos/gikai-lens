@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Assembly, Chamber } from "./assembly.ts";
+import { CabinetHistory } from "./cabinet-history.ts";
 import { Change } from "./changes.ts";
 import { Electors } from "./electors.ts";
 import {
@@ -112,6 +113,8 @@ export type Dataset = {
   partySubsidies?: PartySubsidies | undefined;
   /** 国会で出た言葉（ファイルがないときは入れない。決定事項78） */
   kokkaiWords?: KokkaiWords | undefined;
+  /** 議員の、歴代の内閣での役職（ファイルがないときは入れない。決定事項90） */
+  cabinetHistory?: CabinetHistory | undefined;
   /** 最近の変更（取り込みで分かった公式の資料の変更。古い順。ファイルがないときは空。決定事項36） */
   changes: Change[];
   /** 都道府県ごとの郵便番号の表（prefectures の順） */
@@ -140,6 +143,7 @@ export const FILE_SCHEMAS = {
   "past-elections.json": PastElections,
   "party-subsidies.json": PartySubsidies,
   "kokkai-words.json": KokkaiWords,
+  "cabinet-history.json": CabinetHistory,
   "changes.json": z.array(Change),
   "page-lastmod.json": PageLastmod,
   "postal/{prefCode}.json": PostalTable,

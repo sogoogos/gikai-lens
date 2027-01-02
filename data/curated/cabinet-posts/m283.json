@@ -1,0 +1,20 @@
+{
+  "personId": "m283",
+  "name": "長坂 康正",
+  "starts": [
+    {
+      "cabinetId": "cabinet-97-3",
+      "title": "内閣府大臣政務官",
+      "from": "2017-03",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/104/meibo/fukudaijin/nagasaka_yasumasa.html",
+        "title": "厚生労働副大臣 長坂 康正 (ながさか やすまさ)（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    }
+  ],
+  "reason": "首相官邸の名簿には、途中で就いた日が書かれていない。首相官邸の経歴のページに、2017年3月に就いたとある。前任の務台俊介が2017年3月10日に退いたこととも合う",
+  "checkedAt": "2027-01-02"
+}
