@@ -109,6 +109,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
       ds.pastElections,
       ds.partySubsidies,
       ds.kokkaiWords,
+      ds.cabinetHistory,
       ds.postal,
     ],
     used,
@@ -116,6 +117,7 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
   for (const t of ds.postal) for (const id of t.districtSourceIds) used.add(id);
   for (const p of ds.parties) for (const id of p.memberListSourceIds) used.add(id);
   if (ds.partySubsidies) used.add(ds.partySubsidies.breakdownSourceId);
+  for (const p of ds.cabinetHistory?.posts ?? []) if (p.fromSourceId) used.add(p.fromSourceId);
   for (const id of used) if (!sourceIds.has(id)) err(`未登録の出典ID: ${id}`);
   for (const id of sourceIds) if (!used.has(id)) err(`どこからも使われていない出典: ${id}`);
 
@@ -186,6 +188,27 @@ export function checkIntegrity(ds: Dataset, refDate: string): string[] {
     for (const x of rows)
       if (x.partyId !== null && !partyIds.has(x.partyId))
         err(`partySubsidies: 政党 ${x.partyId} がない`);
+  }
+  if (ds.cabinetHistory) {
+    const { cabinets, posts } = ds.cabinetHistory;
+    const personIds = new Set(ds.people.map((p) => p.id));
+    const startOf = new Map(cabinets.map((c) => [c.id, c.startedOn]));
+    for (const d of duplicates(cabinets.map((c) => c.id)))
+      err(`cabinetHistory: 内閣の ID が重複 ${d}`);
+    for (const [i, c] of cabinets.entries())
+      if (i > 0 && (cabinets[i - 1]?.startedOn ?? "") > c.startedOn)
+        err(`cabinetHistory: 内閣が始まった順でない（${c.name}）`);
+    for (const p of posts) {
+      const where = `cabinetHistory: ${p.personId} の ${p.cabinetId}`;
+      const start = startOf.get(p.cabinetId);
+      if (!personIds.has(p.personId)) err(`${where}：人がいない`);
+      if (!start) err(`${where}：内閣がない`);
+      // 就いた日は年月だけのことがあるので、書かれている桁まで比べる
+      else if (p.from && p.from < start.slice(0, p.from.length))
+        err(`${where}：就いた日が内閣の始まりより前`);
+      if (p.to && p.to < (p.from ?? start ?? "")) err(`${where}：退いた日が就いた日より前`);
+      if (p.basis === "speech" && !p.from) err(`${where}：会議録の役職に日付がない`);
+    }
   }
   if (ds.pastElections) {
     const { chamberId, rounds } = ds.pastElections;

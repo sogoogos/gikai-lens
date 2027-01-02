@@ -250,6 +250,35 @@ describe("差分", () => {
     expect(diffReport(at(3), at(3))).not.toContain("古い総選挙");
   });
 
+  it("歴代の内閣での役職の追加・変更・削除を書く", () => {
+    const at = (...posts: [string, string | null][]) =>
+      data({
+        cabinetHistory: {
+          cabinets: [{ id: "cabinet-1", name: "第1次架空内閣", startedOn: "2013-01-01" }],
+          posts: posts.map(([title, to]) => ({
+            personId: "m1",
+            cabinetId: "cabinet-1",
+            kind: "minister",
+            titles: [title],
+            from: null,
+            to,
+            basis: "roster",
+            sourceId: "src-a",
+          })),
+        },
+      });
+    expect(diffReport(data({}), at(["架空大臣", null]))).toContain(
+      "追加：m1：第1次架空内閣 架空大臣",
+    );
+    expect(diffReport(at(["架空大臣", null]), at(["架空大臣", "2013-05-01"]))).toContain(
+      "変更：m1：第1次架空内閣 架空大臣",
+    );
+    expect(diffReport(at(["架空大臣", null]), at())).toContain("削除：m1：第1次架空内閣 架空大臣");
+    expect(diffReport(at(["架空大臣", null]), at(["架空大臣", null]))).not.toContain(
+      "歴代の内閣での役職",
+    );
+  });
+
   it("変化がなければそう書く。前回のデータがなければすべて新しいものとして出す", () => {
     expect(diffReport(data({}), data({}))).toContain("（データの中身の変化はありません）");
     expect(diffReport(null, data({}))).toContain("（前回のデータなし）");

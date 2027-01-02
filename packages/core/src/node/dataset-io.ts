@@ -6,6 +6,7 @@ import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promise
 import { join } from "node:path";
 import {
   Assembly,
+  CabinetHistory,
   CandidateResult,
   Chamber,
   Change,
@@ -159,6 +160,14 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     () => false,
   ))
     ? ((await r("electors.json", Electors)) ?? undefined)
+    : undefined;
+
+  // 議員の、歴代の内閣での役職（なくてもよい。決定事項90）
+  const cabinetHistory = (await readFile(join(dir, "cabinet-history.json")).then(
+    () => true,
+    () => false,
+  ))
+    ? ((await r("cabinet-history.json", CabinetHistory)) ?? undefined)
     : undefined;
 
   // 古い総選挙の党派別の当選者数（なくてもよい。決定事項71）
@@ -322,6 +331,7 @@ export async function loadDataset(dir: string): Promise<Dataset> {
     ...(pastElections ? { pastElections } : {}),
     ...(partySubsidies ? { partySubsidies } : {}),
     ...(kokkaiWords ? { kokkaiWords } : {}),
+    ...(cabinetHistory ? { cabinetHistory } : {}),
     changes,
     postal,
     pageLastmod,
@@ -468,6 +478,18 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   else await rm(join(dir, "party-subsidies.json"), { force: true });
   if (ds.kokkaiWords) await writeFile(join(dir, "kokkai-words.json"), wordsJson(ds.kokkaiWords));
   else await rm(join(dir, "kokkai-words.json"), { force: true });
+  // 1件を1行に（差分を見やすくするため）
+  if (ds.cabinetHistory)
+    await writeFile(
+      join(dir, "cabinet-history.json"),
+      `{\n${Object.entries(ds.cabinetHistory)
+        .map(
+          ([k, xs]) =>
+            `  ${JSON.stringify(k)}: [\n${xs.map((x) => `    ${JSON.stringify(x)}`).join(",\n")}\n  ]`,
+        )
+        .join(",\n")}\n}\n`,
+    );
+  else await rm(join(dir, "cabinet-history.json"), { force: true });
   if (ds.fundReports.length === 0) await rm(join(dir, "fund-reports.json"), { force: true });
   if (ds.partyMemberships.length === 0)
     await rm(join(dir, "party-memberships.json"), { force: true });

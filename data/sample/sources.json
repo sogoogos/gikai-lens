@@ -152,6 +152,22 @@
     "licenseId": "sample"
   },
   {
+    "id": "src-sample-cabinets",
+    "url": "https://example.com/gikai-lens-sample/cabinets",
+    "title": "サンプルデータ（架空）：歴代内閣の名簿",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
+    "id": "src-sample-cabinet-speeches",
+    "url": "https://example.com/gikai-lens-sample/cabinetSpeeches",
+    "title": "サンプルデータ（架空）：会議録の発言者の肩書き",
+    "publisher": "議会レンズ（サンプル）",
+    "retrievedAt": "2026-12-01",
+    "licenseId": "sample"
+  },
+  {
     "id": "src-sample-postal",
     "url": "https://example.com/gikai-lens-sample/postal",
     "title": "サンプルデータ（架空）：郵便番号と選挙区の対応",

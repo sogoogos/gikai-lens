@@ -33,6 +33,7 @@ export type DiffInput = Pick<
   | "pastElections"
   | "partySubsidies"
   | "kokkaiWords"
+  | "cabinetHistory"
   | "changes"
 >;
 
@@ -394,6 +395,34 @@ export function diffReport(
     JSON.stringify(next.kokkaiWords) === JSON.stringify(p.kokkaiWords)
       ? []
       : (next.kokkaiWords?.years.map(wordList) ?? ["- 載せなくなった"]),
+  );
+  // 歴代の内閣での役職（決定事項90）。名簿を取り直したときと、議員・登録が変わったときに変わる
+  const posts = keyedDiff(
+    p.cabinetHistory?.posts ?? [],
+    next.cabinetHistory?.posts ?? [],
+    (x) => `${x.personId}/${x.cabinetId}/${x.titles.join()}`,
+  );
+  const cabinetName = new Map(
+    [...(p.cabinetHistory?.cabinets ?? []), ...(next.cabinetHistory?.cabinets ?? [])].map((c) => [
+      c.id,
+      c.name,
+    ]),
+  );
+  const postLine = (x: NonNullable<Dataset["cabinetHistory"]>["posts"][number]) =>
+    `${x.personId}：${cabinetName.get(x.cabinetId) ?? x.cabinetId} ${x.titles.join("・")}`;
+  const SHOWN = 30;
+  section(
+    "歴代の内閣での役職",
+    empty(posts)
+      ? []
+      : [
+          `- ${count(posts)}（議員のページの「国会と内閣での経歴」に出る）`,
+          ...[
+            ...posts.added.map((x) => `- 追加：${postLine(x)}`),
+            ...posts.changed.map(([, b]) => `- 変更：${postLine(b)}`),
+            ...posts.removed.map((x) => `- 削除：${postLine(x)}`),
+          ].slice(0, SHOWN),
+        ],
   );
   section(
     "選挙",

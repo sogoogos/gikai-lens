@@ -1,4 +1,5 @@
 export * from "./assembly.ts";
+export * from "./cabinet-history.ts";
 export * from "./changes.ts";
 export * from "./curated.ts";
 export * from "./dataset.ts";

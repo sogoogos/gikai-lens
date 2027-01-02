@@ -1,0 +1,20 @@
+{
+  "personId": "m553",
+  "name": "上月 良祐",
+  "starts": [
+    {
+      "cabinetId": "cabinet-101-3",
+      "title": "経済産業副大臣",
+      "from": "2023-12",
+      "source": {
+        "url": "https://www.kantei.go.jp/jp/101_kishida/meibo/fukudaijin/koduki_ryosuke.html",
+        "title": "経済産業副大臣 上月 良祐 (こうづき りょうすけ)（経歴）",
+        "publisher": "首相官邸",
+        "retrievedAt": "2027-01-02",
+        "licenseId": "pdl-1.0"
+      }
+    }
+  ],
+  "reason": "首相官邸の名簿には、途中で就いた日が書かれていない。首相官邸の経歴のページに令和5年に就いたとあり、前任の酒井庸行が2023年12月14日に退いているので、2023年12月",
+  "checkedAt": "2027-01-02"
+}

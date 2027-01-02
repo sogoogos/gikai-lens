@@ -14,6 +14,8 @@ import {
 } from "@gikai-lens/core";
 import {
   type Assembly,
+  type CabinetHistory,
+  type CabinetPost,
   type CareerEntry,
   type Chamber,
   type Change,
@@ -101,6 +103,8 @@ const SRC = {
   profiles: "src-sample-profiles",
   relatives: "src-sample-relatives",
   roles: "src-sample-roles",
+  cabinets: "src-sample-cabinets",
+  cabinetSpeeches: "src-sample-cabinet-speeches",
   postal: "src-sample-postal",
   speeches: "src-sample-speeches",
   fundOrgs: "src-sample-fund-orgs",
@@ -129,6 +133,8 @@ const SOURCE_TITLES: Record<keyof typeof SRC, string> = {
   profiles: "議員の経歴・生年月日・性別",
   relatives: "親族の公職経験",
   roles: "役職・委員会",
+  cabinets: "歴代内閣の名簿",
+  cabinetSpeeches: "会議録の発言者の肩書き",
   postal: "郵便番号と選挙区の対応",
   speeches: "国会での発言件数（会議録）",
   fundOrgs: "政治団体名簿（令和8年3月31日時点の議員の資金管理団体）",
@@ -1100,6 +1106,7 @@ export function generateSampleDataset(): Dataset {
     pastElections: samplePastElections(shugiin.id),
     partySubsidies: samplePartySubsidies(parties),
     kokkaiWords: sampleKokkaiWords(),
+    cabinetHistory: sampleCabinetHistory(roles),
     changes: sampleChanges({
       memberships,
       factions,
@@ -1120,6 +1127,52 @@ export function generateSampleDataset(): Dataset {
   };
   // 政治資金は衆議院のいまの議員全員がそろっているので、公開した年分として記録した状態にする（実データの取り込みと同じ）
   return recordFundsPublication(dataset, SAMPLE_DATE);
+}
+
+/**
+ * 架空の、歴代の内閣での役職（決定事項90）。いまの内閣の役職のある人に、前の内閣での役職を付ける。
+ * 続けて就いている役職・途中から就いた役職・途中で退いた役職・会議録で確かめた役職の見え方を確かめられるようにする
+ */
+function sampleCabinetHistory(roles: Role[]): CabinetHistory {
+  const cabinets = [
+    ["cabinet-1-1", "第1次架空内閣", "2008-09-24"],
+    ["cabinet-2-1", "第2次架空内閣", "2021-10-04"],
+    ["cabinet-2-2", "第2次架空改造内閣", "2023-09-13"],
+    ["cabinet-3-1", "第3次架空内閣", "2026-02-18"],
+  ].map(([id, name, startedOn]) => ({
+    id: id as string,
+    name: name as string,
+    startedOn: startedOn as string,
+  }));
+  const posts = roles
+    .filter((r) => r.kind === "cabinet")
+    .flatMap((r, i): CabinetPost[] => {
+      const post = (cabinetId: string, titles: string[], more: Partial<CabinetPost> = {}) => ({
+        personId: r.personId,
+        cabinetId,
+        kind: "minister" as const,
+        titles,
+        from: null,
+        to: null,
+        basis: "roster" as const,
+        sourceId: SRC.cabinets,
+        ...more,
+      });
+      return [
+        post("cabinet-1-1", ["架空大臣政務官"], {
+          kind: "secretary",
+          from: "2009-02-10",
+          basis: "speech",
+          sourceId: SRC.cabinetSpeeches,
+        }),
+        ...(i % 2 === 0
+          ? [post("cabinet-2-1", ["架空大臣"]), post("cabinet-2-2", ["架空大臣"])]
+          : [post("cabinet-2-1", ["架空副大臣"], { kind: "vice-minister", to: "2022-08-10" })]),
+        post("cabinet-3-1", r.title.split("、"), i === 0 ? { from: "2026-05-20" } : {}),
+      ];
+    })
+    .sort((a, b) => Number(a.personId.slice(1)) - Number(b.personId.slice(1)));
+  return { cabinets, posts };
 }
 
 /** 架空の人口。50歳をいちばん多くし、上の年齢ほど減らす（決定事項61。実在の統計ではない） */

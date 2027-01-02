@@ -8,6 +8,8 @@ import { SourceRef } from "./source.ts";
  */
 export const PastElections = SourceRef.extend({
   chamberId: EntityId,
+  /** rounds より前の回の、選挙の日だけ（議員の経歴に使う。決定事項90）。古い順 */
+  olderDates: z.array(z.strictObject({ name: z.string().min(1), date: IsoDate })).optional(),
   rounds: z
     .array(
       z.strictObject({
