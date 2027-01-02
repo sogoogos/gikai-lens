@@ -218,7 +218,7 @@ export function table(o: {
 export const year = (iso: string) => iso.slice(0, 4);
 
 /** 加工したことも書く（PDL1.0。docs/data-sources.md の「出典の示し方」） */
-const MADE = "この情報をもとに議会レンズが整形・抽出して作成";
+export const MADE = "この情報をもとに議会レンズが整形・抽出して作成";
 
 /** 出典の行。資料が1つなら名前と取得日、いくつもあれば件数（資料ごとの名前と取得日はリンク先で読める） */
 export function sourceLine(ids: readonly string[]): string {
