@@ -1,0 +1,605 @@
+---
+/**
+ * 同い年の国会議員（#29。決定事項91）：生まれ年を選ぶと、その年に生まれた議員の席だけを、衆参の議席図で強調する。
+ * 選んだ年はブラウザの中だけで使い、URL に入れず、送信も保存もしない。
+ * 多い・少ないの評価や、年の順位は書かない。スクリプトが動かないときは、生まれ年ごとの一覧を出す
+ */
+import Cite from "../../../components/Cite.astro";
+import DissolutionNotice from "../../../components/DissolutionNotice.astro";
+import EntityPage from "../../../components/EntityPage.astro";
+import PhoneFold from "../../../components/PhoneFold.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { Citations } from "../../../lib/citations.ts";
+import {
+  currentMembers,
+  factionSourceIds,
+  lastmodOf,
+  refDate,
+  seatTotalSourceId,
+} from "../../../lib/data.ts";
+import { memberRowSourceIds } from "../../../lib/member-table.ts";
+import { type Candidacy, choiceYears, tickYears, wareki } from "../../../lib/same-age.ts";
+import { hasSameAge, sameAgeHalls } from "../../../lib/same-age-view.ts";
+import { VIEW } from "../../../lib/seat-view.ts";
+import { urls } from "../../../lib/urls.ts";
+
+const halls = hasSameAge ? sameAgeHalls : [];
+const refYear = Number(refDate.slice(0, 4));
+const everyone = halls.flatMap((h) => h.people);
+const births = everyone.flatMap((p) => p.born ?? []);
+const unknown = everyone.length - births.length;
+const years = choiceYears(births, refYear);
+const first = years[0] ?? refYear;
+const last = years.at(-1) ?? refYear;
+const counts = years.map((y) => births.filter((b) => b === y).length);
+const most = Math.max(1, ...counts);
+const listed = [...new Set(births)].sort((a, b) => a - b);
+const candidacy: Candidacy[] = halls.map((h) => [h.chamber.name, h.minAge]);
+
+// 出典：立候補できる年齢（公職選挙法。定数の出典と同じ）、会派、議員の一覧
+const c = new Citations();
+const lawIds = [...new Set(halls.flatMap((h) => seatTotalSourceId(h.chamber) ?? []))];
+c.add(...lawIds);
+for (const h of halls) {
+  c.add(...factionSourceIds(h.chamber));
+  for (const m of currentMembers(h.chamber)) c.add(...memberRowSourceIds(m, null));
+}
+---
+
+<EntityPage
+  share={hasSameAge}
+  title="同い年の国会議員｜議会レンズ"
+  cardTitle="同い年の国会議員"
+  description="生まれ年を選ぶと、同じ年に生まれた衆議院議員・参議院議員の席が、議席図で分かります。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "国会", href: "/kokkai/" },
+    { name: "同い年の国会議員", href: urls.sameAge() },
+  ]}
+  heading="同い年の国会議員"
+  lead={hasSameAge ? "生まれ年を選ぶと、席に色がつきます。" : "準備中です。"}
+  noindex={!hasSameAge}
+  updatedAt={lastmodOf("same-age")}
+  searchable={hasSameAge}
+>
+  {hasSameAge && (
+  <>
+  {halls.map((h) => <DissolutionNotice chamber={h.chamber} />)}
+  <div
+    class="same-age"
+    data-same-age
+    data-pagefind-ignore
+    data-ref-year={refYear}
+    data-candidacy={JSON.stringify(candidacy)}
+  >
+    <section class="card picker" aria-label="生まれ年を選ぶ" data-needs-js hidden>
+      <div class="year-row">
+        <button type="button" class="step" data-step="-1" aria-label="1年前にする">−</button>
+        <label class="year">
+          <span class="visually-hidden">生まれ年</span>
+          <span class="y-big num" aria-hidden="true" data-year-big>生まれ年を選ぶ</span>
+          <span class="y-sub num" aria-hidden="true" data-year-sub>下の丸を左右に動かしても選べます</span>
+          <select data-year-select autocomplete="off">
+            <option value="">生まれ年を選ぶ</option>
+            {years.map((y) => <option value={y} data-wareki={wareki(y)}>{`${y}年（${wareki(y)}）`}</option>)}
+          </select>
+        </label>
+        <button type="button" class="step" data-step="1" aria-label="1年あとにする">＋</button>
+      </div>
+      <div class="track">
+        <svg
+          class="bars"
+          viewBox={`0 0 ${years.length} ${most}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {
+            years.map((y, i) => (
+              <rect data-bar={y} x={i + 0.12} width={0.76} y={most - (counts[i] ?? 0)} height={counts[i]} />
+            ))
+          }
+        </svg>
+        <input
+          type="range"
+          min={first}
+          max={last}
+          value={Math.round((first + last) / 2)}
+          step="1"
+          data-year-range
+          autocomplete="off"
+          aria-label="生まれ年"
+        />
+        {/* 位置を割合で書くため、字も SVG で出す（style 属性は CSP で使えない） */}
+        <svg class="ticks num" aria-hidden="true">
+          {tickYears(years).map((y) => (
+            <text x={`${(((y - first) / (last - first)) * 100).toFixed(2)}%`} y="12" text-anchor="middle">{y}</text>
+          ))}
+        </svg>
+      </div>
+      <div class="around num" data-around hidden>
+        <p>年上の議員<strong data-older></strong>人</p>
+        <p>年下の議員<strong data-younger></strong>人</p>
+      </div>
+      <p class="later" data-later-row hidden>
+        <span data-later></span>{lawIds.map((id) => <Cite c={c} sourceId={id} />)}
+      </p>
+      <p class="visually-hidden" aria-live="polite" data-answer></p>
+    </section>
+
+    <section class="card halls" aria-label="議席図">
+      {
+        halls.map((h) => (
+          <div class="hall">
+            <div class="frame">
+              <svg viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} role="img" aria-label={`${h.chamber.name}の議席図。議員の名前は下の一覧にあります。`}>
+                {h.seats.map((s) => (
+                  <circle
+                    cx={s.x.toFixed(1)}
+                    cy={s.y.toFixed(1)}
+                    r={s.r.toFixed(1)}
+                    class={s.member ? `seat fill-${s.colorToken}` : "seat vacant"}
+                    data-born={s.member ? (s.born ?? "none") : undefined}
+                  />
+                ))}
+              </svg>
+              <p class="center">
+                <span class="c-name">{h.chamber.name}</span>
+                <span class="c-big num" data-count>{h.people.length}</span>
+                <span class="c-unit" data-unit>人</span>
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="card names" data-names hidden aria-labelledby="names-h">
+      <h2 id="names-h" class="card-title" data-names-title>同い年の議員</h2>
+      <div class="name-cols" data-name-cols></div>
+    </section>
+
+    <section class="card">
+      <PhoneFold label="この数字の見方">
+        <p class="small sub">
+          1月から12月までの、生まれた年が同じ議員です（学年ではありません）。席の色は会派の色で、並びは議場のページと同じ模式図です。{unknown > 0 && `公式のプロフィールに生まれ年の記載がない議員${unknown}人は、点線の席にしています。`}年上・年下も、生まれた年で分けています。生まれ年の出典は、それぞれの議員のページにあります。選んだ生まれ年は、この端末の中だけで使い、送信も保存もしません。
+        </p>
+      </PhoneFold>
+      <details class="all" data-all open>
+        <summary>生まれ年ごとの一覧</summary>
+        {
+          listed.map((y) => (
+            <section data-list={y}>
+              <h2 class="num">{`${y}年（${wareki(y)}）`}</h2>
+              {halls.map((h) => {
+                const xs = h.people.filter((p) => p.born === y);
+                return (
+                  xs.length > 0 && (
+                    <div data-hall={h.chamber.name}>
+                      <h3>{`${h.chamber.name}（${xs.length}人）`}</h3>
+                      <ul>
+                        {xs.map((p) => (
+                          <li>
+                            <a href={p.href}>
+                              <span class={`swatch bg-${p.color}`} />
+                              <span class="who">{p.name}</span>
+                              <span class="small sub">{[p.faction, p.district].filter(Boolean).join("・")}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                );
+              })}
+            </section>
+          ))
+        }
+      </details>
+    </section>
+  </div>
+  <SourceList c={c} />
+  </>
+  )}
+</EntityPage>
+
+<script>
+  import { type Candidacy, candidacyText, sameAge } from "../../../lib/same-age.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-same-age]");
+  const part = <T extends HTMLElement>(name: string) => {
+    const el = root?.querySelector<T>(`[data-${name}]`);
+    if (!el) throw new Error(`[data-${name}] がない`);
+    return el;
+  };
+  if (root) {
+    const select = part<HTMLSelectElement>("year-select");
+    const range = part<HTMLInputElement>("year-range");
+    const min = Number(range.min);
+    const max = Number(range.max);
+    const refYear = Number(root.dataset.refYear);
+    const candidacy = JSON.parse(root.dataset.candidacy ?? "[]") as Candidacy[];
+    const halls = [...root.querySelectorAll<HTMLElement>(".hall")].map((hall) => {
+      const seats = [...hall.querySelectorAll<SVGCircleElement>("circle[data-born]")];
+      return {
+        seats,
+        births: seats.flatMap((s) => (s.dataset.born === "none" ? [] : [Number(s.dataset.born)])),
+        count: hall.querySelector<HTMLElement>("[data-count]"),
+      };
+    });
+    const bars = [...root.querySelectorAll<SVGRectElement>("[data-bar]")];
+
+    const show = (year: number) => {
+      const r = sameAge(year, halls.map((h) => h.births), refYear, candidacy);
+      root.classList.add("picked");
+      select.value = String(year);
+      range.value = String(year);
+      range.setAttribute("aria-valuetext", `${year}年`);
+      halls.forEach((h, i) => {
+        for (const s of h.seats) s.classList.toggle("on", s.dataset.born === String(year));
+        if (h.count) h.count.textContent = String(r.counts[i]);
+      });
+      for (const b of bars) b.classList.toggle("on", b.dataset.bar === String(year));
+      part("year-big").textContent = `${year}年生まれ`;
+      part("year-sub").textContent =
+        `${select.selectedOptions[0]?.dataset.wareki ?? ""}・${refYear}年に${refYear - year}歳`;
+      part("older").textContent = String(r.older);
+      part("younger").textContent = String(r.younger);
+      const later = r.candidacyFrom && candidacyText(r.candidacyFrom);
+      part("around").hidden = later !== null;
+      part("later-row").hidden = later === null;
+      part("later").textContent = later;
+      part("answer").textContent = `${year}年生まれの議員は${r.total}人です。${later ? `${later}です。` : ""}`;
+      // 名前は、下の「生まれ年ごとの一覧」の、その年の所を写す
+      part("names").hidden = r.total === 0;
+      part("names-title").textContent = `${year}年生まれの議員（${r.total}人）`;
+      part("name-cols").replaceChildren(
+        ...[...root.querySelectorAll(`[data-list="${year}"] > [data-hall]`)].map((x) => x.cloneNode(true)),
+      );
+    };
+
+    range.addEventListener("input", () => show(Number(range.value)));
+    select.addEventListener("change", () => {
+      if (select.value) show(Number(select.value));
+      // 「生まれ年を選ぶ」に戻したときは、いま出している年のままにする
+      else if (root.classList.contains("picked")) select.value = range.value;
+    });
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-step]"))
+      b.addEventListener("click", () =>
+        show(Math.min(max, Math.max(min, Number(range.value) + Number(b.dataset.step)))),
+      );
+    // スクリプトが動くときだけ、選ぶ所を出し、全部の年の一覧を畳む
+    for (const el of root.querySelectorAll<HTMLElement>("[data-needs-js]")) el.hidden = false;
+    part("all").removeAttribute("open");
+  }
+</script>
+
+<style>
+  .same-age {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .picker.card {
+    display: grid;
+    gap: 4px;
+    padding-top: 12px;
+    padding-bottom: 6px;
+  }
+  .picker.card[hidden] {
+    display: none;
+  }
+  .year-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 8px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .step {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .year {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 56px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+  .y-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .y-big::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 2px solid var(--text-sub);
+    border-bottom: 2px solid var(--text-sub);
+    transform: rotate(45deg);
+  }
+  .y-sub {
+    color: var(--text-sub);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  /* 文字の上に、透明な選択欄を重ねる（押すと端末の選択画面が開く） */
+  .year select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .year:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .track {
+    --thumb: 30px;
+    position: relative;
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .bars {
+    display: block;
+    width: calc(100% - var(--thumb) + 4px);
+    height: 44px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .bars rect {
+    fill: #c9d1dc;
+  }
+  .bars rect.on {
+    fill: var(--link);
+  }
+  .track input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: -6px 0 0;
+    accent-color: var(--link);
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .track input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+  .track input::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+  .track input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: -13px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 1px 6px rgb(30 41 59 / 0.35);
+  }
+  .track input::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 1px 6px rgb(30 41 59 / 0.35);
+  }
+  .ticks {
+    display: block;
+    width: calc(100% - var(--thumb));
+    height: 16px;
+    margin: -8px auto 0;
+    overflow: visible;
+    fill: var(--text-sub);
+    font-size: 12px;
+  }
+  .around,
+  .later {
+    max-width: 760px;
+    width: 100%;
+    min-height: 24px;
+    margin: 2px auto 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .around {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-sub);
+  }
+  .around[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+  .around[hidden]:has(+ .later:not([hidden])) {
+    display: none;
+  }
+  .around p {
+    margin: 0;
+  }
+  .around p + p {
+    text-align: right;
+  }
+  .around strong {
+    margin: 0 2px 0 6px;
+    color: var(--text);
+    font-size: 18px;
+  }
+  .later {
+    text-align: center;
+  }
+  .halls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .card.halls {
+    padding: 14px 16px 12px;
+  }
+  .frame {
+    position: relative;
+    container-type: inline-size;
+  }
+  .frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .center {
+    position: absolute;
+    left: 50%;
+    bottom: 1cqw;
+    transform: translateX(-50%);
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    justify-content: center;
+    column-gap: 2px;
+    white-space: nowrap;
+  }
+  .c-name {
+    grid-column: 1 / -1;
+    justify-self: center;
+    color: var(--text-sub);
+    font-size: clamp(12px, 3cqw, 18px);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .c-big {
+    font-size: clamp(30px, 9cqw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+  .c-unit {
+    color: var(--text-sub);
+    font-size: clamp(12px, 3cqw, 18px);
+    font-weight: 700;
+  }
+  .seat {
+    stroke: var(--line, rgb(30 41 59 / 0.18));
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      fill 0.2s ease,
+      transform 0.2s ease;
+  }
+  .seat.vacant {
+    fill: #fff;
+    stroke: var(--vacant-line);
+    stroke-width: 1.4;
+  }
+  .picked .seat[data-born]:not(.on) {
+    fill: #e9edf2;
+    stroke: none;
+  }
+  .picked .seat[data-born="none"]:not(.on) {
+    fill: #fff;
+    stroke: var(--text-sub);
+    stroke-width: 1.4;
+    stroke-dasharray: 2.5 2;
+  }
+  .seat.on {
+    stroke: var(--text);
+    stroke-width: 3;
+    transform: scale(1.22);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seat {
+      transition: none;
+    }
+  }
+  .name-cols,
+  .all section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 32px;
+  }
+  .all h2 {
+    margin: 16px 0 0;
+    font-size: 16px;
+  }
+  .same-age h3 {
+    margin: 8px 0 2px;
+    color: var(--text-sub);
+    font-size: 14px;
+  }
+  .same-age ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .same-age li a {
+    display: grid;
+    grid-template-columns: 14px auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .same-age li a:hover .who {
+    text-decoration: underline;
+  }
+  .who {
+    font-weight: 700;
+  }
+  .same-age li .sub {
+    text-align: right;
+  }
+  .all > summary {
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--link);
+    cursor: pointer;
+  }
+  @media (max-width: 359px) {
+    .y-big {
+      gap: 6px;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .y-sub {
+      font-size: 11px;
+    }
+  }
+  @media (min-width: 900px) {
+    .halls,
+    .name-cols,
+    .all section {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+    .all h2 {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

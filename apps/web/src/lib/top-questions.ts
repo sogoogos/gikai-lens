@@ -42,6 +42,8 @@ export function topQuestions(
   areaHref: string,
   /** 国会議員と人口のページ（決定事項61）。人口のデータがまだなければ null */
   populationHref: string | null = null,
+  /** 同い年の国会議員のページ（決定事項91）。議員の生まれた年がそろっていなければ null */
+  sameAgeHref: string | null = null,
 ): Question[] {
   const each = (pick: (c: ChamberAnswers) => Omit<Answer, "chamber"> | null) =>
     chambers.flatMap((c) => {
@@ -58,6 +60,10 @@ export function topQuestions(
           : { text: `${l.count}人`, href: l.href };
       }),
     })),
+    {
+      text: "自分と同い年の議員は、何人いる？",
+      answers: [{ chamber: "", text: "生まれ年を選ぶ", href: sameAgeHref }],
+    },
     {
       text: "議員の年代と女性の割合を、人口と並べると？",
       answers: [{ chamber: "", text: "並べて見る", href: populationHref }],

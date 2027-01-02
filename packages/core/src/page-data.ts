@@ -184,6 +184,25 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       })),
     });
 
+  // 同い年の国会議員（決定事項91）：議員の生まれた年と、一覧に出す氏名・会派・選挙区
+  out.set("same-age", {
+    chambers: ds.chambers.map((chamber) => ({
+      chamberId: chamber.id,
+      members: currentMemberships(ds, chamber.id, memberDate(chamber, refDate)).map((m) => {
+        const p = personById.get(m.personId);
+        return {
+          personId: m.personId,
+          name: nameOf(m.personId),
+          born: p?.birthDate.value?.slice(0, 4) ?? null,
+          ...(p?.birthDate.pending ? { pending: true } : {}),
+          factionId: affiliationAt(m, memberDate(chamber, refDate))?.factionId ?? null,
+          districtId: m.districtId.value,
+        };
+      }),
+      ...dissolutionData(chamber),
+    })),
+  });
+
   // 国会と内閣の組織図（決定事項69）：内閣・議長など・委員長と会長・政党の代表者。
   // 出さないもの（ふつうの委員、役職を確かめた日）が変わっても、更新日は進めない
   const shownRoles = ds.roles.filter(
