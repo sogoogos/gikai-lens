@@ -5,6 +5,7 @@
  * 2. 各行の席数を半径に比例配分する（最大剰余法で合計＝定数を保証）
  * 3. 全席を角度順（左→右）に並べる
  * 4. 左から順にグループ（会派）へ割り当てる
+ * 5. グループの中では、前（内側の行）から順に人を割り当てる（fillFromFront）
  *
  * 半数ずつ選ぶ議会の図では、行を外側と内側の2つの輪に分ける（layoutRings）。
  *
@@ -178,4 +179,18 @@ export function assignSeats<K>(
     if (seat) out.push({ seat, key: null });
   }
   return out;
+}
+
+/**
+ * 1つのまとまりの席に、前（内側の行）から順に人を割り当てる。同じ行の中は左から。
+ * people は前に座る順。返り値は、席の index → 人
+ */
+export function fillFromFront<T>(
+  seats: readonly SeatPosition[],
+  people: readonly T[],
+): Map<number, T> {
+  if (seats.length !== people.length)
+    throw new Error(`席 ${seats.length} と人 ${people.length} の数が合わない`);
+  const front = [...seats].sort((a, b) => a.row - b.row || a.index - b.index);
+  return new Map(front.map((s, i) => [s.index, people[i] as T]));
 }
