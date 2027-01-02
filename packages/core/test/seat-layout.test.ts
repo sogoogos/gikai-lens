@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { apportion, assignSeats, layoutHemicycle, layoutRings } from "../src/seat-layout.ts";
+import {
+  apportion,
+  assignSeats,
+  fillFromFront,
+  layoutHemicycle,
+  layoutRings,
+} from "../src/seat-layout.ts";
 
 describe("apportion", () => {
   it("合計が必ず total になる", () => {
@@ -124,5 +130,31 @@ describe("assignSeats", () => {
 
   it("定数を超える人数は割り当てない", () => {
     expect(() => assignSeats(layout, [{ key: "A", count: 466 }])).toThrow();
+  });
+});
+
+describe("fillFromFront（会派の中の席の割り当て）", () => {
+  const block = layoutHemicycle(465).seats.slice(200, 260);
+
+  it("先の人ほど前（内側の行）に座り、全員が1席ずつになる", () => {
+    const people = block.map((_, i) => i);
+    const sitting = fillFromFront(block, people);
+    expect([...sitting.values()].sort((a, b) => a - b)).toEqual(people);
+    const rowOf = new Map(block.map((s) => [sitting.get(s.index) as number, s.row]));
+    for (const i of people.slice(1))
+      expect(rowOf.get(i)).toBeGreaterThanOrEqual(rowOf.get(i - 1) as number);
+  });
+
+  it("同じ行の中は左から", () => {
+    const sitting = fillFromFront(
+      block,
+      block.map((_, i) => i),
+    );
+    const row = block.filter((s) => s.row === 5).map((s) => sitting.get(s.index) as number);
+    expect(row).toEqual([...row].sort((a, b) => a - b));
+  });
+
+  it("席と人の数が違えば止める", () => {
+    expect(() => fillFromFront(block, [1])).toThrow("数が合わない");
   });
 });

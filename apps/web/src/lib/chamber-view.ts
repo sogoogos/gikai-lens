@@ -7,6 +7,7 @@ import {
   checkWomen,
   emptyTally,
   evaluateLens,
+  fillFromFront,
   type LensResult,
   type LensTally,
   layoutHemicycle,
@@ -109,7 +110,7 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
   const members = currentMembers(chamber);
   const total = seatTotal(chamber);
 
-  // 会派ごとにまとめ、議席数の多い順に左から並べる（会派内は五十音順）
+  // 会派ごとにまとめ、議席数の多い順に左から並べる。一覧に使う会派内の順は五十音順
   const byFaction = new Map<string, Membership[]>();
   for (const m of members) {
     const f = factionOf(m);
@@ -128,11 +129,20 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
   }
 
   const layout = layoutHemicycle(total);
-  const queue = ordered.flatMap((f) => byFaction.get(f.id) ?? []);
   const assigned = assignSeats(
     layout,
     ordered.map((f) => ({ key: f.id, count: byFaction.get(f.id)?.length ?? 0 })),
   );
+
+  // 会派の中では、当選回数の多い議員ほど後ろ（外側）の席にする（決定事項89）。同じ回数なら五十音順に左から
+  const sitting = new Map<number, Membership>();
+  for (const f of ordered) {
+    const fewestFirst = [...(byFaction.get(f.id) ?? [])].sort(
+      (a, b) => (a.timesElected.value ?? 0) - (b.timesElected.value ?? 0),
+    );
+    const block = assigned.filter((x) => x.key === f.id).map((x) => x.seat);
+    for (const [index, m] of fillFromFront(block, fewestFirst)) sitting.set(index, m);
+  }
 
   const tally = emptyTally();
   const factionTallies = new Map(ordered.map((f) => [f.id, emptyTally()]));
@@ -140,7 +150,21 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
   const unknown: Membership[] = [];
   const pendingIds = new Set<string>();
 
-  let qi = 0;
+  const evaluated = new Map<string, { result: LensResult; pending: boolean }>();
+  for (const f of ordered)
+    for (const membership of byFaction.get(f.id) ?? []) {
+      const person = get(personById, membership.personId);
+      const result = evaluateLens(lens.predicate, { person, membership, refDate });
+      const pending = result === null && lensValuePending(lens.predicate, person);
+      evaluated.set(membership.id, { result, pending });
+      addToTally(tally, result, pending);
+      const ft = factionTallies.get(f.id);
+      if (ft) addToTally(ft, result, pending);
+      if (result === true) matched.push(membership);
+      if (result === null) unknown.push(membership);
+      if (pending) pendingIds.add(membership.id);
+    }
+
   const seats: SeatView[] = assigned.map(({ seat, key }) => {
     const pos = {
       index: seat.index,
@@ -151,24 +175,16 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     if (key === null) {
       return { ...pos, member: null, colorToken: "neutral", result: null, pending: false };
     }
-    const membership = queue[qi++];
-    if (!membership) throw new Error("議席の割り当てがずれた");
+    const membership = sitting.get(seat.index);
+    const lensResult = membership && evaluated.get(membership.id);
+    if (!membership || !lensResult) throw new Error("議席の割り当てがずれた");
     const person = get(personById, membership.personId);
-    const result = evaluateLens(lens.predicate, { person, membership, refDate });
-    const pending = result === null && lensValuePending(lens.predicate, person);
-    addToTally(tally, result, pending);
-    const ft = factionTallies.get(key);
-    if (ft) addToTally(ft, result, pending);
-    if (result === true) matched.push(membership);
-    if (result === null) unknown.push(membership);
-    if (pending) pendingIds.add(membership.id);
     const faction = ordered.find((f) => f.id === key);
     return {
       ...pos,
       member: { person, membership, href: urls.member(person) },
       colorToken: faction?.colorToken ?? "neutral",
-      result,
-      pending,
+      ...lensResult,
     };
   });
 
