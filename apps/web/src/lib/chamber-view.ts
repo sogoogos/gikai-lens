@@ -134,7 +134,8 @@ export function buildChamberView(chamber: Chamber, lens: Lens): ChamberView {
     ordered.map((f) => ({ key: f.id, count: byFaction.get(f.id)?.length ?? 0 })),
   );
 
-  // 会派の中では、当選回数の多い議員ほど後ろ（外側）の席にする（決定事項89）。同じ回数なら五十音順に左から
+  // 会派の中では、当選回数の多い議員ほど後ろ（外側）の席にする（決定事項89）。同じ回数なら五十音順に左から。
+  // 当選回数のデータがない議員は、いちばん前の席にする
   const sitting = new Map<number, Membership>();
   for (const f of ordered) {
     const fewestFirst = [...(byFaction.get(f.id) ?? [])].sort(

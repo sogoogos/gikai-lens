@@ -39,6 +39,27 @@ describe.each(ds.chambers.map((c) => [c.name, c] as const))("議席図の並び�
     }
   });
 
+  it("当選回数が同じ議員は、五十音順に前の行から、行の中は左から座る", () => {
+    const kana = new Map(ds.people.map((p) => [p.id, p.nameKana.value ?? ""]));
+    const order = view.seats
+      .flatMap((s) => (s.member ? [{ index: s.index, x: s.x, ...s.member }] : []))
+      .map((s) => ({
+        key: `${factionOf(s.membership)?.id}/${s.membership.timesElected.value}`,
+        row: rowOf.get(s.index) as number,
+        x: s.x,
+        kana: kana.get(s.person.id) as string,
+      }))
+      .sort((a, b) => a.key.localeCompare(b.key) || a.row - b.row || a.x - b.x);
+    let pairs = 0;
+    for (const [i, s] of order.entries()) {
+      const before = order[i - 1];
+      if (before?.key !== s.key) continue;
+      pairs++;
+      expect(before.kana.localeCompare(s.kana, "ja")).toBeLessThanOrEqual(0);
+    }
+    expect(pairs).toBeGreaterThan(0);
+  });
+
   it("レンズを替えても、座る席は変わらない", () => {
     for (const lens of lenses.slice(1))
       expect(buildChamberView(chamber, lens).seats.map((s) => s.member?.membership.id)).toEqual(
