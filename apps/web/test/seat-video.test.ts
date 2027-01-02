@@ -48,6 +48,24 @@ describe("席の結び方", () => {
   });
 });
 
+describe("列をまたぐ結び方", () => {
+  it("同じ列で余った席は、別の列で余った同じ党派の席と結ぶ（消したり現したりしない）", () => {
+    // 内側と外側の2列。前の回は内側に多く、次の回は外側に多い
+    const at = (radius: number, x: number): Seat => ({
+      x: 500 + x,
+      y: 500 - Math.sqrt(radius ** 2 - x ** 2),
+      r: 10,
+      color: "c1",
+      party: "甲党",
+    });
+    const inner = [-60, -20, 20, 60].map((x) => at(200, x));
+    const outer = [-60, -20, 20, 60].map((x) => at(300, x));
+    const moved = linkSeats([...inner, ...outer.slice(0, 1)], [...inner.slice(0, 1), ...outer]);
+    expect(moved).toHaveLength(5);
+    expect(moved.every(([a, b]) => a && b)).toBe(true);
+  });
+});
+
 describe("席の動き", () => {
   it("始まりは前の回、終わりは次の回の議席図と、位置・大きさ・色が同じ", () => {
     expect(places(shown(links, 0))).toEqual(places(before));
@@ -74,9 +92,26 @@ describe("時間の割り当て", () => {
     expect(moments[0]).toEqual({ round: 0, k: 1, key: "stop0" });
     expect(moments.at(-1)).toEqual({ round: 12, k: 1, key: "stop12" });
   });
-  it("どの回でも0.4秒以上、止まる", () => {
-    for (let i = 0; i < rounds; i++)
-      expect(moments.filter((m) => m.key === `stop${i}`).length / FPS).toBeGreaterThan(0.4);
+  const seconds = (test: (m: (typeof moments)[number]) => boolean) =>
+    moments.filter(test).length / FPS;
+  it("はじめは1.2秒、途中の回は約0.45秒、おわりは2.5秒、止まる", () => {
+    expect(seconds((m) => m.key === "stop0")).toBeCloseTo(1.2, 1);
+    for (let i = 1; i < rounds - 1; i++) {
+      const stop = seconds((m) => m.key === `stop${i}`);
+      expect(stop).toBeGreaterThan(0.4);
+      expect(stop).toBeLessThan(0.5);
+    }
+    expect(seconds((m) => m.key === `stop${rounds - 1}`)).toBeCloseTo(2.5, 1);
+  });
+  it("回と回のあいだは、約1.75秒かけて、少しずつ進む", () => {
+    for (let i = 1; i < rounds; i++) {
+      const moving = moments.filter((m) => m.round === i && m.k < 1);
+      expect(moving.length / FPS).toBeGreaterThan(1.7);
+      expect(moving.length / FPS).toBeLessThan(1.8);
+      const ks = moving.map((m) => m.k);
+      expect(ks).toEqual([...ks].sort((a, b) => a - b));
+      expect(new Set(moving.map((m) => m.key)).size).toBe(moving.length);
+    }
   });
   it("止まっているあいだは、その回の年と人数をはっきり出す", () => {
     for (const m of moments.filter((x) => x.k === 1))

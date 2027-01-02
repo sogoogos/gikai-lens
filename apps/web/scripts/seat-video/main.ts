@@ -5,11 +5,11 @@
  *
  * - いまは衆議院だけ（参議院は図が2つの輪なので、まだ作れない）
  * - 運営者の Mac で動かす：絵は手元の Google Chrome で1コマずつ描き、動画には macOS の機能（encode.swift）でする。
- *   外部のサイトにはつながない
+ *   外部のサイトにはつながない（Chrome が自分で行う更新の確かめなども、つながらない指定で止める）
  * - 数・並び・色は、選挙の結果のページの図と同じ計算から取る。サンプルデータでは作らない
  */
-import { execFile, spawn } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { type ChildProcess, execFile, spawn } from "node:child_process";
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { stripTypeScriptTypes } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -24,12 +24,16 @@ const CHROME =
 const SIZE = { width: 1080, height: 1920 };
 /** 同時に描く数 */
 const PARTS = 3;
+/** 党派の名前の欄は、2列×6段 */
+const MAX_PARTIES = 12;
 const here = dirname(fileURLToPath(import.meta.url));
 const web = resolve(here, "../..");
 process.env.GIKAI_DATA_DIR_ABS = resolve(web, "../..", process.env.DATA_DIR || "data/normalized");
 
 const out = process.argv[2];
 if (!out?.endsWith(".mp4")) throw new Error("使い方：pnpm video:seats <出力先.mp4>");
+const folder = await stat(dirname(resolve(out))).catch(() => null);
+if (!folder?.isDirectory()) throw new Error(`出力先のフォルダがない：${dirname(resolve(out))}`);
 if (process.platform !== "darwin") throw new Error("macOS の機能で動画にするので、Mac で動かす");
 
 const { isSample, resolveSource, shugiin } = await import("../../src/lib/data.ts");
@@ -60,10 +64,15 @@ const rounds: Round[] = timeline.map((r) => {
   };
 });
 const yearOf = (r: { date: string } | undefined) => r?.date.slice(0, 4);
-for (const r of rounds)
+for (const r of rounds) {
+  if (r.parties.length > MAX_PARTIES)
+    throw new Error(
+      `${r.kai}：党派が${r.parties.length}ある。名前の欄に収まらないので、並べ方を見直す`,
+    );
   for (const p of r.parties)
     if (r.seats.filter((s) => s.party === p.name).length !== p.n)
       throw new Error(`${r.kai} ${p.name}：席の数が人数と違う`);
+}
 
 // 速報結果の回は、ある回から後ろに続いているときだけ「〇年からの人数は」と書ける
 const sources = timeline.map((r) => {
@@ -105,6 +114,8 @@ const fields: Record<string, string> = {
   data: JSON.stringify(data).replaceAll("<", "\\u003c"),
 };
 
+/** 開いた Chrome。1つでも失敗したら、残りも閉じる */
+const browsers: ChildProcess[] = [];
 const work = await mkdtemp(join(tmpdir(), "seat-video-"));
 try {
   const template = await readFile(join(here, "page.html"), "utf8");
@@ -124,11 +135,17 @@ try {
   }
   const frames = join(work, "frames");
   await mkdir(frames);
+  let cause: unknown;
   const parts = await Promise.all(
     Array.from({ length: PARTS }, (_, part) =>
-      drawFrames(join(work, `chrome-${part}`), frames, part),
+      drawFrames(join(work, `chrome-${part}`), frames, part).catch((e: unknown) => {
+        cause ??= e;
+        for (const b of browsers) b.kill();
+        return [];
+      }),
     ),
   );
+  if (cause) throw cause;
   const keys = parts[0] ?? [];
   await writeFile(join(frames, "order.txt"), keys.join("\n"));
   const run = promisify(execFile);
@@ -139,8 +156,11 @@ try {
     "-o",
     join(work, "encode"),
   ]);
-  const { stdout } = await run(join(work, "encode"), [frames, resolve(out), String(FPS)]);
-  console.log(`${stdout.trim()}：${resolve(out)}（${(keys.length / FPS).toFixed(1)}秒）`);
+  // 一時フォルダに作ってから写す（失敗したときに、前に作った動画を壊さない）
+  const made = join(work, "video.mp4");
+  const { stdout } = await run(join(work, "encode"), [frames, made, String(FPS)]);
+  await copyFile(made, resolve(out));
+  console.log(`できた：${resolve(out)}（${(keys.length / FPS).toFixed(1)}秒・${stdout.trim()}）`);
 } finally {
   await rm(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 }
@@ -156,39 +176,57 @@ async function drawFrames(profile: string, frames: string, part: number): Promis
       "--hide-scrollbars",
       "--allow-file-access-from-files",
       "--no-first-run",
+      // Chrome が自分で外へつながないようにする。画面が使うのは手元のファイルだけ
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--proxy-server=http://127.0.0.1:1",
+      "--host-resolver-rules=MAP * ~NOTFOUND",
       "about:blank",
     ],
     { stdio: "ignore" },
   );
-  const closed = new Promise((done) => chrome.once("exit", done));
+  browsers.push(chrome);
+  // 開けないとき（error）と、途中で終わったとき（exit）。どちらも、待ったままにしないで失敗にする
+  const ended = new Promise<Error>((done) => {
+    chrome.once("error", (e) => done(new Error(`Chrome を開けない：${e.message}`)));
+    chrome.once("exit", () => done(new Error("Chrome が途中で終わった")));
+  });
   try {
-    const page = await connect(profile);
-    await page.send("Emulation.setDeviceMetricsOverride", {
-      ...SIZE,
-      deviceScaleFactor: 1,
-      mobile: false,
-    });
-    await page.send("Page.navigate", { url: pathToFileURL(join(work, "page.html")).href });
-    for (let i = 0; !(await page.evaluate("typeof seatVideo === 'object'")); i++) {
-      if (i > 40) throw new Error("画面を読み込めない");
-      await sleep(250);
-    }
-    if (!(await page.evaluate("seatVideo.ready()"))) throw new Error("字を読み込めない");
-    const keys = (await page.evaluate("seatVideo.keys()")) as string[];
-    const mine = [...new Set(keys)].filter((_, i) => i % PARTS === part);
-    for (const key of mine) {
-      await page.evaluate(`seatVideo.draw(${keys.indexOf(key)})`);
-      const shot = await page.send("Page.captureScreenshot", {
-        format: "png",
-        optimizeForSpeed: true,
-      });
-      await writeFile(join(frames, `${key}.png`), Buffer.from(String(shot.data), "base64"));
-    }
-    return keys;
+    return await Promise.race([
+      drawPart(profile, frames, part),
+      ended.then((e) => Promise.reject(e)),
+    ]);
   } finally {
     chrome.kill();
-    await closed;
+    await ended;
   }
+}
+
+async function drawPart(profile: string, frames: string, part: number): Promise<string[]> {
+  const page = await connect(profile);
+  await page.send("Emulation.setDeviceMetricsOverride", {
+    ...SIZE,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await page.send("Page.navigate", { url: pathToFileURL(join(work, "page.html")).href });
+  for (let i = 0; !(await page.evaluate("typeof seatVideo === 'object'")); i++) {
+    if (i > 40) throw new Error("画面を読み込めない");
+    await sleep(250);
+  }
+  if (!(await page.evaluate("seatVideo.ready()"))) throw new Error("字を読み込めない");
+  const keys = (await page.evaluate("seatVideo.keys()")) as string[];
+  const mine = [...new Set(keys)].filter((_, i) => i % PARTS === part);
+  for (const key of mine) {
+    await page.evaluate(`seatVideo.draw(${keys.indexOf(key)})`);
+    const shot = await page.send("Page.captureScreenshot", {
+      format: "png",
+      optimizeForSpeed: true,
+    });
+    await writeFile(join(frames, `${key}.png`), Buffer.from(String(shot.data), "base64"));
+  }
+  return keys;
 }
 
 function sleep(ms: number) {

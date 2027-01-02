@@ -1,25 +1,102 @@
-// 使い方：mp4 <絵のフォルダ（order.txt と png）> <出力.mp4> <1秒のコマ数>
+// 絵（PNG）を順に並べて、音のない H.264 の動画にする。main.ts が swiftc で作って使う（決定事項92）
+// 使い方：encode <絵のフォルダ（order.txt と PNG）> <出力.mp4> <1秒のコマ数>
 import AVFoundation
 import CoreGraphics
 import ImageIO
-let a = CommandLine.arguments, dir = URL(fileURLWithPath: a[1]), out = URL(fileURLWithPath: a[2]), fps = Int32(a[3])!
-let order = try! String(contentsOf: dir.appendingPathComponent("order.txt"), encoding: .utf8).split(separator: "\n").map(String.init)
-func load(_ k: String) -> CGImage { let s = CGImageSourceCreateWithURL(dir.appendingPathComponent(k + ".png") as CFURL, nil)!; return CGImageSourceCreateImageAtIndex(s, 0, nil)! }
-let first = load(order[0]), w = first.width, h = first.height
-try? FileManager.default.removeItem(at: out)
-let writer = try! AVAssetWriter(outputURL: out, fileType: .mp4); writer.shouldOptimizeForNetworkUse = true
-let input = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
-  AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2],
-  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 6_000_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel, AVVideoExpectedSourceFrameRateKey: fps, AVVideoMaxKeyFrameIntervalKey: fps * 2]])
-let ad = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])
-writer.add(input); writer.startWriting(); writer.startSession(atSourceTime: .zero)
-var key = "", buf: CVPixelBuffer?
-for (i, k) in order.enumerated() {
-  if k != key || buf == nil { var b: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, ad.pixelBufferPool!, &b); CVPixelBufferLockBaseAddress(b!, [])
-    let c = CGContext(data: CVPixelBufferGetBaseAddress(b!), width: w, height: h, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(b!), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
-    c.draw(load(k), in: CGRect(x: 0, y: 0, width: w, height: h)); CVPixelBufferUnlockBaseAddress(b!, []); buf = b; key = k }
-  while !input.isReadyForMoreMediaData { usleep(2000) }
-  if !ad.append(buf!, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: fps)) { print("失敗", writer.error as Any); exit(1) }
+
+func fail(_ reason: String) -> Never {
+  FileHandle.standardError.write(Data("動画にできない：\(reason)\n".utf8))
+  exit(1)
 }
-input.markAsFinished(); let sem = DispatchSemaphore(value: 0); writer.finishWriting { sem.signal() }; sem.wait()
-print(writer.status == .completed ? "できた" : "失敗 \(String(describing: writer.error))", order.count, "コマ", w, "x", h)
+
+let args = CommandLine.arguments
+guard args.count == 4, let fps = Int32(args[3]) else { fail("引数が違う") }
+let folder = URL(fileURLWithPath: args[1])
+let out = URL(fileURLWithPath: args[2])
+guard let text = try? String(contentsOf: folder.appendingPathComponent("order.txt"), encoding: .utf8)
+else { fail("order.txt を読めない") }
+let order = text.split(separator: "\n").map(String.init)
+
+func load(_ name: String) -> CGImage {
+  let url = folder.appendingPathComponent(name + ".png") as CFURL
+  guard let source = CGImageSourceCreateWithURL(url, nil),
+    let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
+  else { fail("\(name).png を読めない") }
+  return image
+}
+
+guard let firstName = order.first else { fail("コマがない") }
+let first = load(firstName)
+let (width, height) = (first.width, first.height)
+
+let writer: AVAssetWriter
+do { writer = try AVAssetWriter(outputURL: out, fileType: .mp4) } catch { fail("\(error)") }
+writer.shouldOptimizeForNetworkUse = true
+let input = AVAssetWriterInput(
+  mediaType: .video,
+  outputSettings: [
+    AVVideoCodecKey: AVVideoCodecType.h264,
+    AVVideoWidthKey: width,
+    AVVideoHeightKey: height,
+    AVVideoColorPropertiesKey: [
+      AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+      AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+      AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+    ],
+    AVVideoCompressionPropertiesKey: [
+      AVVideoAverageBitRateKey: 6_000_000,
+      AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
+      AVVideoExpectedSourceFrameRateKey: fps,
+      AVVideoMaxKeyFrameIntervalKey: fps * 2,
+    ],
+  ])
+let adaptor = AVAssetWriterInputPixelBufferAdaptor(
+  assetWriterInput: input,
+  sourcePixelBufferAttributes: [
+    kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+    kCVPixelBufferWidthKey as String: width,
+    kCVPixelBufferHeightKey as String: height,
+  ])
+writer.add(input)
+guard writer.startWriting() else { fail(String(describing: writer.error)) }
+writer.startSession(atSourceTime: .zero)
+
+func buffer(_ name: String) -> CVPixelBuffer {
+  let image = load(name)
+  guard image.width == width, image.height == height else { fail("\(name).png の大きさが違う") }
+  var made: CVPixelBuffer?
+  guard let pool = adaptor.pixelBufferPool,
+    CVPixelBufferPoolCreatePixelBuffer(nil, pool, &made) == kCVReturnSuccess, let pixels = made
+  else { fail("絵の置き場を作れない") }
+  CVPixelBufferLockBaseAddress(pixels, [])
+  defer { CVPixelBufferUnlockBaseAddress(pixels, []) }
+  guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+    let context = CGContext(
+      data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height,
+      bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: space,
+      bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue
+        | CGBitmapInfo.byteOrder32Little.rawValue)
+  else { fail("絵を描けない") }
+  context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+  return pixels
+}
+
+// 止まっているあいだは同じ絵が続くので、絵が変わったときだけ読む
+var shown = (name: firstName, pixels: buffer(firstName))
+for (i, name) in order.enumerated() {
+  if name != shown.name { shown = (name, buffer(name)) }
+  while !input.isReadyForMoreMediaData {
+    if writer.status != .writing { fail(String(describing: writer.error)) }
+    usleep(2000)
+  }
+  let time = CMTime(value: CMTimeValue(i), timescale: fps)
+  if !adaptor.append(shown.pixels, withPresentationTime: time) {
+    fail("\(i) コマめ：\(String(describing: writer.error))")
+  }
+}
+input.markAsFinished()
+let done = DispatchSemaphore(value: 0)
+writer.finishWriting { done.signal() }
+done.wait()
+guard writer.status == .completed else { fail(String(describing: writer.error)) }
+print("\(order.count)コマ・\(width)×\(height)")
