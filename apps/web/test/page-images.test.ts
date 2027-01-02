@@ -50,6 +50,7 @@ describe("一覧などのページの共有用の画像", () => {
     expect(images.pageImageFor("/about/operator/")).toBeNull();
     expect(images.pageImageFor("/kokkai/organization/")?.name).toBe("組織図");
     expect(images.pageImageFor("/kokkai/population/")?.name).toBe("国会議員と人口");
+    expect(images.pageImageFor("/kokkai/same-age/")?.art).toBe("births");
     expect(images.pageImageFor("/")).toBeNull();
   });
 

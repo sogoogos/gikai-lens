@@ -11,7 +11,7 @@ import {
 } from "../src/lib/same-age.ts";
 
 vi.stubEnv("GIKAI_DATA_DIR_ABS", fileURLToPath(new URL("../../../data/sample", import.meta.url)));
-const { allReady, sameAgeHall, sameAgeHalls, hasSameAge } = await import(
+const { allReady, birthCounts, sameAgeHall, sameAgeHalls, hasSameAge } = await import(
   "../src/lib/same-age-view.ts"
 );
 const { currentMembers, ds, personById } = await import("../src/lib/data.ts");
@@ -83,6 +83,14 @@ describe("表示用データ（サンプル）", () => {
   it("両院のデータがそろっている", () => {
     expect(hasSameAge).toBe(true);
     expect(sameAgeHalls.map((h) => h.minAge)).toEqual([25, 30]);
+  });
+  it("年ごとの人数（ページの棒と共有用の画像）は、生まれ年の記載がある両院の議員の数と合う", () => {
+    const born = sameAgeHalls.flatMap((h) => h.people.flatMap((p) => p.born ?? []));
+    const bars = birthCounts(sameAgeHalls);
+    expect(bars.reduce((sum, b) => sum + b.n, 0)).toBe(born.length);
+    for (const { year, n } of bars) expect(n).toBe(born.filter((b) => b === year).length);
+    // 議員のいない年も、0人の年として並べる
+    expect(bars.map((b) => b.year)).toEqual(bars.map((_, i) => (bars[0]?.year ?? 0) + i));
   });
   it.each(sameAgeHalls.map((h) => [h.chamber.name, h] as const))(
     "%s：席と一覧は同じ人数で、一覧は五十音順、生まれた年は議員のデータと同じ",

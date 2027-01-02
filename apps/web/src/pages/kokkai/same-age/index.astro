@@ -18,8 +18,8 @@ import {
   seatTotalSourceId,
 } from "../../../lib/data.ts";
 import { memberRowSourceIds } from "../../../lib/member-table.ts";
-import { type Candidacy, choiceYears, tickYears, wareki } from "../../../lib/same-age.ts";
-import { hasSameAge, sameAgeHalls } from "../../../lib/same-age-view.ts";
+import { type Candidacy, tickYears, wareki } from "../../../lib/same-age.ts";
+import { birthCounts, hasSameAge, sameAgeHalls } from "../../../lib/same-age-view.ts";
 import { VIEW } from "../../../lib/seat-view.ts";
 import { urls } from "../../../lib/urls.ts";
 
@@ -28,11 +28,11 @@ const refYear = Number(refDate.slice(0, 4));
 const everyone = halls.flatMap((h) => h.people);
 const births = everyone.flatMap((p) => p.born ?? []);
 const unknown = everyone.length - births.length;
-const years = choiceYears(births, refYear);
+const bars = birthCounts(halls);
+const years = bars.map((b) => b.year);
 const first = years[0] ?? refYear;
 const last = years.at(-1) ?? refYear;
-const counts = years.map((y) => births.filter((b) => b === y).length);
-const most = Math.max(1, ...counts);
+const most = Math.max(1, ...bars.map((b) => b.n));
 // 生まれ年の記載がない議員は、最後の組に並べる（名前がどこにも出ないことのないように）
 const listed: (number | null)[] = [
   ...[...new Set(births)].sort((a, b) => a - b),
@@ -98,8 +98,8 @@ for (const h of halls) {
           aria-hidden="true"
         >
           {
-            years.map((y, i) => (
-              <rect data-bar={y} x={i + 0.12} width={0.76} y={most - (counts[i] ?? 0)} height={counts[i]} />
+            bars.map(({ year, n }, i) => (
+              <rect data-bar={year} x={i + 0.12} width={0.76} y={most - n} height={n} />
             ))
           }
         </svg>

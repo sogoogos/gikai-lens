@@ -35,6 +35,7 @@ const { electionsOf, ringsOf, timelineRounds } = await import("../src/lib/electi
 const { electionSectionImages } = await import("../src/lib/election-images.ts");
 const { roundSectionImages } = await import("../src/lib/round-images.ts");
 const { populationSectionImages } = await import("../src/lib/population-images.ts");
+const { birthCounts, sameAgeHalls } = await import("../src/lib/same-age-view.ts");
 const { wordSectionImages } = await import("../src/lib/words-card-image.ts");
 const { VIEW } = await import("../src/lib/seat-view.ts");
 const { wordsImage } = await import("../src/lib/words-image.ts");
@@ -644,6 +645,44 @@ function plainChamber(chamber: Parameters<typeof data.dissolutionOf>[0], width: 
   return svgImage(circles, VIEW, width);
 }
 
+/** 生まれ年ごとの国会議員の人数（同い年の国会議員のページの棒と同じ数）。20年ごとに年を書く */
+function birthsChart(width: number, height: number): El {
+  const bars = birthCounts(sameAgeHalls);
+  const most = Math.max(1, ...bars.map((b) => b.n));
+  const step = width / Math.max(1, bars.length);
+  const rects = bars
+    .map(({ n }, i) => {
+      const h = (n / most) * (height - 4);
+      return `<rect x="${(i * step + step * 0.12).toFixed(1)}" y="${(height - 3 - h).toFixed(1)}" width="${(step * 0.76).toFixed(1)}" height="${h.toFixed(1)}" fill="#6fae97"/>`;
+    })
+    .join("");
+  const line = `<rect y="${height - 3}" width="${width}" height="3" fill="${C.border}"/>`;
+  const ticks = bars.flatMap(({ year }, i) =>
+    year % 20 === 0 ? [{ year, x: (i + 0.5) * step }] : [],
+  );
+  return column(
+    6,
+    svgImage(rects + line, { width, height }, width),
+    h(
+      "div",
+      { display: "flex", position: "relative", width, height: 30, fontSize: 24, color: C.sub },
+      ...ticks.map(({ year, x }) =>
+        h(
+          "div",
+          {
+            display: "flex",
+            position: "absolute",
+            left: x - 50,
+            width: 100,
+            justifyContent: "center",
+          },
+          String(year),
+        ),
+      ),
+    ),
+  );
+}
+
 const REPORT_ICON = `<g fill="none" stroke="${C.link}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7" fill="#e7f2ee"/><path d="M16 16l5 5M10.5 7.2v4M10.5 13.8v.1"/></g>`;
 
 /** 選挙の回ごとの当選者の議席図を、古い順に小さく並べる（席の並びと色は、ページの議席図と同じ） */
@@ -843,7 +882,9 @@ for (const p of pageImages) {
             : artImage(
                 p.art === "report"
                   ? svgImage(REPORT_ICON, { width: 24, height: 24 }, 140)
-                  : plainChamber(data.shugiin, 350),
+                  : p.art === "births"
+                    ? birthsChart(580, 140)
+                    : plainChamber(data.shugiin, 350),
                 names,
                 p.line,
               ),
