@@ -152,14 +152,15 @@ export function cabinetItems(history: CabinetHistory, personId: string): CareerI
   });
 }
 
-/** 総選挙の回 → 日付、通常選挙の年 → 日付（参議院） */
+/** 総選挙の回 → 日付、通常選挙の年 → 日付と当選者（参議院） */
 export interface ElectionDates {
   byTerm: ReadonlyMap<number, string>;
-  byYear: ReadonlyMap<number, string>;
+  /** winners は、候補者ごとの結果がある回の、当選者の人のID。確かめられない回は null */
+  byYear: ReadonlyMap<number, { date: string; winners: ReadonlySet<string> | null }>;
 }
 
 export function electionDates(
-  ds: Pick<Dataset, "chambers" | "elections" | "pastElections">,
+  ds: Pick<Dataset, "chambers" | "elections" | "pastElections" | "candidateResults">,
 ): ElectionDates {
   const termed = new Set(ds.chambers.filter((c) => c.slug === "shugiin").map((c) => c.id));
   const term = (name: string) => Number(/第(\d+)回/.exec(name)?.[1]);
@@ -168,12 +169,19 @@ export function electionDates(
     ...(ds.pastElections?.rounds ?? []),
     ...ds.elections.filter((e) => termed.has(e.chamberId)),
   ];
+  // 当選者がだれも議員のデータに結ばれていない回（結果がない回も）は、本人がいるかを確かめられないので null
+  const winnersOf = (electionId: string) => {
+    const ids = ds.candidateResults.flatMap((r) =>
+      r.electionId === electionId && r.elected && r.personId ? [r.personId] : [],
+    );
+    return ids.length > 0 ? new Set(ids) : null;
+  };
   return {
     byTerm: new Map(houses.map((e) => [term(e.name), e.date])),
     byYear: new Map(
       ds.elections
         .filter((e) => !termed.has(e.chamberId))
-        .map((e) => [Number(e.date.slice(0, 4)), e.date]),
+        .map((e) => [Number(e.date.slice(0, 4)), { date: e.date, winners: winnersOf(e.id) }]),
     ),
   };
 }
@@ -189,17 +197,22 @@ export function electionItems(
   chamberName: string,
   dates: ElectionDates,
   sourceId: string,
+  personId: string,
 ): ElectionItem[] {
   const item = { kind: "election" as const, sub: null, sourceIds: [sourceId] };
+  /** 通常選挙（3年ごと）の年か。通常選挙のデータがなければ、決めつけない */
+  const inCycle = (year: number) =>
+    dates.byYear.size === 0 || [...dates.byYear.keys()].some((y) => (y - year) % 3 === 0);
   return electedIn.map((x): ElectionItem => {
     if ("year" in x) {
-      const date = dates.byYear.get(x.year);
-      // 通常選挙（3年ごと）の年でなければ、補欠選挙か繰上当選
-      const regular = x.year % 3 === 2025 % 3;
+      const round = dates.byYear.get(x.year);
+      // 候補者ごとの結果がある回は、当選者に本人がいるときだけ、通常選挙での当選とする（同じ年に、補欠選挙や繰上で
+      // 当選した人もいる）。結果がない回は、通常選挙の年かどうかだけで見る
+      const regular = round?.winners ? round.winners.has(personId) : inCycle(x.year);
       return {
         ...item,
-        date: regular && date ? date : `${x.year}-07-01`,
-        when: regular && date ? monthOf(date) : `${x.year}年`,
+        date: regular && round ? round.date : `${x.year}-07-01`,
+        when: regular && round ? monthOf(round.date) : `${x.year}年`,
         text: `${chamberName}議員に当選${regular ? "" : "（補欠選挙か繰上当選）"}`,
       };
     }
@@ -242,7 +255,15 @@ export function mergeCareer(items: readonly ElectionItem[]): CareerItem[] {
 
 /** 議員ページの「国会と内閣での経歴」（新しい順）。役職のデータがなければ、当選だけ */
 export function careerOf(
-  ds: Pick<Dataset, "chambers" | "elections" | "pastElections" | "memberships" | "cabinetHistory">,
+  ds: Pick<
+    Dataset,
+    | "chambers"
+    | "elections"
+    | "pastElections"
+    | "candidateResults"
+    | "memberships"
+    | "cabinetHistory"
+  >,
   personId: string,
   dates: ElectionDates = electionDates(ds),
 ): CareerItem[] {
@@ -256,6 +277,7 @@ export function careerOf(
           chamberName.get(m.chamberId) ?? "",
           dates,
           m.electedIn?.sourceId ?? "",
+          personId,
         ),
       ),
     ...(ds.cabinetHistory ? cabinetItems(ds.cabinetHistory, personId) : []),

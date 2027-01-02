@@ -31,6 +31,7 @@ describe("首相官邸の歴代内閣のページ（決定事項90）", () => {
           "見本 花子＊（みほん はなこ）",
         ),
         row("<ul><li>架空大臣</li><li>平成26年2月1日～</li></ul>", "例示 次郎"),
+        row("<ul><li>架空庁長官</li><li>［昭和59年7月1日 廃止］</li></ul>", "廃止 五郎"),
         row("外務大臣", "代理 三郎（臨代）"),
         row("<ul><li>法務大臣</li><li>臨時代理</li><li>平成26年3月1日～</li></ul>", "代理 三郎"),
       ]),
@@ -61,10 +62,12 @@ describe("首相官邸の歴代内閣のページ（決定事項90）", () => {
       [["内閣総理大臣"], "架空 一郎", "かくう いちろう", null, null],
       [["内閣府特命担当大臣（金融）", "架空再生担当"], "見本 花子", "みほん はなこ", null, null],
       [["架空大臣"], "例示 次郎", null, "2014-02-01", null],
+      [["架空庁長官"], "廃止 五郎", null, null, null],
       [["架空副大臣", "内閣府副大臣"], "外字 四郎", "がいじ しろう", null, null],
       [["架空大臣"], "例示 次郎", null, null, null],
     ]);
     expect(parsed.rows.map((r) => r.kind)).toEqual([
+      "minister",
       "minister",
       "minister",
       "minister",
@@ -148,6 +151,10 @@ describe("途中で代わった人の、就いた日", () => {
         r("途中", ["架空副大臣"], { ...v, ...next }),
       ])[0]?.to,
     ).toBeNull();
+    // 2人いる官房副長官は、閣僚の名簿にあっても補わない
+    expect(
+      withHandovers([r("別の人", ["内閣官房副長官"]), r("途中", ["内閣官房副長官"], next)])[0]?.to,
+    ).toBeNull();
   });
 
   it("閣僚がもとの役職に加えて兼ねたときは、継いだ役職だけを分ける", () => {
@@ -218,6 +225,7 @@ describe("置いてある名簿（data/reference/cabinets.json）", () => {
 
   it("役職の名前に、印や代理・日付が残っていない", () => {
     for (const r of file.rows)
-      for (const t of r.titles) expect(t).not.toMatch(/^兼|▲|臨時代理|事務代理|^(平成|令和).*～$/);
+      for (const t of r.titles)
+        expect(t).not.toMatch(/^兼|▲|臨時代理|事務代理|廃止|^(平成|令和).*～$/);
   });
 });

@@ -70,6 +70,11 @@ const ndlSourceId = (url: string) =>
 /** 大臣などになれる年齢（国会議員なら25歳以上）に、まだならない */
 const tooYoung = (p: Person, on: string) =>
   p.birthDate.value !== null && Number(on.slice(0, 4)) - Number(p.birthDate.value.slice(0, 4)) < 25;
+/** 「2004年10月22日」 */
+const japaneseDate = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}年${m}月${d}日`;
+};
 const rosterSourceId = (no: number) => `src-kantei-rekidai-${String(no).padStart(3, "0")}`;
 
 export function buildCabinetHistory(input: CabinetHistoryInput): CabinetHistoryResult {
@@ -193,6 +198,7 @@ export function buildCabinetHistory(input: CabinetHistoryInput): CabinetHistoryR
     if (!cabinet) throw new Error(`${CABINET_SPEECH_POSTS_FILE}：内閣 ${s.cabinetId} がない`);
     // 人のデータから消えた人・同じ氏名の別の人の分は載せない
     if (!person || curatedById.get(s.personId)?.namesake) continue;
+    if (tooYoung(person, s.firstOn)) continue;
     // 名簿にある役職（入れ替えの前から続けている人）は、名簿のほうを使う
     const listed = posts.some(
       (p) =>
@@ -212,7 +218,7 @@ export function buildCabinetHistory(input: CabinetHistoryInput): CabinetHistoryR
       basis: "speech",
       sourceId: registered({
         url: s.url,
-        title: `国会会議録の発言者の肩書き（${s.firstOn}の会議の発言）`,
+        title: `国会会議録の発言者の肩書き（${japaneseDate(s.firstOn)}の会議の発言）`,
         publisher: NDL.publisher,
         retrievedAt: speech?.searched[s.personId] ?? s.firstOn,
         licenseId: NDL.licenseId,

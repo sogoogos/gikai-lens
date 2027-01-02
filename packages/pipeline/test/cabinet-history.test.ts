@@ -259,6 +259,37 @@ describe("国会会議録の肩書きから作る役職", () => {
     ]);
     expect(out.history.cabinets.map((c) => c.id)).toEqual(["cabinet-1-1", "cabinet-2-1"]);
     expect(out.notes.join()).toContain("まだ調べていない人が1人いる（m2）");
+    expect(out.sources.map((s) => s.title)).toContain(
+      "国会会議録の発言者の肩書き（2008年10月1日の会議の発言）",
+    );
+  });
+
+  it("会議録の役職も、同じ氏名の別の人の登録と、25歳に満たない年の点検を通す", () => {
+    const speech: CabinetSpeechPostsFile = {
+      publisher: "国立国会図書館",
+      licenseId: "pdl-1.0",
+      from: "1947-05-20",
+      until: "2013-09-29",
+      searched: { m1: "2027-01-02" },
+      posts: [
+        {
+          personId: "m1",
+          name: "架空 一郎",
+          cabinetId: "cabinet-1-1",
+          kind: "vice-minister",
+          title: "架空副大臣",
+          firstOn: "2008-10-01",
+          lastOn: "2008-10-05",
+          url: url(1),
+        },
+      ],
+    };
+    const posts = (birth: string, curated: CuratedCabinetPosts[] = []) =>
+      build([], [person("m1", "架空 一郎", "かくう いちろう", birth)], curated, speech).history
+        .posts;
+    expect(posts("1960-01-01")).toHaveLength(1);
+    expect(posts("1990-04-01")).toEqual([]);
+    expect(posts("1960-01-01", [registration("m1", "架空 一郎", { namesake: true })])).toEqual([]);
   });
 
   it("名簿が入れ替えのあとの顔ぶれだけの内閣は、替わった日と、替わる前の役職を補う", () => {

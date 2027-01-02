@@ -1,6 +1,14 @@
-import type { CabinetHistory, CabinetPost } from "@gikai-lens/schema";
+import type { CabinetHistory, CabinetPost, Dataset } from "@gikai-lens/schema";
 import { describe, expect, it } from "vitest";
-import { cabinetItems, chargesOf, electionItems, mergeCareer, officeNames } from "../src/career.ts";
+import {
+  cabinetItems,
+  chargesOf,
+  type ElectionDates,
+  electionDates,
+  electionItems,
+  mergeCareer,
+  officeNames,
+} from "../src/career.ts";
 
 const cabinets = [
   { id: "c1", name: "第1次架空内閣", startedOn: "2012-12-26" },
@@ -126,6 +134,32 @@ describe("内閣での役職（決定事項90）", () => {
     expect(items(charge("c1", "防災", "2013-05-01"), charge("c2", "防災", null))).toHaveLength(2);
   });
 
+  it("まとめたあとの内閣で途中で退いていれば、次の内閣とはまとめない", () => {
+    expect(
+      items(
+        post("c1", ["架空大臣"]),
+        post("c2", ["架空大臣"], { to: "2015-02-01" }),
+        post("c3", ["架空大臣"]),
+      ).map((x) => x[2]),
+    ).toEqual(["第1次架空内閣、第2次架空内閣", "第2次架空改造内閣"]);
+  });
+
+  it("会議録で確かめた役職は、間の内閣が抜けていれば「〜」でつながず、確かめた内閣だけを並べる", () => {
+    const spoken = (cabinetId: string, from: string, title = "架空副大臣") =>
+      post(cabinetId, [title], { from, basis: "speech" });
+    expect(
+      items(spoken("c1", "2013-02-01"), spoken("c3", "2015-11-01"), spoken("c4", "2017-12-01")).map(
+        (x) => x[2],
+      ),
+    ).toEqual(["第1次架空内閣、第2次架空改造内閣、第3次架空内閣"]);
+    // 同じ内閣の同じ日でも、会議録の役職は1つずつ
+    expect(
+      items(spoken("c1", "2013-02-01"), spoken("c1", "2013-02-01", "別の副大臣")).map((x) => x[1]),
+    ).toEqual(["架空副大臣", "別の副大臣"]);
+    // 名簿の役職と会議録の役職は、確かめ方が違うので、同じ名前でもまとめない
+    expect(items(spoken("c1", "2013-02-01"), post("c2", ["架空副大臣"]))).toHaveLength(2);
+  });
+
   it("会議録で確かめた役職は、印を付ける", () => {
     const out = cabinetItems(
       { cabinets, posts: [post("c1", ["架空副大臣"], { from: "2013-02-01", basis: "speech" })] },
@@ -143,12 +177,15 @@ describe("当選と役職を並べる", () => {
       [47, "2014-12-14"],
       [48, "2017-10-22"],
     ]),
-    byYear: new Map([[2019, "2019-07-21"]]),
+    byYear: new Map([
+      [2019, { date: "2019-07-21", winners: new Set(["m1"]) }],
+      [2025, { date: "2025-07-20", winners: null }],
+    ]),
   };
   const general = (term: number) => ({ term, via: "general" as const });
 
   it("新しい順に並べ、続けて当選した総選挙は1行にまとめる", () => {
-    const elections = electionItems([45, 46, 47, 48].map(general), "衆議院", dates, "s");
+    const elections = electionItems([45, 46, 47, 48].map(general), "衆議院", dates, "s", "m1");
     expect(mergeCareer(elections).map((x) => [x.when, x.text])).toEqual([
       ["2009年8月", "第45〜48回総選挙で当選"],
     ]);
@@ -161,16 +198,81 @@ describe("当選と役職を並べる", () => {
   });
 
   it("抜けた回があれば分ける", () => {
-    const elections = electionItems([45, 47].map(general), "衆議院", dates, "s");
+    const elections = electionItems([45, 47].map(general), "衆議院", dates, "s", "m1");
     expect(mergeCareer(elections)).toHaveLength(2);
   });
 
   it("参議院は年から。通常選挙の年でなければ、補欠選挙か繰上当選とする", () => {
-    const out = mergeCareer(electionItems([{ year: 2019 }, { year: 2021 }], "参議院", dates, "s"));
+    const out = mergeCareer(
+      electionItems([{ year: 2019 }, { year: 2021 }], "参議院", dates, "s", "m1"),
+    );
     expect(out.map((x) => [x.when, x.text])).toEqual([
       ["2021年", "参議院議員に当選（補欠選挙か繰上当選）"],
       ["2019年7月", "参議院議員に当選"],
     ]);
+  });
+
+  it("通常選挙の年でも、その回の当選者に本人がいなければ、補欠選挙か繰上当選とする", () => {
+    const of = (year: number, personId: string, d: ElectionDates = dates) =>
+      electionItems([{ year }], "参議院", d, "s", personId).map((x) => [x.when, x.text])[0];
+    expect(of(2019, "m2")).toEqual(["2019年", "参議院議員に当選（補欠選挙か繰上当選）"]);
+    // 候補者ごとの結果がない回は、通常選挙の年かどうかだけで見る
+    expect(of(2025, "m2")).toEqual(["2025年7月", "参議院議員に当選"]);
+    expect(of(2004, "m2")).toEqual(["2004年", "参議院議員に当選"]);
+    // 通常選挙のデータがなければ、決めつけない
+    const none = { byTerm: new Map(), byYear: new Map() };
+    expect(of(2021, "m2", none)).toEqual(["2021年", "参議院議員に当選"]);
+  });
+
+  it("候補者ごとの結果から、回ごとの当選者を引く", () => {
+    const chambers = [
+      { id: "h", slug: "shugiin", name: "衆議院" },
+      { id: "s", slug: "sangiin", name: "参議院" },
+    ];
+    const elections = [
+      { id: "e26", chamberId: "s", name: "第26回", date: "2022-07-10" },
+      { id: "e27", chamberId: "s", name: "第27回", date: "2025-07-20" },
+    ];
+    const result = (personId: string | null, elected: boolean) => ({
+      electionId: "e27",
+      personId,
+      elected,
+    });
+    const out = electionDates({
+      chambers,
+      elections,
+      candidateResults: [
+        result("m1", true),
+        result("m2", false),
+        result(null, true),
+        { ...result(null, true), electionId: "e26" },
+      ],
+    } as unknown as Dataset);
+    expect(out.byYear.get(2025)?.winners).toEqual(new Set(["m1"]));
+    // 当選者がだれも議員に結ばれていない回は、確かめられない
+    expect(out.byYear.get(2022)?.winners).toBeNull();
+  });
+
+  it("月の分からない当選は、その年の7月のところに並べる", () => {
+    const elections = electionItems([{ year: 2021 }], "参議院", dates, "s", "m1");
+    const at = (from: string) =>
+      cabinetItems({ cabinets, posts: [post("c4", ["架空大臣"], { from })] }, "m1");
+    const kinds = (from: string) => mergeCareer([...elections, ...at(from)]).map((x) => x.kind);
+    expect(kinds("2021-06-30")).toEqual(["election", "post"]);
+    expect(kinds("2021-07-02")).toEqual(["post", "election"]);
+  });
+
+  it("同じ日なら、役職を当選の上に置く", () => {
+    const elections = electionItems([general(48)], "衆議院", dates, "s", "m1");
+    const posts = cabinetItems(
+      { cabinets, posts: [post("c3", ["架空大臣"], { from: "2017-10-22" })] },
+      "m1",
+    );
+    for (const xs of [
+      [...elections, ...posts],
+      [...posts, ...elections],
+    ])
+      expect(mergeCareer(xs).map((x) => x.kind)).toEqual(["post", "election"]);
   });
 
   it("補欠選挙・繰上当選は、次の総選挙より前に並べ、まとめない", () => {
@@ -180,6 +282,7 @@ describe("当選と役職を並べる", () => {
         "衆議院",
         dates,
         "s",
+        "m1",
       ),
     );
     expect(out.map((x) => [x.when, x.text])).toEqual([

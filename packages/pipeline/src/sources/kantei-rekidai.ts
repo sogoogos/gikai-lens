@@ -173,7 +173,8 @@ export function parseCabinetPage(html: string, no: number): ParsedCabinetPage {
         const term = lines.map(period).find((x) => x !== null) ?? { from: null, to: null };
         const titles = ownTitles(
           kind,
-          lines.filter((x) => period(x) === null),
+          // 「［昭和59年7月1日 廃止］」は、役職の名前ではなく、その役職がなくなった日
+          lines.filter((x) => period(x) === null && !/^[［[].*廃止[］\]]$/.test(x)),
         );
         const { name, kana, acting } = parseName(td);
         if (titles.length === 0 || name === "")

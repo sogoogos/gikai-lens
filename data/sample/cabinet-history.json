@@ -15,7 +15,7 @@
     {"personId":"m134","cabinetId":"cabinet-3-1","kind":"minister","titles":["総務大臣","内閣府特命担当大臣（架空の担当）"],"from":null,"to":null,"basis":"roster","sourceId":"src-sample-cabinets"},
     {"personId":"m290","cabinetId":"cabinet-1-1","kind":"secretary","titles":["架空大臣政務官"],"from":"2009-02-10","to":null,"basis":"speech","sourceId":"src-sample-cabinet-speeches"},
     {"personId":"m290","cabinetId":"cabinet-2-1","kind":"vice-minister","titles":["架空副大臣"],"from":null,"to":"2022-08-10","basis":"roster","sourceId":"src-sample-cabinets"},
-    {"personId":"m290","cabinetId":"cabinet-3-1","kind":"minister","titles":["デジタル副大臣","兼内閣府副大臣"],"from":null,"to":null,"basis":"roster","sourceId":"src-sample-cabinets"},
+    {"personId":"m290","cabinetId":"cabinet-3-1","kind":"vice-minister","titles":["デジタル副大臣","内閣府副大臣"],"from":null,"to":null,"basis":"roster","sourceId":"src-sample-cabinets"},
     {"personId":"m427","cabinetId":"cabinet-1-1","kind":"secretary","titles":["架空大臣政務官"],"from":"2009-02-10","to":null,"basis":"speech","sourceId":"src-sample-cabinet-speeches"},
     {"personId":"m427","cabinetId":"cabinet-2-1","kind":"minister","titles":["架空大臣"],"from":null,"to":null,"basis":"roster","sourceId":"src-sample-cabinets"},
     {"personId":"m427","cabinetId":"cabinet-2-2","kind":"minister","titles":["架空大臣"],"from":null,"to":null,"basis":"roster","sourceId":"src-sample-cabinets"},

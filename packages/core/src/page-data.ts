@@ -119,11 +119,17 @@ export function pageDataEntries(ds: Dataset, refDate: string): Map<string, unkno
       const turnout = ds.electionTurnout.filter((t) => ids.includes(t.electionId));
       return turnout.length > 0 ? { turnout } : {};
     };
+    // それより前の回の選挙の日（olderDates）は議員の経歴だけに使い、このページには出さないので除く
+    const pastShown = () => {
+      if (ds.pastElections?.chamberId !== chamber.id) return {};
+      const { olderDates: _, ...past } = ds.pastElections;
+      return { past };
+    };
     out.set(`elections:${chamber.id}`, {
       elections,
       results: elections.map((e) => resultsOf(e.id)),
       ...turnoutData(elections.map((e) => e.id)),
-      ...(ds.pastElections?.chamberId === chamber.id ? { past: ds.pastElections } : {}),
+      ...pastShown(),
     });
     elections.forEach((e, i) => {
       out.set(`election:${e.id}`, {

@@ -73,6 +73,22 @@ describe("歴代の内閣での役職とページの更新日", () => {
     const held = new Set(history.posts.map((p) => `member:${p.personId}`));
     expect(new Set(moved(without))).toEqual(held);
   });
+  it("古い総選挙の日だけが増えても、どのページも進めない", () => {
+    const pastElections = {
+      sourceId: "s",
+      chamberId: "kokkai-shugiin",
+      rounds: [],
+    } as unknown as NonNullable<Dataset["pastElections"]>;
+    const olderDates = [{ name: "第38回衆議院議員総選挙", date: "1986-07-06" }];
+    const withPast = (p: typeof pastElections) => pages({ ...sample, pastElections: p });
+    const was = withPast(pastElections);
+    expect(was.get("elections:kokkai-shugiin")).toHaveProperty("past");
+    expect(
+      [...withPast({ ...pastElections, olderDates })]
+        .filter(([k, v]) => canonicalJson(v) !== canonicalJson(was.get(k)))
+        .map(([k]) => k),
+    ).toEqual([]);
+  });
   it("画面に出る年月が変わらなければ、進めない", () => {
     expect(moved(changed({ from: start }))).toEqual([]);
   });

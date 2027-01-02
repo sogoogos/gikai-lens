@@ -1168,7 +1168,14 @@ function sampleCabinetHistory(roles: Role[]): CabinetHistory {
         ...(i % 2 === 0
           ? [post("cabinet-2-1", ["架空大臣"]), post("cabinet-2-2", ["架空大臣"])]
           : [post("cabinet-2-1", ["架空副大臣"], { kind: "vice-minister", to: "2022-08-10" })]),
-        post("cabinet-3-1", r.title.split("、"), i === 0 ? { from: "2026-05-20" } : {}),
+        post(
+          "cabinet-3-1",
+          r.title.split("、").map((t) => t.replace(/^兼/, "")),
+          {
+            kind: /副大臣/.test(r.title) ? "vice-minister" : "minister",
+            ...(i === 0 ? { from: "2026-05-20" } : {}),
+          },
+        ),
       ];
     })
     .sort((a, b) => Number(a.personId.slice(1)) - Number(b.personId.slice(1)));
