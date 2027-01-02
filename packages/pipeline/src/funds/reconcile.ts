@@ -1,6 +1,7 @@
 /**
  * 読み取った金額の照合（#78・決定事項31）。内訳の合計が報告書に書かれた合計と一致するものだけを載せる。
  * 1つでも合わない式、読めない欄があれば、数値は載せず「合計が合わない」として人が確かめる。
+ * 党費・会費の員数だけは、金額でなく、サイトにもデータにも載せないので、読めなくても止めない（決定事項93）。
  */
 import type { SummaryRead } from "./extract.ts";
 import type { IncomeSection } from "./pages.ts";
@@ -23,9 +24,12 @@ export interface Reconciled {
   ok: boolean;
   /** 収入の (3)〜(6) の合計（帯を読めた項目。ページのない項目は 0） */
   sections: Record<IncomeSection, number> | null;
-  /** 読めなかった欄（負の値） */
+  /** 読めなかった欄（負の値）。員数（NOT_REQUIRED）は入れない */
   unreadable: string[];
 }
+
+/** 読めなくても、ほかの数値の掲載を止めない欄（どの式にもかからず、載せない） */
+const NOT_REQUIRED = "membershipFees.members";
 
 /** 金額の欄に負の値（読めない・ない）があれば、その欄の名前 */
 function negatives(x: unknown, path: string[] = []): string[] {
@@ -163,6 +167,6 @@ export function reconcile(
   const unreadable = [
     ...negatives({ ...s, corrections: undefined, unreadable: undefined }),
     ...s.unreadable,
-  ];
+  ].filter((field) => field !== NOT_REQUIRED);
   return { checks, ok: checks.every((c) => c.ok) && unreadable.length === 0, sections, unreadable };
 }
