@@ -18,6 +18,7 @@ import { GLOSSARY } from "./glossary.ts";
 import { hasOrganization } from "./organization-data.ts";
 import { partySubsidies } from "./party-subsidies.ts";
 import { hasPopulation } from "./population-view.ts";
+import { hasSameAge } from "./same-age-view.ts";
 import { urls } from "./urls.ts";
 import { type WordPageView, wordPages, wordPageUrl } from "./words.ts";
 
@@ -41,7 +42,7 @@ export interface PageImage {
   line: string;
   note: string;
   /** 絵のある画像の種類。なければ、名前を大きく書く画像にする */
-  art?: "chamber" | "timeline" | "report" | "words";
+  art?: "chamber" | "timeline" | "report" | "words" | "births";
   /** art が words のときの、年か月 */
   words?: WordPageView;
 }
@@ -181,6 +182,21 @@ export const pageImages: PageImage[] = [
           name: "国会議員と人口",
           line: "年代と女性の割合",
           note: "国の統計と並べて、出典つきで掲載",
+        },
+      ]
+    : []),
+  // 同い年の国会議員（決定事項91）：ページと同じ、生まれ年ごとの人数の棒を見せる。どの年も目立たせない
+  ...(hasSameAge
+    ? [
+        {
+          path: urls.sameAge(),
+          file: "/og/pages/same-age.png",
+          kicker: "国会",
+          name: "自分と同い年の議員は、何人いる？",
+          nameLines: ["自分と同い年の議員は、", "何人いる？"],
+          line: "棒は、生まれ年ごとの国会議員の人数",
+          note: "",
+          art: "births" as const,
         },
       ]
     : []),

@@ -2,7 +2,8 @@
 import { CANDIDACY_AGE } from "@gikai-lens/core";
 import type { Chamber, ColorToken } from "@gikai-lens/schema";
 import { buildChamberView, lensesFor, type SeatView } from "./chamber-view.ts";
-import { districtOf, ds, factionOf, hasMemberData } from "./data.ts";
+import { districtOf, ds, factionOf, hasMemberData, refDate } from "./data.ts";
+import { choiceYears } from "./same-age.ts";
 
 export interface SameAgePerson {
   born: number | null;
@@ -66,3 +67,12 @@ export const allReady = (
 ): boolean =>
   chambers.length > 0 && chambers.every((c) => halls.some((h) => h.chamber.id === c.id));
 export const hasSameAge = allReady(sameAgeHalls, kokkai);
+
+/** 選べる生まれ年と、年ごとの議員の人数（ページの棒と、共有用の画像に使う） */
+export function birthCounts(halls: readonly SameAgeHall[]): { year: number; n: number }[] {
+  const births = halls.flatMap((h) => h.people.flatMap((p) => p.born ?? []));
+  return choiceYears(births, Number(refDate.slice(0, 4))).map((year) => ({
+    year,
+    n: births.filter((b) => b === year).length,
+  }));
+}
