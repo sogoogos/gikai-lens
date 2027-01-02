@@ -112,4 +112,4 @@ pnpm data:funds --dry-run --limit 5
 
 - コード：[MIT](LICENSE)
 - データ：出典ごとの利用条件に従います（[DATA_LICENSE.md](DATA_LICENSE.md)）
-- サイト独自の文章：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+- サイト独自の文章と、サイトの図・共有用の画像：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)

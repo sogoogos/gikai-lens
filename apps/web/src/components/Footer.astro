@@ -25,6 +25,7 @@ const hasGlossary = (await glossaryEntries()).length > 0;
       <a href={urls.about("data-sources")}>データの出典</a>
       <a href={urls.changes()}>最近の変更・訂正</a>
       <a href={urls.data()}>データの配布</a>
+      <a href={urls.about("use")}>授業や記事で使う方へ</a>
       <a href={urls.about("report")}>誤りを報告する</a>
       <a href={urls.about("external-transmission")}>外部送信について</a>
       <a href={urls.about("operator")}>運営者情報</a>
@@ -35,7 +36,7 @@ const hasGlossary = (await glossaryEntries()).length > 0;
       {siteConfig.name}（{siteConfig.logoText}）— {siteConfig.tagline}
     </p>
     <p class="small sub">
-      コード：MIT ／ サイト独自の文章：<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a> ／
+      コード：MIT ／ サイト独自の文章・図：<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a> ／
       データ：出典ごとの利用条件に従います（<a href={urls.about("data-sources")}>詳細</a>）
     </p>
   </div>

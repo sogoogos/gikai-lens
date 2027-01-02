@@ -1,0 +1,240 @@
+---
+/**
+ * 授業や記事で使う方へ（決定事項88）。使うときの決まり、出典の書き方、授業での入口、数字を使う前の注意。
+ * くわしい条件は「データの配布」と「データの出典」にあるので、ここには要点とリンクだけを書く
+ */
+import { siteConfig } from "../../../../../gikai-lens.config.ts";
+import EntityPage from "../../components/EntityPage.astro";
+import { ds, fundsOverviewOf, shugiin, sourceById } from "../../lib/data.ts";
+import { electionsOf, hasTimeline } from "../../lib/elections.ts";
+import { fundsYearLabel } from "../../lib/funds.ts";
+import { glossaryEntries } from "../../lib/glossary-entries.ts";
+import { populationViews } from "../../lib/population-view.ts";
+import { turnoutOf } from "../../lib/turnout.ts";
+import { urls } from "../../lib/urls.ts";
+import { wordPages } from "../../lib/words.ts";
+
+const chambers = ds.chambers.filter((c) => c.assemblyId === "kokkai");
+const funds = fundsOverviewOf(shugiin);
+const fundsYear = funds ? fundsYearLabel(funds.year) : null;
+const url = (path: string) => `${siteConfig.siteUrl.replace(/\/$/, "")}${path}`;
+const exampleElection = electionsOf(shugiin).at(-1);
+// 例の資料の名前は、出典のデータから取る（資料が変わっても、ずれないように）
+const exampleSource = exampleElection && sourceById.get(exampleElection.sourceId);
+
+interface Link {
+  href: string;
+  text: string;
+}
+// データがまだないページには、リンクを出さない
+const questions: { q: string; links: Link[] }[] = [
+  {
+    q: "自分の地域の代表は、だれか",
+    links: [{ href: urls.area(), text: "郵便番号から調べる" }],
+  },
+  {
+    q: "議席は、どう変わってきたか",
+    links: chambers
+      .filter(hasTimeline)
+      .map((c) => ({ href: `${urls.elections(c)}#timeline`, text: `${c.name}の議席` })),
+  },
+  {
+    q: "投票率は、選挙の回や都道府県でどう違うか",
+    links: chambers
+      .filter((c) => electionsOf(c).some((e) => turnoutOf(e)))
+      .map((c) => ({ href: `${urls.elections(c)}#turnout`, text: `${c.name}の投票率` })),
+  },
+  {
+    q: "議員の年代や女性の割合は、人口と比べてどうか",
+    links: populationViews.length > 0 ? [{ href: urls.population(), text: "国会議員と人口" }] : [],
+  },
+  {
+    q: "国会で、どんな言葉が出ているか",
+    links: wordPages.length > 0 ? [{ href: urls.words(), text: "国会で出た言葉" }] : [],
+  },
+  {
+    q: "政治資金は、どこから入り、何に使われたか",
+    links: funds ? [{ href: urls.funds(shugiin), text: "衆議院議員の資金管理団体のまとめ" }] : [],
+  },
+  {
+    q: "比例復活や会派とは、何か",
+    links:
+      (await glossaryEntries()).length > 0 ? [{ href: urls.glossary(), text: "用語解説" }] : [],
+  },
+].filter((x) => x.links.length > 0);
+
+const cautions: { title: string; text: string }[] = [
+  {
+    title: "「データなし」は、「当てはまらない」ではありません",
+    text: "公式の資料などで確かめられなかった、という意味です。世襲の人数は、確かめられた議員だけの数なので、実際はもっと多いことがあります。",
+  },
+  {
+    title: "発言の件数は、仕事の量ではありません",
+    text: "会議録に載った発言の数です。大臣などとしての答弁と、委員長などとしての議事進行は、分けて数えています。会議の外の仕事は入りません。",
+  },
+  {
+    title: "選挙の人数は、当選したときのものです",
+    text: "そのあとの離党や補欠選挙は入らないので、いまの会派の人数とは違います。",
+  },
+  ...(fundsYear
+    ? [
+        {
+          title: "政治資金は、全体ではありません",
+          text: `まとめのページの合計は、議員1人に1つまでの「資金管理団体」の、${fundsYear}だけです。政党の支部や後援会などの分と、数字をまだ載せられていない団体の分は入っていません。報告書の画像を AI で読み取り、内訳と合計が合ったものだけを載せています。1件ずつ原本と見比べてはいないので、記事などに使うときは、ページのリンクから原本を確かめてください。`,
+        },
+      ]
+    : []),
+  {
+    title: "席の位置や色に、意味はありません",
+    text: "議席図は模式図で、実際の座席とは違います。色は党派を見分けるためのもので、党のイメージカラーではありません。",
+  },
+];
+---
+
+<EntityPage
+  title="授業や記事で使う方へ｜議会レンズ"
+  description="議会レンズの図や数字を授業や記事で使うときの決まり、出典の書き方、数字を使う前に知っておいてほしいこと。"
+  breadcrumbs={[
+    { name: "トップ", href: "/" },
+    { name: "このサイトについて", href: "/about/" },
+    { name: "授業や記事で使う方へ", href: urls.about("use") },
+  ]}
+  heading="授業や記事で使う方へ"
+  lead="先生や記者の方に向けて、使うときの決まりと、数字を使う前に知っておいてほしいことをまとめました。"
+>
+  <section class="card" aria-labelledby="h-rules">
+    <h2 id="h-rules" class="card-title">使うときの決まり</h2>
+    <ul class="points">
+      <li><strong>事前の連絡はいりません。</strong></li>
+      <li>
+        サイトの文章・図・共有用の画像は、「議会レンズ」の名前とページの URL を書けば、商用でも使えます（<a href={siteConfig.contentLicense.url}>{siteConfig.contentLicense.name}</a>）。切り取ったり作り直したりしたときは、そのことも書いてください。
+      </li>
+      <li>
+        もとの資料の条件は、国会・総務省・都道府県・政党など、出典ごとに違います。<a href={urls.about("data-sources")}>データの出典</a>の「出典と利用条件」にまとめています。
+      </li>
+      <li>議会レンズが、授業や記事の主張に賛成しているように見える書き方はしないでください。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-cite">
+    <h2 id="h-cite" class="card-title">出典の書き方</h2>
+    <dl class="items">
+      <div>
+        <dt>図やページを載せるとき</dt>
+        <dd>議会レンズ「衆議院の選挙の結果」<br /><span class="url">{url(urls.elections(shugiin))}</span><br />（2027年1月2日に閲覧）</dd>
+      </div>
+      {
+        exampleElection && exampleSource && (
+          <div>
+            <dt>数字を使うとき</dt>
+            <dd>
+              総務省「{exampleSource.title}」をもとに議会レンズが整理・整形
+              <br />
+              <span class="url">{url(urls.election(exampleElection))}</span>
+              <br />
+              （2027年1月2日に閲覧）
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+    <p class="small sub">もとの資料の名前は、各ページの「出典」にあります。載せている内容は日々変わるので、見た日も書いてください。</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-class">
+    <h2 id="h-class" class="card-title">授業での入口</h2>
+    <dl class="questions">
+      {
+        questions.map((x) => (
+          <div>
+            <dt>{x.q}</dt>
+            <dd>
+              {x.links.map((l) => (
+                <a href={l.href}>{l.text}</a>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="small sub">どのページにも、良い・悪いの評価は書いていません。同じ事実を見て、どう考えるかを話し合う材料として使ってください。</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-before">
+    <h2 id="h-before" class="card-title">数字を使う前に</h2>
+    <dl class="items">
+      {
+        cautions.map((x) => (
+          <div>
+            <dt>{x.title}</dt>
+            <dd>{x.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="card" aria-labelledby="h-help">
+    <h2 id="h-help" class="card-title">ほかに知りたいとき</h2>
+    <ul class="points">
+      <li>数字の誤りを見つけた：<a href={urls.about("report")}>誤りを報告する</a></li>
+      <li>数字をまとめて使いたい：<a href={urls.data()}>データの配布</a>（CSV・JSON）</li>
+      <li>どうやって集めた数字か：<a href={urls.about("data-sources")}>データの出典</a></li>
+      <li>問い合わせ先・運営者・運営費：<a href={urls.about("operator")}>運営者情報</a>、<a href={urls.about("costs")}>運営費の公開</a></li>
+    </ul>
+  </section>
+</EntityPage>
+
+<style>
+  .points {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 1.2em;
+    max-width: 44em;
+  }
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 2px 0 0;
+    max-width: 44em;
+  }
+  .url {
+    word-break: break-all;
+  }
+  .questions > div {
+    padding: 8px 0 0;
+  }
+  .questions dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 0;
+  }
+  /* 指で押しやすい高さにする */
+  .questions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (min-width: 700px) {
+    .questions > div {
+      display: grid;
+      grid-template-columns: minmax(0, 24em) minmax(0, 1fr);
+      align-items: center;
+      padding: 4px 0;
+    }
+  }
+  section > .small {
+    max-width: 44em;
+    margin: 12px 0 0;
+  }
+</style>

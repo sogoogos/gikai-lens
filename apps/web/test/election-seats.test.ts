@@ -69,7 +69,7 @@ describe("選挙の当選者の議席図", () => {
       "第4回の選挙",
       "第5回の選挙",
       "選挙",
-      "第6回の選挙",
+      "第1回の選挙",
     ];
     const pairs = elections.halfPairs(names.map((name) => ({ name })));
     expect(pairs.map(([now, before]) => [now.name, before.name])).toEqual([
@@ -90,6 +90,20 @@ describe("選挙の当選者の議席図", () => {
     expect(carriesOver([a, b], [b, a])).toBe(true);
     expect(carriesOver([a, b], [a, b])).toBe(false);
     expect(carriesOver([a], [b])).toBe(false);
+    // 人数が同じでも、色か党派の数が違えば動かさない
+    expect(
+      carriesOver(
+        [a, b],
+        [
+          b,
+          [
+            [3, "c1"],
+            [2, "c3"],
+          ],
+        ],
+      ),
+    ).toBe(false);
+    expect(carriesOver([a, b], [b, [...a, [1, "c3"]]])).toBe(false);
   });
 
   it("2つの輪の席は、外側・内側の順に並び、党派の番号は外側から続く。どの席も図に収まる", () => {
